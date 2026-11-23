@@ -2699,13 +2699,14 @@ function Footer({
           </div>
 
           {/* Link columns */}
-          <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 md:flex md:gap-x-16">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 md:flex md:gap-x-10 lg:gap-x-14">
             {cols.map((col) => (
-              <div key={col.heading} className="min-w-[7rem]">
+              <div key={col.heading} className={`min-w-[7rem] ${col.links.length > 8 ? "col-span-2 sm:col-span-3 md:col-span-1" : ""}`}>
                 <p className="mb-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-gray-400">
                   {col.heading}
                 </p>
-                <ul className="space-y-2.5">
+                {/* Uzun liste (popüler araçlar) iki şeride bölünür: footer kısalır, bağlantılar aynen kalır. */}
+                <ul className={col.links.length > 8 ? "grid grid-cols-2 gap-x-6 gap-y-2.5" : "space-y-2.5"}>
                   {col.links.map((link) => (
                     <li key={link.label}>
                       <a
@@ -2718,7 +2719,7 @@ function Footer({
                               }
                             : undefined
                         }
-                        className="text-[13.5px] text-gray-400 transition-colors hover:text-white"
+                        className="whitespace-nowrap text-[13.5px] text-gray-400 transition-colors hover:text-white"
                       >
                         {link.label}
                       </a>
