@@ -2369,17 +2369,22 @@ function FinalCta({
   onRegister,
   isAuthenticated,
   windowsDownloadUrl,
+  media = "pdf",
 }: {
   language: Language;
   onUseWebApp: () => void;
   onRegister: () => void;
   isAuthenticated: boolean;
   windowsDownloadUrl: string;
+  media?: HeroMedia;
 }) {
   const tr = language === "tr";
   const copy = landingTranslations[language];
   const toolCount = useToolCount();
   const freeCount = useGuestToolCount();
+  // Video sayfası henüz araç taşımıyor; PDF'e özgü çağrı metni orada yanlış olurdu.
+  if (media === "video") return null;
+  const isPhoto = media === "photo";
 
   return (
     <section className="relative py-12 sm:py-16 overflow-hidden">
@@ -2396,20 +2401,26 @@ function FinalCta({
             className="text-4xl sm:text-5xl font-black text-white mb-4"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
-            {copy.finalCta.title}
+            {isPhoto
+              ? tr ? "Fotoğrafınızı şimdi hazırlayın." : "Prepare your photo now."
+              : copy.finalCta.title}
           </h2>
           <p className="text-gray-400 text-lg mb-10 max-w-2xl mx-auto">
-            {fillToolCount(copy.finalCta.description, toolCount, freeCount)}
+            {isPhoto
+              ? tr
+                ? "Kurala göre kırpın, ölçüyü ve dosya boyutunu ayarlayın. Kurulum yok; fotoğrafınız tarayıcınızdan çıkmaz."
+                : "Crop to the rule and set the size and file size. No install; your photo stays in your browser."
+              : fillToolCount(copy.finalCta.description, toolCount, freeCount)}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <motion.button
-              onClick={onUseWebApp}
+              onClick={isPhoto ? () => window.scrollTo({ top: 0, behavior: "smooth" }) : onUseWebApp}
               whileHover={{ y: -4, boxShadow: "0 20px 55px rgba(59,130,246,0.55), 0 0 0 1px rgba(99,102,241,0.3)" }}
               whileTap={{ scale: 0.97, y: 0 }}
               transition={{ type: "spring", stiffness: 380, damping: 18 }}
               className="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold hover:from-blue-500 hover:to-indigo-500 shadow-2xl shadow-blue-500/30 transition-colors"
             >
-              {copy.finalCta.primaryCta}
+              {isPhoto ? (tr ? "Fotoğrafımı hazırla" : "Prepare my photo") : copy.finalCta.primaryCta}
             </motion.button>
             {/* Ikinci dugme: eskiden tiklanamayan "Masaustu - Cok Yakinda"
                 rozetiydi. Calismayan bir dugme sayfanin sonunda guven kirar;
@@ -2585,17 +2596,14 @@ function Footer({
   // Her öğe gerçek bir <a href>: arama motorları bağlantıyı görür. Tıklamada
   // sayfa yenilemeden uygulama içi yönlendirme (action) çalışır.
   type FooterLink = { label: string; href: string; action?: () => void };
-  const populerIds =
-    media === "photo"
-      ? ["basvuru-fotografi", "gorsel-sikistir", "gorsel-boyutlandir", "kimlik-karti-tek-sayfa", "cv-olustur"]
-      : [
-          "merge", "split", "compress", "pdf-to-word", "word-to-pdf", "pdf-to-image",
-          "image-to-pdf", "pdf-duzenle", "pdf-imzala", "taranmis-pdf-ocr", "pdf-ozetle", "unlock-pdf",
-        ];
-  const populerAraclar: FooterLink[] = (media === "video"
-    ? []
-    : populerIds
-  )
+  // PDF araç bağlantıları TÜM sayfalarda kalır (SEO kararı: iç bağlantı gücü). Fotoğraf
+  // sayfasında foto araçları ek olarak ÜSTTE görünür.
+  const pdfIds = [
+    "merge", "split", "compress", "pdf-to-word", "word-to-pdf", "pdf-to-image",
+    "image-to-pdf", "pdf-duzenle", "pdf-imzala", "taranmis-pdf-ocr", "pdf-ozetle", "unlock-pdf",
+  ];
+  const photoIds = ["basvuru-fotografi", "gorsel-sikistir", "gorsel-boyutlandir", "kimlik-karti-tek-sayfa", "cv-olustur"];
+  const populerAraclar: FooterLink[] = (media === "photo" ? [...photoIds, ...pdfIds] : pdfIds)
     .map((id) => TOOLS.find((t) => t.id === id))
     .filter((t): t is (typeof TOOLS)[number] => Boolean(t))
     .map((t) => ({
@@ -2614,14 +2622,7 @@ function Footer({
     },
     {
       heading: tr ? "Popüler araçlar" : "Popular tools",
-      // Video sayfasında henüz araç yok: PDF ve Fotoğraf sayfalarına yönlendirir.
-      links:
-        media === "video"
-          ? [
-              { label: tr ? "PDF araçları" : "PDF tools", href: yol("/") },
-              { label: tr ? "Fotoğraf araçları" : "Photo tools", href: yol("/fotograf") },
-            ]
-          : populerAraclar,
+      links: populerAraclar,
     },
     {
       heading: tr ? "Şirket" : "Company",
@@ -2907,6 +2908,7 @@ export function LandingPage({
           onRegister={onRegister}
           isAuthenticated={isAuthenticated}
           windowsDownloadUrl={windowsDownloadUrl}
+          media={media}
         />
       </main>
 
