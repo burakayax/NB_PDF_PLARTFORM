@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
+import { PickerButton, PickerDialog, type PickerGroup, type PickerItem } from "../common/PickerDialog";
 import { useToolPageContext } from "../common/toolPageContext";
 import { ToolResultPanel } from "../common/ToolResultPanel";
 import { ValueMomentNudge } from "./ValueMomentNudge";
@@ -83,7 +84,7 @@ const GROUP_ICON: Record<RuleGroup, LucideIcon> = {
 const TRUST_STYLE: Record<Trust, { dot: string; chip: string; tr: string; en: string }> = {
   official: { dot: "bg-emerald-400", chip: "border-emerald-400/30 bg-emerald-400/10 text-emerald-200", tr: "Resmî kural", en: "Official rule" },
   standard: { dot: "bg-sky-400", chip: "border-sky-400/30 bg-sky-400/10 text-sky-200", tr: "Yaygın ölçü", en: "Common size" },
-  screen: { dot: "bg-amber-400", chip: "border-amber-400/30 bg-amber-400/10 text-amber-200", tr: "Sınırı ekrandan girin", en: "Enter the on-screen limit" },
+  screen: { dot: "bg-amber-400", chip: "border-amber-400/30 bg-amber-400/10 text-amber-200", tr: "Boyut sınırını siz girersiniz", en: "You enter the size limit" },
 };
 
 const BG_CHOICES = [
@@ -127,8 +128,9 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
   }, []);
 
   const [ruleId, setRuleId] = useState<string>(initial.rule || (initial.back === "cv" ? "cv-photo" : ""));
-  const [query, setQuery] = useState("");
-  const [group, setGroup] = useState<RuleGroup | "all">("all");
+  const [pickerOpen, setPickerOpen] = useState(false);
+  // "Başvuru sitesindeki sınırı biliyorum" seçimi. Varsayılan: bilmiyorum → araç güvenli genel ölçüde hazırlar.
+  const [knowsLimit, setKnowsLimit] = useState(false);
 
   const [file, setFile] = useState<File | null>(null);
   const [rot, setRot] = useState<Rot>(0);
@@ -154,9 +156,13 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
   const rule = ruleId ? ruleById(ruleId) ?? null : null;
   const aspectChoice = ASPECT_CHOICES.find((a) => a.id === aspectId) ?? ASPECT_CHOICES[0];
 
+  const useTypedLimits = !rule?.userLimits || knowsLimit;
   const user: UserLimits = useMemo(
-    () => ({ aspect: aspectChoice.aspect, kbMax: num(kbMax), kbMin: num(kbMin), wPx: num(wPx), hPx: num(hPx) }),
-    [aspectChoice.aspect, kbMax, kbMin, wPx, hPx],
+    () =>
+      useTypedLimits
+        ? { aspect: aspectChoice.aspect, kbMax: num(kbMax), kbMin: num(kbMin), wPx: num(wPx), hPx: num(hPx) }
+        : { aspect: aspectChoice.aspect },
+    [useTypedLimits, aspectChoice.aspect, kbMax, kbMin, wPx, hPx],
   );
   const spec = useMemo(() => (rule ? buildSpec(rule, user) : null), [rule, user]);
 
@@ -287,19 +293,26 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
     setRot(0);
   }, []);
 
-  const filteredRules = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase(tr ? "tr-TR" : "en-US");
-    return RULES.filter((r) => {
-      if (group !== "all" && r.group !== group) return false;
-      if (!q) return true;
-      const t = r[lang];
-      return `${t.name} ${t.desc}`.toLocaleLowerCase(tr ? "tr-TR" : "en-US").includes(q);
-    });
-  }, [group, query, tr, lang]);
+  const pickerGroups: PickerGroup[] = useMemo(
+    () => GROUP_ORDER.map((g) => ({ id: g, label: GROUP_LABEL[g][lang], Icon: GROUP_ICON[g] })),
+    [lang],
+  );
+  const pickerItems: PickerItem[] = useMemo(
+    () =>
+      RULES.map((r) => ({
+        id: r.id,
+        groupId: r.group,
+        name: r[lang].name,
+        desc: r[lang].desc,
+        Icon: GROUP_ICON[r.group],
+        badge: <TrustBadge trust={r.trust} lang={lang} />,
+      })),
+    [lang],
+  );
 
   const status: CheckStatus | null = prepared ? overallStatus(prepared.checks) : null;
   const needsLimits = !!rule?.userLimits;
-  const limitsMissing = needsLimits && !num(kbMax) && !num(wPx) && !num(hPx);
+  const limitsMissing = needsLimits && knowsLimit && !num(kbMax) && !num(wPx) && !num(hPx);
 
   // ── Sonuç ekranı ─────────────────────────────────────────────────────────
   if (done && prepared && rule) {
@@ -317,62 +330,47 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
 
   return (
     <div className="tool-form">
-      {/* 1) Nereye başvuruyorsunuz? */}
-      <section className="field--full space-y-3" aria-labelledby="ap-where">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 id="ap-where" className="text-[17px] font-extrabold tracking-tight text-white">
-              <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-teal-400/20 text-[12px] font-bold text-teal-200 ring-1 ring-teal-300/30">1</span>
-              {tr ? "Nereye başvuruyorsunuz?" : "Where are you applying?"}
-            </h2>
-            <p className="mt-1 text-[13px] text-slate-400">
-              {tr ? "Kuralı seçin; ölçü, biçim ve KB sınırı otomatik uygulanır." : "Pick the rule; size, format and KB limit are applied for you."}
-            </p>
-          </div>
-          <label className="relative block w-full sm:w-64">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={tr ? "Ara: ÖSYM, vize, LinkedIn…" : "Search: visa, LinkedIn…"}
-              aria-label={tr ? "Kural ara" : "Search rules"}
-              className="min-h-[44px] w-full rounded-xl border border-white/10 bg-white/[0.04] pl-9 pr-3 text-[14px] text-white placeholder:text-slate-500 focus:border-teal-400/60 focus:outline-none"
-            />
-          </label>
-        </div>
-
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label={tr ? "Kural grupları" : "Rule groups"}>
-          {(["all", ...GROUP_ORDER] as const).map((g) => {
-            const active = group === g;
-            const Icon = g === "all" ? Compass : GROUP_ICON[g];
-            return (
-              <button
-                key={g}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setGroup(g)}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-semibold transition ${
-                  active ? "border-teal-400/60 bg-teal-400/15 text-teal-100" : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25"
-                }`}
-              >
-                <Icon className="h-4 w-4" aria-hidden />
-                {g === "all" ? (tr ? "Tümü" : "All") : GROUP_LABEL[g][lang]}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3" role="radiogroup" aria-label={tr ? "Başvuru kuralı" : "Application rule"}>
-          {filteredRules.map((r) => (
-            <RuleCard key={r.id} rule={r} active={r.id === ruleId} lang={lang} onPick={() => { setRuleId(r.id); setDone(false); }} />
-          ))}
-          {filteredRules.length === 0 && (
-            <p className="col-span-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-6 text-center text-[13px] text-slate-400">
-              {tr ? "Eşleşen kural yok. «Kendi sınırım» ile ekrandaki değeri girebilirsiniz." : "No matching rule. Use «My own limit» to enter the on-screen value."}
-            </p>
-          )}
-        </div>
+      {/* 1) Nereye başvuruyorsunuz? — seçenekler açılır pencerede, gruplara ayrılmış */}
+      <section className="field--full space-y-2" aria-labelledby="ap-where">
+        <h2 id="ap-where" className="text-[17px] font-extrabold tracking-tight text-white">
+          <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-teal-400/20 text-[12px] font-bold text-teal-200 ring-1 ring-teal-300/30">1</span>
+          {tr ? "Fotoğrafı nerede kullanacaksınız?" : "Where will you use the photo?"}
+        </h2>
+        <p className="text-[13px] text-slate-400">
+          {tr
+            ? "Listeden seçin (örneğin ÖSYM, vize, kimlik, CV). Ölçü ve dosya boyutu ona göre otomatik ayarlanır."
+            : "Pick from the list (for example an exam, visa, ID or CV). Size and file size are set for you."}
+        </p>
+        <PickerButton
+          label=""
+          value={rule ? rule[lang].name : ""}
+          placeholder={tr ? "Seçmek için dokunun…" : "Tap to choose…"}
+          Icon={rule ? GROUP_ICON[rule.group] : Compass}
+          badge={rule ? <TrustBadge trust={rule.trust} lang={lang} /> : undefined}
+          hint={rule ? (tr ? "Değiştirmek için dokunun" : "Tap to change") : undefined}
+          onOpen={() => setPickerOpen(true)}
+        />
+        <PickerDialog
+          open={pickerOpen}
+          onClose={() => setPickerOpen(false)}
+          groups={pickerGroups}
+          items={pickerItems}
+          value={ruleId}
+          onPick={(id) => {
+            setRuleId(id);
+            setDone(false);
+            setKnowsLimit(false);
+          }}
+          locale={tr ? "tr-TR" : "en-US"}
+          labels={{
+            title: tr ? "Fotoğrafı nerede kullanacaksınız?" : "Where will you use the photo?",
+            subtitle: tr ? "Bir grup seçebilir ya da arama yapabilirsiniz." : "Pick a group or search.",
+            searchPlaceholder: tr ? "Ara: ÖSYM, vize, LinkedIn…" : "Search: visa, LinkedIn…",
+            all: tr ? "Tümü" : "All",
+            empty: tr ? "Eşleşen seçenek yok. «Kendi sınırım» seçeneğini deneyin." : "No match. Try «My own limit».",
+            close: tr ? "Kapat" : "Close",
+          }}
+        />
       </section>
 
       {rule && spec && (
@@ -401,12 +399,13 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
                 wPx={wPx} setWPx={setWPx}
                 hPx={hPx} setHPx={setHPx}
                 aspectId={aspectId} setAspectId={setAspectId}
+                knows={knowsLimit} setKnows={setKnowsLimit}
               />
             )}
             {!needsLimits && rule.trust === "standard" && (
               <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
                 <p className="text-[13px] font-semibold text-slate-200">
-                  {tr ? "Yükleme ekranında KB sınırı varsa girin (isteğe bağlı)" : "If the upload screen has a KB limit, enter it (optional)"}
+                  {tr ? "Yükleme sayfasında «en fazla … KB» yazıyorsa seçin (yazmıyorsa boş bırakın)" : "If the upload page says “max … KB”, pick it (otherwise leave it empty)"}
                 </p>
                 <KbRow tr={tr} value={kbMax} onChange={setKbMax} />
               </div>
@@ -485,8 +484,8 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
           {limitsMissing && file && (
             <p className="field--full rounded-xl border border-amber-400/25 bg-amber-400/[0.07] px-4 py-2.5 text-[13px] text-amber-200" role="status">
               {tr
-                ? "Bu kural için ekrandaki sınırı girmediniz. Dosya 600 piksel genişliğinde, KB sınırı olmadan hazırlanır; sınırı biliyorsanız yukarıya girin."
-                : "You haven't entered the on-screen limit for this rule. The file will be prepared at 600 px wide with no KB limit; enter the limit above if you know it."}
+                ? "«Sınırı biliyorum» dediniz ama rakam girmediniz. Fotoğraf şimdilik genel ölçüde hazırlanıyor; rakamı yukarıya yazarsanız ona göre hazırlanır."
+                : "You chose «I know the limit» but entered no number. The photo is prepared at a general size for now; type the number above to match it."}
             </p>
           )}
 
@@ -531,38 +530,11 @@ function TrustBadge({ trust, lang }: { trust: Trust; lang: "tr" | "en" }) {
   );
 }
 
-function RuleCard({ rule, active, lang, onPick }: { rule: AppPhotoRule; active: boolean; lang: "tr" | "en"; onPick: () => void }) {
-  const Icon = GROUP_ICON[rule.group];
-  return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={active}
-      onClick={onPick}
-      className={`group relative flex min-h-[112px] flex-col gap-2 rounded-2xl border p-3.5 text-left transition ${
-        active
-          ? "border-teal-400/70 bg-teal-400/[0.09] shadow-[0_0_0_1px_rgba(45,212,191,0.4),0_14px_36px_-18px_rgba(45,212,191,0.55)]"
-          : "border-white/10 bg-white/[0.03] hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.06]"
-      }`}
-    >
-      <div className="flex items-start justify-between gap-2">
-        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 ${active ? "bg-teal-400/20 text-teal-200 ring-teal-300/40" : "bg-white/[0.06] text-slate-300 ring-white/10"}`}>
-          <Icon className="h-[18px] w-[18px]" aria-hidden />
-        </span>
-        <TrustBadge trust={rule.trust} lang={lang} />
-      </div>
-      <span className={`text-[14px] font-bold leading-snug ${active ? "text-white" : "text-slate-100"}`}>{rule[lang].name}</span>
-      <span className="text-[12px] leading-snug text-slate-400">{rule[lang].desc}</span>
-      {active && <CheckCircle2 className="absolute bottom-3 right-3 h-5 w-5 text-teal-300" aria-hidden />}
-    </button>
-  );
-}
-
 function SpecChips({ rule, spec, lang }: { rule: AppPhotoRule; spec: Spec; lang: "tr" | "en" }) {
   const tr = lang === "tr";
   const chips: string[] = [];
   if (rule.userLimits) {
-    chips.push(tr ? "Ölçü: ekrandaki değere göre" : "Size: per the on-screen value");
+    chips.push(tr ? "Ölçü: girdiğiniz sınıra göre" : "Size: per the limit you enter");
   } else {
     chips.push(`${spec.outW}×${spec.outH} px`);
     if (rule.pxMin && (rule.pxMin.w !== spec.outW || rule.pxMin.h !== spec.outH)) chips.push(tr ? `en az ${rule.pxMin.w}×${rule.pxMin.h}` : `min ${rule.pxMin.w}×${rule.pxMin.h}`);
@@ -627,45 +599,81 @@ function LimitsForm(p: {
   wPx: string; setWPx: (v: string) => void;
   hPx: string; setHPx: (v: string) => void;
   aspectId: string; setAspectId: (v: string) => void;
+  knows: boolean; setKnows: (v: boolean) => void;
 }) {
-  const { tr } = p;
+  const { tr, knows, setKnows } = p;
   const inp = "min-h-[40px] w-full rounded-lg border border-white/10 bg-white/[0.04] px-2.5 text-[13px] text-white placeholder:text-slate-500 focus:border-teal-400/60 focus:outline-none";
+  const choice = (on: boolean) =>
+    `flex-1 rounded-xl border p-3 text-left transition ${on ? "border-teal-400/60 bg-teal-400/[0.1]" : "border-white/10 bg-white/[0.03] hover:border-white/25"}`;
   return (
-    <div className="space-y-4 rounded-xl border border-amber-400/20 bg-amber-400/[0.05] p-3.5">
-      <p className="text-[13px] font-semibold text-amber-100">
-        {tr ? "Başvuru ekranında yazan sınırları girin (bildiklerinizi)" : "Enter the limits written on the application screen (what you know)"}
-      </p>
+    <div className="space-y-3.5 rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
       <div>
-        <p className="text-[12px] font-semibold text-slate-300">{tr ? "En çok dosya boyutu" : "Maximum file size"}</p>
-        <KbRow tr={tr} value={p.kbMax} onChange={p.setKbMax} />
+        <p className="text-[14px] font-bold text-white">
+          {tr ? "Başvuru sitesi fotoğraf için bir sınır yazıyor mu?" : "Does the application site state a limit for the photo?"}
+        </p>
+        <p className="mt-1 text-[13px] leading-relaxed text-slate-400">
+          {tr
+            ? "Fotoğrafı yükleyeceğiniz sayfada genellikle «en fazla 200 KB» ya da «600×800 piksel» gibi bir yazı olur. Bu kurum, ölçüyü önceden herkese açık yazmıyor; o yüzden sizin bakmanız gerekir. Göremiyorsanız sorun değil."
+            : "The page where you upload the photo usually says something like “max 200 KB” or “600×800 pixels”. This institution doesn't publish the size in advance, so it's up to you to check. If you can't see one, that's fine."}
+        </p>
       </div>
-      <div className="grid gap-3 sm:grid-cols-4">
-        <label className="block text-[12px] font-semibold text-slate-300">
-          {tr ? "En az KB (isteğe bağlı)" : "Min KB (optional)"}
-          <input className={`${inp} mt-1`} inputMode="decimal" value={p.kbMin} onChange={(e) => p.setKbMin(e.target.value.replace(/[^0-9.,]/g, ""))} placeholder="—" />
-        </label>
-        <label className="block text-[12px] font-semibold text-slate-300">
-          {tr ? "Genişlik px (isteğe bağlı)" : "Width px (optional)"}
-          <input className={`${inp} mt-1`} inputMode="numeric" value={p.wPx} onChange={(e) => p.setWPx(e.target.value.replace(/[^0-9]/g, ""))} placeholder="—" />
-        </label>
-        <label className="block text-[12px] font-semibold text-slate-300">
-          {tr ? "Yükseklik px (isteğe bağlı)" : "Height px (optional)"}
-          <input className={`${inp} mt-1`} inputMode="numeric" value={p.hPx} onChange={(e) => p.setHPx(e.target.value.replace(/[^0-9]/g, ""))} placeholder="—" />
-        </label>
-        <label className="block text-[12px] font-semibold text-slate-300">
-          {tr ? "Oran" : "Ratio"}
-          <select className={`${inp} mt-1 [color-scheme:dark]`} value={p.aspectId} onChange={(e) => p.setAspectId(e.target.value)}>
-            {ASPECT_CHOICES.map((a) => (
-              <option key={a.id} value={a.id} className="bg-slate-900">{tr ? a.tr : a.en}</option>
-            ))}
-          </select>
-        </label>
+      <div className="flex flex-col gap-2 sm:flex-row" role="radiogroup" aria-label={tr ? "Sınır bilgisi" : "Limit info"}>
+        <button type="button" role="radio" aria-checked={!knows} onClick={() => setKnows(false)} className={choice(!knows)}>
+          <span className="block text-[14px] font-bold text-white">{tr ? "Bilmiyorum / göremiyorum" : "I don't know / can't see it"}</span>
+          <span className="mt-0.5 block text-[12.5px] leading-snug text-slate-400">
+            {tr ? "Sorun değil. Fotoğraf yaygın ve güvenli bir ölçüde hazırlanır (600 piksel genişlik)." : "No problem. The photo is prepared at a common, safe size (600 px wide)."}
+          </span>
+        </button>
+        <button type="button" role="radio" aria-checked={knows} onClick={() => setKnows(true)} className={choice(knows)}>
+          <span className="block text-[14px] font-bold text-white">{tr ? "Evet, sınırı biliyorum" : "Yes, I know the limit"}</span>
+          <span className="mt-0.5 block text-[12.5px] leading-snug text-slate-400">
+            {tr ? "Rakamı yazın; fotoğraf tam o sınıra göre hazırlanır." : "Type the number; the photo is prepared to match it."}
+          </span>
+        </button>
       </div>
-      <p className="text-[12px] text-slate-400">
-        {tr
-          ? "Piksel girmezseniz kısa kenar 600 piksel olur; KB sınırı varsa gerekirse ölçü kademeli küçültülür."
-          : "If you don't enter pixels, the short side is 600 px; if there is a KB limit, the size is reduced step by step if needed."}
-      </p>
+      {knows && (
+        <div className="space-y-4 rounded-xl border border-teal-400/20 bg-teal-400/[0.04] p-3.5">
+          <div>
+            <p className="text-[13px] font-semibold text-slate-200">
+              {tr ? "Dosya en fazla kaç KB olabilir?" : "How many KB can the file be at most?"}
+            </p>
+            <p className="text-[12px] text-slate-400">{tr ? "KB, dosyanın büyüklüğüdür. Bir rakam seçin ya da yazın." : "KB is the file's size. Pick a number or type one."}</p>
+            <KbRow tr={tr} value={p.kbMax} onChange={p.setKbMax} />
+          </div>
+          <details className="group rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2">
+            <summary className="cursor-pointer text-[13px] font-semibold text-slate-200">
+              {tr ? "Daha fazla ayar (isteğe bağlı)" : "More options (optional)"}
+            </summary>
+            <div className="mt-3 grid gap-3 sm:grid-cols-4">
+              <label className="block text-[12px] font-semibold text-slate-300">
+                {tr ? "En az KB" : "Min KB"}
+                <input className={`${inp} mt-1`} inputMode="decimal" value={p.kbMin} onChange={(e) => p.setKbMin(e.target.value.replace(/[^0-9.,]/g, ""))} placeholder="—" />
+              </label>
+              <label className="block text-[12px] font-semibold text-slate-300">
+                {tr ? "Genişlik (piksel)" : "Width (px)"}
+                <input className={`${inp} mt-1`} inputMode="numeric" value={p.wPx} onChange={(e) => p.setWPx(e.target.value.replace(/[^0-9]/g, ""))} placeholder="—" />
+              </label>
+              <label className="block text-[12px] font-semibold text-slate-300">
+                {tr ? "Yükseklik (piksel)" : "Height (px)"}
+                <input className={`${inp} mt-1`} inputMode="numeric" value={p.hPx} onChange={(e) => p.setHPx(e.target.value.replace(/[^0-9]/g, ""))} placeholder="—" />
+              </label>
+              <label className="block text-[12px] font-semibold text-slate-300">
+                {tr ? "Şekil (en/boy)" : "Shape (ratio)"}
+                <select className={`${inp} mt-1 [color-scheme:dark]`} value={p.aspectId} onChange={(e) => p.setAspectId(e.target.value)}>
+                  {ASPECT_CHOICES.map((a) => (
+                    <option key={a.id} value={a.id} className="bg-slate-900">{tr ? a.tr : a.en}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <p className="mt-2 text-[12px] text-slate-400">
+              {tr
+                ? "Piksel yazmazsanız kısa kenar 600 piksel olur; KB sınırı varsa gerekirse ölçü kademeli küçültülür."
+                : "If you don't type pixels, the short side is 600 px; with a KB limit the size is reduced step by step if needed."}
+            </p>
+          </details>
+        </div>
+      )}
     </div>
   );
 }

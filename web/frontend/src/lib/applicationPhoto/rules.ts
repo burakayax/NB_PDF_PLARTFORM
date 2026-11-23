@@ -246,10 +246,10 @@ export const RULES: AppPhotoRule[] = [
     id: "osym", group: "exam", trust: "screen", aspect: 3 / 4, userLimits: true, format: "jpeg", bg: "any", headGuide: [0.5, 0.7],
     tr: {
       name: "ÖSYM (YKS, KPSS, ALES, YDS, DGS…)",
-      desc: "Sınır, başvuru ekranında yazan değerdir; onu girin.",
+      desc: "Boyut sınırını ÖSYM önceden yazmıyor; başvuru sayfasında yazıyorsa girebilirsiniz.",
       tips: [
         "ÖSYM başvuru kılavuzları fotoğrafın adayın fiziksel olarak tanınmasını sağlayacak nitelikte olmasını ister; kılavuzlarda piksel veya KB sınırı yazmaz.",
-        "Yükleme ekranında gördüğünüz boyut ve biçim sınırını aşağıya girin; araç dosyayı ona göre hazırlar.",
+        "Yükleme sayfasında bir boyut sınırı görürseniz «Evet, sınırı biliyorum» deyip yazın; araç dosyayı ona göre hazırlar.",
         "Kimlik kartınızdaki fotoğrafı kullanma seçeneği varsa dosya yüklemenize gerek kalmayabilir.",
       ],
     },
@@ -258,7 +258,7 @@ export const RULES: AppPhotoRule[] = [
       desc: "The limit is whatever the application screen states; enter it.",
       tips: [
         "ÖSYM application guides ask for a photo that allows the candidate to be recognised physically; they do not state pixel or KB limits.",
-        "Enter the size and format limit you see on the upload screen below; the tool prepares the file to match.",
+        "If you see a size limit on the upload page, choose «Yes, I know the limit» and type it; the tool prepares the file to match.",
         "If you can use the photo on your ID card, you may not need to upload a file at all.",
       ],
     },
@@ -268,7 +268,7 @@ export const RULES: AppPhotoRule[] = [
     id: "kamu", group: "public", trust: "screen", aspect: 3 / 4, userLimits: true, format: "jpeg", bg: "any", headGuide: [0.5, 0.7],
     tr: {
       name: "e-Devlet ve kamu başvuruları (İŞKUR, SGK, personel alımı…)",
-      desc: "Sınır, ilgili başvuru ekranında yazan değerdir.",
+      desc: "Kurumdan kuruma değişir; başvuru sayfasında yazan sınırı girebilirsiniz.",
       tips: [
         "Her kurumun yükleme ekranı farklı olabilir; ekranda yazan KB ve piksel sınırını girin.",
         "Sınırı bulamazsanız yükleme hatası mesajı genellikle gerçek sınırı söyler.",
@@ -287,7 +287,7 @@ export const RULES: AppPhotoRule[] = [
     id: "okul", group: "school", trust: "screen", aspect: 3 / 4, userLimits: true, format: "jpeg", bg: "any", headGuide: [0.5, 0.7],
     tr: {
       name: "Üniversite, açık öğretim ve okul kayıtları",
-      desc: "Sınır, kayıt ekranında yazan değerdir.",
+      desc: "Okuldan okula değişir; kayıt sayfasında yazan sınırı girebilirsiniz.",
       tips: [
         "Okul ve üniversite sistemleri farklı sınırlar koyar; kayıt ekranında yazanı girin.",
         "Öğrenci kartı için çoğu okul vesikalık ölçü ister; bunun için «Klasik vesikalık» ön ayarını da deneyebilirsiniz.",
@@ -306,7 +306,7 @@ export const RULES: AppPhotoRule[] = [
     id: "vize-portali", group: "visa", trust: "screen", aspect: 35 / 45, userLimits: true, format: "jpeg", bg: "light", headGuide: [0.71, 0.8],
     tr: {
       name: "Vize portalları (VFS, iDATA, Çin çevrimiçi vizesi…)",
-      desc: "Sınır, ilgili portalın yükleme ekranında yazan değerdir.",
+      desc: "Portaldan portala değişir; yükleme sayfasında yazan sınırı girebilirsiniz.",
       tips: [
         "Çoğu vize merkezi fotoğrafı kendi portalında ister; dosya sınırı ülkeye göre değişir.",
         "Portal ekranındaki KB ve piksel sınırını girin; ölçü için 35×45 oranı başlangıç olarak seçilidir.",
@@ -325,7 +325,7 @@ export const RULES: AppPhotoRule[] = [
     id: "is-basvuru", group: "career", trust: "screen", aspect: 3 / 4, userLimits: true, format: "jpeg", bg: "any", headGuide: [0.42, 0.58],
     tr: {
       name: "İş başvurusu siteleri (Kariyer.net, Eleman.net, şirket formları…)",
-      desc: "Sınır, ilgili sitenin yükleme ekranında yazan değerdir.",
+      desc: "Siteden siteye değişir; yükleme sayfasında yazan sınırı girebilirsiniz.",
       tips: [
         "İş siteleri genellikle küçük, net bir portre ister; ekrandaki sınırı girin.",
         "CV'nize eklemek için fotoğrafı bitirince «CV'mde kullan» düğmesiyle CV Oluştur'a aktarabilirsiniz.",

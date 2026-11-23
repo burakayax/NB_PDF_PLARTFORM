@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Loader2, Trash2 } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Loader2, Ruler, Trash2 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
+import { PickerButton, PickerDialog, type PickerGroup, type PickerItem } from "../common/PickerDialog";
 import { useToolPageContext } from "../common/toolPageContext";
 import { ToolResultPanel } from "../common/ToolResultPanel";
 import { ValueMomentNudge } from "./ValueMomentNudge";
@@ -9,10 +10,15 @@ import { extForFormat, type OutputFormat } from "../../lib/imageCompress";
 import { resizeImage, SIZE_PRESETS, type FitMode, type SizePreset } from "../../lib/imageResize";
 import { localizedPath } from "../../seo/enSlugs.mjs";
 
-const PRESET_SECTIONS: { id: string; tr: string; en: string; groups: SizePreset["group"][] }[] = [
-  { id: "belge", tr: "Başvuru belgeleri", en: "Application documents", groups: ["belge"] },
-  { id: "sosyal", tr: "Sosyal Medya", en: "Social Media", groups: ["instagram", "facebook", "x", "linkedin", "youtube"] },
-  { id: "web", tr: "Web", en: "Web", groups: ["web"] },
+const PRESET_GROUPS: { id: SizePreset["group"] | "custom"; tr: string; en: string }[] = [
+  { id: "custom", tr: "Kendi ölçüm", en: "My own size" },
+  { id: "belge", tr: "Başvuru belgeleri", en: "Application documents" },
+  { id: "instagram", tr: "Instagram", en: "Instagram" },
+  { id: "facebook", tr: "Facebook", en: "Facebook" },
+  { id: "x", tr: "X (Twitter)", en: "X (Twitter)" },
+  { id: "linkedin", tr: "LinkedIn", en: "LinkedIn" },
+  { id: "youtube", tr: "YouTube", en: "YouTube" },
+  { id: "web", tr: "Web", en: "Web" },
 ];
 
 /**
@@ -63,6 +69,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
   const [height, setHeight] = useState(1080);
   const [lockRatio, setLockRatio] = useState(true);
   const [preset, setPreset] = useState("custom");
+  const [presetOpen, setPresetOpen] = useState(false);
   const [fit, setFit] = useState<FitMode>("cover");
   const [background, setBackground] = useState("#ffffff");
   const [format, setFormat] = useState<Format>("auto");
@@ -120,6 +127,22 @@ export function ImageResizeTool({ language }: { language: Language }) {
     setError(null);
   };
 
+  const presetGroups: PickerGroup[] = useMemo(
+    () => PRESET_GROUPS.map((g) => ({ id: g.id, label: tr ? g.tr : g.en })),
+    [tr],
+  );
+  const presetItems: PickerItem[] = useMemo(
+    () => [
+      { id: "custom", groupId: "custom", name: tr ? "Özel ölçü" : "Custom size", desc: tr ? "Genişlik ve yüksekliği kendiniz yazarsınız." : "You type the width and height yourself." },
+      ...SIZE_PRESETS.map((p) => ({
+        id: p.id,
+        groupId: p.group,
+        name: tr ? p.tr : p.en,
+        desc: `${p.w} × ${p.h} ${tr ? "piksel" : "px"}`,
+      })),
+    ],
+    [tr],
+  );
   const applyPreset = (id: string) => {
     setPreset(id);
     const p = SIZE_PRESETS.find((x) => x.id === id);
@@ -288,29 +311,45 @@ export function ImageResizeTool({ language }: { language: Language }) {
               </div>
             </div>
 
-            <label className="field field--full">
-              <span>{tr ? "Hazır ölçüler" : "Ready-made sizes"}</span>
-              <select value={preset} onChange={(e) => applyPreset(e.target.value)}>
-                <option value="custom">{tr ? "Özel ölçü" : "Custom size"}</option>
-                {PRESET_SECTIONS.map((s) => (
-                  <optgroup key={s.id} label={tr ? s.tr : s.en}>
-                    {SIZE_PRESETS.filter((p) => s.groups.includes(p.group)).map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {(tr ? p.tr : p.en)} — {p.w} × {p.h}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
+            <div className="field field--full">
+              <PickerButton
+                label={tr ? "Hazır ölçüler" : "Ready-made sizes"}
+                value={presetItems.find((it) => it.id === preset)?.name ?? ""}
+                placeholder={tr ? "Ne için kullanacaksınız? Seçin…" : "What is it for? Choose…"}
+                Icon={Ruler}
+                hint={
+                  tr
+                    ? "Örneğin Instagram, vize fotoğrafı ya da web sitesi. İstemezseniz aşağıya kendi ölçünüzü yazın."
+                    : "For example Instagram, a visa photo or a website. Or type your own size below."
+                }
+                onOpen={() => setPresetOpen(true)}
+              />
+              <PickerDialog
+                open={presetOpen}
+                onClose={() => setPresetOpen(false)}
+                groups={presetGroups}
+                items={presetItems}
+                value={preset}
+                onPick={applyPreset}
+                locale={tr ? "tr-TR" : "en-US"}
+                labels={{
+                  title: tr ? "Ne için kullanacaksınız?" : "What is it for?",
+                  subtitle: tr ? "Ölçü kendiliğinden yazılır; sonradan değiştirebilirsiniz." : "The size is filled in for you; you can change it afterwards.",
+                  searchPlaceholder: tr ? "Ara: Instagram, vize, YouTube…" : "Search: Instagram, visa, YouTube…",
+                  all: tr ? "Tümü" : "All",
+                  empty: tr ? "Eşleşen ölçü yok. Kendi ölçünüzü aşağıya yazabilirsiniz." : "No match. You can type your own size below.",
+                  close: tr ? "Kapat" : "Close",
+                }}
+              />
               <span className="field-hint">
                 {tr
-                  ? "Biyometrik ve vize fotoğrafı ölçüleriyle Instagram, Facebook, X, LinkedIn ve YouTube (Sosyal Medya) ölçüleri hazır gelir. Resmî başvurularda kurumun güncel şartını teyit edin; bu araç yalnızca ölçüyü ayarlar, arka planı değiştirmez."
-                  : "Biometric and visa photo sizes plus Instagram, Facebook, X, LinkedIn and YouTube (Social Media) sizes are built in. For official applications, confirm the current requirement with the institution — this tool only sets the size, it does not change the background."}{" "}
+                  ? "Resmî başvuruda kurumun güncel şartı esastır; bu araç yalnızca ölçüyü ayarlar, arka planı değiştirmez."
+                  : "For official applications the institution's current requirement governs; this tool only sets the size, it does not change the background."}{" "}
                 <a href={localizedPath("/tools/basvuru-fotografi", tr ? "tr" : "en")} className="font-semibold text-teal-300 hover:underline">
-                  {tr ? "Sınav, vize ve iş başvurusu için kuralı seçip KB sınırına sığdıran Başvuru Fotoğrafı aracını deneyin →" : "For exams, visas and job applications, try the Application Photo Maker, which applies the rule and fits the KB limit →"}
+                  {tr ? "Sınav, vize ve iş başvurusu için Başvuru Fotoğrafı aracını deneyin →" : "For exams, visas and job applications, try the Application Photo Maker →"}
                 </a>
               </span>
-            </label>
+            </div>
 
             <label className="field">
               <span>{tr ? "Genişlik (piksel)" : "Width (pixels)"}</span>
