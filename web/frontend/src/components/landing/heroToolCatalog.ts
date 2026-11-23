@@ -45,7 +45,7 @@ export type HeroItem =
   | { k: "page"; slug: string; Icon: LucideIcon; tr: string; en: string }
   | { k: "member"; slug: string; Icon: LucideIcon; tr: string; en: string };
 
-export type HeroCatId = "pages" | "edit" | "convert" | "docs" | "legal" | "shrink" | "extra";
+export type HeroCatId = "pages" | "edit" | "convert" | "docs" | "legal" | "photo" | "extra";
 
 export const HERO_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem[] }[] = [
   {
@@ -114,29 +114,38 @@ export const HERO_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem
     ],
   },
   {
-    id: "shrink",
-    tr: "Küçült",
-    en: "Shrink",
-    items: [
-      { k: "free", id: "gorsel-sikistir" },
-      { k: "page", slug: "gorsel-boyutlandir", Icon: Maximize2, tr: "Görsel Boyutlandır", en: "Resize Image" },
-      { k: "page", slug: "basvuru-fotografi", Icon: ScanFace, tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker" },
-      { k: "member", slug: "compress", Icon: Minimize2, tr: "PDF Sıkıştır", en: "Compress PDF" },
-      { k: "page", slug: "kimlik-karti-tek-sayfa", Icon: Scale, tr: "Kimlik Ön–Arka Tek Sayfa", en: "ID Front+Back on One Page" },
-    ],
-  },
-  {
     id: "extra",
     tr: "Diğer",
     en: "More",
     items: [
+      { k: "member", slug: "compress", Icon: Minimize2, tr: "PDF Sıkıştır", en: "Compress PDF" },
       { k: "page", slug: "tiff-to-pdf", Icon: FileType2, tr: "TIFF'ten PDF'e", en: "TIFF to PDF" },
       { k: "page", slug: "pdf-ust-alt-bilgi", Icon: Hash, tr: "Üst / Alt Bilgi Ekle", en: "Add Header / Footer" },
       { k: "page", slug: "pdf-sesli-oku", Icon: Scale, tr: "Sesli Okuma", en: "Read Aloud" },
       { k: "page", slug: "pdf-to-markdown", Icon: FileType2, tr: "PDF'ten Markdown'a", en: "PDF to Markdown" },
     ],
   },
+  // FOTOĞRAF — ana sayfadaki PDF / Fotoğraf / Video geçişinin "Fotoğraf" sekmesi.
+  // PDF sekmesinin kategori çubuğunda GÖRÜNMEZ (bkz. PDF_CATS); Fotoğraf sekmesi
+  // açılınca yalnızca bu liste gösterilir.
+  {
+    id: "photo",
+    tr: "Fotoğraf",
+    en: "Photo",
+    items: [
+      { k: "page", slug: "basvuru-fotografi", Icon: ScanFace, tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker" },
+      { k: "free", id: "gorsel-sikistir" },
+      { k: "page", slug: "gorsel-boyutlandir", Icon: Maximize2, tr: "Görsel Boyutlandır", en: "Resize Image" },
+      { k: "page", slug: "kimlik-karti-tek-sayfa", Icon: Scale, tr: "Kimlik Ön–Arka Tek Sayfa", en: "ID Front+Back on One Page" },
+    ],
+  },
 ];
+
+/** PDF sekmesinde görünen kategoriler (Fotoğraf kendi sekmesinde durur). */
+export const PDF_CATS = HERO_CATS.filter((c) => c.id !== "photo");
+
+/** Üst geçiş: PDF / Fotoğraf / Video. */
+export type HeroMedia = "pdf" | "photo" | "video";
 
 /** Bir aracın hangi sekmede durduğu (dışarıdan araç seçilince doğru sekme açılsın). */
 export function catOfFreeTool(id: FreeToolId): HeroCatId {

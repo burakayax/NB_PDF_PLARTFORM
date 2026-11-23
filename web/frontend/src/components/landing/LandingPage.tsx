@@ -126,7 +126,7 @@ const FREE_TOOLS: { id: FreeToolId; tr: string; en: string }[] = [
   { id: "organize-pdf", tr: "Sayfa Sırala", en: "Reorder Pages" },
 ];
 
-import { HERO_CATS, catOfFreeTool, firstRunnable, type HeroCatId } from "./heroToolCatalog";
+import { HERO_CATS, PDF_CATS, catOfFreeTool, firstRunnable, type HeroCatId, type HeroMedia } from "./heroToolCatalog";
 import { localizedPath } from "../../seo/enSlugs.mjs";
 import { LandingIcon } from "./LandingIcon";
 import { HeroBackground } from "./HeroBackground";
@@ -660,6 +660,23 @@ function Hero({
   const [pageTool, setPageTool] = useState<string | null>(null);
   /** Hero ızgarasında açık olan araç kategorisi (AI sekmesi ayrı: aiTool). */
   const [heroCat, setHeroCat] = useState<HeroCatId>("pages");
+  /** Üst geçiş: PDF / Fotoğraf / Video. Alan adı tek; yalnızca araç alanı değişir. */
+  const [heroMedia, setHeroMedia] = useState<HeroMedia>("pdf");
+  const chooseHeroMedia = (m: HeroMedia) => {
+    setHeroMedia(m);
+    setAiTool(null);
+    setEditorOn(false);
+    if (m === "photo") {
+      setHeroCat("photo");
+      setPageTool("basvuru-fotografi");
+    } else if (m === "pdf") {
+      setHeroCat("pages");
+      setPageTool(null);
+      setFreeTool("merge");
+    } else {
+      setPageTool(null);
+    }
+  };
   // Ödemeler kapalıyken AI araçları "Yakında" (fiyat kartlarıyla aynı sinyal). ANCAK
   // zaten AI'a yetkili kullanıcı (ADMIN / PRO / BUSINESS) — backend erişim veriyor —
   // gerçek araçları görür; ödemeleri açmaya gerek yok.
@@ -682,6 +699,7 @@ function Hero({
         setAiTool(null);
         setEditorOn(true);
         setPageTool(null);
+        setHeroMedia("pdf");
         setHeroCat("edit");
       } else if (isFreeToolId(toolId)) {
         // Cihazda çalışan araç → taranan PDF doğrudan aktarılır (initialFile).
@@ -690,6 +708,7 @@ function Hero({
         setEditorOn(false);
         setPageTool(null);
         setFreeTool(toolId as FreeToolId);
+        setHeroMedia("pdf");
         setHeroCat(catOfFreeTool(toolId as FreeToolId));
       } else {
         // Dönüştürme (sunucu + üyelik) → PDF'i IndexedDB'de KORU, üyelik akışına al.
@@ -809,13 +828,78 @@ function Hero({
               Eskiden 16 çip tek bir yığın hâlinde sarılıyor, araç alanı ayrı
               duruyordu; hepsi tek kartta toplandı. */}
           <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-3 shadow-[0_40px_90px_-40px_rgba(2,6,23,0.95)] backdrop-blur-xl sm:p-5">
+            {/* Üst geçiş: PDF / Fotoğraf / Video — alan adı tek, araç alanı değişir. */}
+            <div className="mb-3 flex justify-center px-1">
+              <div
+                role="tablist"
+                aria-label={tr ? "Araç türü" : "Tool type"}
+                className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/30 p-1"
+              >
+                {(
+                  [
+                    { id: "pdf", tr: "PDF", en: "PDF" },
+                    { id: "photo", tr: "Fotoğraf", en: "Photo" },
+                    { id: "video", tr: "Video", en: "Video" },
+                  ] as { id: HeroMedia; tr: string; en: string }[]
+                ).map((m) => {
+                  const on = heroMedia === m.id;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={on}
+                      onClick={() => chooseHeroMedia(m.id)}
+                      className={`rounded-full px-5 py-1.5 text-[14px] font-extrabold transition sm:px-7 ${
+                        on
+                          ? "bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-sm"
+                          : "text-slate-400 hover:text-slate-200"
+                      }`}
+                    >
+                      {tr ? m.tr : m.en}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {heroMedia === "video" && (
+              <div className="mx-1 mb-2 rounded-2xl border border-white/10 bg-black/20 px-6 py-12 text-center">
+                <p className="text-[18px] font-bold text-white">{tr ? "Video araçları yakında" : "Video tools are coming soon"}</p>
+                <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-slate-400">
+                  {tr
+                    ? "Şimdilik PDF ve fotoğraf araçlarını kullanabilirsiniz."
+                    : "For now, you can use the PDF and photo tools."}
+                </p>
+                <div className="mt-5 flex justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => chooseHeroMedia("pdf")}
+                    className="rounded-full border border-white/15 px-4 py-1.5 text-[13px] font-bold text-slate-200 transition hover:bg-white/10"
+                  >
+                    {tr ? "PDF araçları" : "PDF tools"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => chooseHeroMedia("photo")}
+                    className="rounded-full border border-white/15 px-4 py-1.5 text-[13px] font-bold text-slate-200 transition hover:bg-white/10"
+                  >
+                    {tr ? "Fotoğraf araçları" : "Photo tools"}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className={heroMedia === "video" ? "hidden" : undefined}>
             {/* Üst şerit: grup seçimi + (mobil) kamerayla tara */}
             <div className="relative flex flex-wrap items-center justify-center gap-x-3 gap-y-2 px-1 pb-3">
               {/* Kategori sekmeleri — 20 araç tek ızgarada altı satır kaplıyordu.
                   Her sekme geniş ekranda tek satır; dosya bırakma alanı ekranda
-                  kalır. Son sekme yapay zekâ araçlarıdır. */}
+                  kalır. Son sekme yapay zekâ araçlarıdır. Fotoğraf sekmesinde
+                  alt kategori yoktur (tek liste). */}
+              {heroMedia === "pdf" && (
               <div className="inline-flex flex-wrap items-center gap-0.5 rounded-2xl border border-white/10 bg-black/25 p-1">
-                {HERO_CATS.map((c) => {
+                {PDF_CATS.map((c) => {
                   const active = !aiTool && heroCat === c.id;
                   return (
                     <button
@@ -854,8 +938,9 @@ function Hero({
                   {tr ? "Yapay zekâ" : "AI"}
                 </button>
               </div>
+              )}
 
-              {isMobileOrTablet ? (
+              {isMobileOrTablet && heroMedia === "pdf" ? (
                 <button
                   type="button"
                   onClick={() => setScannerOpen(true)}
@@ -1293,6 +1378,7 @@ function Hero({
                 çalışma alanının ALTINDA kaldığı için ekranda görünmüyordu.
                 Kilitli kutular artık araç ızgarasının İÇİNDE, araçların yanında
                 duruyor — kullanıcı onları araçları tararken görüyor. */}
+            </div>
           </div>
 
           {/* Güven şeridi — emoji yerine ikon; iddia araç türüne göre dürüst. */}
