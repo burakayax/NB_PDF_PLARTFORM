@@ -812,11 +812,30 @@ function MediaSwitch({
     { id: "photo", path: "/fotograf", tr: "Fotoğraf", en: "Photo" },
     { id: "video", path: "/video", tr: "Video", en: "Video" },
   ];
+  const idx = Math.max(0, items.findIndex((m) => m.id === active));
   return (
     <nav
       aria-label={tr ? "Araç türü" : "Tool type"}
-      className="relative mx-auto mb-2 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/40 p-1.5 shadow-[0_10px_40px_-12px_rgba(59,130,246,0.55)]"
+      className="relative mx-auto mb-2 grid w-[min(92vw,26rem)] grid-cols-3 rounded-full border border-white/15 bg-black/40 p-1.5 shadow-[0_10px_40px_-12px_rgba(59,130,246,0.55)]"
     >
+      {/* Açma/kapama düğmesi gibi: tek bir kaydırıcı, seçime göre sağa-sola kayar. */}
+      <motion.span
+        aria-hidden="true"
+        className="absolute bottom-1.5 left-1.5 top-1.5 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500"
+        style={{ width: "calc((100% - 0.75rem) / 3)" }}
+        animate={{
+          x: `${idx * 100}%`,
+          boxShadow: [
+            "0 0 0 0 rgba(99,102,241,0.5), 0 0 16px 2px rgba(99,102,241,0.35)",
+            "0 0 0 8px rgba(99,102,241,0), 0 0 26px 5px rgba(99,102,241,0.55)",
+            "0 0 0 0 rgba(99,102,241,0.5), 0 0 16px 2px rgba(99,102,241,0.35)",
+          ],
+        }}
+        transition={{
+          x: { type: "spring", stiffness: 260, damping: 26 },
+          boxShadow: { duration: 2.4, repeat: Infinity, ease: "easeInOut" },
+        }}
+      />
       {items.map((m) => {
         const on = active === m.id;
         return (
@@ -825,25 +844,10 @@ function MediaSwitch({
             href={localizedPath(m.path, language)}
             aria-current={on ? "page" : undefined}
             onClick={(e) => goMedia(e, m.id, onMediaChange)}
-            className={`relative z-10 rounded-full px-6 py-2.5 text-[16px] font-extrabold transition-colors duration-300 sm:px-9 sm:text-[17px] ${
+            className={`relative z-10 rounded-full py-2.5 text-center text-[16px] font-extrabold transition-colors duration-300 sm:text-[17px] ${
               on ? "text-white" : "text-slate-400 hover:text-slate-100"
             }`}
           >
-            {on && (
-              <motion.span
-                layoutId="media-switch-pill"
-                aria-hidden="true"
-                className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500"
-                transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                animate={{
-                  boxShadow: [
-                    "0 0 0 0 rgba(99,102,241,0.55), 0 0 18px 2px rgba(99,102,241,0.35)",
-                    "0 0 0 9px rgba(99,102,241,0), 0 0 30px 6px rgba(99,102,241,0.6)",
-                    "0 0 0 0 rgba(99,102,241,0.55), 0 0 18px 2px rgba(99,102,241,0.35)",
-                  ],
-                }}
-              />
-            )}
             {tr ? m.tr : m.en}
           </a>
         );
