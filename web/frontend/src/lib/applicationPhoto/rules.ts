@@ -56,7 +56,8 @@ export const mmToPx = (mm: number): number => Math.round((mm / 25.4) * DPI);
 export const RULES: AppPhotoRule[] = [
   // ── Vize ve pasaport (resmî, rakamlı) ───────────────────────────────────
   {
-    id: "us-visa", group: "visa", trust: "official", aspect: 1,
+    // Değerler resmî sayfanın arama özetinden alındı; sayfa doğrudan okunamadı → "official" DEĞİL.
+    id: "us-visa", group: "visa", trust: "standard", aspect: 1,
     px: { w: 600, h: 600 }, pxMin: { w: 600, h: 600 }, pxMax: { w: 1200, h: 1200 },
     kb: { max: 240 }, format: "jpeg", bg: "any", mustBeSquare: true, headGuide: [0.5, 0.69],
     tr: {
@@ -65,6 +66,7 @@ export const RULES: AppPhotoRule[] = [
       tips: [
         "Resmî sayfa kare görüntü ister: 600×600 ile 1200×1200 piksel arası; biz tam 600×600 üretiriz.",
         "Dosya JPEG olmalı ve 240 KB'ı aşmamalı; gerekirse sıkıştırırız.",
+        "Bu değerleri resmî sayfayı doğrudan okuyarak teyit edemedik; başvurmadan önce resmî sayfadan kontrol edin.",
         "Zemin, poz ve gözlük kuralları için resmî sayfayı mutlaka okuyun.",
       ],
     },
@@ -74,6 +76,7 @@ export const RULES: AppPhotoRule[] = [
       tips: [
         "The official page asks for a square image between 600×600 and 1200×1200 pixels; we output exactly 600×600.",
         "The file must be JPEG and no larger than 240 KB; we compress as needed.",
+        "We could not confirm these values by reading the official page directly; check the official page before you apply.",
         "Read the official page for background, pose and glasses rules.",
       ],
     },
@@ -127,7 +130,8 @@ export const RULES: AppPhotoRule[] = [
     source: { url: "https://indianvisaonline.gov.in/evisa/tvoa.html", label: "Indian e-Visa — photograph requirements", checked: CHECKED },
   },
   {
-    id: "ca-pr-card", group: "visa", trust: "official", aspect: 5 / 7,
+    // Değerler resmî sayfanın arama özetinden alındı; sayfa doğrudan okunamadı → "official" DEĞİL.
+    id: "ca-pr-card", group: "visa", trust: "standard", aspect: 5 / 7,
     px: { w: 1000, h: 1400 }, pxMin: { w: 715, h: 1000 }, pxMax: { w: 2000, h: 2800 },
     kb: { max: 4000 }, format: "jpeg", bg: "any", headGuide: [0.45, 0.6],
     tr: {
@@ -136,6 +140,7 @@ export const RULES: AppPhotoRule[] = [
       tips: [
         "IRCC sayfası çevrimiçi fotoğraf için 715×1000 ile 2000×2800 piksel arasını ve en çok 4 MB'ı belirtir.",
         "Bu ön ayar yalnızca daimi oturum kartı başvurusu içindir; Kanada'nın diğer başvurularının kuralları farklıdır.",
+        "Bu değerleri resmî sayfayı doğrudan okuyarak teyit edemedik; başvurmadan önce resmî sayfadan kontrol edin.",
         "Poz, zemin ve ifade kuralları için resmî sayfaya bakın.",
       ],
     },
@@ -145,6 +150,7 @@ export const RULES: AppPhotoRule[] = [
       tips: [
         "IRCC specifies 715×1000 to 2000×2800 pixels and 4 MB or less for the online photo.",
         "This preset is for the permanent resident card only; other Canadian applications use different rules.",
+        "We could not confirm these values by reading the official page directly; check the official page before you apply.",
         "See the official page for pose, background and expression rules.",
       ],
     },
