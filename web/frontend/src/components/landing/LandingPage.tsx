@@ -2611,21 +2611,15 @@ function Footer({
         label: tr ? t.tr.name : t.en.name,
         href: yol(`/tools/${t.id === "merge" ? "merge-pdf" : t.id === "split" ? "split-pdf" : t.id}`),
       }));
-  // Sütun başlığı bulunulan sayfaya uyar: fotoğraf sayfasında PDF araçları "Popüler araçlar"
-  // altında DEĞİL, kendi "PDF araçları" başlığı altında durur (bağlantılar SEO için kalır).
-  const toolCols: { heading: string; links: FooterLink[]; lead?: { heading: string; links: FooterLink[] } }[] =
+  // Footer yalnızca BULUNULAN sayfanın araçlarını gösterir (Patron kararı): PDF sayfasında PDF,
+  // Fotoğraf sayfasında fotoğraf araçları; Video'da henüz araç olmadığı için sütun yoktur.
+  const toolCols: { heading: string; links: FooterLink[] }[] =
     media === "pdf"
       ? [{ heading: tr ? "Popüler araçlar" : "Popular tools", links: toLinks(pdfIds) }]
       : media === "photo"
-        ? [
-            {
-              heading: tr ? "Araçlar" : "Tools",
-              lead: { heading: tr ? "Fotoğraf" : "Photo", links: toLinks(photoIds) },
-              links: toLinks(pdfIds),
-            },
-          ]
-        : [{ heading: tr ? "PDF araçları" : "PDF tools", links: toLinks(pdfIds) }];
-  const cols: { heading: string; links: FooterLink[]; lead?: { heading: string; links: FooterLink[] } }[] = [
+        ? [{ heading: tr ? "Fotoğraf araçları" : "Photo tools", links: toLinks(photoIds) }]
+        : [];
+  const cols: { heading: string; links: FooterLink[] }[] = [
     {
       heading: tr ? "Ürün" : "Product",
       links: [
@@ -2740,21 +2734,6 @@ function Footer({
                 <div key={col.heading} className={`min-w-[7rem] ${wide ? "order-last col-span-2 sm:col-span-3 xl:order-none xl:col-span-1" : ""}`}>
                   <p className="mb-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-gray-400">{col.heading}</p>
                   {/* Uzun liste iki şeride bölünür (ince çizgiyle ayrılır): footer kısalır, bağlantılar aynen kalır. */}
-                  {col.lead && (
-                    <div className="mb-4">
-                      <p className="mb-2 text-[12px] font-semibold text-slate-300">{col.lead.heading}</p>
-                      <ul className="columns-2 [column-gap:2rem] [column-rule:1px_solid_rgba(148,163,184,0.22)] sm:columns-3 xl:columns-2">
-                        {col.lead.links.map((link) => (
-                          <li key={link.label} className="mb-2.5 break-inside-avoid">
-                            <a href={link.href} className="text-[13.5px] text-gray-400 transition-colors hover:text-white xl:whitespace-nowrap">
-                              {link.label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                      <p className="mb-2 mt-3 border-t border-slate-400/20 pt-3 text-[12px] font-semibold text-slate-300">PDF</p>
-                    </div>
-                  )}
                   {renderList(col.links)}
                 </div>
               );
