@@ -2565,6 +2565,7 @@ function Footer({
   onUseWebApp,
   onOpenAbout,
   onContactClick,
+  media = "pdf",
 }: {
   language: Language;
   onOpenTerms: () => void;
@@ -2573,6 +2574,7 @@ function Footer({
   onUseWebApp: () => void;
   onOpenAbout: () => void;
   onContactClick: () => void;
+  media?: HeroMedia;
 }) {
   const tr = language === "tr";
   const copy = landingTranslations[language];
@@ -2583,10 +2585,17 @@ function Footer({
   // Her öğe gerçek bir <a href>: arama motorları bağlantıyı görür. Tıklamada
   // sayfa yenilemeden uygulama içi yönlendirme (action) çalışır.
   type FooterLink = { label: string; href: string; action?: () => void };
-  const populerAraclar = [
-    "merge", "split", "compress", "pdf-to-word", "word-to-pdf", "pdf-to-image",
-    "image-to-pdf", "pdf-duzenle", "pdf-imzala", "taranmis-pdf-ocr", "pdf-ozetle", "unlock-pdf",
-  ]
+  const populerIds =
+    media === "photo"
+      ? ["basvuru-fotografi", "gorsel-sikistir", "gorsel-boyutlandir", "kimlik-karti-tek-sayfa", "cv-olustur"]
+      : [
+          "merge", "split", "compress", "pdf-to-word", "word-to-pdf", "pdf-to-image",
+          "image-to-pdf", "pdf-duzenle", "pdf-imzala", "taranmis-pdf-ocr", "pdf-ozetle", "unlock-pdf",
+        ];
+  const populerAraclar: FooterLink[] = (media === "video"
+    ? []
+    : populerIds
+  )
     .map((id) => TOOLS.find((t) => t.id === id))
     .filter((t): t is (typeof TOOLS)[number] => Boolean(t))
     .map((t) => ({
@@ -2605,7 +2614,14 @@ function Footer({
     },
     {
       heading: tr ? "Popüler araçlar" : "Popular tools",
-      links: populerAraclar,
+      // Video sayfasında henüz araç yok: PDF ve Fotoğraf sayfalarına yönlendirir.
+      links:
+        media === "video"
+          ? [
+              { label: tr ? "PDF araçları" : "PDF tools", href: yol("/") },
+              { label: tr ? "Fotoğraf araçları" : "Photo tools", href: yol("/fotograf") },
+            ]
+          : populerAraclar,
     },
     {
       heading: tr ? "Şirket" : "Company",
@@ -2902,6 +2918,7 @@ export function LandingPage({
         onUseWebApp={onUseWebApp}
         onOpenAbout={onOpenAbout}
         onContactClick={onContactClick}
+        media={media}
       />
     </div>
     </MotionConfig>
