@@ -3511,6 +3511,13 @@ function App() {
       if (typeof window === "undefined") {
         return;
       }
+      // PDF / Fotoğraf / Video ana sayfaları arasında geri-ileri tuşu.
+      const mediaPath = stripLangPrefix(window.location.pathname.replace(/\/+$/, "")) || "/";
+      if (mediaPath === "/" || mediaPath === "/fotograf" || mediaPath === "/video") {
+        const target: AppView = mediaPath === "/fotograf" ? "photo-home" : mediaPath === "/video" ? "video-home" : "landing";
+        setView((v) => (v === "landing" || v === "photo-home" || v === "video-home" ? target : v));
+        if (mediaPath !== "/") return;
+      }
       // Panel araçları (editör/imza/yorum/kırp/AI) FeatureKey değil → önce onları dene.
       if (isAuthenticated && syncPanelFromSeoToolPath()) {
         return;
@@ -6502,6 +6509,13 @@ function App() {
           <Suspense fallback={<PageSkeleton />}>
             <LandingPage
             media={view === "photo-home" ? "photo" : view === "video-home" ? "video" : "pdf"}
+            onMediaChange={(m) => {
+              // Sayfa yenilemeden geçiş: adres çubuğu güncellenir, geri tuşu çalışır.
+              const bare = m === "photo" ? "/fotograf" : m === "video" ? "/video" : "/";
+              window.history.pushState({}, "", withLangPrefix(bare, language));
+              setView(m === "photo" ? "photo-home" : m === "video" ? "video-home" : "landing");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
             language={language}
             onLanguageChange={handleLanguageChange}
             onUseWebApp={openWorkspace}

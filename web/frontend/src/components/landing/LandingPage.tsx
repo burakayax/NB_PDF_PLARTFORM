@@ -245,6 +245,8 @@ function LandingInstallButton({ tr }: { tr: boolean }) {
 type LandingPageProps = {
   /** Hangi ana sayfa: "pdf" (/), "photo" (/fotograf), "video" (/video). Varsayılan: pdf. */
   media?: HeroMedia;
+  /** Sayfa türü değiştirici (PDF/Fotoğraf/Video): sayfa yenilemeden geçiş. */
+  onMediaChange?: (m: HeroMedia) => void;
   language: Language;
   onLanguageChange: (language: Language) => void;
   onUseWebApp: () => void;
@@ -618,11 +620,12 @@ function Navbar({
 const MEMBER_PAGE_SLUGS = new Set<string>(["aranabilir-pdf", "cv-olustur"]);
 
 /** PDF ana sayfasında: fotoğraf ve video araçlarına açılan iki kart. */
-function MediaHubStrip({ language }: { language: Language }) {
+function MediaHubStrip({ language, onMediaChange }: { language: Language; onMediaChange?: (m: HeroMedia) => void }) {
   const tr = language === "tr";
   const cards = [
     {
       href: localizedPath("/fotograf", language),
+      id: "photo" as HeroMedia,
       Icon: ScanFace,
       title: tr ? "Fotoğraf araçları" : "Photo tools",
       text: tr
@@ -633,6 +636,7 @@ function MediaHubStrip({ language }: { language: Language }) {
     },
     {
       href: localizedPath("/video", language),
+      id: "video" as HeroMedia,
       Icon: Video,
       title: tr ? "Video araçları" : "Video tools",
       text: tr ? "Video araçlarını hazırlıyoruz." : "We are preparing video tools.",
@@ -651,6 +655,7 @@ function MediaHubStrip({ language }: { language: Language }) {
             <a
               key={c.href}
               href={c.href}
+              onClick={(e) => goMedia(e, c.id, onMediaChange)}
               className="group relative flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-left transition hover:border-cyan-400/40 hover:bg-white/[0.07]"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500/30 to-indigo-500/20 text-sky-200 ring-1 ring-white/10">
@@ -783,8 +788,24 @@ function PhotoSections({ language }: { language: Language }) {
   );
 }
 
-/** PDF / Fotoğraf / Video — üç ayrı ana sayfa arasında geçiş. Düz bağlantı: geri tuşu ve paylaşım çalışır. */
-function MediaSwitch({ language, active }: { language: Language; active: HeroMedia }) {
+/** Değiştirici tıklaması: Ctrl/Cmd/orta tık yeni sekmede açılır; düz tık sayfa yenilemeden geçer. */
+function goMedia(e: React.MouseEvent, m: HeroMedia, onMediaChange?: (m: HeroMedia) => void) {
+  if (!onMediaChange || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  e.preventDefault();
+  onMediaChange(m);
+}
+
+/** PDF / Fotoğraf / Video — üç ana sayfa arasında geçiş. Seçili hap yeni düğmeye kayar, hafifçe parlar.
+ *  Bağlantılar gerçek adres taşır (paylaşım, yeni sekme, arama motoru); düz tıkta sayfa yenilenmez. */
+function MediaSwitch({
+  language,
+  active,
+  onMediaChange,
+}: {
+  language: Language;
+  active: HeroMedia;
+  onMediaChange?: (m: HeroMedia) => void;
+}) {
   const tr = language === "tr";
   const items: { id: HeroMedia; path: string; tr: string; en: string }[] = [
     { id: "pdf", path: "/", tr: "PDF", en: "PDF" },
@@ -794,7 +815,7 @@ function MediaSwitch({ language, active }: { language: Language; active: HeroMed
   return (
     <nav
       aria-label={tr ? "Araç türü" : "Tool type"}
-      className="mx-auto mb-2 inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/30 p-1"
+      className="relative mx-auto mb-2 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/40 p-1.5 shadow-[0_10px_40px_-12px_rgba(59,130,246,0.55)]"
     >
       {items.map((m) => {
         const on = active === m.id;
@@ -803,12 +824,26 @@ function MediaSwitch({ language, active }: { language: Language; active: HeroMed
             key={m.id}
             href={localizedPath(m.path, language)}
             aria-current={on ? "page" : undefined}
-            className={`rounded-full px-5 py-1.5 text-[14px] font-extrabold transition sm:px-7 ${
-              on
-                ? "bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-sm"
-                : "text-slate-400 hover:text-slate-200"
+            onClick={(e) => goMedia(e, m.id, onMediaChange)}
+            className={`relative z-10 rounded-full px-6 py-2.5 text-[16px] font-extrabold transition-colors duration-300 sm:px-9 sm:text-[17px] ${
+              on ? "text-white" : "text-slate-400 hover:text-slate-100"
             }`}
           >
+            {on && (
+              <motion.span
+                layoutId="media-switch-pill"
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500"
+                transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                animate={{
+                  boxShadow: [
+                    "0 0 0 0 rgba(99,102,241,0.55), 0 0 18px 2px rgba(99,102,241,0.35)",
+                    "0 0 0 9px rgba(99,102,241,0), 0 0 30px 6px rgba(99,102,241,0.6)",
+                    "0 0 0 0 rgba(99,102,241,0.55), 0 0 18px 2px rgba(99,102,241,0.35)",
+                  ],
+                }}
+              />
+            )}
             {tr ? m.tr : m.en}
           </a>
         );
@@ -828,10 +863,12 @@ function Hero({
   onScannerLogin,
   aiAllowed,
   media,
+  onMediaChange,
   onContactClick,
 }: {
   language: Language;
   media: HeroMedia;
+  onMediaChange?: (m: HeroMedia) => void;
   onContactClick?: () => void;
   onUseWebApp: () => void;
   onOpenTool: (id: FeatureKey) => void;
@@ -874,6 +911,17 @@ function Hero({
   const [heroCat, setHeroCat] = useState<HeroCatId>(media === "photo" ? "photo" : "pages");
   /** Hangi ana sayfa: PDF (/), Fotoğraf (/fotograf), Video (/video). Her biri ayrı sayfa. */
   const heroMedia = media;
+  // Sayfa türü (PDF/Fotoğraf/Video) değişince araç seçimi o sayfanın başına döner.
+  // Efekt yerine render sırasında sıfırlanır: eski seçimle yeni sayfa bir an bile görünmez.
+  const [shownMedia, setShownMedia] = useState<HeroMedia>(media);
+  if (shownMedia !== media) {
+    setShownMedia(media);
+    setAiTool(null);
+    setEditorOn(false);
+    setHeroCat(media === "photo" ? "photo" : "pages");
+    setPageTool(media === "photo" ? "basvuru-fotografi" : null);
+    setFreeTool("merge");
+  }
   // Ödemeler kapalıyken AI araçları "Yakında" (fiyat kartlarıyla aynı sinyal). ANCAK
   // zaten AI'a yetkili kullanıcı (ADMIN / PRO / BUSINESS) — backend erişim veriyor —
   // gerçek araçları görür; ödemeleri açmaya gerek yok.
@@ -952,9 +1000,10 @@ function Hero({
 
         {/* Sayfa türü geçişi: PDF / Fotoğraf / Video — her biri ayrı ana sayfa */}
         <div className="flex justify-center">
-          <MediaSwitch language={language} active={heroMedia} />
+          <MediaSwitch language={language} active={heroMedia} onMediaChange={onMediaChange} />
         </div>
 
+        <div key={heroMedia}>
         {/* H1 */}
         {heroMedia !== "pdf" ? (
         <motion.h1
@@ -1097,12 +1146,14 @@ function Hero({
                 <div className="mt-5 flex flex-wrap justify-center gap-2">
                   <a
                     href={localizedPath("/", language)}
+                    onClick={(e) => goMedia(e, "pdf", onMediaChange)}
                     className="rounded-full border border-white/15 px-4 py-1.5 text-[13px] font-bold text-slate-200 transition hover:bg-white/10"
                   >
                     {tr ? "PDF araçları" : "PDF tools"}
                   </a>
                   <a
                     href={localizedPath("/fotograf", language)}
+                    onClick={(e) => goMedia(e, "photo", onMediaChange)}
                     className="rounded-full border border-white/15 px-4 py-1.5 text-[13px] font-bold text-slate-200 transition hover:bg-white/10"
                   >
                     {tr ? "Fotoğraf araçları" : "Photo tools"}
@@ -1653,6 +1704,8 @@ function Hero({
             altındaki ikonlu şerit aynı şeyleri zaten söylüyordu ve buradaki metin
             koşulsuz "dosyan cihazından çıkmaz" diyerek yapay zekâ/PDF Düzenle
             araçları için yanlış bir söz veriyordu. */}
+
+        </div>
 
         {/* Audience pills */}
         <motion.div
@@ -2683,6 +2736,7 @@ function Footer({
 
 export function LandingPage({
   media = "pdf",
+  onMediaChange,
   language,
   onLanguageChange,
   onUseWebApp,
@@ -2777,6 +2831,7 @@ export function LandingPage({
         <Hero
           language={language}
           media={media}
+          onMediaChange={onMediaChange}
           onContactClick={onContactClick}
           onUseWebApp={onUseWebApp}
           onOpenTool={onOpenTool}
@@ -2789,6 +2844,12 @@ export function LandingPage({
           aiAllowed={aiAllowed}
           windowsDownloadUrl={windowsDownloadUrl}
         />
+        <motion.div
+          key={media}
+          initial={{ opacity: 0, y: 36 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        >
         {media === "photo" ? (
           <PhotoSections language={language} />
         ) : media === "video" ? null : (
@@ -2802,7 +2863,7 @@ export function LandingPage({
           isAuthenticated={isAuthenticated}
           onRegister={onRegister}
         />
-        <MediaHubStrip language={language} />
+        <MediaHubStrip language={language} onMediaChange={onMediaChange} />
         <StatsBar language={language} />
         <ProductGallery language={language} onUseWebApp={onUseWebApp} />
         <Features language={language} />
@@ -2819,6 +2880,7 @@ export function LandingPage({
         <Faq language={language} />
           </>
         )}
+        </motion.div>
         <FinalCta
           language={language}
           onUseWebApp={onUseWebApp}
