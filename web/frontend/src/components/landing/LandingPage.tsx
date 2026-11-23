@@ -2603,14 +2603,29 @@ function Footer({
     "image-to-pdf", "pdf-duzenle", "pdf-imzala", "taranmis-pdf-ocr", "pdf-ozetle", "unlock-pdf",
   ];
   const photoIds = ["basvuru-fotografi", "gorsel-sikistir", "gorsel-boyutlandir", "kimlik-karti-tek-sayfa", "cv-olustur"];
-  const populerAraclar: FooterLink[] = (media === "photo" ? [...photoIds, ...pdfIds] : pdfIds)
-    .map((id) => TOOLS.find((t) => t.id === id))
-    .filter((t): t is (typeof TOOLS)[number] => Boolean(t))
-    .map((t) => ({
-      label: tr ? t.tr.name : t.en.name,
-      href: yol(`/tools/${t.id === "merge" ? "merge-pdf" : t.id === "split" ? "split-pdf" : t.id}`),
-    }));
-  const cols: { heading: string; links: FooterLink[] }[] = [
+  const toLinks = (ids: string[]): FooterLink[] =>
+    ids
+      .map((id) => TOOLS.find((t) => t.id === id))
+      .filter((t): t is (typeof TOOLS)[number] => Boolean(t))
+      .map((t) => ({
+        label: tr ? t.tr.name : t.en.name,
+        href: yol(`/tools/${t.id === "merge" ? "merge-pdf" : t.id === "split" ? "split-pdf" : t.id}`),
+      }));
+  // Sütun başlığı bulunulan sayfaya uyar: fotoğraf sayfasında PDF araçları "Popüler araçlar"
+  // altında DEĞİL, kendi "PDF araçları" başlığı altında durur (bağlantılar SEO için kalır).
+  const toolCols: { heading: string; links: FooterLink[]; lead?: { heading: string; links: FooterLink[] } }[] =
+    media === "pdf"
+      ? [{ heading: tr ? "Popüler araçlar" : "Popular tools", links: toLinks(pdfIds) }]
+      : media === "photo"
+        ? [
+            {
+              heading: tr ? "Araçlar" : "Tools",
+              lead: { heading: tr ? "Fotoğraf" : "Photo", links: toLinks(photoIds) },
+              links: toLinks(pdfIds),
+            },
+          ]
+        : [{ heading: tr ? "PDF araçları" : "PDF tools", links: toLinks(pdfIds) }];
+  const cols: { heading: string; links: FooterLink[]; lead?: { heading: string; links: FooterLink[] } }[] = [
     {
       heading: tr ? "Ürün" : "Product",
       links: [
@@ -2620,10 +2635,7 @@ function Footer({
         { label: tr ? "Geliştirici API" : "Developer API", href: yol("/pdf-api") },
       ],
     },
-    {
-      heading: tr ? "Popüler araçlar" : "Popular tools",
-      links: populerAraclar,
-    },
+    ...toolCols,
     {
       heading: tr ? "Şirket" : "Company",
       links: [
@@ -2653,9 +2665,9 @@ function Footer({
     <footer className="relative border-t border-white/[0.06] bg-black/30 backdrop-blur-sm">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
       <div className="mx-auto max-w-6xl px-6 py-12 sm:px-8 sm:py-14">
-        <div className="flex flex-col gap-10 md:flex-row md:justify-between md:gap-12">
+        <div className="flex flex-col gap-10 xl:flex-row xl:justify-between xl:gap-10">
           {/* Brand */}
-          <div className="max-w-sm">
+          <div className="max-w-sm xl:max-w-[17rem] xl:shrink-0">
             <button
               onClick={onUseWebApp}
               aria-label={copy.navbar.productLabel}
@@ -2699,16 +2711,13 @@ function Footer({
           </div>
 
           {/* Link columns */}
-          <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 md:flex md:gap-x-10 lg:gap-x-14">
-            {cols.map((col) => (
-              <div key={col.heading} className={`min-w-[7rem] ${col.links.length > 8 ? "col-span-2 sm:col-span-3 md:col-span-1" : ""}`}>
-                <p className="mb-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-gray-400">
-                  {col.heading}
-                </p>
-                {/* Uzun liste (popüler araçlar) iki şeride bölünür: footer kısalır, bağlantılar aynen kalır. */}
-                <ul className={col.links.length > 8 ? "grid grid-cols-2 gap-x-6 gap-y-2.5" : "space-y-2.5"}>
-                  {col.links.map((link) => (
-                    <li key={link.label}>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 xl:flex xl:gap-x-8">
+            {cols.map((col) => {
+              const wide = col.links.length > 8;
+              const renderList = (links: FooterLink[]) => (
+                <ul className={links.length > 4 && wide ? "columns-2 [column-gap:2rem] [column-rule:1px_solid_rgba(148,163,184,0.22)] sm:columns-3 xl:columns-2" : "space-y-2.5"}>
+                  {links.map((link) => (
+                    <li key={link.label} className={links.length > 4 && wide ? "mb-2.5 break-inside-avoid" : undefined}>
                       <a
                         href={link.href}
                         onClick={
@@ -2719,15 +2728,37 @@ function Footer({
                               }
                             : undefined
                         }
-                        className="whitespace-nowrap text-[13.5px] text-gray-400 transition-colors hover:text-white"
+                        className="text-[13.5px] text-gray-400 transition-colors hover:text-white xl:whitespace-nowrap"
                       >
                         {link.label}
                       </a>
                     </li>
                   ))}
                 </ul>
-              </div>
-            ))}
+              );
+              return (
+                <div key={col.heading} className={`min-w-[7rem] ${wide ? "order-last col-span-2 sm:col-span-3 xl:order-none xl:col-span-1" : ""}`}>
+                  <p className="mb-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-gray-400">{col.heading}</p>
+                  {/* Uzun liste iki şeride bölünür (ince çizgiyle ayrılır): footer kısalır, bağlantılar aynen kalır. */}
+                  {col.lead && (
+                    <div className="mb-4">
+                      <p className="mb-2 text-[12px] font-semibold text-slate-300">{col.lead.heading}</p>
+                      <ul className="columns-2 [column-gap:2rem] [column-rule:1px_solid_rgba(148,163,184,0.22)] sm:columns-3 xl:columns-2">
+                        {col.lead.links.map((link) => (
+                          <li key={link.label} className="mb-2.5 break-inside-avoid">
+                            <a href={link.href} className="text-[13.5px] text-gray-400 transition-colors hover:text-white xl:whitespace-nowrap">
+                              {link.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mb-2 mt-3 border-t border-slate-400/20 pt-3 text-[12px] font-semibold text-slate-300">PDF</p>
+                    </div>
+                  )}
+                  {renderList(col.links)}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
