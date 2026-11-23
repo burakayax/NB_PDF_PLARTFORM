@@ -50,6 +50,10 @@ export function getTrackedViewName(view: AppView) {
   switch (view) {
     case "landing":
       return "landing";
+    case "photo-home":
+      return "photo-home";
+    case "video-home":
+      return "video-home";
     case "login":
       return "auth-login";
     case "register":
@@ -85,6 +89,10 @@ export function getTrackedPath(view: AppView) {
   switch (view) {
     case "landing":
       return "/";
+    case "photo-home":
+      return "/fotograf";
+    case "video-home":
+      return "/video";
     case "login":
       return "/login";
     case "register":
@@ -207,6 +215,10 @@ export function getInitialViewFromLocation(): AppView {
       return "forgot_password";
     case "/about":
       return "about";
+    case "/fotograf":
+      return "photo-home";
+    case "/video":
+      return "video-home";
     case "/terms":
       return "terms";
     case "/privacy":
@@ -264,7 +276,7 @@ export function getInitialViewFromLocation(): AppView {
  * `/tools/<slug>` (kendi 404 kontrolü var) her zaman geçerli sayılır.
  */
 const KNOWN_EXACT_PATHS: ReadonlySet<string> = new Set([
-  "/", "/login", "/register", "/forgot-password", "/about", "/terms", "/privacy", "/kvkk",
+  "/", "/fotograf", "/video", "/login", "/register", "/forgot-password", "/about", "/terms", "/privacy", "/kvkk",
   "/workspace", "/nbadmin", "/admin", "/team-invite", "/pricing", "/contact", "/pdf-api",
   "/blog", "/taramalarim", "/login-success", "/login-error", "/google-signup", "/index.html",
   "/reset-password", "/verify-email",

@@ -51,6 +51,12 @@ import {
   type LucideIcon,
   Gavel,
   UserRound,
+  ScanFace,
+  Video,
+  Minimize2,
+  Maximize2,
+  Scale,
+  FileUser,
 } from "lucide-react";
 
 /** Ana sayfada yerinde (login'siz) çalışabilen ücretsiz araçlar. */
@@ -237,6 +243,8 @@ function LandingInstallButton({ tr }: { tr: boolean }) {
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 type LandingPageProps = {
+  /** Hangi ana sayfa: "pdf" (/), "photo" (/fotograf), "video" (/video). Varsayılan: pdf. */
+  media?: HeroMedia;
   language: Language;
   onLanguageChange: (language: Language) => void;
   onUseWebApp: () => void;
@@ -609,6 +617,206 @@ function Navbar({
 /** Üye kutuları arasında FeatureKey OLMAYAN, kendi /tools/<slug> sayfasında açılanlar. */
 const MEMBER_PAGE_SLUGS = new Set<string>(["aranabilir-pdf", "cv-olustur"]);
 
+/** PDF ana sayfasında: fotoğraf ve video araçlarına açılan iki kart. */
+function MediaHubStrip({ language }: { language: Language }) {
+  const tr = language === "tr";
+  const cards = [
+    {
+      href: localizedPath("/fotograf", language),
+      Icon: ScanFace,
+      title: tr ? "Fotoğraf araçları" : "Photo tools",
+      text: tr
+        ? "Başvuru fotoğrafını kurala göre kırpın, boyutlandırın, KB sınırına sığdırın. Görsel sıkıştırın, sosyal medya ölçüsüne getirin."
+        : "Crop and size application photos to the rules and fit the file limit. Compress images and resize for social media.",
+      cta: tr ? "Fotoğraf sayfasına git" : "Go to photo tools",
+      soon: false,
+    },
+    {
+      href: localizedPath("/video", language),
+      Icon: Video,
+      title: tr ? "Video araçları" : "Video tools",
+      text: tr ? "Video araçlarını hazırlıyoruz." : "We are preparing video tools.",
+      cta: tr ? "Detaylar" : "See more",
+      soon: true,
+    },
+  ];
+  return (
+    <section className="relative px-5 py-10 sm:px-8">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="mb-5 text-center text-2xl font-extrabold text-white sm:text-3xl">
+          {tr ? "Yalnızca PDF değil" : "Not only PDF"}
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {cards.map((c) => (
+            <a
+              key={c.href}
+              href={c.href}
+              className="group relative flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-left transition hover:border-cyan-400/40 hover:bg-white/[0.07]"
+            >
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500/30 to-indigo-500/20 text-sky-200 ring-1 ring-white/10">
+                <c.Icon className="h-5 w-5" />
+              </span>
+              <span className="flex items-center gap-2 text-lg font-bold text-white">
+                {c.title}
+                {c.soon && (
+                  <span className="rounded-full bg-amber-400/15 px-2 py-0.5 text-[11px] font-bold text-amber-300">
+                    {tr ? "Yakında" : "Soon"}
+                  </span>
+                )}
+              </span>
+              <span className="text-[14px] leading-relaxed text-slate-400">{c.text}</span>
+              <span className="mt-auto text-[13px] font-bold text-cyan-300 transition group-hover:translate-x-0.5">
+                {c.cta} →
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Fotoğraf ana sayfasının hero altı bölümleri: araçlar, 3 adım, dürüst güven notu. */
+function PhotoSections({ language }: { language: Language }) {
+  const tr = language === "tr";
+  const tools = [
+    {
+      slug: "basvuru-fotografi",
+      Icon: ScanFace,
+      tr: "Başvuru Fotoğrafı Hazırla",
+      en: "Application Photo Maker",
+      trDesc: "Kuralı seçin; araç kırpar, ölçüyü ayarlar, dosya boyutunu sınıra sığdırır. Sığmazsa dürüstçe söyler.",
+      enDesc: "Pick a rule; the tool crops, sizes and fits the file limit. If it cannot, it tells you honestly.",
+    },
+    {
+      slug: "gorsel-sikistir",
+      Icon: Minimize2,
+      tr: "Görsel Sıkıştır",
+      en: "Compress Image",
+      trDesc: "Görsel dosyalarını küçültün; boyutu önizlemede görün.",
+      enDesc: "Shrink image files and see the size in the preview.",
+    },
+    {
+      slug: "gorsel-boyutlandir",
+      Icon: Maximize2,
+      tr: "Görsel Boyutlandır",
+      en: "Resize Image",
+      trDesc: "Başvuru, sosyal medya ve web için hazır ölçüler ya da kendi ölçünüz.",
+      enDesc: "Presets for applications, social media and the web, or your own size.",
+    },
+    {
+      slug: "kimlik-karti-tek-sayfa",
+      Icon: Scale,
+      tr: "Kimlik Ön–Arka Tek Sayfa",
+      en: "ID Front+Back on One Page",
+      trDesc: "Kimliğin ön ve arka yüzünü tek sayfaya dizin.",
+      enDesc: "Place both sides of an ID card on a single page.",
+    },
+    {
+      slug: "cv-olustur",
+      Icon: FileUser,
+      tr: "CV Oluştur",
+      en: "CV Maker",
+      trDesc: "Fotoğraflı CV hazırlayın; fotoğrafı Başvuru Fotoğrafı aracından doğrudan aktarın.",
+      enDesc: "Build a CV with a photo; bring the photo over from the Application Photo Maker.",
+    },
+  ];
+  const steps = tr
+    ? [
+        ["1", "Kuralı seçin", "Gideceğiniz kurumun ya da formun kuralını seçin."],
+        ["2", "Fotoğrafı yükleyin", "Çerçeveyi sürükleyip yakınlaştırarak yüzü hizalayın."],
+        ["3", "Kontrol edip indirin", "Ölçü, dosya boyutu ve arka plan kontrolü canlı görünür."],
+      ]
+    : [
+        ["1", "Pick the rule", "Choose the rule of the institution or form."],
+        ["2", "Upload the photo", "Drag and zoom the frame to align the face."],
+        ["3", "Check and download", "Size, file size and background checks show live."],
+      ];
+  return (
+    <>
+      <section id="tools" className="relative px-5 py-14 sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="mb-8 text-center text-3xl font-extrabold text-white sm:text-4xl">
+            {tr ? "Fotoğraf araçları" : "Photo tools"}
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {tools.map((t) => (
+              <a
+                key={t.slug}
+                href={localizedPath(`/tools/${t.slug}`, language)}
+                className="group flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-left transition hover:border-cyan-400/40 hover:bg-white/[0.07]"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500/30 to-indigo-500/20 text-sky-200 ring-1 ring-white/10">
+                  <t.Icon className="h-5 w-5" />
+                </span>
+                <span className="text-lg font-bold text-white">{tr ? t.tr : t.en}</span>
+                <span className="text-[14px] leading-relaxed text-slate-400">{tr ? t.trDesc : t.enDesc}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="relative px-5 py-12 sm:px-8">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="mb-8 text-center text-3xl font-extrabold text-white">
+            {tr ? "Nasıl çalışır?" : "How it works"}
+          </h2>
+          <div className="grid gap-4 md:grid-cols-3">
+            {steps.map(([n, title, text]) => (
+              <div key={n} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-left">
+                <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 text-sm font-bold text-white">
+                  {n}
+                </span>
+                <p className="text-lg font-bold text-white">{title}</p>
+                <p className="mt-1 text-[14px] leading-relaxed text-slate-400">{text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-[13.5px] leading-relaxed text-slate-400">
+            {tr
+              ? "Fotoğraf araçları tarayıcınızda çalışır; dosyanız sunucuya gönderilmez. Kurum kuralı değişebilir: kurumun ekranındaki şart her zaman esastır."
+              : "Photo tools run in your browser; your file is not uploaded. Institution rules can change: the requirement on the institution's own screen always prevails."}
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
+
+/** PDF / Fotoğraf / Video — üç ayrı ana sayfa arasında geçiş. Düz bağlantı: geri tuşu ve paylaşım çalışır. */
+function MediaSwitch({ language, active }: { language: Language; active: HeroMedia }) {
+  const tr = language === "tr";
+  const items: { id: HeroMedia; path: string; tr: string; en: string }[] = [
+    { id: "pdf", path: "/", tr: "PDF", en: "PDF" },
+    { id: "photo", path: "/fotograf", tr: "Fotoğraf", en: "Photo" },
+    { id: "video", path: "/video", tr: "Video", en: "Video" },
+  ];
+  return (
+    <nav
+      aria-label={tr ? "Araç türü" : "Tool type"}
+      className="mx-auto mb-2 inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/30 p-1"
+    >
+      {items.map((m) => {
+        const on = active === m.id;
+        return (
+          <a
+            key={m.id}
+            href={localizedPath(m.path, language)}
+            aria-current={on ? "page" : undefined}
+            className={`rounded-full px-5 py-1.5 text-[14px] font-extrabold transition sm:px-7 ${
+              on
+                ? "bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-sm"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            {tr ? m.tr : m.en}
+          </a>
+        );
+      })}
+    </nav>
+  );
+}
+
 function Hero({
   language,
   onOpenTool,
@@ -619,8 +827,12 @@ function Hero({
   onScannerUpgrade,
   onScannerLogin,
   aiAllowed,
+  media,
+  onContactClick,
 }: {
   language: Language;
+  media: HeroMedia;
+  onContactClick?: () => void;
   onUseWebApp: () => void;
   onOpenTool: (id: FeatureKey) => void;
   onRegister: () => void;
@@ -657,26 +869,11 @@ function Hero({
    *  pdf-imzala, pdf-yorumla, udf-to-pdf) — seçiliyse aşağıdaki gövde bunu render eder,
    *  artık /tools/<slug>'a yönlendirilmez. "belge-tara" kameralı olduğu için ayrı
    *  (zaten var olan scannerOpen modalını kullanır). */
-  const [pageTool, setPageTool] = useState<string | null>(null);
+  const [pageTool, setPageTool] = useState<string | null>(media === "photo" ? "basvuru-fotografi" : null);
   /** Hero ızgarasında açık olan araç kategorisi (AI sekmesi ayrı: aiTool). */
-  const [heroCat, setHeroCat] = useState<HeroCatId>("pages");
-  /** Üst geçiş: PDF / Fotoğraf / Video. Alan adı tek; yalnızca araç alanı değişir. */
-  const [heroMedia, setHeroMedia] = useState<HeroMedia>("pdf");
-  const chooseHeroMedia = (m: HeroMedia) => {
-    setHeroMedia(m);
-    setAiTool(null);
-    setEditorOn(false);
-    if (m === "photo") {
-      setHeroCat("photo");
-      setPageTool("basvuru-fotografi");
-    } else if (m === "pdf") {
-      setHeroCat("pages");
-      setPageTool(null);
-      setFreeTool("merge");
-    } else {
-      setPageTool(null);
-    }
-  };
+  const [heroCat, setHeroCat] = useState<HeroCatId>(media === "photo" ? "photo" : "pages");
+  /** Hangi ana sayfa: PDF (/), Fotoğraf (/fotograf), Video (/video). Her biri ayrı sayfa. */
+  const heroMedia = media;
   // Ödemeler kapalıyken AI araçları "Yakında" (fiyat kartlarıyla aynı sinyal). ANCAK
   // zaten AI'a yetkili kullanıcı (ADMIN / PRO / BUSINESS) — backend erişim veriyor —
   // gerçek araçları görür; ödemeleri açmaya gerek yok.
@@ -699,7 +896,6 @@ function Hero({
         setAiTool(null);
         setEditorOn(true);
         setPageTool(null);
-        setHeroMedia("pdf");
         setHeroCat("edit");
       } else if (isFreeToolId(toolId)) {
         // Cihazda çalışan araç → taranan PDF doğrudan aktarılır (initialFile).
@@ -708,7 +904,6 @@ function Hero({
         setEditorOn(false);
         setPageTool(null);
         setFreeTool(toolId as FreeToolId);
-        setHeroMedia("pdf");
         setHeroCat(catOfFreeTool(toolId as FreeToolId));
       } else {
         // Dönüştürme (sunucu + üyelik) → PDF'i IndexedDB'de KORU, üyelik akışına al.
@@ -745,13 +940,65 @@ function Hero({
             <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-500" />
           </span>
           <span className="text-[12px] font-bold uppercase tracking-[0.25em] text-blue-300">
-            {tr
-              ? "Web PDF Araçları Platformu"
-              : "Web PDF Tools Platform"}
+            {heroMedia === "photo"
+              ? tr ? "Fotoğraf Araçları" : "Photo Tools"
+              : heroMedia === "video"
+                ? tr ? "Video Araçları" : "Video Tools"
+                : tr
+                  ? "Web PDF Araçları Platformu"
+                  : "Web PDF Tools Platform"}
           </span>
         </motion.div>
 
+        {/* Sayfa türü geçişi: PDF / Fotoğraf / Video — her biri ayrı ana sayfa */}
+        <div className="flex justify-center">
+          <MediaSwitch language={language} active={heroMedia} />
+        </div>
+
         {/* H1 */}
+        {heroMedia !== "pdf" ? (
+        <motion.h1
+          {...stagger(1)}
+          className="mt-8 text-[2.6rem] sm:text-6xl md:text-7xl font-black leading-[1.08] tracking-tight text-white"
+          style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+        >
+          {heroMedia === "photo" ? (
+            tr ? (
+              <>
+                Fotoğrafınızı
+                <br />
+                <span className="bg-gradient-to-r from-blue-400 via-indigo-400 to-violet-400 bg-clip-text text-transparent">
+                  Başvuruya Hazırlayın
+                </span>
+              </>
+            ) : (
+              <>
+                Get Your Photo
+                <br />
+                <span className="bg-gradient-to-r from-blue-400 via-indigo-400 to-violet-400 bg-clip-text text-transparent">
+                  Application-Ready
+                </span>
+              </>
+            )
+          ) : tr ? (
+            <>
+              Video Araçları
+              <br />
+              <span className="bg-gradient-to-r from-blue-400 via-indigo-400 to-violet-400 bg-clip-text text-transparent">
+                Çok Yakında
+              </span>
+            </>
+          ) : (
+            <>
+              Video Tools
+              <br />
+              <span className="bg-gradient-to-r from-blue-400 via-indigo-400 to-violet-400 bg-clip-text text-transparent">
+                Coming Soon
+              </span>
+            </>
+          )}
+        </motion.h1>
+        ) : (
         <motion.h1
           {...stagger(1)}
           className="text-[2.6rem] sm:text-6xl md:text-7xl font-black leading-[1.08] tracking-tight text-white"
@@ -777,6 +1024,7 @@ function Hero({
             </>
           )}
         </motion.h1>
+        )}
 
         {/* Subheading */}
         <motion.p
@@ -784,7 +1032,15 @@ function Hero({
           className="mt-6 text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed"
           style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
         >
-          {fillToolCount(copy.hero.description, toolCount, freeCount)}
+          {heroMedia === "photo"
+            ? tr
+              ? "Kırpın, ölçüyü ayarlayın, dosya boyutunu kurumun sınırına sığdırın. Fotoğrafınız tarayıcınızdan çıkmaz."
+              : "Crop it, set the size and fit the file to the limit. Your photo never leaves your browser."
+            : heroMedia === "video"
+              ? tr
+                ? "Video araçlarını hazırlıyoruz. Şimdilik PDF ve fotoğraf araçlarını kullanabilirsiniz."
+                : "We are preparing video tools. For now you can use the PDF and photo tools."
+              : fillToolCount(copy.hero.description, toolCount, freeCount)}
         </motion.p>
 
         {/* Hızlı araç seçici + ÇALIŞAN araç — ANA SAYFADA, login YOK, sayfadan
@@ -796,6 +1052,7 @@ function Hero({
           {/* Vitrin notu: araç alanının ÜSTÜNDE, ziyaretçi ilk bunu görsün ("araçlar bu kadar mı?"
               diye düşünmesin). Sayı katalogdan gelir (elle yazılmaz), yeni araç eklenince
               not kendiliğinden güncellenir. */}
+          {heroMedia === "pdf" && (
           <a
             href="#tools"
             className="group mx-auto mb-4 flex max-w-2xl items-center gap-3 rounded-2xl border border-cyan-400/20 bg-cyan-500/[0.06] px-4 py-3 text-left transition hover:border-cyan-400/40 hover:bg-cyan-500/[0.1]"
@@ -822,70 +1079,43 @@ function Hero({
               {tr ? "Tümünü gör ↓" : "See all ↓"}
             </span>
           </a>
+          )}
 
           {/* ARAÇ KONSOLU — tek bir yükseltilmiş panel: üstte grup seçimi ve araç
               çipleri, ortada seçili aracın tanıtım şeridi, altında aracın kendisi.
               Eskiden 16 çip tek bir yığın hâlinde sarılıyor, araç alanı ayrı
               duruyordu; hepsi tek kartta toplandı. */}
           <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-3 shadow-[0_40px_90px_-40px_rgba(2,6,23,0.95)] backdrop-blur-xl sm:p-5">
-            {/* Üst geçiş: PDF / Fotoğraf / Video — alan adı tek, araç alanı değişir. */}
-            <div className="mb-3 flex justify-center px-1">
-              <div
-                role="tablist"
-                aria-label={tr ? "Araç türü" : "Tool type"}
-                className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/30 p-1"
-              >
-                {(
-                  [
-                    { id: "pdf", tr: "PDF", en: "PDF" },
-                    { id: "photo", tr: "Fotoğraf", en: "Photo" },
-                    { id: "video", tr: "Video", en: "Video" },
-                  ] as { id: HeroMedia; tr: string; en: string }[]
-                ).map((m) => {
-                  const on = heroMedia === m.id;
-                  return (
-                    <button
-                      key={m.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={on}
-                      onClick={() => chooseHeroMedia(m.id)}
-                      className={`rounded-full px-5 py-1.5 text-[14px] font-extrabold transition sm:px-7 ${
-                        on
-                          ? "bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-sm"
-                          : "text-slate-400 hover:text-slate-200"
-                      }`}
-                    >
-                      {tr ? m.tr : m.en}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
             {heroMedia === "video" && (
-              <div className="mx-1 mb-2 rounded-2xl border border-white/10 bg-black/20 px-6 py-12 text-center">
+              <div className="mx-1 mb-2 rounded-2xl border border-white/10 bg-black/20 px-6 py-14 text-center">
                 <p className="text-[18px] font-bold text-white">{tr ? "Video araçları yakında" : "Video tools are coming soon"}</p>
                 <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-slate-400">
                   {tr
-                    ? "Şimdilik PDF ve fotoğraf araçlarını kullanabilirsiniz."
-                    : "For now, you can use the PDF and photo tools."}
+                    ? "Hazır olunca burada olacak. Şimdilik PDF ve fotoğraf araçlarını kullanabilirsiniz."
+                    : "They will appear here when ready. For now you can use the PDF and photo tools."}
                 </p>
-                <div className="mt-5 flex justify-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => chooseHeroMedia("pdf")}
+                <div className="mt-5 flex flex-wrap justify-center gap-2">
+                  <a
+                    href={localizedPath("/", language)}
                     className="rounded-full border border-white/15 px-4 py-1.5 text-[13px] font-bold text-slate-200 transition hover:bg-white/10"
                   >
                     {tr ? "PDF araçları" : "PDF tools"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => chooseHeroMedia("photo")}
+                  </a>
+                  <a
+                    href={localizedPath("/fotograf", language)}
                     className="rounded-full border border-white/15 px-4 py-1.5 text-[13px] font-bold text-slate-200 transition hover:bg-white/10"
                   >
                     {tr ? "Fotoğraf araçları" : "Photo tools"}
-                  </button>
+                  </a>
+                  {onContactClick && (
+                    <button
+                      type="button"
+                      onClick={onContactClick}
+                      className="rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 px-4 py-1.5 text-[13px] font-bold text-white transition hover:opacity-90"
+                    >
+                      {tr ? "Video için fikrinizi yazın" : "Tell us what you need"}
+                    </button>
+                  )}
                 </div>
               </div>
             )}
@@ -1384,7 +1614,9 @@ function Hero({
           {/* Güven şeridi — emoji yerine ikon; iddia araç türüne göre dürüst. */}
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12.5px] font-medium text-slate-400">
             {[
-              { Icon: Lock, tr: `${freeCount} araç üyeliksiz`, en: `${freeCount} tools need no account` },
+              ...(heroMedia === "pdf"
+                ? [{ Icon: Lock, tr: `${freeCount} araç üyeliksiz`, en: `${freeCount} tools need no account` }]
+                : []),
               { Icon: ShieldCheck, tr: "Filigransız, reklamsız çıktı", en: "No watermark, no ads" },
               { Icon: Zap, tr: "Kurulum yok — tarayıcıda çalışır", en: "No install — runs in your browser" },
             ].map((item) => {
@@ -1427,7 +1659,7 @@ function Hero({
           {...stagger(5)}
           className="mt-6 flex flex-wrap justify-center gap-2"
         >
-          {copy.hero.audience.map((tag) => (
+          {(heroMedia === "pdf" ? copy.hero.audience : []).map((tag) => (
             <span
               key={tag}
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-[11px] font-bold uppercase tracking-[0.2em] text-blue-300"
@@ -2450,6 +2682,7 @@ function Footer({
 // ─── LandingPage (main export) ────────────────────────────────────────────────
 
 export function LandingPage({
+  media = "pdf",
   language,
   onLanguageChange,
   onUseWebApp,
@@ -2543,6 +2776,8 @@ export function LandingPage({
       <main>
         <Hero
           language={language}
+          media={media}
+          onContactClick={onContactClick}
           onUseWebApp={onUseWebApp}
           onOpenTool={onOpenTool}
           onRegister={onRegister}
@@ -2554,6 +2789,10 @@ export function LandingPage({
           aiAllowed={aiAllowed}
           windowsDownloadUrl={windowsDownloadUrl}
         />
+        {media === "photo" ? (
+          <PhotoSections language={language} />
+        ) : media === "video" ? null : (
+          <>
         {/* TOOL-FIRST: araçlar hemen hero'nun altında — ziyaretçi siteyi açar
             açmaz ücretsiz araçlara tıklayıp (login'siz) kullanabilir. */}
         <PdfToolsSection
@@ -2563,6 +2802,7 @@ export function LandingPage({
           isAuthenticated={isAuthenticated}
           onRegister={onRegister}
         />
+        <MediaHubStrip language={language} />
         <StatsBar language={language} />
         <ProductGallery language={language} onUseWebApp={onUseWebApp} />
         <Features language={language} />
@@ -2577,6 +2817,8 @@ export function LandingPage({
             uydurma referans dürüstlük + yasal (sahte endorsement) + Google E-E-A-T
             açısından riskli. Gerçek yorumlar toplanınca <Testimonials /> geri eklenir. */}
         <Faq language={language} />
+          </>
+        )}
         <FinalCta
           language={language}
           onUseWebApp={onUseWebApp}

@@ -179,6 +179,42 @@ export function resolveRouteSeo(context: SeoRouteContext): SeoRouteConfig {
     };
   }
 
+  // ── Fotoğraf / Video ana sayfaları ─────────────────────────────────────────
+  // Video sayfası "yakında" içeriği taşıdığı için dizine alınmaz (ince içerik).
+  if (context.view === "photo-home" || pathname === "/fotograf" || pathname === "/en/fotograf") {
+    return {
+      title:
+        context.language === "tr"
+          ? `Fotoğraf Araçları: Başvuru Fotoğrafı, Boyutlandır, Sıkıştır | ${BRAND}`
+          : `Photo Tools: Application Photo, Resize, Compress | ${BRAND}`,
+      description:
+        context.language === "tr"
+          ? "Başvuru fotoğrafını kurala göre kırpın, ölçüsünü ve dosya boyutunu ayarlayın; görsel sıkıştırın ve boyutlandırın. Tarayıcıda çalışır."
+          : "Crop application photos to the rules, set size and file size; compress and resize images. Runs in your browser.",
+      canonicalPath: "/fotograf",
+      index: true,
+      follow: true,
+      ogImage: "/og-image.png",
+      ogLocale: locale,
+      ogLocaleAlternate: localeAlt,
+    };
+  }
+  if (context.view === "video-home" || pathname === "/video" || pathname === "/en/video") {
+    return {
+      title: context.language === "tr" ? `Video Araçları | ${BRAND}` : `Video Tools | ${BRAND}`,
+      description:
+        context.language === "tr"
+          ? "Video araçları yakında."
+          : "Video tools are coming soon.",
+      canonicalPath: "/video",
+      index: false,
+      follow: true,
+      ogImage: "/og-image.png",
+      ogLocale: locale,
+      ogLocaleAlternate: localeAlt,
+    };
+  }
+
   // ── About ──────────────────────────────────────────────────────────────────
   if (context.view === "about" || pathname === "/about") {
     return {

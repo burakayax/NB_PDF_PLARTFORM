@@ -17,6 +17,8 @@ export type NonLegalView =
   | "admin"
   | "admin_login"
   | "team_invite"
+  | "photo-home"
+  | "video-home"
   | "about";
 
 /** Sözleşme / politika sayfaları. */

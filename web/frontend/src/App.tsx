@@ -6478,7 +6478,7 @@ function App() {
     </div>
   ) : null;
 
-  if (view === "landing") {
+  if (view === "landing" || view === "photo-home" || view === "video-home") {
     // Oturum açık kullanıcı ilk açılışta dashboard'a yönlendirilecek (yukarıdaki effect) —
     // landing'in bir an yanıp sönmesini önlemek için iskelet göster.
     if (
@@ -6501,6 +6501,7 @@ function App() {
           <SystemNotificationBanner language={language} />
           <Suspense fallback={<PageSkeleton />}>
             <LandingPage
+            media={view === "photo-home" ? "photo" : view === "video-home" ? "video" : "pdf"}
             language={language}
             onLanguageChange={handleLanguageChange}
             onUseWebApp={openWorkspace}
