@@ -216,7 +216,9 @@ export type SizePreset = {
 
 export const SIZE_PRESETS: SizePreset[] = [
   // ── Resmî başvurular (Türkiye) ────────────────────────────────────────────
-  { id: "osym", tr: "ÖSYM / sınav başvurusu", en: "Turkish exam application (ÖSYM)", w: 300, h: 400, group: "belge" },
+  // 300×400 bir KURUM ŞARTI DEĞİLDİR (ÖSYM kılavuzları piksel belirtmez); yaygın bir örnek ölçüdür.
+  // Gerçek sınır için "Başvuru Fotoğrafı Hazırla" aracında ekrandaki değer girilir.
+  { id: "osym", tr: "Sınav başvurusu (örnek ölçü — ekrandaki sınıra bakın)", en: "Exam application (sample size — check the on-screen limit)", w: 300, h: 400, group: "belge" },
   { id: "biyometrik-50x60", tr: "Biyometrik 50×60 mm (kimlik, pasaport, ehliyet)", en: "Biometric 50×60 mm (Turkish ID, passport)", w: 591, h: 709, group: "belge" },
   { id: "vize-35x45", tr: "Vize / Schengen 35×45 mm", en: "Visa / Schengen 35×45 mm", w: 413, h: 531, group: "belge" },
   { id: "vesikalik-45x60", tr: "Vesikalık 45×60 mm", en: "Passport-style photo 45×60 mm", w: 531, h: 709, group: "belge" },

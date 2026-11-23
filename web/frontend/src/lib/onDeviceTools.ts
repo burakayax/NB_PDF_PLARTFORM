@@ -19,6 +19,7 @@ export const ON_DEVICE_SEO_TOOLS: ReadonlySet<string> = new Set([
   "pdf-kesit-al",
   "gorsel-sikistir",
   "gorsel-boyutlandir",
+  "basvuru-fotografi",
   "belge-tara",
   "aranabilir-pdf",
   "taranmis-pdf-ocr",

@@ -23,6 +23,7 @@ export const EN_TOOL_SLUGS = {
   "pdf-yatay-yap": "portrait-to-landscape-pdf",
   "gorsel-sikistir": "compress-image",
   "gorsel-boyutlandir": "resize-image",
+  "basvuru-fotografi": "application-photo",
   "pdf-kesit-al": "crop-pdf-to-image",
   "belge-tara": "scan-document",
   "aranabilir-pdf": "searchable-pdf",

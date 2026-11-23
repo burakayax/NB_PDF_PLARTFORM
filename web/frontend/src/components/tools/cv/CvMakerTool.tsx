@@ -21,6 +21,7 @@ import { buildModel, EMPTY_CV, isCvEmpty, normalizeCv, sampleCv, type CvData } f
 import { buildCvPdf, measureFit, paginate } from "./cvPdf";
 import { MAX_FIT_STEP, MAX_TRIM, styleFromSettings, trimForFit } from "./cvStyle";
 import { useCvDraft } from "./useCvDraft";
+import { clearCvPhotoHandoff, listenCvPhoto, peekCvPhotoHandoff } from "../../../lib/cvPhotoHandoff";
 import { CV_TEMPLATES, CvPage, PAGE_H, PAGE_W, ensureCvStyles, getTemplate, type CvTemplate } from "./cvTemplates";
 
 type Props = {
@@ -92,6 +93,25 @@ function CvMakerInner({ language, accessToken, onLogin, onRegister, onUpgrade, i
   const signedIn = !!accessToken;
   const store = useCvDraft(language);
   const { data, templateId, setData, setTemplateId } = store;
+  // "Başvuru Fotoğrafı Hazırla" aracından gelen fotoğraf: aynı sekmede sessionStorage'dan,
+  // CV başka sekmede açıkken kanaldan. Taslağın geri kalanına dokunulmaz.
+  const dataRef = useRef(data);
+  dataRef.current = data;
+  const [photoToast, setPhotoToast] = useState(false);
+  useEffect(() => {
+    const apply = (src: string) => {
+      setData({ ...dataRef.current, photo: { src, zoom: 1, x: 0, y: 0 }, showPhoto: true });
+      setPhotoToast(true);
+      window.setTimeout(() => setPhotoToast(false), 4500);
+    };
+    const h = peekCvPhotoHandoff();
+    if (h) {
+      clearCvPhotoHandoff();
+      apply(h.src);
+    }
+    return listenCvPhoto(apply);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [tab, setTab] = useState<"edit" | "preview">("edit");
   const [rightTab, setRightTab] = useState<RightTab>("content");
@@ -283,6 +303,11 @@ function CvMakerInner({ language, accessToken, onLogin, onRegister, onUpgrade, i
 
   return (
     <div className="mx-auto w-full max-w-[1760px] pb-24 text-left lg:pb-0">
+      {photoToast ? (
+        <div role="status" className="fixed inset-x-4 top-4 z-[80] mx-auto max-w-md rounded-xl border border-emerald-400/40 bg-emerald-950/95 px-4 py-3 text-center text-[13px] font-semibold text-emerald-100 shadow-2xl">
+          {tr ? "Hazırladığınız fotoğraf CV'nize eklendi." : "Your prepared photo was added to the CV."}
+        </div>
+      ) : null}
       <div className="mb-4 flex flex-wrap items-start gap-x-4 gap-y-3 sm:mb-5">
         <div className="flex h-11 w-11 shrink-0 sm:h-14 sm:w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500/25 to-indigo-600/20 text-sky-200 ring-1 ring-sky-400/30">
           <FileUser className="h-6 w-6 sm:h-7 sm:w-7" />

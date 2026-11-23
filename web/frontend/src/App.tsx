@@ -396,6 +396,9 @@ const PdfSnipTool = lazyWithRetry(() =>
 const ImageResizeTool = lazyWithRetry(() =>
   import("./components/tools/ImageResizeTool").then((m) => ({ default: m.ImageResizeTool })),
 );
+const ApplicationPhotoTool = lazyWithRetry(() =>
+  import("./components/tools/ApplicationPhotoTool").then((m) => ({ default: m.ApplicationPhotoTool })),
+);
 const ImageCompressTool = lazyWithRetry(() =>
   import("./components/tools/ImageCompressTool").then((m) => ({ default: m.ImageCompressTool })),
 );
@@ -5947,6 +5950,15 @@ function App() {
         </GuestSeoToolPage>
       );
     }
+    if (seoSlug === "basvuru-fotografi") {
+      return (
+        <GuestSeoToolPage slug="basvuru-fotografi" language={language} onLogin={goLogin} onRegister={goRegister} isAuthenticated={isAuthenticated} onOpenApp={goToWorkspaceApp} userName={user?.name ?? null} overlay={scanTransferModal}>
+          <Suspense fallback={<PageSkeleton />}>
+            <ApplicationPhotoTool language={language} />
+          </Suspense>
+        </GuestSeoToolPage>
+      );
+    }
     if (seoSlug === "pdf-duzenle") {
       return (
         <GuestSeoToolPage slug="pdf-duzenle" language={language} onLogin={goLogin} onRegister={goRegister} isAuthenticated={isAuthenticated} onOpenApp={goToWorkspaceApp} userName={user?.name ?? null} overlay={scanTransferModal}>
@@ -7216,6 +7228,7 @@ function App() {
           onOpenSnip={() => { void openPanelWithOpenPdf("snip"); }}
           onOpenCompressImage={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("compress-image"); }}
           onOpenResizeImage={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("resize-image"); }}
+          onOpenApplicationPhoto={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("application-photo"); }}
           onOpenUdf={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("udf"); }}
           onOpenDocConv={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("docconv"); }}
           onOpenIdcard={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("idcard"); }}
@@ -7263,6 +7276,7 @@ function App() {
           onOpenSnip={() => { void openPanelWithOpenPdf("snip"); }}
           onOpenCompressImage={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("compress-image"); }}
           onOpenResizeImage={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("resize-image"); }}
+          onOpenApplicationPhoto={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("application-photo"); }}
           onOpenUdf={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("udf"); }}
           onOpenDocConv={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("docconv"); }}
           onOpenIdcard={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("idcard"); }}
@@ -7464,6 +7478,14 @@ function App() {
               <WorkspaceToolShell id="gorsel-boyutlandir" language={language}>
                 <Suspense fallback={<PageSkeleton />}>
                   <ImageResizeTool language={language} />
+                </Suspense>
+              </WorkspaceToolShell>
+            ) : null}
+
+            {contentPanel === "application-photo" ? (
+              <WorkspaceToolShell id="basvuru-fotografi" language={language} wide>
+                <Suspense fallback={<PageSkeleton />}>
+                  <ApplicationPhotoTool language={language} />
                 </Suspense>
               </WorkspaceToolShell>
             ) : null}

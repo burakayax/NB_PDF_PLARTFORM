@@ -185,6 +185,9 @@ const UdfModeTool = lazyWithRetry(() =>
 const ImageResizeTool = lazyWithRetry(() =>
   import("../tools/ImageResizeTool").then((m) => ({ default: m.ImageResizeTool })),
 );
+const ApplicationPhotoTool = lazyWithRetry(() =>
+  import("../tools/ApplicationPhotoTool").then((m) => ({ default: m.ApplicationPhotoTool })),
+);
 
 /** Yukarıdaki 6 aracın lazy chunk'ı inerken Hero'nun araç alanında gösterilen yer tutucu. */
 function HeroToolSkeleton() {
@@ -1202,6 +1205,12 @@ function Hero({
               <ToolPageContext.Provider value={{ describesTool: true, showBenefitsAnyway: true }}>
                 <Suspense fallback={<HeroToolSkeleton />}>
                   <ImageResizeTool language={language} />
+                </Suspense>
+              </ToolPageContext.Provider>
+            ) : pageTool === "basvuru-fotografi" ? (
+              <ToolPageContext.Provider value={{ describesTool: true, showBenefitsAnyway: true }}>
+                <Suspense fallback={<HeroToolSkeleton />}>
+                  <ApplicationPhotoTool language={language} />
                 </Suspense>
               </ToolPageContext.Provider>
             ) : aiTool === "batch" ? (

@@ -157,6 +157,7 @@ export function getInitialViewFromLocation(): AppView {
     rawPath === "/tools/aranabilir-pdf" ||
     rawPath === "/tools/gorsel-sikistir" ||
     rawPath === "/tools/gorsel-boyutlandir" ||
+    rawPath === "/tools/basvuru-fotografi" ||
     rawPath === "/tools/pdf-kesit-al" ||
     rawPath === "/tools/udf-to-pdf" ||
     rawPath === "/tools/pdf-to-udf" ||
@@ -291,7 +292,7 @@ export const FULLPAGE_SEO_TOOL_PATHS: ReadonlySet<string> = new Set([
   "/tools/pdf-yorumla", "/tools/taranmis-pdf-ocr", "/tools/pdf-veri-cikar", "/tools/pdf-ceviri", "/tools/pdf-sinav-olustur",
   "/tools/ai-toplu-islem", "/tools/pdf-karsilastir", "/tools/hassas-veri-gizle", "/tools/sozlesme-denetci", "/tools/ai-fotograf-studyosu", "/tools/cv-olustur",
   "/tools/belge-tara", "/tools/aranabilir-pdf", "/tools/gorsel-sikistir",
-  "/tools/gorsel-boyutlandir", "/tools/pdf-kesit-al", "/tools/udf-to-pdf",
+  "/tools/gorsel-boyutlandir", "/tools/basvuru-fotografi", "/tools/pdf-kesit-al", "/tools/udf-to-pdf",
   "/tools/txt-to-pdf", "/tools/markdown-to-pdf", "/tools/rtf-to-pdf", "/tools/odt-to-pdf", "/tools/epub-to-pdf", "/tools/pdf-to-epub", "/tools/pdf-to-markdown", "/tools/pdf-to-udf", "/tools/word-to-udf", "/tools/udf-to-word", "/tools/udf-viewer", "/tools/image-to-udf", "/tools/e-basvuru-uyumluluk", "/tools/dilekce-sablonlari", "/tools/kimlik-karti-tek-sayfa", "/tools/pdf-sesli-oku", "/tools/pdf-ust-alt-bilgi", "/tools/tiff-to-pdf",
   "/tools/sayfa-duzeni", "/tools/form-doldur", "/tools/ustveri-temizle",
   "/tools/pdf-qr-ekle", "/tools/pdf-birlestir-icindekiler",
@@ -318,6 +319,7 @@ export const SPECIAL_TOOL_PANELS: Record<string, ContentPanel> = {
   "pdf-yorumla": "annotate",
   "gorsel-sikistir": "compress-image",
   "gorsel-boyutlandir": "resize-image",
+  "basvuru-fotografi": "application-photo",
   "pdf-kesit-al": "snip",
   "udf-to-pdf": "udf",
   "pdf-to-udf": "udf",

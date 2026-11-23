@@ -6,7 +6,14 @@ import { useToolPageContext } from "../common/toolPageContext";
 import { ToolResultPanel } from "../common/ToolResultPanel";
 import { ValueMomentNudge } from "./ValueMomentNudge";
 import { extForFormat, type OutputFormat } from "../../lib/imageCompress";
-import { resizeImage, SIZE_PRESETS, type FitMode } from "../../lib/imageResize";
+import { resizeImage, SIZE_PRESETS, type FitMode, type SizePreset } from "../../lib/imageResize";
+import { localizedPath } from "../../seo/enSlugs.mjs";
+
+const PRESET_SECTIONS: { id: string; tr: string; en: string; groups: SizePreset["group"][] }[] = [
+  { id: "belge", tr: "Başvuru belgeleri", en: "Application documents", groups: ["belge"] },
+  { id: "sosyal", tr: "Sosyal Medya", en: "Social Media", groups: ["instagram", "facebook", "x", "linkedin", "youtube"] },
+  { id: "web", tr: "Web", en: "Web", groups: ["web"] },
+];
 
 /**
  * GÖRSEL BOYUTLANDIR — çalışma alanındaki diğer araçlarla AYNI kabuk:
@@ -285,16 +292,23 @@ export function ImageResizeTool({ language }: { language: Language }) {
               <span>{tr ? "Hazır ölçüler" : "Ready-made sizes"}</span>
               <select value={preset} onChange={(e) => applyPreset(e.target.value)}>
                 <option value="custom">{tr ? "Özel ölçü" : "Custom size"}</option>
-                {SIZE_PRESETS.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {(tr ? p.tr : p.en)} — {p.w} × {p.h}
-                  </option>
+                {PRESET_SECTIONS.map((s) => (
+                  <optgroup key={s.id} label={tr ? s.tr : s.en}>
+                    {SIZE_PRESETS.filter((p) => s.groups.includes(p.group)).map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {(tr ? p.tr : p.en)} — {p.w} × {p.h}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
               </select>
               <span className="field-hint">
                 {tr
-                  ? "ÖSYM, biyometrik ve vize fotoğrafı ölçüleriyle Instagram, Facebook, X, LinkedIn ve YouTube ölçüleri hazır gelir. Resmî başvurularda kurumun güncel şartını teyit edin; bu araç yalnızca ölçüyü ayarlar, arka planı değiştirmez."
-                  : "Official photo sizes (Turkish exam, biometric, visa) plus Instagram, Facebook, X, LinkedIn and YouTube sizes are built in. For official applications, confirm the current requirement with the institution — this tool only sets the size, it does not change the background."}
+                  ? "Biyometrik ve vize fotoğrafı ölçüleriyle Instagram, Facebook, X, LinkedIn ve YouTube (Sosyal Medya) ölçüleri hazır gelir. Resmî başvurularda kurumun güncel şartını teyit edin; bu araç yalnızca ölçüyü ayarlar, arka planı değiştirmez."
+                  : "Biometric and visa photo sizes plus Instagram, Facebook, X, LinkedIn and YouTube (Social Media) sizes are built in. For official applications, confirm the current requirement with the institution — this tool only sets the size, it does not change the background."}{" "}
+                <a href={localizedPath("/tools/basvuru-fotografi", tr ? "tr" : "en")} className="font-semibold text-teal-300 hover:underline">
+                  {tr ? "Sınav, vize ve iş başvurusu için kuralı seçip KB sınırına sığdıran Başvuru Fotoğrafı aracını deneyin →" : "For exams, visas and job applications, try the Application Photo Maker, which applies the rule and fits the KB limit →"}
+                </a>
               </span>
             </label>
 

@@ -68,6 +68,7 @@ import {
   FileUser,
   UserRound,
   ListChecks,
+  ScanFace,
 } from "lucide-react";
 
 /** Araç kategorileri — ana sayfadaki listede başlık ve süzgeç olarak kullanılır. */
@@ -209,6 +210,11 @@ export const TOOLS: Tool[] = [
     id: "gorsel-boyutlandir", cat: "edit", Icon: Maximize2, free: true,
     tr: { name: "Görsel Boyutlandır", desc: "Fotoğrafı istediğiniz ölçüye getirin." },
     en: { name: "Resize Image", desc: "Set a photo to exactly the size you need." },
+  },
+  {
+    id: "basvuru-fotografi", cat: "edit", Icon: ScanFace, free: true,
+    tr: { name: "Başvuru Fotoğrafı Hazırla", desc: "Sınav, vize ve iş başvurusu fotoğrafını kurala göre boyutlandırın, KB sınırına sığdırın." },
+    en: { name: "Application Photo Maker", desc: "Resize and compress your exam, visa or job application photo to the rules." },
   },
   {
     id: "extract-images", cat: "edit", Icon: ImageIcon,
@@ -580,6 +586,7 @@ export const TOOL_HUE: Record<string, HueId> = {
   compress: "emerald",
   "gorsel-sikistir": "emerald",
   "gorsel-boyutlandir": "lime",
+  "basvuru-fotografi": "teal",
   "extract-images": "fuchsia",
   "page-numbers": "blue",
   watermark: "sky",
