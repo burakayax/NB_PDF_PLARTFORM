@@ -412,7 +412,6 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
               </Collapsible>
             )}
 
-            <Collapsible title={tr ? "Bu seçenek hakkında bilgiler" : "About this option"} summary={`${rule[lang].tips.length} ${tr ? "not" : "notes"}`}>
             <ul className="space-y-1.5 text-[13px] leading-relaxed text-slate-300">
               {rule[lang].tips.map((t) => (
                 <li key={t} className="flex gap-2">
@@ -421,7 +420,6 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
                 </li>
               ))}
             </ul>
-            </Collapsible>
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] text-slate-400">
               {rule.source && (
