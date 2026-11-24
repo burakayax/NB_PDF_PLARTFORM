@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Loader2, Trash2 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
+import { Collapsible } from "../common/Collapsible";
 import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
 import { useToolPageContext } from "../common/toolPageContext";
 import { ToolResultPanel } from "../common/ToolResultPanel";
@@ -438,6 +439,9 @@ export function ImageCompressTool({ language }: { language: Language }) {
               </div>
             )}
 
+            <div className="field field--full">
+              <Collapsible title={tr ? "Gelişmiş ayarlar (isteğe bağlı)" : "Advanced settings (optional)"} summary={`${format === "auto" ? (tr ? "Aynı biçim" : "Same format") : format.replace("image/", "").toUpperCase()} · ${maxDim ? (tr ? "uzun kenar " : "long edge ") + maxDim + " px" : tr ? "orijinal ölçü" : "original size"}${mode === "quality" && format !== "image/png" ? " · %" + quality : ""}`}>
+                <div className="grid gap-4 sm:grid-cols-2">
             <label className="field">
               <span>{tr ? "Biçim" : "Format"}</span>
               <select value={format} onChange={(e) => setFormat(e.target.value as Format)}>
@@ -498,6 +502,9 @@ export function ImageCompressTool({ language }: { language: Language }) {
                       : "Around 70% gives a big size reduction with loss that's usually invisible for photos. Below that, text and fine detail degrade first."}
               </span>
             </label>
+                </div>
+              </Collapsible>
+            </div>
           </>
         )}
 

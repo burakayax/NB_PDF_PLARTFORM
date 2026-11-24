@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Loader2, Ruler, Trash2 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
+import { Collapsible } from "../common/Collapsible";
 import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
 import { PickerButton, PickerDialog, type PickerGroup, type PickerItem } from "../common/PickerDialog";
 import { useToolPageContext } from "../common/toolPageContext";
@@ -383,6 +384,9 @@ export function ImageResizeTool({ language }: { language: Language }) {
               </label>
             </div>
 
+            <div className="field field--full">
+              <Collapsible title={tr ? "Gelişmiş ayarlar (isteğe bağlı)" : "Advanced settings (optional)"} summary={`${tr ? { cover: "Doldur", contain: "Sığdır", stretch: "Esnet" }[fit] : { cover: "Fill", contain: "Fit", stretch: "Stretch" }[fit]} · ${format === "auto" ? (tr ? "aynı biçim" : "same format") : format.replace("image/", "").toUpperCase()}${format !== "image/png" ? " · %" + quality : ""}`}>
+                <div className="grid gap-4 sm:grid-cols-2">
             <label className="field">
               <span>{tr ? "Ölçüye oturtma" : "How it fits"}</span>
               <select value={fit} onChange={(e) => setFit(e.target.value as FitMode)}>
@@ -431,6 +435,10 @@ export function ImageResizeTool({ language }: { language: Language }) {
                   : tr ? "Ölçekleme Lanczos süzgeciyle yapılır; sonuç tarayıcının kendi ölçeklemesinden daha nettir." : "Scaling uses a Lanczos filter — sharper than the browser's built-in scaling."}
               </span>
             </label>
+
+                </div>
+              </Collapsible>
+            </div>
 
             {srcDims && (width > srcDims.w || height > srcDims.h) ? (
               <p className="field--full text-[12px] font-medium text-amber-300/90">

@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
+import { Collapsible } from "../common/Collapsible";
 import { PickerButton, PickerDialog, type PickerGroup, type PickerItem } from "../common/PickerDialog";
 import { useToolPageContext } from "../common/toolPageContext";
 import { ToolResultPanel } from "../common/ToolResultPanel";
@@ -403,14 +404,15 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
               />
             )}
             {!needsLimits && rule.trust === "standard" && (
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
-                <p className="text-[13px] font-semibold text-slate-200">
-                  {tr ? "Yükleme sayfasında «en fazla … KB» yazıyorsa seçin (yazmıyorsa boş bırakın)" : "If the upload page says “max … KB”, pick it (otherwise leave it empty)"}
-                </p>
+              <Collapsible
+                title={tr ? "Yükleme sayfasında «en fazla … KB» yazıyorsa seçin (yazmıyorsa boş bırakın)" : "If the upload page says “max … KB”, pick it (otherwise leave it empty)"}
+                summary={kbMax ? `${tr ? "En fazla" : "At most"} ${kbMax} KB` : tr ? "Sınır girilmedi" : "No limit entered"}
+              >
                 <KbRow tr={tr} value={kbMax} onChange={setKbMax} />
-              </div>
+              </Collapsible>
             )}
 
+            <Collapsible title={tr ? "Bu seçenek hakkında bilgiler" : "About this option"} summary={`${rule[lang].tips.length} ${tr ? "not" : "notes"}`}>
             <ul className="space-y-1.5 text-[13px] leading-relaxed text-slate-300">
               {rule[lang].tips.map((t) => (
                 <li key={t} className="flex gap-2">
@@ -419,6 +421,7 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
                 </li>
               ))}
             </ul>
+            </Collapsible>
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] text-slate-400">
               {rule.source && (
@@ -610,8 +613,12 @@ function LimitsForm(p: {
   const inp = "min-h-[40px] w-full rounded-lg border border-white/10 bg-white/[0.04] px-2.5 text-[13px] text-white placeholder:text-slate-500 focus:border-teal-400/60 focus:outline-none";
   const choice = (on: boolean) =>
     `flex-1 rounded-xl border p-3 text-left transition ${on ? "border-teal-400/60 bg-teal-400/[0.1]" : "border-white/10 bg-white/[0.03] hover:border-white/25"}`;
+  const limitSummary = !knows
+    ? tr ? "Bilmiyorum — güvenli varsayılan (600 piksel)" : "I don't know — safe default (600 px)"
+    : p.kbMax ? `${tr ? "En fazla" : "At most"} ${p.kbMax} KB` : tr ? "Sınırı biliyorum — rakam girilmedi" : "I know the limit — no number entered";
   return (
-    <div className="space-y-3.5 rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+    <Collapsible title={tr ? "Başvuru sitesi fotoğraf için bir sınır yazıyor mu?" : "Does the application site state a limit for the photo?"} summary={limitSummary}>
+    <div className="space-y-3.5">
       <div>
         <p className="text-[14px] font-bold text-white">
           {tr ? "Başvuru sitesi fotoğraf için bir sınır yazıyor mu?" : "Does the application site state a limit for the photo?"}
@@ -680,6 +687,7 @@ function LimitsForm(p: {
         </div>
       )}
     </div>
+    </Collapsible>
   );
 }
 
