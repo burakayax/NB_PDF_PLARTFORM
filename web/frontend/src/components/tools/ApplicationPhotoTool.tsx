@@ -330,11 +330,11 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
   }
 
   return (
-    <div className="tool-form">
+    <div className="tool-form photo-skin">
       {/* 1) Nereye başvuruyorsunuz? — seçenekler açılır pencerede, gruplara ayrılmış */}
       <section className="field--full space-y-2" aria-labelledby="ap-where">
-        <h2 id="ap-where" className="text-[17px] font-extrabold tracking-tight text-white">
-          <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-teal-400/20 text-[12px] font-bold text-teal-200 ring-1 ring-teal-300/30">1</span>
+        <h2 id="ap-where" className="flex items-center text-[22px] font-extrabold tracking-tight text-white">
+          <span className="mr-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-indigo-600 text-[16px] font-extrabold text-white shadow-md ring-1 ring-white/20">1</span>
           {tr ? "Fotoğrafı nerede kullanacaksınız?" : "Where will you use the photo?"}
         </h2>
         <p className="text-[13px] text-slate-400">
@@ -380,8 +380,8 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
           <section className="field--full space-y-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5" aria-labelledby="ap-rule">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <h2 id="ap-rule" className="text-[16px] font-extrabold text-white">
-                  <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-teal-400/20 text-[12px] font-bold text-teal-200 ring-1 ring-teal-300/30">2</span>
+                <h2 id="ap-rule" className="flex items-center text-[20px] font-extrabold text-white">
+                  <span className="mr-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-indigo-600 text-[16px] font-extrabold text-white shadow-md ring-1 ring-white/20">2</span>
                   {rule[lang].name}
                 </h2>
                 <p className="mt-1 text-[13px] text-slate-400">{rule[lang].desc}</p>
@@ -445,7 +445,7 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
           {/* 3) Fotoğraf */}
           <section className="field--full space-y-4" aria-labelledby="ap-photo">
             <h2 id="ap-photo" className="text-[16px] font-extrabold text-white">
-              <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-teal-400/20 text-[12px] font-bold text-teal-200 ring-1 ring-teal-300/30">3</span>
+              <span className="mr-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-indigo-600 text-[16px] font-extrabold text-white shadow-md ring-1 ring-white/20">3</span>
               {tr ? "Fotoğrafınızı yükleyin ve ayarlayın" : "Upload and adjust your photo"}
             </h2>
 

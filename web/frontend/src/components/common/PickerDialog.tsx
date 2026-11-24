@@ -92,17 +92,21 @@ export function PickerDialog(p: {
             onPick(it.id);
             onClose();
           }}
-          className={`relative flex h-full min-h-[108px] w-full flex-col items-start gap-1.5 rounded-2xl border p-3.5 text-left transition hover:-translate-y-0.5 ${
+          className={`relative flex h-full min-h-[124px] w-full flex-col items-start gap-1.5 rounded-2xl border p-3.5 text-left transition hover:-translate-y-0.5 ${
             active ? "border-teal-300/70 bg-teal-400/20" : "border-white/15 bg-white/[0.08] hover:border-white/35 hover:bg-white/[0.14]"
           }`}
         >
-          <span className="flex w-full items-start gap-2">
-            {Icon && <Icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-teal-200" aria-hidden />}
-            <span className="min-w-0 flex-1 text-[14px] font-bold leading-snug text-white">{it.name}</span>
+          <span className="flex w-full items-start gap-2.5">
+            {Icon && (
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-300 to-sky-500 text-slate-950 shadow">
+                <Icon className="h-5 w-5" aria-hidden />
+              </span>
+            )}
+            <span className="min-w-0 flex-1 text-[16px] font-extrabold leading-snug text-white">{it.name}</span>
             {active && <CheckCircle2 className="h-5 w-5 shrink-0 text-teal-300" aria-hidden />}
           </span>
           {it.badge}
-          {it.desc && <span className="text-[12px] leading-snug text-slate-300">{it.desc}</span>}
+          {it.desc && <span className="text-[13.5px] leading-snug text-slate-200">{it.desc}</span>}
         </button>
       </li>
     );
@@ -110,7 +114,7 @@ export function PickerDialog(p: {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/25 p-3 backdrop-blur-sm sm:p-6"
+      className="photo-skin fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/25 p-3 backdrop-blur-sm sm:p-6"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -194,22 +198,22 @@ export function PickerButton(p: {
 }) {
   const { label, value, placeholder, Icon, badge, onOpen, hint } = p;
   return (
-    <div>
+    <div className="photo-skin">
       <p className="mb-1.5 text-[13px] font-semibold text-slate-300">{label}</p>
       <button
         type="button"
         onClick={onOpen}
         aria-haspopup="dialog"
-        className="group flex min-h-[56px] w-full items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.05] px-4 py-2.5 text-left transition hover:border-teal-400/50 hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-400"
+        className="group flex min-h-[80px] w-full items-center gap-4 rounded-2xl border-2 border-teal-300/40 bg-gradient-to-r from-teal-400/[0.12] to-indigo-400/[0.10] px-5 py-3 text-left transition hover:border-teal-400/50 hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-400"
       >
         {Icon && (
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-400/15 text-teal-200 ring-1 ring-teal-300/30">
-            <Icon className="h-[18px] w-[18px]" aria-hidden />
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-300 to-sky-500 text-slate-950 shadow-lg">
+            <Icon className="h-7 w-7" aria-hidden />
           </span>
         )}
         <span className="min-w-0 flex-1">
-          <span className={`block truncate text-[15px] font-bold ${value ? "text-white" : "text-slate-400"}`}>{value || placeholder}</span>
-          {hint && <span className="mt-0.5 block truncate text-[12px] text-slate-400">{hint}</span>}
+          <span className={`block truncate text-[19px] font-extrabold ${value ? "text-white" : "text-slate-100"}`}>{value || placeholder}</span>
+          {hint && <span className="mt-0.5 block truncate text-[14px] text-slate-200">{hint}</span>}
         </span>
         {badge}
         <ChevronDown className="h-5 w-5 shrink-0 text-slate-400 transition group-hover:text-teal-300" aria-hidden />

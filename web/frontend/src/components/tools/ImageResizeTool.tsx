@@ -240,7 +240,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
   };
 
   return (
-    <div>
+    <div className="photo-skin">
       <div className="tool-form">
         <WorkspaceUploadField
             toolId="gorsel-boyutlandir"

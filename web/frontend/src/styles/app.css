@@ -4794,3 +4794,25 @@ html[data-auth-hide="1"] #root {
     animation: none;
   }
 }
+
+/* ── FOTOĞRAF / VİDEO ARAÇLARI GÖRÜNÜMÜ ───────────────────────────────────────
+   Yalnızca .photo-skin içinde geçerlidir (PDF araçları etkilenmez).
+   Koyu zemin korunur; gri ve küçük yazılar daha parlak ve büyük olur. */
+.photo-skin .text-slate-500,
+.photo-skin .text-slate-400 { color: #d5deec; }
+.photo-skin .text-slate-300 { color: #eaf0f9; }
+.photo-skin .text-slate-200 { color: #ffffff; }
+.photo-skin .text-\[11px\] { font-size: 13px; }
+.photo-skin .text-\[12px\],
+.photo-skin .text-\[12\.5px\] { font-size: 14px; }
+.photo-skin .text-\[13px\] { font-size: 15.5px; line-height: 1.5; }
+.photo-skin .text-\[14px\],
+.photo-skin .text-\[14\.5px\] { font-size: 16px; }
+.photo-skin .field-hint { color: #d5deec; font-size: 14.5px; }
+.photo-skin .field > span:first-child { color: #ffffff; font-size: 15.5px; font-weight: 700; }
+.photo-skin .text-teal-300 { color: #7cf2e4; }
+.photo-skin .text-amber-200\/90 { color: #fde68a; }
+.photo-skin .border-white\/10 { border-color: rgba(255, 255, 255, 0.22); }
+.photo-skin .primary-action { min-height: 56px; font-size: 17px; font-weight: 800; letter-spacing: 0.01em; }
+.photo-skin h2 { letter-spacing: -0.01em; }
+.photo-skin button.group { justify-content: flex-start; }

@@ -682,6 +682,14 @@ function MediaHubStrip({ language, onMediaChange }: { language: Language; onMedi
 }
 
 /** Fotoğraf ana sayfasının hero altı bölümleri: araçlar, 3 adım, dürüst güven notu. */
+const PHOTO_CARD_GRAD: Record<string, string> = {
+  "basvuru-fotografi": "bg-gradient-to-br from-sky-400 to-indigo-600",
+  "gorsel-sikistir": "bg-gradient-to-br from-emerald-400 to-teal-600",
+  "gorsel-boyutlandir": "bg-gradient-to-br from-violet-400 to-fuchsia-600",
+  "kimlik-karti-tek-sayfa": "bg-gradient-to-br from-amber-400 to-orange-600",
+  "cv-olustur": "bg-gradient-to-br from-rose-400 to-pink-600",
+};
+
 function PhotoSections({ language }: { language: Language }) {
   const tr = language === "tr";
   const tools = [
@@ -739,7 +747,7 @@ function PhotoSections({ language }: { language: Language }) {
       ];
   return (
     <>
-      <section id="tools" className="relative px-5 py-14 sm:px-8">
+      <section id="tools" className="photo-skin relative px-5 py-14 sm:px-8">
         <div className="mx-auto max-w-6xl">
           <h2 className="mb-8 text-center text-3xl font-extrabold text-white sm:text-4xl">
             {tr ? "Fotoğraf araçları" : "Photo tools"}
@@ -751,11 +759,11 @@ function PhotoSections({ language }: { language: Language }) {
                 href={localizedPath(`/tools/${t.slug}`, language)}
                 className="group flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-left transition hover:border-cyan-400/40 hover:bg-white/[0.07]"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500/30 to-indigo-500/20 text-sky-200 ring-1 ring-white/10">
-                  <t.Icon className="h-5 w-5" />
+                <span className={`flex h-16 w-16 items-center justify-center rounded-2xl text-white shadow-lg ring-1 ring-white/15 ${PHOTO_CARD_GRAD[t.slug] ?? "bg-gradient-to-br from-sky-400 to-indigo-600"}`}>
+                  <t.Icon className="h-8 w-8" />
                 </span>
-                <span className="text-lg font-bold text-white">{tr ? t.tr : t.en}</span>
-                <span className="text-[14px] leading-relaxed text-slate-400">{tr ? t.trDesc : t.enDesc}</span>
+                <span className="text-xl font-extrabold text-white">{tr ? t.tr : t.en}</span>
+                <span className="text-[16px] leading-relaxed text-slate-200">{tr ? t.trDesc : t.enDesc}</span>
               </a>
             ))}
           </div>
@@ -915,6 +923,20 @@ function Hero({
   const [heroCat, setHeroCat] = useState<HeroCatId>(media === "photo" ? "photo" : "pages");
   /** Hangi ana sayfa: PDF (/), Fotoğraf (/fotograf), Video (/video). Her biri ayrı sayfa. */
   const heroMedia = media;
+  const photoMode = heroMedia !== "pdf";
+  // Fotoğraf sayfasında araç kutuları büyük, renkli amblemli kartlar; PDF'de eski küçük kare.
+  const tileBox = photoMode
+    ? "w-[calc((100%-0.75rem)/2)] min-h-[172px] gap-3 rounded-3xl p-4 sm:w-[212px]"
+    : "aspect-square w-[calc((100%-1rem)/3)] gap-2 rounded-2xl p-2 sm:w-[112px]";
+  const emblemBox = photoMode ? "h-16 w-16 rounded-2xl text-white shadow-lg" : "h-9 w-9 rounded-xl";
+  const emblemIcon = photoMode ? "h-8 w-8" : "h-[18px] w-[18px]";
+  const tileLabel = photoMode ? "text-[16px] font-extrabold leading-snug" : "text-[13px] font-semibold leading-tight";
+  const PHOTO_GRAD: Record<string, string> = {
+    "basvuru-fotografi": "bg-gradient-to-br from-sky-400 to-indigo-600",
+    "gorsel-sikistir": "bg-gradient-to-br from-emerald-400 to-teal-600",
+    "gorsel-boyutlandir": "bg-gradient-to-br from-violet-400 to-fuchsia-600",
+    "kimlik-karti-tek-sayfa": "bg-gradient-to-br from-amber-400 to-orange-600",
+  };
   // Sayfa türü (PDF/Fotoğraf/Video) değişince araç seçimi o sayfanın başına döner.
   // Efekt yerine render sırasında sıfırlanır: eski seçimle yeni sayfa bir an bile görünmez.
   const [shownMedia, setShownMedia] = useState<HeroMedia>(media);
@@ -1175,7 +1197,7 @@ function Hero({
               </div>
             )}
 
-            <div className={heroMedia === "video" ? "hidden" : undefined}>
+            <div className={heroMedia === "video" ? "hidden" : photoMode ? "photo-skin" : undefined}>
             {/* Üst şerit: grup seçimi + (mobil) kamerayla tara */}
             <div className="relative flex flex-wrap items-center justify-center gap-x-3 gap-y-2 px-1 pb-3">
               {/* Kategori sekmeleri — 20 araç tek ızgarada altı satır kaplıyordu.
@@ -1286,18 +1308,18 @@ function Hero({
                             setEditorOn(false);
                             setPageTool(null);
                           }}
-                          className={`group flex flex-col items-center justify-center aspect-square w-[calc((100%-1rem)/3)] gap-2 rounded-2xl border p-2 sm:w-[112px] text-center transition ${
+                          className={`group flex flex-col items-center justify-center ${tileBox} text-center transition ${
                             active
                               ? "border-white/50 bg-white/[0.2] shadow-[0_10px_30px_-14px_rgba(255,255,255,0.55)] ring-1 ring-white/25"
                               : "border-white/20 bg-white/[0.08] hover:border-white/40 hover:bg-white/[0.14]"
                           }`}
                         >
                           <span
-                            className={`flex h-9 w-9 items-center justify-center rounded-xl ring-1 ${A.tile} ${A.icon} transition group-hover:scale-105`}
+                            className={`flex ${emblemBox} items-center justify-center ring-1 ${photoMode ? PHOTO_GRAD[it.id] ?? "" : `${A.tile} ${A.icon}`} transition group-hover:scale-105`}
                           >
-                            <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
+                            <Icon className={emblemIcon} strokeWidth={2} />
                           </span>
-                          <span className={`text-[13px] font-semibold leading-tight ${active ? "text-white" : "text-slate-100"}`}>
+                          <span className={`${tileLabel} ${active ? "text-white" : "text-slate-100"}`}>
                             {tr ? t.tr : t.en}
                           </span>
                         </button>
@@ -1314,7 +1336,7 @@ function Hero({
                             setAiTool(null);
                             setPageTool(null);
                           }}
-                          className={`group flex flex-col items-center justify-center aspect-square w-[calc((100%-1rem)/3)] gap-2 rounded-2xl border p-2 sm:w-[112px] text-center transition ${
+                          className={`group flex flex-col items-center justify-center ${tileBox} text-center transition ${
                             editorOn
                               ? "border-white/50 bg-white/[0.2] shadow-[0_10px_30px_-14px_rgba(255,255,255,0.55)] ring-1 ring-white/25"
                               : "border-white/20 bg-white/[0.08] hover:border-white/40 hover:bg-white/[0.14]"
@@ -1353,16 +1375,16 @@ function Hero({
                               setPageTool(it.slug);
                             }
                           }}
-                          className={`group flex flex-col items-center justify-center aspect-square w-[calc((100%-1rem)/3)] gap-2 rounded-2xl border p-2 sm:w-[112px] text-center transition ${
+                          className={`group flex flex-col items-center justify-center ${tileBox} text-center transition ${
                             active
                               ? "border-white/50 bg-white/[0.2] shadow-[0_10px_30px_-14px_rgba(255,255,255,0.55)] ring-1 ring-white/25"
                               : "border-white/20 bg-white/[0.08] hover:border-white/40 hover:bg-white/[0.14]"
                           }`}
                         >
-                          <span className={`flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-slate-500/25 to-slate-700/25 ring-1 ring-white/10 transition group-hover:scale-105 ${active ? "text-white" : "text-slate-200"}`}>
-                            <PageIcon className="h-[18px] w-[18px]" strokeWidth={2} />
+                          <span className={`flex ${emblemBox} items-center justify-center ring-1 ring-white/10 transition group-hover:scale-105 ${photoMode ? PHOTO_GRAD[it.slug] ?? "" : `bg-gradient-to-br from-slate-500/25 to-slate-700/25 ${active ? "text-white" : "text-slate-200"}`}`}>
+                            <PageIcon className={emblemIcon} strokeWidth={2} />
                           </span>
-                          <span className={`text-[13px] font-semibold leading-tight ${active ? "text-white" : "text-slate-100"}`}>
+                          <span className={`${tileLabel} ${active ? "text-white" : "text-slate-100"}`}>
                             {tr ? it.tr : it.en}
                           </span>
                         </button>
@@ -1428,7 +1450,7 @@ function Hero({
                           setEditorOn(false);
                           setPageTool(null);
                         }}
-                        className={`group flex flex-col items-center justify-center aspect-square w-[calc((100%-1rem)/3)] gap-2 rounded-2xl border p-2 sm:w-[112px] text-center transition ${
+                        className={`group flex flex-col items-center justify-center ${tileBox} text-center transition ${
                           active
                             ? "border-violet-400/45 bg-violet-500/15 shadow-[0_10px_30px_-16px_rgba(139,92,246,0.7)]"
                             : "border-white/20 bg-white/[0.08] hover:border-violet-400/50 hover:bg-white/[0.14]"

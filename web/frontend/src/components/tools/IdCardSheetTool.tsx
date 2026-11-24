@@ -232,7 +232,7 @@ export function IdCardSheetTool({ language }: { language: Language }) {
   }
 
   return (
-    <div className="tool-form">
+    <div className="tool-form photo-skin">
       <div className="field--full grid gap-4 sm:grid-cols-2">
         <Segmented
           label={tr ? "Belge türü" : "Document type"}
