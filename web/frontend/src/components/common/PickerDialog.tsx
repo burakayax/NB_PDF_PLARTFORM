@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { motion } from "framer-motion";
 import { CheckCircle2, ChevronDown, Search, X, type LucideIcon } from "lucide-react";
 
 /**
@@ -52,7 +53,7 @@ export function PickerDialog(p: {
   useEffect(() => {
     if (!open) return;
     setQuery("");
-    setGroup("all");
+    setGroup(items.find((it) => it.id === value)?.groupId ?? "all");
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
@@ -65,6 +66,7 @@ export function PickerDialog(p: {
       window.removeEventListener("keydown", onKey);
       window.clearTimeout(t);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, onClose]);
 
   const shown = useMemo(() => {
@@ -78,107 +80,117 @@ export function PickerDialog(p: {
 
   if (!open || typeof document === "undefined") return null;
 
+  const searching = query.trim().length > 0;
+  const renderItem = (it: PickerItem) => {
+    const active = it.id === value;
+    const Icon = it.Icon;
+    return (
+      <li key={it.id}>
+        <button
+          type="button"
+          role="option"
+          aria-selected={active}
+          onClick={() => {
+            onPick(it.id);
+            onClose();
+          }}
+          className={`flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition ${
+            active ? "bg-teal-400/20 ring-1 ring-teal-300/40" : "hover:bg-white/10"
+          }`}
+        >
+          {Icon && <Icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-teal-200" aria-hidden />}
+          <span className="min-w-0 flex-1">
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="text-[14.5px] font-bold leading-snug text-white">{it.name}</span>
+              {it.badge}
+            </span>
+            {it.desc && <span className="mt-0.5 block text-[12.5px] leading-snug text-slate-300">{it.desc}</span>}
+          </span>
+          {active && <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-300" aria-hidden />}
+        </button>
+      </li>
+    );
+  };
+
   return createPortal(
     <div
-      className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-md sm:p-6"
+      className="fixed inset-0 z-[120] flex justify-end bg-transparent"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div
+      <motion.div
         role="dialog"
         aria-modal="true"
         aria-label={labels.title}
-        className="flex max-h-[min(82dvh,720px)] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-slate-900/95 text-left shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]"
+        initial={{ x: 48, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 320, damping: 32 }}
+        className="m-2 flex w-[min(92vw,24rem)] flex-col overflow-hidden rounded-3xl border border-white/20 bg-slate-900/60 text-left shadow-[0_30px_90px_-20px_rgba(0,0,0,0.7)] backdrop-blur-2xl sm:m-4"
       >
-        <div className="flex items-start justify-between gap-3 border-b border-white/10 px-5 pb-3 pt-4">
+        <div className="flex items-start justify-between gap-3 px-5 pb-2 pt-4">
           <div className="min-w-0">
             <h2 className="text-[17px] font-extrabold tracking-tight text-white">{labels.title}</h2>
-            {labels.subtitle && <p className="mt-0.5 text-[13px] leading-snug text-slate-400">{labels.subtitle}</p>}
+            {labels.subtitle && <p className="mt-0.5 text-[13px] leading-snug text-slate-300">{labels.subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={labels.close}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 text-slate-300 transition hover:bg-white/10 hover:text-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-200 transition hover:bg-white/15 hover:text-white"
           >
             <X className="h-5 w-5" aria-hidden />
           </button>
         </div>
 
-        <div className="space-y-3 px-5 pt-3">
+        <div className="px-4 pb-2">
           <label className="relative block">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden />
             <input
               ref={searchRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={labels.searchPlaceholder}
               aria-label={labels.searchPlaceholder}
-              className="min-h-[44px] w-full rounded-xl border border-white/10 bg-white/[0.05] pl-9 pr-3 text-[14px] text-white placeholder:text-slate-500 focus:border-teal-400/60 focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-white/15 bg-white/10 pl-9 pr-3 text-[14px] text-white placeholder:text-slate-400 focus:border-teal-300/60 focus:outline-none"
             />
           </label>
-          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="tablist" aria-label={labels.title}>
-            {[{ id: "all", label: labels.all } as PickerGroup, ...groups].map((g) => {
-              const active = group === g.id;
-              const Icon = g.Icon;
-              return (
-                <button
-                  key={g.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setGroup(g.id)}
-                  className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-semibold transition ${
-                    active ? "border-teal-400/60 bg-teal-400/15 text-teal-100" : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25"
-                  }`}
-                >
-                  {Icon && <Icon className="h-4 w-4" aria-hidden />}
-                  {g.label}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
-        <ul className="mt-2 flex-1 space-y-1.5 overflow-y-auto px-3 pb-4 pt-1" role="listbox" aria-label={labels.title}>
-          {shown.map((it) => {
-            const active = it.id === value;
-            const Icon = it.Icon;
-            return (
-              <li key={it.id}>
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={active}
-                  onClick={() => {
-                    onPick(it.id);
-                    onClose();
-                  }}
-                  className={`flex w-full items-start gap-3 rounded-2xl border p-3 text-left transition ${
-                    active ? "border-teal-400/60 bg-teal-400/[0.09]" : "border-transparent hover:border-white/15 hover:bg-white/[0.05]"
-                  }`}
-                >
-                  {Icon && (
-                    <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 ${active ? "bg-teal-400/20 text-teal-200 ring-teal-300/40" : "bg-white/[0.06] text-slate-300 ring-white/10"}`}>
-                      <Icon className="h-[18px] w-[18px]" aria-hidden />
-                    </span>
-                  )}
-                  <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className="text-[14.5px] font-bold leading-snug text-slate-50">{it.name}</span>
-                      {it.badge}
-                    </span>
-                    {it.desc && <span className="mt-0.5 block text-[12.5px] leading-snug text-slate-400">{it.desc}</span>}
-                  </span>
-                  {active && <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-teal-300" aria-hidden />}
-                </button>
-              </li>
-            );
-          })}
-          {shown.length === 0 && <li className="px-3 py-8 text-center text-[13px] text-slate-400">{labels.empty}</li>}
-        </ul>
-      </div>
+        <div className="flex-1 overflow-y-auto px-3 pb-4" role="listbox" aria-label={labels.title}>
+          {searching ? (
+            <ul className="space-y-1">
+              {shown.map(renderItem)}
+              {shown.length === 0 && <li className="px-3 py-8 text-center text-[13px] text-slate-300">{labels.empty}</li>}
+            </ul>
+          ) : (
+            groups.map((g) => {
+              const list = items.filter((it) => it.groupId === g.id);
+              if (list.length === 0) return null;
+              const isOpen = group === g.id;
+              const Icon = g.Icon;
+              const hasSelected = list.some((it) => it.id === value);
+              return (
+                <div key={g.id} className="border-b border-white/10 last:border-0">
+                  <button
+                    type="button"
+                    onClick={() => setGroup(isOpen ? "all" : g.id)}
+                    aria-expanded={isOpen}
+                    className="flex min-h-[48px] w-full items-center gap-3 rounded-xl px-3 text-left transition hover:bg-white/10"
+                  >
+                    {Icon && <Icon className="h-[18px] w-[18px] shrink-0 text-teal-200" aria-hidden />}
+                    <span className="flex-1 text-[15px] font-extrabold text-white">{g.label}</span>
+                    {hasSelected && <span className="h-2 w-2 rounded-full bg-teal-300" aria-hidden />}
+                    <span className="text-[12px] font-semibold text-slate-300">{list.length}</span>
+                    <ChevronDown className={`h-4 w-4 shrink-0 text-slate-300 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden />
+                  </button>
+                  {isOpen && <ul className="mb-2 space-y-1 pl-2">{list.map(renderItem)}</ul>}
+                </div>
+              );
+            })
+          )}
+        </div>
+      </motion.div>
     </div>,
     document.body,
   );
