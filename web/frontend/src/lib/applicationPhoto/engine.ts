@@ -335,7 +335,20 @@ export function runChecks(i: CheckInput): Check[] {
       detail: `${fmtBytes(result.bytes)} (${parts.join(", ")})`,
     });
   } else {
-    out.push({ id: "bytes", status: "ok", label: T(lang, "Dosya boyutu", "File size"), detail: fmtBytes(result.bytes) });
+    // Sınır yoksa "uyuyor" denemez: karşılaştırılacak bir rakam yok.
+    const noLimit = rule.trust === "standard";
+    out.push({
+      id: "bytes",
+      status: noLimit ? "warn" : "ok",
+      label: T(lang, "Dosya boyutu", "File size"),
+      detail: noLimit
+        ? T(
+            lang,
+            `${fmtBytes(result.bytes)} — bu ölçü için bilinen bir KB sınırı yok, kontrol edilemedi. Başvuru ekranında sınır yazıyorsa «Kendi sınırım» ile girin.`,
+            `${fmtBytes(result.bytes)} — no known KB limit for this size, so it could not be checked. If the application screen states a limit, enter it under «My own limit».`,
+          )
+        : fmtBytes(result.bytes),
+    });
   }
 
   // 5) Zemin (tahmini)
