@@ -538,27 +538,32 @@ function TrustBadge({ trust, lang }: { trust: Trust; lang: "tr" | "en" }) {
 
 function SpecChips({ rule, spec, lang }: { rule: AppPhotoRule; spec: Spec; lang: "tr" | "en" }) {
   const tr = lang === "tr";
-  const chips: string[] = [];
+  // Her özet "Başlık: değer" biçimindedir; başlıklar büyük harfle başlar, birimler hep yazılır.
+  const chips: { k: string; v: string }[] = [];
+  const kbText = (kb: number) => (kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`);
   if (rule.userLimits) {
-    chips.push(tr ? "Ölçü: girdiğiniz sınıra göre" : "Size: per the limit you enter");
+    chips.push({ k: tr ? "Ölçü" : "Size", v: tr ? "Girdiğiniz sınıra göre" : "Per the limit you enter" });
   } else {
-    chips.push(`${spec.outW}×${spec.outH} px`);
-    if (rule.pxMin && (rule.pxMin.w !== spec.outW || rule.pxMin.h !== spec.outH)) chips.push(tr ? `en az ${rule.pxMin.w}×${rule.pxMin.h}` : `min ${rule.pxMin.w}×${rule.pxMin.h}`);
-    if (rule.pxMax) chips.push(tr ? `en çok ${rule.pxMax.w}×${rule.pxMax.h}` : `max ${rule.pxMax.w}×${rule.pxMax.h}`);
-    if (rule.mm) chips.push(`${rule.mm.w}×${rule.mm.h} mm`);
+    chips.push({ k: tr ? "Ölçü" : "Size", v: `${spec.outW}×${spec.outH} px` });
+    if (rule.pxMin && (rule.pxMin.w !== spec.outW || rule.pxMin.h !== spec.outH)) chips.push({ k: tr ? "En az" : "Minimum", v: `${rule.pxMin.w}×${rule.pxMin.h} px` });
+    if (rule.pxMax) chips.push({ k: tr ? "En çok" : "Maximum", v: `${rule.pxMax.w}×${rule.pxMax.h} px` });
+    if (rule.mm) chips.push({ k: tr ? "Baskı ölçüsü" : "Print size", v: `${rule.mm.w}×${rule.mm.h} mm` });
   }
-  chips.push("JPEG");
-  if (rule.kb?.min != null) chips.push(tr ? `en az ${rule.kb.min} KB` : `min ${rule.kb.min} KB`);
-  if (rule.kb?.max != null) chips.push(tr ? `en çok ${rule.kb.max >= 1000 ? rule.kb.max / 1000 + " MB" : rule.kb.max + " KB"}` : `max ${rule.kb.max >= 1000 ? rule.kb.max / 1000 + " MB" : rule.kb.max + " KB"}`);
-  if (rule.mustBeSquare) chips.push(tr ? "kare" : "square");
-  if (rule.bg === "white") chips.push(tr ? "beyaz zemin" : "white background");
-  if (rule.bg === "light") chips.push(tr ? "açık ve düz zemin" : "plain light background");
+  chips.push({ k: tr ? "Biçim" : "Format", v: "JPEG" });
+  if (rule.kb?.min != null && rule.kb?.max != null) chips.push({ k: tr ? "Dosya boyutu" : "File size", v: `${kbText(rule.kb.min)} – ${kbText(rule.kb.max)}` });
+  else if (rule.kb?.max != null) chips.push({ k: tr ? "Dosya boyutu" : "File size", v: `${tr ? "En çok" : "At most"} ${kbText(rule.kb.max)}` });
+  else if (rule.kb?.min != null) chips.push({ k: tr ? "Dosya boyutu" : "File size", v: `${tr ? "En az" : "At least"} ${kbText(rule.kb.min)}` });
+  if (rule.mustBeSquare) chips.push({ k: tr ? "Şekil" : "Shape", v: tr ? "Kare" : "Square" });
+  if (rule.bg === "white") chips.push({ k: tr ? "Zemin" : "Background", v: tr ? "Beyaz" : "White" });
+  if (rule.bg === "light") chips.push({ k: tr ? "Zemin" : "Background", v: tr ? "Açık ve düz" : "Plain and light" });
   return (
-    <div className="flex flex-wrap gap-2" aria-label={tr ? "Kural özeti" : "Rule summary"}>
+    <ul className="flex flex-wrap gap-2" aria-label={tr ? "Kural özeti" : "Rule summary"}>
       {chips.map((c) => (
-        <span key={c} className="rounded-lg border border-white/10 bg-slate-900/60 px-2.5 py-1 text-[12px] font-semibold text-slate-100">{c}</span>
+        <li key={c.k} className="rounded-lg border border-white/10 bg-slate-900/60 px-2.5 py-1 text-[12px] text-slate-100">
+          <span className="text-slate-400">{c.k}:</span> <span className="font-bold">{c.v}</span>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 

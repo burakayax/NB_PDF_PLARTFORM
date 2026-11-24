@@ -64,7 +64,7 @@ export const RULES: AppPhotoRule[] = [
       name: "ABD vizesi (DS-160 dijital fotoğraf)",
       desc: "Kare, 600×600 piksel, JPEG, en çok 240 KB.",
       tips: [
-        "Resmî sayfa kare görüntü ister: 600×600 ile 1200×1200 piksel arası; biz tam 600×600 üretiriz.",
+        "Kare görüntü beklenir (yaygın bilgiye göre 600×600 ile 1200×1200 piksel arası); biz tam 600×600 üretiriz.",
         "Dosya JPEG olmalı ve 240 KB'ı aşmamalı; gerekirse sıkıştırırız.",
         "Bu değerleri resmî sayfayı doğrudan okuyarak teyit edemedik; başvurmadan önce resmî sayfadan kontrol edin.",
         "Zemin, poz ve gözlük kuralları için resmî sayfayı mutlaka okuyun.",
@@ -74,7 +74,7 @@ export const RULES: AppPhotoRule[] = [
       name: "US visa (DS-160 digital photo)",
       desc: "Square, 600×600 pixels, JPEG, 240 KB or less.",
       tips: [
-        "The official page asks for a square image between 600×600 and 1200×1200 pixels; we output exactly 600×600.",
+        "A square image is expected (commonly 600×600 to 1200×1200 pixels); we output exactly 600×600.",
         "The file must be JPEG and no larger than 240 KB; we compress as needed.",
         "We could not confirm these values by reading the official page directly; check the official page before you apply.",
         "Read the official page for background, pose and glasses rules.",
