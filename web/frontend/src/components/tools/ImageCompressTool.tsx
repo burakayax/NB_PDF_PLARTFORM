@@ -379,8 +379,8 @@ export function ImageCompressTool({ language }: { language: Language }) {
               <span>{tr ? "Nasıl küçültelim?" : "How should we shrink it?"}</span>
               <div className="grid grid-cols-2 gap-2">
                 {([
-                  { id: "quality" as Mode, tr: "Ben ayarlayayım", en: "I'll adjust it" },
-                  { id: "target" as Mode, tr: "Şu boyutun altına insin", en: "Keep it under a size" },
+                  { id: "quality" as Mode, tr: "Kaliteyi ben seçeyim", en: "I'll pick the quality" },
+                  { id: "target" as Mode, tr: "Dosya şu boyutun altına insin", en: "Keep the file under a size" },
                 ]).map((m) => (
                   <button
                     key={m.id}
@@ -403,7 +403,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
                     ? "Dosyanın en fazla kaç KB olacağını seçin. Fotoğrafı o boyutun altına indiririz, görüntüyü mümkün olduğunca net tutarız."
                     : "Give a size; we keep quality at the highest value that stays under it."
                   : tr
-                    ? "Kaliteyi siz seçersiniz, dosya boyutu ona göre çıkar. Emin değilseniz olduğu gibi bırakın, hazır ayar iyi sonuç verir."
+                    ? "Aşağıdaki çubukla kaliteyi siz belirlersiniz; dosya boyutu ona göre çıkar. Emin değilseniz çubuğa dokunmayın, hazır ayar iyi sonuç verir."
                     : "You set the quality; the size follows from it."}
               </span>
             </div>
@@ -445,8 +445,36 @@ export function ImageCompressTool({ language }: { language: Language }) {
               </div>
             )}
 
+            {mode === "quality" && (
+            <label className="field field--full">
+              <span>
+                {tr ? "Görüntü kalitesi" : "Picture quality"}: <span className="text-nb-accent">%{quality}</span>
+              </span>
+              <input
+                type="range"
+                min={20}
+                max={95}
+                step={5}
+                value={quality}
+                disabled={format === "image/png"}
+                onChange={(e) => setQuality(Number(e.target.value))}
+                className="accent-cyan-500 disabled:opacity-40"
+                style={{ padding: 0, border: 0, background: "transparent" }}
+              />
+              <span className="field-hint">
+                {format === "image/png"
+                    ? tr
+                      ? "PNG dosyalarında bu çubuk çalışmaz. Daha çok küçülsün istiyorsanız aşağıdan dosya türünü JPEG veya WebP yapın."
+                      : "PNG is lossless — the quality slider has no effect. Pick WebP or JPEG as the format for the biggest savings."
+                    : tr
+                      ? "Yüksek kalite = daha net ama büyük dosya. Çoğu fotoğrafta %70 civarı gözle fark edilmez, dosyayı ciddi küçültür. Çok düşürürseniz yazılar bozulur."
+                      : "Around 70% gives a big size reduction with loss that's usually invisible for photos. Below that, text and fine detail degrade first."}
+              </span>
+            </label>
+            )}
+
             <div className="field--full">
-              <Collapsible title={tr ? "Daha fazla seçenek (isteğe bağlı)" : "More options (optional)"} summary={`${format === "auto" ? (tr ? "Aynı tür" : "Same format") : format.replace("image/", "").toUpperCase()} · ${maxDim ? tr ? "küçültülür" : "shrunk" : tr ? "küçültme yok" : "no shrinking"}${mode === "quality" && format !== "image/png" ? " · %" + quality : ""}`}>
+              <Collapsible title={tr ? "Dosya türü ve fotoğraf küçültme (çoğu kişi dokunmaz)" : "File type and photo shrinking (most people skip this)"} summary={`${format === "auto" ? (tr ? "Aynı tür" : "Same format") : format.replace("image/", "").toUpperCase()} · ${maxDim ? tr ? "küçültülür" : "shrunk" : tr ? "küçültme yok" : "no shrinking"}${mode === "quality" && format !== "image/png" ? " · %" + quality : ""}`}>
                 <div className="grid gap-4 sm:grid-cols-2">
             <label className="field">
               <span>{tr ? "Dosya türü" : "File type"}</span>
@@ -479,35 +507,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
               </span>
             </label>
 
-            <label className="field field--full">
-              <span>
-                {tr ? "Görüntü kalitesi" : "Picture quality"}: <span className="text-nb-accent">%{quality}</span>
-              </span>
-              <input
-                type="range"
-                min={20}
-                max={95}
-                step={5}
-                value={quality}
-                disabled={format === "image/png" || mode === "target"}
-                onChange={(e) => setQuality(Number(e.target.value))}
-                className="accent-cyan-500 disabled:opacity-40"
-                style={{ padding: 0, border: 0, background: "transparent" }}
-              />
-              <span className="field-hint">
-                {mode === "target"
-                  ? tr
-                    ? "Hedef boyut modunda kaliteyi biz seçiyoruz — hedefin altında kalan en yüksek değeri buluruz ve kaç çıktığını sonuç ekranında yazarız."
-                    : "In target-size mode we choose the quality — the highest value that stays under your target — and tell you what it turned out to be."
-                  : format === "image/png"
-                    ? tr
-                      ? "PNG kayıpsızdır — kalite ayarı işlemez. En çok kazanç için biçim olarak WebP veya JPEG seçin."
-                      : "PNG is lossless — the quality slider has no effect. Pick WebP or JPEG as the format for the biggest savings."
-                    : tr
-                      ? "Yüksek kalite = daha net ama büyük dosya. Çoğu fotoğrafta %70 civarı gözle fark edilmez, dosyayı ciddi küçültür. Çok düşürürseniz yazılar bozulur."
-                      : "Around 70% gives a big size reduction with loss that's usually invisible for photos. Below that, text and fine detail degrade first."}
-              </span>
-            </label>
+
                 </div>
               </Collapsible>
             </div>

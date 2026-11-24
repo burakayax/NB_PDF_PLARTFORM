@@ -385,7 +385,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
             </div>
 
             <div className="field--full">
-              <Collapsible title={tr ? "Daha fazla seçenek (isteğe bağlı)" : "More options (optional)"} summary={`${tr ? { cover: "Fazlası kırpılır", contain: "Boşluk eklenir", stretch: "Esnetilir" }[fit] : { cover: "Excess cropped", contain: "Padding added", stretch: "Stretched" }[fit]} · ${format === "auto" ? (tr ? "aynı tür" : "same format") : format.replace("image/", "").toUpperCase()}${format !== "image/png" ? " · %" + quality : ""}`}>
+              <Collapsible title={tr ? "Fotoğrafın oturuşu, dosya türü, kalite (çoğu kişi dokunmaz)" : "Fit, file type, quality (most people skip this)"} summary={`${tr ? { cover: "Fazlası kırpılır", contain: "Boşluk eklenir", stretch: "Esnetilir" }[fit] : { cover: "Excess cropped", contain: "Padding added", stretch: "Stretched" }[fit]} · ${format === "auto" ? (tr ? "aynı tür" : "same format") : format.replace("image/", "").toUpperCase()}${format !== "image/png" ? " · %" + quality : ""}`}>
                 <div className="grid gap-4 sm:grid-cols-2">
             <label className="field">
               <span>{tr ? "Fotoğraf bu ölçüye nasıl otursun?" : "How should the photo fit this size?"}</span>
