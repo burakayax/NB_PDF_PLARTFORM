@@ -361,8 +361,8 @@ export function runChecks(i: CheckInput): Check[] {
       detail: noLimit
         ? T(
             lang,
-            `${fmtBytes(result.bytes)} — bu ölçü için bilinen bir KB sınırı yok, kontrol edilemedi. Başvuru ekranında sınır yazıyorsa «Kendi sınırım» ile girin.`,
-            `${fmtBytes(result.bytes)} — no known KB limit for this size, so it could not be checked. If the application screen states a limit, enter it under «My own limit».`,
+            `${fmtBytes(result.bytes)} — bu ölçü için bilinen bir KB sınırı yok, kontrol edilemedi. Başvuru ekranında bir KB sınırı yazıyorsa onu yukarıdaki sınır bölümüne girin.`,
+            `${fmtBytes(result.bytes)} — no known KB limit for this size, so it could not be checked. If the application screen states a KB limit, enter it in the limit section above.`,
           )
         : fmtBytes(result.bytes),
     });

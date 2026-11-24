@@ -445,7 +445,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
               </div>
             )}
 
-            <div className="field field--full">
+            <div className="field--full">
               <Collapsible title={tr ? "Gelişmiş ayarlar (isteğe bağlı)" : "Advanced settings (optional)"} summary={`${format === "auto" ? (tr ? "Aynı biçim" : "Same format") : format.replace("image/", "").toUpperCase()} · ${maxDim ? (tr ? "uzun kenar " : "long edge ") + maxDim + " px" : tr ? "orijinal ölçü" : "original size"}${mode === "quality" && format !== "image/png" ? " · %" + quality : ""}`}>
                 <div className="grid gap-4 sm:grid-cols-2">
             <label className="field">

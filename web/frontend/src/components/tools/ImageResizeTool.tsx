@@ -312,7 +312,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
               </div>
             </div>
 
-            <div className="field field--full">
+            <div className="field--full space-y-2">
               <PickerButton
                 label={tr ? "Hazır ölçüler" : "Ready-made sizes"}
                 value={presetItems.find((it) => it.id === preset)?.name ?? ""}
@@ -343,7 +343,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
                 }}
               />
               {["instagram", "facebook", "x", "linkedin", "youtube", "web"].includes(SIZE_PRESETS.find((p) => p.id === preset)?.group ?? "") && (
-                <span className="field-hint text-amber-200/90">
+                <span className="field-hint block text-amber-200/90">
                   {tr
                     ? "Bu ölçüler yaygın kullanılan değerlerdir; platformlar ölçüyü zaman zaman değiştirir ve biz güncel sayfalarını tek tek okumadık. Yüklemeden önce platformun yardım sayfasından kontrol edin."
                     : "These are commonly used sizes; platforms change them from time to time and we have not checked each platform's current page. Check the platform's help page before uploading."}
@@ -384,7 +384,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
               </label>
             </div>
 
-            <div className="field field--full">
+            <div className="field--full">
               <Collapsible title={tr ? "Gelişmiş ayarlar (isteğe bağlı)" : "Advanced settings (optional)"} summary={`${tr ? { cover: "Doldur", contain: "Sığdır", stretch: "Esnet" }[fit] : { cover: "Fill", contain: "Fit", stretch: "Stretch" }[fit]} · ${format === "auto" ? (tr ? "aynı biçim" : "same format") : format.replace("image/", "").toUpperCase()}${format !== "image/png" ? " · %" + quality : ""}`}>
                 <div className="grid gap-4 sm:grid-cols-2">
             <label className="field">

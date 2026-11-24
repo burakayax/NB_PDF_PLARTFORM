@@ -166,7 +166,7 @@ export const RULES: AppPhotoRule[] = [
       tips: [
         "Ölçü yaygın standarttır; sistemlerin piksel veya KB sınırını yayımlamadığı durumlarda başvuru ekranındaki sınır esastır.",
         "Fotoğraf düz beyaz zeminli, renkli, nötr ifadeli ve rötuşsuz olmalıdır.",
-        "Baskı için 300 DPI üzerinden hesaplanır; dijital yüklemede ekrandaki sınırı «Kendi sınırım» ile girebilirsiniz.",
+        "Baskı için 300 DPI üzerinden hesaplanır; dijital yüklemede başvuru ekranındaki KB sınırını yukarıdaki «en fazla … KB» bölümüne girebilirsiniz.",
       ],
     },
     en: {
@@ -175,7 +175,7 @@ export const RULES: AppPhotoRule[] = [
       tips: [
         "This is the common standard size; where a system does not publish pixel or KB limits, the limit on the application screen governs.",
         "Plain white background, colour, neutral expression, no retouching.",
-        "Calculated at 300 DPI for print; for uploads, enter the on-screen limit under «My own limit».",
+        "Calculated at 300 DPI for print; for uploads, enter the KB limit shown on the application screen in the “max … KB” section above.",
       ],
     },
   },
@@ -188,7 +188,7 @@ export const RULES: AppPhotoRule[] = [
       tips: [
         "Birçok ülkede kullanılan yaygın ölçüdür; konsolosluğun veya başvuru merkezinin yükleme ekranındaki sınır esastır.",
         "Düz, açık renkli zemin ve nötr ifade beklenir.",
-        "Yükleme boyutu sınırı varsa «Kendi sınırım» ile girin; araç dosyayı o sınıra göre hazırlar.",
+        "Yükleme boyutu sınırı varsa yukarıdaki «en fazla … KB» bölümüne girin; araç dosyayı o sınıra göre hazırlar.",
       ],
     },
     en: {
@@ -197,7 +197,7 @@ export const RULES: AppPhotoRule[] = [
       tips: [
         "A common size in many countries; the limit on the consulate's or visa centre's upload screen governs.",
         "Plain light background and a neutral expression are expected.",
-        "If there is an upload size limit, enter it under «My own limit».",
+        "If there is an upload size limit, enter it in the “max … KB” section above.",
       ],
     },
   },
