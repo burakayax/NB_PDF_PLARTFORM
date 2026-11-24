@@ -721,7 +721,11 @@ function CropStage(p: {
     const el = wrapRef.current;
     if (!el) return;
     const ro = new ResizeObserver(() => {
-      const avail = el.clientWidth;
+      // Kartın iç boşluğu (padding) düşülür; yoksa tuval karttan taşar, sağ taraf kesilir
+      // ve kişi çerçevenin görünmeyen kısmını bilmeden yüzünü hizalar.
+      const card = (el.firstElementChild as HTMLElement | null) ?? el;
+      const cs = window.getComputedStyle(card);
+      const avail = Math.floor(card.clientWidth - parseFloat(cs.paddingLeft || "0") - parseFloat(cs.paddingRight || "0"));
       setCssW(Math.max(200, Math.min(avail, Math.round(460 * aspect), 380)));
     });
     ro.observe(el);
