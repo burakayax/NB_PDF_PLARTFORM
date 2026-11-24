@@ -405,8 +405,8 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
             )}
             {!needsLimits && rule.trust === "standard" && (
               <Collapsible
-                title={tr ? "Yükleme sayfasında «en fazla … KB» yazıyorsa seçin (yazmıyorsa boş bırakın)" : "If the upload page says “max … KB”, pick it (otherwise leave it empty)"}
-                summary={kbMax ? `${tr ? "En fazla" : "At most"} ${kbMax} KB` : tr ? "Sınır girilmedi" : "No limit entered"}
+                title={tr ? "Başvuru sayfası bir KB sınırı yazıyorsa buraya girin" : "If the application page states a KB limit, enter it here"}
+                summary={kbMax ? `${tr ? "En fazla" : "At most"} ${kbMax} KB` : tr ? "Sınır girmediniz — gerekmiyorsa böyle bırakın" : "No limit entered — leave as is if not needed"}
               >
                 <KbRow tr={tr} value={kbMax} onChange={setKbMax} />
               </Collapsible>
@@ -623,10 +623,7 @@ function LimitsForm(p: {
     <Collapsible title={tr ? "Başvuru sitesi fotoğraf için bir sınır yazıyor mu?" : "Does the application site state a limit for the photo?"} summary={limitSummary}>
     <div className="space-y-3.5">
       <div>
-        <p className="text-[14px] font-bold text-white">
-          {tr ? "Başvuru sitesi fotoğraf için bir sınır yazıyor mu?" : "Does the application site state a limit for the photo?"}
-        </p>
-        <p className="mt-1 text-[13px] leading-relaxed text-slate-400">
+        <p className="text-[13px] leading-relaxed text-slate-400">
           {tr
             ? "Fotoğrafı yükleyeceğiniz sayfada genellikle «en fazla 200 KB» ya da «600×800 piksel» gibi bir yazı olur. Bu kurum, ölçüyü önceden herkese açık yazmıyor; o yüzden sizin bakmanız gerekir. Göremiyorsanız sorun değil."
             : "The page where you upload the photo usually says something like “max 200 KB” or “600×800 pixels”. This institution doesn't publish the size in advance, so it's up to you to check. If you can't see one, that's fine."}
@@ -657,11 +654,11 @@ function LimitsForm(p: {
           </div>
           <details className="group rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2">
             <summary className="cursor-pointer text-[13px] font-semibold text-slate-200">
-              {tr ? "Daha fazla ayar (isteğe bağlı)" : "More options (optional)"}
+              {tr ? "Başvuru sayfası piksel ya da en az KB de yazıyorsa tıklayın" : "Click if the page also states pixels or a minimum KB"}
             </summary>
             <div className="mt-3 grid gap-3 sm:grid-cols-4">
               <label className="block text-[12px] font-semibold text-slate-300">
-                {tr ? "En az KB" : "Min KB"}
+                {tr ? "En az kaç KB?" : "Minimum KB"}
                 <input className={`${inp} mt-1`} inputMode="decimal" value={p.kbMin} onChange={(e) => p.setKbMin(e.target.value.replace(/[^0-9.,]/g, ""))} placeholder="—" />
               </label>
               <label className="block text-[12px] font-semibold text-slate-300">
@@ -673,7 +670,7 @@ function LimitsForm(p: {
                 <input className={`${inp} mt-1`} inputMode="numeric" value={p.hPx} onChange={(e) => p.setHPx(e.target.value.replace(/[^0-9]/g, ""))} placeholder="—" />
               </label>
               <label className="block text-[12px] font-semibold text-slate-300">
-                {tr ? "Şekil (en/boy)" : "Shape (ratio)"}
+                {tr ? "Fotoğraf şekli" : "Photo shape"}
                 <select className={`${inp} mt-1 [color-scheme:dark]`} value={p.aspectId} onChange={(e) => p.setAspectId(e.target.value)}>
                   {ASPECT_CHOICES.map((a) => (
                     <option key={a.id} value={a.id} className="bg-slate-900">{tr ? a.tr : a.en}</option>
@@ -683,7 +680,7 @@ function LimitsForm(p: {
             </div>
             <p className="mt-2 text-[12px] text-slate-400">
               {tr
-                ? "Piksel yazmazsanız kısa kenar 600 piksel olur; KB sınırı varsa gerekirse ölçü kademeli küçültülür."
+                ? "Boş bıraktıklarınız için araç güvenli bir ölçü seçer. KB sınırına sığmazsa fotoğraf biraz küçültülür; bunu sonuçta size söyleriz."
                 : "If you don't type pixels, the short side is 600 px; with a KB limit the size is reduced step by step if needed."}
             </p>
           </details>
@@ -869,7 +866,7 @@ function CropStage(p: {
         <button type="button" className={btn} onClick={p.onReset}>{tr ? "Ortala" : "Reset"}</button>
         {p.showGuideToggle && (
           <button type="button" className={`${btn} ${p.guidesOn ? "border-teal-400/50 text-teal-100" : ""}`} aria-pressed={p.guidesOn} onClick={() => p.onGuides(!p.guidesOn)}>
-            {tr ? "Baş kılavuzu" : "Head guide"}
+            {tr ? "Yüz çerçevesini göster" : "Show face frame"}
           </button>
         )}
         <button type="button" className={`${btn} hover:border-red-400/40 hover:text-red-300`} onClick={p.onRemove} aria-label={tr ? "Fotoğrafı kaldır" : "Remove photo"}>
@@ -878,7 +875,7 @@ function CropStage(p: {
       </div>
 
       <div className="flex flex-wrap items-center gap-2 text-[12px] text-slate-400">
-        <span className="font-semibold">{tr ? "Boşluk rengi" : "Gap colour"}:</span>
+        <span className="font-semibold">{tr ? "Boş kalan yerin rengi" : "Colour of empty areas"}:</span>
         {BG_CHOICES.map((c) => (
           <button
             key={c.id}
@@ -895,7 +892,7 @@ function CropStage(p: {
       <p className="truncate text-[11px] text-slate-500" title={p.fileName}>{p.fileName}</p>
       {p.guides && (
         <p className="text-[11px] leading-snug text-slate-500">
-          {tr ? "Baş kılavuzu yalnızca hizalamaya yardım eder; kuralın kendisi değildir." : "The head guide only helps alignment; it is not part of the rule."}
+          {tr ? "Yüz çerçevesi yalnızca yüzü ortalamanıza yardım eder; kurumun şartı değildir." : "The head guide only helps alignment; it is not part of the rule."}
         </p>
       )}
     </div>

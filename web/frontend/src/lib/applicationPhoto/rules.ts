@@ -395,12 +395,12 @@ export const GROUP_ORDER: RuleGroup[] = ["exam", "public", "visa", "school", "ca
 
 /** Ekran-modu için hazır oran seçenekleri. */
 export const ASPECT_CHOICES: { id: string; aspect: number; tr: string; en: string }[] = [
-  { id: "3:4", aspect: 3 / 4, tr: "3:4 (dikey)", en: "3:4 (portrait)" },
-  { id: "4:5", aspect: 4 / 5, tr: "4:5 (dikey)", en: "4:5 (portrait)" },
-  { id: "1:1", aspect: 1, tr: "1:1 (kare)", en: "1:1 (square)" },
-  { id: "35:45", aspect: 35 / 45, tr: "35×45 mm oranı", en: "35×45 mm ratio" },
-  { id: "50:60", aspect: 50 / 60, tr: "50×60 mm oranı", en: "50×60 mm ratio" },
-  { id: "45:60", aspect: 45 / 60, tr: "45×60 mm oranı", en: "45×60 mm ratio" },
+  { id: "3:4", aspect: 3 / 4, tr: "Dikey dikdörtgen (3:4)", en: "3:4 (portrait)" },
+  { id: "4:5", aspect: 4 / 5, tr: "Dikey, biraz kısa (4:5)", en: "4:5 (portrait)" },
+  { id: "1:1", aspect: 1, tr: "Kare", en: "1:1 (square)" },
+  { id: "35:45", aspect: 35 / 45, tr: "Vize / Schengen boyu (35×45 mm)", en: "35×45 mm ratio" },
+  { id: "50:60", aspect: 50 / 60, tr: "Biyometrik boy (50×60 mm)", en: "50×60 mm ratio" },
+  { id: "45:60", aspect: 45 / 60, tr: "Vesikalık boy (45×60 mm)", en: "45×60 mm ratio" },
 ];
 
 /** Ekran modunda hazır KB üst sınırı düğmeleri (rakamlar öneri değil, yaygın seçimler). */
