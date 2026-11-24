@@ -424,10 +424,15 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
               {rule.source && (
                 <a href={rule.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-teal-300 hover:underline">
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-                  {tr ? "Resmî kaynak" : "Official source"}: {rule.source.label}
+                  {rule.trust === "official" ? (tr ? "Resmî kaynak" : "Official source") : tr ? "Kontrol edeceğiniz resmî sayfa" : "Official page to check"}: {rule.source.label}
                 </a>
               )}
-              {rule.source && <span>{tr ? "Son kontrol" : "Last checked"}: {dateTr(rule.source.checked, tr)}</span>}
+              {rule.source && rule.trust === "official" && <span>{tr ? "Son kontrol" : "Last checked"}: {dateTr(rule.source.checked, tr)}</span>}
+              {rule.source && rule.trust === "standard" && (
+                <span className="text-amber-200/90">
+                  {tr ? "Bu ölçüler yaygın kullanıma dayanır; kurumun sayfası bizim tarafımızdan doğrudan okunmadı. Başvurmadan önce sayfadan kontrol edin." : "These sizes reflect common use; we did not read the institution's page directly. Check it before you apply."}
+                </span>
+              )}
               <span className="text-amber-200/90">
                 {tr ? "Kurum ekranındaki ya da kılavuzdaki güncel şart esastır; kurallar değişebilir." : "The current requirement on the institution's screen or guide governs; rules may change."}
               </span>
