@@ -44,9 +44,14 @@ const clampInt = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi
 
 /** Kural + (varsa) kullanıcı sınırlarından çıktı tanımı üret. */
 export function buildSpec(rule: AppPhotoRule, user?: UserLimits): Spec {
-  const aspect = rule.userLimits ? (user?.aspect ?? rule.aspect) : rule.aspect;
-  const kbMax = rule.kb?.max ?? (rule.userLimits || rule.trust === "standard" ? user?.kbMax : undefined);
-  const kbMin = rule.kb?.min ?? (rule.userLimits || rule.trust === "standard" ? user?.kbMin : undefined);
+  // Genişlik ve yükseklik ikisi de yazıldıysa şekli onlar belirler; aksi halde kırpma
+  // oranı ile çıktı ölçüsü uyuşmaz ve fotoğraf esner.
+  const typedBoth = !!(rule.userLimits && user?.wPx && user?.hPx);
+  const aspect = typedBoth ? (user!.wPx as number) / (user!.hPx as number) : rule.userLimits ? (user?.aspect ?? rule.aspect) : rule.aspect;
+  // «Yaygın ölçü» kurallarında kullanıcının yazdığı KB sınırı, kuralın varsayılanından önceliklidir
+  // (başvuru ekranındaki güncel sınır esastır). Resmî kurallarda kuralın kendi sınırı geçerli.
+  const kbMax = rule.userLimits ? user?.kbMax : rule.trust === "standard" ? (user?.kbMax ?? rule.kb?.max) : rule.kb?.max;
+  const kbMin = rule.userLimits ? user?.kbMin : rule.trust === "standard" ? (user?.kbMin ?? rule.kb?.min) : rule.kb?.min;
 
   let outW: number;
   let outH: number;
@@ -233,27 +238,35 @@ export async function fitToBytes(spec: Spec, encode: EncodeFn): Promise<FitResul
 
 export type BgStats = { lum: number; spread: number };
 
-/** Kenar şeritlerinden ortalama parlaklık ve dağılım. `data` = RGBA. */
+/**
+ * Zemin parlaklığı ve düzlüğü. Üst şerit ile yan şeritlerin ÜST kısmı örneklenir:
+ * omuz ve giysi genellikle alt-yan kenarlara değdiği için o bölge zemin sayılmaz
+ * (eskiden sayılıyordu ve beyaz düz zeminli fotoğraf bile "dağınık" çıkıyordu).
+ * Ortanca (medyan) ve uçları atılmış dağılım kullanılır; saç teli gibi küçük
+ * taşmalar sonucu bozmaz. `data` = RGBA.
+ */
 export function analyzeBackground(data: Uint8ClampedArray, w: number, h: number): BgStats {
   const band = Math.max(2, Math.round(Math.min(w, h) * 0.06));
-  let n = 0;
-  let sum = 0;
-  let sum2 = 0;
+  const sideEnd = Math.max(band + 1, Math.round(h * 0.6));
+  const samples: number[] = [];
   const take = (x: number, y: number) => {
     const i = (y * w + x) * 4;
-    const l = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
-    n++;
-    sum += l;
-    sum2 += l * l;
+    samples.push(0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]);
   };
   for (let y = 0; y < band; y++) for (let x = 0; x < w; x++) take(x, y);
-  for (let y = band; y < h; y++) {
+  for (let y = band; y < Math.min(h, sideEnd); y++) {
     for (let x = 0; x < band; x++) take(x, y);
     for (let x = w - band; x < w; x++) take(x, y);
   }
-  const mean = sum / n;
-  const variance = Math.max(0, sum2 / n - mean * mean);
-  return { lum: mean, spread: Math.sqrt(variance) };
+  if (samples.length === 0) return { lum: 0, spread: 255 };
+  samples.sort((a, b) => a - b);
+  const median = samples[Math.floor(samples.length / 2)];
+  const lo = Math.floor(samples.length * 0.1);
+  const hi = Math.ceil(samples.length * 0.9);
+  const core = samples.slice(lo, hi);
+  const mean = core.reduce((t, v) => t + v, 0) / core.length;
+  const variance = core.reduce((t, v) => t + (v - mean) * (v - mean), 0) / core.length;
+  return { lum: median, spread: Math.sqrt(variance) };
 }
 
 // ── Denetim listesi ────────────────────────────────────────────────────────
@@ -302,6 +315,10 @@ export function runChecks(i: CheckInput): Check[] {
       sizeDetail += T(lang, ` (istenen ${wantTxt})`, ` (required ${wantTxt})`);
     } else if (inRange) {
       sizeDetail += T(lang, ` (izin verilen aralıkta: en az ${rule.pxMin!.w}×${rule.pxMin!.h})`, ` (within the allowed range: at least ${rule.pxMin!.w}×${rule.pxMin!.h})`);
+    } else if (rule.trust === "standard" && result.shrunk) {
+      // Yaygın ölçü bir kurum şartı değil; girdiğiniz KB sınırı için küçültüldü → uyarı, hata değil.
+      sizeStatus = "warn";
+      sizeDetail += T(lang, ` — girdiğiniz KB sınırı için küçültüldü (yaygın ölçü ${wantTxt})`, ` — reduced to meet the KB limit you entered (common size ${wantTxt})`);
     } else {
       sizeStatus = "fail";
       sizeDetail += T(lang, ` (istenen ${wantTxt})`, ` (required ${wantTxt})`);

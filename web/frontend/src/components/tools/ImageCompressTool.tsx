@@ -260,6 +260,12 @@ export function ImageCompressTool({ language }: { language: Language }) {
             {humanSize(result.inBytes)} → {humanSize(result.outBytes)}{" "}
             <span className="text-emerald-300">({tr ? `%${pct} küçüldü` : `${pct}% smaller`})</span>
           </p>
+        ) : saved < 0 ? (
+          <p className="mt-5 rounded-lg border border-amber-500/25 bg-amber-500/[0.07] px-3 py-2 text-left text-[13px] font-semibold text-amber-200">
+            {tr
+              ? `Dosya küçülmedi, büyüdü: ${humanSize(result.inBytes)} → ${humanSize(result.outBytes)}. Seçtiğiniz biçim bu görsel için daha büyük dosya üretiyor. Daha küçük sonuç için biçimi «Yüklenenle aynı biçim» seçip tekrar deneyin.`
+              : `The file did not shrink, it grew: ${humanSize(result.inBytes)} → ${humanSize(result.outBytes)}. The chosen format makes a larger file for this image. For a smaller result, choose “Same format as uploaded” and try again.`}
+          </p>
         ) : (
           <p className="mt-5 text-[13px] font-semibold text-slate-300">
             {tr

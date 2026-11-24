@@ -237,6 +237,51 @@ describe("runChecks", () => {
   });
 });
 
+
+describe("buildSpec — kullanıcı girişi", () => {
+  it("genişlik ve yükseklik ikisi de yazılınca şekil onlardan gelir (esneme olmaz)", () => {
+    const sp = buildSpec(ruleById("vize-portali")!, { wPx: 300, hPx: 400, aspect: 35 / 45 });
+    expect(sp.aspect).toBeCloseTo(300 / 400, 5);
+    expect(sp.outW).toBe(300);
+    expect(sp.outH).toBe(400);
+  });
+  it("yaygın ölçü kuralında kullanıcının KB sınırı kuralın varsayılanından önceliklidir", () => {
+    const sp = buildSpec(ruleById("us-visa")!, { aspect: 1, kbMax: 100 });
+    expect(sp.maxBytes).toBe(100_000);
+  });
+  it("resmî kuralda kullanıcı KB'ı kuralın sınırını değiştirmez", () => {
+    const sp = buildSpec(ruleById("uk-passport")!, { aspect: 0.8, kbMax: 10 });
+    expect(sp.maxBytes).toBe(10_000_000);
+  });
+});
+
+describe("analyzeBackground — omuz ve saç zemini bozmaz", () => {
+  it("beyaz zemin + omuzlar alt-yan kenara değiyor → yine beyaz ve düz", () => {
+    const w = 100, h = 120, d = new Uint8ClampedArray(w * h * 4).fill(255);
+    // alt %30: koyu giysi, yan kenarlara kadar
+    for (let y = Math.round(h * 0.7); y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; d[i] = 40; d[i + 1] = 60; d[i + 2] = 55; }
+    const s = analyzeBackground(d, w, h);
+    expect(s.lum).toBeGreaterThan(240);
+    expect(s.spread).toBeLessThan(10);
+  });
+  it("üst kenarda dar bir saç teli (%5) sonucu bozmaz", () => {
+    const w = 100, h = 120, d = new Uint8ClampedArray(w * h * 4).fill(255);
+    for (let x = 40; x < 45; x++) for (let y = 0; y < 3; y++) { const i = (y * w + x) * 4; d[i] = d[i + 1] = d[i + 2] = 30; }
+    const s = analyzeBackground(d, w, h);
+    expect(s.lum).toBeGreaterThan(240);
+    expect(s.spread).toBeLessThan(10);
+  });
+  it("gerçekten koyu zemin hâlâ koyu çıkar", () => {
+    const w = 100, h = 120, d = new Uint8ClampedArray(w * h * 4).fill(40);
+    expect(analyzeBackground(d, w, h).lum).toBeLessThan(60);
+  });
+  it("desenli (satranç) zemin dağınık çıkar", () => {
+    const w = 100, h = 120, d = new Uint8ClampedArray(w * h * 4);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = (x + y) % 2 ? 250 : 90; const i = (y * w + x) * 4; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+    expect(analyzeBackground(d, w, h).spread).toBeGreaterThan(40);
+  });
+});
+
 describe("analyzeBackground", () => {
   const solid = (v: number, w = 40, h = 40) => {
     const d = new Uint8ClampedArray(w * h * 4);
