@@ -234,9 +234,9 @@ export function ImageResizeTool({ language }: { language: Language }) {
   }
 
   const fitHint: Record<FitMode, { tr: string; en: string }> = {
-    cover: { tr: "Ölçüyü tam doldurur, taşan kenarlar ortadan kırpılır.", en: "Fills the size exactly; overflowing edges are cropped from the centre." },
-    contain: { tr: "Görselin tamamı sığar, boşluklar seçtiğin renkle dolar.", en: "The whole image fits; the gaps are filled with your chosen colour." },
-    stretch: { tr: "Oranı bozarak tam ölçüye esnetir.", en: "Stretches to the exact size, ignoring the aspect ratio." },
+    cover: { tr: "Ölçüyü tam doldurur; sığmayan kenarlar kesilir. Çoğu zaman en iyi seçim.", en: "Fills the size exactly; overflowing edges are cropped from the centre." },
+    contain: { tr: "Fotoğrafın tamamı görünür; boş kalan yerler seçtiğiniz renkle dolar.", en: "The whole image fits; the gaps are filled with your chosen colour." },
+    stretch: { tr: "Fotoğrafı ölçüye zorla uydurur; yüz ve nesneler yamuk görünebilir.", en: "Stretches to the exact size, ignoring the aspect ratio." },
   };
 
   return (
@@ -360,7 +360,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
             </div>
 
             <label className="field">
-              <span>{tr ? "Genişlik (piksel)" : "Width (pixels)"}</span>
+              <span>{tr ? "Genişlik (piksel — ekrandaki nokta sayısı)" : "Width (pixels)"}</span>
               <input type="number" min={1} max={12000} value={width} onChange={(e) => onWidth(Number(e.target.value))} />
             </label>
 
@@ -379,20 +379,20 @@ export function ImageResizeTool({ language }: { language: Language }) {
                   style={{ width: "1rem" }}
                 />
                 <span className="text-[13px] font-medium text-nb-muted">
-                  {tr ? "Oranı koru — bir kenarı yazınca diğeri hesaplansın" : "Keep aspect ratio — typing one side computes the other"}
+                  {tr ? "Fotoğraf yamulmasın — birini yazınca diğeri kendiliğinden hesaplansın" : "Keep aspect ratio — typing one side computes the other"}
                 </span>
               </label>
             </div>
 
             <div className="field--full">
-              <Collapsible title={tr ? "Gelişmiş ayarlar (isteğe bağlı)" : "Advanced settings (optional)"} summary={`${tr ? { cover: "Doldur", contain: "Sığdır", stretch: "Esnet" }[fit] : { cover: "Fill", contain: "Fit", stretch: "Stretch" }[fit]} · ${format === "auto" ? (tr ? "aynı biçim" : "same format") : format.replace("image/", "").toUpperCase()}${format !== "image/png" ? " · %" + quality : ""}`}>
+              <Collapsible title={tr ? "Daha fazla seçenek (isteğe bağlı)" : "More options (optional)"} summary={`${tr ? { cover: "Fazlası kırpılır", contain: "Boşluk eklenir", stretch: "Esnetilir" }[fit] : { cover: "Excess cropped", contain: "Padding added", stretch: "Stretched" }[fit]} · ${format === "auto" ? (tr ? "aynı tür" : "same format") : format.replace("image/", "").toUpperCase()}${format !== "image/png" ? " · %" + quality : ""}`}>
                 <div className="grid gap-4 sm:grid-cols-2">
             <label className="field">
-              <span>{tr ? "Ölçüye oturtma" : "How it fits"}</span>
+              <span>{tr ? "Fotoğraf bu ölçüye nasıl otursun?" : "How should the photo fit this size?"}</span>
               <select value={fit} onChange={(e) => setFit(e.target.value as FitMode)}>
-                <option value="cover">{tr ? "Doldur (ortadan kırp)" : "Fill (centre crop)"}</option>
-                <option value="contain">{tr ? "Sığdır (boşluk ekle)" : "Fit (add padding)"}</option>
-                <option value="stretch">{tr ? "Esnet" : "Stretch"}</option>
+                <option value="cover">{tr ? "Tam doldursun, taşan kenarlar kesilsin (önerilen)" : "Fill fully, trim the overflow (recommended)"}</option>
+                <option value="contain">{tr ? "Fotoğrafın tamamı görünsün, kenarlara boşluk eklensin" : "Show the whole photo, add empty bands"}</option>
+                <option value="stretch">{tr ? "Esnet (görüntü bozulabilir)" : "Stretch (may distort)"}</option>
               </select>
               <span className="field-hint">{tr ? fitHint[fit].tr : fitHint[fit].en}</span>
             </label>
@@ -405,18 +405,18 @@ export function ImageResizeTool({ language }: { language: Language }) {
             ) : null}
 
             <label className="field">
-              <span>{tr ? "Biçim" : "Format"}</span>
+              <span>{tr ? "Dosya türü" : "File type"}</span>
               <select value={format} onChange={(e) => setFormat(e.target.value as Format)}>
-                <option value="auto">{tr ? "Yüklenenle aynı biçim" : "Same format as uploaded"}</option>
-                <option value="image/webp">WebP (.webp)</option>
-                <option value="image/jpeg">JPEG (.jpg)</option>
-                <option value="image/png">PNG (.png)</option>
+                <option value="auto">{tr ? "Yüklediğinizle aynı (önerilen)" : "Same as uploaded (recommended)"}</option>
+                <option value="image/webp">{tr ? "WebP — küçük dosya (.webp)" : "WebP — small file (.webp)"}</option>
+                <option value="image/jpeg">{tr ? "JPEG — her yerde açılır (.jpg)" : "JPEG — opens everywhere (.jpg)"}</option>
+                <option value="image/png">{tr ? "PNG — kayıpsız, dosya büyük (.png)" : "PNG — lossless, larger file (.png)"}</option>
               </select>
             </label>
 
             <label className="field">
               <span>
-                {tr ? "Kalite" : "Quality"}: <span className="text-nb-accent">%{quality}</span>
+                {tr ? "Görüntü kalitesi" : "Picture quality"}: <span className="text-nb-accent">%{quality}</span>
               </span>
               <input
                 type="range"
@@ -431,8 +431,8 @@ export function ImageResizeTool({ language }: { language: Language }) {
               />
               <span className="field-hint">
                 {format === "image/png"
-                  ? tr ? "PNG kayıpsızdır — kalite ayarı işlemez." : "PNG is lossless — the quality slider has no effect."
-                  : tr ? "Ölçekleme Lanczos süzgeciyle yapılır; sonuç tarayıcının kendi ölçeklemesinden daha nettir." : "Scaling uses a Lanczos filter — sharper than the browser's built-in scaling."}
+                  ? tr ? "PNG her zaman en yüksek kalitededir; bu ayar çalışmaz." : "PNG is lossless — the quality slider has no effect."
+                  : tr ? "Yüksek kalite daha net ama daha büyük dosya demektir. Emin değilseniz olduğu gibi bırakın." : "Scaling uses a Lanczos filter — sharper than the browser's built-in scaling."}
               </span>
             </label>
 

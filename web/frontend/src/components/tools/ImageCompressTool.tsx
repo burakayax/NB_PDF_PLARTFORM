@@ -379,8 +379,8 @@ export function ImageCompressTool({ language }: { language: Language }) {
               <span>{tr ? "Nasıl küçültelim?" : "How should we shrink it?"}</span>
               <div className="grid grid-cols-2 gap-2">
                 {([
-                  { id: "quality" as Mode, tr: "Kaliteye göre", en: "By quality" },
-                  { id: "target" as Mode, tr: "Hedef boyuta göre", en: "To a target size" },
+                  { id: "quality" as Mode, tr: "Ben ayarlayayım", en: "I'll adjust it" },
+                  { id: "target" as Mode, tr: "Şu boyutun altına insin", en: "Keep it under a size" },
                 ]).map((m) => (
                   <button
                     key={m.id}
@@ -400,17 +400,17 @@ export function ImageCompressTool({ language }: { language: Language }) {
               <span className="field-hint">
                 {mode === "target"
                   ? tr
-                    ? "Bir boyut yazın; kaliteyi o sınırın altına inen en yüksek değerde tutarız."
+                    ? "Dosyanın en fazla kaç KB olacağını seçin. Fotoğrafı o boyutun altına indiririz, görüntüyü mümkün olduğunca net tutarız."
                     : "Give a size; we keep quality at the highest value that stays under it."
                   : tr
-                    ? "Kaliteyi siz belirlersiniz, boyut ona göre çıkar."
+                    ? "Kaliteyi siz seçersiniz, dosya boyutu ona göre çıkar. Emin değilseniz olduğu gibi bırakın, hazır ayar iyi sonuç verir."
                     : "You set the quality; the size follows from it."}
               </span>
             </div>
 
             {mode === "target" && (
               <div className="field field--full">
-                <span>{tr ? "Hedef dosya boyutu" : "Target file size"}</span>
+                <span>{tr ? "Dosya en fazla kaç KB olsun?" : "How many KB at most?"}</span>
                 <div className="flex flex-wrap gap-2">
                   {TARGET_PRESETS_KB.map((kb) => (
                     <button
@@ -446,42 +446,42 @@ export function ImageCompressTool({ language }: { language: Language }) {
             )}
 
             <div className="field--full">
-              <Collapsible title={tr ? "Gelişmiş ayarlar (isteğe bağlı)" : "Advanced settings (optional)"} summary={`${format === "auto" ? (tr ? "Aynı biçim" : "Same format") : format.replace("image/", "").toUpperCase()} · ${maxDim ? (tr ? "uzun kenar " : "long edge ") + maxDim + " px" : tr ? "orijinal ölçü" : "original size"}${mode === "quality" && format !== "image/png" ? " · %" + quality : ""}`}>
+              <Collapsible title={tr ? "Daha fazla seçenek (isteğe bağlı)" : "More options (optional)"} summary={`${format === "auto" ? (tr ? "Aynı tür" : "Same format") : format.replace("image/", "").toUpperCase()} · ${maxDim ? tr ? "küçültülür" : "shrunk" : tr ? "küçültme yok" : "no shrinking"}${mode === "quality" && format !== "image/png" ? " · %" + quality : ""}`}>
                 <div className="grid gap-4 sm:grid-cols-2">
             <label className="field">
-              <span>{tr ? "Biçim" : "Format"}</span>
+              <span>{tr ? "Dosya türü" : "File type"}</span>
               <select value={format} onChange={(e) => setFormat(e.target.value as Format)}>
-                <option value="auto">{tr ? "Yüklenenle aynı biçim" : "Same format as uploaded"}</option>
-                <option value="image/webp">WebP (.webp)</option>
-                <option value="image/jpeg">JPEG (.jpg)</option>
-                <option value="image/png">PNG (.png)</option>
+                <option value="auto">{tr ? "Yüklediğinizle aynı (önerilen)" : "Same as uploaded (recommended)"}</option>
+                <option value="image/webp">{tr ? "WebP — en küçük dosya (.webp)" : "WebP — smallest file (.webp)"}</option>
+                <option value="image/jpeg">{tr ? "JPEG — her yerde açılır (.jpg)" : "JPEG — opens everywhere (.jpg)"}</option>
+                <option value="image/png">{tr ? "PNG — kayıpsız, dosya büyük olur (.png)" : "PNG — lossless, larger file (.png)"}</option>
               </select>
               <span className="field-hint">
                 {tr
-                  ? "Sonuç orijinalden büyük çıkarsa dosyanız olduğu gibi korunur — hiçbir görsel büyümez."
+                  ? "Emin değilseniz «Yüklediğinizle aynı» bırakın. Sonuç orijinalden büyük çıkarsa dosyanız olduğu gibi korunur."
                   : "If the result would be larger than the original, your file is kept as-is — nothing ever grows."}
               </span>
             </label>
 
             <label className="field">
-              <span>{tr ? "Ölçü" : "Size"}</span>
+              <span>{tr ? "Fotoğraf ne kadar küçülsün?" : "How much should the photo shrink?"}</span>
               <select value={maxDim} onChange={(e) => setMaxDim(Number(e.target.value))}>
-                <option value={0}>{tr ? "Orijinal ölçü" : "Original size"}</option>
-                <option value={2560}>{tr ? "Uzun kenar 2560 piksel" : "Long edge 2560 px"}</option>
-                <option value={1920}>{tr ? "Uzun kenar 1920 piksel" : "Long edge 1920 px"}</option>
-                <option value={1280}>{tr ? "Uzun kenar 1280 piksel" : "Long edge 1280 px"}</option>
-                <option value={800}>{tr ? "Uzun kenar 800 piksel" : "Long edge 800 px"}</option>
+                <option value={0}>{tr ? "Hiç küçültme (olduğu gibi kalsın)" : "Don't shrink (keep as is)"}</option>
+                <option value={2560}>{tr ? "Az küçült — çok net kalır" : "Shrink a little — stays very sharp"}</option>
+                <option value={1920}>{tr ? "Orta — ekranda ve e-postada rahat" : "Medium — fine on screen and email"}</option>
+                <option value={1280}>{tr ? "Çok küçült — hızlı gönderim" : "Shrink a lot — quick to send"}</option>
+                <option value={800}>{tr ? "En küçük — küçük önizleme için" : "Smallest — for small previews"}</option>
               </select>
               <span className="field-hint">
                 {tr
-                  ? "Ölçüyü küçültmek dosya boyutunu en çok düşüren ayardır."
+                  ? "Fotoğrafı küçültmek dosya boyutunu en çok azaltan ayardır. Başvuru için net kalması gerekiyorsa «Hiç küçültme» deyin."
                   : "Reducing the dimensions is what shrinks the file size the most."}
               </span>
             </label>
 
             <label className="field field--full">
               <span>
-                {tr ? "Kalite" : "Quality"}: <span className="text-nb-accent">%{quality}</span>
+                {tr ? "Görüntü kalitesi" : "Picture quality"}: <span className="text-nb-accent">%{quality}</span>
               </span>
               <input
                 type="range"
@@ -504,7 +504,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
                       ? "PNG kayıpsızdır — kalite ayarı işlemez. En çok kazanç için biçim olarak WebP veya JPEG seçin."
                       : "PNG is lossless — the quality slider has no effect. Pick WebP or JPEG as the format for the biggest savings."
                     : tr
-                      ? "%70 civarı çoğu fotoğrafta gözle fark edilmeyen kayıpla ciddi boyut düşüşü sağlar. Altına indikçe önce yazılar ve ince ayrıntılar bozulur."
+                      ? "Yüksek kalite = daha net ama büyük dosya. Çoğu fotoğrafta %70 civarı gözle fark edilmez, dosyayı ciddi küçültür. Çok düşürürseniz yazılar bozulur."
                       : "Around 70% gives a big size reduction with loss that's usually invisible for photos. Below that, text and fine detail degrade first."}
               </span>
             </label>
