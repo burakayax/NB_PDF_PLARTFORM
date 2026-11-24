@@ -92,21 +92,21 @@ export function PickerDialog(p: {
             onPick(it.id);
             onClose();
           }}
-          className={`relative flex h-full min-h-[124px] w-full flex-col items-start gap-1.5 rounded-2xl border p-3.5 text-left transition hover:-translate-y-0.5 ${
+          className={`relative flex h-full min-h-[108px] w-full flex-col items-start gap-1.5 rounded-2xl border p-3.5 text-left transition hover:-translate-y-0.5 ${
             active ? "border-teal-300/70 bg-teal-400/20" : "border-white/15 bg-white/[0.08] hover:border-white/35 hover:bg-white/[0.14]"
           }`}
         >
           <span className="flex w-full items-start gap-2.5">
             {Icon && (
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-300 to-sky-500 text-slate-950 shadow">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-teal-300 to-sky-500 text-slate-950 shadow">
                 <Icon className="h-5 w-5" aria-hidden />
               </span>
             )}
-            <span className="min-w-0 flex-1 text-[16px] font-extrabold leading-snug text-white">{it.name}</span>
+            <span className="min-w-0 flex-1 text-[14px] font-bold leading-snug text-white">{it.name}</span>
             {active && <CheckCircle2 className="h-5 w-5 shrink-0 text-teal-300" aria-hidden />}
           </span>
           {it.badge}
-          {it.desc && <span className="text-[13.5px] leading-snug text-slate-200">{it.desc}</span>}
+          {it.desc && <span className="text-[12px] leading-snug text-slate-300">{it.desc}</span>}
         </button>
       </li>
     );
@@ -204,16 +204,16 @@ export function PickerButton(p: {
         type="button"
         onClick={onOpen}
         aria-haspopup="dialog"
-        className="group flex min-h-[80px] w-full items-center gap-4 rounded-2xl border-2 border-teal-300/40 bg-gradient-to-r from-teal-400/[0.12] to-indigo-400/[0.10] px-5 py-3 text-left transition hover:border-teal-400/50 hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-400"
+        className="group flex min-h-[60px] w-full items-center gap-3 rounded-2xl border border-teal-300/40 bg-gradient-to-r from-teal-400/[0.12] to-indigo-400/[0.10] px-5 py-3 text-left transition hover:border-teal-400/50 hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-400"
       >
         {Icon && (
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-300 to-sky-500 text-slate-950 shadow-lg">
-            <Icon className="h-7 w-7" aria-hidden />
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-300 to-sky-500 text-slate-950 shadow-lg">
+            <Icon className="h-5 w-5" aria-hidden />
           </span>
         )}
         <span className="min-w-0 flex-1">
-          <span className={`block truncate text-[19px] font-extrabold ${value ? "text-white" : "text-slate-100"}`}>{value || placeholder}</span>
-          {hint && <span className="mt-0.5 block truncate text-[14px] text-slate-200">{hint}</span>}
+          <span className={`block truncate text-[15px] font-bold ${value ? "text-white" : "text-slate-100"}`}>{value || placeholder}</span>
+          {hint && <span className="mt-0.5 block truncate text-[12px] text-slate-300">{hint}</span>}
         </span>
         {badge}
         <ChevronDown className="h-5 w-5 shrink-0 text-slate-400 transition group-hover:text-teal-300" aria-hidden />

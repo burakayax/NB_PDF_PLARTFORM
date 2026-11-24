@@ -759,11 +759,11 @@ function PhotoSections({ language }: { language: Language }) {
                 href={localizedPath(`/tools/${t.slug}`, language)}
                 className="group flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-left transition hover:border-cyan-400/40 hover:bg-white/[0.07]"
               >
-                <span className={`flex h-16 w-16 items-center justify-center rounded-2xl text-white shadow-lg ring-1 ring-white/15 ${PHOTO_CARD_GRAD[t.slug] ?? "bg-gradient-to-br from-sky-400 to-indigo-600"}`}>
-                  <t.Icon className="h-8 w-8" />
+                <span className={`flex h-11 w-11 items-center justify-center rounded-xl text-white shadow ring-1 ring-white/15 ${PHOTO_CARD_GRAD[t.slug] ?? "bg-gradient-to-br from-sky-400 to-indigo-600"}`}>
+                  <t.Icon className="h-5 w-5" />
                 </span>
-                <span className="text-xl font-extrabold text-white">{tr ? t.tr : t.en}</span>
-                <span className="text-[16px] leading-relaxed text-slate-200">{tr ? t.trDesc : t.enDesc}</span>
+                <span className="text-lg font-bold text-white">{tr ? t.tr : t.en}</span>
+                <span className="text-[14px] leading-relaxed text-slate-300">{tr ? t.trDesc : t.enDesc}</span>
               </a>
             ))}
           </div>
@@ -925,12 +925,10 @@ function Hero({
   const heroMedia = media;
   const photoMode = heroMedia !== "pdf";
   // Fotoğraf sayfasında araç kutuları büyük, renkli amblemli kartlar; PDF'de eski küçük kare.
-  const tileBox = photoMode
-    ? "w-[calc((100%-0.75rem)/2)] min-h-[172px] gap-3 rounded-3xl p-4 sm:w-[212px]"
-    : "aspect-square w-[calc((100%-1rem)/3)] gap-2 rounded-2xl p-2 sm:w-[112px]";
-  const emblemBox = photoMode ? "h-16 w-16 rounded-2xl text-white shadow-lg" : "h-9 w-9 rounded-xl";
-  const emblemIcon = photoMode ? "h-8 w-8" : "h-[18px] w-[18px]";
-  const tileLabel = photoMode ? "text-[16px] font-extrabold leading-snug" : "text-[13px] font-semibold leading-tight";
+  const tileBox = "aspect-square w-[calc((100%-1rem)/3)] gap-2 rounded-2xl p-2 sm:w-[112px]";
+  const emblemBox = photoMode ? "h-9 w-9 rounded-xl text-white shadow" : "h-9 w-9 rounded-xl";
+  const emblemIcon = "h-[18px] w-[18px]";
+  const tileLabel = "text-[13px] font-semibold leading-tight";
   const PHOTO_GRAD: Record<string, string> = {
     "basvuru-fotografi": "bg-gradient-to-br from-sky-400 to-indigo-600",
     "gorsel-sikistir": "bg-gradient-to-br from-emerald-400 to-teal-600",
