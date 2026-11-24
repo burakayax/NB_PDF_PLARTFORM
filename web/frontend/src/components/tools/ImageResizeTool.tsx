@@ -341,6 +341,13 @@ export function ImageResizeTool({ language }: { language: Language }) {
                   close: tr ? "Kapat" : "Close",
                 }}
               />
+              {["instagram", "facebook", "x", "linkedin", "youtube", "web"].includes(SIZE_PRESETS.find((p) => p.id === preset)?.group ?? "") && (
+                <span className="field-hint text-amber-200/90">
+                  {tr
+                    ? "Bu ölçüler yaygın kullanılan değerlerdir; platformlar ölçüyü zaman zaman değiştirir ve biz güncel sayfalarını tek tek okumadık. Yüklemeden önce platformun yardım sayfasından kontrol edin."
+                    : "These are commonly used sizes; platforms change them from time to time and we have not checked each platform's current page. Check the platform's help page before uploading."}
+                </span>
+              )}
               <span className="field-hint">
                 {tr
                   ? "Resmî başvuruda kurumun güncel şartı esastır; bu araç yalnızca ölçüyü ayarlar, arka planı değiştirmez."

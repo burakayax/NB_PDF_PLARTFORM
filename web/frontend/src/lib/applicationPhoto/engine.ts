@@ -336,7 +336,7 @@ export function runChecks(i: CheckInput): Check[] {
     });
   } else {
     // Sınır yoksa "uyuyor" denemez: karşılaştırılacak bir rakam yok.
-    const noLimit = rule.trust === "standard";
+    const noLimit = rule.trust !== "official";
     out.push({
       id: "bytes",
       status: noLimit ? "warn" : "ok",

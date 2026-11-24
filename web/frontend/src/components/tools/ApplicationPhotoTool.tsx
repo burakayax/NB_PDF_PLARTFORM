@@ -918,9 +918,9 @@ function CheckRows({ checks }: { checks: Check[] }) {
 function ChecksPanel({ tr, prepared, working, status, err, limitsMissing }: { tr: boolean; prepared: Prepared | null; working: boolean; status: CheckStatus | null; err: string | null; limitsMissing: boolean }) {
   const head =
     status === "ok"
-      ? { cls: "text-emerald-200", txt: tr ? "Kurala uyuyor" : "Meets the rule" }
+      ? { cls: "text-emerald-200", txt: tr ? "Kontrol edilen maddelere uyuyor" : "Meets the checked items" }
       : status === "warn"
-        ? { cls: "text-amber-200", txt: tr ? "Uyuyor, dikkat edilecekler var" : "Meets the rule, with notes" }
+        ? { cls: "text-amber-200", txt: tr ? "Dikkat edilecek ya da kontrol edilemeyen madde var" : "Some items need attention or could not be checked" }
         : status === "fail"
           ? { cls: "text-red-200", txt: tr ? "Kurala uymayan madde var" : "A requirement is not met" }
           : { cls: "text-slate-300", txt: tr ? "Denetleniyor…" : "Checking…" };
@@ -1039,7 +1039,7 @@ function DoneView({ language, rule, prepared, backToCv, onEdit, onClose }: { lan
             {rule[lang].name} · {prepared.w}×{prepared.h} px · {fmtBytes(prepared.blob.size)}
           </p>
           <p className={`text-[14px] font-extrabold ${status === "fail" ? "text-red-200" : status === "warn" ? "text-amber-200" : "text-emerald-200"}`}>
-            {status === "ok" ? (tr ? "Kurala uyuyor" : "Meets the rule") : status === "warn" ? (tr ? "Uyuyor, dikkat edilecekler var" : "Meets the rule, with notes") : tr ? "Kurala uymayan madde var" : "A requirement is not met"}
+            {status === "ok" ? (tr ? "Kontrol edilen maddelere uyuyor" : "Meets the checked items") : status === "warn" ? (tr ? "Dikkat edilecek ya da kontrol edilemeyen madde var" : "Some items need attention or could not be checked") : tr ? "Kurala uymayan madde var" : "A requirement is not met"}
           </p>
           <CheckRows checks={prepared.checks} />
           <p className="text-[12px] leading-snug text-slate-400">
