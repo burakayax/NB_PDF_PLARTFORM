@@ -468,9 +468,9 @@ function renderStructuredData(baseUrl, routePath, meta, lang) {
     url: baseUrl,
     logo: {
       "@type": "ImageObject",
-      url: `${baseUrl}/logo.png`,
-      width: 192,
-      height: 192,
+      url: `${baseUrl}/icons/icon-512.png`,
+      width: 512,
+      height: 512,
     },
     description: t.orgDescription,
     contactPoint: {

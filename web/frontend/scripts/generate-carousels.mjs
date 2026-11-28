@@ -29,13 +29,14 @@ import { curatedCarousel } from "../src/blog/carouselCopy.mjs";
 import { CAROUSEL_COPY, extractCarousel } from "../src/blog/carouselSlides.mjs";
 import { localizedPath } from "../src/seo/enSlugs.mjs";
 import { loadFont, measure, textPath, wrap } from "./generate-covers.mjs";
+import { brandLogoFor } from "./lib/brand-logo.mjs";
 import { blogLayoutMap, fitHook, renderBlogCover } from "./lib/blog-cover.mjs";
 import { askFor, planIcons, planTemplates, visualAskSvg, visualCtaSvg, visualStepSvg } from "./lib/slide-visuals.mjs";
 
 const W = 1080;
 const H = 1350;
 const M = 84; // kenar boşluğu
-const DESIGN_VERSION = 12; // 12: konu çizimli çeşitli şablonlar + yorum sorusu slaytı (Türkçe)
+const DESIGN_VERSION = 13; // 12: konu çizimli çeşitli şablonlar + yorum sorusu slaytı (Türkçe)
 /**
  * Hangi dillerde carousel üretilir? Otomasyon yalnızca besleme dilinde
  * (PRIMARY_FEED_LANG = "tr") paylaşıyor; İngilizce slaytlar kullanılmayacak, boşuna
@@ -226,8 +227,6 @@ export async function writeCarousels({ frontendRoot, publicDir, baseUrl }) {
     /* ilk üretim */
   }
 
-  const logoPath = join(publicDir, "logo.png");
-  const logo = existsSync(logoPath) ? await sharp(logoPath).resize({ width: 170 }).png().toBuffer() : null;
 
   const layouts = blogLayoutMap(getBlogPostsSorted());
   const manifest = {};
@@ -287,8 +286,9 @@ export async function writeCarousels({ frontendRoot, publicDir, baseUrl }) {
           written++;
           continue;
         }
-        let img = sharp(Buffer.from(svgs[i]));
-        if (logo) img = img.composite([{ input: logo, top: 34, left: M }]);
+        const slide = await sharp(Buffer.from(svgs[i])).png().toBuffer();
+        const logo = await brandLogoFor(slide, { publicDir, width: 170, top: 34, left: M });
+        const img = sharp(slide).composite([{ input: logo, top: 34, left: M }]);
         await img.jpeg({ quality: 88 }).toFile(join(dir, `${i + 1}.jpg`));
         written++;
       }

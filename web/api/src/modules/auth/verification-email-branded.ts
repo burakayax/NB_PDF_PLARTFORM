@@ -30,12 +30,12 @@ export function renderBrandedVerificationEmailHtml(
 ): string {
   const href = escapeHtmlAttr(verificationUrl);
   const origin = (env as any).FRONTEND_ORIGIN?.replace(/\/$/, "") ?? "";
-  const logoUrl = origin ? escapeHtml(`${origin}/logo.png`) : "";
+  const logoUrl = origin ? escapeHtml(`${origin}/emblem.png`) : "";
   const c = copy[locale];
 
   const logoBlock = logoUrl
     ? `<img src="${logoUrl}" width="38" height="38" alt="PDF PLATFORM"
-        style="display:block;border-radius:10px;border:1px solid rgba(139,92,246,0.35);" />`
+        style="display:block;border:0;" />`
     : `<div style="width:38px;height:38px;border-radius:10px;border:1px dashed #8b5cf6;
         background:rgba(139,92,246,0.12);display:inline-block;line-height:38px;text-align:center;
         font-size:9px;font-weight:800;letter-spacing:0.1em;color:#a78bfa;">PDF</div>`;

@@ -16,6 +16,7 @@
  * YAZI vektör yoluna çevrilir (fontkit): üretildiği makinede font kurulu olması gerekmez.
  */
 
+import { brandLogoFor } from "./brand-logo.mjs";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -304,14 +305,15 @@ export function split(spec) {
 
 export const DESIGNS = { poster, steps, dark, grid, split };
 
-let logoBuf;
 /** Spec'ten (design + alanlar) 1080×1920 JPEG kapak üretir. */
 export async function renderReelCover(spec) {
   const make = DESIGNS[spec.design];
   if (!make) throw new Error(`Bilinmeyen kapak tasarımı: ${spec.design}`);
-  logoBuf ??= await sharp(join(ROOT, "public", "logo.png")).resize({ width: 340 }).png().toBuffer();
-  return sharp(Buffer.from(make(spec)))
-    .composite([{ input: logoBuf, left: 64, top: 72 }])
+  const base = await sharp(Buffer.from(make(spec))).png().toBuffer();
+  const at = { left: 64, top: 72 };
+  const logo = await brandLogoFor(base, { publicDir: join(ROOT, "public"), width: 340, ...at });
+  return sharp(base)
+    .composite([{ input: logo, ...at }])
     .jpeg({ quality: 90, mozjpeg: true })
     .toBuffer();
 }
