@@ -1616,7 +1616,7 @@ export const TOOL_SEO = {
       "PDF Çeviri — PDF'i Yapay Zekâ ile Çevir (12+ Dil)",
       "PDF belgenizi yapay zekâ ile istediğiniz dile çevirin — anlam, ton ve yapı korunur. İngilizce, Almanca, Fransızca, Arapça ve daha fazlası; sonucu PDF indirin.",
       "PDF'i Yapay Zekâ ile Çevir",
-      "PDF belgenizi 12'den fazla dile çevirin; başlık, liste ve tablolar korunur, sayı ve tarihler bozulmaz. İngilizce, Türkçe, Almanca, Fransızca, İspanyolca, Arapça, Rusça ve daha fazlası. Metin cihazınızda okunur; çeviriyi düzgün bir PDF olarak indirin.",
+      "PDF belgenizi 12'den fazla dile çevirin; başlık, liste ve tablolar korunur, sayı ve tarihler bozulmaz. İngilizce, Türkçe, Almanca, Fransızca, İspanyolca, Arapça, Rusça ve daha fazlası. Sayfa düzenini korumak için PDF'iniz sunucumuza yüklenir ve işlem bitince silinir; çeviriyi düzgün bir PDF olarak indirin.",
       ["pdf çeviri", "pdf çevir", "pdf tercüme", "belge çevirisi", "yapay zeka pdf çeviri", "ingilizce pdf çevir", "pdf dil çevirme"],
       [
         { q: "PDF nasıl başka dile çevrilir?", a: "PDF'i yükleyin, hedef dili seçin ve «Çevir» deyin. Yapay zekâ belgeyi anlam ve yapısını koruyarak çevirir; sonucu PDF olarak indirebilirsiniz." },
@@ -1630,7 +1630,7 @@ export const TOOL_SEO = {
       "Translate PDF — Translate PDF with AI (12+ Languages)",
       "Translate your PDF into any language with AI — meaning, tone and structure preserved. English, German, French, Arabic and more; download the result as PDF.",
       "Translate PDF with AI",
-      "Translate your PDF into 12+ languages; headings, lists and tables are preserved and numbers/dates stay intact. English, Turkish, German, French, Spanish, Arabic, Russian and more. Text is read on your device; download the translation as a clean PDF.",
+      "Translate your PDF into 12+ languages; headings, lists and tables are preserved and numbers/dates stay intact. English, Turkish, German, French, Spanish, Arabic, Russian and more. To keep the layout, your PDF is uploaded to our server and deleted when processing ends; download the translation as a clean PDF.",
       ["translate pdf", "pdf translator", "translate pdf online", "document translation ai", "translate pdf to english", "ai pdf translation"],
       [
         { q: "How do I translate a PDF into another language?", a: "Upload the PDF, pick a target language and click 'Translate'. The AI translates while preserving meaning and structure; you can download the result as a PDF." },

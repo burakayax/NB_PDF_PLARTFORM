@@ -1,0 +1,58 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* SON TESLİM: LibreOffice'te yazılan ödev, yalnız PDF kabul eden ekrana saat dolmadan yetişir. */
+.saat{position:absolute;left:0;right:0;text-align:center;font:900 150px monospace}.teslim{position:absolute;left:100px;width:880px;border-radius:40px;background:#fff;color:#0b1220;padding:44px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const TESLIM = (ic, ustu) => `<div class="teslim" style="top:${ustu}px"><div style="font-size:30px;font-weight:800;color:#64748b">ÖRNEK ÖDEV TESLİM EKRANI</div><div style="font-size:44px;font-weight:900;margin-top:14px">Yalnız PDF yükleyin</div><div style="margin-top:34px;border:4px dashed #94a3b8;border-radius:26px;padding:40px;text-align:center;font-size:38px;font-weight:800">${ic}</div></div>`;
+KIT.kur({
+  ad: "ODT'den PDF'e",
+  renk: {"zemin":"#0c4a6e","yazi":"#ffffff","vurgu":"#fde68a","kotu":"#fda4af","leke":"rgba(253,230,138,.14)","vzemin":"linear-gradient(#f0f9ff,#bae6fd)","vyazi":"#082f49","vvurgu":"#0369a1","vadres":"#082f49","vadresyazi":"#fff"},
+  html: `
+  <style>.damga:not(.iyi) span{color:#3b0a12}</style>
+  ${SAH(0.3, 6.4, "alt", `<div class="saat" style="top:640px">23:41</div>` + TESLIM("＋ Dosya seç", 880) + `<div class="k" style="left:0;right:0;top:1340px;text-align:center;font-size:38px;font-weight:800;color:#fde68a">Elindeki: Cevre_Odevi.odt</div>`)}
+  ${SAH(6.5, 9.4, "sag", TESLIM("<span style='color:#b91c1c'>Cevre_Odevi.odt<br>Bu dosya türü kabul edilmiyor</span>", 760))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Yüklenmedi</span></div>
+  ${SAH(9.5, 12.8, "sag", DERT("🏷️", "Adını .pdf yap", "Hoca açamazsa teslim sayılmaz."))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Dosya bozuk açılır</span></div>
+  ${SAH(12.9, 16.0, "sag", DERT("💿", "Başka program kur", "İndirme yüzde 12…"))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ Süre yetmez</span></div>
+  <div id="is" class="k" style="inset:0">${`<div class="saat" id="saat" style="top:640px"></div><div class="dosya k" id="d" style="left:150px;top:900px;width:780px"><i id="tur" style="--r:#0369a1">ODT</i><div><b id="ad">Cevre_Odevi.odt</b><small id="al">LibreOffice belgesi</small></div></div><div id="hedef" class="k" style="inset:0">${TESLIM('<div style="height:34px;border-radius:17px;background:#e2e8f0"><div id="dolum" style="height:34px;border-radius:17px;background:#059669"></div></div>', 1090)}</div>`}</div>
+  ${SAH(30.1, 99, "alt", `<div class="saat" style="top:660px;color:#86efac">23:44</div>` + TESLIM("✓ Cevre_Odevi.pdf yüklendi", 920))}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ Süre dolmadan gitti</span></div>`,
+  metin: [[0,3.2,"Teslime<br><em>19 dakika.</em>"],[3.2,6.4,"Ödevin<br><b>.odt dosyası.</b>"],[6.4,9.4,"“Böyle<br>yüklesem?”"],[9.4,12.8,"“Uzantısını<br>değiştirsem?”"],[12.8,16,"“Program<br>indirsem?”"],[16,18.7,"ODT'yi<br><em>PDF'e çevir.</em>"],[18.7,25,"Tarayıcıda,<br><em>kurulum yok.</em>"],[25,30,"Şimdi<br><em>yükle.</em>"],[30,35,"Teslim<br><em>tamam.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90,1560],["sag",1640],[300,1730]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"Teslim saatinde<br><em>program kurma.</em>","rozet":"Ödevin cihazından çıkmaz.<br>Sadece sende kalır.","not":"Görseller ve karmaşık sayfa düzeni aktarılmaz; yüklemeden önce kontrol et."},
+  vitrin: {"bicim":"sarkac","ust":"ODT sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Teslimi olan arkadaşına gönder","araclar":["RTF'den PDF'e","Word'den PDF'e","PowerPoint'ten PDF'e","TXT'den PDF'e","PDF Sıkıştır","PDF Birleştir","Görselden PDF'e","Sayfa Numarası","Markdown'dan PDF'e","Belge Tarayıcı","PDF Özetle","Soru / Test Oluştur"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [21.0, "basari"], [22.8, "tik"], [26.4, "tik"], [28.2, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    u.$("saat").textContent = "23:" + String(41 + Math.floor(u.gec(t, 17.5, 28.0) * 3)).padStart(2, "0");
+    u.$("saat").style.transform = `scale(${1 + 0.05 * Math.max(0, Math.sin(t * 6.28))})`;
+    const c = u.gec(t, 20.4, 21.6), pdf = c >= 0.5;
+    u.$("tur").textContent = pdf ? "PDF" : "ODT"; u.$("tur").style.setProperty("--r", pdf ? "#dc2626" : "#0369a1");
+    u.$("ad").textContent = pdf ? "Cevre_Odevi.pdf" : "Cevre_Odevi.odt"; u.$("al").textContent = pdf ? "PDF hazır" : "LibreOffice belgesi";
+    const git = u.yum2(u.gec(t, 25.0, 26.4));
+    u.$("d").style.transform = `translateY(${git * 400 - 60 * Math.sin(Math.PI * git)}px) scaleX(${Math.max(0.04, Math.abs(Math.cos(Math.PI * c)))}) scale(${1 - 0.18 * git})`;
+    u.$("d").style.zIndex = 5; u.$("d").style.opacity = 1 - u.gec(git, 0.85, 1);
+    u.$("hedef").style.transform = `translateY(${(1 - u.yay(u.gec(t, 22.6, 23.8))) * 900}px)`;
+    u.$("dolum").style.width = `${100 * u.yum2(u.gec(t, 26.4, 28.2))}%`;
+  },
+});
+</script>

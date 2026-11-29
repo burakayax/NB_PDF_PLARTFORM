@@ -1,0 +1,88 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* KARIŞAN TUTANAK: taramada sırası bozulan sayfalar sürüklenerek yerine oturur. */
+.kt{position:absolute;width:300px;height:360px;border-radius:14px;background:#fff;color:#0b1220;box-shadow:0 20px 44px rgba(0,0,0,.4);padding:26px}
+.kt strong{display:block;font-size:88px;font-weight:900;color:#0e7490;line-height:1}
+.kt b{display:block;font-size:26px;font-weight:800;margin-top:10px}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const BOLUM = { 1: "Gündem", 2: "Görüşmeler", 3: "Kararlar", 4: "Oylama", 5: "İmzalar", 6: "Ekler" };
+const KARISIK = [4, 1, 6, 3, 2, 5];
+const YER = (k) => [75 + (k % 3) * 315, 650 + Math.floor(k / 3) * 410];
+const KART = (no, ek) => `<div class="kt" ${ek}><strong>${no}</strong><b>${BOLUM[no]}</b>${'<div class="satir" style="height:12px;margin-top:18px"></div>'.repeat(5)}</div>`;
+const DIZI = (liste, ek) => liste.map((no, k) => KART(no, `style="left:${YER(k)[0]}px;top:${YER(k)[1]}px;${ek || ""}"`)).join("");
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+KIT.kur({
+  ad: "Sayfa Sırala",
+  renk: { zemin: "#083344", yazi: "#ffffff", vurgu: "#67e8f9", kotu: "#fb7185", leke: "rgba(103,232,249,.16)", vzemin: "radial-gradient(circle at 50% 55%,#0e5c73,#052532)", vyazi: "#ffffff", vvurgu: "#0891b2" },
+  html: `
+  ${SAH(0.3, 6.4, "alt", DIZI(KARISIK) + `<div class="k" style="left:0;right:0;top:1520px;text-align:center;font-size:38px;font-weight:800;color:#a5f3fc">Genel_Kurul_Tutanagi.pdf</div>`)}
+  ${SAH(6.5, 9.4, "sag", `<div class="kart k" style="left:100px;top:720px;width:880px;height:420px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">ÖRNEK MESAJ</div><div style="margin-top:30px;border-radius:30px;background:#cffafe;padding:36px;font-size:44px;font-weight:800">Önce 2. sayfaya, sonra 5'e, sonra başa dön…</div></div>`)}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1260px"><span>✕ Kimse böyle okumaz</span></div>
+  ${SAH(9.5, 12.8, "sag", `<div class="kagit k" style="left:240px;top:720px;width:600px;height:520px;padding:50px;text-align:center"><div style="font-size:120px">✂️</div><div style="margin-top:20px;font-size:44px;font-weight:900">Parçala, tekrar birleştir</div><div style="margin-top:18px;font-size:34px;color:#64748b">Altı ayrı dosya, altı ayrı isim.</div></div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1360px"><span>✕ Daha da karışır</span></div>
+  ${SAH(12.9, 16.0, "sag", DIZI([2, 5, 1, 6, 4, 3], "scale:.92;filter:saturate(.4)"))}
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1490px"><span>✕ Yeniden tarama, yine karışık</span></div>
+
+  <div id="tahta" class="k" style="inset:0">${KARISIK.map((no) => KART(no, `id="n${no}"`)).join("")}<div id="el" class="k" style="font-size:110px">👆</div></div>
+
+  ${SAH(30.1, 99, "alt", DIZI([1, 2, 3, 4, 5, 6], "scale:.94"))}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ Baştan sona okunuyor</span></div>`,
+  metin: [
+    [0, 3.2, "Tutanağı taradın,<br><em>açtın…</em>"],
+    [3.2, 6.4, "Sayfalar<br><b>birbirine girmiş.</b>"],
+    [6.4, 9.4, "“Sırayı mesajla<br>tarif etsem?”"],
+    [9.4, 12.8, "“Parçalayıp<br>birleştirsem?”"],
+    [12.8, 16.0, "“Yeniden<br>tarasam?”"],
+    [16.0, 18.7, "Sayfaları tut,<br><em>yerine koy.</em>"],
+    [18.7, 26.4, "Sürükle ya da<br><em>sıra numarası yaz.</em>"],
+    [26.4, 30.0, "Birden altıya,<br><em>tam sırasında.</em>"],
+    [30.0, 35, "Dosyan artık<br><em>derli toplu.</em>"],
+  ],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["Sırayı sen belirlersin", "Asıl dosyan aynen kalır"], yer: [[110, 1560], [340, 1675]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: { baslik: "Karışan sayfayı<br><em>yerine koy.</em>", rozet: "Sürükle, diz, kaydet.", kilit: false },
+  vitrin: { bicim: "sirala", ust: "Sıralamak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Tutanağı hazırlayana gönder", araclar: ["PDF Birleştir", "Sayfa Sil", "PDF Döndür", "PDF Böl", "Sırayla Birleştir", "Sayfa Numarası", "Üst / Alt Bilgi Ekle", "Birleştir + İçindekiler", "Sayfa Düzeni", "Eğri Taramayı Düzelt", "Belge Tarayıcı", "PDF Sıkıştır"] },
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.6, "tik"], [21.2, "tik"], [22.8, "tik"], [24.4, "tik"], [26.4, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 5.4, 11.9, 15.1, 20.2, 23.4, 27.6, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("tahta").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    // Her adımda bir sayfa yerine taşınır; aradakiler kayar.
+    const diziler = [KARISIK];
+    for (let hedef = 0; hedef < 5; hedef++) {
+      const d = [...diziler[hedef]];
+      d.splice(d.indexOf(hedef + 1), 1);
+      d.splice(hedef, 0, hedef + 1);
+      diziler.push(d);
+    }
+    const AN = [19.2, 20.8, 22.4, 24.0, 25.4];
+    let adim = 0;
+    while (adim < 4 && t >= AN[adim + 1]) adim++;
+    const p = u.yum2(u.gec(t, AN[adim], AN[adim] + 1.1));
+    const once = diziler[adim], sonra = diziler[adim + 1], tasinan = adim + 1;
+    let ex = 0, ey = 0;
+    for (const no of KARISIK) {
+      const el = u.$("n" + no), a = YER(once.indexOf(no)), b = YER(sonra.indexOf(no));
+      const gir = u.yay(u.gec(t, 16.2 + KARISIK.indexOf(no) * 0.1, 17.2 + KARISIK.indexOf(no) * 0.1));
+      const hav = no === tasinan && a[0] + a[1] !== b[0] + b[1] ? Math.sin(Math.PI * p) : 0;
+      const x = u.ara(a[0], b[0], p), y = u.ara(a[1], b[1], p) - 50 * hav;
+      el.style.left = x + "px"; el.style.top = y + (1 - gir) * 1300 + "px";
+      el.style.zIndex = no === tasinan ? 8 : 2;
+      el.style.transform = `scale(${1 + 0.12 * hav}) rotate(${6 * hav + Math.sin(t * 1.4 + no) * 1}deg)`;
+      el.style.outline = no <= adim || (no === tasinan && p > 0.95) ? "8px solid #34d399" : "none";
+      if (no === tasinan) { ex = x + 150; ey = y + 220; }
+    }
+    u.$("el").style.left = ex + "px"; u.$("el").style.top = ey + "px";
+    u.$("el").style.zIndex = 12;
+    u.$("el").style.opacity = u.gec(t, 18.8, 19.2) * (1 - u.gec(t, 26.4, 26.8));
+  },
+});
+</script>

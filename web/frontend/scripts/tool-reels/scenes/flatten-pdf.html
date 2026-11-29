@@ -1,0 +1,66 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* PRES: doldurulan form, pres altında tek katman olur. BEKLEMEDE — araçtaki hata giderilmeden yayına alınmaz. */
+.katman{position:absolute;left:230px;width:620px;height:760px}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const ALTLIK = `<div style="font-size:40px;font-weight:900">SİPARİŞ ONAY FORMU</div>${["Adet", "Birim fiyat", "Teslim tarihi", "Onay"].map((a) => `<div style="margin-top:64px;border-bottom:4px solid #cbd5e1;padding-bottom:52px;font-size:30px;color:#64748b;font-weight:800">${a}</div>`).join("")}`;
+const DEGER = (v) => v.map((x, i) => `<div style="position:absolute;left:56px;top:${192 + i * 156}px;font-size:40px;font-weight:900;color:#1d4ed8">${x}</div>`).join("");
+const ILK = ["250", "48,00 ₺", "12.12.2026", "✓ Onaylıyorum"];
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+KIT.kur({
+  ad: "PDF Düzleştir",
+  renk: { zemin: "#1c1917", yazi: "#ffffff", vurgu: "#fdba74", kotu: "#fb7185", leke: "rgba(253,186,116,.16)", vzemin: "linear-gradient(#fff7ed,#fdba74)", vyazi: "#2a1406", vvurgu: "#9a3412", vadres: "#2a1406", vadresyazi: "#fff" },
+  html: `
+  ${SAH(0.3, 3.2, "alt", `<div class="kagit k" style="left:230px;top:640px;width:620px;height:760px;padding:56px">${ALTLIK}${DEGER(ILK)}</div>`)}
+  ${SAH(3.3, 9.3, "sag", `<div class="kagit k" style="left:230px;top:640px;width:620px;height:760px;padding:56px">${ALTLIK}<div id="degisen">${DEGER(ILK)}</div></div>`)}
+  <div class="damga" data-gir="6.8" data-cik="9.3" data-fx="pat" style="top:1470px"><span>✕ Fiyat sonradan değiştirilmiş</span></div>
+  ${SAH(9.4, 12.8, "sag", `<div class="dosya" style="left:150px;top:820px;width:780px"><i style="--r:#475569">PDF</i><div><b>onay_DEGISTIRMEYIN.pdf</b><small>alanlar hâlâ açık</small></div></div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1140px"><span>✕ Dosya adı alanları kapatmaz</span></div>
+  ${SAH(12.9, 16.0, "sag", `<div class="kagit k" style="left:260px;top:660px;width:560px;height:720px;padding:46px;rotate:-4deg;filter:blur(2.5px)">${ALTLIK}</div>`)}
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1450px"><span>✕ Fotoğraf gibi, okunmuyor</span></div>
+
+  ${SAH(18.6, 30.0, "alt", `<div class="katman kagit" id="alt" style="top:790px;padding:56px">${ALTLIK}</div><div class="katman" id="ust" style="top:790px">${DEGER(ILK)}</div><div class="k" id="pres" style="left:170px;width:740px;height:120px;border-radius:26px;background:linear-gradient(#d6d3d1,#57534e);box-shadow:0 30px 50px rgba(0,0,0,.5)"><div style="position:absolute;left:340px;top:-300px;width:60px;height:300px;background:linear-gradient(90deg,#78716c,#d6d3d1,#78716c)"></div></div><div class="k" id="kat" style="left:0;right:0;top:1590px;text-align:center;font-size:44px;font-weight:900"></div>`)}
+
+  ${SAH(30.1, 99, "alt", `<div class="kagit k" style="left:230px;top:630px;width:620px;height:760px;padding:56px">${ALTLIK}${DEGER(ILK)}</div>`)}
+  <div class="damga iyi" data-gir="31.8" data-fx="pat" style="top:1470px"><span>✓ Alanlar artık tıklanmıyor</span></div>`,
+  metin: [
+    [0, 3.2, "Onay formunu<br><em>doldurdun.</em>"],
+    [3.2, 6.4, "Gönderdin.<br>Geri geldiğinde…"],
+    [6.4, 9.3, "<b>Rakam başka.</b>"],
+    [9.3, 12.8, "“Adına yazsam<br>değiştirme diye?”"],
+    [12.8, 16.0, "“Fotoğrafını<br>göndersem?”"],
+    [16.0, 18.7, "Açık alanları<br><em>sayfaya bastır.</em>"],
+    [18.7, 21.6, "İki katman var:<br><em>sayfa ve yazdıkların.</em>"],
+    [21.6, 26.8, "Birleştirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [26.8, 30.0, "Artık<br><em>tek katman.</em>"],
+    [30.0, 35, "Görünüm aynı.<br><em>Alanlar kapalı.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 30.0, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "Form alanları kapanır"], yer: [["sol", 1670], ["sag", 1700], [320, 1790]] },
+  sonBas: 33.2,
+  sonBitis: 37.4,
+  son: { baslik: "Doldurduğun formu<br><em>açık bırakma.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Düzleştirme değişikliği zorlaştırır, imkânsız kılmaz." },
+  vitrin: { bicim: "nabiz", ust: "Düzleştirmek sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Form gönderen birine hatırlat", araclar: ["Form Doldur", "PDF İmzala", "PDF Şifrele", "Filigran Ekle", "Gizli Bilgi Temizle", "İmza İste", "PDF Birleştir", "PDF Sıkıştır", "PDF Düzenle", "Hassas Veri Gizle"] },
+  sesler: [[4.6, "tik"], [6.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [25.6, "kilit"], [26.8, "basari"], [31.8, "basari"]],
+  kontrol: [1.8, 7.6, 11.9, 15.1, 20.8, 25.6, 28.4, 32.8, 34.6],
+  ciz(t, u) {
+    u.$("degisen").children[1].textContent = t >= 5.4 ? "84,00 ₺" : "48,00 ₺";
+    u.$("degisen").children[1].style.color = t >= 5.4 ? "#dc2626" : "#1d4ed8";
+    const ayir = u.yum2(u.gec(t, 19.4, 20.8)) * (1 - u.yum2(u.gec(t, 24.2, 25.6)));
+    u.$("ust").style.transform = `translate(${70 * ayir}px, ${-150 * ayir}px)`;
+    u.$("ust").style.background = `rgba(147,197,253,${0.28 * ayir})`;
+    u.$("ust").style.outline = ayir > 0.05 ? "6px dashed #93c5fd" : "none";
+    const in_ = u.yum(u.gec(t, 24.4, 25.6)), cik = u.yum2(u.gec(t, 26.2, 27.4));
+    u.$("pres").style.top = u.ara(u.ara(430, 780, in_), 400, cik) + "px";
+    u.$("pres").style.opacity = u.gec(t, 22.6, 23.4) * (1 - u.gec(t, 27.0, 27.6));
+    u.$("alt").style.translate = `${u.sars(t, 25.6, 14)}px 0`;
+    u.$("kat").textContent = t < 25.6 ? "2 katman" : "1 katman ✓";
+    u.$("kat").style.color = t < 25.6 ? "#fff" : "#34d399";
+  },
+});
+</script>

@@ -1329,8 +1329,221 @@ def pdf_to_text(input_path: str, output_path: str, password: Optional[str] = Non
     return True
 
 
+def _alan_degeri(annot, anahtar):
+    """Form alanı özelliğini döndürür; özellik üst alandan (/Parent) miras alınmış olabilir."""
+    dugum, derinlik = annot, 0
+    while dugum is not None and derinlik < 32:
+        if anahtar in dugum:
+            return dugum[anahtar]
+        dugum, derinlik = dugum.get("/Parent"), derinlik + 1
+    return None
+
+
+def _renk_dizisi(dizi):
+    """PDF renk dizisini (gri / RGB / CMYK) 0–1 aralığında RGB'ye çevirir; yoksa None."""
+    if dizi is None:
+        return None
+    v = [float(x) for x in dizi]
+    if len(v) == 1:
+        return (v[0], v[0], v[0])
+    if len(v) == 3:
+        return (v[0], v[1], v[2])
+    if len(v) == 4:
+        c, m, y, k = v
+        return ((1 - c) * (1 - k), (1 - m) * (1 - k), (1 - y) * (1 - k))
+    return None
+
+
+def _yazi_bicimi(da: str):
+    """Alanın /DA metninden punto (0 = otomatik) ve yazı rengini okur."""
+    parcalar = (da or "").split()
+    punto, renk = 0.0, (0.0, 0.0, 0.0)
+    for i, p in enumerate(parcalar):
+        try:
+            if p == "Tf" and i >= 1:
+                punto = abs(float(parcalar[i - 1]))
+            elif p in ("g", "rg", "k"):
+                adet = {"g": 1, "rg": 3, "k": 4}[p]
+                if i >= adet:
+                    renk = _renk_dizisi(parcalar[i - adet:i]) or renk
+        except ValueError:
+            continue
+    return punto, renk
+
+
+def _satirlara_bol(metin: str, font: str, punto: float, genislik: float) -> list[str]:
+    satirlar: list[str] = []
+    for paragraf in metin.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        satir = ""
+        for kelime in paragraf.split(" "):
+            aday = f"{satir} {kelime}" if satir else kelime
+            if _ov.text_width(aday, font, punto) <= genislik:
+                satir = aday
+                continue
+            if satir:
+                satirlar.append(satir)
+            # Tek başına sığmayan kelime harf harf bölünür; hiçbir harf kaybolmaz.
+            satir = ""
+            for harf in kelime:
+                if satir and _ov.text_width(satir + harf, font, punto) > genislik:
+                    satirlar.append(satir)
+                    satir = ""
+                satir += harf
+        satirlar.append(satir)
+    return satirlar
+
+
+def _alan_gorunumu(pdf, annot, alan_turu: str, varsayilan_da: str, varsayilan_q: int) -> None:
+    """Yazı / seçim alanının (ya da görünümü hiç olmayan işaretli kutunun) görünümünü çizip
+    /AP olarak bağlar. PDF'in yerleşik yazı tiplerinde Ş, Ğ, İ, ı bulunmadığı için gömülü
+    Türkçe destekli yazı tipi kullanılır."""
+    import pikepdf
+    from reportlab.pdfgen import canvas as rl_canvas
+
+    x0, y0, x1, y1 = [float(v) for v in annot["/Rect"]]
+    en, boy = abs(x1 - x0), abs(y1 - y0)
+    if en < 1 or boy < 1:
+        return
+    mk = annot.get("/MK")
+    aci = (int(mk.get("/R", 0)) if mk is not None else 0) % 360
+    if aci in (90, 270):
+        en, boy = boy, en
+
+    font_yolu = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "..", "web", "backend", "app", "assets", "Roboto-Regular.ttf"
+    )
+    if not os.path.isfile(font_yolu):
+        # Sessizce eksik çıktı üretmektense işlem durur.
+        raise Exception("Form yazıları için gereken yazı tipi bulunamadı.")
+    font, _ = _ov.resolve_font(font_yolu)
+
+    tampon = io.BytesIO()
+    c = rl_canvas.Canvas(tampon, pagesize=(en, boy))
+    zemin = _renk_dizisi(mk.get("/BG")) if mk is not None else None
+    cerceve = _renk_dizisi(mk.get("/BC")) if mk is not None else None
+    if zemin:
+        c.setFillColorRGB(*zemin)
+        c.rect(0, 0, en, boy, stroke=0, fill=1)
+    if cerceve:
+        bs = annot.get("/BS")
+        kalinlik = float(bs.get("/W", 1)) if bs is not None else 1.0
+        if kalinlik > 0:
+            c.setStrokeColorRGB(*cerceve)
+            c.setLineWidth(kalinlik)
+            c.rect(kalinlik / 2, kalinlik / 2, en - kalinlik, boy - kalinlik, stroke=1, fill=0)
+
+    da = _alan_degeri(annot, "/DA")
+    punto, renk = _yazi_bicimi(str(da) if da is not None else varsayilan_da)
+    c.setFillColorRGB(*renk)
+    pay = 2.0
+
+    if alan_turu == "/Btn":
+        c.setFont(font, min(en, boy) * 0.85)
+        c.drawCentredString(en / 2, boy / 2 - min(en, boy) * 0.3, "X")
+    else:
+        deger = _alan_degeri(annot, "/V")
+        degerler = [] if deger is None else (list(deger) if isinstance(deger, pikepdf.Array) else [deger])
+        metinler = [str(d) for d in degerler]
+        secenekler = _alan_degeri(annot, "/Opt")
+        if alan_turu == "/Ch" and secenekler is not None:
+            # Seçim listesinde saklanan değer ile ekranda görünen yazı farklı olabilir.
+            gorunen = {str(o[0]): str(o[1]) for o in secenekler if isinstance(o, pikepdf.Array) and len(o) > 1}
+            metinler = [gorunen.get(m, m) for m in metinler]
+        metin = "\n".join(metinler)
+        bayrak = int(_alan_degeri(annot, "/Ff") or 0)
+        azami = int(_alan_degeri(annot, "/MaxLen") or 0)
+        hizalama = _alan_degeri(annot, "/Q")
+        hizalama = int(hizalama) if hizalama is not None else varsayilan_q
+        if alan_turu == "/Tx" and bayrak & (1 << 13):
+            metin = "*" * len(metin)
+        cok_satirli = (alan_turu == "/Tx" and bool(bayrak & (1 << 12))) or len(metinler) > 1
+        tarak = alan_turu == "/Tx" and bool(bayrak & (1 << 24)) and azami > 0 and not cok_satirli
+
+        if metin:
+            if cok_satirli:
+                boyut = punto or min(12.0, boy * 0.65)
+                satirlar = _satirlara_bol(metin, font, boyut, en - 2 * pay)
+                # Alana sığmıyorsa punto küçültülür; yazı kesilmez.
+                while len(satirlar) * boyut * 1.15 > boy - pay and boyut > 4:
+                    boyut -= 0.5
+                    satirlar = _satirlara_bol(metin, font, boyut, en - 2 * pay)
+                taban = boy - pay - boyut * 0.93
+            else:
+                boyut = punto or max(4.0, min(12.0, boy * 0.65))
+                if not tarak:
+                    genislik = _ov.text_width(metin, font, boyut)
+                    if genislik > en - 2 * pay:
+                        boyut = max(3.0, boyut * (en - 2 * pay) / genislik)
+                satirlar = [metin]
+                taban = (boy - boyut) / 2 + boyut * 0.22
+            c.setFont(font, boyut)
+            if tarak:
+                hucre = en / azami
+                for i, harf in enumerate(metin[:azami]):
+                    c.drawCentredString(hucre * (i + 0.5), taban, harf)
+            else:
+                for i, satir in enumerate(satirlar):
+                    y = taban - i * boyut * 1.15
+                    if hizalama == 1:
+                        c.drawCentredString(en / 2, y, satir)
+                    elif hizalama == 2:
+                        c.drawRightString(en - pay, y, satir)
+                    else:
+                        c.drawString(pay, y, satir)
+    c.showPage()
+    c.save()
+
+    with pikepdf.open(io.BytesIO(tampon.getvalue())) as gecici:
+        xobj = pdf.copy_foreign(gecici.make_indirect(gecici.pages[0].as_form_xobject()))
+    if aci:
+        xobj.Matrix = pikepdf.Array(
+            {90: [0, 1, -1, 0, boy, 0], 180: [-1, 0, 0, -1, en, boy], 270: [0, -1, 1, 0, 0, en]}.get(aci, [1, 0, 0, 1, 0, 0])
+        )
+    annot["/AP"] = pikepdf.Dictionary(N=xobj)
+    if alan_turu == "/Btn" and "/AS" in annot:
+        del annot["/AS"]
+
+
+def _form_gorunumlerini_hazirla(pdf) -> None:
+    """Düzleştirmeden önce her form alanının görünümünün güncel olmasını sağlar."""
+    import pikepdf
+
+    acro = pdf.Root.get("/AcroForm")
+    # NeedAppearances: dosyayı dolduran program görünümü güncellemediğini bildiriyor.
+    yenile = acro is not None and bool(acro.get("/NeedAppearances", False))
+    varsayilan_da = str(acro.get("/DA", "")) if acro is not None else ""
+    varsayilan_q = int(acro.get("/Q", 0)) if acro is not None else 0
+    for page in pdf.pages:
+        for annot in page.obj.get("/Annots", []):
+            if str(annot.get("/Subtype", "")) != "/Widget" or "/Rect" not in annot:
+                continue
+            alan_turu = str(_alan_degeri(annot, "/FT") or "")
+            gorunum = annot.get("/AP")
+            gorunum_var = gorunum is not None and "/N" in gorunum
+            if alan_turu in ("/Tx", "/Ch"):
+                if yenile or (not gorunum_var and _alan_degeri(annot, "/V") is not None):
+                    _alan_gorunumu(pdf, annot, alan_turu, varsayilan_da, varsayilan_q)
+            elif alan_turu == "/Btn":
+                deger = str(_alan_degeri(annot, "/V") or "/Off")
+                isaretli = deger != "/Off"
+                if not gorunum_var:
+                    basma_dugmesi = bool(int(_alan_degeri(annot, "/Ff") or 0) & (1 << 16))
+                    if isaretli and not basma_dugmesi:
+                        _alan_gorunumu(pdf, annot, alan_turu, varsayilan_da, varsayilan_q)
+                elif yenile or "/AS" not in annot:
+                    durumlar = gorunum["/N"]
+                    if isinstance(durumlar, pikepdf.Dictionary):
+                        annot["/AS"] = pikepdf.Name(deger if deger in durumlar else "/Off")
+    if yenile:
+        del acro["/NeedAppearances"]
+
+
 def flatten_pdf(input_path: str, output_path: str, password: Optional[str] = None) -> bool:
-    """Etkileşimli form alanlarını ve açıklamaları PDF içeriğine gömer (düzleştirir)."""
+    """Form alanlarını ve görünür açıklamaları sayfa içeriğine işler (düzleştirir).
+
+    Yazılan değerler, işaretler ve notlar sayfada kalır; yalnız artık değiştirilemez olurlar.
+    Bağlantılar korunur, gizli alanlar sayfaya işlenmez.
+    """
     try:
         import pikepdf
     except ImportError as e:
@@ -1340,22 +1553,19 @@ def flatten_pdf(input_path: str, output_path: str, password: Optional[str] = Non
         # pikepdf password varsayılanı "" (parolasız); None geçmek bazı sürümlerde
         # TypeError verir. Her zaman string geçiyoruz.
         with pikepdf.open(input_path, password=op) as pdf:
-            # Form alanlarını sil — içerik zaten sayfaya render edilmiş olarak kalır
+            _form_gorunumlerini_hazirla(pdf)
+            # ÖNCE görünümler sayfaya işlenir; açıklama nesneleri ancak bundan sonra kalkar.
+            pdf.flatten_annotations("all")
+            # Geriye kalan form kutuları boş / gizlidir (görünümü olmayan imza alanı vb.).
+            for page in pdf.pages:
+                if "/Annots" in page.obj:
+                    kalan = [a for a in page.obj["/Annots"] if str(a.get("/Subtype", "")) != "/Widget"]
+                    if kalan:
+                        page.obj["/Annots"] = pikepdf.Array(kalan)
+                    else:
+                        del page.obj["/Annots"]
             if "/AcroForm" in pdf.Root:
                 del pdf.Root["/AcroForm"]
-            for page in pdf.pages:
-                if "/Annots" in page:
-                    annots = page["/Annots"]
-                    keep = []
-                    for annot in annots:
-                        atype = str(annot.get("/Subtype", ""))
-                        if atype not in ("/Widget", "/FreeText", "/Stamp", "/Highlight",
-                                         "/Underline", "/StrikeOut", "/Squiggly", "/Caret"):
-                            keep.append(annot)
-                    if keep:
-                        page["/Annots"] = pikepdf.Array(keep)
-                    else:
-                        del page["/Annots"]
             pdf.save(output_path, compress_streams=True)
     except pikepdf.PasswordError:
         raise Exception("PDF şifreli; düzleştirmek için doğru parolayı girin.")

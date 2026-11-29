@@ -1,0 +1,65 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* TARAMA IŞIĞI: eski tutanağın üstünden geçen ışık, resimdeki yazıyı seçilebilir metne çevirir. */
+.eski{position:absolute;background:#e9e3d3;color:#3f3a30;font-family:Georgia,'Liberation Serif',serif;box-shadow:0 30px 60px rgba(0,0,0,.45);filter:contrast(.92) sepia(.15)}
+.oku{font-size:33px;line-height:1.9;white-space:nowrap}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const METIN = ["Toplantı 12 Mart günü saat", "19.00'da yapılmıştır. Bina", "girişinin boyanmasına ve", "asansör bakımının yıllık", "sözleşmeye bağlanmasına", "oy birliğiyle karar", "verilmiştir."];
+const TUTANAK = `<div style="font-size:42px;font-weight:700;text-align:center">KARAR TUTANAĞI</div><div style="margin-top:34px">${METIN.map((s) => `<div class="oku">${s}</div>`).join("")}</div><div style="text-align:right;margin-top:40px;font-size:30px">İmzalar ✍︎ ✍︎</div>`;
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+KIT.kur({
+  ad: "Taranmış PDF'ten Metne (OCR)",
+  renk: { zemin: "#12141c", yazi: "#ffffff", vurgu: "#2dd4bf", kotu: "#fb7185", leke: "rgba(45,212,191,.16)", vzemin: "linear-gradient(#f0fdfa,#99f6e4)", vyazi: "#08201d", vvurgu: "#0f766e", vadres: "#08201d", vadresyazi: "#fff" },
+  html: `
+  ${SAH(0.3, 3.2, "alt", `<div class="eski" style="left:190px;top:640px;width:700px;height:860px;padding:60px;rotate:-2deg">${TUTANAK}</div>`)}
+  ${SAH(3.3, 9.3, "sag", `<div class="eski" style="left:190px;top:640px;width:700px;height:860px;padding:60px;rotate:-2deg">${TUTANAK}</div><div class="k" id="sec" style="left:240px;top:800px;border:5px solid #3b82f6;background:rgba(59,130,246,.24)"></div><div class="k" id="el" style="font-size:100px">👆</div>`)}
+  <div class="damga" data-gir="6.8" data-cik="9.3" data-fx="pat" style="top:1520px"><span>✕ Yazı seçilmiyor: bu bir resim</span></div>
+  ${SAH(9.4, 12.8, "sag", `<div class="kart k" style="left:120px;top:680px;width:840px;height:600px;padding:54px"><div style="font-size:30px;color:#64748b;font-weight:700">Yeni belge</div><div id="elle" style="font-size:40px;font-weight:700;margin-top:34px;line-height:1.7"></div></div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1360px"><span>✕ 9 sayfa baştan mı yazılacak?</span></div>
+  ${SAH(12.9, 16.0, "sag", `<div class="dosya" style="left:150px;top:820px;width:780px"><i style="--r:#475569">DOCX</i><div><b>tutanak.docx</b><small>içinde yalnızca sayfanın resmi var</small></div></div>`)}
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1140px"><span>✕ Resim yine resim kaldı</span></div>
+
+  ${SAH(18.6, 30.0, "alt", `<div class="eski" id="tara" style="left:110px;top:620px;width:640px;height:600px;padding:40px;overflow:hidden"><div style="zoom:.82">${TUTANAK}</div><div class="k" id="isik" style="left:0;width:640px;height:12px;background:#2dd4bf;box-shadow:0 0 40px 18px rgba(45,212,191,.65)"></div></div><div class="kart k" style="left:250px;top:1090px;width:740px;height:560px;padding:40px 48px"><div style="font-size:28px;font-weight:900;color:#0f766e">📄 Tanınan metin</div><div style="margin-top:14px">${METIN.map((s) => `<div class="cikan" style="font-size:34px;font-weight:700;line-height:1.75;white-space:nowrap">${s}</div>`).join("")}</div></div>`)}
+
+  ${SAH(30.1, 99, "alt", `<div class="kart k" style="left:120px;top:640px;width:840px;height:760px;padding:54px"><div style="font-size:34px;font-weight:900">Yeni toplantı gündemi</div><div style="font-size:30px;color:#64748b;margin-top:30px">Geçen karar:</div><div id="yapistir" style="margin-top:18px;background:#ccfbf1;border-radius:20px;padding:30px;font-size:38px;font-weight:700;line-height:1.6">“${METIN.join(" ")}”</div></div>`)}
+  <div class="damga iyi" data-gir="31.9" data-fx="pat" style="top:1480px"><span>✓ Kopyala, yapıştır, devam et</span></div>`,
+  metin: [
+    [0, 3.2, "Elinde yalnız<br><em>tarama var.</em>"],
+    [3.2, 6.4, "Bir paragrafı<br>kopyalayacaksın…"],
+    [6.4, 9.3, "<b>Seçilmiyor.</b>"],
+    [9.3, 12.8, "“Bakıp bakıp<br>yazsam?”"],
+    [12.8, 16.0, "“Word'e<br>atsam?”"],
+    [16.0, 18.7, "Resimdeki yazıyı<br><em>tanıt.</em>"],
+    [18.7, 21.6, "Sayfa<br><em>taranır,</em>"],
+    [21.6, 26.8, "Okuma cihazında olur.<br><em>Belgen cihazından çıkmaz.</em>"],
+    [26.8, 30.0, "Yazı artık<br><em>seçilebilir.</em>"],
+    [30.0, 35, "Yeniden yazma.<br><em>Yalnızca kontrol et.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [["sag", 640], [70, 1700], [560, 1760]] },
+  sonBas: 33.4,
+  sonBitis: 37.6,
+  son: { baslik: "Taramayı<br><em>elle yazma.</em>", rozet: "Taraman cihazından çıkmaz.", not: "Okuma hatalı olabilir. Ad, tarih ve rakamları aslıyla karşılaştır." },
+  vitrin: { bicim: "kure", ust: "Yazı tanıma sadece biri.", alt: "tek sitede, tarayıcında.", cta: "★ Kaydet, taramayla karşılaşınca aç", araclar: ["Aranabilir PDF (OCR)", "Belge Tarayıcı", "Eğri Taramayı Düzelt", "PDF'ten Metne", "PDF'ten Word'e", "PDF Çeviri", "PDF Özetle", "Sesli Okuma", "PDF Birleştir", "PDF Sıkıştır", "Veri Çıkar", "PDF ile Sohbet"] },
+  sesler: [[3.6, "tik"], [6.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [21.0, "tik"], [22.0, "tik"], [23.0, "tik"], [24.0, "tik"], [25.0, "tik"], [26.6, "basari"], [31.9, "basari"]],
+  kontrol: [1.8, 7.6, 11.9, 15.1, 20.6, 23.8, 28.4, 32.8, 34.6],
+  ciz(t, u) {
+    const s = u.gec(t, 4.0, 6.4), tekrar = (s * 2) % 1;
+    u.$("sec").style.width = tekrar * 560 + "px"; u.$("sec").style.height = tekrar * 300 + "px";
+    u.$("sec").style.opacity = t >= 4.0 && t < 6.6 ? 1 : 0;
+    u.$("el").style.left = 240 + tekrar * 560 + "px"; u.$("el").style.top = 800 + tekrar * 300 + "px";
+    const y = "Toplantı 12 Mart günü saat 19.0";
+    u.$("elle").textContent = y.slice(0, Math.floor(u.gec(t, 9.8, 12.6) * y.length)) + "|";
+    const p = u.gec(t, 20.2, 26.4);
+    u.$("isik").style.top = u.ara(60, 560, p) + "px";
+    u.$("isik").style.opacity = t >= 19.8 && t < 26.8 ? 1 : 0;
+    document.querySelectorAll(".cikan").forEach((el, i) => { const a = 21.0 + i * 0.75; el.style.clipPath = `inset(0 ${100 - u.gec(t, a, a + 0.7) * 100}% 0 0)`; });
+    u.$("yapistir").style.transform = `scale(${u.yay(u.gec(t, 30.8, 31.7))})`;
+  },
+});
+</script>

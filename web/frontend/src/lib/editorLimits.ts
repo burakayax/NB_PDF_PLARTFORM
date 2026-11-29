@@ -2,7 +2,7 @@ import { useSettings } from "../contexts/SettingsContext";
 
 /** PDF Düzenle günlük hakları — yönetim panelindeki değerler; ulaşılamazsa kod varsayılanları. */
 export type EditorLimits = { guest: number; free: number; starter: number };
-export const DEFAULT_EDITOR_LIMITS: EditorLimits = { guest: 1, free: 2, starter: 10 };
+export const DEFAULT_EDITOR_LIMITS: EditorLimits = { guest: 1, free: 2, starter: 5 };
 
 export function useEditorLimits(): EditorLimits {
   const { cards } = useSettings();

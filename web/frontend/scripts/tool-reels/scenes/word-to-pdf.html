@@ -1,0 +1,71 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* İKİ EKRAN: sende düzgün duran dilekçe karşı tarafta dağılır; PDF olunca iki ekran aynı olur. */
+.ekran{position:absolute;width:430px;height:640px;border-radius:30px;background:#fff;color:#0b1220;padding:34px;box-shadow:0 34px 70px rgba(6,78,59,.24);border:10px solid #0b1220;overflow:hidden}
+.etk{position:absolute;width:430px;text-align:center;font-size:34px;font-weight:900}
+.dl{font-size:23px;line-height:1.6;margin-top:16px}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const DIL = (sinif = "") => `<div class="${sinif}"><div style="text-align:center;font-size:25px;font-weight:900">İNSAN KAYNAKLARINA</div><div class="dl">Staj başvurum hakkında bilgi almak istiyorum.</div><div class="dl">Gerekli belgelerim ektedir. Değerlendirmenizi rica ederim.</div><div class="dl" style="text-align:right;margin-top:44px;font-weight:800">Selin Aksoy<br>imza</div><div class="satir" style="margin-top:46px;width:70%"></div><div class="satir" style="width:90%"></div></div>`;
+const IKI = (id, gir, cik, sag) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+  <div class="etk" style="left:75px;top:570px">Sende</div><div class="ekran" style="left:75px;top:640px">${DIL()}</div>
+  <div class="etk" style="left:575px;top:570px">Karşı tarafta</div><div class="ekran" id="${id}" style="left:575px;top:640px">${DIL(sag)}</div></div>`;
+KIT.kur({
+  ad: "Word'den PDF'e",
+  renk: { zemin: "#ecfdf3", vurgu: "#047857", leke: "rgba(16,185,129,.18)", vzemin: "linear-gradient(#f0fdf4,#c9f2da)", vvurgu: "#047857" },
+  html: `
+  <div class="kagit k" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:240px;top:660px;width:600px;height:800px;padding:50px;scale:1.05">${DIL()}</div>
+  ${IKI("kar1", 3.3, 9.3, "dagil")}
+  <div class="damga" data-gir="6.9" data-cik="9.3" data-fx="pat" style="top:1340px"><span>✕ İmza ikinci sayfaya kaymış</span></div>
+
+  <div class="dosya k" data-gir="9.4" data-cik="12.8" data-fx="sag" style="left:150px;top:760px;width:780px"><i style="--r:#2563eb">DOC</i><div><b>dilekce_son_son2.docx</b><small>“Bende yine bozuk açıldı”</small></div></div>
+  <div class="damga" data-gir="11.0" data-cik="12.8" data-fx="pat" style="top:1060px"><span>✕ Tekrar göndermek çözmüyor</span></div>
+
+  <div class="kart k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:200px;top:640px;width:680px;height:800px;padding:20px;background:#111827">
+    <div style="margin:60px 20px;transform:rotate(-7deg) skew(-3deg);background:#e5e7eb;border-radius:10px;padding:34px;filter:blur(2.4px)">${DIL()}</div></div>
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1360px"><span>✕ Ekran fotoğrafı dilekçe olmaz</span></div>
+
+  <div class="k" data-gir="18.6" data-cik="26.9" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="kagit k" id="donen" style="left:240px;top:640px;width:600px;height:800px;padding:50px">${DIL()}
+      <div id="muhur" style="position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:#dc2626;color:#fff;font-size:58px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 40px rgba(127,29,29,.4)">PDF</div></div>
+  </div>
+
+  ${IKI("kar2", 27.0, 99, "")}
+  <div class="damga iyi" data-gir="29.0" data-fx="pat" style="top:1340px"><span>✓ İki ekranda da aynı</span></div>`,
+  metin: [
+    [0, 3.2, "Dilekçen<br><em>tertemiz.</em>"],
+    [3.2, 6.5, "Word dosyasını<br>gönderdin."],
+    [6.5, 9.3, "Karşıda ise<br><b>dağılmış.</b>"],
+    [9.3, 12.8, "“Bir daha<br>göndersem?”"],
+    [12.8, 16.0, "“Ekranın fotoğrafını<br>çeksem?”"],
+    [16.0, 18.7, "Göndermeden önce<br><em>sabitle.</em>"],
+    [18.7, 21.6, "Word'ü<br><em>PDF yap.</em>"],
+    [21.6, 26.9, "Çevirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [26.9, 35, "PDF her ekranda<br><em>aynı görünür.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 26.9, liste: ["Dosyan bizden silinir", "Sendeki Word dosyası kalır", "Her cihazda açılır"] },
+  sonBas: 31.4,
+  sonBitis: 35.6,
+  son: { baslik: "Göndermeden önce<br><em>PDF yap.</em>", rozet: "Dosyan iş bitince bizden silinir.<br>Sendeki Word dosyası kalır.", not: "Özel yazı tipi kullandıysan göndermeden önce PDF'e bir göz at." },
+  vitrin: { bicim: "dalga", ust: "PDF yapmak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "★ Kaydet, başvuru günü lazım olur", araclar: ["PDF'ten Word'e", "Excel'den PDF'e", "PowerPoint'ten PDF'e", "PDF İmzala", "Dilekçe Şablonları", "PDF Birleştir", "PDF Sıkıştır", "PDF Şifrele", "Görselden PDF'e", "CV Oluştur"] },
+  sesler: [[3.4, "tik"], [7.0, "olumsuz"], [11.0, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [24.8, "basari"], [29.0, "basari"]],
+  kontrol: [1.8, 7.8, 11.8, 15.1, 20.4, 25.4, 29.8, 32.8, 34.0],
+  ciz(t, u) {
+    const p = u.yay(u.gec(t, 5.4, 6.8));
+    document.querySelectorAll("#kar1 .dagil > *").forEach((el, i) => {
+      el.style.transform = `translate(${p * [60, -50, 80, 130, 40, -60][i]}px, ${p * [-6, 18, 54, 330, 200, 150][i]}px) rotate(${p * [0, 3, -4, 9, -6, 5][i]}deg)`;
+    });
+    const d = u.yum2(u.gec(t, 20.4, 24.6));
+    u.$("donen").style.transform = `perspective(1600px) rotateY(${d * 360}deg) scale(${1 + 0.08 * Math.sin(Math.PI * d)})`;
+    const m = u.yay(u.gec(t, 24.6, 25.4));
+    u.$("muhur").style.transform = `scale(${m}) rotate(${-14 * m}deg)`;
+    const s = u.yay(u.gec(t, 28.4, 29.2));
+    u.$("kar2").style.boxShadow = `0 0 0 ${10 * s}px #34d399, 0 34px 70px rgba(6,78,59,.24)`;
+  },
+});
+</script>

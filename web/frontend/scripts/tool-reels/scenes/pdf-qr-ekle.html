@@ -1,0 +1,80 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* BROŞÜR: basılı kâğıttaki uzun adresi kimse yazmaz; karekod yerine sürüklenir. */
+.qr{display:grid;grid-template-columns:repeat(13,1fr);width:100%;height:100%;background:#fff;padding:12px;border-radius:12px}
+.qr i{display:block}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+/* Örnek desen: okunabilir bir karekod değildir. */
+const QR = () => {
+  let s = "";
+  for (let y = 0; y < 13; y++) for (let x = 0; x < 13; x++) {
+    const kose = (x < 4 && y < 4) || (x > 8 && y < 4) || (x < 4 && y > 8);
+    const cx = x > 8 ? x - 9 : x, cy = y > 8 ? y - 9 : y;
+    const dolu = kose ? cx === 0 || cy === 0 || cx === 3 || cy === 3 || (cx === 2 && cy === 2) : (x * 7 + y * 11 + x * y) % 3 === 0;
+    s += `<i style="background:${dolu ? "#0b1220" : "#fff"}"></i>`;
+  }
+  return `<div class="qr">${s}</div>`;
+};
+const AFIS = (ek) => `<div style="font-size:56px;font-weight:900;text-align:center;color:#9d174d">KERMES</div><div style="text-align:center;font-size:30px;font-weight:700;margin-top:8px">Okul bahçesinde · Cumartesi</div><div style="margin-top:30px;height:200px;border-radius:20px;background:linear-gradient(135deg,#fbcfe8,#fde68a);font-size:110px;text-align:center;line-height:200px">🧁 🎈</div><div style="margin-top:30px;font-size:30px;font-weight:800">Katılım formu:</div>${ek || ""}`;
+const UZUN = `<div style="margin-top:12px;font:600 23px monospace;color:#1d4ed8;word-break:break-all">ornek-okul.com/etkinlik/kermes/katilim-formu?id=48213&amp;sube=b</div>`;
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const BUYUK = (ic) => `<div class="kagit k" style="left:220px;top:610px;width:640px;height:880px;padding:48px">${ic}</div>`;
+KIT.kur({
+  ad: "PDF'ye QR Kod Ekle",
+  renk: { zemin: "#500724", yazi: "#ffffff", vurgu: "#f9a8d4", kotu: "#fbbf24", leke: "rgba(244,114,182,.18)", vzemin: "linear-gradient(#fdf2f8,#fbcfe8)", vyazi: "#43061e", vvurgu: "#be185d", vadres: "#43061e", vadresyazi: "#fff" },
+  html: `
+  <style>.damga:not(.iyi) span{color:#3b0a02}</style>
+  ${SAH(0.3, 6.4, "alt", BUYUK(AFIS(UZUN)))}
+  ${SAH(6.5, 9.4, "sag", `<div class="kart k" style="left:140px;top:720px;width:800px;height:480px;padding:48px"><div style="font-size:34px;font-weight:800;color:#64748b">Adres çubuğu</div><div id="yaz" style="margin-top:26px;border:4px solid #cbd5e1;border-radius:20px;padding:26px;font:700 34px monospace;word-break:break-all;min-height:200px"></div></div>`)}
+  <div class="damga" data-gir="8.2" data-cik="9.4" data-fx="pat" style="top:1320px"><span>✕ Kimse tek tek yazmaz</span></div>
+  ${SAH(9.5, 12.8, "sag", `<div class="kagit k" style="left:240px;top:720px;width:600px;height:520px;padding:50px;text-align:center"><div style="font-size:120px">🔎</div><div style="margin-top:20px;font-size:44px;font-weight:900">Karekod sitesi, indir, kes, yapıştır</div><div style="margin-top:18px;font-size:34px;color:#64748b">Sonra afişi yeniden hazırla.</div></div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1360px"><span>✕ Dört ayrı iş</span></div>
+  ${SAH(12.9, 16.0, "sag", BUYUK(AFIS(`<div style="margin-top:12px;font-size:30px;font-weight:700;color:#64748b">“Adresi grupta paylaşırız.”</div>`)))}
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1520px"><span>✕ Afişi gören nereden bulacak?</span></div>
+
+  ${SAH(16.1, 29.8, "alt", BUYUK(AFIS()) + `<div class="kart k" id="giris" style="left:120px;top:1370px;width:840px;height:170px;padding:26px 40px"><div style="font-size:28px;font-weight:800;color:#64748b">Bağlantı</div><div id="adres" style="margin-top:12px;font:700 34px monospace;color:#1d4ed8;white-space:nowrap"></div></div><div class="k" id="kod" style="width:300px;height:300px;box-shadow:0 22px 46px rgba(0,0,0,.3);border-radius:12px">${QR()}</div>`)}
+
+  ${SAH(30.1, 99, "alt", BUYUK(AFIS(`<div style="margin:14px auto 0;width:250px;height:250px">${QR()}</div>`)) + `<div class="k" id="tel" style="left:760px;top:1150px;font-size:190px">📱</div>`)}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1540px"><span>✓ Okut, form açılsın</span></div>`,
+  metin: [
+    [0, 3.2, "Kermes afişin<br><em>hazır.</em>"],
+    [3.2, 6.4, "Altında<br><b>upuzun bir adres.</b>"],
+    [6.4, 9.4, "“Elle<br>yazarlar mı?”"],
+    [9.4, 12.8, "“Karekodu başka<br>yerde yapsam?”"],
+    [12.8, 16.0, "“Adresi sonra<br>paylaşsam?”"],
+    [16.0, 18.7, "Karekodu doğrudan<br><em>PDF'in üstüne koy.</em>"],
+    [18.7, 22.4, "Adresi<br><em>bir kez yapıştır.</em>"],
+    [22.4, 30.0, "Tut, sürükle,<br><em>boyutunu ayarla.</em>"],
+    [30.0, 35, "Telefonu tutan<br><em>forma ulaşır.</em>"],
+  ],
+  cozum: 17.2,
+  haplar: { bas: 23.6, bit: 30.0, liste: ["Afişin cihazından çıkmaz", "Yeri sende", "Sadece sende kalır"], yer: [[90, 1600], ["sag", 1650], [320, 1750]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: { baslik: "Uzun adresi<br><em>kareye sığdır.</em>", rozet: "Afişin cihazından çıkmaz.<br>Sadece sende kalır.", not: "Basmadan önce kodu bir telefonla deneyin." },
+  vitrin: { bicim: "kareler", ust: "Karekod sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Afiş hazırlayan arkadaşına gönder", araclar: ["Filigran Ekle", "Üst / Alt Bilgi Ekle", "PDF İmzala", "PDF Düzenle", "Sayfa Düzeni", "PDF Sıkıştır", "Sayfa Numarası", "PDF Yorumla", "PDF'ten Görsele", "PDF Birleştir", "Görselden PDF'e", "PDF Boyutlandır"] },
+  sesler: [[3.4, "tik"], [8.2, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [20.6, "tik"], [22.8, "tik"], [26.6, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 8.5, 11.9, 15.1, 20.2, 24.6, 28.0, 32.8, 34.8],
+  ciz(t, u) {
+    const A = "ornek-okul.com/etkinlik/kermes/katilim-formu?id=48213&sube=b";
+    u.$("yaz").textContent = A.slice(0, Math.round(26 * u.gec(t, 6.8, 9.0))) + (Math.floor(t * 3) % 2 ? "|" : "");
+    u.$("adres").textContent = "ornek-okul.com/…/kermes".slice(0, Math.round(23 * u.gec(t, 19.2, 20.6)));
+    u.$("giris").style.transform = `translateY(${(1 - u.yay(u.gec(t, 18.6, 19.5))) * 700 + u.yum2(u.gec(t, 22.0, 22.6)) * 800}px)`;
+    const kod = u.$("kod"), dogar = u.yay(u.gec(t, 20.9, 21.8));
+    const tasi = u.yum2(u.gec(t, 23.0, 24.8)), boy = u.yum2(u.gec(t, 25.4, 26.6));
+    const g = u.ara(300, 250, boy);
+    kod.style.width = g + "px"; kod.style.height = g + "px";
+    kod.style.left = u.ara(u.ara(130, 600, Math.sin(Math.PI * 0.5 * u.gec(t, 23.0, 23.9))), 415, tasi) + "px";
+    kod.style.top = u.ara(900, 1175, tasi) + "px";
+    kod.style.transform = `scale(${dogar}) rotate(${(1 - tasi) * -4}deg)`;
+    kod.style.outline = t >= 23.0 && t < 27.4 ? "8px dashed #38bdf8" : "none";
+    const tel = u.$("tel"), tp = u.yay(u.gec(t, 30.8, 31.8));
+    tel.style.transform = `translate(${(1 - tp) * 500 - 70 * tp}px, ${Math.sin(t * 3) * 14}px) rotate(-14deg)`;
+  },
+});
+</script>

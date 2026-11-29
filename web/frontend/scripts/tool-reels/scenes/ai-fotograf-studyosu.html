@@ -1,0 +1,61 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* SAHİL KARESİ: elde yalnız tatil fotoğrafı varken kadraj, fon ve ışık adım adım hazırlanır. */
+.foto{position:absolute;overflow:hidden;box-shadow:0 24px 52px rgba(0,0,0,.5)}.foto span{position:absolute;line-height:1;white-space:nowrap}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const SAHIL = "linear-gradient(#7dd3fc 0 55%,#0ea5e9 55% 68%,#fde68a 68%)";
+const KARE = (st, fon, deniz, isik, id) => `<div class="foto" ${id ? `id="${id}"` : ""} style="${st};background:${fon};filter:brightness(${isik})"><span class="k" style="left:50%;bottom:-70px;translate:-50% 0;font-size:520px">🧑</span>${deniz ? '<span class="k sus" style="left:20px;top:60px;font-size:170px">🌴</span><span class="k sus" style="right:30px;top:40px;font-size:130px">☀️</span><span class="k sus" style="right:20px;bottom:40px;font-size:140px">🏖️</span>' : ""}</div>`;
+KIT.kur({
+  ad: "Fotoğraf Stüdyosu",
+  renk: {"zemin":"#18181b","yazi":"#ffffff","vurgu":"#f0abfc","kotu":"#fb7185","leke":"rgba(240,171,252,.14)","vzemin":"linear-gradient(#fdf4ff,#f5d0fe)","vyazi":"#3b0764","vvurgu":"#a21caf","vadres":"#3b0764","vadresyazi":"#fff"},
+  html: `
+  
+  ${SAH(0.3, 6.4, "alt", KARE("left:150px;top:650px;width:780px;height:760px;border-radius:30px", SAHIL, true, 0.8))}
+  ${SAH(6.5, 9.4, "sag", DERT("🏪", "Fotoğrafçıya git", "Saat geç, dükkân kapalı."))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Başvuru bu gece bitiyor</span></div>
+  ${SAH(9.5, 12.8, "sag", KARE("left:290px;top:700px;width:500px;height:640px;border-radius:16px", SAHIL, true, 0.8))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Fonda hâlâ deniz var</span></div>
+  ${SAH(12.9, 16.0, "sag", DERT("❔", "Rastgele bir siteye yükle", "Yüzün nereye gidiyor, belli değil."))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ İçin rahat etmez</span></div>
+  <div id="is" class="k" style="inset:0">${KARE("left:150px;top:650px;width:780px;height:760px;border-radius:30px", SAHIL, true, 0.8, "ft") + `<div class="k" id="cer" style="left:150px;top:650px;width:780px;height:760px;border:8px dashed #f0abfc;border-radius:16px"></div><div class="k" id="cip" style="left:0;right:0;top:1470px;display:flex;justify-content:center;gap:24px">${["✂ Kadraj", "⬜ Beyaz fon", "💡 Işık"].map((c, i) => `<div id="cp${i}" style="border-radius:99px;background:#27272a;border:3px solid #52525b;font-size:36px;font-weight:900;padding:20px 34px">${c}</div>`).join("")}</div>`}</div>
+  ${SAH(30.1, 99, "alt", KARE("left:290px;top:680px;width:500px;height:640px;border-radius:16px", "#f8fafc", false, 1.04))}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ Aynı gece hazır</span></div>`,
+  metin: [[0,3.2,"Başvuruya<br><em>vesikalık</em> lazım."],[3.2,6.4,"Elindeki:<br><b>tatil fotoğrafı.</b>"],[6.4,9.4,"“Fotoğrafçıya<br>gitsem?”"],[9.4,12.8,"“Kırpıp<br>göndersem?”"],[12.8,16,"“Başka yere<br>yüklesem?”"],[16,19.6,"Fotoğrafını<br><em>ekle.</em>"],[19.6,22.4,"Kadraj<br><em>yüzüne göre.</em>"],[22.4,25,"Arkadaki manzara<br><em>beyaz fona.</em>"],[25,30,"Işığı<br><em>toparla.</em>"],[30,35,"İndir,<br><em>kullan.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90,1630],["sag",1690],[300,1780]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"Vesikalık için<br><em>yol gözleme.</em>","rozet":"Fotoğrafın cihazından çıkmaz.<br>Sadece sende kalır.","not":"Ücretli planda açılır. Kurumun güncel fotoğraf şartını kontrol et."},
+  vitrin: {"bicim":"vesika","ust":"Fotoğraf sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Başvuru yapacak birine gönder","araclar":["CV Oluştur","Görsel Sıkıştır","Görsel Boyutlandır","Görselden PDF'e","Belge Tarayıcı","Kimlik Ön–Arka Tek Sayfa","E-başvuru Uyumluluk Kontrolü","Dilekçe Şablonları","PDF Sıkıştır","PDF Birleştir","Gizli Bilgi Temizle","PDF İmzala"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.4, "tik"], [20.2, "gecis"], [22.8, "gecis"], [25.4, "tik"], [26.4, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    const f = u.$("ft"), c = u.$("cer");
+    const kad = u.yum2(u.gec(t, 20.0, 21.4)), fon = u.gec(t, 22.6, 24.0), isik = u.yum2(u.gec(t, 25.2, 26.4));
+    const x = u.ara(150, 290, kad), y = u.ara(650, 700, kad), w = u.ara(780, 500, kad), h = u.ara(760, 640, kad);
+    for (const e of [f, c]) { e.style.left = x + "px"; e.style.top = y + "px"; e.style.width = w + "px"; e.style.height = h + "px"; }
+    f.style.borderRadius = u.ara(30, 16, kad) + "px";
+    // Beyaz fon soldan sağa süpürür.
+    f.style.background = fon <= 0 ? SAHIL : fon >= 1 ? "#f8fafc" : `linear-gradient(90deg,#f8fafc ${fon * 100}%,transparent ${fon * 100}%),${SAHIL}`;
+    f.querySelectorAll(".sus").forEach((e) => (e.style.opacity = 1 - u.gec(fon, 0.2, 0.7)));
+    f.style.filter = `brightness(${u.ara(0.8, 1.04, isik)})`;
+    c.style.opacity = u.gec(t, 19.2, 19.6) * (1 - u.gec(t, 21.6, 22.0));
+    const sec = t < 22.4 ? 0 : t < 25.0 ? 1 : 2;
+    for (let i = 0; i < 3; i++) { const e = u.$("cp" + i); e.style.background = i === sec && t >= 19.6 ? "#a21caf" : "#27272a"; e.style.transform = `scale(${u.yay(u.gec(t, 18.4 + i * 0.15, 19.3 + i * 0.15)) * (i === sec ? 1.07 : 1)})`; }
+  },
+});
+</script>

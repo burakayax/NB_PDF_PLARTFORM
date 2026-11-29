@@ -1,0 +1,62 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* BLOKLAR: PDF kılavuzu not uygulamasına taşınırken başlık ve listeler ayrı bloklar olarak dizilir. */
+.blk{position:absolute;white-space:nowrap;border-radius:16px;padding:18px 28px;background:#fff;color:#0b1220;font-weight:800;font-size:36px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const BLOK = [["# Kurulum Rehberi", "Kurulum Rehberi", 52], ["## 1. Hazırlık", "1. Hazırlık", 44], ["- Kutuyu aç", "• Kutuyu aç", 36], ["- Parçaları say", "• Parçaları say", 36], ["## 2. Montaj", "2. Montaj", 44], ["Ayakları gövdeye tak.", "Ayakları gövdeye tak.", 36]];
+const KAGIT = `<div class="kagit k" style="left:210px;top:630px;width:660px;height:780px;padding:56px">${BLOK.map((b) => `<div style="font-size:${b[2] - 4}px;font-weight:${b[2] > 40 ? 900 : 600};margin-top:34px">${b[1]}</div>`).join("")}</div>`;
+const YIGIN = "<div style='margin-top:20px;font:600 32px/1.8 sans-serif'>Kurulum Rehberi1. Hazırlık• Kutuyu aç• Parçaları say2. MontajAyakları gövdeye tak.</div>";
+const MD = BLOK.map((b, i) => `<div class="blk" style="left:${i === 2 || i === 3 ? 190 : 130}px;top:${660 + i * 122}px;font-family:monospace">${b[0]}</div>`).join("");
+KIT.kur({
+  ad: "PDF'ten Markdown'a",
+  renk: {"zemin":"#18181b","yazi":"#ffffff","vurgu":"#facc15","kotu":"#fb7185","leke":"rgba(250,204,21,.12)","vzemin":"linear-gradient(#fefce8,#fef08a)","vyazi":"#1c1917","vvurgu":"#a16207","vadres":"#1c1917","vadresyazi":"#fff"},
+  html: `
+  
+  ${SAH(0.3, 6.4, "alt", KAGIT)}
+  ${SAH(6.5, 9.4, "sag", MESAJ("NOT UYGULAMAN", "#fef9c3", YIGIN))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Hepsi tek satır oldu</span></div>
+  ${SAH(9.5, 12.8, "sag", DERT("🔧", "Başlıkları elle ayır", "Her birine işaret koy."))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Uzun belge, uzun iş</span></div>
+  ${SAH(12.9, 16.0, "sag", DERT("🖼️", "Sayfanın resmini ekle", "Notta arama yapamazsın."))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ Aranmaz, düzenlenmez</span></div>
+  <div id="is" class="k" style="inset:0">${`<div class="kagit k" id="kg" style="left:210px;top:630px;width:660px;height:780px"></div>${BLOK.map((b, i) => `<div class="blk" id="b${i}"></div>`).join("")}`}</div>
+  ${SAH(30.1, 99, "alt", MD)}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ Başlık yine başlık</span></div>`,
+  metin: [[0,3.2,"Rehberi notlarına<br><em>taşıyacaksın.</em>"],[3.2,6.4,"Elindeki<br><b>PDF.</b>"],[6.4,9.4,"“Kopyalayıp<br>yapıştırsam?”"],[9.4,12.8,"“Elle<br>biçimlesem?”"],[12.8,16,"“Resim olarak<br>eklesem?”"],[16,18.7,"PDF'i<br><em>Markdown'a çevir.</em>"],[18.7,24,"Başlıklar ve listeler<br><em>işaretlenir.</em>"],[24,30,"Not uygulamana<br><em>yapıştır.</em>"],[30,35,"Düzeniyle<br><em>birlikte.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90,1540],["sag",1630],[300,1725]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"Notlarına taşırken<br><em>düzeni kaybetme.</em>","rozet":"Rehberin cihazından çıkmaz.<br>Sadece sende kalır.","not":"Tablo ve görseller aktarılmaz."},
+  vitrin: {"bicim":"akordeon","ust":"Markdown'a çevirmek sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Not tutan arkadaşına gönder","araclar":["Markdown'dan PDF'e","PDF'ten Metne","PDF'ten Word'e","PDF'ten EPUB'a","PDF Özetle","PDF ile Sohbet","PDF Çeviri","Görselleri Çıkar","PDF Kesit Al","Taranmış PDF'ten Metne (OCR)","PDF Böl","Sesli Okuma"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.4, "tik"], [20.2, "tik"], [20.9, "tik"], [21.7, "tik"], [22.4, "tik"], [23.2, "tik"], [24.4, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    u.$("kg").style.opacity = 1 - u.gec(t, 22.4, 23.4);
+    for (let i = 0; i < 6; i++) {
+      const el = u.$("b" + i), a = 19.0 + i * 0.75, p = u.yum2(u.gec(t, a, a + 1.0)), md = p > 0.5;
+      el.textContent = md ? BLOK[i][0] : BLOK[i][1];
+      el.style.fontFamily = md ? "monospace" : "inherit";
+      el.style.left = u.ara(260, i === 2 || i === 3 ? 190 : 130, p) + Math.sin(Math.PI * p) * (i % 2 ? 190 : -90) + "px";
+      el.style.top = u.ara(690 + i * 112, 660 + i * 122, p) + "px";
+      el.style.background = md ? "#fef9c3" : "#fff";
+      el.style.transform = `rotate(${Math.sin(Math.PI * p) * (i % 2 ? 9 : -9)}deg) scale(${1 + 0.12 * Math.sin(Math.PI * p)})`;
+      el.style.zIndex = 3 + i;
+    }
+  },
+});
+</script>

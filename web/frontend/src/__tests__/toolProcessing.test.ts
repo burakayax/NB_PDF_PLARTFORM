@@ -24,6 +24,14 @@ describe("gizlilik tablosu (araç bazında dosya işleme)", () => {
     for (const id of FREE_PLAN_TOOL_IDS) expect(ids.has(id)).toBe(true);
   });
 
+  it("PDF Çeviri satırı dosyanın yüklendiğini söyler (dosya gerçekten sunucuya gider)", () => {
+    for (const [lang, ad, yasak] of [["tr", "PDF Çeviri", "Dosya yüklenmez"], ["en", "Translate PDF", "File not uploaded"]]) {
+      const satir = (toolProcessingTableLines(lang) as string[]).find((l) => l.startsWith(`| ${ad} |`))!;
+      expect(satir).not.toContain(yasak);
+      expect(satir).toContain(lang === "tr" ? "Sunucuya yüklenir" : "Uploaded");
+    }
+  });
+
   it("her satırın sütun sayısı başlıkla aynıdır", () => {
     for (const lang of ["tr", "en"]) {
       const lines = toolProcessingTableLines(lang) as string[];

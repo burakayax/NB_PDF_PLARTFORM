@@ -197,6 +197,24 @@ describe("araç çağrısı kaydı ve yeniden başlatma", () => {
     expect(JSON.stringify(row)).not.toContain("good");
   });
 
+  it("işlem yarıda kalmadıysa ve bellek düşükse restart kaydı 'bellek aşımı' DEMEZ (olağan işçi yenilemesi)", async () => {
+    await notePdfHeartbeat(true, undefined, T0, { bootId: "A", rssMb: 180 });
+    m.create.mockClear();
+    await notePdfHeartbeat(true, undefined, T0 + 120_000, { bootId: "B", rssMb: 90 });
+    const restart = m.create.mock.calls.map((c) => (c as unknown as [{ data: { kind: string; detail?: string } }])[0].data).find((k) => k.kind === "restart");
+    expect(restart?.detail).toContain("yenilendi");
+    expect(restart?.detail).not.toContain("olası bellek aşımı");
+  });
+
+  it("kapanan sürecin son bellek ölçümü yüksekse (yeni sürecin değeri değil) bellek aşımı şüphesi yazılır", async () => {
+    await notePdfHeartbeat(true, undefined, T0, { bootId: "A", rssMb: 470 });
+    m.create.mockClear();
+    await notePdfHeartbeat(true, undefined, T0 + 120_000, { bootId: "B", rssMb: 80 });
+    const restart = m.create.mock.calls.map((c) => (c as unknown as [{ data: { kind: string; detail?: string } }])[0].data).find((k) => k.kind === "restart");
+    expect(restart?.detail).toContain("470 MB");
+    expect(restart?.detail).toContain("olası bellek aşımı");
+  });
+
   it("aynı süreç kimliğinde yeniden başlatma kaydı yazılmaz", async () => {
     await notePdfHeartbeat(true, undefined, T0, { bootId: "A" });
     m.create.mockClear();

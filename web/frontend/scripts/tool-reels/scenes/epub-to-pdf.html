@@ -1,0 +1,61 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* KİTAP KULÜBÜ: e-kitap sabit sayfalara döner; herkes aynı sayfa numarasında buluşur. */
+.syf{position:absolute;width:400px;height:580px;border-radius:12px;background:#fffbeb;color:#292524;box-shadow:0 22px 50px rgba(0,0,0,.45);padding:40px}.syf .satir{background:#d6d3d1}.syf em{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-style:normal;font-weight:900;font-size:30px}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const SAYFA = (no, ek) => `<div class="syf" ${ek}><div style="font-size:32px;font-weight:900">${["Birinci Bölüm", "Yolculuk", "Karşılaşma", "Dönüş"][no % 4]}</div>${'<div class="satir"></div>'.repeat(10)}<em>${no}</em></div>`;
+const BALON = (m, x, y, renk) => `<div class="k" style="left:${x}px;top:${y}px;border-radius:36px;background:${renk};color:#0b1220;padding:30px 40px;font-size:42px;font-weight:800">${m}</div>`;
+KIT.kur({
+  ad: "EPUB'tan PDF'e",
+  renk: {"zemin":"#3f1d38","yazi":"#ffffff","vurgu":"#f9a8d4","kotu":"#fbbf24","leke":"rgba(249,168,212,.15)","vzemin":"radial-gradient(circle at 50% 55%,#6b2a5c,#250f21)","vyazi":"#ffffff","vvurgu":"#db2777"},
+  html: `
+  <style>.damga:not(.iyi) span{color:#3b0a12}</style>
+  ${SAH(0.3, 6.4, "alt", BALON("“Hangi sayfadasın?”", 110, 700, "#fce7f3") + BALON("“Bende 112.”", 480, 880, "#fff") + BALON("“Bende aynı yer 87.” 🤔", 190, 1060, "#fef3c7"))}
+  ${SAH(6.5, 9.4, "sag", MESAJ("ÖRNEK KİTAP KULÜBÜ", "#fce7f3", "Alıntıyı hangi sayfada bulacağız?"))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Herkesin sayfası başka</span></div>
+  ${SAH(9.5, 12.8, "sag", DERT("📸", "Ekran görüntüsü biriktir", "Elli kare, karışık sırada."))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Takip edilmez</span></div>
+  ${SAH(12.9, 16.0, "sag", DERT("🖨️", "Dosyayı olduğu gibi yazdır", "Yazıcı e-kitabı tanımıyor."))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ Basılmıyor</span></div>
+  <div id="is" class="k" style="inset:0">${`${[1, 2, 3, 4].map((n, i) => SAYFA(n, `id="p${i}"`)).join("")}<div class="dosya k" id="d" style="left:190px;top:620px;width:700px"><i id="tur" style="--r:#7c3aed">EPUB</i><div><b id="ad">Kulup_Kitabi.epub</b></div></div>`}</div>
+  ${SAH(30.1, 99, "alt", SAYFA(87, 'style="left:130px;top:700px"') + SAYFA(87, 'style="left:550px;top:760px;rotate:4deg"'))}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ Herkes aynı sayfada</span></div>`,
+  metin: [[0,3.2,"Aynı kitabı<br><em>okuyorsunuz.</em>"],[3.2,6.4,"Ama sayfa<br><b>numaraları tutmuyor.</b>"],[6.4,9.4,"E-kitapta sayfa<br>ekrana göre değişir."],[9.4,12.8,"“Ekran görüntüsü<br>paylaşsak?”"],[12.8,16,"“Yazdırsak?”"],[16,18.7,"E-kitabı<br><em>PDF'e çevir.</em>"],[18.7,24.8,"Sayfalar<br><em>sabitlensin.</em>"],[24.8,30,"Aynı dosyada<br><em>aynı numara.</em>"],[30,35,"Artık konuşmak<br><em>kolay.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90,1590],["sag",1670],[300,1765]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"Aynı sayfada<br><em>buluşun.</em>","rozet":"Kitabın cihazından çıkmaz.<br>Sadece sende kalır.","not":"Görseller aktarılmaz. Yalnız korumasız (DRM'siz) e-kitaplar; telif hakkına uy."},
+  vitrin: {"bicim":"yaprak","ust":"E-kitap sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Kitap kulübüne gönder","araclar":["PDF'ten EPUB'a","Sesli Okuma","Sayfa Düzeni","PDF Yorumla","PDF Özetle","PDF ile Sohbet","PDF Böl","PDF Sıkıştır","PDF Kesit Al","Sayfa Numarası","TXT'den PDF'e","PDF Çeviri"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.8, "basari"], [21.2, "tik"], [22.1, "tik"], [23.0, "tik"], [23.9, "tik"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    const c = u.gec(t, 19.2, 20.4), pdf = c >= 0.5;
+    u.$("tur").textContent = pdf ? "PDF" : "EPUB"; u.$("tur").style.setProperty("--r", pdf ? "#dc2626" : "#7c3aed");
+    u.$("ad").textContent = pdf ? "Kulup_Kitabi.pdf" : "Kulup_Kitabi.epub";
+    u.$("d").style.transform = `scaleX(${Math.max(0.04, Math.abs(Math.cos(Math.PI * c)))})`;
+    for (let i = 0; i < 4; i++) {
+      const el = u.$("p" + i), a = 21.0 + i * 0.9, p = u.yum2(u.gec(t, a, a + 1.0));
+      const hx = i % 2 ? 560 : 120, hy = 700 + Math.floor(i / 2) * 390;
+      el.style.left = u.ara(340, hx, p) + "px"; el.style.top = u.ara(860, hy, p) + "px";
+      el.style.opacity = u.gec(t, a - 0.1, a + 0.1);
+      el.style.transform = `perspective(1600px) rotateY(${(1 - p) * -150}deg) scale(${u.ara(1.1, 0.66, p)})`;
+      el.style.transformOrigin = "left center"; el.style.zIndex = String(9 - i);
+    }
+  },
+});
+</script>

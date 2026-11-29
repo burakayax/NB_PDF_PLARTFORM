@@ -27,7 +27,7 @@ import type { Language } from "../../i18n/landing";
 import { extractPdfText } from "../../lib/pdfText";
 import { ocrPdfToText } from "../../lib/ocr";
 import { summaryToPdf, pdfBytesToBlob } from "../../lib/summaryPdf";
-import { analyzePdf, editPdfText, NATIVE_SAVE_DIALOG, type PdfTextEdit, type PdfFontKey } from "../../api";
+import { analyzePdf, editPdfText, EditDailyLimitError, NATIVE_SAVE_DIALOG, type PdfTextEdit, type PdfFontKey } from "../../api";
 import {
   aiSummarize,
   aiChat,
@@ -211,15 +211,22 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
 
   function handleAiError(e: unknown) {
     const err = e as AiError;
-    if (err?.status === 401) {
+    // Çeviri, PDF Düzenle'nin günlük hakkını kullanır; hak doluysa analiz en başta reddedilir (AI hakkı harcanmaz).
+    if (e instanceof EditDailyLimitError) {
+      setError(
+        tr
+          ? `Bugünkü PDF düzenleme hakkınız doldu (${e.limit}/gün). Çeviri de bu haktan kullanır; hak her gün yenilenir, Plus ve üzeri planlarda sınırsızdır.`
+          : `You've used today's PDF edits (${e.limit}/day). Translation uses the same allowance; it renews daily and is unlimited on Plus and above.`,
+      );
+    } else if (err?.status === 401) {
       setGate("login");
       setError(tr ? "Devam etmek için ücretsiz hesabınla giriş yap." : "Log in with your free account to continue.");
     } else if (err?.status === 403 || err?.code === "pro_required") {
       setGate("upgrade");
       setError(
         tr
-          ? "Yapay zekâ özellikleri Pro ve Business planlarına özeldir."
-          : "AI features are exclusive to Pro and Business plans.",
+          ? "Yapay zekâ özellikleri için Başlangıç ve üzeri bir plan ya da işlem kredisi gerekir."
+          : "AI features need a Starter plan or higher, or AI credits.",
       );
     } else if (err?.status === 429 || err?.code === "quota_exceeded") {
       if (err.quota) setQuota(err.quota);
@@ -865,7 +872,9 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
               : touchifyDropText(tr ? "PDF'i buraya sürükle veya seç" : "Drag your PDF here or browse")}
           </p>
           <p className="nb-dropzone__hint relative mt-1.5 text-sm">
-            {tr ? "Metin cihazında çıkarılır — dosyan sunucuya yüklenmez." : "Text is extracted on your device — the file is never uploaded."}
+            {mode === "translate"
+              ? tr ? "Sayfa düzenini korumak için PDF'in sunucumuza yüklenir, işlem bitince silinir." : "To keep the page layout, your PDF is uploaded to our server and deleted when processing ends."
+              : tr ? "Metin cihazında çıkarılır — dosyan sunucuya yüklenmez." : "Text is extracted on your device — the file is never uploaded."}
           </p>
           <div className="relative mt-6 flex flex-wrap items-center justify-center gap-2 text-[12px] font-medium text-slate-400">
             {[

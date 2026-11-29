@@ -1,0 +1,72 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* KADRAJ: başvuru ekranı ölçü istiyor; kadraj köşeleri fotoğrafın üstünde istenen ölçüye kapanır. */
+.vesika{position:absolute;overflow:hidden;border-radius:10px;box-shadow:0 26px 60px rgba(0,0,0,.4)}
+.vesika svg{display:block;width:100%;height:100%}
+.kose{position:absolute;width:80px;height:80px;border:12px solid #facc15}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const KISI = `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#e2e8f0"/><path d="M40 400q6-130 110-130t110 130z" fill="#334155"/><rect x="124" y="226" width="52" height="60" rx="20" fill="#e0ac85"/><ellipse cx="150" cy="172" rx="74" ry="90" fill="#eab892"/><path d="M74 166q-6-104 76-102t76 102q-24-62-76-58t-76 58z" fill="#3f2a20"/><circle cx="122" cy="176" r="8" fill="#292524"/><circle cx="178" cy="176" r="8" fill="#292524"/><path d="M124 218q26 20 52 0" stroke="#9a3412" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`;
+const FORM = (ic) => `<div style="font-size:30px;font-weight:700;color:#64748b">ÖRNEK BAŞVURU EKRANI</div><div style="font-size:48px;font-weight:900;margin-top:14px">Fotoğraf yükle</div><div style="font-size:34px;margin-top:18px;color:#475569">İstenen ölçü: <b style="color:#1d4ed8">600 × 800 piksel</b></div>${ic}`;
+KIT.kur({
+  ad: "Görsel Boyutlandır",
+  renk: { zemin: "#101a3a", yazi: "#ffffff", vurgu: "#facc15", kotu: "#fb7185", leke: "rgba(250,204,21,.15)", vzemin: "linear-gradient(#fefce8,#fef08a)", vyazi: "#101a3a", vvurgu: "#a16207", vadres: "#101a3a", vadresyazi: "#fff" },
+  html: `
+  <div class="kart k" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:120px;top:660px;width:840px;height:640px;padding:54px">${FORM(`<div style="margin-top:54px;border:4px dashed #cbd5e1;border-radius:26px;padding:70px;text-align:center;font-size:38px;font-weight:800">＋ Fotoğraf seç</div>`)}</div>
+  <div class="kart k" id="red" data-gir="3.3" data-cik="9.3" data-fx="sag" style="left:120px;top:640px;width:840px;height:700px;padding:54px">${FORM(`<div class="vesika" style="position:relative;margin:40px auto 0;width:420px;height:320px">${KISI}</div><div style="text-align:center;font-size:32px;margin-top:20px;color:#b91c1c;font-weight:800">3024 × 4032 piksel</div>`)}</div>
+  <div class="damga" data-gir="6.8" data-cik="9.3" data-fx="pat" style="top:1420px"><span>✕ “Ölçü uygun değil”</span></div>
+  <div class="k" data-gir="9.4" data-cik="12.8" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px"><div class="vesika" id="ezik" style="left:240px;top:700px;width:600px;height:700px">${KISI}</div></div>
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1470px"><span>✕ Esnetince yüzün ezildi</span></div>
+  <div class="k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px"><div class="vesika" style="left:300px;top:720px;width:480px;height:600px;filter:blur(4px)">${KISI}</div><div class="kart k" style="left:300px;top:640px;width:480px;padding:18px;text-align:center;font-size:30px;font-weight:800">Ekran görüntüsü kırpma</div></div>
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1400px"><span>✕ Ölçü yine tutmadı</span></div>
+
+  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="vesika" id="foto" style="left:210px;top:660px;width:660px;height:880px">${KISI}</div>
+    <div class="k" id="kadraj" style="left:0;top:0;width:1080px;height:1920px">${["tl", "tr", "bl", "br"].map((k) => `<div class="kose" id="k-${k}" style="border-width:${k[0] === "t" ? "12px" : "0"} ${k[1] === "r" ? "12px" : "0"} ${k[0] === "b" ? "12px" : "0"} ${k[1] === "l" ? "12px" : "0"}"></div>`).join("")}</div>
+    <div class="k" id="olcuYazi" style="left:0;right:0;top:1580px;text-align:center;font-size:54px;font-weight:900;font-variant-numeric:tabular-nums"></div>
+    <div class="k" style="left:0;right:0;top:575px;display:flex;gap:16px;justify-content:center">${["ÖSYM", "Biyometrik", "Vize", "Instagram"].map((s, i) => `<span class="hazir" data-i="${i}" style="border-radius:999px;padding:12px 24px;font-size:28px;font-weight:900;background:#fff;color:#101a3a">${s}</span>`).join("")}</div>
+  </div>
+
+  <div class="kart k" data-gir="30.1" data-fx="alt" style="left:120px;top:630px;width:840px;height:760px;padding:54px">${FORM(`<div class="vesika" style="position:relative;margin:40px auto 0;width:330px;height:440px">${KISI}</div>`)}</div>
+  <div class="damga iyi" data-gir="31.8" data-fx="pat" style="top:1460px"><span>✓ Fotoğraf yüklendi</span></div>`,
+  metin: [
+    [0, 3.2, "Başvurunun<br><em>son adımı.</em>"],
+    [3.2, 6.4, "Fotoğrafı<br>yüklüyorsun…"],
+    [6.4, 9.3, "<b>Kabul etmiyor.</b>"],
+    [9.3, 12.8, "“Köşesinden<br>çeksem?”"],
+    [12.8, 16.0, "“Ekran görüntüsünü<br>kırpsam?”"],
+    [16.0, 18.7, "Göz kararı değil,<br><em>tam ölçü.</em>"],
+    [18.7, 21.6, "Ölçüyü yaz ya da<br><em>hazırını seç.</em>"],
+    [21.6, 26.8, "Fotoğraf yükleme yok.<br><em>İş cihazında olur.</em>"],
+    [26.8, 30.0, "Piksel piksel<br><em>istenen ölçü.</em>"],
+    [30.0, 35, "Aynı fotoğraf.<br><em>Doğru ölçü.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [["sol", 1660], ["sag", 1700], [330, 1790]] },
+  sonBas: 33.2,
+  sonBitis: 37.4,
+  son: { baslik: "Ölçü yüzünden<br><em>başvuru bekletme.</em>", rozet: "Fotoğrafın cihazından çıkmaz.", not: "Yalnızca ölçüyü ayarlar, arka planı değiştirmez.<br>Kurumun güncel şartını kontrol et." },
+  vitrin: { bicim: "sarmal", ust: "Boyutlandırmak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "★ Kaydet, başvuru döneminde lazım olur", araclar: ["Görsel Sıkıştır", "Fotoğraf Stüdyosu", "Görselden PDF'e", "CV Oluştur", "E-başvuru Uyumluluk Kontrolü", "Belge Tarayıcı", "Kimlik Ön–Arka Tek Sayfa", "PDF Sıkıştır", "PDF Birleştir", "Görselleri Çıkar"] },
+  sesler: [[3.6, "tik"], [6.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [21.0, "tik"], [21.8, "tik"], [22.6, "tik"], [24.0, "tik"], [26.6, "kilit"], [31.8, "basari"]],
+  kontrol: [1.8, 7.6, 11.9, 15.1, 20.6, 24.4, 28.4, 32.8, 34.6],
+  ciz(t, u) {
+    u.$("red").style.translate = `${u.sars(t, 6.8)}px 0`;
+    const e = u.yum2(u.gec(t, 9.8, 10.9));
+    u.$("ezik").style.transform = `scale(${1 + 0.3 * e}, ${1 - 0.45 * e})`;
+    u.$("ezik").querySelector("svg").setAttribute("preserveAspectRatio", "none");
+    const secili = t < 21.0 ? -1 : t < 21.8 ? 3 : t < 22.6 ? 2 : t < 23.4 ? 0 : 1;
+    document.querySelectorAll(".hazir").forEach((el, i) => { el.style.background = i === secili ? "#facc15" : "#fff"; el.style.transform = `scale(${i === secili ? 1.14 : 1})`; });
+    const p = u.yum2(u.gec(t, 23.8, 26.4));
+    const x0 = u.ara(120, 210, p), x1 = u.ara(960, 870, p), y0 = u.ara(640, 660, p), y1 = u.ara(1560, 1540, p);
+    [["tl", x0, y0], ["tr", x1 - 80, y0], ["bl", x0, y1 - 80], ["br", x1 - 80, y1 - 80]].forEach(([k, x, y]) => { u.$("k-" + k).style.left = x + "px"; u.$("k-" + k).style.top = y + "px"; });
+    const w = Math.round(u.ara(3024, 600, p)), h = Math.round(u.ara(4032, 800, p));
+    u.$("olcuYazi").textContent = `${w} × ${h} piksel` + (p >= 1 ? " ✓" : "");
+    u.$("olcuYazi").style.color = p >= 1 ? "#34d399" : "#fff";
+    u.$("foto").style.transform = `scale(${1 + 0.05 * Math.sin(Math.PI * u.gec(t, 26.4, 27.1))})`;
+  },
+});
+</script>

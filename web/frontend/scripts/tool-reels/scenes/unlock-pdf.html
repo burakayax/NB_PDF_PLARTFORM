@@ -1,0 +1,66 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* ANAHTAR: on iki ay, on iki parola penceresi; kendi parolanla kilit bir kez açılır. */
+.pen{position:absolute;width:640px;border-radius:34px;background:#fff;color:#0b1220;padding:40px;text-align:center;box-shadow:0 26px 56px rgba(0,0,0,.28)}
+.pen .gir{margin-top:24px;border:4px solid #cbd5e1;border-radius:20px;padding:22px;font-size:40px;letter-spacing:8px}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran"];
+const PEN = (a) => `<div style="font-size:36px;font-weight:900">🔒 ${a} ekstresi</div><div style="font-size:30px;color:#64748b;margin-top:8px">Parola girin</div><div class="gir">••••••••</div>`;
+KIT.kur({
+  ad: "PDF Şifre Kaldır",
+  renk: { zemin: "#fdf4ff", vurgu: "#a21caf", leke: "rgba(192,38,211,.15)", vzemin: "linear-gradient(135deg,#4a044e,#1e0a2e)", vyazi: "#fdf4ff", vvurgu: "#e879f9" },
+  html: `
+  <div class="k" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">${AYLAR.map((a, i) => `<div class="dosya" style="left:170px;top:${610 + i * 150}px;width:740px;padding:18px 30px"><i style="--r:#a21caf;width:62px;height:76px">PDF</i><div><b>Ekstre_${a}_2026.pdf</b><small>🔒 parolalı</small></div></div>`).join("")}</div>
+  <div class="k" data-gir="3.3" data-cik="9.3" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px">${AYLAR.map((a, i) => `<div class="pen ust" data-i="${i}" style="left:${150 + (i % 3) * 70}px;top:${600 + i * 120}px">${PEN(a)}</div>`).join("")}</div>
+  <div class="damga" data-gir="7.1" data-cik="9.3" data-fx="pat" style="top:1520px"><span>✕ Her dosyada yeniden parola</span></div>
+  <div class="kart k" data-gir="9.4" data-cik="12.8" data-fx="sag" style="left:150px;top:760px;width:780px;height:420px;padding:54px"><div style="font-size:30px;color:#64748b;font-weight:700">Muhasebeciden mesaj</div><div style="margin-top:30px;background:#f1f5f9;border-radius:28px;padding:34px;font-size:38px;font-weight:700">Dosyalar açılmıyor, parola ne?</div><div style="margin-top:30px;font-size:34px;color:#a21caf;font-weight:800;text-align:right">Parolanı paylaşmak istemiyorsun.</div></div>
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1260px"><span>✕ Parola paylaşmak riskli</span></div>
+  <div class="kagit k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:260px;top:660px;width:560px;height:760px;padding:46px;rotate:-4deg;filter:blur(2px)"><div style="font-size:36px;font-weight:900">Hesap Ekstresi</div>${'<div class="satir"></div>'.repeat(14)}</div>
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1480px"><span>✕ Ekran görüntüsü belge değil</span></div>
+
+  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="pen" style="left:220px;top:620px"><div style="font-size:36px;font-weight:900">Ekstre_Ocak_2026.pdf</div><div style="font-size:30px;color:#64748b;margin-top:8px">Bildiğin parolayı bir kez yaz</div><div class="gir" id="yazP"></div></div>
+    <svg class="k" id="buyukKilit" width="420" height="470" viewBox="0 0 100 112" style="left:330px;top:1010px"><path id="sap2" d="M28 52V34a22 22 0 0 1 44 0v18" fill="none" stroke="#86198f" stroke-width="11" stroke-linecap="round"/><rect id="govde2" x="12" y="50" width="76" height="58" rx="14" fill="#c026d3"/><circle cx="50" cy="76" r="8" fill="#fff"/><path d="M50 80v12" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+    <div class="k" id="anahtar" style="top:1120px;font-size:190px">🔑</div>
+  </div>
+
+  <div class="kart k" data-gir="30.1" data-fx="alt" style="left:150px;top:640px;width:780px;height:760px;padding:54px"><div style="font-size:36px;font-weight:900">Hesap Ekstresi · Ocak</div>${'<div class="satir"></div>'.repeat(13)}<div style="margin-top:44px;font-size:34px;font-weight:800;color:#047857">Parola sormadan açıldı</div></div>
+  <div class="damga iyi" data-gir="31.8" data-fx="pat" style="top:1470px"><span>✓ “Aldım, teşekkürler.”</span></div>`,
+  metin: [
+    [0, 3.2, "Muhasebeye<br><em>ekstreler gidecek.</em>"],
+    [3.2, 6.5, "Aç, parola.<br>Kapat, aç, parola."],
+    [6.5, 9.3, "<b>Her seferinde.</b>"],
+    [9.3, 12.8, "“Parolayı da<br>yazıp göndersem?”"],
+    [12.8, 16.0, "“Ekran görüntüsü<br>yollasam?”"],
+    [16.0, 18.7, "Kendi dosyanın<br><em>kilidini kaldır.</em>"],
+    [18.7, 21.6, "Parolayı<br><em>bir kez yaz.</em>"],
+    [21.6, 26.8, "Açmak için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [26.8, 30.0, "Kilit<br><em>kalktı.</em>"],
+    [30.0, 35, "Artık<br><em>sormuyor.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 30.0, liste: ["PDF'in bizden silinir", "Kilitli aslı sende kalır", "Yeni kopya parolasız"] },
+  sonBas: 33.2,
+  sonBitis: 37.4,
+  son: { baslik: "Kendi belgende<br><em>parola yorgunluğu bitsin.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Parolasını bilmediğin dosyayı açmaz.<br>Yalnızca kendi belgelerin için kullan." },
+  vitrin: { bicim: "merdiven", ust: "Kilit açmak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Parolayla boğuşan birine gönder", araclar: ["PDF Şifrele", "PDF Birleştir", "PDF Sıkıştır", "PDF'ten Excel'e", "PDF Böl", "Sayfa Sil", "PDF'ten Word'e", "Hassas Veri Gizle", "PDF Onar", "PDF Yorumla"] },
+  sesler: [[4.0, "tik"], [4.9, "tik"], [5.8, "tik"], [7.1, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [26.2, "kilit"], [31.8, "basari"]],
+  kontrol: [1.8, 7.8, 11.9, 15.1, 20.6, 24.4, 28.4, 32.8, 34.6],
+  ciz(t, u) {
+    document.querySelectorAll(".ust").forEach((el, i) => { const a = 3.6 + i * 0.55; el.style.opacity = t >= a ? 1 : 0; el.style.transform = `scale(${u.yay(u.gec(t, a, a + 0.7))})`; });
+    u.$("yazP").textContent = "•".repeat(Math.floor(u.gec(t, 19.8, 22.4) * 8)) + (Math.floor(t * 3) % 2 ? "|" : "");
+    const git = u.yum2(u.gec(t, 22.6, 24.8)), cevir = u.yum2(u.gec(t, 25.0, 26.0));
+    u.$("anahtar").style.left = u.ara(1150, 590, git) + "px";
+    u.$("anahtar").style.transform = `rotate(${u.ara(40, 0, git) - cevir * 90}deg) translateY(${Math.sin(t * 3) * 10 * (1 - git)}px)`;
+    const ac = u.yay(u.gec(t, 26.0, 26.9));
+    u.$("sap2").setAttribute("transform", `translate(0 ${-10 * ac}) rotate(${24 * ac} 72 52)`);
+    u.$("govde2").setAttribute("fill", ac > 0.5 ? "#059669" : "#c026d3");
+    u.$("buyukKilit").style.transform = `scale(${1 + 0.14 * Math.sin(Math.PI * u.gec(t, 26.1, 26.8))})`;
+  },
+});
+</script>

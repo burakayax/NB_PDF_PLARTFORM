@@ -1,0 +1,86 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* ARAYA KARIŞAN: kira başvurusu dosyasına karışan hesap dökümü sayfası gönderilmeden çıkarılır. */
+.kr{position:absolute;width:270px;height:360px;border-radius:14px;background:#fff;color:#0b1220;box-shadow:0 20px 44px rgba(0,0,0,.38);padding:24px}
+.kr b{display:block;font-size:27px;line-height:1.2;height:68px;font-weight:900}
+.kr em{position:absolute;right:14px;bottom:10px;font-style:normal;font-size:24px;font-weight:900;color:#94a3b8}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const AD = ["Kimlik bilgisi", "Gelir yazısı", "Maaş bordrosu", "Hesap dökümü", "Referans yazısı", "Boş arka yüz"];
+const YER = (i) => `left:${105 + (i % 3) * 300}px;top:${650 + Math.floor(i / 3) * 400}px`;
+const KART = (i, ek) => `<div class="kr" ${ek}><b>${AD[i]}</b>${i === 5 ? "" : '<div class="satir" style="height:12px;margin-top:20px"></div>'.repeat(6)}<em>${i + 1}</em></div>`;
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+KIT.kur({
+  ad: "Sayfa Sil",
+  renk: { zemin: "#2e1065", yazi: "#ffffff", vurgu: "#c4b5fd", kotu: "#fb7185", leke: "rgba(196,181,253,.18)", vzemin: "linear-gradient(#f5f3ff,#ddd6fe)", vyazi: "#1e0b45", vvurgu: "#6d28d9", vadres: "#1e0b45", vadresyazi: "#fff" },
+  html: `
+  ${SAH(0.3, 6.4, "alt", AD.map((_, i) => KART(i, `id="${i === 3 ? "kacak" : ""}" style="${YER(i)}"`)).join("") + `<div class="k" style="left:0;right:0;top:1480px;text-align:center;font-size:40px;font-weight:800;color:#ddd6fe">Ev_Basvurusu_Evraklar.pdf</div>`)}
+  ${SAH(6.5, 9.4, "sag", `<div class="kagit k" style="left:270px;top:690px;width:540px;height:660px;padding:46px"><div style="font-size:40px;font-weight:900">HESAP DÖKÜMÜ</div><div style="position:relative">${'<div class="satir"></div>'.repeat(10)}<div style="position:absolute;left:-10px;right:-10px;top:40px;height:210px;background:#111827;opacity:.88;rotate:-4deg"></div></div></div>`)}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1440px"><span>✕ Karalamak sayfayı çıkarmaz</span></div>
+  ${SAH(9.5, 12.8, "sag", `<div class="dosya k" style="left:150px;top:820px;width:780px"><i>PDF</i><div><b>Ev_Basvurusu_Evraklar.pdf</b><small>6 sayfa · gönderiliyor…</small></div></div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1140px"><span>✕ Hesabın da gidecek</span></div>
+  ${SAH(12.9, 16.0, "sag", `<div class="kagit k" style="left:240px;top:720px;width:600px;height:520px;padding:50px;text-align:center"><div style="font-size:120px">🗂️</div><div style="margin-top:20px;font-size:44px;font-weight:900">Evrakları yeniden tara</div><div style="margin-top:18px;font-size:34px;color:#64748b">Beş sayfa daha, baştan.</div></div>`)}
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1360px"><span>✕ Gerek yok</span></div>
+
+  <div id="masa" class="k" style="inset:0">${AD.map((_, i) => KART(i, `id="m${i}" style="${YER(i)}"`)).join("")}<div id="cop" class="k" style="left:440px;top:1450px;width:200px;height:170px;font-size:140px;text-align:center">🗑️</div></div>
+
+  ${SAH(30.1, 99, "alt", `<div class="dosya k" style="left:150px;top:820px;width:780px"><i>PDF</i><div><b>Ev_Basvurusu_Evraklar.pdf</b><small>4 sayfa · istenenler</small></div></div>`)}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1140px"><span>✓ Fazlası gitmiyor</span></div>`,
+  metin: [
+    [0, 3.2, "Ev sahibine<br><em>evrak</em> göndereceksin."],
+    [3.2, 6.4, "Araya <b>hesap<br>dökümün</b> karışmış."],
+    [6.4, 9.4, "“Üstünü<br>karalasam?”"],
+    [9.4, 12.8, "“Böyle<br>gönderiversem?”"],
+    [12.8, 16.0, "“Baştan<br>tarasam?”"],
+    [16.0, 18.7, "O sayfayı<br><em>dosyadan çıkar.</em>"],
+    [18.7, 25.0, "Sayfaya dokun,<br><em>sil.</em>"],
+    [25.0, 30.0, "Kalanlar<br><em>yerinde.</em>"],
+    [30.0, 35, "Gönderdiğin,<br><em>istenen kadar.</em>"],
+  ],
+  cozum: 17.2,
+  haplar: { bas: 22.8, bit: 30.0, liste: ["Silmeden önce görürsün", "Asıl dosyan aynen kalır"], yer: [[90, 1590], [320, 1700]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: { baslik: "Göndermeden<br><em>sayfalara bak.</em>", rozet: "Fazla sayfayı çıkar,<br>yenisini öyle gönder.", kilit: false },
+  vitrin: { bicim: "toplan", ust: "Sayfa silmek sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Evrak toplayan arkadaşına gönder", araclar: ["Sayfa Sırala", "PDF Böl", "PDF Birleştir", "PDF Döndür", "Hassas Veri Gizle", "PDF Şifrele", "PDF Sıkıştır", "Gizli Bilgi Temizle", "Belge Tarayıcı", "PDF İmzala", "Görselden PDF'e", "Filigran Ekle"] },
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [20.6, "tik"], [21.8, "gecis"], [23.4, "tik"], [24.6, "gecis"], [25.4, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 5.4, 11.9, 15.1, 20.9, 22.4, 27.4, 32.8, 34.8],
+  ciz(t, u) {
+    const k = u.$("kacak");
+    const vur = t >= 3.3 && t < 6.4;
+    k.style.outline = vur ? "10px solid #fb7185" : "none";
+    k.style.transform = vur ? `scale(${1.08 + 0.03 * Math.sin(t * 9)})` : "";
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("masa").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const AT = { 3: 20.6, 5: 23.4 };
+    const kay = u.yum2(u.gec(t, 25.4, 26.6));
+    let sira = 0;
+    for (let i = 0; i < 6; i++) {
+      const el = u.$("m" + i);
+      const gir = u.yay(u.gec(t, 16.2 + i * 0.1, 17.2 + i * 0.1));
+      let x = 105 + (i % 3) * 300, y = 650 + Math.floor(i / 3) * 400, s = 1, r = Math.sin(t * 1.4 + i) * 1.2, o = 1;
+      if (i in AT) {
+        const sec = t >= AT[i], at = u.yum2(u.gec(t, AT[i] + 0.6, AT[i] + 1.7));
+        el.style.outline = sec ? "10px solid #fb7185" : "none";
+        el.style.background = sec ? "#ffe4e6" : "#fff";
+        x = u.ara(x, 405, at); y = u.ara(y, 1380, at); s = 1 - 0.9 * at; r += 220 * at; o = 1 - u.gec(at, 0.82, 1);
+      } else {
+        const hx = 220 + (sira % 2) * 370, hy = 640 + Math.floor(sira / 2) * 400;
+        x = u.ara(x, hx, kay); y = u.ara(y, hy, kay);
+        el.querySelector("em").textContent = t >= 26.0 ? String(sira + 1) : String(i + 1);
+        sira++;
+      }
+      el.style.left = x + "px"; el.style.top = y + (1 - gir) * 1300 + "px"; el.style.opacity = o;
+      el.style.transform = `scale(${s}) rotate(${r}deg)`; el.style.zIndex = i in AT && t >= AT[i] ? 9 : 2;
+    }
+    const salla = (u.gec(t, 22.1, 22.5) * (1 - u.gec(t, 22.5, 22.9))) + (u.gec(t, 24.9, 25.3) * (1 - u.gec(t, 25.3, 25.7)));
+    u.$("cop").style.opacity = u.gec(t, 20.2, 20.8) * (1 - u.gec(t, 25.6, 26.2));
+    u.$("cop").style.transform = `scale(${1 + 0.35 * salla}) rotate(${Math.sin(t * 40) * 8 * salla}deg)`;
+  },
+});
+</script>

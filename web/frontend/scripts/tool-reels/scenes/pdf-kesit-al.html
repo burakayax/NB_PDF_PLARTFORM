@@ -1,0 +1,82 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* ÇALIŞMA KÂĞIDI: farklı sayfalardaki sorular kesilip tek yaprakta toplanır. */
+.soru{border:3px solid #e2e8f0;border-radius:16px;padding:20px 24px;font-size:28px;font-weight:800;background:#fff;color:#0b1220}
+.soru .satir{height:11px;margin-top:14px}
+.kutu{position:absolute;border:7px dashed #f97316;background:rgba(249,115,22,.14);border-radius:10px}
+.kopya{position:absolute;width:520px}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SORU = (no) => `<div class="soru">Soru ${no}<div class="satir"></div><div class="satir" style="width:80%"></div><div class="satir" style="width:55%"></div></div>`;
+const SAYFA = (no, a, b, c) => `<div style="font-size:28px;font-weight:800;color:#64748b">Kitap · sayfa ${no}</div><div style="display:flex;flex-direction:column;gap:22px;margin-top:22px">${SORU(a)}${SORU(b)}${SORU(c)}</div>`;
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const BUYUK = (id, s) => `<div class="kagit k" id="${id}" style="left:210px;top:640px;width:660px;height:760px;padding:48px">${s}</div>`;
+KIT.kur({
+  ad: "PDF Kesit Al",
+  renk: { zemin: "#431407", yazi: "#ffffff", vurgu: "#fdba74", kotu: "#fb7185", leke: "rgba(251,146,60,.18)", vzemin: "linear-gradient(#fff7ed,#fed7aa)", vyazi: "#3a1204", vvurgu: "#c2410c", vadres: "#3a1204", vadresyazi: "#fff" },
+  html: `
+  ${SAH(0.3, 6.4, "alt", [[12, 90, 660, -9], [47, 380, 720, 3], [83, 650, 640, 10]].map(([no, x, y, r]) => `<div class="kagit k" style="left:${x}px;top:${y}px;width:350px;height:520px;padding:26px;rotate:${r}deg">${SAYFA(no, 1, 2, 3)}</div>`).join("") + `<div class="k" style="left:0;right:0;top:1330px;text-align:center;font-size:38px;font-weight:800;color:#fed7aa">3 ayrı sayfada, 3 soru</div>`)}
+  ${SAH(6.5, 9.4, "sag", `<div class="kagit k" style="left:260px;top:680px;width:560px;height:700px;padding:36px;rotate:-6deg;filter:blur(2.5px)">${SAYFA(12, 4, 5, 6)}</div>`)}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1450px"><span>✕ Fotoğraf bulanık, yamuk</span></div>
+  ${SAH(9.5, 12.8, "sag", `<div class="kagit k" style="left:240px;top:720px;width:600px;height:520px;padding:50px;text-align:center"><div style="font-size:120px">✂️</div><div style="margin-top:20px;font-size:44px;font-weight:900">Yazdır, makasla kes</div><div style="margin-top:18px;font-size:34px;color:#64748b">Sonra yapıştır, fotokopi çek.</div></div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1360px"><span>✕ Akşamın gitti</span></div>
+  ${SAH(12.9, 16.0, "sag", `<div class="dosya k" style="left:150px;top:820px;width:780px"><i>PDF</i><div><b>Soru_Bankasi.pdf</b><small>3 soru için 96 sayfa</small></div></div>`)}
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1140px"><span>✕ Öğrenci arayıp bulamaz</span></div>
+
+  ${SAH(16.1, 23.9, "alt", BUYUK("calisma", `<div id="icerik">${SAYFA(12, 4, 5, 6)}</div>`) + `<div class="kutu" id="kutu"></div>`)}
+  <div class="kagit k" id="yaprak" style="left:210px;top:640px;width:660px;height:820px;padding:44px"><div style="font-size:34px;font-weight:900;text-align:center">ÇALIŞMA KÂĞIDI</div></div>
+  ${[5, 9, 14].map((no, i) => `<div class="kopya k" id="p${i}">${SORU(no)}</div>`).join("")}
+
+  ${SAH(30.1, 99, "alt", `<div class="dosya k" style="left:150px;top:760px;width:780px"><i>PDF</i><div><b>Haftalik_Calisma_Kagidi.pdf</b><small>3 soru · tek yaprak</small></div></div><div class="kart k" style="left:150px;top:1010px;width:780px;height:250px;padding:44px"><div style="border-radius:30px;background:#ffedd5;padding:36px;font-size:44px;font-weight:800">Hocam bunu yazdırdım 👍</div></div>`)}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1400px"><span>✓ Yazdırmaya hazır</span></div>`,
+  metin: [
+    [0, 3.2, "Ödev için<br><em>üç soru</em> lazım."],
+    [3.2, 6.4, "Üçü de<br><b>başka sayfada.</b>"],
+    [6.4, 9.4, "“Fotoğraflarını<br>atsam?”"],
+    [9.4, 12.8, "“Kesip<br>yapıştırsam?”"],
+    [12.8, 16.0, "“Kitabın tamamını<br>göndersem?”"],
+    [16.0, 18.7, "Yalnız<br><em>o bölgeyi al.</em>"],
+    [18.7, 23.9, "Kutuyu çiz,<br><em>listeye ekle.</em>"],
+    [23.9, 30.0, "Hepsi tek<br><em>yaprakta.</em>"],
+    [30.0, 35, "PDF ya da<br><em>görsel olarak al.</em>"],
+  ],
+  cozum: 17.2,
+  haplar: { bas: 23.2, bit: 30.0, liste: ["Belgen cihazından çıkmaz", "Neyi alacağını sen seçersin", "Sadece sende kalır"], yer: [[100, 1590], [340, 1690], [90, 1775]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: { baslik: "Bütün sayfayı değil,<br><em>o parçayı al.</em>", rozet: "Belgen cihazından çıkmaz.<br>Sadece sende kalır." },
+  vitrin: { bicim: "cerceve", ust: "Kesit almak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Bir öğretmene gönder", araclar: ["PDF Böl", "PDF'ten Görsele", "Soru / Test Oluştur", "Görselleri Çıkar", "PDF Yorumla", "PDF Birleştir", "Sayfa Düzeni", "PDF Sıkıştır", "Belge Tarayıcı", "PDF Özetle", "PDF'ten Metne", "Sayfa Sil"] },
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.9, "tik"], [21.4, "tik"], [22.9, "tik"], [26.0, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 19.5, 22.5, 27.4, 32.8, 34.8],
+  ciz(t, u) {
+    const SAY = [[12, 4, 5, 6], [47, 7, 8, 9], [83, 14, 15, 16]];
+    const SECIM = [1, 2, 0]; // her sayfada hangi sıradaki soru seçiliyor
+    const AN = [18.8, 20.3, 21.8];
+    const k = t < 20.3 ? 0 : t < 21.8 ? 1 : 2;
+    const ic = u.$("icerik");
+    if (ic.dataset.k !== String(k)) { ic.innerHTML = SAYFA(...SAY[k]); ic.dataset.k = String(k); }
+    const kutu = u.$("kutu"), ciz = u.yum(u.gec(t, AN[k] + 0.2, AN[k] + 1.0));
+    const ky = 640 + 48 + 62 + SECIM[k] * 178 - 8;
+    kutu.style.left = "245px"; kutu.style.top = ky + "px";
+    kutu.style.width = 590 * ciz + "px"; kutu.style.height = 172 * ciz + "px";
+    kutu.style.display = t >= AN[k] + 0.2 && t < 23.7 ? "block" : "none";
+    // Seçilen parçalar sağ kenarda bekler, sonra yaprağa dizilir.
+    const yp = u.yay(u.gec(t, 24.0, 25.0)), gorun = t >= 24.0 && t < 29.8;
+    u.$("yaprak").style.display = gorun ? "block" : "none";
+    u.$("yaprak").style.transform = `translateY(${(1 - yp) * 1200}px)`;
+    for (let i = 0; i < 3; i++) {
+      const el = u.$("p" + i), al = AN[i] + 1.05;
+      el.style.display = t >= al && t < 29.8 ? "block" : "none";
+      const bek = u.yum2(u.gec(t, al, al + 0.5)), yer = u.yum2(u.gec(t, 24.6 + i * 0.35, 25.8 + i * 0.35));
+      const bx = u.ara(280, 540 - i * 24, bek), by = u.ara(750, 1450 + i * 26, bek), bs = u.ara(1.1, 0.42, bek);
+      el.style.left = u.ara(bx, 280, yer) + "px"; el.style.top = u.ara(by, 780 + i * 205, yer) + "px";
+      el.style.transform = `scale(${u.ara(bs, 1, yer)}) rotate(${(1 - yer) * (i - 1) * 5 * bek}deg)`;
+      el.style.zIndex = 6 + i;
+    }
+  },
+});
+</script>

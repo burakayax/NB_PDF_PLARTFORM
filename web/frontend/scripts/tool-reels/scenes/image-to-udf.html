@@ -1,0 +1,72 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* DELİL FOTOĞRAFLARI: sızıntı fotoğrafları ve eski bir tarama tek UDF'de sayfa sayfa dizilir. */
+.ft{position:absolute;width:300px;height:360px;border-radius:14px;background:#fff;color:#0b1220;box-shadow:0 20px 44px rgba(0,0,0,.4);padding:16px}
+.ft .res{height:260px;border-radius:8px;font-size:110px;display:flex;align-items:center;justify-content:center}
+.ft b{display:block;text-align:center;margin-top:16px;font-size:26px}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const F = [["💧", "#bae6fd", "tavan_1.jpg"], ["🧱", "#fed7aa", "duvar_2.jpg"], ["🪑", "#e9d5ff", "esya_3.png"], ["🧾", "#e2e8f0", "fatura.tif"]];
+const FOTO = (i, ek) => `<div class="ft" ${ek}><div class="res" style="background:${F[i][1]}">${F[i][0]}</div><b>${F[i][2]}</b></div>`;
+const DORT = (ek) => [0, 1, 2, 3].map((i) => FOTO(i, `style="left:${190 + (i % 2) * 400}px;top:${660 + Math.floor(i / 2) * 410}px;rotate:${[-6, 5, 4, -5][i]}deg;${ek || ""}"`)).join("");
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+KIT.kur({
+  ad: "Görsel ve TIFF'ten UDF'ye",
+  renk: { zemin: "#3f2d20", yazi: "#ffffff", vurgu: "#fcd34d", kotu: "#fb7185", leke: "rgba(252,211,77,.13)", vzemin: "radial-gradient(circle at 50% 55%,#6b4a2f,#241811)", vyazi: "#ffffff", vvurgu: "#d97706" },
+  html: `
+  ${SAH(0.3, 6.4, "alt", DORT())}
+  ${SAH(6.5, 9.4, "sag", [0, 1, 2, 3].map((i) => `<div class="dosya k" style="left:150px;top:${680 + i * 150}px;width:780px;padding:18px 30px"><i style="--r:#0369a1;width:64px;height:78px;font-size:18px">IMG</i><div><b>${F[i][2]}</b><small>ayrı ek</small></div></div>`).join(""))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ İstenen biçim bu değil</span></div>
+  ${SAH(9.5, 12.8, "sag", `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px"><div style="font-size:34px;font-weight:900">Belgeye yapıştır…</div><div style="position:relative;height:340px"><div style="position:absolute;left:20px;top:40px;width:420px;height:230px;background:#bae6fd;font-size:100px;text-align:center;line-height:230px;rotate:-5deg">💧</div><div style="position:absolute;left:190px;top:170px;width:360px;height:200px;background:#fed7aa;font-size:90px;text-align:center;line-height:200px;rotate:7deg">🧱</div></div></div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1380px"><span>✕ Boyutlar, kaymalar…</span></div>
+  ${SAH(12.9, 16.0, "sag", `<div class="dosya k" style="left:150px;top:820px;width:780px"><i style="--r:#6d28d9">TIF</i><div><b>fatura.tif</b><small>telefon bunu göstermiyor bile</small></div></div>`)}
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1140px"><span>✕ TIFF bambaşka dert</span></div>
+
+  <div id="dizi" class="k" style="inset:0"><div class="kagit k" id="udf" style="left:290px;top:680px;width:500px;height:680px;padding:34px"><div style="font-size:38px;font-weight:900;color:#b45309;text-align:center">UDF</div></div>${[0, 1, 2, 3].map((i) => FOTO(i, `id="f${i}"`)).join("")}<div id="say" class="k" style="left:0;right:0;top:1420px;text-align:center;font-size:50px;font-weight:900"></div></div>
+
+  ${SAH(30.1, 99, "alt", `<div class="dosya k" style="left:150px;top:820px;width:780px"><i style="--r:#b45309">UDF</i><div><b>Delil_Fotograflari.udf</b><small>4 sayfa · her görsel bir sayfa</small></div></div>`)}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1140px"><span>✓ Tek dosyada, sırayla</span></div>`,
+  metin: [
+    [0, 3.2, "Elinde<br><em>delil fotoğrafları</em> var."],
+    [3.2, 6.4, "Dosyaya <b>UDF</b><br>eklenecek."],
+    [6.4, 9.4, "“Fotoğrafları<br>tek tek koysam?”"],
+    [9.4, 12.8, "“Elle<br>yerleştirsem?”"],
+    [12.8, 16.0, "Bir de eski<br>tarama var."],
+    [16.0, 18.7, "Hepsini bırak,<br><em>UDF olsun.</em>"],
+    [18.7, 26.0, "Her görsel<br><em>ayrı bir sayfa.</em>"],
+    [26.0, 30.0, "TIFF de<br><em>aralarında.</em>"],
+    [30.0, 35, "Eklemeye<br><em>hazır.</em>"],
+  ],
+  cozum: 17.2,
+  haplar: { bas: 22.0, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90, 1530], ["sag", 1610], [300, 1710]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: { baslik: "Fotoğraflarını<br><em>tek UDF yap.</em>", rozet: "Fotoğrafların cihazından çıkmaz.<br>Sadece sende kalır.", not: "Resmî UYAP hizmeti değildir. JPG, PNG ve TIFF desteklenir." },
+  vitrin: { bicim: "kolaj", ust: "Görselden UDF sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Dosya hazırlayan arkadaşına gönder", araclar: ["UDF'den PDF'e", "PDF'ten UDF'ye", "TIFF'ten PDF'e", "Görselden PDF'e", "Belge Tarayıcı", "UDF Görüntüleyici", "Görsel Sıkıştır", "Dilekçe Şablonları", "Gizli Bilgi Temizle", "Word'den UDF'ye", "Fotoğraf Stüdyosu", "E-başvuru Uyumluluk Kontrolü"] },
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [20.4, "tik"], [21.8, "tik"], [23.2, "tik"], [24.6, "tik"], [26.2, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.0, 23.8, 28.0, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("dizi").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    u.$("udf").style.transform = `translateY(${(1 - u.yay(u.gec(t, 18.4, 19.4))) * 900}px)`;
+    u.$("udf").style.opacity = u.gec(t, 18.4, 18.6);
+    let adet = 0;
+    for (let i = 0; i < 4; i++) {
+      const el = u.$("f" + i), gir = u.yay(u.gec(t, 16.2 + i * 0.14, 17.2 + i * 0.14));
+      const a = 19.6 + i * 1.4, p = u.yum2(u.gec(t, a, a + 1.0));
+      if (p > 0.95) adet++;
+      const bx = i % 2 ? 750 : 30, by = 690 + Math.floor(i / 2) * 400;
+      el.style.left = u.ara(bx, 390 + i * 12, p) + "px";
+      el.style.top = u.ara(by, 800 + i * 70, p) + (1 - gir) * 1300 - Math.sin(Math.PI * p) * 100 + "px";
+      el.style.transform = `rotate(${u.ara([-8, 7, 6, -7][i], (i - 1.5) * 1.5, p) + Math.sin(t * 2 + i) * 2 * (1 - p)}deg) scale(${u.ara(0.96, 0.92, p)})`;
+      el.style.zIndex = 3 + (p > 0 ? i + 1 : 0);
+    }
+    u.$("say").textContent = adet ? `${adet} sayfa` : "";
+  },
+});
+</script>

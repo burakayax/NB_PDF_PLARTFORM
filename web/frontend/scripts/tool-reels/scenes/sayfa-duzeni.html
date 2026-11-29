@@ -1,0 +1,78 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* KIRTASİYE FİŞİ: 48 sayfalık not, bir yaprağa dörder sayfa dizilince kâğıt yığını incelir. */
+.mini{position:absolute;width:250px;height:340px;border-radius:12px;background:#fff;color:#0b1220;box-shadow:0 14px 30px rgba(0,0,0,.3);padding:22px;font-size:26px;font-weight:900}
+.mini .satir{height:9px;margin-top:15px}
+.sec{position:absolute;top:1440px;border-radius:99px;background:#fff;color:#0b1220;font-size:34px;font-weight:900;padding:22px 34px;box-shadow:0 16px 36px rgba(0,0,0,.35)}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const MINI = (no) => `Sayfa ${no}${'<div class="satir"></div>'.repeat(8)}`;
+const YIGIN = (n, x, y, ad) => Array.from({ length: n }, (_, i) => `<div class="kagit k" style="left:${x + (i % 3) * 7}px;top:${y - i * 15}px;width:440px;height:80px;border-bottom:5px solid #cbd5e1;rotate:${((i * 7) % 5) - 2}deg"></div>`).join("") + `<div class="k" style="left:${x}px;width:440px;top:${y + 110}px;text-align:center;font-size:40px;font-weight:900">${ad}</div>`;
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+KIT.kur({
+  ad: "Sayfa Düzeni",
+  renk: { zemin: "#365314", yazi: "#ffffff", vurgu: "#fde047", kotu: "#fda4af", leke: "rgba(253,224,71,.14)", vzemin: "linear-gradient(#fefce8,#fde68a)", vyazi: "#2a2203", vvurgu: "#a16207", vadres: "#2a2203", vadresyazi: "#fff" },
+  html: `
+  <style>.damga:not(.iyi) span{color:#3b0a12}</style>
+  ${SAH(0.3, 6.4, "alt", YIGIN(30, 320, 1300, "48 sayfa ders notu"))}
+  ${SAH(6.5, 9.4, "sag", `<div class="kart k" style="left:180px;top:700px;width:720px;height:560px;padding:56px;text-align:center"><div style="font-size:30px;font-weight:700;color:#64748b">ÖRNEK KIRTASİYE FİŞİ</div><div style="margin-top:40px;font-size:150px">🧾</div><div style="margin-top:30px;font-size:56px;font-weight:900">48 sayfa çıktı</div></div>`)}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1380px"><span>✕ Her hafta bu fiş</span></div>
+  ${SAH(9.5, 12.8, "sag", `<div class="kagit k" style="left:240px;top:700px;width:600px;height:600px;padding:50px;text-align:center"><div style="font-size:110px">🔍</div><div style="margin-top:20px;font-size:44px;font-weight:900">Yazıcı ayarlarında kaybol</div><div style="margin-top:22px;font-size:32px;color:#64748b">Çıkan sonuç önceden görünmüyor.</div></div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1420px"><span>✕ Bir deneme daha, bir fiş daha</span></div>
+  ${SAH(12.9, 16.0, "sag", `<div class="kagit k" style="left:340px;top:760px;width:400px;height:560px;padding:30px;text-align:center"><div style="font-size:80px;margin-top:100px">👀</div><div style="margin-top:20px;font-size:38px;font-weight:900">“Ekrandan çalışırım”</div></div>`)}
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1440px"><span>✕ Sınavdan önce göz kalmaz</span></div>
+
+  <div id="duzen" class="k" style="inset:0"><div class="kagit k" id="yaprak" style="left:240px;top:640px;width:600px;height:770px"></div>${[1, 2, 3, 4].map((n) => `<div class="mini" id="m${n}">${MINI(n)}</div>`).join("")}<div class="sec" id="s0" style="left:150px">Yaprağa 2 sayfa</div><div class="sec" id="s1" style="left:590px">Yaprağa 4 sayfa</div></div>
+
+  ${SAH(30.1, 99, "alt", YIGIN(30, 70, 1300, "Önce: 48 yüz") + YIGIN(8, 580, 1300, "Sonra: 12 yüz"))}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1560px"><span>✓ Dörtte bir kâğıt yüzü</span></div>`,
+  metin: [
+    [0, 3.2, "Sınav haftası.<br><em>48 sayfa</em> not."],
+    [3.2, 6.4, "Hepsini<br><b>yazdıracaksın.</b>"],
+    [6.4, 9.4, "“Olduğu gibi<br>bassam?”"],
+    [9.4, 12.8, "“Yazıcıdan<br>ayarlasam?”"],
+    [12.8, 16.0, "“Hiç<br>yazdırmasam?”"],
+    [16.0, 18.7, "Sayfaları<br><em>tek yaprağa diz.</em>"],
+    [18.7, 25.0, "Kaç sayfa sığsın?<br><em>Sen seç.</em>"],
+    [25.0, 30.0, "Sonucu görmeden<br><em>basma.</em>"],
+    [30.0, 35, "48 sayfa,<br><em>12 yaprak yüzü.</em>"],
+  ],
+  cozum: 17.2,
+  haplar: { bas: 23.4, bit: 30.0, liste: ["Notların cihazından çıkmaz", "Önce önizleme", "Sadece sende kalır"], yer: [[90, 1580], ["sag", 1660], [320, 1760]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: { baslik: "Basmadan önce<br><em>sayfaları diz.</em>", rozet: "Notların cihazından çıkmaz.<br>Sadece sende kalır.", not: "Kitapçık düzeni de var." },
+  vitrin: { bicim: "formalar", ust: "Sayfa düzeni sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Sınav haftasındaki arkadaşına gönder", araclar: ["Siyah-Beyaz Yap", "PDF Boyutlandır", "PDF Yatay Yap", "PDF Sıkıştır", "Sayfa Numarası", "PDF Birleştir", "Sayfa Sil", "PDF Böl", "PDF Özetle", "Soru / Test Oluştur", "PDF Kesit Al", "PDF Yorumla"] },
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.4, "tik"], [22.2, "tik"], [26.0, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 21.0, 24.2, 28.0, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("duzen").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const iki = u.yum2(u.gec(t, 19.4, 20.8)), dort = u.yum2(u.gec(t, 22.2, 23.6));
+    u.$("yaprak").style.opacity = u.gec(t, 19.4, 20.0);
+    u.$("yaprak").style.transform = `scale(${u.ara(0.8, 1, iki) + 0.02 * Math.sin(Math.PI * u.gec(t, 26.0, 26.8))})`;
+    u.$("yaprak").style.outline = t >= 26.0 ? "10px solid #facc15" : "none";
+    const BAS = [[150, 660], [690, 690], [130, 1060], [690, 1040]];
+    const IKI = [[275, 740], [555, 740], [1300, 760], [1300, 1100]];
+    const DORT = [[275, 665], [555, 665], [275, 1040], [555, 1040]];
+    for (let i = 0; i < 4; i++) {
+      const el = u.$("m" + (i + 1)), gir = u.yay(u.gec(t, 16.2 + i * 0.12, 17.2 + i * 0.12));
+      let [x, y] = BAS[i].map((v, k) => u.ara(u.ara(v, IKI[i][k], iki), DORT[i][k], dort));
+      const olc = u.ara(u.ara(1, 1.02, iki), 1, dort);
+      el.style.left = x + "px"; el.style.top = y + (1 - gir) * 1300 + "px";
+      el.style.transform = `scale(${olc}) rotate(${(1 - iki) * (i % 2 ? 7 : -7)}deg) translateY(${(1 - iki) * Math.sin(t * 2.2 + i) * 14}px)`;
+      el.style.zIndex = 3;
+    }
+    [["s0", 19.2, 22.0], ["s1", 22.0, 29.8]].forEach(([id, a, b], i) => {
+      const el = u.$(id), sec = t >= a && t < b;
+      el.style.background = sec ? "#facc15" : "#fff";
+      el.style.transform = `translateY(${(1 - u.yay(u.gec(t, 17.9 + i * 0.15, 18.8 + i * 0.15))) * 600 - (sec ? 14 : 0)}px) scale(${sec ? 1.07 : 1})`;
+    });
+  },
+});
+</script>

@@ -1,0 +1,77 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* ARŞİV DOLABI: kabul edilmeyen dosya, yazı tipleri içine yerleşince arşiv çekmecesine girer. */
+.harf{position:absolute;font-size:70px;font-weight:900;color:#d6b25e}
+.cekmece{position:absolute;left:190px;width:700px;height:150px;border-radius:18px;background:linear-gradient(#7c5a3a,#5b3f27);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.cekmece:after{content:"";position:absolute;left:290px;top:62px;width:120px;height:26px;border-radius:13px;background:#d6b25e}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const FORM = (id, gir, cik, ic) => `<div class="kart k" id="${id}" data-gir="${gir}" data-cik="${cik}" data-fx="alt" style="left:100px;top:660px;width:880px;height:680px;padding:56px"><div style="font-size:30px;font-weight:700;color:#64748b">ÖRNEK KURUM BAŞVURUSU</div><div style="font-size:48px;font-weight:900;margin-top:14px">Rapor yükleme</div><div style="font-size:34px;margin-top:20px;color:#475569">İstenen biçim: <b style="color:#92400e">PDF/A (arşiv)</b></div>${ic}</div>`;
+KIT.kur({
+  ad: "PDF'ten PDF/A'ya",
+  renk: { zemin: "#1c1410", yazi: "#fdf6e3", vurgu: "#e4bf63", kotu: "#f87171", leke: "rgba(214,178,94,.2)", vzemin: "linear-gradient(#f7f0e1,#e9dcbc)", vyazi: "#2b1d0e", vvurgu: "#92400e", vadres: "#2b1d0e", vadresyazi: "#fdf6e3" },
+  html: `
+  ${FORM("f1", 0.3, 9.3, `<div id="yuk1" style="margin-top:54px;border:4px dashed #cbd5e1;border-radius:26px;padding:40px;text-align:center;font-size:36px;font-weight:800">＋ Dosya yükle</div>`)}
+  <div class="damga" data-gir="6.7" data-cik="9.3" data-fx="pat" style="top:1280px"><span>✕ Dosya PDF/A biçiminde değil</span></div>
+  ${FORM("f2", 9.4, 12.8, `<div style="margin-top:54px;border:4px solid #fca5a5;border-radius:26px;padding:34px;text-align:center;font-size:34px;font-weight:800">Rapor_PDFA.pdf<div style="font-size:28px;color:#b91c1c;margin-top:10px">yalnızca adı değiştirildi</div></div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1280px"><span>✕ Ad değişince biçim değişmez</span></div>
+  <div class="kart k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:150px;top:700px;width:780px;height:520px;padding:54px"><div style="font-size:40px;font-weight:900">“PDF/A nedir?”</div>${["Program kur…", "Ayarlarda ara…", "Deneme sürümü…", "Üyelik ekranı…"].map((s) => `<div class="ara" style="font-size:36px;margin-top:34px;color:#475569">${s}</div>`).join("")}</div>
+  <div class="damga" data-gir="14.5" data-cik="16.0" data-fx="pat" style="top:1280px"><span>✕ Mesai biterken olacak iş değil</span></div>
+
+  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="kagit k" id="rapor" style="left:240px;top:640px;width:600px;height:780px;padding:60px"><div style="font-size:42px;font-weight:900;font-family:Georgia,'Liberation Serif',serif">Faaliyet Raporu</div>${Array.from({ length: 11 }, (_, i) => `<div class="satir" style="width:${58 + ((i * 27) % 40)}%"></div>`).join("")}
+      <div id="damgaA" style="position:absolute;left:110px;bottom:60px;border:10px solid #92400e;border-radius:24px;color:#92400e;font-size:76px;font-weight:900;padding:12px 40px;rotate:-12deg">PDF/A ✓</div></div>
+    ${["A", "ğ", "Ş", "a", "İ", "R", "ç", "ö"].map((h) => `<span class="harf k">${h}</span>`).join("")}
+  </div>
+
+  <div class="k" data-gir="30.1" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    ${[640, 830, 1020, 1210].map((y) => `<div class="cekmece" style="top:${y}px"></div>`).join("")}
+    <div class="dosya k" id="giren" style="left:200px;top:850px;width:680px;z-index:4"><i style="--r:#92400e">PDF/A</i><div><b>Faaliyet_Raporu_2026.pdf</b><small>Arşiv biçiminde</small></div></div>
+  </div>
+  <div class="damga iyi" data-gir="31.9" data-fx="pat" style="top:1420px"><span>✓ Yüklemeye hazır</span></div>`,
+  metin: [
+    [0, 3.2, "Rapor bitti.<br><em>Sıra yüklemede.</em>"],
+    [3.2, 6.4, "Sistem<br><em>PDF/A</em> istiyor."],
+    [6.4, 9.3, "Seninki<br><b>kabul edilmiyor.</b>"],
+    [9.3, 12.8, "“Adına PDFA<br>yazsam?”"],
+    [12.8, 16.0, "“Bunun için<br>program mı lazım?”"],
+    [16.0, 18.7, "Arşiv biçimi,<br><em>uzun yıllar için.</em>"],
+    [18.7, 21.6, "Yazı tipleri<br><em>dosyaya yerleşir.</em>"],
+    [21.6, 26.8, "Çevirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [26.8, 30.0, "Arşiv biçimi<br><em>hazır.</em>"],
+    [30.0, 35, "Yıllar sonra da<br><em>aynı görünsün diye.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 30.0, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "Yazı tipleri gömülür"] },
+  sonBas: 33.4,
+  sonBitis: 37.6,
+  son: { baslik: "Kurum arşiv biçimi<br><em>isterse hazır ol.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Kurumun istediği PDF/A sürümünü yüklemeden önce kontrol et." },
+  vitrin: { bicim: "raf", ust: "Arşivlemek sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Kuruma belge yükleyen birine gönder", araclar: ["E-başvuru Uyumluluk Kontrolü", "PDF Sıkıştır", "PDF Birleştir", "Birleştir + İçindekiler", "Sayfa Numarası", "PDF İmzala", "Gizli Bilgi Temizle", "Aranabilir PDF (OCR)", "PDF'ten UDF'ye", "Word'den PDF'e", "PDF Boyutlandır", "PDF Onar"] },
+  sesler: [[3.4, "tik"], [6.7, "olumsuz"], [11.1, "olumsuz"], [14.5, "olumsuz"], [18.6, "gecis"], [26.3, "basari"], [31.9, "basari"]],
+  kontrol: [1.8, 7.6, 11.9, 15.2, 21.0, 24.2, 28.4, 32.6, 34.8],
+  ciz(t, u) {
+    u.$("f1").style.translate = `${u.sars(t, 6.7)}px 0`;
+    if (t >= 4.6) { u.$("yuk1").textContent = "📄 Faaliyet_Raporu_2026.pdf"; u.$("yuk1").style.borderColor = t >= 6.7 ? "#f87171" : "#cbd5e1"; }
+    else u.$("yuk1").textContent = "＋ Dosya yükle";
+    document.querySelectorAll(".ara").forEach((el, i) => { el.style.opacity = u.gec(t, 13.3 + i * 0.4, 13.6 + i * 0.4); });
+    document.querySelectorAll(".harf").forEach((el, i) => {
+      const a = 20.2 + i * 0.6;
+      const p = u.yum2(u.gec(t, a, a + 1.5));
+      const aci = (i / 8) * 6.283;
+      el.style.left = u.ara(540 + Math.cos(aci + t * 0.5) * 460, 500 + (i % 4 - 1.5) * 90, p) + "px";
+      el.style.top = u.ara(1000 + Math.sin(aci + t * 0.5) * 480, 930 + Math.floor(i / 4) * 110, p) + "px";
+      el.style.transform = `scale(${1.2 - p})`;
+      el.style.opacity = p >= 1 ? 0 : u.gec(t, 19.2 + i * 0.1, 19.6 + i * 0.1);
+    });
+    const m = u.yay(u.gec(t, 26.2, 27.0));
+    u.$("damgaA").style.transform = `scale(${t >= 26.2 ? 2.4 - 1.4 * m : 0})`;
+    u.$("rapor").style.translate = `0 ${u.sars(t, 26.35, 14)}px`;
+    const k = u.yum2(u.gec(t, 30.9, 31.8));
+    u.$("giren").style.transform = `translateY(${(1 - k) * -330}px) scale(${1 - 0.12 * k})`;
+  },
+});
+</script>

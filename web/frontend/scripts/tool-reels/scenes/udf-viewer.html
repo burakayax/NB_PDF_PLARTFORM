@@ -1,0 +1,67 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* PENCERE: avukatın gönderdiği karar yalnız okunacak; telefonda bir pencere açılır ve belge kayar. */
+.tlf{position:absolute;left:220px;top:600px;width:640px;height:960px;border-radius:70px;background:#020617;border:10px solid #475569;box-shadow:0 34px 70px rgba(0,0,0,.5);overflow:hidden}
+.ekran{position:absolute;left:22px;right:22px;top:70px;bottom:40px;border-radius:30px;background:#fff;color:#0b1220;overflow:hidden}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const PARAGRAF = ["Taraflar arasındaki davanın yapılan yargılaması sonunda:", "Dosya incelendi, gereği düşünüldü.", "Davacının talebinin KISMEN KABULÜNE,", "Yargılama giderlerinin paylaştırılmasına,", "Kararın tebliğinden itibaren süresi içinde başvuru yolu açık olmak üzere,", "karar verildi."];
+const KARAR = `<div style="font-size:38px;font-weight:900;text-align:center">ÖRNEK MAHKEME KARARI</div>${PARAGRAF.map((p) => `<div style="margin-top:44px;font-size:34px;font-weight:700;line-height:1.55;color:#1e293b">${p}</div>${'<div class="satir" style="height:13px"></div>'.repeat(3)}`).join("")}`;
+const TLF = (ic) => `<div class="tlf"><div class="ekran">${ic}</div></div>`;
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+KIT.kur({
+  ad: "UDF Görüntüleyici",
+  renk: { zemin: "#134e4a", yazi: "#ffffff", vurgu: "#99f6e4", kotu: "#fda4af", leke: "rgba(153,246,228,.16)", vzemin: "linear-gradient(#f0fdfa,#99f6e4)", vyazi: "#042f2e", vvurgu: "#0f766e", vadres: "#042f2e", vadresyazi: "#fff" },
+  html: `
+  <style>.damga:not(.iyi) span{color:#3b0a12}</style>
+  ${SAH(0.3, 6.4, "alt", `<div class="kart k" style="left:100px;top:660px;width:880px;height:560px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">AVUKATIN · ÖRNEK MESAJ</div><div style="margin-top:28px;border-radius:30px;background:#ccfbf1;padding:34px;font-size:44px;font-weight:800">Karar çıktı, ekte.</div><div class="dosya" style="position:relative;margin-top:36px;box-shadow:none;border:3px solid #e2e8f0"><i style="--r:#475569">UDF</i><div><b>Karar.udf</b><small>merakla bekliyorsun</small></div></div></div>`)}
+  ${SAH(6.5, 9.4, "sag", TLF(`<div style="padding:130px 40px;text-align:center"><div style="font-size:120px">❓</div><div style="margin-top:30px;font-size:38px;font-weight:900">Bu dosyayı açacak uygulama bulunamadı</div></div>`))}
+  <div class="damga" data-gir="8.0" data-cik="9.4" data-fx="pat" style="top:1610px"><span>✕ Dokundun, açılmadı</span></div>
+  ${SAH(9.5, 12.8, "sag", `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">💻</div><div style="margin-top:20px;font-size:44px;font-weight:900">Akşam bilgisayarda bakarım</div><div style="margin-top:18px;font-size:34px;color:#64748b">O zamana kadar merak.</div></div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1380px"><span>✕ Saatlerce bekle</span></div>
+  ${SAH(12.9, 16.0, "sag", `<div class="kart k" style="left:100px;top:760px;width:880px;height:330px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">YAZDIĞIN MESAJ</div><div style="margin-top:28px;border-radius:30px;background:#f1f5f9;padding:36px;font-size:40px;font-weight:800">Telefonda açılmadı, ne yazıyor? 😟</div></div>`)}
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1220px"><span>✕ Yanıtı beklersin</span></div>
+
+  <div id="oku" class="k" style="inset:0">${TLF(`<div id="sec" style="position:absolute;inset:0;padding:130px 40px;text-align:center"><div style="font-size:42px;font-weight:900">UDF dosyanı seç</div><div id="dosyam" class="dosya" style="position:relative;margin-top:60px;border:4px solid #14b8a6;box-shadow:none;padding:22px"><i style="--r:#475569">UDF</i><div style="text-align:left"><b>Karar.udf</b></div></div></div><div id="kay" style="position:absolute;left:36px;right:36px;top:40px">${KARAR}</div>`)}</div>
+
+  ${SAH(30.1, 99, "alt", TLF(`<div style="padding:40px 36px">${KARAR}</div>`))}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1610px"><span>✓ Beklemeden okudun</span></div>`,
+  metin: [
+    [0, 3.2, "Beklediğin karar<br><em>geldi.</em>"],
+    [3.2, 6.4, "Dosyanın adı<br><b>.udf</b>"],
+    [6.4, 9.4, "“Telefonda<br>açsam?”"],
+    [9.4, 12.8, "“Eve gidince<br>baksam?”"],
+    [12.8, 16.0, "“Avukata<br>sorsam?”"],
+    [16.0, 18.7, "Sadece okuyacaksan<br><em>dönüştürme bile.</em>"],
+    [18.7, 22.2, "Tarayıcıda<br><em>dosyanı seç.</em>"],
+    [22.2, 30.0, "Aç, kaydır,<br><em>oku.</em>"],
+    [30.0, 35, "Program<br><em>kurmadan.</em>"],
+  ],
+  cozum: 17.2,
+  haplar: { bas: 22.6, bit: 30.0, liste: ["Cihazından çıkmaz", "Sadece sende kalır"], yer: [[100, 1620], [330, 1735]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: { baslik: "Okumak için<br><em>program kurma.</em>", rozet: "Kararın cihazından çıkmaz.<br>Sadece sende kalır.", not: "Resmî UYAP hizmeti değildir. Hukuki süreler için avukatınıza danışın." },
+  vitrin: { bicim: "perde", ust: "Görüntülemek sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Davası süren yakınına gönder", araclar: ["UDF'den PDF'e", "UDF'den Word'e", "PDF'ten UDF'ye", "Word'den UDF'ye", "Görsel ve TIFF'ten UDF'ye", "Dilekçe Şablonları", "PDF Özetle", "Sesli Okuma", "PDF Sıkıştır", "PDF Birleştir", "E-başvuru Uyumluluk Kontrolü", "Belge Tarayıcı"] },
+  sesler: [[3.4, "tik"], [8.0, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [20.8, "tik"], [22.2, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 8.4, 11.9, 15.1, 20.4, 23.6, 28.4, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("oku").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("oku").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    u.$("sec").style.display = t < 22.0 ? "block" : "none";
+    u.$("dosyam").style.transform = `scale(${1 + 0.05 * Math.sin(t * 6) - 0.12 * Math.sin(Math.PI * u.gec(t, 20.8, 21.3))})`;
+    const k = u.$("kay");
+    k.style.display = t >= 22.0 ? "block" : "none";
+    k.style.opacity = u.gec(t, 22.0, 22.5);
+    const kaydir = u.yum2(u.gec(t, 23.4, 25.6)) * 360 + u.yum2(u.gec(t, 26.4, 28.6)) * 420;
+    k.style.transform = `translateY(${(1 - u.yum(u.gec(t, 22.0, 22.8))) * 300 - kaydir}px)`;
+  },
+});
+</script>

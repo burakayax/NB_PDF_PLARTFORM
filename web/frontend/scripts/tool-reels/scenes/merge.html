@@ -1,0 +1,77 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* ATAŞ: koyu petrol zemin; dağınık beş belge tek dosyada toplanıp ataçla birleşir. */
+.bel{position:absolute;width:300px;height:390px;padding:30px;border-radius:14px;background:#fff;color:#0b1220;box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.bel b{display:block;font-size:30px;line-height:1.2;height:76px}
+.alanKutu{border:4px dashed #94a3b8;border-radius:28px;padding:44px;text-align:center;font-size:38px;font-weight:800;color:#0f766e;margin-top:46px}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const AD = [["Diploma", "Diploma_Mezuniyet.pdf"], ["Transkript", "Transkript_2024.pdf"], ["Adli sicil", "AdliSicil_Belgesi.pdf"], ["Sertifika", "Excel_Sertifikam.pdf"], ["Referans", "Referans_Mektubu.pdf"]];
+const PORTAL = (id, gir, cik, ic) => `<div class="kart k" id="${id}" data-gir="${gir}" data-cik="${cik}" data-fx="alt" style="left:90px;top:640px;width:900px;height:730px;padding:56px">
+  <div style="font-size:30px;font-weight:700;color:#64748b">ÖRNEK İŞ BAŞVURUSU</div>
+  <div style="font-size:52px;font-weight:800;margin-top:14px">Ek belgeler</div>
+  <div style="font-size:34px;color:#475569;margin-top:14px">Tüm belgeleri <b>tek PDF</b> olarak yükleyin.</div>${ic}</div>`;
+KIT.kur({
+  ad: "PDF Birleştir",
+  renk: { zemin: "#06231f", yazi: "#ffffff", vurgu: "#5eead4", kotu: "#f87171", leke: "rgba(45,212,191,.22)", vzemin: "radial-gradient(circle at 50% 55%,#0f4a42,#04181a)", vyazi: "#ffffff", vvurgu: "#14b8a6" },
+  html: `
+  ${PORTAL("p1", 0.3, 6.2, `<div class="alanKutu">＋ Tek PDF yükle</div><div style="margin-top:44px;text-align:center;font-size:36px;color:#475569">Elinde: <b>5 ayrı dosya</b></div>`)}
+  ${AD.map((a, i) => `<div class="bel dag" data-i="${i}"><b>${a[0]}</b>${'<div class="satir"></div>'.repeat(6)}<div style="margin-top:22px;font-size:19px;color:#64748b">${a[1]}</div></div>`).join("")}
+
+  <div class="dosya k" data-gir="9.3" data-cik="12.6" data-fx="pat" style="left:190px;top:900px;width:700px"><i style="--r:#ca8a04">ZIP</i><div><b>Belgelerim_hepsi.zip</b><small>5 dosya sıkıştırıldı</small></div></div>
+  <div class="damga" data-gir="10.8" data-cik="12.6" data-fx="pat" style="top:1180px"><span>✕ Yalnızca PDF kabul edilir</span></div>
+  ${PORTAL("p2", 12.7, 16.0, `<div class="alanKutu" style="border-color:#f87171;color:#0b1220">Diploma_Mezuniyet.pdf</div><div style="margin-top:30px;font-size:34px;color:#b91c1c;font-weight:700;text-align:center">İkinciyi yükleyince ilki gitti.</div>`)}
+  <div class="damga" data-gir="14.2" data-cik="16.0" data-fx="pat" style="top:1320px"><span>✕ Tek dosya hakkın var</span></div>
+
+  <svg id="atac" class="k" width="150" height="330" viewBox="0 0 100 220" style="left:635px;top:640px;z-index:20"><path d="M30 60 V165 a24 24 0 0 0 48 0 V40 a32 32 0 0 0 -64 0 V150" fill="none" stroke="#cbd5e1" stroke-width="11" stroke-linecap="round"/></svg>
+  <div class="dosya k" id="tek" data-gir="24.9" data-cik="29.6" data-fx="pat" style="left:170px;top:1330px;width:740px"><i>PDF</i><div><b>Ece Aydın - Başvuru Belgeleri.pdf</b><small>5 belge · senin sıranla</small></div></div>
+
+  ${PORTAL("p3", 29.7, 99, `<div class="alanKutu" style="border-color:#34d399;color:#0b1220;font-size:32px">📄 Ece Aydın - Başvuru Belgeleri.pdf</div><div style="margin-top:34px;height:18px;border-radius:9px;background:#e2e8f0"><div id="yuk" style="height:18px;border-radius:9px;background:#059669;width:0"></div></div>`)}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1320px"><span>✓ Başvurun alındı</span></div>`,
+  metin: [
+    [0, 3.0, "Başvuru ekranı<br><em>tek PDF</em> istiyor."],
+    [3.0, 6.2, "Sende ise<br><em>beş ayrı dosya.</em>"],
+    [6.2, 9.2, "Hangisini<br>yükleyeceksin?"],
+    [9.2, 12.6, "“Zip yapıp<br>göndersem?”"],
+    [12.6, 16.0, "“Tek tek<br>yüklesem?”"],
+    [16.0, 18.6, "Beşini<br><em>bir araya getir.</em>"],
+    [18.6, 24.8, "Sürükle, diz.<br><em>Sıra sende.</em>"],
+    [24.8, 29.6, "Beş belge,<br><em>tek dosya.</em>"],
+    [29.6, 34, "Yükle<br><em>ve bitsin.</em>"],
+  ],
+  cozum: 17.2,
+  haplar: { bas: 21.0, liste: ["Sendeki dosyalar aynen kalır", "Sıralama sende", "Tek PDF olur"], bit: 29.5 },
+  sonBas: 33.0,
+  sonBitis: 37.2,
+  son: { baslik: "Beş dosyayla<br><em>uğraşma.</em>", rozet: "Sıralamayı sen yaparsın.<br>Sendeki dosyalar aynen kalır.", kilit: false },
+  vitrin: { bicim: "kule", ust: "Birleştirmek sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Başvuru hazırlayan arkadaşına gönder", araclar: ["Sayfa Sırala", "PDF Böl", "Sayfa Sil", "PDF Döndür", "PDF Sıkıştır", "Görselden PDF'e", "Belge Tarayıcı", "PDF İmzala", "Sayfa Numarası", "Birleştir + İçindekiler"] },
+  sesler: [[3.2, "tik"], [3.6, "tik"], [4.0, "tik"], [6.8, "olumsuz"], [10.8, "olumsuz"], [14.2, "olumsuz"], [17.2, "gecis"], [24.9, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 5.4, 11.6, 15.0, 19.6, 22.6, 27.2, 32.6, 34.6],
+  ciz(t, u) {
+    const DAGINIK = [[120, 700, -14], [640, 760, 11], [390, 900, -5], [100, 1160, 9], [660, 1190, -12]];
+    const SIRA = [[80, 640, 0], [390, 640, 0], [700, 640, 0], [235, 1070, 0], [545, 1070, 0]];
+    document.querySelectorAll(".dag").forEach((el, i) => {
+      const bas = (t >= 3.1 && t < 9.2) || (t >= 16.0 && t < 29.6);
+      el.style.display = bas ? "block" : "none";
+      if (!bas) return;
+      const gir = u.yay(u.gec(t, 3.1 + i * 0.35, 4.1 + i * 0.35));
+      const diz = u.yum2(u.gec(t, 18.7 + i * 0.45, 19.9 + i * 0.45));
+      const bir = u.yum2(u.gec(t, 23.4 + i * 0.08, 24.6 + i * 0.08));
+      let [x, y, r] = DAGINIK[i].map((v, k) => u.ara(v, SIRA[i][k], diz));
+      x = u.ara(x, 390 + i * 7, bir); y = u.ara(y, 780 + i * 7, bir); r = u.ara(r, (i - 2) * 1.6, bir);
+      const sallan = t < 18.7 ? Math.sin(t * 2.2 + i * 1.7) * 14 : 0;
+      el.style.left = x + "px"; el.style.top = y + sallan + (1 - gir) * 1300 + "px";
+      el.style.transform = `rotate(${r + (t >= 6.2 && t < 9.2 ? Math.sin(t * 9 + i) * 3 : 0)}deg) scale(${1 + 0.45 * bir + 0.05 * Math.sin(Math.PI * u.gec(t, 19.4 + i * 0.45, 20.1 + i * 0.45))})`;
+      el.style.zIndex = String(2 + (bir > 0 ? 5 - i : i));
+    });
+    const a = u.yay(u.gec(t, 24.7, 25.6));
+    u.$("atac").style.display = t >= 24.7 && t < 29.6 ? "block" : "none";
+    u.$("atac").style.transform = `translateY(${(1 - a) * -500}px) rotate(8deg)`;
+    u.$("yuk").style.width = `${100 * u.yum2(u.gec(t, 30.3, 31.7))}%`;
+  },
+});
+</script>
