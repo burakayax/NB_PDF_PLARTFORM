@@ -1,0 +1,177 @@
+/**
+ * Yeni sahnelerin müzikleri. Her aracın temposu, tonu, akor yürüyüşü, ritim karakteri ve ezgisi ayrıdır.
+ * Satır: [bpm, ton (yarım ses), yürüyüş, karakter, ezgi tohumu]
+ * Olay sesleri sahnedeki `sesler: [[sn, "tik"|"olumsuz"|"basari"|"gecis"]]` listesinden gelir.
+ */
+const AKOR = {
+  I: [60, 64, 67, 72], ii: [62, 65, 69, 74], iii: [59, 64, 67, 71], IV: [60, 65, 69, 72],
+  V: [59, 62, 67, 71], vi: [60, 64, 69, 72], Imaj: [59, 64, 67, 72], IVmaj: [60, 64, 65, 69],
+  ii7: [60, 62, 65, 69], V7: [59, 62, 65, 67], bVII: [58, 62, 65, 70],
+};
+const KOK = { I: 48, Imaj: 48, ii: 50, ii7: 50, iii: 52, IV: 41, IVmaj: 41, V: 43, V7: 43, vi: 45, bVII: 46 };
+
+export const PARCALAR = {
+  compress: [112, -2, ["vi", "IV", "I", "V"], "funk", 3],
+  merge: [104, 0, ["I", "vi", "IV", "V"], "marimba", 11],
+  "cv-olustur": [96, 2, ["IVmaj", "V", "iii", "vi"], "arpej", 5],
+  "grayscale-pdf": [92, -3, ["ii7", "V7", "Imaj", "vi"], "bossa", 17],
+  "flatten-pdf": [108, 1, ["I", "V", "vi", "IV"], "ukulele", 23],
+  "pdf-to-word": [118, -1, ["I", "iii", "vi", "IV"], "dans", 7],
+  "pdf-to-ppt": [124, 3, ["vi", "V", "IV", "V"], "dans", 29],
+  "word-to-pdf": [100, -4, ["I", "IV", "vi", "V"], "arpej", 31],
+  "excel-to-pdf": [110, 4, ["I", "bVII", "IV", "I"], "funk", 37],
+  "ppt-to-pdf": [106, -5, ["IV", "I", "V", "vi"], "indie", 41],
+  "pdf-to-text": [94, 5, ["Imaj", "vi", "ii7", "V7"], "bossa", 43],
+  "pdf-to-pdfa": [88, -2, ["I", "V", "IV", "I"], "vals", 47],
+  "deskew-pdf": [114, 0, ["vi", "I", "IV", "V"], "ukulele", 53],
+  "repair-pdf": [102, -3, ["vi", "IV", "ii", "V"], "indie", 59],
+  "extract-images": [120, 2, ["IV", "V", "vi", "I"], "marimba", 61],
+  "resize-pdf": [98, 3, ["I", "ii", "IV", "V"], "marimba", 67],
+  "flip-pdf": [126, -1, ["I", "bVII", "IV", "V"], "ukulele", 71],
+  encrypt: [90, -4, ["vi", "iii", "IV", "V"], "arpej", 73],
+  "unlock-pdf": [116, 1, ["IV", "I", "ii", "V"], "funk", 79],
+  "pdf-to-image": [122, -2, ["I", "IV", "ii", "V"], "indie", 83],
+  "image-to-pdf": [108, 4, ["I", "vi", "ii", "V"], "dans", 89],
+  "alternate-mix-pdf": [100, -1, ["I", "V", "ii", "IV"], "bossa", 97],
+  "gorsel-boyutlandir": [116, -3, ["IVmaj", "I", "ii7", "V"], "dans", 101],
+  "html-to-pdf": [96, 1, ["ii7", "iii", "IVmaj", "V"], "vals", 103],
+  "ustveri-temizle": [86, 0, ["vi", "ii", "V", "I"], "indie", 107],
+  "form-doldur": [104, 5, ["I", "IV", "V", "IV"], "arpej", 109],
+  "taranmis-pdf-ocr": [112, -5, ["vi", "IV", "V", "iii"], "marimba", 113],
+  split: [117, -4, ["I", "IV", "vi", "V"], "marimba", 127],
+  "rotate-pdf": [123, 5, ["vi", "IV", "I", "V"], "ukulele", 131],
+  "delete-pages": [99, -5, ["ii", "V", "I", "vi"], "funk", 137],
+  "organize-pdf": [111, 3, ["I", "ii", "iii", "IV"], "dans", 139],
+  "belge-tara": [105, -1, ["IV", "V", "I", "vi"], "indie", 149],
+  "pdf-imzala": [87, 4, ["Imaj", "IVmaj", "ii7", "V7"], "vals", 151],
+  "pdf-yorumla": [95, -2, ["vi", "ii", "IV", "V"], "arpej", 157],
+  "pdf-kesit-al": [119, 1, ["I", "V", "IV", "V"], "funk", 163],
+  "pdf-qr-ekle": [127, -3, ["vi", "V", "IV", "I"], "dans", 167],
+  "pdf-birlestir-icindekiler": [101, 2, ["I", "iii", "IV", "V"], "marimba", 173],
+  "sayfa-duzeni": [107, -4, ["IVmaj", "iii", "ii7", "Imaj"], "bossa", 179],
+  "pdf-to-udf": [93, 0, ["I", "vi", "IV", "V"], "arpej", 181],
+  "word-to-udf": [109, 5, ["ii", "IV", "I", "V"], "indie", 191],
+  "udf-to-word": [115, -2, ["I", "IV", "bVII", "IV"], "ukulele", 193],
+  "udf-viewer": [85, 3, ["Imaj", "ii7", "iii", "IVmaj"], "bossa", 197],
+  "image-to-udf": [121, -5, ["vi", "I", "V", "IV"], "marimba", 199],
+  "txt-to-pdf": [91, 1, ["I", "ii7", "V7", "I"], "vals", 211],
+  "markdown-to-pdf": [125, 4, ["vi", "IV", "ii", "V"], "dans", 223],
+  "rtf-to-pdf": [97, -1, ["IV", "ii", "V", "I"], "indie", 227],
+  "odt-to-pdf": [103, 2, ["I", "vi", "iii", "IV"], "ukulele", 229],
+  "epub-to-pdf": [89, -3, ["vi", "iii", "ii", "V"], "arpej", 233],
+  "pdf-to-epub": [113, 0, ["I", "IV", "I", "V"], "marimba", 239],
+  "pdf-to-markdown": [119, 5, ["ii7", "V7", "vi", "IVmaj"], "funk", 241],
+  "e-basvuru-uyumluluk": [105, -4, ["I", "V", "IV", "ii"], "dans", 251],
+  "dilekce-sablonlari": [83, -1, ["IVmaj", "V", "Imaj", "vi"], "bossa", 257],
+  "kimlik-karti-tek-sayfa": [99, 3, ["vi", "V", "I", "IV"], "indie", 263],
+  "tiff-to-pdf": [117, -3, ["I", "ii", "vi", "V"], "ukulele", 269],
+  "pdf-ust-alt-bilgi": [109, 1, ["IV", "I", "vi", "V"], "marimba", 271],
+  "pdf-sesli-oku": [82, 2, ["I", "iii", "IVmaj", "V"], "vals", 277],
+  "ai-fotograf-studyosu": [123, -2, ["Imaj", "vi", "IV", "V"], "dans", 281],
+  watermark: [111, -5, ["vi", "ii", "IV", "V"], "funk", 283],
+  "page-numbers": [121, 4, ["I", "IV", "V", "vi"], "marimba", 293],
+  "pdf-yatay-yap": [101, -2, ["IV", "bVII", "I", "V"], "indie", 307],
+  "hassas-veri-gizle": [93, -4, ["vi", "ii7", "iii", "V"], "arpej", 311],
+  "pdf-duzenle": [115, 3, ["I", "vi", "V", "IV"], "ukulele", 313],
+  "imza-iste": [97, 0, ["Imaj", "V", "ii7", "IVmaj"], "bossa", 317],
+  "pdf-ozetle": [103, -1, ["vi", "IV", "Imaj", "V7"], "arpej", 331],
+  "pdf-sohbet": [107, 5, ["I", "ii", "V", "IV"], "marimba", 337],
+  "pdf-ceviri": [113, -3, ["ii", "V", "iii", "vi"], "bossa", 347],
+  "pdf-sinav-olustur": [125, 1, ["I", "V", "vi", "iii"], "dans", 349],
+  "pdf-karsilastir": [95, 4, ["vi", "iii", "I", "V"], "indie", 353],
+  "pdf-veri-cikar": [119, -4, ["I", "IV", "ii7", "V7"], "funk", 359],
+  "ai-toplu-islem": [127, 2, ["IV", "V", "I", "bVII"], "ukulele", 367],
+  "sozlesme-denetci": [84, -5, ["vi", "IV", "ii", "iii"], "vals", 373],
+};
+
+function ezgiUret(tohum) {
+  let a = tohum;
+  const r = () => (a = (a * 16807) % 2147483647) / 2147483647;
+  return Array.from({ length: 16 }, (_, i) => (i % 2 === 0 && r() < 0.62 ? 1 + Math.floor(r() * 4) : 0));
+}
+
+export function cal(id, meta, studyo, izgara) {
+  const satir = PARCALAR[id];
+  if (!satir) throw new Error(`${id}: müzik tanımlı değil`);
+  const [bpm, ton, yol, tur, tohum] = satir;
+  const s = studyo(meta.sure);
+  const ezgi = ezgiUret(tohum);
+  izgara(bpm, 0.1, meta.sure - 1.6, (t, i, o) => {
+    const ad = yol[o % 4];
+    const a = AKOR[ad].map((m) => m + ton);
+    const kok = KOK[ad] + ton - 12;
+    const dolu = t >= meta.cozum;
+    const nota = ezgi[i] ? a[ezgi[i] - 1] + 12 : 0;
+    if (tur === "funk") {
+      if (i === 0 || i === 8 || (dolu && (i === 4 || i === 12))) s.kick(t, dolu ? 0.5 : 0.32);
+      if (i === 4 || i === 12) s.alkis(t, dolu ? 0.28 : 0.15);
+      if ([0, 3, 6, 10, 11, 14].includes(i)) s.bas(t, kok + (i === 6 || i === 14 ? 12 : 0), 0.26, 0.2);
+      if ([2, 7, 10].includes(i)) s.akor(t, a, dolu ? 0.085 : 0.06, i === 10 ? 0.7 : 0.3);
+      if (dolu && nota) s.tel(t, nota, 0.11, 0.6, 0.4);
+      if (i % 2 === 0 && t > 4) s.tahta(t, i % 4 === 2 ? 0.065 : 0.03, 91 + ton);
+    } else if (tur === "marimba") {
+      if (i === 0 || i === 8 || (dolu && i === 10)) s.kick(t, dolu ? 0.46 : 0.3);
+      if (i === 4 || i === 12) s.alkis(t, dolu ? 0.24 : 0.1);
+      if (i % 4 === 0) s.bas(t, kok + (i === 12 ? 7 : 0), 0.22, 0.28);
+      if (i % 2 === 0) s.marimba(t, a[[0, 2, 1, 3, 2, 1, 3, 2][i / 2]] + 12, i % 8 === 0 ? 0.15 : 0.085, i % 4 ? 0.35 : -0.35);
+      if (i === 0) s.akor(t, a, 0.045, 1.5);
+      if (dolu && nota) s.tel(t, nota, 0.09, 0.7, 0.45);
+      if (dolu && i % 4 === 2) s.tahta(t, 0.07, 86 + ton);
+    } else if (tur === "arpej") {
+      if (i % 2 === 0) s.tel(t, a[[0, 1, 2, 3, 2, 1, 3, 2][i / 2]], i % 8 === 0 ? 0.17 : 0.115, 1.2, ((i % 8) - 4) * 0.1);
+      if (i === 0) { s.bas(t, kok, 0.24, 0.8); s.akor(t, a, 0.04, 1.7); }
+      if (t > 4 && (i === 0 || i === 10 || (dolu && i === 8))) s.kick(t, dolu ? 0.44 : 0.26);
+      if (t > meta.cozum * 0.6 && (i === 4 || i === 12)) s.alkis(t, dolu ? 0.22 : 0.1);
+      if (dolu && i % 2 === 0) s.tahta(t, i % 4 === 2 ? 0.055 : 0.025, 88 + ton);
+      if (dolu && nota) s.marimba(t, nota + 12, 0.085, -0.3);
+    } else if (tur === "ukulele") {
+      if ([0, 4, 6, 10, 12, 14].includes(i)) a.forEach((m, j) => s.tel(t + j * 0.014, m, i === 6 || i === 14 ? 0.052 : 0.082, 0.45, -0.3 + j * 0.2));
+      if (i === 0 || i === 8) { s.kick(t, 0.4); s.bas(t, kok, 0.24, 0.34); }
+      if (i === 6 || i === 14) s.bas(t, kok + 7, 0.17, 0.16);
+      if (i === 4 || i === 12) s.alkis(t, dolu ? 0.28 : 0.18);
+      if (nota && (dolu || o % 2 === 0)) s.marimba(t, nota, dolu ? 0.14 : 0.09, 0.35);
+    } else if (tur === "dans") {
+      if (i % 4 === 0 && (dolu || i % 8 === 0)) s.kick(t, dolu ? 0.54 : 0.34);
+      if (i % 4 === 2) { s.bas(t, kok, 0.26, 0.2); s.tahta(t, dolu ? 0.095 : 0.05, 93 + ton); }
+      if (i === 4 || i === 12) s.alkis(t, dolu ? 0.3 : 0.13);
+      if ([3, 6, 11, 14].includes(i)) s.akor(t, a, dolu ? 0.08 : 0.05, 0.28);
+      if (dolu && nota) s.marimba(t, nota, 0.12, i % 4 ? 0.4 : -0.4);
+      if (!dolu && i === 0) s.ped(t, (60 / bpm) * 3.6, a, 0.02);
+    } else if (tur === "bossa") {
+      if (i === 0 || i === 8) { s.bas(t, kok, 0.25, 0.5); s.kick(t, dolu ? 0.34 : 0.22); }
+      if (i === 6 || i === 14) s.bas(t, kok + 7, 0.18, 0.24);
+      if ([0, 3, 6, 10, 13].includes(i)) a.forEach((m, j) => s.tel(t + j * 0.01, m, 0.062, 0.55, -0.35 + j * 0.2));
+      if ([4, 11].includes(i)) s.tahta(t, dolu ? 0.12 : 0.07, 79 + ton);
+      if (i % 2 === 0 && dolu) s.alkis(t, i % 4 === 2 ? 0.09 : 0.04);
+      if (nota && (dolu || o % 2 === 1)) s.epiyano(t, nota, dolu ? 0.1 : 0.075, 0.7, 0.25);
+    } else if (tur === "indie") {
+      if (i % 2 === 0) s.tel(t, a[i % 4 === 0 ? 0 : 2] - (i % 8 === 0 ? 12 : 0), 0.085, 0.5, i % 4 ? 0.3 : -0.3);
+      if (i === 0 || i === 7 || i === 8) s.kick(t, dolu ? 0.48 : 0.28);
+      if ((i === 4 || i === 12) && t > 5) s.alkis(t, dolu ? 0.3 : 0.14);
+      if (i === 0 || i === 6 || i === 10) s.bas(t, kok, 0.23, 0.3);
+      if (i === 0) s.akor(t, a, 0.055, 1.4);
+      if (nota && dolu) s.marimba(t, nota + 12, 0.1, 0.3);
+      if (nota && !dolu && o % 2 === 1) s.epiyano(t, nota, 0.08, 0.6);
+    } else {
+      // vals: on altılık ızgarada 0 - 6 - 11 vurguları
+      if (i === 0) { s.bas(t, kok, 0.26, 0.6); s.kick(t, dolu ? 0.32 : 0.18); }
+      if (i === 6 || i === 11) a.forEach((m, j) => s.tel(t + j * 0.012, m, 0.07, 0.6, -0.3 + j * 0.2));
+      if (dolu && i === 6) s.alkis(t, 0.14);
+      if (nota) s.epiyano(t, nota, dolu ? 0.115 : 0.08, 1.0, 0.2);
+      if (dolu && i % 4 === 2) s.marimba(t, a[(i >> 1) % 4] + 24, 0.06, -0.35);
+    }
+  });
+  // güven etiketleri belirirken sıcak iki notalık işaret
+  [[0.15, 79], [0.35, 86]].forEach(([g, n]) => s.marimba(meta.hap + g, n + ton, 0.13));
+  for (const [t, olay] of meta.sesler) {
+    if (olay === "basari") s.basari(t, 72 + ton);
+    else if (typeof s[olay] === "function") s[olay](t);
+    else throw new Error(`${id}: bilinmeyen ses olayı "${olay}"`);
+  }
+  const V = meta.vitrin;
+  s.basari(V + 0.1, 72 + ton);
+  for (let i = 0; i < 8; i++) s.marimba(V + 0.65 + i * 0.16, [72, 76, 79, 84][(i + tohum) % 4] + ton, 0.09, i % 2 ? 0.4 : -0.4);
+  s.basari(V + 2.65, 77 + ton);
+  s.tik(V + 4.3);
+  return s.bitir();
+}

@@ -1,4 +1,6 @@
 // Sıcak ve hareketli müzik: tel çekme (akustik), elektrikli piyano, marimba, yuvarlak bas, davul. Cızırtı/yazı sesi yok. Telifsiz (burada üretilir).
+import { cal } from "./muzik.mjs";
+
 const SR = 48000;
 const TAU = Math.PI * 2;
 const hz = (m) => 440 * 2 ** ((m - 69) / 12);
@@ -193,6 +195,9 @@ export const SESLER = {
     return s.bitir();
   },
 };
+
+/** Aracin muzigi: ilk dort sahnenin elle yazilmis parcasi ya da muzik.mjs. */
+export const seslendir = (id, meta) => (SESLER[id] ? SESLER[id](meta.sure) : cal(id, meta, stüdyo, izgara));
 
 export function wav([L, R]) {
   const out = Buffer.alloc(44 + L.length * 4);

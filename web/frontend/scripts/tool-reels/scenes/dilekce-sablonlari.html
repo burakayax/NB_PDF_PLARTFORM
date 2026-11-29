@@ -1,0 +1,63 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* BOŞLUKLARI DOLDUR: boş sayfada takılan abonelik iptali, üç kutu doldurulunca dilekçeye döner. */
+.kutu{position:absolute;left:130px;width:820px;height:150px;border-radius:26px;background:#fff;border:4px solid #fcd34d;color:#0b1220;padding:20px 36px;box-shadow:0 14px 30px rgba(120,53,15,.18)}.kutu small{display:block;font-size:28px;font-weight:700;color:#78716c}.kutu b{font-size:44px;white-space:nowrap}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const ALAN = [["Ad soyad", "Deniz Örnek"], ["Firma", "Örnek İnternet A.Ş."], ["Abone numarası", "000 123 456"]];
+const SABLON = ["Genel Dilekçe", "Bilgi Edinme Başvurusu", "İstifa Dilekçesi", "Ürün İade Talebi", "Abonelik İptal Talebi", "Kiracı Tahliye Bildirimi"];
+const METIN = `<div style="font-size:36px;font-weight:900;text-align:center">ÖRNEK İNTERNET A.Ş.'YE</div><div style="margin-top:40px;font-size:33px;font-weight:600;line-height:1.8">000 123 456 numaralı<br>aboneliğimin iptal edilmesini<br>talep ederim.</div><div style="margin-top:50px;text-align:right;font-size:33px;font-weight:800">Deniz Örnek<br><span style="color:#94a3b8">İmza</span></div>`;
+KIT.kur({
+  ad: "Dilekçe Şablonları",
+  renk: {"zemin":"#fffbeb","yazi":"#1c1917","vurgu":"#b45309","kotu":"#be123c","leke":"rgba(180,83,9,.13)","vzemin":"radial-gradient(circle at 50% 55%,#7c2d12,#2a0f05)","vyazi":"#ffffff","vvurgu":"#d97706"},
+  html: `
+  
+  ${SAH(0.3, 6.4, "alt", `<div class="kagit k" style="left:210px;top:630px;width:660px;height:780px;padding:56px"><div style="width:6px;height:60px;background:#0b1220"></div></div>`)}
+  ${SAH(6.5, 9.4, "sag", DERT("📄", "Boş sayfaya yaz", "İlk cümle bile gelmiyor."))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Nereden başlanır?</span></div>
+  ${SAH(9.5, 12.8, "sag", DERT("📑", "Hazır metin kopyala", "İçinde başkasının adı kalmış."))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Yanlışlıkla öyle gider</span></div>
+  ${SAH(12.9, 16.0, "sag", MESAJ("ÖRNEK MÜŞTERİ HATTI", "#fef3c7", "İptal için yazılı talebinizi iletmeniz gerekiyor."))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ Yine yazmak lazım</span></div>
+  <div id="is" class="k" style="inset:0">${`<div id="liste" class="k" style="inset:0">${SABLON.map((s, i) => `<div class="kutu" id="sb${i}" style="top:${640 + i * 130}px;height:108px;display:flex;align-items:center"><b>${s}</b></div>`).join("")}</div><div id="form" class="k" style="inset:0">${ALAN.map((a, i) => `<div class="kutu" style="top:${660 + i * 190}px"><small>${a[0]}</small><b id="al${i}"></b></div>`).join("")}<div class="k" id="cikti" style="left:0;right:0;top:1260px;display:flex;justify-content:center;gap:30px">${["PDF", "UDF"].map((c) => `<div style="border-radius:99px;background:#b45309;color:#fff;font-size:44px;font-weight:900;padding:26px 70px">${c}</div>`).join("")}</div></div>`}</div>
+  ${SAH(30.1, 99, "alt", `<div class="kagit k" style="left:170px;top:640px;width:740px;height:780px;padding:60px">${METIN}</div>`)}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ İmzalamaya hazır</span></div>`,
+  metin: [[0,3.2,"Aboneliği<br><em>iptal edeceksin.</em>"],[3.2,6.4,"Dilekçe lazım,<br><b>sayfa bomboş.</b>"],[6.4,9.4,"“Kafadan<br>yazsam?”"],[9.4,12.8,"“İnternetten<br>kopyalasam?”"],[12.8,16,"“Telefonla<br>halletsem?”"],[16,21,"Şablonunu<br><em>seç.</em>"],[21,26.6,"Boşlukları<br><em>doldur.</em>"],[26.6,30,"PDF ya da<br><em>UDF olarak al.</em>"],[30,35,"Dilekçen<br><em>karşında.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90,1540],["sag",1630],[300,1725]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"Boş sayfaya<br><em>bakıp kalma.</em>","rozet":"Bilgilerin cihazından çıkmaz.<br>Sadece sende kalır.","not":"Genel bilgilendirme amaçlıdır, hukuki danışmanlık değildir. İmzalamadan önce oku."},
+  vitrin: {"bicim":"zarf","ust":"Dilekçe sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Dilekçe yazacak birine gönder","araclar":["PDF İmzala","İmza İste","CV Oluştur","Word'den PDF'e","PDF'ten UDF'ye","Word'den UDF'ye","UDF Görüntüleyici","PDF Düzenle","PDF Birleştir","Form Doldur","E-başvuru Uyumluluk Kontrolü","Belge Tarayıcı"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.9, "tik"], [21.0, "gecis"], [22.0, "tik"], [23.5, "tik"], [25.0, "tik"], [26.9, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    const sec = t < 21.0;
+    u.$("liste").style.display = sec ? "block" : "none"; u.$("form").style.display = sec ? "none" : "block";
+    for (let i = 0; i < 6; i++) {
+      const el = u.$("sb" + i), s = i === 4 && t >= 19.9;
+      el.style.background = s ? "#fde68a" : "#fff";
+      el.style.opacity = t >= 19.9 && !s ? 1 - 0.65 * u.gec(t, 19.9, 20.4) : 1;
+      el.style.transform = `translateX(${(1 - u.yay(u.gec(t, 17.4 + i * 0.1, 18.4 + i * 0.1))) * -1100}px) scale(${s ? 1 + 0.06 * u.yay(u.gec(t, 19.9, 20.6)) : 1})`;
+    }
+    for (let i = 0; i < 3; i++) {
+      const a = 21.8 + i * 1.5, m = ALAN[i][1];
+      u.$("al" + i).textContent = m.slice(0, Math.round(m.length * u.gec(t, a, a + 1.1))) + (t >= a && t < a + 1.2 ? "|" : "");
+    }
+    u.$("cikti").style.transform = `scale(${u.yay(u.gec(t, 26.8, 27.7))})`; u.$("cikti").style.opacity = u.gec(t, 26.8, 27.0);
+  },
+});
+</script>

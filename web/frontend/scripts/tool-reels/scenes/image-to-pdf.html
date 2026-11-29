@@ -1,0 +1,78 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* FİŞ ZIMBASI: masaya saçılmış masraf fişleri sırayla dizilip tek dosyaya zımbalanır. */
+.masa{position:absolute;inset:0;background:repeating-linear-gradient(94deg,rgba(120,53,15,.07) 0 34px,transparent 34px 90px)}
+.fis{position:absolute;width:290px;height:440px;padding:30px 24px;background:#fffdf7;color:#292524;font-family:monospace;box-shadow:0 18px 36px rgba(69,26,3,.3);clip-path:polygon(0 0,100% 0,100% 96%,92% 100%,84% 96%,76% 100%,68% 96%,60% 100%,52% 96%,44% 100%,36% 96%,28% 100%,20% 96%,12% 100%,4% 96%,0 100%)}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const FIS = [["TAKSİ", "03.11", "240,00"], ["OTEL", "03.11", "2.150,00"], ["YEMEK", "04.11", "385,00"], ["OTOPARK", "04.11", "120,00"], ["YAKIT", "05.11", "1.480,00"]];
+const F = (i) => `<div style="font-size:34px;font-weight:900;text-align:center">${FIS[i][0]}</div><div style="font-size:24px;text-align:center;margin-top:8px">${FIS[i][1]}.2026</div>${[80, 64, 72, 50].map((w) => `<div style="height:10px;width:${w}%;background:#d6d3d1;margin-top:30px"></div>`).join("")}<div style="font-size:32px;font-weight:900;border-top:4px dashed #78716c;margin-top:44px;padding-top:18px;text-align:right">${FIS[i][2]} ₺</div>`;
+const DAGINIK = [[90, 630, -14], [430, 600, 9], [700, 760, 17], [180, 1010, 8], [520, 980, -11]];
+KIT.kur({
+  ad: "Görselden PDF'e",
+  renk: { zemin: "#f3e2c7", yazi: "#27140a", vurgu: "#9a3412", leke: "rgba(154,52,18,.14)", vzemin: "linear-gradient(#3f2314,#1c0f08)", vyazi: "#fdf4e7", vvurgu: "#fb923c" },
+  html: `<div class="masa"></div>
+  <div class="k" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">${DAGINIK.map((d, i) => `<div class="fis" style="left:${d[0]}px;top:${d[1]}px;rotate:${d[2]}deg">${F(i)}</div>`).join("")}</div>
+  <div class="kart k" data-gir="3.3" data-cik="9.3" data-fx="sag" style="left:120px;top:630px;width:840px;height:720px;padding:46px"><div style="font-size:30px;color:#64748b;font-weight:700">Kime: Muhasebe</div><div style="font-size:42px;font-weight:900;margin-top:14px">Masraf fişleri</div>${[1, 2, 3, 4, 5].map((n) => `<div class="ek" style="margin-top:22px;background:#f1f5f9;border-radius:18px;padding:20px 28px;font-size:34px;font-weight:700">🖼️ IMG_48${n}7.jpg</div>`).join("")}</div>
+  <div class="damga" data-gir="6.9" data-cik="9.3" data-fx="pat" style="top:1430px"><span>✕ “Tek dosya yollar mısın?”</span></div>
+  <div class="kagit k" data-gir="9.4" data-cik="12.8" data-fx="sag" style="left:220px;top:620px;width:640px;height:830px;padding:40px"><div style="font-size:30px;font-weight:900">belge1 · metin programı</div><div class="k yapis" style="left:40px;top:120px;scale:.8;rotate:8deg" data-i="0"><div class="fis" style="position:relative">${F(0)}</div></div><div class="k yapis" style="left:300px;top:260px;scale:.9;rotate:-17deg" data-i="1"><div class="fis" style="position:relative">${F(1)}</div></div><div class="k yapis" style="left:150px;top:420px;scale:.7" data-i="2"><div class="fis" style="position:relative">${F(2)}</div></div></div>
+  <div class="damga" data-gir="11.2" data-cik="12.8" data-fx="pat" style="top:1500px"><span>✕ Resimler birbirine girdi</span></div>
+  <div class="k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px"><div class="fis" style="left:395px;top:700px;scale:1.5;rotate:-4deg;filter:blur(3px)">${F(1)}</div></div>
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1430px"><span>✕ Tek tek yollamakla bitmez</span></div>
+
+  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    ${FIS.map((_, i) => `<div class="fis k diz">${F(i)}</div>`).join("")}
+    <div class="k" id="zimba" style="left:290px;width:130px;height:34px;border-radius:8px;background:linear-gradient(#e5e7eb,#6b7280);box-shadow:0 6px 12px rgba(0,0,0,.4);rotate:-38deg"></div>
+    <div class="k" id="adi" style="left:170px;top:1380px;width:740px;white-space:nowrap;text-align:center;font-size:38px;font-weight:900;background:#dc2626;color:#fff;border-radius:22px;padding:24px 0">📄 Masraf_Kasim.pdf · 5 sayfa</div>
+  </div>
+
+  <div class="kart k" data-gir="30.1" data-fx="alt" style="left:120px;top:660px;width:840px;height:600px;padding:46px"><div style="font-size:30px;color:#64748b;font-weight:700">Kime: Muhasebe</div><div style="font-size:42px;font-weight:900;margin-top:14px">Masraf fişleri</div><div class="dosya" style="position:relative;margin-top:50px;box-shadow:none;border:4px solid #e2e8f0"><i style="--r:#dc2626">PDF</i><div><b>Masraf_Kasim.pdf</b><small>5 sayfa · sırayla</small></div></div><div id="yanit" style="margin-top:60px;background:#dcfce7;border-radius:24px;padding:32px;font-size:38px;font-weight:800;color:#14532d">“Süper, işleme aldım.”</div></div>
+  <div class="damga iyi" data-gir="32.0" data-fx="pat" style="top:1360px"><span>✓ Tek dosyada gitti</span></div>`,
+  metin: [
+    [0, 3.2, "İş seyahati<br><em>bitti.</em>"],
+    [3.2, 6.5, "Fişleri çekip<br>tek tek ekledin."],
+    [6.5, 9.3, "Muhasebe<br><b>geri çevirdi.</b>"],
+    [9.3, 12.8, "“Bir belgeye<br>yapıştırsam?”"],
+    [12.8, 16.0, "“Sırayla<br>mesaj atsam?”"],
+    [16.0, 18.7, "Fotoğraflardan<br><em>tek PDF yap.</em>"],
+    [18.7, 21.6, "Fotoğrafları<br><em>sıraya diz.</em>"],
+    [21.6, 26.8, "Her fotoğraf<br><em>bir sayfa olur.</em>"],
+    [26.8, 30.0, "Beş fotoğraf,<br><em>tek dosya.</em>"],
+    [30.0, 35, "Aynı fişler.<br><em>Bu kez kabul.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 30.0, liste: ["Sendeki fotoğraflar kalır", "Sıralama sende", "Tek PDF olur"] },
+  sonBas: 33.4,
+  sonBitis: 37.6,
+  son: { baslik: "Fiş yığını değil,<br><em>tek dosya gönder.</em>", rozet: "Sendeki fotoğraflar olduğu gibi kalır.", not: "", kilit: false },
+  vitrin: { bicim: "klasor", ust: "Dosya yapmak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "★ Kaydet, ay sonunda lazım olur", araclar: ["PDF Birleştir", "Belge Tarayıcı", "PDF Sıkıştır", "Görsel Sıkıştır", "Görsel Boyutlandır", "Sayfa Sırala", "PDF'ten Görsele", "Sayfa Numarası", "PDF Döndür", "PDF Kesit Al"] },
+  sesler: [[3.8, "tik"], [4.3, "tik"], [4.8, "tik"], [6.9, "olumsuz"], [11.2, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [21.4, "tik"], [22.2, "tik"], [23.0, "tik"], [23.8, "tik"], [24.6, "tik"], [26.6, "kilit"], [32.0, "basari"]],
+  kontrol: [1.8, 7.8, 11.9, 15.1, 20.4, 23.4, 28.4, 32.8, 34.8],
+  ciz(t, u) {
+    document.querySelectorAll(".ek").forEach((el, i) => { el.style.opacity = u.gec(t, 3.7 + i * 0.4, 4.0 + i * 0.4); });
+    document.querySelectorAll(".yapis").forEach((el, i) => { const p = u.yay(u.gec(t, 9.7 + i * 0.4, 10.5 + i * 0.4)); el.style.transform = `translate(${(1 - p) * 500}px, ${u.sars(t, 11.2, 20) * (i - 1)}px)`; el.style.opacity = p > 0 ? 1 : 0; });
+    const topla = u.yum2(u.gec(t, 25.5, 26.6));
+    document.querySelectorAll(".diz").forEach((el, i) => {
+      const a = 21.0 + i * 0.8;
+      const p = u.yay(u.gec(t, a, a + 0.9));
+      const d = DAGINIK[i];
+      const sx = 90 + (i % 3) * 305, sy = 625 + Math.floor(i / 3) * 400;
+      const x = u.ara(u.ara(d[0], sx, p), 395 + i * 8, topla), y = u.ara(u.ara(d[1], sy, p), 780 + i * 10, topla);
+      el.style.left = x + "px"; el.style.top = y + "px";
+      el.style.transform = `rotate(${d[2] * (1 - Math.min(1, p))}deg) scale(${u.ara(0.84, 1.15, topla)})`;
+      el.style.zIndex = String(topla > 0 ? 10 - i : t >= a ? 6 + i : i);
+    });
+    const vur = u.yay(u.gec(t, 26.55, 27.2));
+    u.$("zimba").style.top = "720px";
+    u.$("zimba").style.left = "350px";
+    u.$("zimba").style.zIndex = "30";
+    u.$("zimba").style.transform = `scale(${t >= 26.55 ? 3 - 2 * vur : 0})`;
+    u.$("adi").style.transform = `scale(${u.yay(u.gec(t, 27.0, 27.9))})`;
+    u.$("yanit").style.transform = `scale(${u.yay(u.gec(t, 31.0, 31.8))})`;
+  },
+});
+</script>

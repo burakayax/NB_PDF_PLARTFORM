@@ -1,0 +1,71 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* HARF DÖKÜMÜ: sayfadaki yazı satır satır sökülüp temiz bir not defterine akar. */
+.sf{font-size:29px;line-height:1.65;color:#292524}
+.akan{position:absolute;white-space:nowrap;font-size:31px;font-weight:700;color:#1c1917}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAT = ["Kentlerde yeşil alanlar yalnızca", "görsel bir değer taşımaz. Aynı", "zamanda yaz aylarında sıcaklığı", "dengeler, yağmur suyunu tutar ve", "insanların bir araya geleceği", "ortak mekânlar oluşturur."];
+const MAKALE = `<div style="font-size:24px;font-weight:900;color:#a16207">ARAŞTIRMA RAPORU · s. 14</div><div style="font-size:42px;font-weight:900;margin:10px 0 24px">Kent ve Yeşil Alan</div>${SAT.map((s) => `<div class="sf">${s}</div>`).join("")}<div style="height:200px;margin-top:30px;border-radius:14px;background:repeating-linear-gradient(45deg,#fef3c7,#fef3c7 20px,#fde68a 20px,#fde68a 40px)"></div>`;
+const NOT = (id, ic) => `<div class="kart k" style="left:150px;top:640px;width:780px;height:760px;padding:52px;background:#fffdf5"><div style="font-size:32px;font-weight:900;color:#a16207">Ödev notlarım</div><div id="${id}" style="margin-top:30px">${ic}</div></div>`;
+KIT.kur({
+  ad: "PDF'ten Metne",
+  renk: { zemin: "#fef6e4", vurgu: "#a16207", leke: "rgba(202,138,4,.18)", vzemin: "linear-gradient(#292524,#0c0a09)", vyazi: "#fefce8", vvurgu: "#eab308" },
+  html: `
+  <div class="kagit k" id="kaynak" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:180px;top:620px;width:720px;height:860px;padding:56px">${MAKALE}</div>
+  <div class="k" data-gir="3.3" data-cik="9.3" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px">${NOT("bozuk", ["Kentlerde ye şil", "alanlar yal-", "nızca            görsel", "bir de□er taşı", "maz. Aynı zam", "anda   yaz ay-"].map((s) => `<div class="sf" style="font-family:monospace;font-size:34px">${s}</div>`).join(""))}</div>
+  <div class="damga" data-gir="6.9" data-cik="9.3" data-fx="pat" style="top:1340px"><span>✕ Kopyala-yapıştır darmadağın</span></div>
+  <div class="k" data-gir="9.4" data-cik="12.8" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px">${NOT("elle", `<div class="sf" id="yaz" style="font-size:36px"></div>`)}</div>
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1340px"><span>✕ 14 sayfa elle yazılır mı?</span></div>
+  <div class="kagit k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:250px;top:630px;width:580px;height:760px;padding:46px;rotate:5deg;filter:blur(2.2px)">${MAKALE}</div>
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1340px"><span>✕ Fotoğraftaki yazı yapışmaz</span></div>
+
+  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="kagit k" style="left:70px;top:620px;width:560px;height:470px;padding:40px;rotate:-3deg;zoom:1"><div style="font-size:30px;font-weight:900">Kent_ve_Yesil_Alan.pdf</div>${Array.from({ length: 8 }, (_, i) => `<div class="satir kay" style="width:${60 + ((i * 31) % 38)}%"></div>`).join("")}</div>
+    <div class="kart k" style="left:180px;top:1000px;width:820px;height:470px;background:#fffdf5;padding:40px 48px"><div style="font-size:28px;font-weight:900;color:#a16207">📄 Kent_ve_Yesil_Alan.txt</div></div>
+    ${SAT.map((s) => `<div class="akan k">${s}</div>`).join("")}
+  </div>
+
+  <div class="k" data-gir="30.1" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">${NOT("alinti", `<div class="sf" style="font-size:33px;background:#fef08a;border-radius:14px;padding:22px 26px">“${SAT.join(" ")}”</div><div class="sf" style="margin-top:26px;color:#78716c">Kaynak: Araştırma raporu, s. 14</div>`)}</div>
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1340px"><span>✓ Alıntı yerine oturdu</span></div>`,
+  metin: [
+    [0, 3.2, "Ödevde bir<br><em>alıntı lazım.</em>"],
+    [3.2, 6.5, "Seç, kopyala,<br>yapıştır…"],
+    [6.5, 9.3, "<b>Bu ne hâl?</b>"],
+    [9.3, 12.8, "“Bakıp bakıp<br>yazsam?”"],
+    [12.8, 16.0, "“Fotoğrafını<br>koysam?”"],
+    [16.0, 18.7, "Sana sayfa değil,<br><em>yazısı lazım.</em>"],
+    [18.7, 21.6, "Yazıyı PDF'ten<br><em>ayır.</em>"],
+    [21.6, 26.8, "Ayırmak için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [26.8, 30.0, "Düz metin.<br><em>Kopyalamaya hazır.</em>"],
+    [30.0, 35, "Yazmakla değil,<br><em>düşünmekle uğraş.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 30.0, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "Düz metin olarak iner"] },
+  sonBas: 33.2,
+  sonBitis: 37.4,
+  son: { baslik: "Yazıyı al,<br><em>sayfa kalsın.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Tablo ve görseller gelmez; yalnızca yazı gelir." },
+  vitrin: { bicim: "yildiz", ust: "Metin almak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "★ Kaydet, ödev gecesi lazım olur", araclar: ["PDF'ten Word'e", "Taranmış PDF'ten Metne (OCR)", "PDF Özetle", "PDF ile Sohbet", "PDF Çeviri", "Soru / Test Oluştur", "Sesli Okuma", "PDF Yorumla", "PDF Kesit Al", "PDF'ten Markdown'a"] },
+  sesler: [[3.4, "tik"], [6.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [21.4, "tik"], [26.2, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.6, 11.9, 15.1, 20.6, 23.6, 28.4, 32.6, 34.6],
+  ciz(t, u) {
+    const s = "Kentlerde yeşil alanlar yalnızca görsel bir değer taş";
+    u.$("yaz").textContent = s.slice(0, Math.floor(u.gec(t, 9.8, 12.6) * 30)) + "|";
+    document.querySelectorAll("#bozuk .sf").forEach((el, i) => { el.style.transform = `translateX(${(u.tohum(i) - 0.3) * 120 * u.yay(u.gec(t, 4.6 + i * 0.12, 5.6 + i * 0.12))}px)`; });
+    document.querySelectorAll(".akan").forEach((el, i) => {
+      const a = 21.0 + i * 0.75;
+      const p = u.yum2(u.gec(t, a, a + 1.1));
+      el.style.opacity = t >= a ? 1 : 0;
+      el.style.left = u.ara(120 + i * 6, 232, p) + Math.sin(Math.PI * p) * 200 + "px";
+      el.style.top = u.ara(740 + i * 46, 1100 + i * 54, p) + "px";
+      el.style.transform = `rotate(${(1 - p) * -3}deg) scale(${u.ara(0.7, 1, p)})`;
+      el.style.background = p > 0 && p < 1 ? "#fde68a" : "transparent";
+    });
+    document.querySelectorAll(".kay").forEach((el, i) => { el.style.opacity = t > 21.0 + i * 0.55 ? 0.25 : 1; });
+  },
+});
+</script>

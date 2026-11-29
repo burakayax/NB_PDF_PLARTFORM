@@ -1,0 +1,69 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* KIRMIZI KALEM: tez taslağına geri bildirim, anlatmak yerine sayfanın üstünde gösterilir. */
+.met{font-size:32px;line-height:2.05;font-weight:600;color:#334155}
+.met span{position:relative;display:inline-block}
+.fos{position:absolute;left:-6px;top:10px;bottom:10px;background:rgba(250,204,21,.55);width:0;border-radius:6px}
+.arac{position:absolute;top:1480px;border-radius:99px;background:#fff;color:#0b1220;font-size:36px;font-weight:900;padding:22px 38px;box-shadow:0 16px 36px rgba(0,0,0,.35)}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAYFA = (ek) => `<div style="font-size:42px;font-weight:900">2. BÖLÜM · YÖNTEM</div><div class="met" style="margin-top:28px">Araştırmada anket yöntemi<br><span><i class="fos" ${ek ? 'style="width:calc(100% + 12px)"' : 'id="fos"'}></i><b style="position:relative">kullanılmış, katılımcı sayısı</b></span><br>belirtilmemiştir. Veriler üç<br>ay boyunca toplanmıştır.<br>Sonuçlar &nbsp;&nbsp;tablo halinde<br>aşağıda sunulmaktadır.</div>`;
+const NOTLAR = (id) => `<svg ${id ? 'id="ciz"' : ""} width="900" height="900" viewBox="0 0 900 900" style="position:absolute;left:0;top:0;pointer-events:none"><path class="yol" transform="translate(318 436) scale(.55 .82) translate(-412 -428)" d="M370 392 C180 372 150 466 330 474 C520 484 720 440 640 398 C580 372 440 372 350 396" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round"/></svg>`;
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+KIT.kur({
+  ad: "PDF Yorumla",
+  renk: { zemin: "#3b0764", yazi: "#ffffff", vurgu: "#f5d0fe", kotu: "#fb7185", leke: "rgba(232,121,249,.18)", vzemin: "radial-gradient(circle at 50% 55%,#6b21a8,#2a0447)", vyazi: "#ffffff", vvurgu: "#c026d3" },
+  html: `
+  ${SAH(0.3, 6.4, "alt", `<div class="kagit k" style="left:150px;top:640px;width:780px;height:780px;padding:60px">${SAYFA()}</div><div class="k" style="left:0;right:0;top:1470px;text-align:center;font-size:38px;font-weight:800;color:#f5d0fe">Tez_Taslagi_Bolum2.pdf</div>`)}
+  ${SAH(6.5, 9.4, "sag", `<div class="kart k" style="left:100px;top:700px;width:880px;height:600px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">ÖRNEK MESAJ</div>${["2. sayfa, üstten üçüncü satır…", "yani “anket” diyen yerin altı", "hayır, onun sağındaki cümle", "bir de tablo olan yer var ya"].map((m) => `<div style="margin-top:22px;border-radius:26px;background:#f3e8ff;padding:24px 32px;font-size:37px;font-weight:700">${m}</div>`).join("")}</div>`)}
+  <div class="damga" data-gir="8.0" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Neresi olduğu anlaşılmıyor</span></div>
+  ${SAH(9.5, 12.8, "sag", `<div class="kagit k" style="left:240px;top:700px;width:600px;height:640px;padding:44px;rotate:6deg;filter:blur(2px) brightness(.9)"><div class="met" style="font-size:24px">${SAYFA(1)}</div></div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1440px"><span>✕ Her sayfaya ayrı fotoğraf</span></div>
+  ${SAH(12.9, 16.0, "sag", `<div class="kagit k" style="left:240px;top:720px;width:600px;height:520px;padding:50px;text-align:center"><div style="font-size:120px">🖨️</div><div style="margin-top:20px;font-size:44px;font-weight:900">Yazdır, çiz, geri tara</div><div style="margin-top:18px;font-size:34px;color:#64748b">Elli sayfa için mi?</div></div>`)}
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1360px"><span>✕ Kâğıt, zaman, emek</span></div>
+
+  ${SAH(16.1, 29.8, "alt", `<div class="kagit k" style="left:90px;top:620px;width:900px;height:820px;padding:60px">${SAYFA()}</div><div class="k" style="left:90px;top:620px">${NOTLAR(1)}</div><div class="k" id="not" style="left:500px;top:1260px;width:440px;border-radius:12px;background:#fef08a;color:#0b1220;font-size:36px;font-weight:900;padding:26px;box-shadow:0 18px 34px rgba(0,0,0,.28);rotate:-2deg">Kaç kişi? Ekle ✍️</div><div class="arac" id="a0" style="left:130px">🖍 Fosforlu</div><div class="arac" id="a1" style="left:440px">✏️ Kalem</div><div class="arac" id="a2" style="left:710px">🔤 Metin</div>`)}
+
+  ${SAH(30.1, 99, "alt", `<div class="dosya k" style="left:150px;top:760px;width:780px"><i>PDF</i><div><b>Tez_Bolum2_notlarimla.pdf</b><small>işaretler sayfanın üstünde</small></div></div><div class="kart k" style="left:150px;top:1010px;width:780px;height:250px;padding:44px"><div style="border-radius:30px;background:#dcfce7;padding:36px;font-size:44px;font-weight:800">Şimdi net anladım hocam 🙏</div></div>`)}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1400px"><span>✓ Tarif etmek bitti</span></div>`,
+  metin: [
+    [0, 3.2, "Arkadaşın<br><em>fikrini</em> sordu."],
+    [3.2, 6.4, "Notların<br><b>çok.</b>"],
+    [6.4, 9.4, "“Mesajla<br>anlatsam?”"],
+    [9.4, 12.8, "“Ekranın fotoğrafını<br>çeksem?”"],
+    [12.8, 16.0, "“Yazdırıp<br>üstüne çizsem?”"],
+    [16.0, 18.7, "Notunu<br><em>sayfanın üstüne yaz.</em>"],
+    [18.7, 22.2, "Önemli yeri<br><em>boya.</em>"],
+    [22.2, 26.4, "Gerekirse<br><em>daire içine al.</em>"],
+    [26.4, 30.0, "Yanına da<br><em>kısa not.</em>"],
+    [30.0, 35, "Gösterdiğin yer<br><em>belli.</em>"],
+  ],
+  cozum: 17.2,
+  haplar: { bas: 22.6, bit: 30.0, liste: ["Cihazından çıkmaz", "Taşır, boyutlandırır, silersin", "Sadece sende kalır"], yer: [[100, 1590], [360, 1690], [90, 1775]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: { baslik: "Tarif etme,<br><em>üstünde göster.</em>", rozet: "Taslağın cihazından çıkmaz.<br>Sadece sende kalır." },
+  vitrin: { bicim: "isaret", ust: "Yorumlamak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Taslak yazan arkadaşına gönder", araclar: ["PDF İmzala", "PDF Kesit Al", "Form Doldur", "PDF Düzenle", "PDF Karşılaştır", "PDF Özetle", "Sesli Okuma", "Sayfa Sil", "PDF Sıkıştır", "Filigran Ekle", "PDF Birleştir", "PDF Böl"] },
+  sesler: [[3.4, "tik"], [8.0, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.2, "tik"], [22.7, "tik"], [26.6, "tik"], [28.0, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 8.4, 11.9, 15.1, 20.6, 24.0, 28.4, 32.8, 34.8],
+  ciz(t, u) {
+    const f = u.$("fos"); // son ekranda sabit sayfa yok; yalnız çalışma sahnesindekiler boyanır
+    document.querySelectorAll("#fos").forEach((e) => (e.style.width = `calc(${100 * u.yum2(u.gec(t, 19.2, 21.4))}% + ${12 * u.gec(t, 19.2, 21.4)}px)`));
+    const yol = document.querySelector("#ciz .yol"), boy = yol.getTotalLength();
+    yol.style.strokeDasharray = boy; yol.style.strokeDashoffset = boy * (1 - u.gec(t, 22.7, 25.2));
+    yol.style.opacity = u.gec(t, 22.7, 22.8);
+    const p = u.yay(u.gec(t, 26.6, 27.6));
+    u.$("not").style.transform = `scale(${p})`; u.$("not").style.opacity = u.gec(t, 26.6, 26.8);
+    [[19.0, 22.2], [22.4, 26.2], [26.4, 29.8]].forEach(([a, b], i) => {
+      const el = u.$("a" + i), secili = t >= a && t < b;
+      el.style.background = secili ? "#c026d3" : "#fff";
+      el.style.color = secili ? "#fff" : "#0b1220";
+      el.style.transform = `translateY(${(1 - u.yay(u.gec(t, 17.8 + i * 0.15, 18.7 + i * 0.15))) * 500 - (secili ? 14 : 0)}px) scale(${secili ? 1.08 : 1})`;
+    });
+  },
+});
+</script>

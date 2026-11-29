@@ -1,0 +1,79 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* GECE MASASI: boş sayfada yanıp sönen imleç; sonra yazdıkça şekillenen CV. */
+.cvb{font-size:25px;font-weight:900;letter-spacing:2px;color:var(--cv,#4f46e5);margin-top:34px;border-bottom:3px solid var(--cv,#4f46e5);padding-bottom:8px}
+.cvs{font-size:28px;line-height:1.45;margin-top:14px;color:#334155;min-height:41px;white-space:nowrap}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const BOS = (id, gir, cik, ic) => `<div class="kagit k" id="${id}" data-gir="${gir}" data-cik="${cik}" data-fx="alt" style="left:190px;top:620px;width:700px;height:900px;padding:64px">${ic}</div>`;
+KIT.kur({
+  ad: "CV Oluştur",
+  renk: { zemin: "#141033", yazi: "#ffffff", vurgu: "#a5b4fc", kotu: "#fb7185", leke: "rgba(129,140,248,.24)", vzemin: "linear-gradient(160deg,#1e1b4b,#312e81)", vyazi: "#ffffff", vvurgu: "#6366f1" },
+  html: `
+  <div class="k" data-gir="0.2" data-cik="9.2" data-fx="pat" style="left:700px;top:520px;border-radius:99px;background:#fbbf24;color:#422006;font-size:36px;font-weight:900;padding:16px 36px;z-index:9">00:47</div>
+  ${BOS("bos", 0.3, 9.2, `<div style="font-size:48px;font-weight:800" id="yazilan"></div>`)}
+  <div class="damga" data-gir="6.8" data-cik="9.2" data-fx="pat" style="top:1320px"><span>✕ Bir saattir tek satır yok</span></div>
+
+  ${BOS("ornek", 9.3, 12.8, `<div style="font-size:40px;font-weight:800">İnternetten bulunan örnek</div><div id="kayik">${[88, 64, 92, 40, 76, 83, 55, 90].map((w) => `<div class="satir" style="width:${w}%;height:24px;margin-top:38px"></div>`).join("")}</div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1360px"><span>✕ Bir satır sildin, hepsi kaydı</span></div>
+
+  ${BOS("hizala", 12.9, 16.2, `<div style="font-size:40px;font-weight:800">Boşlukla hizalama denemesi</div><div style="font-size:34px;line-height:2.1;margin-top:34px;white-space:pre;font-family:monospace">2023 – 2026    Satış Uzmanı\n2021 – 2023        Kasiyer\n  2019 – 2021  Stajyer\n\n   Eğitim:\n        İşletme</div>`)}
+  <div class="damga" data-gir="14.4" data-cik="16.2" data-fx="pat" style="top:1360px"><span>✕ Yine yamuk</span></div>
+
+  <div class="k" data-gir="19.0" data-cik="31.2" data-fx="alt" style="left:0;top:0;width:1080px">
+    <div id="cvKagit" class="kagit" style="left:150px;top:610px;width:780px;height:940px;overflow:hidden;--cv:#4f46e5">
+      <div id="cvUst" style="background:var(--cv);color:#fff;padding:46px 56px"><div style="font-size:60px;font-weight:900;min-height:76px" id="f0"></div><div style="font-size:32px;min-height:46px;opacity:.9" id="f1"></div></div>
+      <div style="padding:6px 56px"><div class="cvb">DENEYİM</div><div class="cvs" id="f2"></div><div class="cvs" id="f3"></div><div class="cvb">EĞİTİM</div><div class="cvs" id="f4"></div><div class="cvb">YETENEKLER</div><div class="cvs" id="f5"></div></div>
+    </div>
+    <div class="k" style="left:250px;top:1575px;width:580px;display:flex;gap:30px;justify-content:center" id="renkler">${["#4f46e5", "#0f766e", "#be123c", "#334155"].map((r) => `<span style="width:76px;height:76px;border-radius:50%;background:${r};border:6px solid #fff"></span>`).join("")}</div>
+  </div>
+
+  <div class="kart k" data-gir="31.3" data-fx="sag" style="left:90px;top:700px;width:900px;height:520px;padding:56px">
+    <div style="font-size:30px;font-weight:700;color:#64748b">SABAH · 08:15</div><div style="font-size:50px;font-weight:800;margin-top:18px">Başvuruna CV ekle</div>
+    <div style="margin-top:44px;border:4px solid #34d399;border-radius:26px;padding:36px;font-size:36px;font-weight:800">📄 Deniz Korkmaz - CV.pdf</div>
+  </div>
+  <div class="damga iyi" data-gir="32.7" data-fx="pat" style="top:1180px"><span>✓ CV'n gönderildi</span></div>`,
+  metin: [
+    [0, 3.1, "Yarın son<br><em>başvuru günü.</em>"],
+    [3.1, 6.4, "CV'ye<br>başlıyorsun…"],
+    [6.4, 9.2, "Boş sayfa<br><b>sana bakıyor.</b>"],
+    [9.2, 12.8, "“Hazır bir örneği<br>değiştirsem?”"],
+    [12.8, 16.2, "“Boşlukla<br>hizalasam?”"],
+    [16.2, 19.0, "Sen tasarımla değil,<br><em>kendini anlat.</em>"],
+    [19.0, 25.0, "Bilgini yaz,<br><em>CV'n oluşsun.</em>"],
+    [25.0, 31.2, "Görünümü<br><em>sen seç.</em>"],
+    [31.2, 36, "Sabaha<br><em>hazır.</em>"],
+  ],
+  cozum: 19.0,
+  haplar: { bas: 22.4, liste: ["Hazır şablonlar", "Yazdıkça görünür", "PDF olarak iner"] },
+  sonBas: 34.2,
+  sonBitis: 38.4,
+  son: { baslik: "Boş sayfaya<br><em>bakma.</em>", rozet: "Şablonu seç, bilgini yaz,<br>PDF olarak indir.", kilit: false },
+  vitrin: { bicim: "kartlar", ust: "CV sadece başlangıç.", alt: "tek sitede, tarayıcında.", cta: "↗ İş arayan arkadaşına gönder", araclar: ["Fotoğraf Stüdyosu", "Görsel Sıkıştır", "Görsel Boyutlandır", "PDF Birleştir", "Word'den PDF'e", "PDF Sıkıştır", "PDF İmzala", "Belge Tarayıcı", "Form Doldur", "PDF Düzenle"] },
+  sesler: [[3.2, "tik"], [6.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [19.0, "gecis"], [19.9, "tik"], [21.0, "tik"], [22.4, "tik"], [25.6, "tik"], [26.9, "tik"], [28.2, "tik"], [32.7, "basari"]],
+  kontrol: [1.8, 7.6, 11.8, 15.2, 21.4, 24.4, 27.6, 33.2, 35.8],
+  ciz(t, u) {
+    const imlec = Math.floor(t * 2.4) % 2 === 0 ? "|" : " ";
+    const dene = ["Ben…", "Merhaba, ben", ""];
+    let metin = "";
+    if (t >= 3.4 && t < 6.4) { const k = Math.floor((t - 3.4) / 1.0); const x = (t - 3.4) % 1.0; const s = dene[Math.min(k, 1)]; metin = s.slice(0, Math.round(s.length * (x < 0.55 ? x / 0.55 : Math.max(0, 1 - (x - 0.7) / 0.3)))); }
+    u.$("yazilan").textContent = metin + imlec;
+    document.querySelectorAll("#kayik .satir").forEach((el, i) => {
+      const p = u.yay(u.gec(t, 10.6 + i * 0.05, 11.6 + i * 0.05));
+      el.style.transform = i > 1 ? `translate(${p * (i % 2 ? 90 : -70)}px, ${p * (i - 1) * 9}px) rotate(${p * (i % 3 - 1) * 5}deg)` : "none";
+    });
+    const ALAN = ["Deniz Korkmaz", "Satış ve Müşteri İlişkileri", "Satış Uzmanı · 2023 – 2026", "Kasiyer · 2021 – 2023", "İşletme Lisansı · 2021", "İkna · Excel · İngilizce"];
+    const BASLA = [19.9, 21.0, 22.0, 22.9, 23.7, 24.4];
+    ALAN.forEach((s, i) => { const p = u.gec(t, BASLA[i], BASLA[i] + 0.75); u.$("f" + i).textContent = s.slice(0, Math.round(s.length * p)) + (p > 0 && p < 1 ? "|" : ""); });
+    const renk = ["#4f46e5", "#0f766e", "#be123c", "#334155"];
+    const sec = t < 25.6 ? 0 : t < 26.9 ? 1 : t < 28.2 ? 2 : 0;
+    u.$("cvKagit").style.setProperty("--cv", renk[sec]);
+    [...u.$("renkler").children].forEach((el, i) => { el.style.opacity = t >= 25.0 ? 1 : 0; el.style.transform = `scale(${(i === sec ? 1.28 : 1) * u.yay(u.gec(t, 25.0 + i * 0.1, 25.7 + i * 0.1))})`; });
+    u.$("cvKagit").style.transform = `rotate(${Math.sin(t * 1.3) * 0.8}deg) scale(${1 + 0.035 * [25.6, 26.9, 28.2].reduce((m, a) => m + Math.sin(Math.PI * u.gec(t, a, a + 0.45)), 0)})`;
+  },
+});
+</script>

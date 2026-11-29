@@ -10,8 +10,9 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { composeScene } from "../scenes/compose.mjs";
 import { OUTRO_SECONDS } from "../scenes/index.mjs";
-import { SESLER, wav } from "../scenes/sounds.mjs";
+import { seslendir, wav } from "../scenes/sounds.mjs";
 
 const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
@@ -33,10 +34,6 @@ function fontCss() {
   return face("PJS", "plus-jakarta-sans") + face("INT", "inter") + face("DMS", "dm-sans");
 }
 
-function sceneHtml(id) {
-  const emblem = "data:image/png;base64," + readFileSync(resolve(scenesDir, "emblem.png")).toString("base64");
-  return readFileSync(resolve(scenesDir, `${id}.html`), "utf8").replace("/*FONTLAR*/", fontCss()).replaceAll("__EMBLEM__", emblem);
-}
 
 function ffmpeg(args) {
   const r = spawnSync(ffmpegPath(), ["-y", "-loglevel", "error", ...args], { stdio: "inherit" });
@@ -52,7 +49,7 @@ async function openScene(id, toolCount) {
   await page.addInitScript((n) => {
     window.ARAC_SAYISI = n;
   }, toolCount);
-  await page.setContent(sceneHtml(id));
+  await page.setContent(composeScene(id, fontCss()));
   // setContent yeni gezinme sayılmadığından değer sayfaya ayrıca da yazılır.
   await page.evaluate(async (n) => {
     window.ARAC_SAYISI = n;
@@ -130,7 +127,7 @@ export async function renderVideos({ id, workDir, toolCount, versions }) {
   }
 
   const audio = resolve(workDir, "ses.wav");
-  writeFileSync(audio, wav(SESLER[id](meta.sure)));
+  writeFileSync(audio, wav(seslendir(id, meta)));
   for (const [i, v] of versions.entries()) {
     const list = resolve(workDir, `liste-${i}.txt`);
     const quote = (p) => `file '${p.replaceAll("\\", "/").replaceAll("'", "'\\''")}'`;

@@ -14,13 +14,17 @@ node scripts/tool-reels/run.mjs --tool udf-to-pdf --out /tmp/video.mp4     # ü�
 
 ## Yeni araç videosu eklemek
 
-1. `scenes/<araç-kimliği>.html` yaz. Sözleşme: `window.META = { sure, kontrol: [10 an] }`, belirlenimci
-   `window.render(sn)`, `/*FONTLAR*/` ve `__EMBLEM__` yer tutucuları; son 5,5 saniye kapanış vitrini
-   (`window.ARAC_SAYISI` sayacı, `window.BAGLANTI` satırı).
-2. `scenes/sounds.mjs` içine aynı kimlikle müzik ekle.
-3. `scenes/index.mjs` (`SCENES`) ve `web/api/src/modules/social/tool-reel-scenes.ts` listelerine ekle.
-4. Katalogda metni (`tool-reel-catalog.ts`) ve kapağı (`cover-specs.mjs`) olmalı.
-5. Denetim karelerine gözle bak, videoyu üret.
+1. `scenes/<araç-kimliği>.html` yaz. Yeni sahneler ortak altyapıyı (`scenes/kit.js`, `KIT.kur({...})`) kullanır;
+   var olan sahnelerden biri örnek alınabilir ama hikâye, görsel dil ve kapanış biçimi YENİ olmalıdır.
+   Kit kullanmayan sahnenin sözleşmesi: `window.META = { sure, kontrol }`, belirlenimci `window.render(sn)`,
+   `/*FONTLAR*/` ve `__EMBLEM__` yer tutucuları; son 5,5 saniye kapanış vitrini.
+2. Müzik: `scenes/muzik.mjs` → `PARCALAR` içine kendine özgü bir satır (tempo, ton, akor yürüyüşü,
+   karakter, ezgi tohumu).
+3. `scenes/index.mjs` (`SCENES`, `processing` alanı o dosyanın başında anlatılır) ve
+   `web/api/src/modules/social/tool-reel-scenes.ts` listelerine ekle.
+4. Metinler: `tool-reel-catalog.ts`, `tool-reel-about.ts`, `tool-reel-youtube-titles.ts`; kapak: `cover-specs.mjs`
+   (üretici eski kapakları da yeniden çizebilir; yalnız yeni dosyaları commitle).
+5. Denetim karelerine gözle bak (üst üste binme, taşan yazı), `reelScenes.test.ts` çalıştır, videoyu üret.
 
 Sahnesi olmayan araç için video istenmez; sıra yalnız sahnesi olanlar arasında döner.
 
@@ -47,12 +51,13 @@ Sahnesi olmayan araç için video istenmez; sıra yalnız sahnesi olanlar arası
 - Biçim: küçük yeşil hap etiketler (yaylanarak gelir, süzülür, içeriği kapatmaz).
 - Her zaman cihazda çalışan araç: "Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır".
 - Sunucuda çalışan araç: "PDF'in bizden silinir", "Sendeki dosya kalır".
+- Yapay zekâ aracı (yalnız metin gider): "PDF dosyan sende kalır", "Yalnızca metni işlenir". PDF Çeviri ayrıktır:
+  dosya da bize gelir, sunucu aracı sözü verilir.
 - Kullanılmaz: "Sunucumuza yüklenmiyor", "Bize gelmiyor", "Biz bile göremeyiz", "Kimse göremez",
   "%100 güvenli", saklama süresi. (`BANNED_PHRASES`, testte denetlenir.)
 - Koşullu olarak cihazda çalışan araçta (büyük/parolalı dosyada sunucu) koşulsuz "cihazından çıkmaz" denmez.
 
 ### Kapanış
-- Araç kartından sonra ~5,5 sn vitrin, **her videoda farklı biçimde** (var olanlar: yörünge, akan şerit,
-  belge destesi, hesap tablosu): araç sayısı sayacı, gerçek araç adları, paylaş ya da kaydet çağrısı,
-  yazılarak gelen pdfplatform.app.
+- Araç kartından sonra ~5,5 sn vitrin, **her videoda farklı biçimde** (testte denetlenir): araç sayısı sayacı,
+  sitedeki adlarıyla gerçek araç adları, paylaş ya da kaydet çağrısı, yazılarak gelen pdfplatform.app.
 - Alt ~340 piksel Instagram arayüzünün altında kalır: önemli yazı y≈1700'ün altına inmez.

@@ -1,0 +1,68 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* KASA KİLİDİ: yanlış gruba giden bordro; kadranlı kilit parolayla kapanır. */
+.msj{position:absolute;left:150px;width:780px;border-radius:34px;padding:34px 40px;font-size:36px;font-weight:700;background:#fff;color:#0b1220;box-shadow:0 20px 44px rgba(0,0,0,.35)}
+.nokta{display:inline-block;width:44px;height:44px;border-radius:50%;margin:0 16px;border:5px solid #34d399}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const BORDRO = `<div style="font-size:42px;font-weight:900">MAAŞ BORDROSU</div><div style="font-size:30px;color:#64748b;margin-top:8px">Kasım 2026 · Örnek Çalışan</div>${["Brüt ücret", "Kesintiler", "Net ödenen", "IBAN"].map((s, i) => `<div style="display:flex;justify-content:space-between;font-size:34px;margin-top:40px;border-bottom:3px solid #e2e8f0;padding-bottom:16px"><span>${s}</span><b style="filter:blur(9px)">${["58.400", "14.120", "44.280", "TR00 0000"][i]}</b></div>`).join("")}`;
+KIT.kur({
+  ad: "PDF Şifrele",
+  renk: { zemin: "#0a0f1c", yazi: "#ffffff", vurgu: "#fbbf24", kotu: "#fb7185", leke: "rgba(251,191,36,.17)", vzemin: "radial-gradient(circle at 50% 55%,#3a2c06,#07080d)", vyazi: "#ffffff", vvurgu: "#f59e0b" },
+  html: `
+  <div class="kagit k" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:200px;top:640px;width:680px;height:780px;padding:56px">${BORDRO}</div>
+  <div class="k" data-gir="3.3" data-cik="9.3" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="msj" style="top:620px;font-weight:900">👥 Apartman Sakinleri · 48 kişi</div>
+    <div class="msj" id="gonderilen" style="top:780px">📄 Maas_Bordrosu_Kasim.pdf</div>
+    <div class="msj yorum" style="top:960px;left:90px">Komşum bu sizin galiba? 😅</div></div>
+  <div class="damga" data-gir="6.9" data-cik="9.3" data-fx="pat" style="top:1240px"><span>✕ Yanlış gruba gitti</span></div>
+  <div class="k" data-gir="9.4" data-cik="12.8" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px"><div class="msj" style="top:760px;text-align:center;font-size:44px">🚫 Bu mesaj silindi</div><div class="msj" style="top:940px;left:90px">İndirmiştim ben onu 🙈</div></div>
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1240px"><span>✕ Silmek geri almıyor</span></div>
+  <div class="dosya k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:150px;top:860px;width:780px"><i style="--r:#475569">PDF</i><div><b>gizli_ACMAYIN.pdf</b><small>Adını değiştirdin sadece</small></div></div>
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1180px"><span>✕ Herkes yine açabiliyor</span></div>
+
+  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="kagit k" id="kasaKagit" style="left:250px;top:620px;width:580px;height:560px;padding:46px;overflow:hidden">${BORDRO}</div>
+    <svg class="k" id="kilit" width="360" height="400" viewBox="0 0 100 112" style="left:360px;top:900px"><path id="sap" d="M28 52V34a22 22 0 0 1 44 0v18" fill="none" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><rect x="12" y="50" width="76" height="58" rx="14" fill="#f59e0b"/><g id="kadran"><circle cx="50" cy="79" r="19" fill="#0a0f1c"/><path d="M50 64v11" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></svg>
+    <div class="k" style="left:0;right:0;top:1360px;text-align:center"><div style="font-size:34px;font-weight:800;color:#cbd5e1;margin-bottom:22px">Parolayı sen belirlersin</div><span class="nokta"></span><span class="nokta"></span><span class="nokta"></span><span class="nokta"></span><span class="nokta"></span><span class="nokta"></span></div>
+  </div>
+
+  <div class="kart k" data-gir="30.1" data-fx="alt" style="left:170px;top:660px;width:740px;height:640px;padding:60px;text-align:center"><div style="font-size:110px">🔒</div><div style="font-size:40px;font-weight:900;margin-top:20px">Maas_Bordrosu_Kasim.pdf</div><div style="font-size:34px;color:#475569;margin-top:20px">Açmak için parola gerekli</div><div style="margin-top:46px;border:4px solid #cbd5e1;border-radius:22px;padding:26px;font-size:44px;letter-spacing:10px" id="sorgu"></div></div>
+  <div class="damga iyi" data-gir="31.9" data-fx="pat" style="top:1390px"><span>✓ Parolasız açılmıyor</span></div>`,
+  metin: [
+    [0, 3.2, "Bordronu<br><em>göndereceksin.</em>"],
+    [3.2, 6.5, "Tek dokunuş,<br>gönderildi."],
+    [6.5, 9.3, "Ama<br><b>yanlış yere.</b>"],
+    [9.3, 12.8, "“Hemen<br>silsem?”"],
+    [12.8, 16.0, "“Adını gizli<br>yapsam?”"],
+    [16.0, 18.7, "Gizli belgeyi<br><em>kilitli gönder.</em>"],
+    [18.7, 21.6, "Parolayı<br><em>belirle.</em>"],
+    [21.6, 26.8, "Kilitlemek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [26.8, 30.0, "Belge<br><em>kilitlendi.</em>"],
+    [30.0, 35, "Yanlış yere gitse de<br><em>parolasız açılmaz.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 30.0, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "Parola sende"] },
+  sonBas: 33.4,
+  sonBitis: 37.6,
+  son: { baslik: "Gizli belge<br><em>kilitsiz gitmesin.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Parolayı dosyadan ayrı bir yoldan ilet ve unutma." },
+  vitrin: { bicim: "nisan", ust: "Kilitlemek sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Belge gönderen birine hatırlat", araclar: ["PDF Şifre Kaldır", "Gizli Bilgi Temizle", "Hassas Veri Gizle", "Filigran Ekle", "PDF İmzala", "İmza İste", "PDF Sıkıştır", "PDF Birleştir", "Sayfa Sil", "PDF Düzleştir", "PDF Kesit Al"] },
+  sesler: [[4.4, "tik"], [6.9, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [21.9, "tik"], [22.4, "tik"], [22.9, "tik"], [23.4, "tik"], [23.9, "tik"], [24.4, "tik"], [26.4, "kilit"], [31.9, "basari"]],
+  kontrol: [1.8, 7.8, 11.9, 15.1, 20.6, 23.6, 28.4, 32.8, 34.8],
+  ciz(t, u) {
+    u.$("gonderilen").style.transform = `scale(${u.yay(u.gec(t, 4.4, 5.2))})`;
+    document.querySelector(".yorum").style.transform = `scale(${u.yay(u.gec(t, 5.9, 6.7))})`;
+    document.querySelectorAll(".nokta").forEach((el, i) => { const on = t >= 21.9 + i * 0.5; el.style.background = on ? "#34d399" : "transparent"; el.style.transform = `scale(${1 + 0.5 * Math.sin(Math.PI * u.gec(t, 21.9 + i * 0.5, 22.25 + i * 0.5))})`; });
+    const kapan = u.yay(u.gec(t, 25.6, 26.6));
+    u.$("sap").setAttribute("transform", `translate(0 ${-18 * (1 - kapan)})`);
+    u.$("kadran").setAttribute("transform", `rotate(${t < 25.0 ? Math.sin(t * 2.6) * 140 : 0} 50 79)`);
+    u.$("kilit").style.transform = `scale(${1 + 0.16 * Math.sin(Math.PI * u.gec(t, 26.0, 26.7))}) translateY(${Math.sin(t * 2) * 8}px)`;
+    u.$("kasaKagit").style.filter = `blur(${u.ara(0, 7, u.gec(t, 26.2, 27.0))}px)`;
+    u.$("sorgu").textContent = "•".repeat(Math.floor(u.gec(t, 30.8, 31.4) * 2)) + "|";
+  },
+});
+</script>

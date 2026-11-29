@@ -1,0 +1,75 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* TELEFONDAKİ TEKLİF: müşterinin ekranında kesilen tablo, tek sayfalık teklife dönüşür. */
+.tablo{border-collapse:collapse;font-size:26px;background:#fff;color:#0b1220}
+.tablo td{border:2px solid #cbd5e1;padding:16px 18px;white-space:nowrap}
+.tablo tr:first-child td{background:#14532d;color:#fff;font-weight:900}
+.tel{position:absolute;left:260px;top:600px;width:560px;height:930px;border-radius:70px;border:16px solid #0b1220;background:#f8fafc;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SATIR = [["Kalem", "Adet", "Birim fiyat", "Toplam"], ["Ofis koltuğu", "12", "3.450 ₺", "41.400 ₺"], ["Çalışma masası", "12", "4.900 ₺", "58.800 ₺"], ["Toplantı masası", "1", "14.750 ₺", "14.750 ₺"], ["Dolap", "6", "5.200 ₺", "31.200 ₺"], ["Montaj", "1", "6.000 ₺", "6.000 ₺"], ["GENEL TOPLAM", "", "", "152.150 ₺"]];
+const T = (n = 4) => `<table class="tablo">${SATIR.map((s) => `<tr>${s.slice(0, n).map((h) => `<td>${h}</td>`).join("")}</tr>`).join("")}</table>`;
+const TELEFON = (gir, cik, baslik, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px"><div class="tel"><div style="padding:34px 30px 20px;font-size:26px;font-weight:800;color:#64748b">${baslik}</div>${ic}</div></div>`;
+KIT.kur({
+  ad: "Excel'den PDF'e",
+  renk: { zemin: "#0c2417", yazi: "#ffffff", vurgu: "#86efac", kotu: "#f87171", leke: "rgba(74,222,128,.2)", vzemin: "linear-gradient(#f7fee7,#d9f99d)", vyazi: "#14210b", vvurgu: "#15803d", vadres: "#14210b", vadresyazi: "#fff" },
+  html: `
+  <div class="kart k" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:110px;top:720px;width:860px;padding:34px"><div style="font-size:30px;font-weight:900;color:#15803d;margin-bottom:22px">Teklif_Ofis_Mobilya.xlsx</div>${T(4)}</div>
+  ${TELEFON(3.3, 9.3, "Müşterinin telefonu", `<div id="kes" style="padding-left:24px;zoom:1.35">${T(4)}</div>`)}
+  <div class="damga" data-gir="6.9" data-cik="9.3" data-fx="pat" style="top:1380px"><span>✕ “Toplam sütunu nerede?”</span></div>
+
+  ${TELEFON(9.4, 12.8, "Ekran görüntüsü · 1/3", `<div style="padding-left:24px;zoom:1.35;filter:blur(1.6px);rotate:-3deg">${T(2)}</div><div style="margin:40px 30px;border-radius:20px;background:#e2e8f0;padding:30px;font-size:28px;font-weight:800;text-align:center">2/3 ve 3/3 ayrı resimlerde</div>`)}
+  <div class="damga" data-gir="11.0" data-cik="12.8" data-fx="pat" style="top:1380px"><span>✕ Parça parça teklif olmaz</span></div>
+
+  <div class="kart k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:110px;top:720px;width:860px;padding:34px"><div style="font-size:30px;font-weight:900;color:#b91c1c;margin-bottom:22px">Excel dosyasını gönderdin</div><div id="degisen">${T(4)}</div></div>
+  <div class="damga" data-gir="14.5" data-cik="16.0" data-fx="pat" style="top:1380px"><span>✕ Yanlışlıkla bir rakam değişti</span></div>
+
+  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="kagit k" id="sayfa" style="left:150px;top:640px;width:780px;height:820px;padding:54px 40px"><div style="font-size:40px;font-weight:900;color:#14532d">FİYAT TEKLİFİ</div><div style="font-size:26px;color:#64748b;margin:8px 0 36px">Örnek Mimarlık için</div>
+      <div id="satirlar">${T(4)}</div><div class="satir" style="width:70%;margin-top:60px"></div><div class="satir" style="width:50%"></div></div>
+    <div class="k" id="rozetPdf" style="left:800px;top:600px;width:190px;height:190px;border-radius:50%;background:#dc2626;color:#fff;font-size:54px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 40px rgba(0,0,0,.4)">PDF</div>
+  </div>
+
+  ${TELEFON(30.1, 99, "Müşterinin telefonu", `<div style="margin:16px;background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:22px 12px"><div style="font-size:28px;font-weight:900;color:#14532d;margin-bottom:16px">FİYAT TEKLİFİ</div><div style="zoom:.72">${T(4)}</div></div>`)}
+  <div class="damga iyi" data-gir="31.8" data-fx="pat" style="top:1360px"><span>✓ “Teklif tam geldi, onaylıyoruz.”</span></div>`,
+  metin: [
+    [0, 3.2, "Teklif tablon<br><em>hazır.</em>"],
+    [3.2, 6.5, "Excel'i olduğu gibi<br>gönderdin."],
+    [6.5, 9.3, "Telefonda<br><b>yarısı görünmüyor.</b>"],
+    [9.3, 12.8, "“Ekran görüntüsü<br>atsam?”"],
+    [12.8, 16.0, "“Boş ver, dosya<br>olarak kalsın.”"],
+    [16.0, 18.7, "Teklif, bakılan<br><em>bir sayfa</em> olmalı."],
+    [18.7, 21.8, "Excel'i<br><em>PDF yap.</em>"],
+    [21.8, 26.8, "Çevirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [26.8, 30.0, "Teklif<br><em>sayfa oldu.</em>"],
+    [30.0, 35, "Müşteri açar,<br><em>okur, onaylar.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 22.0, bit: 30.0, liste: ["Dosyan bizden silinir", "Sendeki Excel dosyası kalır", "PDF olarak iner"] },
+  sonBas: 33.4,
+  sonBitis: 37.6,
+  son: { baslik: "Tablonu değil,<br><em>teklifini</em> gönder.", rozet: "Dosyan iş bitince bizden silinir.<br>Sendeki Excel dosyası kalır.", not: "Çok geniş tablolarda göndermeden önce PDF'e bir göz at." },
+  vitrin: { bicim: "mozaik", ust: "Teklif sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Teklif hazırlayan birine gönder", araclar: ["PDF'ten Excel'e", "Word'den PDF'e", "PowerPoint'ten PDF'e", "PDF Birleştir", "PDF İmzala", "İmza İste", "PDF Sıkıştır", "PDF Şifrele", "Filigran Ekle", "Sayfa Numarası", "Veri Çıkar", "PDF Yatay Yap"] },
+  sesler: [[3.4, "tik"], [7.0, "olumsuz"], [11.0, "olumsuz"], [14.5, "olumsuz"], [18.6, "gecis"], [26.0, "basari"], [31.8, "basari"]],
+  kontrol: [1.8, 7.8, 11.8, 15.3, 20.8, 24.2, 28.6, 32.6, 34.8],
+  ciz(t, u) {
+    u.$("kes").style.transform = `translateX(${Math.sin(u.gec(t, 4.6, 8.6) * Math.PI * 3) * -150}px)`;
+    const h = document.querySelector("#degisen tr:last-child td:last-child");
+    h.textContent = t < 14.0 ? "152.150 ₺" : "15.215 ₺";
+    h.style.background = t >= 14.0 ? "#fecaca" : "#fff";
+    document.querySelectorAll("#satirlar tr").forEach((el, i) => {
+      const a = 21.6 + i * 0.55;
+      const p = u.yay(u.gec(t, a, a + 0.8));
+      el.style.opacity = u.kis((t - a) / 0.2);
+      el.style.transform = `translateX(${(1 - p) * (i % 2 ? 700 : -700)}px)`;
+    });
+    const r = u.yay(u.gec(t, 25.9, 26.8));
+    u.$("rozetPdf").style.transform = `scale(${r}) rotate(${12 * r}deg)`;
+    u.$("sayfa").style.rotate = `${Math.sin(t * 1.2) * 0.7}deg`;
+  },
+});
+</script>

@@ -1,0 +1,63 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* FOTOKOPİ MAKİNESİ: çok sayfalı TIFF'in yaprakları sırayla tek PDF'e dizilir. */
+.yp{position:absolute;width:260px;height:350px;border-radius:12px;background:#fff;color:#0b1220;padding:24px;box-shadow:0 16px 36px rgba(0,0,0,.42)}.yp .satir{height:12px;margin-top:20px}.yp em{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-style:normal;font-size:40px;font-weight:900}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const YAPRAK = (n, st, id) => `<div class="yp" ${id ? `id="${id}"` : ""} style="${st}">${'<div class="satir"></div>'.repeat(7)}<em>${n}</em></div>`;
+KIT.kur({
+  ad: "TIFF'ten PDF'e",
+  renk: {"zemin":"#2e1065","yazi":"#ffffff","vurgu":"#d8b4fe","kotu":"#fbbf24","leke":"rgba(216,180,254,.15)","vzemin":"linear-gradient(#faf5ff,#e9d5ff)","vyazi":"#2e1065","vvurgu":"#7e22ce","vadres":"#2e1065","vadresyazi":"#fff"},
+  html: `
+  <style>.damga:not(.iyi) span{color:#3b0a12}</style>
+  ${SAH(0.3, 6.4, "alt", DOSYA("TIF", "#6d28d9", "tarama_0042.tif", "ofisteki makineden geldi · 5 sayfa", 840) + `<div class="k" style="left:0;right:0;top:1120px;text-align:center;font-size:150px">🖨️</div>`)}
+  ${SAH(6.5, 9.4, "sag", DERT("🖼️", "Telefonda aç", "Bazı telefonlar yalnız ilk sayfayı gösterir."))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Kalanı nerede?</span></div>
+  ${SAH(9.5, 12.8, "sag", DERT("📸", "Ekran görüntüsü al", "Beş ayrı resim, beş ayrı dosya."))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Sıra karışır</span></div>
+  ${SAH(12.9, 16.0, "sag", MESAJ("ÖRNEK YÜKLEME EKRANI", "#fef3c7", "Yalnız PDF dosyası yükleyebilirsiniz."))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ TIFF geri çevrildi</span></div>
+  <div id="is" class="k" style="inset:0">${`<div class="dosya k" id="kay" style="left:190px;top:620px;width:700px"><i style="--r:#6d28d9">TIF</i><div><b>tarama_0042.tif</b></div></div>${[1, 2, 3, 4, 5].map((n) => YAPRAK(n, "left:0;top:0", "y" + n)).join("")}<div class="dosya k" id="hdf" style="left:190px;top:1420px;width:700px"><i style="--r:#dc2626">PDF</i><div><b>Taranan_Evrak.pdf</b><small id="say"></small></div></div>`}</div>
+  ${SAH(30.1, 99, "alt", DOSYA("PDF", "#dc2626", "Taranan_Evrak.pdf", "5 sayfa · sıra korundu", 880))}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ Yükleyebileceğin biçimde</span></div>`,
+  metin: [[0,3.2,"Taramayı<br><em>gönderdiler.</em>"],[3.2,6.4,"Uzantısı<br><b>.tif</b>"],[6.4,9.4,"“Telefonda<br>baksam?”"],[9.4,12.8,"“Ekran görüntüsü<br>alsam?”"],[12.8,16,"“Olduğu gibi<br>yüklesem?”"],[16,18.7,"TIFF'i<br><em>PDF'e çevir.</em>"],[18.7,23.4,"Her yaprak<br><em>ayrı sayfa.</em>"],[23.4,30,"Sırası<br><em>bozulmadan.</em>"],[30,35,"Tek PDF<br><em>elinde.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90,1630],["sag",1700],[300,1780]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"TIFF'le<br><em>uğraşma.</em>","rozet":"Taraman cihazından çıkmaz.<br>Sadece sende kalır.","not":"Sayfalar görüntü olarak PDF'e konur; yazı seçilemez."},
+  vitrin: {"bicim":"dagit","ust":"TIFF sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Ofisteki arkadaşına gönder","araclar":["Görselden PDF'e","Aranabilir PDF (OCR)","Eğri Taramayı Düzelt","PDF Sıkıştır","PDF Birleştir","Sayfa Sil","Sayfa Sırala","PDF Döndür","Görsel ve TIFF'ten UDF'ye","Taranmış PDF'ten Metne (OCR)","Belge Tarayıcı","Siyah-Beyaz Yap"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.3, "tik"], [20.3, "tik"], [21.3, "tik"], [24.6, "tik"], [25.7, "tik"], [26.8, "tik"], [27.4, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    const YER = [[110, 840], [410, 840], [710, 840], [260, 1070], [560, 1070]];
+    let konan = 0;
+    for (let n = 1; n <= 5; n++) {
+      const el = u.$("y" + n), cik = u.yum(u.gec(t, 18.8 + n * 0.5, 19.7 + n * 0.5)), in_ = u.yum2(u.gec(t, 23.6 + n * 0.55, 24.5 + n * 0.55));
+      if (in_ >= 1) konan++;
+      const [hx, hy] = YER[n - 1];
+      el.style.left = u.ara(u.ara(410, hx, cik), 410, in_) + "px";
+      el.style.top = u.ara(u.ara(640, hy, cik), 1300, in_) + "px";
+      el.style.opacity = u.gec(cik, 0, 0.2) * (1 - u.gec(in_, 0.75, 1));
+      el.style.transform = `scale(${u.ara(u.ara(0.3, 0.8, cik), 0.3, in_)}) rotate(${Math.sin(Math.PI * in_) * (n % 2 ? 14 : -14)}deg)`;
+      el.style.zIndex = n + 2;
+    }
+    u.$("say").textContent = konan ? `${konan} sayfa, sırayla` : "hazırlanıyor";
+    u.$("hdf").style.transform = `translateY(${(1 - u.yay(u.gec(t, 23.2, 24.2))) * 700}px) scale(${1 + 0.04 * Math.sin(Math.PI * u.gec((t - 24.5) % 0.55, 0, 0.3)) * (t > 24.5 && t < 27.4 ? 1 : 0)})`;
+    u.$("hdf").style.opacity = u.gec(t, 23.2, 23.4); u.$("hdf").style.zIndex = 2;
+  },
+});
+</script>

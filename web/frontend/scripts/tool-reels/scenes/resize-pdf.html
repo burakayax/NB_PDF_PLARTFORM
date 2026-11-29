@@ -1,0 +1,79 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* CETVEL: karışık ölçülü sayfalar aynı A4 kalıbına oturur. */
+.syf2{position:absolute;background:#fff;box-shadow:0 20px 44px rgba(19,78,74,.24);overflow:hidden;padding:30px;color:#0b1220}
+.olcu{position:absolute;right:12px;bottom:12px;background:#0f766e;color:#fff;font-size:26px;font-weight:900;border-radius:10px;padding:8px 16px;white-space:nowrap}
+.cetvel{position:absolute;background:#facc15;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const IC = (b) => `<div style="font-size:30px;font-weight:900;white-space:nowrap">${b}</div>${Array.from({ length: 8 }, (_, i) => `<div class="satir" style="width:${58 + ((i * 33) % 40)}%;height:12px"></div>`).join("")}`;
+const YAZICI = (id, gir, cik, sinif, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px"><div class="k" style="left:190px;top:640px;width:700px;height:230px;border-radius:40px;background:#1f2937;color:#fff;text-align:center;font-size:36px;font-weight:800;padding-top:60px">🖨️ Yazıcı çıktısı</div><div class="syf2" id="${id}" style="left:290px;top:850px;width:500px;height:640px">${ic}</div></div>`;
+KIT.kur({
+  ad: "PDF Boyutlandır",
+  renk: { zemin: "#e6fbf7", vurgu: "#0f766e", leke: "rgba(20,184,166,.2)", vzemin: "linear-gradient(#134e4a,#042f2e)", vyazi: "#f0fdfa", vvurgu: "#2dd4bf" },
+  html: `
+  <div class="k" data-gir="0.3" data-cik="3.3" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="syf2" style="left:90px;top:640px;width:430px;height:600px;rotate:-5deg">${IC("Ek-1 Plan")}<span class="olcu">A3 çizim</span></div>
+    <div class="syf2" style="left:600px;top:700px;width:390px;height:500px;rotate:6deg">${IC("Ek-2 Fiş")}<span class="olcu">küçük tarama</span></div>
+    <div class="syf2" style="left:300px;top:1040px;width:460px;height:420px;rotate:2deg">${IC("Ek-3 Tablo")}<span class="olcu">özel ölçü</span></div>
+  </div>
+  ${YAZICI("kes", 3.4, 9.3, "", `<div style="transform:scale(1.65);transform-origin:20% 10%">${IC("Ek-1 Vaziyet Planı")}</div>`)}
+  <div class="damga" data-gir="6.8" data-cik="9.3" data-fx="pat" style="top:1540px"><span>✕ Kenarlar kesik çıktı</span></div>
+  ${YAZICI("minik", 9.4, 12.8, "", `<div style="transform:scale(.42);transform-origin:0 0;width:420px;margin:30px">${IC("Ek-2 Masraf Fişi")}</div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1540px"><span>✕ Bu kez köşede minicik</span></div>
+  <div class="kart k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:150px;top:700px;width:780px;height:620px;padding:54px"><div style="font-size:40px;font-weight:900">Her sayfaya ayrı ayar</div>${["1. sayfa: ölçekle %?", "2. sayfa: ölçekle %?", "3. sayfa: ölçekle %?", "…18. sayfa"].map((s) => `<div class="ayar" style="font-size:36px;margin-top:40px;border-bottom:3px dashed #cbd5e1;padding-bottom:18px">${s}</div>`).join("")}</div>
+  <div class="damga" data-gir="14.5" data-cik="16.0" data-fx="pat" style="top:1400px"><span>✕ Dosya teslim saati geliyor</span></div>
+
+  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="k" id="kalip" style="left:250px;top:660px;width:580px;height:820px;border:6px dashed #0f766e"></div>
+    <div class="cetvel k" id="cy" style="left:250px;top:1505px;width:580px;height:60px;background-image:repeating-linear-gradient(90deg,#713f12 0 3px,transparent 3px 29px);background-size:100% 40%;background-repeat:no-repeat"></div>
+    <div class="cetvel k" id="cd" style="left:850px;top:660px;width:60px;height:820px;background-image:repeating-linear-gradient(#713f12 0 3px,transparent 3px 29px);background-size:40% 100%;background-repeat:no-repeat"></div>
+    ${["Ek-1 Plan", "Ek-2 Fiş", "Ek-3 Tablo"].map((b, i) => `<div class="syf2 uy" data-i="${i}">${IC(b)}<span class="olcu">A4</span></div>`).join("")}
+  </div>
+
+  <div class="k" data-gir="30.1" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">${[2, 1, 0].map((i) => `<div class="syf2" style="left:${200 + i * 60}px;top:${640 + i * 70}px;width:540px;height:764px">${IC(["Ek-1 Plan", "Ek-2 Fiş", "Ek-3 Tablo"][i])}<span class="olcu">A4</span></div>`).join("")}</div>
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1540px"><span>✓ Hepsi aynı boyda çıktı</span></div>`,
+  metin: [
+    [0, 3.3, "Dosyadaki sayfalar<br><em>boy boy.</em>"],
+    [3.3, 6.5, "Yazdır<br>diyorsun…"],
+    [6.5, 9.3, "<b>Taşıyor.</b>"],
+    [9.3, 12.8, "“Küçülterek<br>bassam?”"],
+    [12.8, 16.0, "“Tek tek<br>ayarlasam?”"],
+    [16.0, 18.7, "Yazıcıyla değil,<br><em>dosyayla</em> çöz."],
+    [18.7, 21.6, "Ölçüyü seç:<br><em>A4.</em>"],
+    [21.6, 26.8, "Ayarlamak için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [26.8, 30.0, "Her sayfa<br><em>aynı ölçüde.</em>"],
+    [30.0, 35, "Yazdır<br><em>ve teslim et.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 30.0, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "A4, A5, Letter ya da özel"] },
+  sonBas: 33.2,
+  sonBitis: 37.4,
+  son: { baslik: "Boy boy sayfaları<br><em>tek ölçüye getir.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "" },
+  vitrin: { bicim: "zikzak", ust: "Boyut sadece bir ayar.", alt: "tek sitede, tarayıcında.", cta: "★ Kaydet, baskı günü lazım olur", araclar: ["PDF Kesit Al", "PDF Döndür", "Sayfa Düzeni", "PDF Yatay Yap", "PDF Birleştir", "Siyah-Beyaz Yap", "Sayfa Numarası", "PDF Sıkıştır", "Sayfa Sırala", "Üst / Alt Bilgi Ekle"] },
+  sesler: [[3.6, "tik"], [6.8, "olumsuz"], [11.1, "olumsuz"], [14.5, "olumsuz"], [18.6, "gecis"], [22.4, "tik"], [23.8, "tik"], [25.2, "tik"], [26.6, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.6, 11.9, 15.2, 20.6, 23.6, 28.4, 32.6, 34.6],
+  ciz(t, u) {
+    u.$("kes").style.height = u.ara(300, 640, u.yum(u.gec(t, 4.4, 6.2))) + "px";
+    u.$("minik").style.height = u.ara(300, 640, u.yum(u.gec(t, 9.8, 10.8))) + "px";
+    document.querySelectorAll(".ayar").forEach((el, i) => { el.style.opacity = u.gec(t, 13.3 + i * 0.35, 13.6 + i * 0.35); });
+    const BAS = [[90, 640, 430, 600, -8], [600, 700, 360, 470, 9], [300, 1100, 460, 380, 4]];
+    document.querySelectorAll(".uy").forEach((el, i) => {
+      const a = 21.6 + i * 1.4;
+      const p = u.yay(u.gec(t, a, a + 1.4));
+      const b = BAS[i], h = [250 + i * 8, 660 + i * 8, 580, 820, 0];
+      const v = b.map((x, k) => u.ara(x, h[k], p));
+      Object.assign(el.style, { left: v[0] + "px", top: v[1] + "px", width: v[2] + "px", height: v[3] + "px", transform: `rotate(${v[4]}deg)`, zIndex: String(t >= a ? 10 + i : i) });
+      el.querySelector(".olcu").style.opacity = u.gec(t, a + 0.7, a + 1.0);
+    });
+    const c = u.yum(u.gec(t, 19.2, 20.6));
+    u.$("cy").style.clipPath = `inset(0 ${100 - c * 100}% 0 0)`;
+    u.$("cd").style.clipPath = `inset(0 0 ${100 - c * 100}% 0)`;
+    u.$("kalip").style.opacity = String(0.5 + 0.5 * Math.sin(t * 5) ** 2);
+  },
+});
+</script>

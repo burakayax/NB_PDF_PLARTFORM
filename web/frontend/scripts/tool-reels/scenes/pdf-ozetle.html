@@ -1,0 +1,59 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* TOPLANTIDAN ÖNCE: kalın raporun sayfaları tek sayfalık, bölümlü bir özete iner. */
+.yp{position:absolute;left:270px;width:540px;height:660px;border-radius:12px;background:#fff;color:#0b1220;padding:46px;box-shadow:0 10px 30px rgba(0,0,0,.35)}.yp .satir{height:12px;margin-top:24px}.oz{position:absolute;left:110px;width:860px;border-radius:24px;background:#fff;color:#0b1220;padding:26px 38px;box-shadow:0 16px 36px rgba(0,0,0,.35)}.oz small{display:block;font-size:28px;font-weight:900;color:#a16207}.oz b{display:block;margin-top:8px;font-size:34px;line-height:1.35}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const RAPOR = (n, id) => Array.from({ length: n }, (_, i) => `<div class="yp" ${id ? `id="${id}${i}"` : ""} style="top:${690 + (n - i) * 14}px;rotate:${(i - n + 1) * 1.6}deg"><div style="font-size:36px;font-weight:900">YILLIK DEĞERLENDİRME RAPORU</div><div style="margin-top:12px;font-size:28px;color:#64748b">40 sayfa</div>${'<div class="satir"></div>'.repeat(11)}</div>`).join("");
+const BOLUM = [["BAŞLIK", "Yıllık değerlendirme: büyüme ve maliyet"], ["ANA KONULAR", "Satış kanalları · Giderler · Yeni yıl planı"], ["ÖNEMLİ NOKTALAR", "Çevrim içi pay artmış; teslimat gideri yükselmiş"], ["SONUÇ", "Öncelik teslimat maliyetini düşürmek"]];
+const OZET = (id) => BOLUM.map((b, i) => `<div class="oz" ${id ? `id="${id}${i}"` : ""} style="top:${650 + i * 210}px"><small>${b[0]}</small><b>${b[1]}</b></div>`).join("");
+KIT.kur({
+  ad: "PDF Özetle",
+  renk: {"zemin":"#1c1917","yazi":"#ffffff","vurgu":"#fde047","kotu":"#fb7185","leke":"rgba(253,224,71,.12)","vzemin":"linear-gradient(#fefce8,#fde68a)","vyazi":"#1c1917","vvurgu":"#a16207","vadres":"#1c1917","vadresyazi":"#fff"},
+  html: `
+  
+  ${SAH(0.3, 6.4, "alt", RAPOR(6) + '<div class="k" style="left:0;right:0;top:1450px;text-align:center;font-size:54px;font-weight:900">⏰ Toplantıya 10 dakika</div>')}
+  ${SAH(6.5, 9.4, "sag", DERT("🏃", "Hızlıca göz gezdir", "Sayfa 6'da kaldın."))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Yetişmez</span></div>
+  ${SAH(9.5, 12.8, "sag", DERT("🔚", "Sadece son sayfayı oku", "Ayrıntılar arada kaldı."))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Yarım bilgi</span></div>
+  ${SAH(12.9, 16.0, "sag", MESAJ("EKİP GRUBU", "#fef9c3", "Raporu okuyan var mı? Özetleyebilen? 🙏"))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ Kimse okumamış</span></div>
+  <div id="is" class="k" style="inset:0">${RAPOR(6, "r") + OZET("o")}</div>
+  ${SAH(30.1, 99, "alt", OZET())}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ Ana fikir elinde</span></div>`,
+  metin: [[0,3.2,"Rapor 40 sayfa.<br><em>Toplantı 10 dakika sonra.</em>"],[3.2,6.4,"Hepsini okuyacak<br><b>vaktin yok.</b>"],[6.4,9.4,"“Göz<br>gezdirsem?”"],[9.4,12.8,"“Sonunu<br>okusam?”"],[12.8,16,"“Birine<br>sorsam?”"],[16,21.8,"PDF'i seç,<br><em>özet iste.</em>"],[21.8,26.6,"Başlık ve<br><em>ana konular.</em>"],[26.6,30,"Önemli noktalar<br><em>ve sonuç.</em>"],[30,35,"İstersen<br><em>PDF olarak indir.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["PDF dosyan sende kalır","Yalnızca metni işlenir"], yer: [[90,1560],["sag",1660]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"Önce özeti gör,<br><em>sonra derine in.</em>","rozet":"PDF dosyan sende kalır.<br>Yapay zekâya yalnızca metni gider.","not":"Yapay zekâ hakkı ya da kredi gerekir. Önemli ayrıntıları belgeden kontrol et."},
+  vitrin: {"bicim":"yigil","ust":"Özetlemek sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Toplantıya hazırlanan birine gönder","araclar":["PDF ile Sohbet","PDF Çeviri","Veri Çıkar","PDF Karşılaştır","Toplu Yapay Zekâ","Soru / Test Oluştur","Sözleşme Denetçisi","Sesli Okuma","PDF'ten Metne","PDF Yorumla","PDF Sıkıştır","PDF Birleştir"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [20.2, "gecis"], [22.4, "tik"], [23.95, "tik"], [25.5, "tik"], [27.05, "tik"], [28.4, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    for (let i = 0; i < 6; i++) {
+      const e = u.$("r" + i), p = u.yum2(u.gec(t, 20.0 + (5 - i) * 0.32, 20.9 + (5 - i) * 0.32));
+      e.style.transform = `translate(${(i % 2 ? 1 : -1) * 980 * p}px, ${(1 - u.yay(u.gec(t, 16.2 + i * 0.1, 17.2 + i * 0.1))) * 1300}px) rotate(${(i % 2 ? 22 : -22) * p}deg)`;
+    }
+    for (let i = 0; i < 4; i++) {
+      const e = u.$("o" + i), g = u.yay(u.gec(t, 22.2 + i * 1.55, 23.2 + i * 1.55));
+      e.style.opacity = u.gec(t, 22.2 + i * 1.55, 22.5 + i * 1.55);
+      e.style.transform = `translateY(${(1 - g) * 120}px) scale(${0.8 + 0.2 * g})`;
+    }
+  },
+});
+</script>

@@ -1,20 +1,36 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error — tip tanımı olmayan üretim betiği
-import { BANNED_PHRASES, LINK_LINES, SCENES, processingMismatch } from "../../scripts/tool-reels/scenes/index.mjs";
+import { BANNED_PHRASES, BEKLEYEN_SAHNELER, LINK_LINES, PRIVACY_CLAIMS, SCENES, processingMismatch } from "../../scripts/tool-reels/scenes/index.mjs";
+// @ts-expect-error — tip tanımı olmayan üretim betiği
+import { composeScene } from "../../scripts/tool-reels/scenes/compose.mjs";
+// @ts-expect-error — tip tanımı olmayan üretim betiği
+import { PARCALAR } from "../../scripts/tool-reels/scenes/muzik.mjs";
 // @ts-expect-error — tip tanımı olmayan içerik modülü
 import { TOOL_PROCESSING } from "../content/toolProcessing.mjs";
 
 const root = resolve(__dirname, "../..");
 const scenesDir = resolve(root, "scripts/tool-reels/scenes");
-const ids = Object.keys(SCENES as Record<string, unknown>);
+const scenes = SCENES as Record<string, { processing: string }>;
+const ids = Object.keys(scenes);
+const source = (id: string) => readFileSync(resolve(scenesDir, `${id}.html`), "utf8");
+/** Ortak altyapıyla (kit) yazılan sahneler. */
+const kitIds = ids.filter((id) => source(id).includes("KIT.kur("));
+
+/** Kapanıştaki vitrinin yerleşim adı. */
+const showcaseForm = (id: string) => source(id).match(/vitrin:\s*\{\s*"?bicim"?:\s*"([a-z]+)"/)?.[1];
 
 describe("araç tanıtım videosu sahneleri", () => {
   it("API'deki sahne listesi ile aynıdır", () => {
     const api = readFileSync(resolve(root, "../api/src/modules/social/tool-reel-scenes.ts"), "utf8");
     const list = api.match(/REEL_SCENE_TOOL_IDS[^=]*=\s*\[([^\]]*)\]/)?.[1] ?? "";
     expect([...list.matchAll(/"([^"]+)"/g)].map((m) => m[1]).sort()).toEqual([...ids].sort());
+  });
+
+  it("her sahne dosyası ya yayındadır ya da beklemededir", () => {
+    const files = readdirSync(scenesDir).filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5));
+    expect(files.sort()).toEqual([...ids, ...(BEKLEYEN_SAHNELER as string[])].sort());
   });
 
   it("gizlilik anlatımı aracın gerçek çalışma biçimiyle uyuşur", () => {
@@ -26,13 +42,41 @@ describe("araç tanıtım videosu sahneleri", () => {
     expect(processingMismatch("udf-to-pdf", [{ id: "udf-to-pdf", where: "server", noteTr: "" }])).toContain("server");
   });
 
+  it("söz vermeyen sahnelerde dosyanın yeri hakkında cümle yoktur", () => {
+    for (const id of ids.filter((x) => scenes[x].processing === "none")) {
+      for (const claim of PRIVACY_CLAIMS as RegExp[]) expect(source(id), id).not.toMatch(claim);
+    }
+  });
+
+  it("her aracın kapanış yerleşimi kendine özgüdür", () => {
+    const forms = kitIds.map(showcaseForm);
+    expect(forms.every(Boolean)).toBe(true);
+    expect(new Set(forms).size).toBe(forms.length);
+  });
+
+  it("kapanışta yalnız sitede gerçekten olan araç adları geçer", () => {
+    const names = new Set((TOOL_PROCESSING as { id: string; nameTr: string }[]).map((t) => t.nameTr));
+    for (const id of kitIds) {
+      const list = source(id).match(/"?araclar"?:\s*\[([^\]]*)\]/)?.[1] ?? "";
+      const used = [...list.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+      expect(used.length, id).toBeGreaterThanOrEqual(10);
+      expect(used.filter((n) => !names.has(n)), id).toEqual([]);
+    }
+  });
+
   it.each(ids)("%s: yer tutucular, müzik, kapanış vitrini var ve yasak söz yok", (id) => {
-    const html = readFileSync(resolve(scenesDir, `${id}.html`), "utf8");
-    for (const part of ["/*FONTLAR*/", "__EMBLEM__", "window.META", "window.render", "window.ARAC_SAYISI", "window.BAGLANTI"]) {
+    const raw = source(id);
+    // Birleştirilmiş sahne: ortak altyapı yerine konmuş hali (yazı tipleri hariç).
+    const html = composeScene(id) as string;
+    expect(raw).toContain("/*FONTLAR*/");
+    for (const part of ["window.META", "window.render", "window.ARAC_SAYISI", "window.BAGLANTI"]) {
       expect(html).toContain(part);
     }
-    for (const banned of BANNED_PHRASES as RegExp[]) expect(html).not.toMatch(banned);
-    expect(readFileSync(resolve(scenesDir, "sounds.mjs"), "utf8")).toContain(`"${id}"(sure)`);
+    expect(html).not.toContain("__EMBLEM__");
+    // Yasak sözler yalnız sahnenin kendi metninde aranır (CSS'teki "100%" yanlış alarm vermesin).
+    for (const banned of BANNED_PHRASES as RegExp[]) expect(raw).not.toMatch(banned);
+    const handMade = readFileSync(resolve(scenesDir, "sounds.mjs"), "utf8").includes(`"${id}"(sure)`);
+    expect(handMade || id in (PARCALAR as object)).toBe(true);
     expect(existsSync(resolve(root, `public/reel-covers/${id}.jpg`))).toBe(true);
   });
 

@@ -1,0 +1,69 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* YAPBOZ: dağılan sayfanın parçaları tek tek yerine oturur. */
+.parca{position:absolute;width:224px;height:204px;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.ic{position:absolute;width:672px;height:816px;padding:56px;color:#0f172a}
+.hata{position:absolute;left:150px;width:780px;border-radius:36px;background:#fff;color:#0b1220;padding:54px;text-align:center;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const ICERIK = `<div style="font-size:48px;font-weight:900">Bakım Anlaşması</div><div style="font-size:28px;color:#64748b;margin-top:8px">Site Yönetimi · 2026</div>${Array.from({ length: 13 }, (_, i) => `<div class="satir" style="width:${58 + ((i * 41) % 42)}%"></div>`).join("")}<div style="font-size:30px;font-weight:800;margin-top:44px;text-align:right">İmzalar</div>`;
+const HATA = (gir, cik, ust, alt, y) => `<div class="hata" data-gir="${gir}" data-cik="${cik}" data-fx="pat" style="top:${y}px"><div style="font-size:110px">⚠️</div><div style="font-size:44px;font-weight:900;margin-top:10px">${ust}</div><div style="font-size:34px;color:#475569;margin-top:18px">${alt}</div></div>`;
+KIT.kur({
+  ad: "PDF Onar",
+  renk: { zemin: "#111827", yazi: "#ffffff", vurgu: "#c4b5fd", kotu: "#fb7185", leke: "rgba(139,92,246,.22)", vzemin: "radial-gradient(circle at 50% 50%,#3b2472,#0f0a1f)", vyazi: "#ffffff", vvurgu: "#8b5cf6" },
+  html: `
+  <div class="dosya k" data-gir="0.3" data-cik="6.2" data-fx="alt" style="left:150px;top:820px;width:780px"><i>PDF</i><div><b>Bakim_Anlasmasi_imzali.pdf</b><small>Toplantıda lazım olan dosya</small></div></div>
+  ${HATA(3.9, 9.3, "Dosya açılamıyor", "Dosya bozuk olabilir.", 720)}
+  <div class="damga" data-gir="6.8" data-cik="9.3" data-fx="pat" style="top:1280px"><span>✕ Tek kopya bu</span></div>
+  ${HATA(9.4, 12.8, "Yine aynı uyarı", "Başka programda da açılmadı.", 720)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1280px"><span>✕ Program değiştirmek yetmedi</span></div>
+  <div class="kart k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:150px;top:760px;width:780px;height:420px;padding:54px"><div style="font-size:30px;color:#64748b;font-weight:700">Mesaj</div><div style="margin-top:30px;background:#f1f5f9;border-radius:28px;padding:34px;font-size:38px;font-weight:700">Bir daha gönderebilir misin?</div><div id="bekle" style="margin-top:34px;font-size:34px;color:#94a3b8;text-align:right">Görülmedi</div></div>
+  <div class="damga" data-gir="14.5" data-cik="16.0" data-fx="pat" style="top:1280px"><span>✕ Cevap bekleyecek vakit yok</span></div>
+
+  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="pat" style="left:0;top:0;width:1080px;height:1920px">
+    ${Array.from({ length: 12 }, (_, i) => `<div class="parca k" data-i="${i}"><div class="ic" style="left:${-(i % 3) * 224}px;top:${-Math.floor(i / 3) * 204}px">${ICERIK}</div></div>`).join("")}
+  </div>
+
+  <div class="kagit k" data-gir="30.1" data-fx="alt" style="left:204px;top:620px;width:672px;height:816px;padding:56px">${ICERIK}</div>
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1380px"><span>✓ Dosya açıldı</span></div>`,
+  metin: [
+    [0, 3.2, "Toplantıya<br><em>az kaldı.</em>"],
+    [3.2, 6.4, "Dosyaya<br>tıklıyorsun…"],
+    [6.4, 9.3, "<b>Açılmıyor.</b>"],
+    [9.3, 12.8, "“Başka programla<br>denesem?”"],
+    [12.8, 16.0, "“Gönderenden<br>yine istesem?”"],
+    [16.0, 18.7, "Silmeden önce<br><em>kurtarmayı dene.</em>"],
+    [18.7, 21.6, "Sağlam parçalar<br><em>aranır.</em>"],
+    [21.6, 26.8, "Onarmak için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [26.8, 30.0, "Parçalar<br><em>yerine oturdu.</em>"],
+    [30.0, 35, "Bu dosya<br><em>kurtuldu.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 30.0, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "Yeni dosya olarak iner"] },
+  sonBas: 33.2,
+  sonBitis: 37.4,
+  son: { baslik: "Vazgeçmeden<br><em>bir de onar.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Her dosya kurtarılamayabilir; sonuç hasarın büyüklüğüne bağlıdır." },
+  vitrin: { bicim: "carpi", ust: "Kurtarmak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Dosyası açılmayan birine gönder", araclar: ["PDF Sıkıştır", "PDF Birleştir", "PDF Böl", "PDF Şifre Kaldır", "PDF'ten Word'e", "PDF'ten Görsele", "Görselleri Çıkar", "PDF Düzleştir", "PDF'ten Metne", "Sayfa Sırala", "PDF'ten PDF/A'ya", "PDF Döndür"] },
+  sesler: [[3.9, "olumsuz"], [9.6, "olumsuz"], [11.1, "olumsuz"], [14.5, "olumsuz"], [18.6, "gecis"], [22.2, "tik"], [23.4, "tik"], [24.6, "tik"], [25.8, "tik"], [26.8, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.6, 11.9, 15.1, 20.6, 24.2, 28.4, 32.6, 34.6],
+  ciz(t, u) {
+    u.$("bekle").textContent = "Görülmedi" + ".".repeat(Math.floor(t * 2) % 4);
+    document.querySelectorAll(".parca").forEach((el, i) => {
+      const sira = [4, 0, 8, 2, 10, 6, 1, 7, 3, 11, 5, 9].indexOf(i);
+      const a = 21.2 + sira * 0.42;
+      const p = u.yay(u.gec(t, a, a + 1.0));
+      const hx = 204 + (i % 3) * 224, hy = 620 + Math.floor(i / 3) * 204;
+      const dx = 80 + u.tohum(i) * 700, dy = 640 + u.tohum(i + 20) * 760;
+      el.style.left = u.ara(dx, hx, p) + Math.sin(t * 2 + i) * 16 * (1 - Math.min(1, p)) + "px";
+      el.style.top = u.ara(dy, hy, p) + Math.cos(t * 1.7 + i) * 16 * (1 - Math.min(1, p)) + "px";
+      el.style.transform = `rotate(${(u.tohum(i + 7) - 0.5) * 70 * (1 - p)}deg) scale(${u.ara(0.72, 1.002, Math.min(1, p))})`;
+      el.style.zIndex = String(t >= a ? 20 + sira : i);
+      el.style.boxShadow = t >= 26.4 ? "none" : "0 10px 24px rgba(0,0,0,.35)";
+    });
+  },
+});
+</script>

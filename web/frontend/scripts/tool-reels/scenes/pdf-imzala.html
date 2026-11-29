@@ -1,0 +1,64 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* İMZA ÇİZGİSİ: yazıcısı olmayan biri sözleşmeyi telefondan imzalayıp geri gönderir. */
+.imza{fill:none;stroke:#1d4ed8;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const YOL = "M14 96 C40 20 72 14 66 74 C62 120 34 128 52 84 C74 36 108 52 104 92 C102 116 122 60 142 62 C158 66 138 104 160 98 C184 90 188 54 206 60 C224 68 196 106 224 96 C248 84 252 40 270 52 C292 70 262 112 300 88 C330 70 352 96 388 58";
+const IMZA = (id, w) => `<svg width="${w}" height="${w * 0.36}" viewBox="0 0 400 144"><path ${id ? `id="${id}"` : ""} class="imza" d="${YOL}"/></svg>`;
+const BELGE = (ek) => `<div style="font-size:40px;font-weight:900">HİZMET SÖZLEŞMESİ</div>${'<div class="satir"></div>'.repeat(8)}<div style="margin-top:60px;display:flex;justify-content:flex-end"><div style="width:360px;text-align:center"><div style="height:140px;position:relative">${ek || ""}</div><div style="border-top:4px solid #0b1220;padding-top:14px;font-size:28px;font-weight:800">İmza</div></div></div>`;
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+KIT.kur({
+  ad: "PDF İmzala",
+  renk: { zemin: "#f1f5f9", yazi: "#0f172a", vurgu: "#1d4ed8", kotu: "#be123c", leke: "rgba(29,78,216,.14)", vzemin: "linear-gradient(#eff6ff,#bfdbfe)", vyazi: "#0b1a3a", vvurgu: "#1d4ed8", vadres: "#0b1a3a", vadresyazi: "#fff" },
+  html: `
+  ${SAH(0.3, 6.4, "alt", `<div class="kagit k" style="left:210px;top:620px;width:660px;height:860px;padding:56px">${BELGE()}</div><div class="k" id="burada" style="left:560px;top:1130px;font-size:36px;font-weight:900;color:#be123c">imzan buraya ↓</div>`)}
+  ${SAH(6.5, 9.4, "sag", `<div class="kagit k" style="left:240px;top:720px;width:600px;height:520px;padding:50px;text-align:center"><div style="font-size:120px">🖨️</div><div style="margin-top:20px;font-size:44px;font-weight:900">Yazıcı arıyorsun</div><div style="margin-top:18px;font-size:34px;color:#64748b">Kırtasiye de kapanmış.</div></div>`)}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1360px"><span>✕ Yarına kalır</span></div>
+  ${SAH(9.5, 12.8, "sag", `<div class="kagit k" style="left:240px;top:720px;width:600px;height:520px;padding:60px;rotate:-7deg;filter:brightness(.82) contrast(.85)"><div style="font-size:30px;color:#64748b;font-weight:800">peçeteye attığın imzanın fotoğrafı</div><div style="margin-top:60px;background:#e7e5e4;padding:30px;border-radius:10px">${IMZA("", 420)}</div></div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1360px"><span>✕ Gri kutu gibi duruyor</span></div>
+  ${SAH(12.9, 16.0, "sag", `<div class="kagit k" style="left:240px;top:680px;width:600px;height:680px;padding:50px">${BELGE('<div style="font:italic 52px cursive;color:#1d4ed8;padding-top:60px">Deniz Kaya</div>')}</div>`)}
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1440px"><span>✕ Adını yazmak imza değil</span></div>
+
+  ${SAH(16.1, 29.8, "alt", `<div class="kagit k" id="soz" style="left:210px;top:620px;width:660px;height:860px;padding:56px">${BELGE('<div id="yerlesen" style="position:absolute;left:20px;top:10px">' + IMZA("", 320) + "</div>")}</div><div class="kart k" id="pad" style="left:100px;top:1010px;width:880px;height:520px;padding:44px"><div style="font-size:36px;font-weight:900">İmzanı çiz</div><div style="margin-top:26px;border:4px dashed #93c5fd;border-radius:26px;height:340px;display:flex;align-items:center;justify-content:center">${IMZA("cizgi", 720)}</div></div>`)}
+
+  ${SAH(30.1, 99, "alt", `<div class="kagit k" style="left:210px;top:620px;width:660px;height:760px;padding:56px">${BELGE('<div style="position:absolute;left:20px;top:10px">' + IMZA("", 320) + "</div>")}</div>`)}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1460px"><span>✓ İmzalı dosya hazır</span></div>`,
+  metin: [
+    [0, 3.2, "“İmzalayıp<br><em>geri gönderin.</em>”"],
+    [3.2, 6.4, "Elinde yalnız<br><b>telefonun</b> var."],
+    [6.4, 9.4, "“Yazdırıp<br>imzalasam?”"],
+    [9.4, 12.8, "“İmzamın fotoğrafını<br>yapıştırsam?”"],
+    [12.8, 16.0, "“Adımı<br>yazıversem?”"],
+    [16.0, 18.7, "Parmağınla<br><em>doğrudan üstüne.</em>"],
+    [18.7, 24.2, "İmzanı<br><em>bir kez çiz.</em>"],
+    [24.2, 30.0, "Sonra yerine<br><em>sürükle.</em>"],
+    [30.0, 35, "Yazıcısız,<br><em>tarayıcısız.</em>"],
+  ],
+  cozum: 17.2,
+  haplar: { bas: 22.0, bit: 30.0, liste: ["Cihazından çıkmaz", "Yeri sen belirlersin", "Sadece sende kalır"], yer: [[110, 1565], ["sag", 1660], [90, 1750]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: { baslik: "İmza için<br><em>yazıcı arama.</em>", rozet: "Sözleşmen cihazından çıkmaz.<br>Sadece sende kalır.", not: "Çizilen imza, nitelikli elektronik imza yerine geçmez." },
+  vitrin: { bicim: "kalem", ust: "İmzalamak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ İmza bekleyen arkadaşına gönder", araclar: ["İmza İste", "Form Doldur", "PDF Yorumla", "PDF Şifrele", "PDF Düzenle", "Filigran Ekle", "PDF'ye QR Kod Ekle", "PDF Birleştir", "PDF Sıkıştır", "Belge Tarayıcı", "PDF Karşılaştır", "Sayfa Numarası"] },
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [23.4, "tik"], [26.6, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 5.4, 11.9, 15.1, 20.8, 23.0, 27.8, 32.8, 34.8],
+  ciz(t, u) {
+    u.$("burada").style.translate = `0 ${Math.sin(t * 5) * 10}px`;
+    const yol = u.$("cizgi"), boy = yol.getTotalLength();
+    yol.style.strokeDasharray = boy; yol.style.strokeDashoffset = boy * (1 - u.gec(t, 19.4, 23.2));
+    const in_ = u.yay(u.gec(t, 18.2, 19.2)), kapan = u.yum2(u.gec(t, 24.2, 25.0));
+    u.$("pad").style.transform = `translateY(${(1 - in_) * 900 + kapan * 1000}px)`;
+    u.$("pad").style.opacity = 1 - kapan;
+    const git = u.yum2(u.gec(t, 24.8, 26.6));
+    const el = u.$("yerlesen");
+    el.style.opacity = u.gec(t, 24.8, 25.1);
+    el.style.transform = `translate(${(1 - git) * -300}px, ${(1 - git) * -380}px) scale(${1 + (1 - git) * 0.7})`;
+    el.style.outline = t >= 25.0 && t < 27.6 ? "4px dashed #2563eb" : "none";
+  },
+});
+</script>

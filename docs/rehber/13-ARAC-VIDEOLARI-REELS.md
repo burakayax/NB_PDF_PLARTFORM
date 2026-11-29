@@ -48,9 +48,11 @@ güvenlik mesajı hikâyenin içinde küçük etiketlerle verilir ve her videoda
 Eski ekran kaydı biçimi kaldırıldı. Bağlayıcı kurallar ve ekleme adımları:
 `web/frontend/scripts/tool-reels/README.md`.
 
-**Şu an sahnesi hazır olan 4 araç:** UDF → PDF, Görsel Sıkıştır, Aranabilir PDF, PDF → Excel.
-Otomatik sıra yalnız bu araçlar arasında döner; dördü de paylaşılınca baştan başlar (sıklığı buna göre seç).
-Yeni sahne ekledikçe sıraya kendiliğinden katılır. Videolar yaklaşık 40 saniyedir.
+**Sahnesi hazır olan araç: 74** (sitedeki 75 aracın biri hariç). Videolar yaklaşık 41–44 saniyedir.
+Otomatik sıra bu araçlar arasında döner; hepsi paylaşılınca baştan başlar (sıklığı buna göre seç).
+
+**Beklemede: PDF Düzleştir.** Araç, forma doldurulan yazıyı ve işaret kutusunu sayfaya işlemeden siliyor.
+Sahnesi yazıldı ama bu hata giderilmeden videosu yayına alınmaz.
 
 ## Güvenlik ve dayanıklılık notları
 

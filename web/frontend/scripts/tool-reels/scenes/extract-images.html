@@ -1,0 +1,78 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* KATALOG: sayfanın içinden fotoğraflar tek tek havalanıp bir klasöre dizilir. */
+.foto{position:absolute;width:300px;height:240px;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.28);border:6px solid #fff}
+.foto svg{display:block;width:100%;height:100%}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const RENK = [["#fde2e4", "#b45309"], ["#dbeafe", "#0f766e"], ["#dcfce7", "#7c3aed"], ["#fef9c3", "#be123c"]];
+const FOTO = (i) => `<svg viewBox="0 0 300 240"><rect width="300" height="240" fill="${RENK[i][0]}"/><ellipse cx="150" cy="206" rx="106" ry="14" fill="#000" opacity=".12"/>${[
+  `<rect x="82" y="70" width="136" height="86" rx="26" fill="${RENK[i][1]}"/><rect x="68" y="130" width="164" height="38" rx="14" fill="${RENK[i][1]}"/><path d="M92 168v36M208 168v36" stroke="#44403c" stroke-width="12"/>`,
+  `<path d="M150 50l62 58H88z" fill="${RENK[i][1]}"/><path d="M150 108v78" stroke="#44403c" stroke-width="12"/><rect x="104" y="186" width="92" height="16" rx="8" fill="#44403c"/>`,
+  `<rect x="60" y="106" width="180" height="22" rx="11" fill="${RENK[i][1]}"/><path d="M88 128l-14 76M212 128l14 76" stroke="#44403c" stroke-width="14"/><circle cx="150" cy="78" r="26" fill="#f59e0b"/>`,
+  `<path d="M112 90q-36 66 6 112h64q42-46 6-112z" fill="${RENK[i][1]}"/><path d="M150 90q-8-44-44-56M150 90q12-46 46-50" stroke="#15803d" stroke-width="10" fill="none"/>`][i]}</svg>`;
+const KATALOG = `<div style="font-size:38px;font-weight:900">ÜRÜN KATALOĞU · Sonbahar</div><div style="display:grid;grid-template-columns:300px 300px;gap:34px;margin-top:34px">${[0, 1, 2, 3].map((i) => `<div><div style="width:300px;height:240px;border-radius:14px;overflow:hidden">${FOTO(i)}</div><div class="satir" style="width:80%"></div></div>`).join("")}</div>`;
+KIT.kur({
+  ad: "Görselleri Çıkar",
+  renk: { zemin: "#fff1f2", vurgu: "#be123c", leke: "rgba(244,63,94,.15)", vzemin: "linear-gradient(#4c0519,#1f0208)", vyazi: "#fff1f2", vvurgu: "#fb7185" },
+  html: `
+  <div class="kagit k" data-gir="0.3" data-cik="6.3" data-fx="alt" style="left:162px;top:620px;width:756px;height:860px;padding:56px">${KATALOG}</div>
+  <div class="foto k" data-gir="6.4" data-cik="9.4" data-fx="pat" style="left:240px;top:760px;width:600px;height:480px;filter:blur(5px)">${FOTO(0)}</div>
+  <div class="damga" data-gir="7.1" data-cik="9.4" data-fx="pat" style="top:1320px"><span>✕ Büyütünce bulanık</span></div>
+  <div class="k" data-gir="9.5" data-cik="12.8" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px">${[0, 1, 2].map((i) => `<div class="foto k" style="left:${200 + i * 110}px;top:${660 + i * 200}px;width:470px;height:300px;rotate:${(i - 1) * 5}deg">${FOTO(i)}<div style="position:absolute;left:0;right:0;top:0;height:46px;background:#111;color:#fff;font-size:24px;padding:8px 18px">23:4${i} · ◀ geri · ⋯</div></div>`).join("")}</div>
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1360px"><span>✕ Tek tek kırpmakla bitmez</span></div>
+  <div class="kart k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:150px;top:780px;width:780px;height:420px;padding:54px"><div style="font-size:30px;color:#64748b;font-weight:700">Tedarikçiye mesaj</div><div style="margin-top:30px;background:#f1f5f9;border-radius:28px;padding:34px;font-size:38px;font-weight:700">Fotoğrafları ayrıca yollar mısınız?</div><div style="margin-top:30px;font-size:34px;color:#94a3b8">“Hafta içinde bakarız.”</div></div>
+  <div class="damga" data-gir="14.5" data-cik="16.0" data-fx="pat" style="top:1300px"><span>✕ Site bu akşam güncellenecek</span></div>
+
+  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="kagit k" id="kat" style="left:162px;top:620px;width:756px;height:860px;padding:56px">${KATALOG}</div>
+    ${[0, 1, 2, 3].map((i) => `<div class="foto k ucan">${FOTO(i)}</div>`).join("")}
+    <div class="dosya k" id="zip" style="left:210px;top:1340px;width:660px;z-index:3"><i style="--r:#ca8a04">ZIP</i><div><b>gorseller.zip</b><small id="adet">0 görsel ayrıldı</small></div></div>
+  </div>
+
+  <div class="kart k" data-gir="30.1" data-fx="alt" style="left:90px;top:640px;width:900px;height:800px;padding:44px"><div style="font-size:34px;font-weight:900">Mağaza sayfan</div><div style="display:grid;grid-template-columns:390px 390px;gap:32px;margin-top:30px">${[0, 1, 2, 3].map((i) => `<div class="vit" style="height:250px;border-radius:20px;overflow:hidden">${FOTO(i)}</div>`).join("")}</div></div>
+  <div class="damga iyi" data-gir="32.0" data-fx="pat" style="top:1400px"><span>✓ Ürünler yayında</span></div>`,
+  metin: [
+    [0, 3.2, "Fotoğraflar<br><em>PDF'in içinde.</em>"],
+    [3.2, 6.4, "Siteye tek tek<br>lazım."],
+    [6.4, 9.5, "Ekran görüntüsü<br><b>kurtarmıyor.</b>"],
+    [9.5, 12.8, "“Hepsini tek tek<br>kırpsam?”"],
+    [12.8, 16.0, "“Yeniden<br>istesem?”"],
+    [16.0, 18.7, "Fotoğraflar zaten<br><em>dosyanın içinde.</em>"],
+    [18.7, 21.6, "Hepsini<br><em>birden çıkar.</em>"],
+    [21.6, 26.8, "Çıkarmak için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [26.8, 30.0, "Her fotoğraf<br><em>ayrı dosya.</em>"],
+    [30.0, 35, "Kırpma yok.<br><em>Beklemek yok.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 30.0, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "Tek ZIP olarak iner"] },
+  sonBas: 33.4,
+  sonBitis: 37.6,
+  son: { baslik: "Ekran görüntüsü alma.<br><em>Aslını çıkar.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Fotoğraflar PDF'e hangi netlikte konduysa o netlikte çıkar." },
+  vitrin: { bicim: "petek", ust: "Fotoğraf çıkarmak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Ürün yükleyen birine gönder", araclar: ["Görsel Boyutlandır", "Görsel Sıkıştır", "Fotoğraf Stüdyosu", "PDF'ten Görsele", "Görselden PDF'e", "PDF Kesit Al", "PDF Sıkıştır", "Veri Çıkar", "PDF'ten Excel'e", "Sayfa Düzeni"] },
+  sesler: [[3.4, "tik"], [7.1, "olumsuz"], [11.1, "olumsuz"], [14.5, "olumsuz"], [18.6, "gecis"], [21.6, "tik"], [22.8, "tik"], [24.0, "tik"], [25.2, "tik"], [26.6, "basari"], [32.0, "basari"]],
+  kontrol: [1.8, 7.8, 11.9, 15.2, 20.6, 23.8, 28.4, 32.8, 34.8],
+  ciz(t, u) {
+    let n = 0;
+    document.querySelectorAll(".ucan").forEach((el, i) => {
+      const a = 21.4 + i * 1.2;
+      const p = u.yum2(u.gec(t, a, a + 1.6));
+      const x0 = 218 + (i % 2) * 334, y0 = 756 + Math.floor(i / 2) * 296;
+      const x1 = 90 + i * 200, y1 = 1130 + (i % 2) * 34;
+      el.style.opacity = t >= a ? 1 : 0;
+      el.style.left = u.ara(x0, x1, p) + "px";
+      el.style.top = u.ara(y0, y1, p) - Math.sin(Math.PI * p) * 220 + "px";
+      el.style.transform = `scale(${u.ara(0.98, 0.82, p)}) rotate(${Math.sin(Math.PI * p) * (i % 2 ? 16 : -16) + (i - 1.5) * 5 * p}deg)`;
+      el.style.zIndex = String(2);
+      if (t >= a + 1.4) n++;
+    });
+    u.$("adet").textContent = n + " görsel ayrıldı";
+    u.$("kat").style.opacity = u.ara(1, 0.55, u.gec(t, 24.5, 26.5));
+    document.querySelectorAll(".vit").forEach((el, i) => { el.style.transform = `scale(${u.yay(u.gec(t, 30.7 + i * 0.25, 31.6 + i * 0.25))})`; });
+  },
+});
+</script>

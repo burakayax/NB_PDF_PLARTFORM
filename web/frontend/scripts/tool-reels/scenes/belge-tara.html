@@ -1,0 +1,76 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* MASADAKİ TUTANAK: masa üstünde yamuk ve gölgeli duran kâğıt, köşeleri bulunup düz belge olur. */
+.masa{position:absolute;left:90px;top:620px;width:900px;height:860px;border-radius:44px;background:repeating-linear-gradient(94deg,#7c4a21 0 38px,#6f411d 38px 76px);box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden}
+.foto{position:absolute;width:540px;height:700px;padding:46px;background:#e7e5e4;color:#1c1917}
+.golge{position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(0,0,0,.5))}
+.nok{position:absolute;width:58px;height:58px;margin:-29px;border-radius:50%;background:#38bdf8;border:8px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const ICERIK = `<div style="font-size:36px;font-weight:900">TESLİM TUTANAĞI</div><div style="margin-top:14px;font-size:26px;font-weight:700">Daire anahtarları teslim edilmiştir.</div>${'<div class="satir" style="background:#a8a29e"></div>'.repeat(9)}<div style="margin-top:56px;display:flex;justify-content:space-between;font-size:26px;font-weight:900"><span>Teslim eden ✍️</span><span>Teslim alan ✍️</span></div>`;
+const YAMUK = (ek) => `<div class="masa"><div class="foto" ${ek || ""} style="left:180px;top:80px;transform:perspective(1400px) rotateX(26deg) rotate(-11deg)">${ICERIK}<div class="golge"></div></div></div>`;
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+KIT.kur({
+  ad: "Belge Tarayıcı",
+  renk: { zemin: "#0c1a2b", yazi: "#ffffff", vurgu: "#7dd3fc", kotu: "#fb7185", leke: "rgba(56,189,248,.18)", vzemin: "radial-gradient(circle at 50% 55%,#123a5c,#071120)", vyazi: "#ffffff", vvurgu: "#0284c7" },
+  html: `
+  ${SAH(0.3, 6.4, "alt", YAMUK())}
+  ${SAH(6.5, 9.4, "sag", `<div class="kart k" style="left:100px;top:720px;width:880px;height:430px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">ÖRNEK MESAJ</div><div style="margin-top:30px;border-radius:30px;background:#e0f2fe;padding:36px;font-size:44px;font-weight:800">Bu fotoğraf olmuş, bana düzgün belge lazım.</div></div>`)}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1280px"><span>✕ Masa da görünüyor</span></div>
+  ${SAH(9.5, 12.8, "sag", `<div class="kagit k" style="left:290px;top:700px;width:500px;height:640px;overflow:hidden;background:#e7e5e4"><div style="position:absolute;inset:60px 10px 10px 30px;transform:rotate(-9deg) scale(1.25);padding:20px">${ICERIK}</div></div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1420px"><span>✕ Kırptın, yazı da gitti</span></div>
+  ${SAH(12.9, 16.0, "sag", `<div class="kagit k" style="left:240px;top:720px;width:600px;height:520px;padding:50px;text-align:center"><div style="font-size:120px">🏃</div><div style="margin-top:20px;font-size:44px;font-weight:900">Tarayıcı olan bir yer ara</div><div style="margin-top:18px;font-size:34px;color:#64748b">Telefon cebindeyken.</div></div>`)}
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1360px"><span>✕ Yol, sıra, masraf</span></div>
+
+  ${SAH(16.1, 25.3, "alt", `<div class="masa"></div><div class="foto" id="canli">${ICERIK}<div class="golge" style="opacity:.55"></div></div><svg width="1080" height="1920" style="position:absolute;left:0;top:0"><polygon id="cerceve" fill="rgba(56,189,248,.16)" stroke="#38bdf8" stroke-width="9" stroke-linejoin="round"/></svg>${[0, 1, 2, 3].map((i) => `<div class="nok" id="n${i}"></div>`).join("")}`)}
+  <div class="kagit k" id="duz" style="left:230px;top:640px;width:620px;height:800px;padding:56px">${ICERIK}</div>
+  <div class="dosya k" data-gir="27.4" data-cik="29.8" data-fx="pat" style="left:210px;top:1470px;width:660px"><i>PDF</i><div><b>Anahtar_Teslim_Tutanagi.pdf</b><small>düz belge</small></div></div>
+
+  ${SAH(30.1, 99, "alt", `<div class="kagit k" style="left:260px;top:640px;width:560px;height:720px;padding:46px">${ICERIK}</div>`)}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1460px"><span>✓ Belge gibi belge</span></div>`,
+  metin: [
+    [0, 3.2, "İmzalı kâğıt<br><em>elinde.</em>"],
+    [3.2, 6.4, "Çektiğin fotoğraf<br><b>yamuk ve gölgeli.</b>"],
+    [6.4, 9.4, "“Böyle<br>göndersem?”"],
+    [9.4, 12.8, "“Kenarlarını<br>kırpsam?”"],
+    [12.8, 16.0, "“Tarayıcı mı<br>arasam?”"],
+    [16.0, 18.7, "Telefonun<br><em>tarayıcın olsun.</em>"],
+    [18.7, 24.6, "Köşeleri bulur,<br><em>istersen düzeltirsin.</em>"],
+    [24.6, 30.0, "Masa gider,<br><em>belge kalır.</em>"],
+    [30.0, 35, "Düz bir<br><em>PDF olarak.</em>"],
+  ],
+  cozum: 17.2,
+  haplar: { bas: 23.0, bit: 30.0, liste: ["Taranan sayfa telefonunda hazırlanır", "Köşeler senin kontrolünde"], yer: [[70, 1665], [300, 1760]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: { baslik: "Fotoğraf gönderme,<br><em>belge gönder.</em>", rozet: "Sayfan telefonunda hazırlanır.<br>Hesabına kaydetmek senin seçimin.", kilit: false, not: "Telefonda, arka kamerayla çalışır." },
+  vitrin: { bicim: "tarama", ust: "Taramak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Kâğıt fotoğrafı yollayana gönder", araclar: ["Aranabilir PDF (OCR)", "Eğri Taramayı Düzelt", "Görselden PDF'e", "Taranmış PDF'ten Metne (OCR)", "PDF Sıkıştır", "PDF Birleştir", "PDF İmzala", "Kimlik Ön–Arka Tek Sayfa", "TIFF'ten PDF'e", "PDF Döndür", "Siyah-Beyaz Yap", "PDF Şifrele"] },
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.4, "tik"], [19.8, "tik"], [20.2, "tik"], [20.6, "tik"], [24.8, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.2, 22.6, 27.8, 32.8, 34.8],
+  ciz(t, u) {
+    const f = u.$("canli");
+    f.style.left = "270px"; f.style.top = "690px";
+    f.style.transform = "perspective(1400px) rotateX(26deg) rotate(-11deg)";
+    // Kâğıdın ekrandaki dört köşesi (yukarıdaki dönüşümün sonucu).
+    const HEDEF = [[289, 749], [786, 654], [909, 1273], [225, 1404]];
+    const BAS = [[150, 660], [930, 660], [930, 1440], [150, 1440]];
+    const bul = u.yum2(u.gec(t, 19.0, 20.8));
+    const oyna = Math.sin(Math.PI * u.gec(t, 21.6, 23.4));
+    const k = HEDEF.map((h, i) => [u.ara(BAS[i][0], h[0], bul) + (i === 1 ? 46 * oyna : 0), u.ara(BAS[i][1], h[1], bul) - (i === 1 ? 34 * oyna : 0)]);
+    u.$("cerceve").setAttribute("points", k.map((p) => p.join(",")).join(" "));
+    k.forEach((p, i) => {
+      const el = u.$("n" + i);
+      el.style.left = p[0] + "px"; el.style.top = p[1] + "px";
+      el.style.transform = `scale(${u.yay(u.gec(t, 18.2 + i * 0.12, 19.0 + i * 0.12)) * (i === 1 ? 1 + 0.35 * oyna : 1)})`;
+    });
+    const d = u.$("duz"), p = u.yum2(u.gec(t, 24.6, 26.0));
+    d.style.display = t >= 24.6 && t < 29.8 ? "block" : "none";
+    d.style.transform = `perspective(1400px) rotateX(${26 * (1 - p)}deg) rotate(${-11 * (1 - p)}deg) scale(${u.ara(0.88, 1, p) + 0.03 * Math.sin(Math.PI * u.gec(t, 26.0, 26.6))})`;
+    d.style.background = p > 0.6 ? "#fff" : "#e7e5e4";
+  },
+});
+</script>

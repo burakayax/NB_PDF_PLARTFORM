@@ -1,0 +1,79 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* FERMUAR: ön yüzler soldan, arka yüzler sağdan gelir ve fermuar gibi birbirine geçer. */
+.yz{position:absolute;width:250px;height:100px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.on2{background:#fff;color:#0f172a}
+.ar2{background:#a3e635;color:#1a2e05}
+.bas{position:absolute;width:360px;text-align:center;font-size:32px;font-weight:900}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const YIGIN = (x, ad, sinif, liste) => `<div class="bas" style="left:${x - 55}px;top:615px">${ad}</div>${liste.map((n, i) => `<div class="yz ${sinif}" style="left:${x}px;top:${690 + i * 118}px">${n}</div>`).join("")}`;
+const SIRA = (liste, id) => `<div class="k" id="${id}" style="left:0;top:0;width:1080px;height:1920px">${liste.map((n, i) => `<div class="yz ${n % 2 ? "on2" : "ar2"} srk" style="left:415px;top:${610 + i * 112}px;height:96px">s. ${n}</div>`).join("")}</div>`;
+KIT.kur({
+  ad: "Sırayla Birleştir",
+  renk: { zemin: "#14241a", yazi: "#ffffff", vurgu: "#a3e635", kotu: "#fb7185", leke: "rgba(163,230,53,.15)", vzemin: "linear-gradient(#f7fee7,#d9f99d)", vyazi: "#14241a", vvurgu: "#4d7c0f", vadres: "#14241a", vadresyazi: "#fff" },
+  html: `
+  <div class="k" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="dosya" style="position:absolute;left:150px;top:760px;width:780px"><i style="--r:#0f172a">PDF</i><div><b>on_yuzler.pdf</b><small>1, 3, 5, 7. sayfalar</small></div></div>
+    <div class="dosya" style="position:absolute;left:150px;top:1000px;width:780px"><i style="--r:#4d7c0f">PDF</i><div><b>arka_yuzler.pdf</b><small>2, 4, 6, 8. sayfalar</small></div></div></div>
+  <div class="k" data-gir="3.3" data-cik="9.3" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px">${SIRA([1, 3, 5, 7, 2, 4, 6, 8], "ucuca")}</div>
+  <div class="damga" data-gir="6.8" data-cik="9.3" data-fx="pat" style="top:1540px"><span>✕ Sıra: 1, 3, 5, 7, 2, 4…</span></div>
+  <div class="k" data-gir="9.4" data-cik="12.8" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px">${[1, 3, 5, 7, 2, 4, 6, 8].map((n, i) => `<div class="yz ${n % 2 ? "on2" : "ar2"} surukle" data-i="${i}" style="left:${200 + (i % 2) * 430}px;top:${640 + Math.floor(i / 2) * 190}px">s. ${n}</div>`).join("")}<div class="k" id="parmak" style="font-size:120px">👆</div></div>
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1500px"><span>✕ 60 sayfada elle dizilmez</span></div>
+  <div class="kart k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:150px;top:720px;width:780px;height:500px;padding:54px;text-align:center"><div style="font-size:130px">📠</div><div style="font-size:42px;font-weight:900;margin-top:20px">Hepsini baştan tara</div><div style="font-size:34px;color:#475569;margin-top:20px">Tarayıcı yalnızca tek yüz alıyor.</div></div>
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1340px"><span>✕ Yine aynı sonuç çıkar</span></div>
+
+  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="k bas" id="b1" style="left:60px;top:565px">Ön yüzler</div><div class="k bas" id="b2" style="left:660px;top:565px">Arka yüzler</div>
+    ${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<div class="yz ${n % 2 ? "on2" : "ar2"} ferm" data-n="${n}">s. ${n}</div>`).join("")}
+  </div>
+
+  <div class="kart k" data-gir="30.1" data-fx="alt" style="left:170px;top:630px;width:740px;height:780px;padding:46px"><div style="font-size:34px;font-weight:900">Sozlesme_tam.pdf</div><div style="display:grid;grid-template-columns:300px 300px;gap:28px 48px;margin-top:40px">${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<div class="hz" style="height:122px;border-radius:16px;border:4px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900">s. ${n}</div>`).join("")}</div></div>
+  <div class="damga iyi" data-gir="32.0" data-fx="pat" style="top:1470px"><span>✓ 1'den 8'e eksiksiz sıra</span></div>`,
+  metin: [
+    [0, 3.2, "Tarama iki ayrı<br><em>dosya oldu.</em>"],
+    [3.2, 6.4, "Uç uca<br>birleştirdin…"],
+    [6.4, 9.3, "<b>Sıra bozuk.</b>"],
+    [9.3, 12.8, "“Sürükleyip<br>dizsem?”"],
+    [12.8, 16.0, "“Baştan<br>tarasam?”"],
+    [16.0, 18.7, "Dosyaları uç uca değil,<br><em>sırayla</em> birleştir."],
+    [18.7, 21.6, "İki dosyayı<br><em>birlikte yükle.</em>"],
+    [21.6, 26.8, "Dizmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [26.8, 30.0, "Bir ondan,<br><em>bir bundan.</em>"],
+    [30.0, 35, "Dosya artık<br><em>okunur.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 30.0, liste: ["Dosyan bizden silinir", "Sendeki dosyalar kalır", "Ters sıra seçeneği var"], yer: [["sol", 1530], ["sag", 1590], [250, 1690]] },
+  sonBas: 33.4,
+  sonBitis: 37.6,
+  son: { baslik: "Ön ve arka yüzü<br><em>tek hamlede diz.</em>", rozet: "Dosyan iş bitince bizden silinir.<br>Sendeki dosyalar kalır.", not: "Arka yüzler sondan başa tarandıysa ters sıra seçeneğini aç." },
+  vitrin: { bicim: "akis", ust: "Sıraya dizmek sadece biri.", alt: "tek sitede, tarayıcında.", cta: "★ Kaydet, tarama gününde lazım olur", araclar: ["PDF Birleştir", "Sayfa Sırala", "PDF Böl", "Sayfa Sil", "PDF Döndür", "Eğri Taramayı Düzelt", "Belge Tarayıcı", "Sayfa Numarası", "PDF Sıkıştır", "Aranabilir PDF (OCR)"] },
+  sesler: [[3.8, "tik"], [6.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [22.2, "tik"], [22.7, "tik"], [23.2, "tik"], [23.7, "tik"], [24.2, "tik"], [24.7, "tik"], [25.2, "tik"], [25.7, "tik"], [26.8, "basari"], [32.0, "basari"]],
+  kontrol: [1.8, 7.8, 11.9, 15.1, 20.8, 24.0, 28.4, 32.8, 34.8],
+  ciz(t, u) {
+    document.querySelectorAll("#ucuca .srk").forEach((el, i) => { const p = u.yay(u.gec(t, 3.5 + i * 0.22, 4.2 + i * 0.22)); el.style.opacity = t >= 3.5 + i * 0.22 ? 1 : 0; el.style.transform = `translateX(${(1 - p) * (i < 4 ? -600 : 600) + u.sars(t, 6.8, 18) * (i % 2 ? 1 : -1)}px)`; });
+    const s = document.querySelectorAll(".surukle")[4];
+    const git = u.yum2(u.gec(t, 9.9, 11.0));
+    s.style.transform = `translate(${git * 210}px, ${-git * 250}px) rotate(${git * 9}deg)`; s.style.zIndex = "5";
+    u.$("parmak").style.left = 300 + git * 210 + "px"; u.$("parmak").style.top = 1070 - git * 250 + "px"; u.$("parmak").style.zIndex = "6";
+    document.querySelectorAll(".ferm").forEach((el) => {
+      const n = +el.dataset.n, solda = n % 2 === 1, sira = Math.floor((n - 1) / 2);
+      const gir = u.yay(u.gec(t, 19.0 + sira * 0.2, 19.8 + sira * 0.2));
+      const a = 21.9 + (n - 1) * 0.5;
+      const p = u.yum2(u.gec(t, a, a + 0.8));
+      const x0 = (solda ? 115 : 715) + (solda ? -1 : 1) * (1 - Math.min(1, gir)) * 500, y0 = 690 + sira * 150;
+      el.style.left = u.ara(x0, 415 + (solda ? -22 : 22) * (1 - u.gec(t, 26.6, 27.4)), p) + "px";
+      el.style.top = u.ara(y0, 610 + (n - 1) * 112, p) + "px";
+      el.style.height = "96px";
+      el.style.zIndex = String(p > 0 ? 10 + n : 1);
+    });
+    u.$("b1").style.opacity = 1 - u.gec(t, 22.4, 23.2);
+    u.$("b2").style.opacity = 1 - u.gec(t, 22.4, 23.2);
+    document.querySelectorAll(".hz").forEach((el, i) => { const on = t >= 30.6 + i * 0.16; el.style.borderColor = on ? "#10b981" : "#cbd5e1"; el.style.background = on ? "#d1fae5" : "#fff"; });
+  },
+});
+</script>
