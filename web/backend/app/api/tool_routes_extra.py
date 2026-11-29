@@ -449,7 +449,7 @@ def _hex_to_rgb01(hex_str: str | None) -> tuple[float, float, float]:
 async def _editor_quota_identity(request: Request, authorization: str | None) -> dict[str, Any]:
     """PDF Düzenle günlük hak kimliği: {unlimited, key, limit, guest, user_id}.
 
-    Misafir → IP özeti (1/gün); oturum açmış ücretsiz → kullanıcı (2/gün), Başlangıç (10/gün);
+    Misafir → IP özeti (1/gün); oturum açmış ücretsiz → kullanıcı (2/gün), Başlangıç (5/gün);
     Plus/Pro/Business/yönetici sınırsız. Geçersiz jeton misafir sayılır."""
     key = _edl.guest_key(_client_ip(request))
     limit = _edl.GUEST_DAILY_LIMIT
@@ -490,6 +490,23 @@ async def _editor_quota_consume(ident: dict[str, Any]) -> dict[str, Any]:
         ok, used, lim = _edl.consume(ident["key"], ident["limit"])
         dec = {"allowed": ok, "used": used, "limit": lim, "resetAt": _edl.reset_at_iso(), "guest": ident["guest"]}
     return dec
+
+
+@router.get("/edit-text/quota")
+@limiter.limit("60/minute")
+async def edit_text_quota(
+    request: Request,
+    authorization: Annotated[str | None, Header(alias="Authorization")] = None,
+):
+    """PDF Düzenle hak durumu (hak DÜŞMEZ). Arayüz dosyayı yüklemeden ÖNCE sorar."""
+    ident = await _editor_quota_identity(request, authorization)
+    if ident["unlimited"]:
+        return {"unlimited": True, "allowed": True}
+    dec = await _editor_quota_peek(ident)
+    return {
+        "unlimited": False, "allowed": bool(dec.get("allowed")), "used": dec.get("used"),
+        "limit": dec.get("limit"), "resetAt": dec.get("resetAt"), "guest": ident["guest"],
+    }
 
 
 @router.post("/edit-text")
@@ -829,12 +846,19 @@ async def tool_pdf_analyze(
     file: UploadFile = File(...),
     password: str = Form(""),
     ocr: str = Form(""),
+    authorization: Annotated[str | None, Header(alias="Authorization")] = None,
 ):
     """Her sayfadaki öğeleri (metin span'leri + görseller) bbox/renk/boyutla döndürür
     → frontend her öğeyi tıklanıp düzenlenebilir/silinebilir yapar. Misafire açık.
 
     ocr=1: metin katmanı OLMAYAN (taranmış) sayfalarda Tesseract OCR (get_textpage_ocr)
     çalıştırıp koordinatlı DÜZENLENEBİLİR metin döndürür → taranmış PDF de editörde düzenlenebilir."""
+    # Günlük hakkı kalmayana analiz YAPILMAZ (arayüzdeki engel tek başına aşılabilir). Hak düşmez.
+    _ident = await _editor_quota_identity(request, authorization)
+    if not _ident["unlimited"]:
+        _pk = await _editor_quota_peek(_ident)
+        if not _pk.get("allowed"):
+            return _editor_limit_response(_pk, _ident["guest"])
     decision = {"fileSizeLimitMB": 50}
     want_ocr = str(ocr).strip().lower() in ("1", "true", "yes")
     workdir = create_workdir()

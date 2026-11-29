@@ -249,13 +249,38 @@ export async function analyzePdf(
     let msg = "PDF analizi başarısız oldu.";
     try {
       const j = await response.json();
+      // 429 hız sınırından da gelebilir → yalnız «daily_limit» gövdesi hak hatasıdır.
+      if (j?.error === "daily_limit") {
+        throw new EditDailyLimitError(Number(j.used ?? 0), Number(j.limit ?? 0), j.resetAt ? String(j.resetAt) : null, !!j.guest);
+      }
       if (j?.detail) msg = String(j.detail);
-    } catch {
-      /* ignore */
+    } catch (e) {
+      if (e instanceof EditDailyLimitError) throw e;
+      /* JSON değilse varsayılan mesaj */
     }
     throw new Error(msg);
   }
   return response.json();
+}
+
+export type EditQuotaStatus =
+  | { unlimited: true; allowed: true }
+  | { unlimited: false; allowed: boolean; used: number; limit: number; resetAt: string | null; guest: boolean };
+
+/** PDF Düzenle hak durumu — dosya GÖNDERMEDEN sorulur. Sorulamazsa null (asıl kontrol analizde sunucuda). */
+export async function fetchEditQuota(accessToken?: string | null): Promise<EditQuotaStatus | null> {
+  try {
+    const response = await pdfFetch(`${API_BASE}/api/edit-text/quota`, {
+      method: "GET",
+      cache: "no-store",
+      headers: saasAuthHeaders(accessToken),
+    });
+    if (!response.ok) return null;
+    const j = await response.json();
+    return typeof j?.unlimited === "boolean" ? (j as EditQuotaStatus) : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Günlük limit dolunca fırlatılan özel hata — çağıran dostça mesaj + sıfırlama saati gösterir. */
@@ -275,7 +300,7 @@ export class EditDailyLimitError extends Error {
 }
 
 /** PDF Düzenle — HAZIRLAMA adımı. Dosya SUNUCUYA yüklenir; sonuç sunucuda saklanır ve
- * `{ resultId, dl, quota }` döner (bytes DÖNMEZ). Günlük hak (misafir 1, ücretsiz/Başlangıç 2)
+ * `{ resultId, dl, quota }` döner (bytes DÖNMEZ). Günlük hak (misafir 1, ücretsiz 2, Başlangıç 5)
  * BU adımda düşer; dolmuşsa `EditDailyLimitError` fırlatır. İndirme (`downloadEditedPdf`) hak düşmez. */
 /** Hazırlama yanıtındaki günlük hak durumu (hak bu adımda düşer). */
 export type EditQuota =
