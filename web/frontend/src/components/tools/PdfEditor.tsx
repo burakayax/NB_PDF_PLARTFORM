@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, useCallback, useMemo, type ReactNode } from "react";
+import { useId, Fragment, useEffect, useRef, useState, useCallback, useMemo, type ReactNode } from "react";
 import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 import { createPortal } from "react-dom";
 import { ToolResultPanel } from "../common/ToolResultPanel";
@@ -48,6 +48,7 @@ import { ProductTour, type TourStep } from "../onboarding/ProductTour";
 import { fillPageTextColors, mergeInvisibleWords, ocrScannedPagesLocal, scannedPageIndexes } from "../../lib/pdfAnalyzeClient";
 import {
   analyzePdf,
+  fetchEditQuota,
   editPdfTextPrepare,
   downloadEditedPdf,
   EditDailyLimitError,
@@ -459,6 +460,26 @@ function AutoText({ id, initial, initialHtml, className, style, onInput, onClick
   );
 }
 
+/** Önizleme filigranı: sayfayı çapraz kaplayan yarı saydam yazı. Yalnız ekran katmanı (çıktıya girmez),
+ * tıklamaları geçirir. Döşeme sayfa genişliğine oranlı → yakınlaştırma yoğunluğu değiştirmez;
+ * kırpılan her anlamlı parçada yazı kalır. Beyaz hale koyu zeminde de görünmesini sağlar. */
+function PreviewWatermark({ pageWidth, label }: { pageWidth: number; label: string }) {
+  const id = useId();
+  const w = Math.max(180, pageWidth / 2.2);
+  const h = w * 0.32;
+  return (
+    <svg aria-hidden="true" data-preview-watermark className="pointer-events-none absolute inset-0 z-[70] h-full w-full select-none">
+      <defs>
+        <pattern id={id} width={w} height={h} patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+          <text x={w / 2} y={h / 2} textAnchor="middle" fontSize={w / 15.5} fontWeight={800} fontFamily="Arial, sans-serif"
+            fill="#0f172a" fillOpacity={0.24} stroke="#ffffff" strokeOpacity={0.35} strokeWidth={w / 160} paintOrder="stroke">{label}</text>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${id})`} />
+    </svg>
+  );
+}
+
 export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
   language: Language; accessToken?: string | null; initialFile?: File | null;
   /** Başlığın HEMEN altına çizilen içerik (ör. «Nasıl çalışır?» kartı) — başlık önce, kart sonra. */
@@ -535,6 +556,8 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
   const [result, setResult] = useState<{ blob: Blob; filename: string; quota: EditQuota } | null>(null);
   // Günlük hak doldu uyarısı (popup) — yalnız misafir/ücretsiz/Başlangıç.
   const [quotaPopup, setQuotaPopup] = useState<{ used: number; limit: number; guest: boolean; resetAt: string | null; already: boolean } | null>(null);
+  // Sunucunun söylediği «bu kullanıcının hakkı sınırlı mı» bilgisi (null → plan bilgisine bakılır).
+  const [limitedByServer, setLimitedByServer] = useState<boolean | null>(null);
   // Öğe id → örneklenen arka plan rengi (#RRGGBB). Silgi/redaction bu renkle doldurulur
   // (beyaz varsayım yerine) → kırmızı/siyah/resimli zeminde beyaz kutu kalmaz.
   const [bgMap, setBgMap] = useState<Map<string, string>>(new Map());
@@ -595,6 +618,9 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
   const pageAdded = added.filter((a) => a.page === current);
   const pageImages = addedImages.filter((a) => a.page === current);
   const editCount = edits.size + added.length + addedImages.length;
+  // Önizleme filigranı: hakkı sınırlı kullanıcıda ilk değişiklikten sonra — düzenlenmiş ekranın
+  // görüntüsü alınıp belge gibi kullanılamasın. İndirilen PDF'e EKLENMEZ (yalnız ekran katmanı).
+  const showPreviewMark = editCount > 0 && (limitedByServer ?? !unlimitedPlan);
   // Taranmış PDF: hiç metin katmanı yok (yalnız görsel) → var olan yazı düzenlenemez.
   // Sayfa bazlı: görüntü ağırlıklı ve düzenlenebilir yazısı olmayan sayfa varsa OCR önerilir
   // (tek bir "Sayfa 1" yazısı artık tüm taramayı gizlemez).
@@ -615,12 +641,31 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
     finally { setOcrTried(true); setOcrBusy(false); setOcrPct(100); }
   }
 
+  /** Günlük hak dolmuşsa uyarı penceresini açar ve true döner. */
+  async function blockedByQuota(): Promise<boolean> {
+    const q = await fetchEditQuota(accessToken ?? null);
+    setLimitedByServer(q ? !q.unlimited : null);
+    if (!q || q.unlimited || q.allowed) return false;
+    setQuotaPopup({ used: q.used, limit: q.limit, guest: q.guest, resetAt: q.resetAt, already: true });
+    return true;
+  }
+
+  /** Düzenleme ekranına dönüş: hak bu arada bittiyse ekran açılmaz. */
+  async function reopenEditor(): Promise<void> {
+    if (await blockedByQuota()) return;
+    setResult(null);
+    setEditorOpen(true);
+  }
+
   async function pickFile(f: File | undefined) {
     setError(null);
     setResult(null);
     setQuotaPopup(null);
     if (!f) return;
     if (f.type !== "application/pdf") { setError(tr ? "Lütfen bir PDF seçin." : "Please choose a PDF."); return; }
+    // Hakkı kalmayanın dosyası sunucuya HİÇ gönderilmez, düzenleme ekranı açılmaz.
+    setLoadingMsg(tr ? "Hak durumu kontrol ediliyor…" : "Checking your allowance…");
+    if (await blockedByQuota()) { setLoadingMsg(null); return; }
     try {
       setFile(f);
       setLoadingMsg(tr ? "Belge analiz ediliyor…" : "Analyzing document…");
@@ -652,7 +697,8 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
       else setEditorOpen(true);
     } catch (e) {
       setFile(null);
-      setError(e instanceof Error ? e.message : tr ? "PDF açılamadı." : "Couldn't open the PDF.");
+      if (e instanceof EditDailyLimitError) setQuotaPopup({ used: e.used, limit: e.limit, guest: e.guest, resetAt: e.resetAt, already: true });
+      else setError(e instanceof Error ? e.message : tr ? "PDF açılamadı." : "Couldn't open the PDF.");
     } finally { setLoadingMsg(null); }
   }
 
@@ -1851,7 +1897,7 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
           onClose={reset}
           ratingToolSlug="pdf-duzenle"
           extraActions={
-            <button type="button" onClick={() => { setResult(null); setEditorOpen(true); }} className="inline-flex items-center gap-2 rounded-2xl border border-cyan-400/40 bg-cyan-500/10 px-5 py-3 text-sm font-bold text-cyan-100 transition duration-200 hover:scale-[1.04] hover:bg-cyan-500/20">
+            <button type="button" onClick={() => { void reopenEditor(); }} className="inline-flex items-center gap-2 rounded-2xl border border-cyan-400/40 bg-cyan-500/10 px-5 py-3 text-sm font-bold text-cyan-100 transition duration-200 hover:scale-[1.04] hover:bg-cyan-500/20">
               <Pencil className="h-4 w-4" />{tr ? "Düzenlemeye Dön" : "Back to Editor"}
             </button>
           }
@@ -1879,7 +1925,7 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
           <div className="mb-4 flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/12 text-cyan-300"><FileText className="h-5 w-5" /></span>
             <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-slate-100">{file.name}</p><p className="text-[12px] text-slate-400">{editCount > 0 ? (tr ? `${editCount} düzenleme · hazır` : `${editCount} edits · ready`) : (tr ? "Henüz düzenleme yok" : "No edits yet")}</p></div>
-            <button type="button" onClick={() => setEditorOpen(true)} className="shrink-0 rounded-lg border border-cyan-400/30 px-3 py-1.5 text-[12px] font-semibold text-cyan-200 transition hover:bg-cyan-500/10">{tr ? "Düzenle" : "Edit"}</button>
+            <button type="button" onClick={() => { void reopenEditor(); }} className="shrink-0 rounded-lg border border-cyan-400/30 px-3 py-1.5 text-[12px] font-semibold text-cyan-200 transition hover:bg-cyan-500/10">{tr ? "Düzenle" : "Edit"}</button>
             <button type="button" onClick={reset} className="shrink-0 rounded-lg px-2.5 py-1.5 text-[12px] font-semibold text-slate-400 transition hover:bg-white/[0.06] hover:text-white">{tr ? "Yeni" : "New"}</button>
           </div>
           <button type="button" onClick={() => void preparePdf()} disabled={busy || editCount === 0} className="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 px-6 py-4 text-[15px] font-bold text-white shadow-[0_12px_32px_-10px_rgba(6,182,212,0.7)] transition hover:brightness-110 disabled:opacity-40">
@@ -1933,10 +1979,10 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
                 : tr
                 ? (quotaPopup.guest
                   ? `Bugünkü ücretsiz düzenleme hakkınızı (${quotaPopup.limit}/gün) kullandınız. Ücretsiz hesap açarak günde ${EL.free} düzenleme yapabilir, Başlangıç ile günde ${EL.starter}, Plus ve üzeri planlarla sınırsız düzenleyebilirsiniz.`
-                  : `Bugünkü ücretsiz düzenleme hakkınızın tamamını (${quotaPopup.limit}/${quotaPopup.limit}) kullandınız. ${planUp === "STARTER" ? "Kesintisiz devam etmek için Plus'a geçin — düzenleme sınırsızdır." : "Başlangıç planıyla günde ${EL.starter}, Plus ve üzerinde sınırsız düzenleyebilirsiniz."}`)
+                  : `Bugünkü ücretsiz düzenleme hakkınızın tamamını (${quotaPopup.limit}/${quotaPopup.limit}) kullandınız. ${planUp === "STARTER" ? "Kesintisiz devam etmek için Plus'a geçin — düzenleme sınırsızdır." : `Başlangıç planıyla günde ${EL.starter}, Plus ve üzerinde sınırsız düzenleyebilirsiniz.`}`)
                 : (quotaPopup.guest
                   ? `You've used today's free edit (${quotaPopup.limit}/day). Create a free account for ${EL.free} a day, Starter for ${EL.starter}, or go Plus and above for unlimited editing.`
-                  : `You've used all of today's free edits (${quotaPopup.limit}/${quotaPopup.limit}). ${planUp === "STARTER" ? "Go Plus to keep editing without limits." : "Starter gives ${EL.starter} a day; Plus and above is unlimited."}`)}
+                  : `You've used all of today's free edits (${quotaPopup.limit}/${quotaPopup.limit}). ${planUp === "STARTER" ? "Go Plus to keep editing without limits." : `Starter gives ${EL.starter} a day; Plus and above is unlimited.`}`)}
             </p>
             {resetT && (
               <p className="mt-2 text-[12px] text-slate-400">{tr
@@ -2202,6 +2248,12 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
                 <Info className="mt-0.5 h-4 w-4 shrink-0" />
                 <p>{tr ? "Önizleme notu: Bir yazıyı düzenlerken beliren beyaz örtü üst/alt çizgilere taşabilir — bu yalnızca önizlemedir; indirdiğiniz PDF'te o çizgiler korunur." : "Preview note: while editing a line, the white cover may overlap the lines above/below — this is preview only; those lines are kept in the downloaded PDF."}</p>
               </div>
+              {showPreviewMark && (
+                <div className="mx-auto mb-3 flex max-w-xl items-start gap-2 rounded-xl border border-amber-400/30 bg-amber-500/[0.09] px-3 py-2 text-[12px] leading-snug text-amber-200">
+                  <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+                  <p>{tr ? "Filigran yalnız önizlemededir; «PDF'i Hazırla» ile aldığınız PDF temiz olur." : "The watermark is on the preview only; the PDF you get with «Prepare PDF» is clean."}</p>
+                </div>
+              )}
               <p className="mx-auto mb-3 max-w-xl text-center text-[12px] text-slate-400">{tr ? "İpucu: Alt tuşuna basılı tutup fare tekerleğini çevirerek yakınlaştırıp uzaklaştırabilirsiniz." : "Tip: hold Alt and scroll the mouse wheel to zoom in and out."}</p>
               {addMode && (
                 <div className="mx-auto mb-3 flex max-w-xl items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/[0.12] px-3 py-2 text-[12.5px] font-semibold text-cyan-100">
@@ -2210,6 +2262,7 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
               )}
               <div data-tour="editor-canvas" className="relative mx-auto w-fit rounded-lg bg-white shadow-2xl">
                 <canvas ref={canvasRef} className="block rounded-lg" />
+                {showPreviewMark && <PreviewWatermark pageWidth={dims.w} label={tr ? "ÖNİZLEME · PDF PLATFORM" : "PREVIEW · PDF PLATFORM"} />}
                 {rendering && <div className="absolute inset-0 flex items-center justify-center bg-black/10"><Loader2 className="h-6 w-6 animate-spin text-cyan-600" /></div>}
                 {drawTool && (
                   <div ref={drawLayerRef} className="absolute inset-0 z-[60] cursor-crosshair" style={{ touchAction: "none" }}

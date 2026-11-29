@@ -27,7 +27,7 @@ import type { Language } from "../../i18n/landing";
 import { extractPdfText } from "../../lib/pdfText";
 import { ocrPdfToText } from "../../lib/ocr";
 import { summaryToPdf, pdfBytesToBlob } from "../../lib/summaryPdf";
-import { analyzePdf, editPdfText, NATIVE_SAVE_DIALOG, type PdfTextEdit, type PdfFontKey } from "../../api";
+import { analyzePdf, editPdfText, EditDailyLimitError, NATIVE_SAVE_DIALOG, type PdfTextEdit, type PdfFontKey } from "../../api";
 import {
   aiSummarize,
   aiChat,
@@ -211,7 +211,14 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
 
   function handleAiError(e: unknown) {
     const err = e as AiError;
-    if (err?.status === 401) {
+    // Çeviri, PDF Düzenle'nin günlük hakkını kullanır; hak doluysa analiz en başta reddedilir (AI hakkı harcanmaz).
+    if (e instanceof EditDailyLimitError) {
+      setError(
+        tr
+          ? `Bugünkü PDF düzenleme hakkınız doldu (${e.limit}/gün). Çeviri de bu haktan kullanır; hak her gün yenilenir, Plus ve üzeri planlarda sınırsızdır.`
+          : `You've used today's PDF edits (${e.limit}/day). Translation uses the same allowance; it renews daily and is unlimited on Plus and above.`,
+      );
+    } else if (err?.status === 401) {
       setGate("login");
       setError(tr ? "Devam etmek için ücretsiz hesabınla giriş yap." : "Log in with your free account to continue.");
     } else if (err?.status === 403 || err?.code === "pro_required") {
