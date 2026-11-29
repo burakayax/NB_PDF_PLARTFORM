@@ -1324,7 +1324,7 @@ export const BLOG_POSTS = [
         { t: "h2", x: "Yapay zekâ ile çeviri — yapıyı koruyarak" },
         { t: "p", x: "PDF Platform'un AI Çeviri aracı belgeyi anlamı ve düzeniyle birlikte çevirir:" },
         { t: "steps", items: [
-          { title: "PDF'i yükleyin", x: "Metin cihazınızda okunur; taranmış belgede OCR devreye girer. Dosyanız karşıya yüklenmez, yalnızca metni çeviriye gider." },
+          { title: "PDF'i yükleyin", x: "Taranmış belgede OCR devreye girer. Sayfa düzenini korumak için PDF sunucumuza yüklenir ve işlem bitince silinir; yapay zekâ sağlayıcısına yalnızca metin gönderilir." },
           { title: "Hedef dili seçin", x: "İngilizce, Almanca, Fransızca, İspanyolca, Arapça, Rusça dahil 12'den fazla dil arasından seçin." },
           { title: "Çevirin ve PDF indirin", x: "Başlık, liste ve tablolar korunarak çevrilir; sonucu kopyalayabilir ya da düzgün bir PDF olarak indirebilirsiniz." },
         ] },
@@ -1368,7 +1368,7 @@ export const BLOG_POSTS = [
         { t: "h2", x: "Translating with structure kept" },
         { t: "p", x: "The AI Translate tool translates meaning and layout together:" },
         { t: "steps", items: [
-          { title: "Upload the PDF", x: "Text is read on your device, with OCR for scans. Your file is not uploaded; only the text goes to translation." },
+          { title: "Upload the PDF", x: "Scans are read with OCR. To keep the layout, the PDF is uploaded to our server and deleted when processing ends; only the text is sent to the AI provider." },
           { title: "Choose the target language", x: "Pick from 12+ languages, including English, German, French, Spanish, Arabic and Russian." },
           { title: "Translate and download", x: "Headings, lists and tables are preserved. Copy the result or download it as a clean PDF." },
         ] },

@@ -865,7 +865,9 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
               : touchifyDropText(tr ? "PDF'i buraya sürükle veya seç" : "Drag your PDF here or browse")}
           </p>
           <p className="nb-dropzone__hint relative mt-1.5 text-sm">
-            {tr ? "Metin cihazında çıkarılır — dosyan sunucuya yüklenmez." : "Text is extracted on your device — the file is never uploaded."}
+            {mode === "translate"
+              ? tr ? "Sayfa düzenini korumak için PDF'in sunucumuza yüklenir, işlem bitince silinir." : "To keep the page layout, your PDF is uploaded to our server and deleted when processing ends."
+              : tr ? "Metin cihazında çıkarılır — dosyan sunucuya yüklenmez." : "Text is extracted on your device — the file is never uploaded."}
           </p>
           <div className="relative mt-6 flex flex-wrap items-center justify-center gap-2 text-[12px] font-medium text-slate-400">
             {[
