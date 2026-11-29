@@ -36,6 +36,9 @@ export function __resetServiceHealthState() {
   recentFailureTimes = [];
   lastFailureWrite.clear();
   lastPdfHeartbeatAt = null;
+  lastBootId = null;
+  lastInflight = [];
+  lastRssMb = null;
 }
 
 /** Bir bileşenin durumunu kaydeder (değişim veya 10 dk heartbeat kuralıyla). Hata yutulur: kayıt asla işi bozmaz. */
@@ -113,17 +116,33 @@ export function lastPdfRssMb(): number | null {
   return lastRssMb;
 }
 
+/** Bellek bu değerin (MB) üstündeyken kapanan süreç "bellek aşımı şüphesi" sayılır (Starter planın sınırı 512 MB). */
+const HIGH_RSS_MB = 400;
+
+/**
+ * Yeniden başlama kaydının başlığı. Süreç kimliği; Gunicorn'un `max_requests` ile işçiyi düzenli yenilemesinde, dağıtımda ve
+ * gerçek bellek aşımında AYNI şekilde değişir. Bu yüzden her kayıt "bellek aşımı" diye etiketlenmez: yalnız sürmekte olan
+ * işlem varsa ya da son bellek ölçümü yüksekse şüphe belirtilir, aksi halde normal yenileme sayılır.
+ */
+export function restartLabel(hadInflight: boolean, rssMb: number | null): string {
+  if (hadInflight) return "PDF API yeniden başladı (işlem yarıda kalmış olabilir; olası bellek aşımı).";
+  if (rssMb !== null && rssMb >= HIGH_RSS_MB) return `PDF API yeniden başladı (son bellek ${Math.round(rssMb)} MB; olası bellek aşımı).`;
+  return "PDF API işçisi yenilendi (olağan yenileme ya da dağıtım; bellek aşımı belirtisi yok).";
+}
+
 /** PDF API kalp atışı geldi. bootId değişmişse süreç YENİDEN BAŞLAMIŞTIR → "restart" kaydı (önceki sürmekte olan işlemlerle). */
 export async function notePdfHeartbeat(ok = true, latencyMs?: number, now = Date.now(), extra?: PdfHeartbeatExtra) {
   lastPdfHeartbeatAt = now;
   await recordHealth("pdf", ok, { latencyMs }, now);
+  // Eski sürecin son bellek değeri: yeni kalp atışı yeni sürece ait olduğu için üzerine yazılmadan ÖNCE saklanır.
+  const previousRssMb = lastRssMb;
   if (extra?.rssMb !== undefined) lastRssMb = extra.rssMb;
   if (extra?.bootId) {
     if (lastBootId !== null && lastBootId !== extra.bootId) {
       const ne = lastInflight.length
         ? ` Kapanmadan önceki son kalp atışında sürmekte olan işlemler: ${lastInflight.map((i) => `${i.tool} (${i.userId ? "üye" : "misafir"}, ${i.ageSec} sn${i.sizeKb ? `, ${i.sizeKb} KB` : ""})`).join("; ")}.`
         : " Kapanmadan önceki son kalp atışında sürmekte olan işlem yoktu.";
-      await recordRestart("pdf", `PDF API yeniden başladı (olası bellek aşımı).${ne}`.slice(0, 300), now);
+      await recordRestart("pdf", `${restartLabel(lastInflight.length > 0, previousRssMb)}${ne}`.slice(0, 300), now);
       // Yarıda kalan işlemleri araç kaydına da yaz: panelde araç, kişi (e-posta), boyut ve "yarıda kaldı" nedeniyle görünsün.
       for (const i of lastInflight) {
         try {
