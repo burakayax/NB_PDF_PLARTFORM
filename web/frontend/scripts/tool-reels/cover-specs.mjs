@@ -104,6 +104,31 @@ export const COVER_SPECS = {
   "sayfa-duzeni": { design: "grid", l1: "Sayfa düzenini", l2: "sen belirle", toolIcon: "columns", toolLabel: "Sayfa Düzeni" },
   "ai-toplu-islem": { design: "grid", l1: "Çok dosya", l2: "tek seferde", toolIcon: "layers", toolLabel: "Toplu İşlem" },
 
+  // ── Yeni video biçimiyle eklenenler ──
+  split: { design: "poster", lines: ["UZUN", "PDF"], word: "böl", icon: "split", sub: "İstediğin sayfaları ayır" },
+  "pdf-qr-ekle": { design: "poster", lines: ["PDF'E", "QR KOD"], word: "ekle", icon: "image", sub: "Bağlantıyı koda çevirip sayfaya yerleştir" },
+  "pdf-birlestir-icindekiler": { design: "poster", lines: ["ÇOK", "DOSYA"], word: "içindekiler", icon: "list", sub: "Birleştir ve içindekiler sayfası ekle" },
+  "pdf-yatay-yap": { design: "poster", lines: ["DİKEY", "SAYFA"], word: "yatay yap", icon: "rotate", sub: "Sayfayı yatay kâğıda yerleştir" },
+  "pdf-sesli-oku": { design: "poster", lines: ["PDF'İ", "DİNLE"], word: "sesli oku", icon: "text", sub: "Belgedeki yazıyı sesli dinle" },
+  "pdf-ust-alt-bilgi": { design: "poster", lines: ["HER", "SAYFAYA"], word: "bilgi ekle", icon: "hash", sub: "Üst ve alt bilgi yerleştir" },
+  "kimlik-karti-tek-sayfa": { design: "poster", lines: ["KİMLİK", "ÖN ARKA"], word: "tek sayfa", icon: "layers", sub: "İki yüzü bir A4 sayfada topla" },
+  "dilekce-sablonlari": { design: "poster", lines: ["DİLEKÇE", "ŞABLONU"], word: "doldur", icon: "edit", sub: "Şablonu seç, bilgilerini yaz" },
+  "e-basvuru-uyumluluk": { design: "poster", lines: ["BAŞVURU", "DOSYASI"], word: "kontrol et", icon: "search", sub: "Yüklemeden önce dosyanı gözden geçir" },
+  "pdf-sinav-olustur": { design: "dark", l1: "Ders notu", l2: "soru olsun", from: "PDF", to: "Test", caption: "Belgeden soru ve cevap anahtarı üret" },
+  "pdf-to-udf": { design: "dark", l1: "PDF'i", l2: "UDF yap", from: "PDF", to: "UDF", caption: "PDF'ten UDF dosyası oluştur" },
+  "word-to-udf": { design: "dark", l1: "Word'ü", l2: "UDF yap", from: "W", to: "UDF", caption: "Word belgesinden UDF oluştur" },
+  "udf-to-word": { design: "dark", l1: "UDF'yi", l2: "Word'e çevir", from: "UDF", to: "W", caption: "UDF'yi Word belgesi olarak al" },
+  "udf-viewer": { design: "dark", l1: "UDF'yi", l2: "aç ve oku", from: "UDF", to: "Göz", caption: "Program kurmadan görüntüle" },
+  "image-to-udf": { design: "dark", l1: "Görseli", l2: "UDF yap", from: "JPG", to: "UDF", caption: "Görsel ve TIFF'ten UDF oluştur" },
+  "txt-to-pdf": { design: "dark", l1: "Düz metni", l2: "PDF yap", from: "TXT", to: "PDF", caption: "TXT dosyasını sayfaya döktür" },
+  "markdown-to-pdf": { design: "dark", l1: "Markdown'ı", l2: "PDF yap", from: "MD", to: "PDF", caption: "Başlık ve listelerle PDF al" },
+  "rtf-to-pdf": { design: "dark", l1: "RTF'yi", l2: "PDF yap", from: "RTF", to: "PDF", caption: "RTF belgesinin metnini PDF yap" },
+  "odt-to-pdf": { design: "dark", l1: "ODT'yi", l2: "PDF yap", from: "ODT", to: "PDF", caption: "ODT belgesinin metnini PDF yap" },
+  "epub-to-pdf": { design: "dark", l1: "E-kitabı", l2: "PDF yap", from: "EPUB", to: "PDF", caption: "EPUB dosyasını PDF'e çevir" },
+  "pdf-to-epub": { design: "dark", l1: "PDF'i", l2: "e-kitap yap", from: "PDF", to: "EPUB", caption: "Metni EPUB olarak al" },
+  "pdf-to-markdown": { design: "dark", l1: "PDF'i", l2: "Markdown yap", from: "PDF", to: "MD", caption: "Metni Markdown olarak al" },
+  "tiff-to-pdf": { design: "dark", l1: "TIFF'i", l2: "PDF yap", from: "TIF", to: "PDF", caption: "Taranmış TIFF dosyasını PDF yap" },
+
   // ── Önce / sonra ──
   "grayscale-pdf": { design: "split", l1: "Renkliden", l2: "siyah-beyaza" },
 };

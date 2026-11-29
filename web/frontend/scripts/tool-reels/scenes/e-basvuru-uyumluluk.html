@@ -1,0 +1,64 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* KONTROL LİSTESİ: sebebini söylemeyen yükleme ekranı yerine kurallar tek tek sınanır. */
+.sira{position:absolute;left:120px;width:840px;height:126px;border-radius:28px;background:#fff;color:#0b1220;display:flex;align-items:center;justify-content:space-between;padding:0 44px;font-size:42px;font-weight:800;box-shadow:0 16px 36px rgba(0,0,0,.3)}.sira i{font-style:normal;width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:44px;font-weight:900;background:#94a3b8}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const KURAL = ["Dosya boyutu", "Sayfa sayısı", "Sayfalar A4", "Seçilebilir metin"];
+const SIRALAR = (id, durum) => KURAL.map((k, i) => `<div class="sira" ${id ? `id="${id}${i}"` : ""} style="top:${700 + i * 155}px">${k}<i style="${durum ? "background:#059669" : ""}">${durum ? "✓" : "?"}</i></div>`).join("");
+const RED = `<div class="kart k" style="left:100px;top:730px;width:880px;height:420px;padding:52px;text-align:center"><div style="font-size:30px;font-weight:800;color:#64748b">ÖRNEK BAŞVURU EKRANI</div><div style="margin-top:30px;font-size:110px">⛔</div><div style="margin-top:10px;font-size:46px;font-weight:900;color:#b91c1c">Dosyanız uygun değil</div></div>`;
+KIT.kur({
+  ad: "E-başvuru Uyumluluk Kontrolü",
+  renk: {"zemin":"#172554","yazi":"#ffffff","vurgu":"#67e8f9","kotu":"#fb7185","leke":"rgba(103,232,249,.14)","vzemin":"linear-gradient(#ecfeff,#a5f3fc)","vyazi":"#083344","vvurgu":"#0e7490","vadres":"#083344","vadresyazi":"#fff"},
+  html: `
+  
+  ${SAH(0.3, 6.4, "alt", RED)}
+  ${SAH(6.5, 9.4, "sag", RED)}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Yine aynı: sebep yok</span></div>
+  ${SAH(9.5, 12.8, "sag", DERT("🎲", "Tahminle düzelt", "Boyut mu, sayfa mı, kâğıt mı?"))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Körlemesine deneme</span></div>
+  ${SAH(12.9, 16.0, "sag", DERT("🌫️", "Rastgele küçült", "Yazılar bulanıklaşabilir."))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ Yine geri dönebilir</span></div>
+  <div id="is" class="k" style="inset:0">${SIRALAR("r") + `<div class="k" id="btn" style="left:290px;top:1350px;width:500px;border-radius:99px;background:#0891b2;color:#fff;text-align:center;font-size:44px;font-weight:900;padding:28px 0">Düzelt</div>`}</div>
+  ${SAH(30.1, 99, "alt", SIRALAR("", true))}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ Girdiğin kurallara uyuyor</span></div>`,
+  metin: [[0,3.2,"Başvurunu yükledin,<br><em>geri döndü.</em>"],[3.2,6.4,"Neden?<br><b>Yazmıyor.</b>"],[6.4,9.4,"“Bir daha<br>yüklesem?”"],[9.4,12.8,"“Kafadan<br>düzeltsem?”"],[12.8,16,"“Bulduğum yerde<br>küçültsem?”"],[16,18.7,"Kurumun kurallarını<br><em>sen gir.</em>"],[18.7,23,"Hangisi takılıyor,<br><em>tek tek gör.</em>"],[23,30,"Sayfa ölçüsünü<br><em>metni koruyarak düzelt.</em>"],[30,35,"Yüklemeden önce<br><em>biliyorsun.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90,1540],["sag",1630],[300,1725]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"Yüklemeden önce<br><em>kontrol et.</em>","rozet":"Evrakın cihazından çıkmaz.<br>Sadece sende kalır.","not":"Kuralları kurumun güncel duyurusundan al. Kabul kararı kurumundur."},
+  vitrin: {"bicim":"terazi","ust":"Kontrol etmek sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Başvurusu olan birine gönder","araclar":["PDF Sıkıştır","PDF Boyutlandır","PDF'ten PDF/A'ya","Aranabilir PDF (OCR)","PDF Birleştir","Belge Tarayıcı","Dilekçe Şablonları","PDF İmzala","Kimlik Ön–Arka Tek Sayfa","PDF'ten UDF'ye","Sayfa Sil","PDF Döndür"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.0, "tik"], [19.75, "tik"], [20.5, "olumsuz"], [21.25, "tik"], [24.7, "tik"], [25.6, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    for (let i = 0; i < 4; i++) {
+      const el = u.$("r" + i), ic = el.children[0], bak = 19.0 + i * 0.75, hatali = i === 2, duz = t >= 25.6;
+      const iyi = t >= bak && (!hatali || duz), kotu = t >= bak && hatali && !duz;
+      ic.textContent = iyi ? "✓" : kotu ? "✕" : "?";
+      ic.style.background = iyi ? "#059669" : kotu ? "#e11d48" : "#94a3b8";
+      el.style.outline = kotu ? "8px solid #fb7185" : "none";
+      const vur = Math.sin(Math.PI * u.gec(t, hatali && duz ? 25.6 : bak, (hatali && duz ? 25.6 : bak) + 0.4));
+      el.style.transform = `translateX(${(1 - u.yay(u.gec(t, 17.6 + i * 0.12, 18.6 + i * 0.12))) * 1000 + (kotu ? u.sars(t, bak) : 0)}px) scale(${1 + 0.05 * vur})`;
+    }
+    const b = u.$("btn");
+    b.style.opacity = u.gec(t, 23.0, 23.4);
+    b.style.transform = `scale(${u.yay(u.gec(t, 23.0, 23.8)) * (1 - 0.14 * Math.sin(Math.PI * u.gec(t, 24.6, 25.0)))})`;
+    b.textContent = t >= 25.6 ? "A4'e sığdırıldı ✓" : "Düzelt";
+    b.style.background = t >= 25.6 ? "#059669" : "#0891b2";
+  },
+});
+</script>

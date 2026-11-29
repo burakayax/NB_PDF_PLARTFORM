@@ -1,0 +1,64 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* YORGUN GÖZLER: ders notu cümle cümle seslendirilir; dalga hareket eder, gözler dinlenir. */
+.cm{position:absolute;left:150px;width:780px;border-radius:20px;padding:20px 30px;font-size:36px;font-weight:700;color:#0b1220}.dlg{position:absolute;top:1290px;width:22px;border-radius:11px;background:#fb7185}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const CUMLE = ["Hücre zarı seçici geçirgendir.", "Küçük moleküller kolayca geçer.", "İyonlar için taşıyıcı gerekir.", "Bu taşıma enerji harcayabilir.", "Sınavda örnek istenir."];
+const NOT = `<div class="kagit k" style="left:110px;top:640px;width:860px;height:600px"></div>`;
+const CUMLELER = (id) => CUMLE.map((c, i) => `<div class="cm" ${id ? `id="${id}${i}"` : ""} style="top:${680 + i * 108}px">${c}</div>`).join("");
+KIT.kur({
+  ad: "Sesli Okuma",
+  renk: {"zemin":"#0b132b","yazi":"#ffffff","vurgu":"#fda4af","kotu":"#fbbf24","leke":"rgba(253,164,175,.14)","vzemin":"radial-gradient(circle at 50% 55%,#4c0519,#14030a)","vyazi":"#ffffff","vvurgu":"#e11d48"},
+  html: `
+  <style>.damga:not(.iyi) span{color:#3b0a12}</style>
+  ${SAH(0.3, 6.4, "alt", NOT + CUMLELER() + `<div class="k" style="left:0;right:0;top:1300px;text-align:center;font-size:120px">😵‍💫</div>`)}
+  ${SAH(6.5, 9.4, "sag", DERT("🔍", "Yazıyı büyüt", "Gözün yine ekranda."))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Yorgunluk aynı</span></div>
+  ${SAH(9.5, 12.8, "sag", MESAJ("YAZDIĞIN MESAJ", "#ffe4e6", "Müsaitsen şu notu bana okur musun? 🥺"))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Herkesin işi var</span></div>
+  ${SAH(12.9, 16.0, "sag", DERT("🌙", "Yarına bırak", "Sınav da yarın."))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ Vakit kalmaz</span></div>
+  <div id="is" class="k" style="inset:0">${NOT + CUMLELER("c") + `${Array.from({ length: 23 }, (_, i) => `<div class="dlg" id="d${i}" style="left:${137 + i * 35}px"></div>`).join("")}<div class="k" id="wav" style="left:250px;top:1520px;width:580px;border-radius:99px;background:#fff;color:#881337;text-align:center;font-size:38px;font-weight:900;padding:22px 0">⬇ Ses dosyası (WAV)</div>`}</div>
+  ${SAH(30.1, 99, "alt", `<div class="k" style="left:0;right:0;top:700px;text-align:center;font-size:260px">🎧</div>` + DOSYA("WAV", "#e11d48", "Biyoloji_Notu.wav", "yapay sesle okundu", 1120))}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ Gözlerin dinlenirken</span></div>`,
+  metin: [[0,3.2,"Ders notun<br><em>sayfalarca.</em>"],[3.2,6.4,"Gözlerin<br><b>pes etti.</b>"],[6.4,9.4,"“Büyütüp<br>okusam?”"],[9.4,12.8,"“Biri bana<br>okusa?”"],[12.8,16,"“Yarın<br>baksam?”"],[16,19.4,"PDF'i<br><em>sesli okut.</em>"],[19.4,26.2,"Cümle cümle<br><em>dinle.</em>"],[26.2,30,"İstersen ses<br><em>dosyası hazırla.</em>"],[30,35,"Kulaklığı tak,<br><em>devam et.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90,1660],["sag",1700],[310,1790]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"Okuyamıyorsan<br><em>dinle.</em>","rozet":"Notun cihazından çıkmaz.<br>Sadece sende kalır.","not":"Seçilebilir metin gerekir; ilk kullanımda ses modeli iner. Ses yapaydır."},
+  vitrin: {"bicim":"ekolayzer","ust":"Dinlemek sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Sınava çalışana gönder","araclar":["PDF Özetle","Soru / Test Oluştur","PDF ile Sohbet","PDF Çeviri","PDF Yorumla","PDF Kesit Al","Sayfa Düzeni","PDF'ten Metne","Aranabilir PDF (OCR)","EPUB'tan PDF'e","PDF'ten EPUB'a","PDF Böl"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.6, "tik"], [21.35, "tik"], [23.1, "tik"], [24.85, "tik"], [26.5, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    const sira = t < 19.6 ? -1 : Math.min(4, Math.floor((t - 19.6) / 1.75));
+    for (let i = 0; i < 5; i++) {
+      const el = u.$("c" + i);
+      el.style.background = i === sira ? "#fecdd3" : "transparent";
+      el.style.transform = `scale(${i === sira ? 1.05 : 1})`;
+      el.style.opacity = i === sira ? 1 : 0.5;
+    }
+    const ses = u.gec(t, 19.4, 19.9) * (1 - u.gec(t, 28.4, 28.9));
+    for (let i = 0; i < 23; i++) {
+      const el = u.$("d" + i), h = 14 + ses * (24 + 120 * Math.abs(Math.sin(t * 7.3 + i * 0.9) * Math.sin(t * 3.1 + i * 0.37)));
+      el.style.height = h + "px"; el.style.marginTop = 90 - h / 2 + "px";
+      el.style.opacity = u.gec(t, 18.4 + i * 0.03, 18.9 + i * 0.03);
+    }
+    u.$("wav").style.transform = `scale(${u.yay(u.gec(t, 26.4, 27.3))})`; u.$("wav").style.opacity = u.gec(t, 26.4, 26.6);
+  },
+});
+</script>

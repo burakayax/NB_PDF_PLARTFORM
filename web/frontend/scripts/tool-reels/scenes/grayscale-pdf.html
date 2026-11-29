@@ -1,0 +1,65 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* KIRTASİYE: renkli sayfaların üzerinden geçen silecek her şeyi siyah-beyaza çevirir. */
+.syf{position:relative;width:700px;height:860px;padding:56px;background:#fff;color:#0b1220;border-radius:18px}
+.sut{display:inline-block;width:92px;margin-right:30px;border-radius:12px 12px 0 0;vertical-align:bottom}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAYFA = `<div class="syf"><div style="font-size:30px;font-weight:900;color:#db2777">BİTİRME PROJESİ</div><div style="font-size:52px;font-weight:900;color:#1d4ed8;margin-top:12px">Bulgular ve Sonuç</div>
+<div class="satir" style="width:96%"></div><div class="satir" style="width:82%"></div><div class="satir" style="width:90%;background:#fde68a"></div>
+<div style="height:300px;margin-top:50px;white-space:nowrap">${[[170, "#f43f5e"], [260, "#f59e0b"], [210, "#10b981"], [300, "#3b82f6"], [240, "#8b5cf6"]].map((s) => `<span class="sut" style="height:${s[0]}px;background:${s[1]}"></span>`).join("")}</div>
+<div style="margin-top:44px;border-radius:20px;background:#ede9fe;color:#5b21b6;font-size:32px;font-weight:800;padding:26px">Tablo 4.2: Anket sonuçları</div><div class="satir" style="width:74%"></div></div>`;
+const FIS = (gir, cik, baslik, satirlar, damga) => `<div class="kart k" data-gir="${gir}" data-cik="${cik}" data-fx="sag" style="left:170px;top:660px;width:740px;height:640px;padding:54px"><div style="font-size:40px;font-weight:900">${baslik}</div>${satirlar.map((s) => `<div style="display:flex;justify-content:space-between;font-size:36px;margin-top:42px;border-bottom:3px dashed #cbd5e1;padding-bottom:20px"><span>${s[0]}</span><b>${s[1]}</b></div>`).join("")}</div><div class="damga" data-gir="${gir + 1.6}" data-cik="${cik}" data-fx="pat" style="top:1240px"><span>${damga}</span></div>`;
+KIT.kur({
+  ad: "Siyah-Beyaz Yap",
+  renk: { zemin: "#efe9f7", vurgu: "#7c3aed", leke: "rgba(124,58,237,.16)", vzemin: "linear-gradient(#18181b,#3f3f46)", vyazi: "#fafafa", vvurgu: "#a78bfa" },
+  html: `
+  <div class="k" data-gir="0.3" data-cik="6.2" data-fx="alt" style="left:190px;top:610px;box-shadow:0 30px 70px rgba(30,20,60,.25)">${SAYFA}</div>
+  ${FIS(6.3, 9.4, "KIRTASİYE FİŞİ (örnek)", [["Çıktı türü", "Renkli"], ["Sayfa", "64"], ["Kopya", "3 cilt"]], "✕ Renkli baskı pahalıya geliyor")}
+  ${FIS(9.5, 12.9, "Yazıcı ayarları", [["Renk", "Siyah-beyaz ?"], ["Kırtasiyede", "ayar yok"], ["Sıradaki kişi", "bekliyor"]], "✕ Orada ayarla uğraşamazsın")}
+  <div class="k" data-gir="13.0" data-cik="16.1" data-fx="sag" style="left:190px;top:620px;filter:grayscale(1) contrast(2.4) blur(2.2px) brightness(1.1)">${SAYFA}</div>
+  <div class="damga" data-gir="14.5" data-cik="16.1" data-fx="pat" style="top:1330px"><span>✕ Fotokopi gibi: okunmuyor</span></div>
+
+  <div class="k" data-gir="18.8" data-cik="30.2" data-fx="alt" style="left:190px;top:610px;width:700px;height:860px">
+    <div class="k" style="left:0;top:0">${SAYFA}</div>
+    <div class="k" id="gri" style="left:0;top:0;filter:grayscale(1)">${SAYFA}</div>
+    <div class="k" id="silecek" style="top:-24px;width:16px;height:908px;margin-left:-8px;border-radius:8px;background:#7c3aed;box-shadow:0 0 44px 12px rgba(124,58,237,.55)"></div>
+  </div>
+  <div id="sec" class="k" data-gir="27.6" data-cik="30.2" data-fx="pat" style="left:180px;top:1480px;width:720px;border-radius:24px;background:#fff;text-align:center;font-size:34px;font-weight:800;padding:26px"><span id="secili" style="background:#c4b5fd;border-radius:6px">Anket sonuçları</span> hâlâ seçilebiliyor</div>
+
+  ${FIS(30.3, 99, "KIRTASİYE FİŞİ (örnek)", [["Çıktı türü", "Siyah-beyaz"], ["Sayfa", "64"], ["Kopya", "3 cilt"]], "✓ Teslime hazır").replace('class="damga"', 'class="damga iyi"')}`,
+  metin: [
+    [0, 3.1, "Tez teslimi<br><em>yarın sabah.</em>"],
+    [3.1, 6.3, "Sayfalar<br>rengârenk."],
+    [6.3, 9.4, "Fiyatı<br><b>duyunca…</b>"],
+    [9.4, 12.9, "“Yazıcıdan<br>ayarlarım.”"],
+    [12.9, 16.1, "“Fotokopisini<br>çeksem?”"],
+    [16.1, 18.8, "Dosyayı baştan<br><em>siyah-beyaz yap.</em>"],
+    [18.8, 21.8, "Tek tıkla<br><em>renkler gider.</em>"],
+    [21.8, 27.6, "Çevirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [27.6, 30.2, "Yazılar<br><em>net kalır.</em>"],
+    [30.2, 35, "Baskıya<br><em>hazır.</em>"],
+  ],
+  cozum: 18.8,
+  haplar: { bas: 22.0, liste: ["PDF'in bizden silinir", "Sendeki renkli dosya kalır", "Yazılar seçilebilir kalır"] },
+  sonBas: 33.0,
+  sonBitis: 37.2,
+  son: { baslik: "Baskıdan önce<br><em>rengi sen seç.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Bazı özel renkli süslemeler renkli kalabilir; baskıdan önce göz at." },
+  vitrin: { bicim: "kayan", ust: "Renk sadece bir ayar.", alt: "tek sitede, tarayıcında.", cta: "★ Kaydet, teslim günü lazım olur", araclar: ["PDF Sıkıştır", "Sayfa Numarası", "PDF Boyutlandır", "PDF Birleştir", "Birleştir + İçindekiler", "Word'den PDF'e", "PDF'ten PDF/A'ya", "Sayfa Sırala", "Filigran Ekle", "Eğri Taramayı Düzelt", "Sayfa Düzeni", "PDF Döndür"] },
+  sesler: [[6.4, "olumsuz"], [11.1, "olumsuz"], [14.5, "olumsuz"], [18.8, "gecis"], [26.4, "basari"], [27.9, "tik"], [31.9, "basari"]],
+  kontrol: [1.8, 8.4, 11.7, 15.1, 21.0, 24.4, 28.8, 32.6, 34.4],
+  ciz(t, u) {
+    const p = u.yum2(u.gec(t, 20.2, 26.4));
+    u.$("gri").style.clipPath = `inset(0 ${100 - p * 100}% 0 0)`;
+    u.$("silecek").style.left = p * 700 + "px";
+    u.$("silecek").style.opacity = t >= 19.9 && p < 1 ? 1 : 0;
+    u.$("secili").style.padding = "0 4px";
+    u.$("secili").style.backgroundSize = "100%";
+    u.$("secili").style.boxShadow = `0 0 0 ${6 * Math.max(0, Math.sin((t - 27.9) * 6))}px rgba(124,58,237,.35)`;
+  },
+});
+</script>

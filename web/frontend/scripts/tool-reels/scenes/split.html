@@ -1,0 +1,70 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* AİDAT: apartman yönetiminin gönderdiği kalın dosyadan yalnız kendi sayfaların ayrılır. */
+.yap{position:absolute;width:150px;height:200px;border-radius:12px;background:#fff;color:#0b1220;box-shadow:0 14px 30px rgba(0,0,0,.35);font-size:22px;font-weight:900;padding:16px;border:6px solid transparent}
+.yap span{display:block;font-size:19px;color:#64748b;font-weight:700;margin-top:8px}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const MESAJ = (ic) => `<div style="font-size:30px;font-weight:700;color:#64748b">ÖRNEK APARTMAN GRUBU</div><div style="margin-top:24px;border-radius:30px;background:#ecfccb;padding:34px;font-size:40px;font-weight:700">${ic}</div>`;
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+KIT.kur({
+  ad: "PDF Böl",
+  renk: { zemin: "#1a2e05", yazi: "#ffffff", vurgu: "#bef264", kotu: "#fb7185", leke: "rgba(190,242,100,.16)", vzemin: "linear-gradient(#f7fee7,#d9f99d)", vyazi: "#14230a", vvurgu: "#4d7c0f", vadres: "#14230a", vadresyazi: "#fff" },
+  html: `
+  ${SAH(0.3, 6.4, "alt", `<div class="kart k" style="left:100px;top:640px;width:880px;height:620px;padding:52px">${MESAJ("Aidat makbuzları ektedir. Herkes kendininkine baksın.")}<div class="dosya" style="position:relative;margin-top:44px;box-shadow:none;border:3px solid #e2e8f0"><i>PDF</i><div><b>Aidatlar_Kasim_TumDaireler.pdf</b><small>36 sayfa · seninki 7 ve 8</small></div></div></div>`)}
+  ${SAH(6.5, 9.4, "sag", `<div class="kagit k" style="left:270px;top:720px;width:540px;height:620px;padding:44px;filter:blur(3px);rotate:3deg"><div style="font-size:38px;font-weight:900">MAKBUZ</div>${'<div class="satir"></div>'.repeat(9)}</div>`)}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1420px"><span>✕ Ekran görüntüsü bulanık</span></div>
+  ${SAH(9.5, 12.8, "sag", `<div class="kart k" style="left:100px;top:700px;width:880px;height:460px;padding:52px">${MESAJ("Aidatlar_Kasim_TumDaireler.pdf<br>(36 sayfa iletildi)")}</div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1280px"><span>✕ Komşuların bilgileri de gitti</span></div>
+  ${SAH(12.9, 16.0, "sag", `<div class="kagit k" style="left:240px;top:700px;width:600px;height:560px;padding:50px"><div style="font-size:110px;text-align:center">🖨️</div><div style="margin-top:24px;text-align:center;font-size:42px;font-weight:900">Yazdır, ayır, tekrar tara…</div><div style="margin-top:20px;text-align:center;font-size:34px;color:#64748b">Evde yazıcı yok.</div></div>`)}
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1380px"><span>✕ Uzun iş</span></div>
+
+  <div id="deste" class="k" style="inset:0">${Array.from({ length: 12 }, (_, i) => `<div class="yap" data-i="${i}">Sayfa ${i + 1}<span>Daire ${Math.floor(i / 2) + 1}</span><div class="satir" style="height:10px"></div><div class="satir" style="height:10px"></div></div>`).join("")}</div>
+  <div class="dosya k" data-gir="25.4" data-cik="29.6" data-fx="pat" style="left:170px;top:1430px;width:740px"><i>PDF</i><div><b>Aidat_Daire4_Kasim.pdf</b><small>yalnız 7. ve 8. sayfa</small></div></div>
+
+  ${SAH(30.1, 99, "alt", `<div class="kart k" style="left:100px;top:660px;width:880px;height:640px;padding:52px">${MESAJ("Aidatımı ödedim, makbuzum ektedir.")}<div class="dosya" style="position:relative;margin-top:44px;box-shadow:none;border:3px solid #a3e635"><i>PDF</i><div><b>Aidat_Daire4_Kasim.pdf</b><small>2 sayfa</small></div></div></div>`)}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1380px"><span>✓ Yalnız seninki gitti</span></div>`,
+  metin: [
+    [0, 3.2, "Apartmandan<br><em>36 sayfa</em> geldi."],
+    [3.2, 6.4, "Sana lazım olan<br><b>yalnız iki sayfa.</b>"],
+    [6.4, 9.4, "“Ekran görüntüsü<br>alsam?”"],
+    [9.4, 12.8, "“Hepsini<br>iletsem?”"],
+    [12.8, 16.0, "“Yazdırıp<br>tarasam?”"],
+    [16.0, 18.7, "Sayfaları<br><em>dosyadan ayır.</em>"],
+    [18.7, 24.0, "Gerekenleri<br><em>işaretle.</em>"],
+    [24.0, 30.0, "Seçtiklerin<br><em>ayrı dosya olur.</em>"],
+    [30.0, 35, "Kendi makbuzun,<br><em>kendi dosyan.</em>"],
+  ],
+  cozum: 17.2,
+  haplar: { bas: 22.2, bit: 30.0, liste: ["Sayfayı sen seçersin", "36 sayfalık dosyan aynen kalır"], yer: [[110, 1625], [260, 1735]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: { baslik: "Bütün dosyayı değil,<br><em>sana lazım olanı.</em>", rozet: "Sayfaları sen seçersin.<br>Asıl dosyan aynen kalır.", kilit: false },
+  vitrin: { bicim: "yarik", ust: "Bölmek sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Apartman grubuna gönder", araclar: ["PDF Birleştir", "Sayfa Sil", "Sayfa Sırala", "PDF Döndür", "PDF Sıkıştır", "PDF Kesit Al", "PDF İmzala", "PDF Şifrele", "Sayfa Numarası", "Belge Tarayıcı", "PDF'ten Görsele", "Sayfa Düzeni"] },
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [21.0, "tik"], [21.8, "tik"], [25.4, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 5.4, 11.9, 15.1, 20.2, 23.0, 27.4, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("deste").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    document.querySelectorAll(".yap").forEach((el, i) => {
+      const gir = u.yay(u.gec(t, 16.2 + i * 0.08, 17.2 + i * 0.08));
+      const secili = i === 6 || i === 7;
+      const secildi = secili && t >= (i === 6 ? 21.0 : 21.8);
+      const ayir = u.yum2(u.gec(t, 24.1, 25.4));
+      let x = 150 + (i % 4) * 210, y = 640 + Math.floor(i / 4) * 235, s = 1, o = 1;
+      if (secili) { x = u.ara(x, i === 6 ? 220 : 590, ayir); y = u.ara(y, 860, ayir); s = 1 + 0.75 * ayir; }
+      else { y += ayir * 1100; o = 1 - ayir; }
+      el.style.left = x + "px"; el.style.top = y + (1 - gir) * 1300 + "px";
+      el.style.opacity = o; el.style.zIndex = secili ? 5 : 1;
+      el.style.borderColor = secildi ? "#65a30d" : "transparent";
+      el.style.background = secildi ? "#ecfccb" : "#fff";
+      el.style.transform = `scale(${s * (secildi ? 1 + 0.08 * Math.max(0, 1 - (t - (i === 6 ? 21.0 : 21.8)) * 2.5) : 1)}) rotate(${Math.sin(t * 1.6 + i) * 1.4}deg)`;
+    });
+  },
+});
+</script>

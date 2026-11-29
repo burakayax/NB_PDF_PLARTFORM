@@ -1,0 +1,60 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* YARIN SINAV: ders notundan soru kartı çıkar, işaretlenir ve dayandığı cümle gösterilir. */
+.nt{position:absolute;left:230px;top:650px;width:620px;height:760px;border-radius:12px;background:#fffbeb;color:#292524;padding:50px;box-shadow:0 26px 60px rgba(0,0,0,.4)}.nt .satir{height:12px;margin-top:28px;background:#d6d3d1}.sk{position:absolute;left:100px;top:640px;width:880px;border-radius:30px;background:#fff;color:#0b1220;padding:46px;box-shadow:0 24px 54px rgba(0,0,0,.4)}.sik{display:flex;gap:26px;align-items:center;margin-top:18px;border:4px solid #e2e8f0;border-radius:22px;padding:15px 28px;font-size:38px;font-weight:800}.sik i{font-style:normal;width:62px;height:62px;border-radius:50%;background:#ede9fe;color:#5b21b6;display:flex;align-items:center;justify-content:center}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const NOT = '<div class="nt"><div style="font-size:44px;font-weight:900">FEN BİLİMLERİ · Ders notu</div>' + '<div class="satir"></div>'.repeat(12) + '</div>';
+const SIK = ["Güneş ışığı", "Rüzgâr", "Toprağın rengi", "Ay ışığının yönü"];
+const SORU = (cevapli, ek) => `<div class="sk"><div style="font-size:30px;font-weight:900;color:#6d28d9">SORU 1 · Çoktan seçmeli</div><div style="margin:18px 0 12px;font-size:44px;font-weight:900;line-height:1.35">Fotosentezde enerji kaynağı hangisidir?</div>${SIK.map((s, i) => `<div class="sik" ${ek ? `id="sk${i}"` : ""} style="${cevapli && i === 0 ? "background:#d1fae5;border-color:#10b981" : ""}"><i>${"ABCD"[i]}</i>${s}</div>`).join("")}</div>`;
+const DAYANAK = (id) => `<div class="k" ${id ? `id="${id}"` : ""} style="left:100px;top:1440px;width:880px;border-radius:26px;background:#fef3c7;color:#451a03;padding:28px 40px;font-size:34px;font-weight:800;line-height:1.4">📌 Notundaki dayanak: “Bitkiler, fotosentez için gereken enerjiyi güneş ışığından alır.”</div>`;
+KIT.kur({
+  ad: "Soru / Test Oluştur",
+  renk: {"zemin":"#2e1065","yazi":"#ffffff","vurgu":"#c4b5fd","kotu":"#fb7185","leke":"rgba(196,181,253,.14)","vzemin":"linear-gradient(#f5f3ff,#ddd6fe)","vyazi":"#2e1065","vvurgu":"#6d28d9","vadres":"#2e1065","vadresyazi":"#fff"},
+  html: `
+  <style>.damga:not(.iyi) span{color:#3b0a12}</style>
+  ${SAH(0.3, 6.4, "alt", NOT + '<div class="kart k" style="left:300px;top:1350px;width:690px;padding:34px;font-size:52px;font-weight:900;text-align:center">📅 Sınav yarın</div>')}
+  ${SAH(6.5, 9.4, "sag", DERT("🔁", "Notu tekrar tekrar oku", "Tanıdık geliyor, biliyor gibisin."))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Kendini sınamadın</span></div>
+  ${SAH(9.5, 12.8, "sag", DERT("✍️", "Soruyu kendin yaz", "Cevabını yazarken görüyorsun."))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Hem uzun hem kolay</span></div>
+  ${SAH(12.9, 16.0, "sag", MESAJ("SINIF GRUBU", "#ede9fe", "Elinde deneme sorusu olan var mı?"))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ Senin konun değil</span></div>
+  <div id="is" class="k" style="inset:0">${SORU(false, true) + DAYANAK("day") + `<div class="k" id="tur" style="left:60px;right:60px;top:1475px;display:flex;flex-wrap:wrap;justify-content:center;gap:22px">${["Çoktan seçmeli", "Doğru / Yanlış", "Boşluk doldurma", "Açık uçlu"].map((b, i) => `<div id="t${i}" style="border-radius:99px;background:#c4b5fd;color:#2e1065;font-size:38px;font-weight:900;padding:20px 36px">${b}</div>`).join("")}</div>`}</div>
+  ${SAH(30.1, 99, "alt", SORU(true) + DAYANAK())}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1650px"><span>✓ Bildiğini sınadın</span></div>`,
+  metin: [[0,3.2,"Sınav yarın.<br><em>Notlar hazır.</em>"],[3.2,6.4,"Ama <b>deneme sorun</b><br>yok."],[6.4,9.4,"“Bir daha<br>okusam?”"],[9.4,12.8,"“Kendim<br>yazsam?”"],[12.8,16,"“Gruptan<br>istesem?”"],[16,20,"Soru türünü<br><em>seç.</em>"],[20,24.2,"Notundan<br><em>soru çıksın.</em>"],[24.2,30,"Dayandığı cümleyi<br><em>de gör.</em>"],[30,35,"Cevap anahtarıyla<br><em>PDF indir.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["PDF dosyan sende kalır","Yalnızca metni işlenir"], yer: [[90,1630],["sag",1720]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"Okuma yetmez,<br><em>kendini sına.</em>","rozet":"PDF dosyan sende kalır.<br>Yapay zekâya yalnızca metni gider.","not":"Yapay zekâ hakkı ya da kredi gerekir. Cevapları ve işlemleri kullanmadan önce kontrol et."},
+  vitrin: {"bicim":"optik","ust":"Soru üretmek sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Sınava çalışan arkadaşına gönder","araclar":["PDF Özetle","PDF ile Sohbet","Sesli Okuma","PDF Çeviri","PDF Yorumla","PDF Kesit Al","Taranmış PDF'ten Metne (OCR)","Görselden PDF'e","PDF Birleştir","Sayfa Düzeni","Veri Çıkar","PDF Sıkıştır"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [18.3, "tik"], [19.0, "tik"], [20.0, "gecis"], [23.2, "tik"], [24.5, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    const turlar = u.$("tur"); turlar.style.opacity = 1 - u.gec(t, 23.6, 24.0);
+    for (let i = 0; i < 4; i++) {
+      u.$("t" + i).style.transform = `scale(${u.yay(u.gec(t, 18.2 + i * 0.35, 19.1 + i * 0.35))})`;
+      const e = u.$("sk" + i);
+      e.style.opacity = u.gec(t, 19.8 + i * 0.35, 20.2 + i * 0.35);
+      e.style.transform = `translateX(${(1 - u.yum(u.gec(t, 19.8 + i * 0.35, 20.6 + i * 0.35))) * 220}px) scale(${i === 0 ? 1 + 0.06 * Math.sin(Math.PI * u.gec(t, 23.0, 23.6)) : 1})`;
+      if (i === 0) { e.style.background = t >= 23.2 ? "#d1fae5" : "#fff"; e.style.borderColor = t >= 23.2 ? "#10b981" : "#e2e8f0"; }
+    }
+    const d = u.$("day"); d.style.opacity = u.gec(t, 24.4, 24.8); d.style.transform = `translateY(${(1 - u.yay(u.gec(t, 24.4, 25.4))) * 140}px)`;
+  },
+});
+</script>

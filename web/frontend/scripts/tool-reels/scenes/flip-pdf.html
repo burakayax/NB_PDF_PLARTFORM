@@ -1,0 +1,66 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* ÜTÜ TRANSFERİ: tişört baskısında ters çıkan yazı, sayfa aynalanınca doğru okunur. */
+.tisort{position:absolute;left:170px;top:620px;width:740px;height:860px}
+.kagitT{position:absolute;width:520px;height:640px;background:#fff;border-radius:16px;box-shadow:0 26px 60px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;text-align:center;color:#e11d48;font-weight:900}
+.desen{font-size:86px;line-height:1.05;letter-spacing:-2px}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const DESEN = (s = "") => `<div class="desen ${s}">İYİ Kİ<br>DOĞDUN<br><span style="color:#2563eb">ELİF 🎈</span></div>`;
+const TIS = (sinif, ters) => `<svg class="tisort" viewBox="0 0 740 860"><path d="M230 40 Q370 130 510 40 L720 170 L640 330 L575 295 L575 820 L165 820 L165 295 L100 330 L20 170 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="6"/></svg><div class="k ${sinif}" style="left:290px;top:860px;width:500px;text-align:center;font-weight:900;color:#e11d48;transform:scaleX(${ters ? -1 : 1})"><div class="desen">İYİ Kİ<br>DOĞDUN<br><span style="color:#2563eb">ELİF 🎈</span></div></div>`;
+const SAHNE = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+KIT.kur({
+  ad: "Sayfaları Çevir",
+  renk: { zemin: "#312e81", yazi: "#ffffff", vurgu: "#fde047", kotu: "#fb7185", leke: "rgba(253,224,71,.18)", vzemin: "linear-gradient(#fef9c3,#fde68a)", vyazi: "#1e1b4b", vvurgu: "#4338ca", vadres: "#1e1b4b", vadresyazi: "#fff" },
+  html: `
+  ${SAHNE(0.3, 3.2, "alt", `<div class="kagitT" style="left:280px;top:700px">${DESEN()}</div>`)}
+  ${SAHNE(3.3, 9.3, "sag", TIS("ilk", true) + `<div class="k" id="utu" style="left:200px;top:700px;font-size:190px">♨️</div>`)}
+  <div class="damga" data-gir="6.8" data-cik="9.3" data-fx="pat" style="top:1510px"><span>✕ Yazı tişörte ters geçti</span></div>
+  ${SAHNE(9.4, 12.8, "sag", `<div class="kagitT" id="donK" style="left:280px;top:760px">${DESEN()}</div>`)}
+  <div class="damga" data-gir="11.2" data-cik="12.8" data-fx="pat" style="top:1500px"><span>✕ Döndürmek ayna etkisi vermez</span></div>
+  ${SAHNE(12.9, 16.0, "sag", `<div class="kagitT" style="left:280px;top:760px"><div class="desen" style="font-size:88px;font-family:monospace"><span style="display:inline-block;transform:scaleX(-1)">İ</span>Y İ<br>NUDĞOD<br>?</div></div>`)}
+  <div class="damga" data-gir="14.5" data-cik="16.0" data-fx="pat" style="top:1500px"><span>✕ Harfleri tersten dizmek olmaz</span></div>
+
+  ${SAHNE(18.6, 30.0, "alt", `<div class="k" id="ayna" style="left:534px;top:600px;width:12px;height:800px;border-radius:6px;background:linear-gradient(#fff,#a5f3fc,#fff);box-shadow:0 0 50px 16px rgba(165,243,252,.6)"></div><div class="kagitT" id="cevir" style="left:280px;top:730px"><div class="on">${DESEN()}</div></div><div class="k" id="yon" style="left:0;right:0;top:1425px;text-align:center;font-size:42px;font-weight:900;color:#fff"></div>`)}
+
+  ${SAHNE(30.1, 99, "alt", TIS("son2", false))}
+  <div class="damga iyi" data-gir="31.9" data-fx="pat" style="top:1510px"><span>✓ Bu kez düz okunuyor</span></div>`,
+  metin: [
+    [0, 3.2, "Doğum günü<br><em>tişörtü yapıyorsun.</em>"],
+    [3.2, 6.4, "Transfer kâğıdına<br>bastın, ütüledin."],
+    [6.4, 9.3, "<b>Ters çıktı.</b>"],
+    [9.3, 12.8, "“Sayfayı<br>döndürsem?”"],
+    [12.8, 16.0, "“Elle ters<br>yazsam?”"],
+    [16.0, 18.7, "Sana döndürme değil,<br><em>ayna</em> lazım."],
+    [18.7, 21.6, "Sayfayı<br><em>aynala.</em>"],
+    [21.6, 26.8, "Çevirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [26.8, 30.0, "Kâğıtta ters,<br><em>kumaşta düz.</em>"],
+    [30.0, 35, "İkinci tişört<br><em>tam isabet.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 30.0, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "Yatay ya da dikey"] },
+  sonBas: 33.4,
+  sonBitis: 37.6,
+  son: { baslik: "Baskı ters çıkmadan<br><em>sayfayı aynala.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Her transfer kâğıdı aynalı baskı istemez; paketin üstünü oku." },
+  vitrin: { bicim: "kapi", ust: "Aynalamak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Baskı yapan arkadaşına gönder", araclar: ["PDF Döndür", "PDF Boyutlandır", "PDF Kesit Al", "Sayfa Düzeni", "PDF Yatay Yap", "Siyah-Beyaz Yap", "Görselden PDF'e", "Filigran Ekle", "PDF Düzenle", "PDF'ye QR Kod Ekle"] },
+  sesler: [[4.2, "tik"], [6.8, "olumsuz"], [11.2, "olumsuz"], [14.5, "olumsuz"], [18.6, "gecis"], [23.4, "basari"], [31.9, "basari"]],
+  kontrol: [1.8, 7.6, 12.0, 15.2, 20.6, 24.4, 28.4, 32.8, 34.8],
+  ciz(t, u) {
+    u.$("utu").style.transform = `translateX(${Math.sin(t * 4) * 230 + 220}px) rotate(${Math.sin(t * 4) * 8}deg)`;
+    u.$("utu").style.opacity = t < 5.8 ? 1 : 0;
+    document.querySelector(".ilk").style.opacity = u.gec(t, 5.6, 6.4);
+    u.$("donK").style.transform = `rotate(${u.yum2(u.gec(t, 9.9, 11.1)) * 180}deg)`;
+    const a = u.yum2(u.gec(t, 21.2, 23.4));
+    const b = u.yum2(u.gec(t, 24.6, 25.6)) - u.yum2(u.gec(t, 26.0, 26.8));
+    u.$("cevir").style.transform = `perspective(1500px) rotateY(${a * 180}deg) rotateX(${b * 180}deg)`;
+    u.$("yon").textContent = t < 24.4 ? "⇆ Yatay ayna" : t < 26.4 ? "⇅ İstersen dikey de" : "⇆ Yatay ayna";
+    u.$("ayna").style.opacity = String(t >= 20.4 && t < 23.6 ? 0.9 : 0.25);
+    u.$("ayna").style.transform = `scaleY(${u.yum(u.gec(t, 19.8, 20.8))})`;
+    document.querySelector(".son2").style.transform = `scale(${u.yay(u.gec(t, 30.9, 31.8))})`;
+  },
+});
+</script>

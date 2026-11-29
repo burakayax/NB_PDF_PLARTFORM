@@ -1,0 +1,62 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* ÜÇ EKRAN: eski programdan çıkan RTF her cihazda başka dizilir; PDF üç ekranda da aynı durur. */
+.ek{position:absolute;width:300px;height:540px;border-radius:22px;background:#fff;color:#0b1220;box-shadow:0 22px 50px rgba(0,0,0,.45);padding:26px;overflow:hidden}.ek h4{font-size:24px;color:#78716c;margin-bottom:16px}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const AD = ["Ofis bilgisayarı", "Telefon", "Karşı taraf"];
+const BICIM = ["font:800 26px/1.6 Georgia", "font:600 36px/1.3 monospace", "font:500 21px/2.6 sans-serif"];
+const YAZI = "KİRA EK PROTOKOLÜ<br><br>Taraflar aşağıdaki hususlarda anlaşmıştır.<br>1. Depozito iade edilecektir.<br>2. Anahtar teslimi yapılacaktır.";
+const EKRAN = (i, st, id) => `<div class="ek" ${id ? `id="${id}"` : ""} style="left:${60 + i * 330}px;top:850px"><h4>${AD[i]}</h4><div style="${st}">${YAZI}</div></div>`;
+KIT.kur({
+  ad: "RTF'den PDF'e",
+  renk: {"zemin":"#292524","yazi":"#ffffff","vurgu":"#fb923c","kotu":"#fb7185","leke":"rgba(251,146,60,.15)","vzemin":"linear-gradient(#fafaf9,#e7e5e4)","vyazi":"#1c1917","vvurgu":"#c2410c","vadres":"#1c1917","vadresyazi":"#fff"},
+  html: `
+  
+  ${SAH(0.3, 6.4, "alt", [0, 1, 2].map((i) => EKRAN(i, BICIM[i])).join(""))}
+  ${SAH(6.5, 9.4, "sag", MESAJ("ÖRNEK MESAJ", "#ffedd5", "Bende ikinci sayfaya taşıyor, sende nasıl?"))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Herkes başka görüyor</span></div>
+  ${SAH(9.5, 12.8, "sag", DERT("🔤", "Yazı tipini değiştir", "Onda o yazı tipi de yok."))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Yine kayar</span></div>
+  ${SAH(12.9, 16.0, "sag", DERT("🖨️", "Yazdırıp elden götür", "Şehrin öbür ucunda."))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ Yarım gün gider</span></div>
+  <div id="is" class="k" style="inset:0">${`${[0, 1, 2].map((i) => EKRAN(i, BICIM[i], "e" + i)).join("")}<div class="dosya k" id="kaynak" style="left:190px;top:620px;width:700px"><i id="tur" style="--r:#57534e">RTF</i><div><b id="ad">Kira_Ek_Protokolu.rtf</b></div></div>`}</div>
+  ${SAH(30.1, 99, "alt", [0, 1, 2].map((i) => EKRAN(i, "font:700 27px/1.7 sans-serif")).join(""))}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ Üçünde de aynı</span></div>`,
+  metin: [[0,3.2,"Aynı belge,<br><em>üç ayrı ekran.</em>"],[3.2,6.4,"Üçünde de<br><b>başka görünüyor.</b>"],[6.4,9.4,"“Yine de<br>göndersem?”"],[9.4,12.8,"“Yazı tipini<br>değiştirsem?”"],[12.8,16,"“Kâğıda<br>basıp götürsem?”"],[16,18.7,"RTF'yi<br><em>PDF'e çevir.</em>"],[18.7,21.4,"Tek dosya,<br><em>tek görünüm.</em>"],[21.4,30,"Metin, başlıklar<br><em>ve listeler gelir.</em>"],[30,35,"Herkes<br><em>aynı sayfayı görür.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90,1540],["sag",1630],[300,1725]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"Herkes aynı sayfayı<br><em>görsün.</em>","rozet":"Belgen cihazından çıkmaz.<br>Sadece sende kalır.","not":"Görseller ve karmaşık sayfa düzeni aktarılmaz."},
+  vitrin: {"bicim":"burgu","ust":"RTF sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Eski dosyası olana gönder","araclar":["ODT'den PDF'e","TXT'den PDF'e","Word'den PDF'e","Markdown'dan PDF'e","PDF İmzala","PDF Karşılaştır","PDF Şifrele","PDF Birleştir","PDF Sıkıştır","PDF'ten Word'e","PDF Yorumla","PDF'ten PDF/A'ya"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [20.0, "basari"], [21.8, "tik"], [23.3, "tik"], [24.8, "tik"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    const AYNI = "font:700 27px/1.7 sans-serif";
+    const c = u.gec(t, 19.4, 20.6), pdf = c >= 0.5;
+    u.$("tur").textContent = pdf ? "PDF" : "RTF"; u.$("tur").style.setProperty("--r", pdf ? "#dc2626" : "#57534e");
+    u.$("ad").textContent = pdf ? "Kira_Ek_Protokolu.pdf" : "Kira_Ek_Protokolu.rtf";
+    u.$("kaynak").style.transform = `scaleX(${Math.max(0.04, Math.abs(Math.cos(Math.PI * c)))})`;
+    for (let i = 0; i < 3; i++) {
+      const el = u.$("e" + i), a = 21.4 + i * 1.5, p = u.gec(t, a, a + 0.8), yeni = p >= 0.5;
+      el.children[1].setAttribute("style", yeni ? AYNI : BICIM[i]);
+      el.style.transform = `rotateY(${yeni ? -90 + 180 * (p - 0.5) : 180 * p}deg) translateY(${Math.sin(t * 2 + i * 2) * 8}px)`;
+      el.style.outline = p >= 1 ? "8px solid #34d399" : "none";
+    }
+  },
+});
+</script>

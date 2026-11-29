@@ -1,0 +1,70 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* DAĞILAN TABLO: kopyala-yapıştırda dağılan tablo, dönüştürmede yerinde kalır. */
+.hc{position:absolute;display:flex;align-items:center;justify-content:center;border:3px solid #334155;background:#fff;color:#0b1220;font-size:28px;font-weight:800;white-space:nowrap}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const HUCRE = ["Alacak kalemi", "Tarih", "Tutar", "Kira", "05.09", "12.000", "Aidat", "05.10", "1.500", "Depozito", "01.03", "12.000"];
+const TABLO = (id, y) => HUCRE.map((h, i) => `<div class="hc" ${id ? `id="${id}${i}"` : ""} style="left:${150 + [0, 380, 580][i % 3]}px;top:${y + Math.floor(i / 3) * 90}px;width:${[380, 200, 200][i % 3]}px;height:90px;${i < 3 ? "background:#e0e7ff;font-weight:900" : ""}">${h}</div>`).join("");
+const BELGE = `<div class="kagit k" style="left:110px;top:630px;width:860px;height:760px"></div><div class="k" style="left:0;right:0;top:690px;text-align:center;color:#0b1220;font-size:38px;font-weight:900">DAVA DİLEKÇESİ · EK TABLO</div>`;
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+KIT.kur({
+  ad: "Word'den UDF'ye",
+  renk: { zemin: "#1e1b4b", yazi: "#ffffff", vurgu: "#a5b4fc", kotu: "#fb7185", leke: "rgba(165,180,252,.17)", vzemin: "radial-gradient(circle at 50% 55%,#3730a3,#17143a)", vyazi: "#ffffff", vvurgu: "#6366f1" },
+  html: `
+  ${SAH(0.3, 6.4, "alt", BELGE + TABLO("", 820) + `<div class="k" style="left:0;right:0;top:1440px;text-align:center;font-size:38px;font-weight:800;color:#c7d2fe">Dava_Dilekcesi.docx</div>`)}
+  ${SAH(6.5, 9.4, "sag", BELGE + HUCRE.map((h, i) => `<div class="k" style="left:${170 + ((i * 137) % 560)}px;top:${800 + i * 46}px;color:#0b1220;font-size:32px;font-weight:700;rotate:${((i * 5) % 7) - 3}deg">${h}</div>`).join(""))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1450px"><span>✕ Yapıştırınca tablo dağıldı</span></div>
+  ${SAH(9.5, 12.8, "sag", `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">📐</div><div style="margin-top:20px;font-size:44px;font-weight:900">Tabloyu yeniden çiz</div><div style="margin-top:18px;font-size:34px;color:#64748b">Sütunları tek tek hizala.</div></div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1380px"><span>✕ Gece yarısı mesaisi</span></div>
+  ${SAH(12.9, 16.0, "sag", BELGE + `<div class="kagit k" style="left:180px;top:800px;width:720px;height:430px;background:#e2e8f0;padding:30px;filter:blur(1.5px)">${'<div class="satir" style="background:#94a3b8;margin-top:36px"></div>'.repeat(6)}</div>`)}
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1450px"><span>✕ Ekran görüntüsü düzenlenmez</span></div>
+
+  <div id="calisma" class="k" style="inset:0">${BELGE}${TABLO("h", 820)}<div id="rozet" class="k" style="left:330px;top:1250px;width:420px;border-radius:99px;text-align:center;font-size:44px;font-weight:900;padding:24px 0;color:#fff"></div></div>
+
+  ${SAH(30.1, 99, "alt", `<div class="dosya k" style="left:150px;top:660px;width:780px"><i style="--r:#4338ca">UDF</i><div><b>Dava_Dilekcesi.udf</b><small>tablo ve hizalama yerinde</small></div></div>` + TABLO("", 900))}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1420px"><span>✓ Tablo yine tablo</span></div>`,
+  metin: [
+    [0, 3.2, "Dilekçeyi Word'de<br><em>hazırladın.</em>"],
+    [3.2, 6.4, "Şimdi<br><b>UDF olacak.</b>"],
+    [6.4, 9.4, "“Kopyalayıp<br>yapıştırsam?”"],
+    [9.4, 12.8, "“Tabloyu yeniden<br>kursam?”"],
+    [12.8, 16.0, "“Resim olarak<br>koysam?”"],
+    [16.0, 18.7, "Belgeyi olduğu gibi<br><em>dönüştür.</em>"],
+    [18.7, 25.6, "Tablo, hizalama,<br><em>görseller taşınır.</em>"],
+    [25.6, 30.0, "Sonuç<br><em>UDF dosyası.</em>"],
+    [30.0, 35, "Emeğin<br><em>dağılmadı.</em>"],
+  ],
+  cozum: 17.2,
+  haplar: { bas: 21.6, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90, 1500], ["sag", 1590], [300, 1690]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: { baslik: "Word'deki düzeni<br><em>yeniden kurma.</em>", rozet: "Dilekçen cihazından çıkmaz.<br>Sadece sende kalır.", not: "Resmî UYAP hizmeti değildir. Göndermeden önce kontrol edin." },
+  vitrin: { bicim: "daktilo", ust: "UDF'ye çevirmek sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Büroda bir arkadaşına gönder", araclar: ["PDF'ten UDF'ye", "UDF'den Word'e", "UDF'den PDF'e", "UDF Görüntüleyici", "Görsel ve TIFF'ten UDF'ye", "Dilekçe Şablonları", "Word'den PDF'e", "PDF'ten Word'e", "PDF Birleştir", "E-başvuru Uyumluluk Kontrolü", "PDF İmzala", "Hassas Veri Gizle"] },
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [21.0, "tik"], [22.4, "tik"], [23.8, "tik"], [25.8, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 19.8, 23.0, 27.4, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("calisma").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.2));
+    u.$("calisma").style.transform = `translateY(${(1 - gir) * 1000}px)`;
+    // Hücreler havalanır, dönüşüm dalgası geçer ve aynı yerlerine oturur.
+    for (let i = 0; i < 12; i++) {
+      const el = u.$("h" + i), a = 19.4 + (i % 3) * 0.5 + Math.floor(i / 3) * 0.7;
+      const p = u.gec(t, a, a + 2.0), k = Math.sin(Math.PI * p);
+      el.style.transform = `translate(${((i % 3) - 1) * 46 * k}px, ${-34 * k}px) rotateY(${360 * u.yum2(p)}deg) scale(${1 + 0.1 * k})`;
+      el.style.background = p >= 1 ? (i < 3 ? "#c7d2fe" : "#eef2ff") : i < 3 ? "#e0e7ff" : "#fff";
+      el.style.borderColor = p >= 1 ? "#4338ca" : "#334155";
+    }
+    const r = u.$("rozet"), tamam = t >= 25.8;
+    r.textContent = tamam ? "UDF ✓" : "DOCX → UDF";
+    r.style.background = tamam ? "#059669" : "#4338ca";
+    r.style.transform = `scale(${u.yay(u.gec(t, 18.8, 19.6)) * (1 + 0.14 * Math.sin(Math.PI * u.gec(t, 25.8, 26.5)))})`;
+  },
+});
+</script>

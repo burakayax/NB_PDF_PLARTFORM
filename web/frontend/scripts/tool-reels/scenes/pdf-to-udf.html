@@ -1,0 +1,66 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* SATIR SATIR: PDF'te kilitli duran dilekçe metni düzenlenebilir UDF'ye akar. */
+.akan{position:absolute;height:34px;border-radius:9px;background:#334155}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const DILEKCE = (ek) => `<div style="font-size:36px;font-weight:900;text-align:center;line-height:1.35">ÖRNEK TÜKETİCİ HAKEM<br>HEYETİ BAŞKANLIĞI'NA</div><div style="margin-top:30px;font-size:30px;font-weight:700;line-height:1.9;color:#334155">Satın aldığım ürün teslim<br>edilmemiştir. Ödediğim bedelin<br>iadesini talep ederim.</div>${ek || ""}`;
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+KIT.kur({
+  ad: "PDF'ten UDF'ye",
+  renk: { zemin: "#111827", yazi: "#ffffff", vurgu: "#93c5fd", kotu: "#fb7185", leke: "rgba(147,197,253,.15)", vzemin: "linear-gradient(#f8fafc,#cbd5e1)", vyazi: "#0f172a", vvurgu: "#1e40af", vadres: "#0f172a", vadresyazi: "#fff" },
+  html: `
+  ${SAH(0.3, 6.4, "alt", `<div class="kagit k" style="left:210px;top:630px;width:660px;height:760px;padding:56px">${DILEKCE()}</div><div class="k" style="left:0;right:0;top:1440px;text-align:center;font-size:38px;font-weight:800;color:#bfdbfe">Iade_Dilekcesi.pdf</div>`)}
+  ${SAH(6.5, 9.4, "sag", `<div class="kart k" style="left:100px;top:740px;width:880px;height:380px;padding:52px"><div style="font-size:34px;font-weight:800;color:#64748b">Yükleme alanı · örnek</div><div style="margin-top:34px;border:4px dashed #f87171;border-radius:26px;padding:44px;text-align:center;font-size:40px;font-weight:900">Yalnız .udf bekleniyor</div></div>`)}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1240px"><span>✕ PDF'in kabul edilmedi</span></div>
+  ${SAH(9.5, 12.8, "sag", `<div class="dosya k" style="left:150px;top:820px;width:780px"><i style="--r:#475569">UDF</i><div><b>Iade_Dilekcesi.udf</b><small>yalnız uzantı değişti</small></div></div>`)}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1140px"><span>✕ Dosya açılmıyor</span></div>
+  ${SAH(12.9, 16.0, "sag", `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">⌨️</div><div style="margin-top:20px;font-size:44px;font-weight:900">Baştan elle yaz</div><div style="margin-top:18px;font-size:34px;color:#64748b">Her satır, her virgül.</div></div>`)}
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1380px"><span>✕ Yazım hatasına davetiye</span></div>
+
+  <div id="akis" class="k" style="inset:0"><div class="kagit k" style="left:90px;top:640px;width:420px;height:760px;padding:40px"><div style="font-size:34px;font-weight:900;color:#dc2626">PDF</div></div><div class="kagit k" style="left:570px;top:640px;width:420px;height:760px;padding:40px"><div style="font-size:34px;font-weight:900;color:#1e40af">UDF</div></div>${Array.from({ length: 11 }, (_, i) => `<div class="akan" id="a${i}" style="width:${[340, 300, 340, 220, 340, 320, 280, 340, 300, 340, 190][i]}px"></div>`).join("")}</div>
+  <div class="dosya k" data-gir="26.2" data-cik="29.8" data-fx="pat" style="left:190px;top:1440px;width:700px"><i style="--r:#1e40af">UDF</i><div><b>Iade_Dilekcesi.udf</b><small>metin düzenlenebilir</small></div></div>
+
+  ${SAH(30.1, 99, "alt", `<div class="kagit k" style="left:210px;top:630px;width:660px;height:760px;padding:56px">${DILEKCE('<div style="margin-top:40px;display:inline-block;border-radius:14px;background:#dbeafe;padding:18px 26px;font-size:30px;font-weight:900;color:#1e40af">✎ Düzenlenebilir</div>')}</div>`)}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1470px"><span>✓ Metni baştan yazmadın</span></div>`,
+  metin: [
+    [0, 3.2, "Dilekçen hazır,<br><em>ama PDF.</em>"],
+    [3.2, 6.4, "İstenen biçim<br><b>UDF.</b>"],
+    [6.4, 9.4, "“PDF'i<br>yüklesem?”"],
+    [9.4, 12.8, "“Adını .udf<br>yapsam?”"],
+    [12.8, 16.0, "“Oturup baştan<br>yazsam?”"],
+    [16.0, 18.7, "Metni olduğu yerden<br><em>UDF'ye taşı.</em>"],
+    [18.7, 26.0, "Satırlar ve paragraflar<br><em>yerine geçer.</em>"],
+    [26.0, 30.0, "İndir,<br><em>editörde aç.</em>"],
+    [30.0, 35, "Biçimi<br><em>orada son kez düzelt.</em>"],
+  ],
+  cozum: 17.2,
+  haplar: { bas: 21.4, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[100, 1600], ["sag", 1670], [320, 1760]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: { baslik: "PDF'teki metni<br><em>yeniden yazma.</em>", rozet: "Dilekçen cihazından çıkmaz.<br>Sadece sende kalır.", not: "Yazı tipi ve boyut korunmaz. Resmî UYAP hizmeti değildir." },
+  vitrin: { bicim: "muhur", ust: "UDF'ye çevirmek sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Dilekçe yazan arkadaşına gönder", araclar: ["Word'den UDF'ye", "UDF'den PDF'e", "UDF'den Word'e", "UDF Görüntüleyici", "Görsel ve TIFF'ten UDF'ye", "Dilekçe Şablonları", "E-başvuru Uyumluluk Kontrolü", "PDF İmzala", "PDF Birleştir", "PDF Sıkıştır", "PDF'ten Word'e", "Taranmış PDF'ten Metne (OCR)"] },
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.4, "tik"], [20.6, "tik"], [21.8, "tik"], [23.0, "tik"], [26.2, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 23.6, 28.0, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.2 && t < 29.8;
+    u.$("akis").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.2));
+    u.$("akis").style.transform = `translateY(${(1 - gir) * 900}px)`;
+    for (let i = 0; i < 11; i++) {
+      const el = u.$("a" + i), a = 19.2 + i * 0.52;
+      const p = u.yum2(u.gec(t, a, a + 0.9));
+      el.style.left = u.ara(130, 610, p) + "px";
+      el.style.top = 740 + i * 58 - Math.sin(Math.PI * p) * 70 + "px";
+      el.style.background = p > 0.96 ? "#1e40af" : p > 0.04 ? "#60a5fa" : "#334155";
+      el.style.transform = `scale(${1 + 0.08 * Math.sin(Math.PI * p)}) rotate(${Math.sin(Math.PI * p) * -6}deg)`;
+      el.style.zIndex = 5;
+    }
+  },
+});
+</script>

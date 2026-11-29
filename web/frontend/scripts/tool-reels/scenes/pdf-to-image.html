@@ -1,0 +1,82 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* FOTOĞRAF BASKISI: tek sayfa deklanşörle fotoğrafa dönüşüp aile grubuna düşer. */
+.balon{position:absolute;border-radius:36px;background:#fff;color:#0b1220;padding:28px 36px;font-size:36px;font-weight:700;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+.pola{position:absolute;width:520px;padding:26px 26px 96px;background:#fff;border-radius:8px;box-shadow:0 34px 70px rgba(0,0,0,.34)}
+.pola small{position:absolute;left:26px;bottom:30px;font-size:34px;font-weight:900;color:#334155}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const PROG = (h = "100%") => `<div style="height:${h};border:6px solid #f59e0b;border-radius:12px;padding:30px;background:#fffbeb;color:#451a03;text-align:center"><div style="font-size:38px;font-weight:900">DÜĞÜN PROGRAMI</div>${[["14.00", "Nikâh"], ["16.30", "Fotoğraf"], ["19.00", "Yemek"], ["21.00", "Eğlence"]].map(([a, b]) => `<div style="display:flex;justify-content:space-between;font-size:34px;font-weight:700;margin-top:34px;border-bottom:3px dashed #fcd34d;padding-bottom:10px"><span>${a}</span><span>${b}</span></div>`).join("")}</div>`;
+const KITAP = Array.from({ length: 6 }, (_, i) => `<div class="kagit k" style="left:${200 + i * 46}px;top:${640 + i * 34}px;width:520px;height:700px;padding:40px">${i === 5 ? "" : ""}<div style="font-size:30px;font-weight:900">Davet Dosyası · s. ${i + 1}</div>${'<div class="satir"></div>'.repeat(9)}</div>`).join("");
+KIT.kur({
+  ad: "PDF'ten Görsele",
+  renk: { zemin: "#ecfeff", vurgu: "#0e7490", leke: "rgba(6,182,212,.18)", vzemin: "linear-gradient(#164e63,#08222c)", vyazi: "#ecfeff", vvurgu: "#fbbf24" },
+  html: `
+  <div class="k" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">${KITAP}</div>
+  <div class="k" data-gir="3.3" data-cik="9.3" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="balon" style="left:80px;top:620px">👨‍👩‍👧 Aile grubu</div>
+    <div class="balon b1" style="left:80px;top:760px">Program kaçıncı sayfadaydı?</div>
+    <div class="balon b2" style="left:230px;top:900px">Dosya bende açılmıyor 😕</div>
+    <div class="balon b3" style="left:80px;top:1040px">Nikâh saat kaçta? 👵</div></div>
+  <div class="damga" data-gir="7.0" data-cik="9.3" data-fx="pat" style="top:1280px"><span>✕ Dosyada kimse bulamıyor</span></div>
+  <div class="k" data-gir="9.4" data-cik="12.8" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px"><div class="kart" style="position:absolute;left:230px;top:620px;width:620px;height:820px;overflow:hidden;background:#111"><div style="position:absolute;left:0;right:0;top:0;height:90px;color:#fff;font-size:30px;padding:26px 30px">21:14 · ◀ Dosyalar ⋯</div><div style="position:absolute;left:60px;top:150px;width:500px;height:520px;rotate:-3deg">${PROG()}</div><div style="position:absolute;left:0;right:0;bottom:0;height:90px;color:#94a3b8;font-size:30px;text-align:center;padding-top:24px">Paylaş · Düzenle · Sil</div></div></div>
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1490px"><span>✕ Çerçeveli, yamuk, bulanık</span></div>
+  <div class="kagit k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:260px;top:660px;width:560px;height:720px;padding:34px">${PROG("620px")}<div class="k" id="yazdir" style="left:150px;top:250px;font-size:200px">🖨️</div></div>
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1450px"><span>✕ Basıp fotoğrafını çekmek mi?</span></div>
+
+  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    ${[0, 1, 2].map((i) => `<div class="pola k poz"><div style="height:560px">${i === 0 ? PROG() : `<div style="height:100%;background:#f1f5f9;border-radius:12px;padding:30px"><div style="font-size:30px;font-weight:900">s. ${i + 4}</div>${'<div class="satir"></div>'.repeat(8)}</div>`}</div><small>${["sayfa-1.png", "sayfa-5.png", "sayfa-6.png"][i]}</small></div>`).join("")}
+    <div class="k" id="flas" style="left:0;top:0;width:1080px;height:1920px;background:#fff"></div>
+  </div>
+
+  <div class="k" data-gir="30.1" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="balon" style="left:80px;top:620px">👨‍👩‍👧 Aile grubu</div>
+    <div class="pola g1" style="left:380px;top:740px;width:480px"><div style="height:470px;zoom:.9">${PROG()}</div><small>program.png</small></div>
+    <div class="balon g2" style="left:80px;top:1390px">Tamam, gördüm! ❤️ 👵</div></div>
+  <div class="damga iyi" data-gir="32.0" data-fx="pat" style="top:1520px"><span>✓ Herkes tek bakışta gördü</span></div>`,
+  metin: [
+    [0, 3.2, "Davet dosyası<br><em>altı sayfa.</em>"],
+    [3.2, 6.5, "Aileye tek sayfa<br>lazım."],
+    [6.5, 9.3, "Gruba dosya attın,<br><b>sorular yağdı.</b>"],
+    [9.3, 12.8, "“Ekran görüntüsü<br>alsam?”"],
+    [12.8, 16.0, "“Yazdırıp<br>fotoğraflasam?”"],
+    [16.0, 18.7, "Sayfayı doğrudan<br><em>resim yap.</em>"],
+    [18.7, 21.6, "Her sayfa<br><em>bir görsel olur.</em>"],
+    [21.6, 26.8, "Çevirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [26.8, 30.0, "İstediğin sayfayı<br><em>seç, paylaş.</em>"],
+    [30.0, 35, "Dosya açtırma.<br><em>Resmi göster.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 30.0, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "Sayfalar resim olarak iner"] },
+  sonBas: 33.4,
+  sonBitis: 37.6,
+  son: { baslik: "Tek sayfa için<br><em>dosya gönderme.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "" },
+  vitrin: { bicim: "yelpaze", ust: "Resim yapmak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Aile grubunun sorumlusuna gönder", araclar: ["Görselden PDF'e", "Görselleri Çıkar", "Görsel Sıkıştır", "Görsel Boyutlandır", "Fotoğraf Stüdyosu", "PDF Kesit Al", "PDF Böl", "PDF Sıkıştır", "Sayfa Düzeni", "PDF Döndür"] },
+  sesler: [[4.1, "tik"], [5.1, "tik"], [6.1, "tik"], [7.0, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [21.4, "kilit"], [23.4, "kilit"], [25.4, "kilit"], [32.0, "basari"]],
+  kontrol: [1.8, 7.8, 11.9, 15.1, 20.6, 23.9, 28.4, 32.8, 34.8],
+  ciz(t, u) {
+    [".b1", ".b2", ".b3"].forEach((s, i) => { document.querySelector(s).style.transform = `scale(${u.yay(u.gec(t, 4.1 + i * 1.0, 4.8 + i * 1.0))})`; });
+    u.$("yazdir").style.transform = `translateY(${Math.sin(t * 6) * 14}px)`;
+    const PATLA = [21.4, 23.4, 25.4];
+    document.querySelectorAll(".poz").forEach((el, i) => {
+      const a = PATLA[i];
+      const p = u.yay(u.gec(t, a + 0.1, a + 1.3));
+      const yana = u.yum2(u.gec(t, 26.8, 28.0));
+      el.style.opacity = i === 0 || t >= a ? 1 : 0;
+      const x = u.ara(280, [90, 290, 480][i], yana), y = u.ara(640 + (1 - p) * -30 + i * 26, 700 + i * 90, yana);
+      el.style.left = x + "px"; el.style.top = y + "px";
+      el.style.transform = `rotate(${[-5, 4, -2][i] * (t >= a ? p : 0)}deg) scale(${1 - 0.08 * yana + 0.05 * Math.sin(Math.PI * u.gec(t, a, a + 0.5))})`;
+      el.style.zIndex = String(i === 0 && t >= 28.0 ? 5 : i + 1);
+    });
+    const f = Math.max(...PATLA.map((a) => (t >= a ? 1 - u.gec(t, a, a + 0.4) : 0)));
+    u.$("flas").style.opacity = String(f * 0.9);
+    u.$("flas").style.zIndex = "20";
+    document.querySelector(".g1").style.transform = `scale(${u.yay(u.gec(t, 30.5, 31.3))})`;
+    document.querySelector(".g2").style.transform = `scale(${u.yay(u.gec(t, 31.4, 32.1))})`;
+  },
+});
+</script>

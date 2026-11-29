@@ -1,0 +1,58 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* KILAVUZA SOR: uzun cihaz kılavuzunda aranan cevap, soru yazınca sohbet balonunda gelir. */
+.klv{position:absolute;left:230px;top:640px;width:620px;height:780px;border-radius:16px;background:#fff;color:#0b1220;padding:50px;box-shadow:0 26px 60px rgba(0,0,0,.4)}.klv .satir{height:12px;margin-top:26px}.bl{position:absolute;max-width:760px;border-radius:40px;padding:32px 42px;font-size:40px;font-weight:800;line-height:1.35;box-shadow:0 14px 30px rgba(0,0,0,.3)}.bl.ben{right:90px;background:#38bdf8;color:#082f49;border-bottom-right-radius:8px}.bl.o{left:90px;background:#fff;color:#0b1220;border-bottom-left-radius:8px}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const KLV = '<div class="klv"><div style="font-size:42px;font-weight:900">KULLANMA KILAVUZU</div><div style="margin-top:12px;font-size:30px;color:#64748b">Kombi · 64 sayfa</div>' + '<div class="satir"></div>'.repeat(13) + '</div>';
+const BL = (kim, ust, yazi, id) => `<div class="bl ${kim}" ${id ? `id="${id}"` : ""} style="top:${ust}px">${yazi}</div>`;
+const KONU = (id) => BL("ben", 640, "E03 uyarısı ne demek?", id && "s1") + BL("o", 800, "Kılavuza göre E03, su basıncının<br>düşük olduğunu gösterir.", id && "c1") + BL("ben", 1070, "Ne yapmalıyım?", id && "s2") + BL("o", 1230, "Basıncı doldurma musluğuyla<br>önerilen aralığa getirin.", id && "c2");
+KIT.kur({
+  ad: "PDF ile Sohbet",
+  renk: {"zemin":"#0c4a6e","yazi":"#ffffff","vurgu":"#7dd3fc","kotu":"#fda4af","leke":"rgba(125,211,252,.15)","vzemin":"linear-gradient(#f0f9ff,#bae6fd)","vyazi":"#082f49","vvurgu":"#0369a1","vadres":"#082f49","vadresyazi":"#fff"},
+  html: `
+  <style>.damga:not(.iyi) span{color:#3b0a12}</style>
+  ${SAH(0.3, 6.4, "alt", KLV + '<div class="kart k" style="left:330px;top:1450px;width:660px;padding:34px;font-size:60px;font-weight:900;text-align:center">⚠️ Ekranda: E03</div>')}
+  ${SAH(6.5, 9.4, "sag", DERT("📖", "Baştan sona karıştır", "64 sayfa, küçük harfler."))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Ev soğuyor</span></div>
+  ${SAH(9.5, 12.8, "sag", DERT("🔎", "Kelimeyle ara", "“E03” on ayrı yerde geçiyor."))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Hangisi cevap?</span></div>
+  ${SAH(12.9, 16.0, "sag", MESAJ("ARAMA SONUCU", "#e0f2fe", "Başka marka, başka model için bir forum cevabı…"))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ Senin cihazın değil</span></div>
+  <div id="is" class="k" style="inset:0">${KONU(true)}</div>
+  ${SAH(30.1, 99, "alt", KONU())}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ Cevap belgeden geldi</span></div>`,
+  metin: [[0,3.2,"Kombi<br><em>uyarı veriyor.</em>"],[3.2,6.4,"Cevap 64 sayfalık<br><b>kılavuzda.</b>"],[6.4,9.4,"“Sayfa sayfa<br>baksam?”"],[9.4,12.8,"“Arama<br>yapsam?”"],[12.8,16,"“İnternete<br>sorsam?”"],[16,20,"Kılavuza<br><em>soruyu sor.</em>"],[20,24.2,"Cevap<br><em>belgene dayanır.</em>"],[24.2,30,"Konuşmayı<br><em>sürdür.</em>"],[30,35,"Aradığını<br><em>sorarak bul.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["PDF dosyan sende kalır","Yalnızca metni işlenir"], yer: [[90,1560],["sag",1660]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"Sayfa çevirme,<br><em>soru sor.</em>","rozet":"PDF dosyan sende kalır.<br>Yapay zekâya yalnızca metni gider.","not":"Yapay zekâ hakkı ya da kredi gerekir. Güvenlik gerektiren işlerde yetkili servise danış."},
+  vitrin: {"bicim":"baloncuk","ust":"Sohbet etmek sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Kılavuz karıştıran birine gönder","araclar":["PDF Özetle","PDF Çeviri","Veri Çıkar","Soru / Test Oluştur","PDF Karşılaştır","Sözleşme Denetçisi","Toplu Yapay Zekâ","Sesli Okuma","Aranabilir PDF (OCR)","Taranmış PDF'ten Metne (OCR)","PDF'ten Metne","PDF Yorumla"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [17.9, "tik"], [20.3, "tik"], [22.2, "basari"], [24.5, "tik"], [26.5, "tik"], [28.5, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    const S = [["s1", 17.8], ["c1", 20.2], ["s2", 24.4], ["c2", 26.4]];
+    for (const [ad, a] of S) {
+      const e = u.$(ad), g = u.yay(u.gec(t, a, a + 0.8));
+      e.style.opacity = u.gec(t, a, a + 0.15); e.style.transform = `scale(${0.5 + 0.5 * g})`;
+      e.style.transformOrigin = ad[0] === "s" ? "100% 100%" : "0% 100%";
+      // Cevaplar kelime kelime yazılır.
+      if (ad[0] === "c") e.style.clipPath = t < a + 2.2 ? `inset(-40px ${(1 - u.gec(t, a + 0.2, a + 2.2)) * 100}% -40px -40px)` : "none";
+    }
+  },
+});
+</script>

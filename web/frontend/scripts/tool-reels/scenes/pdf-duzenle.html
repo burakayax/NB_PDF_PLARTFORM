@@ -1,0 +1,57 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* YANLIŞ TARİH: kaynağı olmayan davetiyede metne dokunulur, yerinde düzeltilir. */
+.dv{position:absolute;left:170px;top:640px;width:740px;height:800px;border-radius:14px;background:#fffbeb;color:#292524;text-align:center;padding:60px 40px;box-shadow:0 26px 60px rgba(0,0,0,.42)}.dv .tar{display:inline-block;font-size:54px;font-weight:900;border-radius:12px;padding:8px 22px;margin-top:20px;white-space:nowrap}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const DAVET = (tarih, stil, id, ek) => `<div class="dv"><div style="font-size:110px">🎓</div><div style="font-size:52px;font-weight:900;margin-top:16px">MEZUNİYET<br>BULUŞMASI</div><div style="font-size:34px;font-weight:700;margin-top:40px;color:#78716c">Okul bahçesinde</div><div class="tar" ${id ? `id="${id}"` : ""} style="${stil || ""}">${tarih}</div><div style="font-size:34px;font-weight:700;margin-top:46px;color:#78716c">Herkesi bekliyoruz!</div>${ek || ""}</div>`;
+KIT.kur({
+  ad: "PDF Düzenle",
+  renk: {"zemin":"#064e3b","yazi":"#ffffff","vurgu":"#fcd34d","kotu":"#fb7185","leke":"rgba(252,211,77,.13)","vzemin":"linear-gradient(#ecfdf5,#a7f3d0)","vyazi":"#022c22","vvurgu":"#047857","vadres":"#022c22","vadresyazi":"#fff"},
+  html: `
+  
+  ${SAH(0.3, 6.4, "alt", DAVET("14 Haziran"))}
+  ${SAH(6.5, 9.4, "sag", DERT("🧩", "Baştan tasarla", "Aynı yazı tipi, aynı hiza…"))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Bir akşam gider</span></div>
+  ${SAH(9.5, 12.8, "sag", DAVET('<span style="position:relative">14 Haziran<span style="position:absolute;left:-30px;right:-10px;top:4px;bottom:0;background:#fff;box-shadow:0 0 0 3px #d6d3d1;rotate:-3deg;font:400 44px cursive;color:#1d4ed8">21 Haziran</span></span>'))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1500px"><span>✕ Yama olduğu belli</span></div>
+  ${SAH(12.9, 16.0, "sag", MESAJ("DAVETLİ GRUBU", "#d1fae5", "Davetiyedeki tarih yanlış, doğrusu bir hafta sonra!"))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ Kimse doğrusunu hatırlamaz</span></div>
+  <div id="is" class="k" style="inset:0">${DAVET("", "", "tar") + `<div class="k" id="arac" style="left:0;right:0;top:1500px;display:flex;justify-content:center;gap:22px">${["✎ Metin", "🖼 Görsel", "▭ Şekil", "✍ İmza"].map((b, i) => `<div id="a${i}" style="border-radius:99px;font-size:34px;font-weight:900;padding:20px 30px">${b}</div>`).join("")}</div>`}</div>
+  ${SAH(30.1, 99, "alt", DAVET("21 Haziran", "background:#d1fae5"))}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ Tarih düzeldi</span></div>`,
+  metin: [[0,3.2,"Davetiye hazır.<br><b>Tarih yanlış.</b>"],[3.2,6.4,"Tasarım dosyası<br><em>sende yok.</em>"],[6.4,9.4,"“Yeniden<br>yapsam?”"],[9.4,12.8,"“Üstünü<br>kapatsam?”"],[12.8,16,"“Mesajla<br>düzeltsem?”"],[16,19.8,"Dosyan bize gelir,<br><em>iş bitince silinir.</em>"],[19.8,26.4,"Yazıya dokun,<br><em>değiştir.</em>"],[26.4,30,"Görsel, şekil,<br><em>imza da eklenir.</em>"],[30,35,"Davetiye<br><em>aynı davetiye.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["PDF'in bizden silinir","Sendeki dosya kalır"], yer: [[90,1640],["sag",1710]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"Tek yanlış için<br><em>baştan başlama.</em>","rozet":"PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.","not":"Yetkili olduğun belgelerde kullan. Yazı tipi eşleşmesini indirmeden önce kontrol et."},
+  vitrin: {"bicim":"yapboz","ust":"Düzenlemek sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Davetiye hazırlayana gönder","araclar":["PDF İmzala","PDF Yorumla","Form Doldur","Filigran Ekle","PDF'ye QR Kod Ekle","Sayfa Sil","PDF'ten Word'e","PDF Sıkıştır","PDF Birleştir","PDF'ten Görsele","Görselden PDF'e","PDF Düzleştir"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [20.0, "tik"], [21.0, "tik"], [22.6, "tik"], [23.2, "tik"], [24.5, "tik"], [25.2, "tik"], [25.9, "tik"], [27.5, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    for (let i = 0; i < 4; i++) { const e = u.$("a" + i); e.style.background = i === 0 && t >= 20.0 ? "#fcd34d" : "#fff"; e.style.color = "#022c22"; e.style.transform = `scale(${u.yay(u.gec(t, 18.2 + i * 0.13, 19.1 + i * 0.13))})`; }
+    const ESKI = "14 Haziran", YENI = "21 Haziran";
+    const sil = u.gec(t, 22.4, 23.8), yaz = u.gec(t, 24.2, 25.9);
+    const m = yaz > 0 ? YENI.slice(0, Math.round(YENI.length * yaz)) : ESKI.slice(0, Math.round(ESKI.length * (1 - sil)));
+    const e = u.$("tar"), secili = t >= 21.0 && t < 27.4;
+    e.textContent = (m || "\u00a0") + (secili && Math.floor(t * 3) % 2 === 0 ? "|" : "\u2009");
+    e.style.outline = secili ? "6px dashed #059669" : "none";
+    e.style.background = t >= 27.4 ? "#d1fae5" : "transparent";
+    e.style.transform = `scale(${1 + 0.14 * Math.sin(Math.PI * u.gec(t, 27.4, 28.0)) + 0.08 * u.gec(t, 21.0, 21.4) * (1 - u.gec(t, 27.4, 27.8))})`;
+  },
+});
+</script>
