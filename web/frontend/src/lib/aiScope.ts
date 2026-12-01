@@ -8,6 +8,11 @@ export const AI_QUIZ_CHARS = 60_000;
 export const TRANSLATE_CHARS_PER_CREDIT = 20_000;
 export const MAX_TRANSLATE_CHARS = 300_000;
 
+/** Soru üretiminin hak bedeli (sunucudaki quizCreditCost ile aynı): uzun belgede 2 kat. */
+export function quizCreditUnits(count: number, docChars: number): number {
+  return (count > 10 ? 2 : 1) * (docChars > AI_QUIZ_CHARS ? 2 : 1);
+}
+
 /** Belge uzunluğuna göre düşülecek hak (en az 1). */
 export function docCreditUnits(chars: number): number {
   return Math.max(1, Math.ceil(Math.min(chars, AI_MAX_DOC_CHARS) / AI_UNIT_CHARS));

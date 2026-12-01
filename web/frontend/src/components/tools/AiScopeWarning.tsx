@@ -36,8 +36,8 @@ export function AiScopeWarning({ language, kind, units = 1 }: { language: Langua
       ? "Bu belge çok uzun: yapay zekâ taraması 360 bin karakteri aşan kısmı kapsamaz. Belgeyi bölün ya da kalan sayfaları kendiniz kontrol edin."
       : "This document is very long: the AI scan does not cover text beyond 360,000 characters. Split it or check the remaining pages yourself.",
     quizFirstPart: tr
-      ? "Soru üretimi yalnız belgenin ilk 60 bin karakterinden (yaklaşık 20 sayfa) yapılır. Başka bölümden soru için o bölümü ayırıp yükleyin."
-      : "Questions are generated only from the first 60,000 characters (about 20 pages). Split out another section to quiz on it.",
+      ? "Soru üretimi yalnız belgenin ilk 60 bin karakterinden (yaklaşık 20 sayfa) yapılır ve uzun belgede 2 kat hak harcar. Daha az hak için ya da başka bölümden soru için o bölümü ayırıp yükleyin."
+      : "Questions are generated only from the first 60,000 characters (about 20 pages), and long documents cost double credits. To pay less, or to quiz another section, split it out first.",
     scannedPages: tr
       ? "Taranmış belgelerde en çok 120 sayfa okunur. Sonraki sayfalar işleme dahil değildir; belgeyi bölün."
       : "For scanned documents at most 120 pages are read. Later pages are not included; split the document.",

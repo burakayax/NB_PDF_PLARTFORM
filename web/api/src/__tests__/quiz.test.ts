@@ -121,6 +121,10 @@ describe("quizCreditCost", () => {
     expect(quizCreditCost(10)).toBe(1);
     expect(quizCreditCost(11)).toBe(2);
     expect(quizCreditCost(20)).toBe(2);
+    // Uzun belgede (60 bin karakterin üstü) 2 kat.
+    expect(quizCreditCost(10, 60_000)).toBe(1);
+    expect(quizCreditCost(10, 60_001)).toBe(2);
+    expect(quizCreditCost(20, 200_000)).toBe(4);
   });
 });
 

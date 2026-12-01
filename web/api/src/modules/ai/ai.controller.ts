@@ -492,7 +492,7 @@ export async function quizController(req: Request, res: Response): Promise<void>
         throw e;
       }
     },
-    quizCreditCost(count),
+    quizCreditCost(count, text.length),
   );
   if (!run.ok) return;
   const u = req.authUser!;
