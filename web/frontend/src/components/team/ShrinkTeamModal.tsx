@@ -22,7 +22,8 @@ export function ShrinkTeamModal({
   const basePeople = 5;
   const currentTotal = basePeople + currentExtraSeats;
   // minimum: aktif üye sayısından fazla olmalı
-  const minExtraSeats = Math.max(0, activeMembers - basePeople);
+  // 5 kişiye ekip sahibi de dahildir.
+  const minExtraSeats = Math.max(0, activeMembers + 1 - basePeople);
   // maksimum azaltma: currentExtraSeats - minExtraSeats
   const maxRemovable = currentExtraSeats - minExtraSeats;
 
@@ -96,7 +97,7 @@ export function ShrinkTeamModal({
           </p>
           <h2 className="mt-1 text-xl font-bold text-white">Koltuk Azalt</h2>
           <p className="mt-1 text-sm text-slate-400">
-            Gelecek fatura döneminden itibaren koltuk sayısı azaltılır. Mevcut üyelerin erişimi bu dönem sonuna kadar devam eder.
+            Koltuk sayısı hemen azalır ve sonraki yenileme yeni sayı üzerinden yapılır. Ödenmiş kalan günler için ücret iadesi yapılmaz.
           </p>
         </div>
 

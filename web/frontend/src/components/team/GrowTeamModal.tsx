@@ -2,11 +2,11 @@ import { PRICES_HIDDEN } from "../../lib/priceVisibility";
 import { useState } from "react";
 import { X } from "lucide-react";
 import { useCheckoutCurrency } from "../../contexts/CheckoutCurrencyContext";
-import { seatUnitFrom, YEARLY_SEAT_DISCOUNT } from "../../lib/checkoutQuote";
+import { seatUnitFrom } from "../../lib/checkoutQuote";
+import type { SeatPeriod } from "../dashboard/PaymentSummaryModal";
 import { useSettings } from "../../contexts/SettingsContext";
 
 // Ek koltuk fiyatı yönetim panelindeki fiyat defterinden gelir (varsayılan: plan-catalogue.ts -> EXTRA_SEAT_PRICE).
-const YEARLY_DISCOUNT = YEARLY_SEAT_DISCOUNT; // %17 tasarruf
 /** Ekip en fazla 50 kişi: 5 dahil + 45 ek (sunucudaki BUSINESS_TEAM ile AYNI). */
 const MAX_EXTRA_SEATS = 45;
 
@@ -14,10 +14,12 @@ type Props = {
   open: boolean;
   onClose: () => void;
   currentExtraSeats: number;
+  /** null: şu an kendiliğinden koltuk satılamaz (süresiz/bitmiş paket). */
+  seatPeriod: (SeatPeriod & { yearly: boolean }) | null;
   onPurchaseIntent: (billingCycle: "MONTHLY" | "YEARLY", extraSeats: number) => void;
 };
 
-export function GrowTeamModal({ open, onClose, currentExtraSeats, onPurchaseIntent }: Props) {
+export function GrowTeamModal({ open, onClose, currentExtraSeats, seatPeriod, onPurchaseIntent }: Props) {
   const { currency } = useCheckoutCurrency();
   const { pricing } = useSettings();
   const seatUnits = seatUnitFrom(pricing);
@@ -36,9 +38,9 @@ export function GrowTeamModal({ open, onClose, currentExtraSeats, onPurchaseInte
   const basePeople = 5;
   const currentTotal = basePeople + currentExtraSeats;
   const newTotal = currentTotal + newSeats;
-  const monthlyTotal = newSeats * unitPrice;
-  const yearlyTotal = Math.round(monthlyTotal * 12 * YEARLY_DISCOUNT * 100) / 100;
-  const yearlyPerMonth = yearlyTotal / 12;
+  const periodTotal = seatPeriod ? newSeats * unitPrice * seatPeriod.factor : 0;
+  const periodEnd = seatPeriod ? new Date(seatPeriod.periodEndsAt).toLocaleDateString("tr-TR") : "";
+  const canBuy = !PRICES_HIDDEN && seatPeriod !== null && currentTotal < 5 + MAX_EXTRA_SEATS;
 
   if (!open) return null;
 
@@ -106,41 +108,34 @@ export function GrowTeamModal({ open, onClose, currentExtraSeats, onPurchaseInte
         </div>
 
         {/* Pricing */}
-        <div className="mb-5 grid grid-cols-2 gap-3">
-          <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 text-center">
-            <p className="text-xs text-slate-400 uppercase tracking-wider mb-1">Aylık</p>
-            <p className="text-2xl font-black text-white">{fmt(monthlyTotal)}</p>
-            {PRICES_HIDDEN ? null : <p className="text-xs text-slate-400 mt-0.5">/ay (KDV dahil)</p>}
+        {seatPeriod ? (
+          <div className="mb-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 text-center">
+            <p className="mb-1 text-xs uppercase tracking-wider text-slate-400">Bu dönem için ödenecek</p>
+            <p className="text-2xl font-black text-white">{fmt(periodTotal)}</p>
+            <p className="mt-1 text-xs text-slate-400">
+              {periodEnd} tarihine kadar · {seatPeriod.billedDays} gün{seatPeriod.yearly ? " · yıllık koltuk indirimi dahil" : ""}
+            </p>
           </div>
-          <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 text-center">
-            <p className="text-xs text-slate-400 uppercase tracking-wider mb-1">Yıllık</p>
-            <p className="text-2xl font-black text-white">{fmt(yearlyPerMonth)}</p>
-            {PRICES_HIDDEN ? null : <p className="text-xs text-emerald-500 mt-0.5">{fmt(yearlyTotal)}/yıl · %17 tasarruf</p>}
-          </div>
-        </div>
-
+        ) : (
+          <p className="mb-4 rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
+            Paketiniz için koltuk şu an buradan satılamıyor. Bizimle iletişime geçin.
+          </p>
+        )}
+        <p className="mb-3 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-center text-xs text-amber-300">
+          Ek koltuklar paket döneminizle birlikte biter. Yenilerken koltuk sayısını yeniden seçersiniz.
+        </p>
         <p className="mb-3 text-xs text-slate-400 text-center">
           Ödeme onayında KDV dökümü, promosyon kodu ve yasal onay adımları gösterilecektir.
         </p>
 
-        <div className="grid grid-cols-2 gap-3">
-          <button
-            type="button"
-            disabled={PRICES_HIDDEN}
-            onClick={() => { onPurchaseIntent("MONTHLY", newSeats); }}
-            className="rounded-xl border disabled:cursor-not-allowed disabled:opacity-50 border-white/[0.1] bg-white/[0.05] py-3 text-sm font-semibold text-white hover:bg-white/[0.08]"
-          >
-            {PRICES_HIDDEN ? "Yakında" : "Aylık Öde"}
-          </button>
-          <button
-            type="button"
-            disabled={PRICES_HIDDEN}
-            onClick={() => { onPurchaseIntent("YEARLY", newSeats); }}
-            className="rounded-xl disabled:cursor-not-allowed disabled:opacity-50 bg-gradient-to-r from-emerald-600 to-teal-600 py-3 text-sm font-bold text-white hover:from-emerald-500 hover:to-teal-500"
-          >
-            {PRICES_HIDDEN ? "Yakında" : "Yıllık Öde"}
-          </button>
-        </div>
+        <button
+          type="button"
+          disabled={!canBuy}
+          onClick={() => { onPurchaseIntent(seatPeriod?.yearly ? "YEARLY" : "MONTHLY", newSeats); }}
+          className="w-full rounded-xl disabled:cursor-not-allowed disabled:opacity-50 bg-gradient-to-r from-emerald-600 to-teal-600 py-3 text-sm font-bold text-white hover:from-emerald-500 hover:to-teal-500"
+        >
+          {PRICES_HIDDEN ? "Yakında" : "Ödemeye Geç"}
+        </button>
       </div>
     </div>
   );

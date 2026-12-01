@@ -12,12 +12,12 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 const TEXT = ("<<<SAYFA 1>>>\n" + "Bu sözleşme metni, testin gerektirdiği uzunluğa ulaşsın diye tekrarlanır ve başka anlamı yoktur. ".repeat(12)).trim();
 
 vi.mock("../lib/contractPdf", () => ({
-  CONTRACT_MAX_CHARS: 240_000,
+  CONTRACT_MAX_CHARS: 240_000, CONTRACT_MAX_PAGES: 600,
   extractPdfTextPaged: vi.fn(async () => ({ text: TEXT, pageCount: 1, likelyScanned: false })),
   annotateContractPdf: vi.fn(),
   contractReportToMarkdown: vi.fn(() => ""),
 }));
-vi.mock("../lib/ocr", () => ({ ocrPdfToText: vi.fn() }));
+vi.mock("../lib/ocr", () => ({ ocrPdfToText: vi.fn(), MAX_TEXT_OCR_PAGES: 120 }));
 vi.mock("../lib/summaryPdf", () => ({ summaryToPdf: vi.fn() }));
 vi.mock("../components/common/ToolRating", () => ({ ToolRating: () => null }));
 vi.mock("../components/tools/TopUpModal", () => ({ TopUpModal: () => <div data-testid="topup-open" /> }));

@@ -279,6 +279,22 @@ export async function grantAdminTempPlan(
   return r.json();
 }
 
+/** Business ekip sahibine ek koltuk sayısı tanımlar (verilen sayı mevcudun YERİNE geçer). */
+export async function setAdminTeamSeats(
+  accessToken: string,
+  userId: string,
+  extraSeats: number,
+): Promise<{ extraSeats: number; totalPeople: number }> {
+  const r = await adminFetch(accessToken, `/users/${encodeURIComponent(userId)}/team-seats`, {
+    method: "POST",
+    body: JSON.stringify({ extraSeats }),
+  });
+  if (!r.ok) {
+    throw new Error(await r.text());
+  }
+  return r.json();
+}
+
 export async function deleteAdminUser(accessToken: string, userId: string, blockEmail: boolean): Promise<void> {
   const q = blockEmail ? "?blockEmail=true" : "";
   const r = await adminFetch(accessToken, `/users/${encodeURIComponent(userId)}${q}`, { method: "DELETE" });

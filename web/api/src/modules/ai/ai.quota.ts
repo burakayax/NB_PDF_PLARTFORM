@@ -1,6 +1,7 @@
 import { prisma } from "../../lib/prisma.js";
 import { env } from "../../config/env.js";
-import { TOPUP_PACKS as TOPUP_PACKS_LIST } from "../../lib/plan-catalogue.js";
+import { TOPUP_PACKS as TOPUP_PACKS_LIST, businessMonthlyAiCredits } from "../../lib/plan-catalogue.js";
+import { recordTeamActivity } from "../../lib/team-activity.js";
 import { getSavedLimits } from "../../lib/packages-config.service.js";
 
 /** Geçerli ay anahtarı, ör. "2026-07" (UTC). */
@@ -41,6 +42,46 @@ export async function resolveAiLimit(plan: string | undefined, role: string | un
   return typeof saved === "number" ? saved : base;
 }
 
+/** Aylık hakkın hangi sayaçtan düşeceği ve sınırı. */
+export type AiAccount = {
+  /** Aylık sayacın tutulduğu kullanıcı (Business ekibinde: ekip SAHİBİ). Satın alınan kredi kişiseldir. */
+  usageUserId: string;
+  plan: string | undefined;
+  limit: number | null;
+  teamMember: boolean;
+};
+
+/**
+ * BUSINESS YAPAY ZEKÂ HAKKI EKİP HAVUZUDUR: sahibi ve tüm üyeler ekip sahibinin sayacından harcar,
+ * sınır ek koltukla büyür. Eskiden her üye kendi 100 hakkını alıyordu; üye çıkarıp yenisini eklemek
+ * de sıfırdan hak doğuruyordu.
+ *
+ * Plan oturum anahtarından değil veritabanından doğrulanır: anahtar 15 dakika boyunca eski planı
+ * taşıyabilir, ekipten çıkarılan üye bu sürede havuzdan harcayamamalı.
+ */
+export async function resolveAiAccount(userId: string, plan?: string, role?: string): Promise<AiAccount> {
+  if (role === "ADMIN" || plan !== "BUSINESS") {
+    return { usageUserId: userId, plan, limit: await resolveAiLimit(plan, role), teamMember: false };
+  }
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { plan: true, isTeamMember: true, teamOwnerId: true },
+  });
+  if (user && user.plan !== "BUSINESS") {
+    return { usageUserId: userId, plan: user.plan, limit: await resolveAiLimit(user.plan, role), teamMember: false };
+  }
+  const teamMember = Boolean(user?.isTeamMember && user.teamOwnerId);
+  const ownerId = teamMember ? user!.teamOwnerId! : userId;
+  const team = await prisma.team.findUnique({ where: { ownerId }, select: { extraSeats: true } });
+  const base = (await resolveAiLimit("BUSINESS", role)) ?? 0;
+  return {
+    usageUserId: ownerId,
+    plan: "BUSINESS",
+    limit: businessMonthlyAiCredits(team?.extraSeats ?? 0, base),
+    teamMember,
+  };
+}
+
 export type AiQuota = {
   used: number;
   limit: number | null; // null = sınırsız (admin)
@@ -71,10 +112,10 @@ export async function getAiQuota(
   plan?: string,
   role?: string,
 ): Promise<AiQuota> {
-  const limit = await resolveAiLimit(plan, role);
+  const { usageUserId, limit } = await resolveAiAccount(userId, plan, role);
   const yearMonth = currentYearMonth();
   const [row, user] = await Promise.all([
-    prisma.aiUsage.findUnique({ where: { userId_yearMonth: { userId, yearMonth } } }),
+    prisma.aiUsage.findUnique({ where: { userId_yearMonth: { userId: usageUserId, yearMonth } } }),
     prisma.user.findUnique({ where: { id: userId }, select: { bonusAiCredits: true } }),
   ]);
   const used = row?.count ?? 0;
@@ -99,8 +140,7 @@ export async function hasAiQuota(
   plan?: string,
   role?: string,
 ): Promise<boolean> {
-  const limit = await resolveAiLimit(plan, role);
-  if (limit === null) return true; // admin sınırsız
+  if (role === "ADMIN") return true; // admin sınırsız
   const q = await getAiQuota(userId, plan, role);
   return (q.remaining ?? 0) > 0;
 }
@@ -132,12 +172,24 @@ export async function reserveAiQuota(
   units = 1,
 ): Promise<boolean> {
   const need = Math.max(1, Math.floor(units));
+  const account = await resolveAiAccount(userId, plan, role);
+  const ok = await reserveFromAccount(account, userId, op, need);
+  if (ok && account.teamMember) await recordTeamActivity(userId, `ai-${op ?? "islem"}`);
+  return ok;
+}
+
+async function reserveFromAccount(
+  account: AiAccount,
+  userId: string,
+  op: string | undefined,
+  need: number,
+): Promise<boolean> {
   const yearMonth = currentYearMonth();
-  const limit = await resolveAiLimit(plan, role);
+  const { usageUserId, limit } = account;
 
   // Sınırsız (admin): yalnızca sayaç ilerlet.
   if (limit === null) {
-    await bumpUsageCounters(userId, yearMonth, op, { incrementCount: true, amount: need });
+    await bumpUsageCounters(usageUserId, yearMonth, op, { incrementCount: true, amount: need });
     return true;
   }
   if (limit <= 0) {
@@ -147,32 +199,32 @@ export async function reserveAiQuota(
 
   // 1) Aylık kotadan koşullu düşüm — satır varsa ve TAMAMI sığıyorsa tek adımda artır.
   const claimed = await prisma.aiUsage.updateMany({
-    where: { userId, yearMonth, count: { lte: limit - need } },
+    where: { userId: usageUserId, yearMonth, count: { lte: limit - need } },
     data: { count: { increment: need } },
   });
   if (claimed.count === 1) {
-    await bumpOperationCounter(userId, yearMonth, op);
+    await bumpOperationCounter(usageUserId, yearMonth, op);
     return true;
   }
 
   // 2) Satır henüz yoksa oluştur. Aynı anda başka istek oluşturduysa (benzersizlik
   //    çakışması) 1. adıma geri dön.
   const existing = await prisma.aiUsage.findUnique({
-    where: { userId_yearMonth: { userId, yearMonth } },
+    where: { userId_yearMonth: { userId: usageUserId, yearMonth } },
   });
   if (!existing && need <= limit) {
     try {
       await prisma.aiUsage.create({
-        data: { userId, yearMonth, count: need, operationCounts: op ? { [op]: 1 } : undefined },
+        data: { userId: usageUserId, yearMonth, count: need, operationCounts: op ? { [op]: 1 } : undefined },
       });
       return true;
     } catch {
       const retry = await prisma.aiUsage.updateMany({
-        where: { userId, yearMonth, count: { lte: limit - need } },
+        where: { userId: usageUserId, yearMonth, count: { lte: limit - need } },
         data: { count: { increment: need } },
       });
       if (retry.count === 1) {
-        await bumpOperationCounter(userId, yearMonth, op);
+        await bumpOperationCounter(usageUserId, yearMonth, op);
         return true;
       }
     }
@@ -244,16 +296,16 @@ export async function refundAiQuota(
 ): Promise<void> {
   const back = Math.max(1, Math.floor(units));
   const yearMonth = currentYearMonth();
-  const limit = await resolveAiLimit(plan, role);
+  const { usageUserId, limit } = await resolveAiAccount(userId, plan, role);
   if (limit === null) {
     await prisma.aiUsage.updateMany({
-      where: { userId, yearMonth, count: { gte: back } },
+      where: { userId: usageUserId, yearMonth, count: { gte: back } },
       data: { count: { decrement: back } },
     });
     return;
   }
   const reverted = await prisma.aiUsage.updateMany({
-    where: { userId, yearMonth, count: { gte: back } },
+    where: { userId: usageUserId, yearMonth, count: { gte: back } },
     data: { count: { decrement: back } },
   });
   if (reverted.count === 1) {

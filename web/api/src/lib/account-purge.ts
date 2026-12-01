@@ -1,4 +1,5 @@
 import { prisma } from "./prisma.js";
+import { releaseTeamBeforeOwnerDeletion } from "./team-entitlement.js";
 
 /**
  * Hesap silinirken, kullanıcıya veritabanı ilişkisiyle (Cascade) BAĞLI OLMAYAN kişisel verileri siler.
@@ -14,6 +15,9 @@ import { prisma } from "./prisma.js";
  * Silme çağrılarından ÖNCE çalıştırılmalıdır; hata atarsa hesap silinmemelidir.
  */
 export async function purgeUserDataBeforeDelete(userId: string): Promise<{ scans: number; teamMemberships: number }> {
+  // Silinen kişi ekip sahibiyse: ekip kayıtları silinmeden ÖNCE üyeler kendi planlarına döndürülür
+  // (yoksa sahibi olmayan bir ekipten kalan Business hakkıyla yaşamaya devam ederlerdi).
+  await releaseTeamBeforeOwnerDeletion(userId);
   const [scans, memberships] = await Promise.all([
     prisma.scannedDocument.deleteMany({ where: { userId } }),
     prisma.teamMember.deleteMany({ where: { userId } }),

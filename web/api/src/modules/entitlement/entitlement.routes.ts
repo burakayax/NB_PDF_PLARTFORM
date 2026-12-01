@@ -14,6 +14,7 @@ import {
   serviceEventController,
   entitlementBalanceController,
   entitlementCheckController,
+  chargeExtraController,
   entitlementConsumeController,
   entitlementTransactionsController,
 } from "./entitlement.controller.js";
@@ -29,6 +30,8 @@ entitlementRouter.get("/balance", asyncHandler(entitlementBalanceController));
 entitlementRouter.get("/transactions", asyncHandler(entitlementTransactionsController));
 entitlementRouter.post("/check", asyncHandler(entitlementCheckController));
 entitlementRouter.post("/consume", asyncHandler(entitlementConsumeController));
+// Toplu işlemde 2. dosyadan itibaren hak (PDF API, kullanıcının oturum anahtarıyla). Yalnız hak DÜŞER.
+entitlementRouter.post("/charge-extra", asyncHandler(chargeExtraController));
 entitlementRouter.post("/download-log", asyncHandler(downloadLogCreateController));
 entitlementRouter.post("/download-log/:id/ack", asyncHandler(downloadLogAckController));
 // PDF API dosyayı teslim edince kotayı sunucu tarafında da düşürür (tarayıcı onayı gelmese bile).

@@ -9,7 +9,10 @@ import {
   incrementQuota,
   checkAndIncrementQuota,
   getQuotaSummary,
+  chargeExtraOperations,
+  operationWeight,
 } from "../../lib/quota.js";
+import { MAX_SERVER_BATCH } from "../../lib/plan-catalogue.js";
 import { canExecute } from "./entitlement.engine.js";
 import { notePdfHeartbeat, recordHttpFailure } from "../../lib/service-health.js";
 import { recordToolCall } from "../../lib/tool-call-log.js";
@@ -60,6 +63,19 @@ export async function entitlementCheckController(
     watermarkEnabled: result.watermarkEnabled ?? false,
     fileSizeLimitMB: result.fileSizeLimitMB ?? 999999,
   });
+}
+
+/** POST /api/entitlement/charge-extra — toplu işlemin ek dosyaları için hak düşer. */
+export async function chargeExtraController(request: Request, response: Response) {
+  const userId = request.authUser?.id;
+  if (!userId) {
+    throw new HttpError(401, "Authentication is required.");
+  }
+  const { toolId, files } = z
+    .object({ toolId: z.string().trim().min(1).max(64), files: z.number().int().min(2).max(MAX_SERVER_BATCH) })
+    .parse(request.body);
+  const charged = await chargeExtraOperations(userId, (files - 1) * operationWeight(toolId));
+  response.status(200).json({ ok: true, charged });
 }
 
 /**

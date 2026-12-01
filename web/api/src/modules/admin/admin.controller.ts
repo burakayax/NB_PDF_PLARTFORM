@@ -69,6 +69,7 @@ import {
   putPackagesMarketing,
   putPlansOverride,
   grantTemporaryPlanForAdmin,
+  setTeamExtraSeatsForAdmin,
   putTOOLSConfig,
   updateAppSettingsForAdmin,
   updateToolRegistryForAdmin,
@@ -187,6 +188,16 @@ export async function adminGrantTempPlanController(
     actor,
   );
   response.json(result);
+}
+
+export async function adminSetTeamSeatsController(request: Request, response: Response) {
+  const raw = request.params.id;
+  const userId = Array.isArray(raw) ? raw[0] : raw;
+  if (!userId) {
+    throw new HttpError(400, "User id is required.");
+  }
+  const extraSeats = Number((request.body as { extraSeats?: unknown } | undefined)?.extraSeats);
+  response.json(await setTeamExtraSeatsForAdmin(userId, extraSeats, adminActor(request)));
 }
 
 export async function adminDeleteUserController(

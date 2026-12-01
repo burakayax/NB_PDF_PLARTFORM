@@ -1,5 +1,6 @@
 import type { OrgRole, Organization, Plan } from "@prisma/client";
 import { prisma } from "../../lib/prisma.js";
+import { syncTeamsForOrganization } from "../../lib/team-entitlement.js";
 import crypto from "crypto";
 import { sendMail } from "../../lib/mailer.js";
 import { BUSINESS_TEAM, PLAN_LIMITS } from "../../lib/plan-catalogue.js";
@@ -339,6 +340,7 @@ export async function revertExpiredOverride(org: Organization): Promise<Organiza
     },
   });
   await prisma.user.updateMany({ where: { organizationId: org.id }, data: { plan: revertPlan } });
+  await syncTeamsForOrganization(org.id);
   return updated;
 }
 

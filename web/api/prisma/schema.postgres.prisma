@@ -1044,6 +1044,8 @@ model SignatureRequest {
   owner        User     @relation("SignatureRequestOwner", fields: [ownerId], references: [id], onDelete: Cascade)
   title        String
   filename     String
+  /// İsteğin düştüğü ekip havuzu (ekip sahibinin kimliği). Üye ekipten çıksa da hak havuzda sayılmaya devam eder.
+  poolOwnerId  String?  @map("pool_owner_id")
   /// İmzalanacak özgün belge.
   originalData Bytes    @map("original_data")
   /// Özgün belgenin parmak izi (SHA-256) — sonradan değişmediğini kanıtlar.
@@ -1073,6 +1075,7 @@ model SignatureRequest {
   events       SignatureEvent[]
 
   @@index([ownerId, createdAt])
+  @@index([poolOwnerId, createdAt])
   @@index([signerEmail])
   @@map("signature_requests")
 }

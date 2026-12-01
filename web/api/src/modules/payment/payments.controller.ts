@@ -7,6 +7,8 @@ import { getClientIp } from "../../middleware/api-security.middleware.js";
 import { createPaymentCheckoutSession } from "./payment.service.js";
 import { isCheckoutCurrency, type CheckoutCurrency } from "./pricing-matrix.js";
 import { prisma } from "../../lib/prisma.js";
+import { getSeatQuote, SEAT_MIN_BILLED_DAYS, SEAT_YEARLY_DISCOUNT, type SeatQuote } from "../../lib/seat-pricing.js";
+import { memberSeatCapacity } from "../../lib/team-entitlement.js";
 import { validateCouponForUser } from "../coupon/coupon.service.js";
 
 const planPaymentBodySchema = z.object({
@@ -108,7 +110,10 @@ export async function initializePaymentsController(request: Request, response: R
     throw new HttpError(400, parsed.error.issues[0]?.message ?? "Invalid request body.");
   }
 
-  const { planId, billingCycle, couponCode, extraSeats, seatsOnly, applyExitIntentDiscount } = parsed.data;
+  const { planId, billingCycle, couponCode, seatsOnly, applyExitIntentDiscount } = parsed.data;
+  // Ek koltuk yalnız Business'ta satılır.
+  const extraSeats = planId === "BUSINESS" ? parsed.data.extraSeats : 0;
+  let seatQuote: SeatQuote | null = null;
 
   // Koltuk tavanı (5 dahil + en çok 45 ek = 50 kişi). Yalnız-koltuk alımında mevcut ek koltuklarla
   // toplam da bu tavanı aşamaz; ekibi olmayan biri yalnız koltuk satın alamaz.
@@ -120,11 +125,44 @@ export async function initializePaymentsController(request: Request, response: R
     if (!ownTeam) {
       throw new HttpError(400, "Ek koltuk satın almak için önce Business planına sahip olmalısınız.");
     }
+    // Koltuk mevcut dönemle biter; ücret kalan güne göre hesaplanır (lib/seat-pricing.ts).
+    seatQuote = await getSeatQuote(userId);
+    if (!seatQuote) {
+      throw new HttpError(
+        400,
+        "Ek koltuk için geçerli bir Business döneminiz olmalı. Paketiniz bittiyse yenilerken koltuk sayısını seçebilirsiniz; özel (süresiz) paketler için bizimle iletişime geçin.",
+      );
+    }
     if (ownTeam.extraSeats + extraSeats > BUSINESS_TEAM.maxExtraSeats) {
       throw new HttpError(
         400,
         `Ekip en fazla ${BUSINESS_TEAM.maxTotalSeats} kişi olabilir (${BUSINESS_TEAM.includedSeats} dahil + ${BUSINESS_TEAM.maxExtraSeats} ek). Daha büyük ekipler için bizimle iletişime geçin.`,
       );
+    }
+  }
+
+  // Business yenilemesi: koltuklar bu ödemedeki sayıya eşitlenir.
+  if (!seatsOnly && planId === "BUSINESS") {
+    const team = await prisma.team.findUnique({
+      where: { ownerId: userId },
+      include: { members: { where: { inviteStatus: "ACCEPTED" }, select: { id: true } } },
+    });
+    if (team?.subscriptionStatus === "ACTIVE") {
+      const capacity = memberSeatCapacity({ maxSeats: team.maxSeats, extraSeats });
+      if (team.members.length > capacity) {
+        throw new HttpError(
+          400,
+          `Ekibinizde ${team.members.length} üye var. En az ${team.members.length - memberSeatCapacity({ maxSeats: team.maxSeats, extraSeats: 0 })} ek koltuk seçin ya da önce üye çıkarın.`,
+        );
+      }
+      // Dönem sürerken koltuk ARTIRMA buradan yapılamaz: yeni koltuk, ödenmemiş kalan günlerde de açılırdı.
+      const running = await getSeatQuote(userId);
+      if (running && running.remainingDays > SEAT_MIN_BILLED_DAYS && extraSeats > team.extraSeats) {
+        throw new HttpError(
+          400,
+          `Süren bir döneminiz var. Koltuk eklemek için Ekip sayfasındaki "Ekibi Büyüt" düğmesini kullanın; yenilemede en çok ${team.extraSeats} ek koltuk seçebilirsiniz.`,
+        );
+      }
     }
   }
 
@@ -197,11 +235,12 @@ export async function initializePaymentsController(request: Request, response: R
       ? Number.parseFloat(book.extraSeat.usdMonthly)
       : Number.parseFloat(netFromGrossTry(book.extraSeat.tryGrossMonthly));
   const seatMonthlyTotal = (extraSeats ?? 0) * seatUnitPrice;
-  // Yıllık koltuklarda %17 indirim (10 ay fiyatına 12 ay = aylık * 12 * 0.83)
-  const YEARLY_SEAT_DISCOUNT = 0.83;
-  const seatTotal = isYearly
-    ? Math.round(seatMonthlyTotal * 12 * YEARLY_SEAT_DISCOUNT * 100) / 100
-    : seatMonthlyTotal;
+  // Yıllık pakette koltuklarda %17 indirim (aylık * 12 * 0.83). Dönem içi alımda kalan gün katsayısı.
+  const seatTotal = seatQuote
+    ? Math.round(seatMonthlyTotal * seatQuote.factor * 100) / 100
+    : isYearly
+      ? Math.round(seatMonthlyTotal * 12 * SEAT_YEARLY_DISCOUNT * 100) / 100
+      : seatMonthlyTotal;
   // seatsOnly=true: mevcut Business sahibi sadece ek koltuk satın alıyor
   const basePriceNum = seatsOnly
     ? seatTotal
@@ -266,8 +305,8 @@ export async function initializePaymentsController(request: Request, response: R
   // basePrice KDV hariç (net) fiyattır; createPaymentCheckoutSession içinde
   // buildCheckoutPricing KDV'yi ekler ve iyzico'ya gross gönderir.
   const priceTryOverride = basePrice;
-  const billing = isYearly ? "annual" : "monthly";
-  const subscriptionDaysOverride = isYearly ? 365 : 30;
+  const billing = (seatQuote ? seatQuote.yearly : isYearly) ? "annual" : "monthly";
+  const subscriptionDaysOverride = seatQuote ? seatQuote.billedDays : isYearly ? 365 : 30;
 
   const session = await createPaymentCheckoutSession({
     userId,

@@ -89,6 +89,17 @@ _OFFICE_EXTENSIONS = frozenset({
 })
 
 
+def add_to_upload_total(total_bytes: int, saved: Path, max_bytes: int | None) -> int:
+    """Çok dosyalı işlemlerde plan sınırı dosyaların TOPLAMI içindir. Yeni toplamı döndürür;
+    sınır aşılırsa 413 verir (arayüzdeki toplam uyarısının sunucu karşılığı)."""
+    from fastapi import HTTPException
+    total = total_bytes + saved.stat().st_size
+    if max_bytes is not None and total > max_bytes:
+        limit_mb = max_bytes // (1024 * 1024)
+        raise HTTPException(status_code=413, detail=f"Eklediğiniz dosyaların toplamı {limit_mb} MB'ı aşıyor. {limit_mb} MB sınırı her dosya için ayrı değil, tüm dosyaların toplamı içindir; listeden dosya çıkarıp tekrar deneyin.")
+    return total
+
+
 async def save_upload(upload: UploadFile, workdir: Path, filename: str | None = None, max_bytes: object = _UNSET) -> Path:
     """Tarayıcıdan gelen dosyayı diske yazar ve işlem motoruna uygun hale getirir.
 

@@ -10,6 +10,8 @@ import { env } from "../../config/env.js";
 import { HttpError } from "../../lib/http-error.js";
 import { logSuspiciousActivity } from "../../lib/app-logger.js";
 import { prisma } from "../../lib/prisma.js";
+import { syncTeamSafely } from "../../lib/team-entitlement.js";
+import { applyRefundToAccount, nextSubscriptionExpiry } from "./subscription-period.js";
 import { hashToken } from "../../lib/token.js";
 import {
   eqIyzicoMoney,
@@ -1203,8 +1205,10 @@ export async function fulfillPaidCheckout(
   }
 
   const subscriptionDays = pending.subscriptionDays ?? 30;
-  const expiry = new Date();
+  let expiry = new Date();
   expiry.setDate(expiry.getDate() + subscriptionDays);
+  // Aynı bildirim iki kez (eşzamanlı) gelirse koltuk gibi işlemler YALNIZ ilk uygulamada çalışır.
+  let appliedNow = false;
 
   // Plan limitlerini DB'den veya varsayılanlardan al
   const planLimits = await resolvePlanLimits(pending.plan);
@@ -1217,6 +1221,7 @@ export async function fulfillPaidCheckout(
       if (!current || current.status === "completed") {
         return;
       }
+      appliedNow = true;
 
       if (current.cvPassHours != null) {
         // CV GEÇİŞİ: plan/org değişmez — süre, mevcut geçişin (varsa) ÜSTÜNE eklenir.
@@ -1245,12 +1250,17 @@ export async function fulfillPaidCheckout(
         // Kullanıcının organizasyonunu güncelle (getQuotaSummary org.plan okur)
         const orgId = current.organizationId ?? updatedUser.organizationId;
         if (orgId && !current.seatsOnly) {
+          const currentOrg = await tx.organization.findUnique({ where: { id: orgId } });
+          expiry = nextSubscriptionExpiry(currentOrg, current.plan, subscriptionDays);
           await tx.organization.update({
             where: { id: orgId },
             data: {
               plan: current.plan,
               subscriptionStatus: "active",
               subscriptionExpiry: expiry,
+              // Satın alma, bekleyen geçici (panel) planı kapatır; yoksa o bitince ödenen paket geri alınırdı.
+              basePlan: null,
+              overrideExpiresAt: null,
               ...planLimits,
             },
           });
@@ -1285,37 +1295,30 @@ export async function fulfillPaidCheckout(
       }
     });
 
-    // Auto-create team for new BUSINESS subscribers (idempotent — returns existing if already created).
-    // Top-up satın almasında (bonusAiCredits) plan değişmediği için ekip oluşturulmaz.
-    if (pending.plan === "BUSINESS" && pending.bonusAiCredits == null && pending.cvPassHours == null) {
+    // Business: ekip yoksa açılır, koltuk sayısı SATIN ALINANA eşitlenir. Paket yenilemesi ek koltuksuz
+    // yapılırsa eski ek koltuklar biter (eskiden bir kez ödenen koltuk sonsuza kadar kalıyordu).
+    // Kredi paketi / CV Geçişi plan değiştirmez.
+    if (appliedNow && pending.bonusAiCredits == null && pending.cvPassHours == null) {
       try {
-        const owner = await prisma.user.findUnique({
-          where: { id: pending.userId },
-          select: { firstName: true, lastName: true, email: true },
-        });
-        const ownerName =
-          [owner?.firstName, owner?.lastName].filter(Boolean).join(" ") ||
-          owner?.email?.split("@")[0] ||
-          "Business";
-        const team = await createTeamForOwner(pending.userId, ownerName);
-        // Update extraSeats if purchaser requested additional seats.
-        // Atomic transaction: iki eşzamanlı seatsOnly ödemesi race condition yaratamaz.
-        if ((pending.extraSeats ?? 0) > 0) {
-          await prisma.$transaction(async (tx) => {
-            if (pending.seatsOnly) {
-              // seatsOnly: kümülatif güncelleme — yeni toplam = mevcut + satın alınan
-              await tx.team.update({
-                where: { id: team.id },
-                data: { extraSeats: { increment: pending.extraSeats } },
-              });
-            } else {
-              await tx.team.update({
-                where: { id: team.id },
-                data: { extraSeats: pending.extraSeats },
-              });
-            }
+        if (pending.plan === "BUSINESS") {
+          const owner = await prisma.user.findUnique({
+            where: { id: pending.userId },
+            select: { firstName: true, lastName: true, email: true },
+          });
+          const ownerName =
+            [owner?.firstName, owner?.lastName].filter(Boolean).join(" ") ||
+            owner?.email?.split("@")[0] ||
+            "Business";
+          const team = await createTeamForOwner(pending.userId, ownerName);
+          await prisma.team.update({
+            where: { id: team.id },
+            data: {
+              extraSeats: pending.seatsOnly ? { increment: pending.extraSeats ?? 0 } : (pending.extraSeats ?? 0),
+            },
           });
         }
+        // Yenileme askıdaki üyeleri geri getirir; başka pakete geçiş üyeleri bırakır.
+        await syncTeamSafely(pending.userId);
       } catch (teamErr) {
         // Non-fatal: payment succeeded; team creation failure is recoverable.
         logger.error("payment",`${PC_LOG} team auto-create failed (non-fatal)`, teamErr instanceof Error ? teamErr.message : teamErr);
@@ -1806,30 +1809,19 @@ export async function processRefund(
       },
     });
 
-    // CV Geçişi / kredi paketi iadesi PLANI düşürmez (plan hiç değişmemişti): geçiş iptal edilir.
-    const isAddOn = checkout.cvPassHours != null || checkout.bonusAiCredits != null;
+    // CV Geçişi / kredi paketi / ek koltuk iadesi PLANI düşürmez; kurallar subscription-period.ts'te.
+    await applyRefundToAccount(tx, checkout);
     await tx.user.update({
       where: { id: checkout.userId },
       data: {
-        ...(isAddOn ? {} : { plan: "FREE" as const }),
         ...(checkout.cvPassHours != null ? { cvPassUntil: new Date() } : {}),
         totalRefunds: { increment: 1 },
         lastRefundedAt: new Date(),
       },
     });
-
-    // Organizasyon varsa org planını da düşür ve subscription'ı sona erdir
-    if (checkout.organizationId && !isAddOn) {
-      await tx.organization.update({
-        where: { id: checkout.organizationId },
-        data: {
-          plan: "FREE",
-          subscriptionStatus: "canceled",
-          subscriptionExpiry: null,
-        },
-      });
-    }
   });
+  // İade edilen ekip sahibinin üyeleri Business'tan çıkar; koltuk iadesinde fazlalık askıya alınır.
+  await syncTeamSafely(checkout.userId);
 
   logger.info("payment",`${REFUND_LOG} refund processed`, {
     conversationId,

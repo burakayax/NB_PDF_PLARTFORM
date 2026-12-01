@@ -1,6 +1,7 @@
 import type { Plan, User } from "@prisma/client";
 import { HttpError } from "../../lib/http-error.js";
 import { prisma } from "../../lib/prisma.js";
+import { ownerGrantsBusiness, syncTeamSafely } from "../../lib/team-entitlement.js";
 import { isAdminUser } from "../../lib/user-role.js";
 import {
   computePostLimitThrottle,
@@ -45,6 +46,22 @@ export async function ensurePaidSubscriptionActiveOrDowngrade(userId: string): P
     return { user: userBefore, downgraded: false };
   }
 
+  // Ekip üyesinin hakkı kendi paketine değil ekip sahibinin paketine bağlıdır.
+  if (userBefore.isTeamMember && userBefore.teamOwnerId) {
+    const owner = await prisma.user.findUnique({
+      where: { id: userBefore.teamOwnerId },
+      include: { organization: true },
+    });
+    if (ownerGrantsBusiness(owner) && userBefore.plan === "BUSINESS") {
+      return { user: userBefore, downgraded: false };
+    }
+    await syncTeamSafely(userBefore.teamOwnerId);
+    const synced = await prisma.user.findUnique({ where: { id: userId } });
+    if (synced) {
+      return { user: synced, downgraded: synced.plan !== userBefore.plan && synced.plan === "FREE" };
+    }
+  }
+
   const paid = userBefore.plan === "STARTER" || userBefore.plan === "PLUS" || userBefore.plan === "PRO" || userBefore.plan === "BUSINESS";
   if (paid && userBefore.organizationId) {
     const org = await prisma.organization.findUnique({
@@ -60,6 +77,7 @@ export async function ensurePaidSubscriptionActiveOrDowngrade(userId: string): P
         where: { id: org.id },
         data: { plan: "FREE", subscriptionStatus: "canceled" },
       });
+      await syncTeamSafely(userId);
       return { user, downgraded: true };
     }
   }

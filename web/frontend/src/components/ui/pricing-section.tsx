@@ -559,7 +559,7 @@ function CycleAwareCard({
           <p className="text-center text-xs font-semibold text-slate-200">
             {tr ? "Ekstra Kişi" : "Extra Seats"}{" "}
             <span className="text-violet-300">
-              {tr ? `(5 dahil +${extraSeats} · en çok 50 kişi)` : `(5 included +${extraSeats} · up to 50)`}
+              {tr ? `(siz dahil 5 +${extraSeats} · en çok 50 kişi)` : `(5 incl. you +${extraSeats} · up to 50)`}
             </span>
           </p>
           {!pricesHidden && (

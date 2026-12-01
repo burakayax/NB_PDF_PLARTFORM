@@ -273,7 +273,6 @@ import {
   formatTargetKb,
 } from "./lib/compressTarget";
 import { runClientPdfTool } from "./lib/clientToolRun";
-import { reportTeamActivity } from "./lib/teamActivity";
 import {
   checkToolSubmission,
   splitNeedsPages,
@@ -2351,61 +2350,6 @@ function App() {
             /* optional */
           }
         }
-        if (isTeamMember && currentToken) {
-          const TOOL_NAMES_TR: Record<string, string> = {
-            split: "PDF Böl",
-            merge: "PDF Birleştir",
-            compress: "PDF Sıkıştır",
-            "pdf-to-word": "PDF'ten Word'e",
-            "word-to-pdf": "Word'den PDF'e",
-            "excel-to-pdf": "Excel'den PDF'e",
-            "pdf-to-excel": "PDF'ten Excel'e",
-            encrypt: "PDF Şifrele",
-            "unlock-pdf": "PDF Kilidi Aç",
-            "delete-pages": "Sayfa Sil",
-            "rotate-pdf": "PDF Döndür",
-            "organize-pdf": "Sayfa Sırala",
-            watermark: "Filigran",
-            "page-numbers": "Sayfa Numarası",
-            "repair-pdf": "PDF Onar",
-            "pdf-to-ppt": "PDF'ten PowerPoint'e",
-            "ppt-to-pdf": "PowerPoint'ten PDF'e",
-            "pdf-to-image": "PDF'ten Görsele",
-            "image-to-pdf": "Görselden PDF'e",
-            "html-to-pdf": "HTML'den PDF'e",
-            "pdf-to-text": "PDF'ten Metne",
-            "flatten-pdf": "PDF Düzleştir",
-            "grayscale-pdf": "PDF Siyah-Beyaz Yap",
-            "resize-pdf": "PDF Sayfa Boyutunu Değiştir",
-            "flip-pdf": "PDF Çevir (Ayna)",
-            "pdf-yatay-yap": "PDF Yatay Yap",
-            "alternate-mix-pdf": "PDF Sırayla Birleştir",
-            "deskew-pdf": "PDF Eğri Taramayı Düzelt",
-            "pdf-to-pdfa": "PDF'ten PDF/A'ya (Arşiv)",
-            "form-doldur": "PDF Form Doldur",
-            "ustveri-temizle": "PDF Gizli Bilgi Temizle",
-            "sayfa-duzeni": "Sayfa Düzeni",
-            "pdf-qr-ekle": "PDF'ye QR Kod Ekle",
-            "pdf-birlestir-icindekiler": "Birleştir + İçindekiler",
-            "imza-iste": "İmza İste",
-            "extract-images": "PDF'ten Görsel Çıkar",
-          };
-          fetch("/api/team/activity", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${currentToken}`,
-            },
-            body: JSON.stringify({
-              toolId,
-              toolName: TOOL_NAMES_TR[toolId] ?? toolId,
-              status: "SUCCESS",
-              pageCount: pageCount ?? null,
-            }),
-          }).catch(() => {
-            /* noop */
-          });
-        }
         applyWorkspaceCleanSlateAfterDownload(toolId);
         // Dosya belleğe alındı ama HENÜZ diske yazılmadı: sonuç ekranı çizilir,
         // kaydetme yeri kullanıcı "İndir"e bastığında sorulur. Aynı baytlar
@@ -2505,9 +2449,6 @@ function App() {
           } catch {
             /* noop */
           }
-        }
-        if (isTeamMember && accessToken) {
-          reportTeamActivity({ accessToken, toolId: "merge", language });
         }
         applyWorkspaceCleanSlateAfterDownload("merge");
         // Keep the already-downloaded bytes so the user can re-open/share them
@@ -5367,14 +5308,6 @@ function App() {
         } catch {
           /* noop */
         }
-      }
-      if (isTeamMember && accessToken) {
-        reportTeamActivity({
-          accessToken,
-          toolId: selectedFeature.id,
-          language,
-          pageCount: directDownloadPageCount ?? null,
-        });
       }
       // Sonuç ekranda gösterilir (ortak ToolResultPanel); dosya henüz diske
       // yazılmadı — kullanıcı "İndir"e basınca kaydetme yeri sorulacak.

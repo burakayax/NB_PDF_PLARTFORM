@@ -126,6 +126,8 @@ type Props = {
   extraSeats?: number;
   /** Sadece ek koltuk satın alımı — mevcut Business sahipleri için. Plan fiyatı eklenmez. */
   seatsOnly?: boolean;
+  /** Ek koltuk alımında kalan döneme göre fiyat katsayısı. */
+  seatPeriod?: SeatPeriod | null;
   accessToken: string;
   language: Language;
   onClose: () => void;
@@ -138,12 +140,16 @@ type Props = {
   initialCoupon?: string | null;
 };
 
+/** Dönem içi ek koltuk alımının süresi (ekip panosundan gelir). */
+export type SeatPeriod = { factor: number; billedDays: number; periodEndsAt: string };
+
 export function PaymentSummaryModal({
   open,
   planId,
   billingCycle = "MONTHLY",
   extraSeats = 0,
   seatsOnly = false,
+  seatPeriod = null,
   accessToken,
   language,
   onClose,
@@ -232,6 +238,7 @@ export function PaymentSummaryModal({
     discountPercent: promoApplied?.discountPercent ?? null,
     exportExemption,
     seatUnit: seatUnits,
+    seatFactor: seatPeriod?.factor ?? null,
   });
   const fmtMoney = (n: number) =>
     n.toLocaleString(isTry ? "tr-TR" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -543,7 +550,11 @@ export function PaymentSummaryModal({
                         ) : null}
                         <h4 className="mt-2 text-2xl font-black tracking-tight text-white">{planName}</h4>
                         <p className="mt-1 text-[13px] text-slate-400">
-                          {billingCycle === "YEARLY"
+                          {seatsOnly && seatPeriod
+                            ? (tr
+                              ? `Ek koltuk — ${new Date(seatPeriod.periodEndsAt).toLocaleDateString("tr-TR")} tarihine kadar (${seatPeriod.billedDays} gün)`
+                              : `Extra seats — until ${new Date(seatPeriod.periodEndsAt).toLocaleDateString("en-GB")} (${seatPeriod.billedDays} days)`)
+                            : billingCycle === "YEARLY"
                             ? (tr ? "Yıllık abonelik — istediğiniz zaman iptal" : "Yearly subscription — cancel anytime")
                             : (tr ? "Aylık abonelik — istediğiniz zaman iptal" : "Monthly subscription — cancel anytime")}
                         </p>

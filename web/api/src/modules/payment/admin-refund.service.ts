@@ -1,5 +1,7 @@
 import { HttpError } from "../../lib/http-error.js";
 import { prisma } from "../../lib/prisma.js";
+import { syncTeamSafely } from "../../lib/team-entitlement.js";
+import { applyRefundToAccount } from "./subscription-period.js";
 import { processRefund, refundPaytrCheckoutIfApplicable, REFUND_WINDOW_DAYS } from "./payment.service.js";
 
 /**
@@ -26,14 +28,9 @@ export async function executeAdminRefund(
         where: { conversationId },
         data: { status: "refunded", refundedAt: new Date(), refundReason: `[admin-force] ${reason}`.slice(0, 500) },
       });
-      await tx.user.update({ where: { id: checkout.userId }, data: { plan: "FREE" } });
-      if (checkout.organizationId) {
-        await tx.organization.update({
-          where: { id: checkout.organizationId },
-          data: { plan: "FREE", subscriptionStatus: "canceled", subscriptionExpiry: null },
-        });
-      }
+      await applyRefundToAccount(tx, checkout);
     });
+    await syncTeamSafely(checkout.userId);
     return { userId: checkout.userId, planBefore: checkout.plan, providerRefunded };
   }
 

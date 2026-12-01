@@ -6,7 +6,7 @@ import { InviteMemberModal } from "./InviteMemberModal";
 import { TeamReportButton } from "./TeamReportButton";
 import { GrowTeamModal } from "./GrowTeamModal";
 import { ShrinkTeamModal } from "./ShrinkTeamModal";
-import { PaymentSummaryModal } from "../dashboard/PaymentSummaryModal";
+import { PaymentSummaryModal, type SeatPeriod } from "../dashboard/PaymentSummaryModal";
 
 type ToolBreakdownItem = {
   toolId: string;
@@ -58,6 +58,7 @@ type TeamData = {
   subscriptionStatus: string;
   members: TeamMemberItem[];
   summary: TeamSummary;
+  seatPurchase?: (SeatPeriod & { yearly: boolean }) | null;
 };
 
 type Props = {
@@ -167,13 +168,13 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
   const seatsUsed = summary.activeMembers;
   const seatsTotal = summary.totalSeats;
   const seatsAvailable = seatsTotal - seatsUsed;
-  const seatUsagePercent = Math.round((seatsUsed / seatsTotal) * 100);
+  const seatUsagePercent = seatsTotal > 0 ? Math.round((seatsUsed / seatsTotal) * 100) : 0;
 
   const summaryCards = [
     {
       icon: "👥",
       value: `${seatsUsed}/${seatsTotal}`,
-      label: "Aktif Üye",
+      label: "Aktif Üye (siz hariç)",
     },
     {
       icon: "⚡",
@@ -325,6 +326,7 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
         open={isOwner && growOpen}
         onClose={() => setGrowOpen(false)}
         currentExtraSeats={team.extraSeats}
+        seatPeriod={team.seatPurchase ?? null}
         onPurchaseIntent={(billingCycle, extraSeats) => {
           setGrowOpen(false);
           setSeatPayment({ billingCycle, extraSeats });
@@ -352,6 +354,7 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
           billingCycle={seatPayment.billingCycle}
           extraSeats={seatPayment.extraSeats}
           seatsOnly={true}
+          seatPeriod={team.seatPurchase ?? null}
           accessToken={accessToken}
           language={_language}
           onClose={() => setSeatPayment(null)}

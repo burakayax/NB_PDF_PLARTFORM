@@ -15,14 +15,16 @@ import {
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { extractPdfText } from "../../lib/pdfText";
-import { ocrPdfToText } from "../../lib/ocr";
+import { ocrPdfToText, MAX_TEXT_OCR_PAGES } from "../../lib/ocr";
 import { aiCompare, fetchAiQuota, type AiError, type AiQuota, type CompareResult } from "../../api/ai";
 import { ToolRating } from "../common/ToolRating";
 import { AiCreditBadge } from "./AiCreditBadge";
 import { TopUpModal } from "./TopUpModal";
 import { AiResultNotice } from "./AiResultNotice";
+import { AiScopeWarning } from "./AiScopeWarning";
+import { AI_MAX_COMPARE_CHARS, AI_UNIT_CHARS, docCreditUnits } from "../../lib/aiScope";
 
-type Slot = { name: string; text: string; status: "empty" | "reading" | "ready" | "error" };
+type Slot = { name: string; text: string; status: "empty" | "reading" | "ready" | "error"; partial?: boolean };
 const EMPTY: Slot = { name: "", text: "", status: "empty" };
 
 type Props = {
@@ -67,7 +69,7 @@ export function AiCompareTool({ language, accessToken, onLogin, onUpgrade, comin
       const r = await extractPdfText(file);
       const text = r.likelyScanned ? await ocrPdfToText(file) : r.text;
       if (text.trim().length < 20) { set({ name: file.name, text: "", status: "error" }); setError(tr ? "Bu belgeden metin okunamadı." : "Couldn't read text from this document."); return; }
-      set({ name: file.name, text, status: "ready" });
+      set({ name: file.name, text, status: "ready", partial: r.likelyScanned ? r.pageCount > MAX_TEXT_OCR_PAGES : r.truncated });
     } catch {
       set({ name: file.name, text: "", status: "error" });
       setError(tr ? "PDF okunamadı." : "Could not read the PDF.");
@@ -173,6 +175,14 @@ export function AiCompareTool({ language, accessToken, onLogin, onUpgrade, comin
             className="mt-4 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-violet-600 to-indigo-600 px-6 py-4 text-[15px] font-bold text-white shadow-[0_12px_32px_-10px_rgba(168,85,247,0.7)] transition hover:brightness-110 disabled:opacity-40">
             {busy ? <><Loader2 className="h-5 w-5 animate-spin" />{tr ? "Karşılaştırılıyor…" : "Comparing…"}</> : <><GitCompareArrows className="h-5 w-5" />{tr ? "Belgeleri Karşılaştır" : "Compare Documents"}</>}
           </button>
+
+          {a.text.length > AI_MAX_COMPARE_CHARS || b.text.length > AI_MAX_COMPARE_CHARS ? (
+            <div className="mt-3"><AiScopeWarning language={language} kind="compareTooLong" /></div>
+          ) : a.partial || b.partial ? (
+            <div className="mt-3"><AiScopeWarning language={language} kind="scannedPages" /></div>
+          ) : a.text && b.text && a.text.length + b.text.length > AI_UNIT_CHARS ? (
+            <div className="mt-3"><AiScopeWarning language={language} kind="cost" units={docCreditUnits(a.text.length + b.text.length)} /></div>
+          ) : null}
 
           {result && <AiResultNotice language={language} />}
           {result && (

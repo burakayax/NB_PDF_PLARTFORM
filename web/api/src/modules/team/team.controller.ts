@@ -1,3 +1,4 @@
+import { withoutInviteToken } from "./invite-proof.js";
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import { requireAuth } from "../../middleware/auth.middleware.js";
@@ -10,10 +11,11 @@ import {
   acceptTeamInvite,
   revokeTeamMember,
   getTeamDashboard,
-  logMemberActivity,
   setMemberRole,
 } from "./team.service.js";
 import { generateCSVReport, generateExcelReport } from "./report.generator.js";
+import { getSeatQuote } from "../../lib/seat-pricing.js";
+import { memberSeatCapacity, syncTeamSafely } from "../../lib/team-entitlement.js";
 
 const teamRouter = Router();
 
@@ -93,8 +95,10 @@ teamRouter.get("/dashboard", async (req, res) => {
       team = await createTeamForOwner(userId, ownerName);
     }
 
-    const data = await getTeamDashboard(team.id, userId);
-    res.json(data);
+    await syncTeamSafely(userId);
+    const [data, seatPurchase] = await Promise.all([getTeamDashboard(team.id, userId), getSeatQuote(userId)]);
+    // seatPurchase: dönem içinde ek koltuk fiyatı (null → şu an kendiliğinden satılamaz).
+    res.json({ ...data, seatPurchase });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Sunucu hatası.";
     res.status(500).json({ message: msg });
@@ -119,7 +123,7 @@ teamRouter.post("/invite", async (req, res) => {
       }
       const managerName = [user.firstName, user.lastName].filter(Boolean).join(" ") || (user.email ?? "Yönetici");
       const member = await inviteTeamMember(ownerTeam.id, email, managerName, ownerTeam.name);
-      res.status(201).json(member);
+      res.status(201).json(withoutInviteToken(member));
       return;
     }
 
@@ -138,7 +142,7 @@ teamRouter.post("/invite", async (req, res) => {
     const patronName =
       [user?.firstName, user?.lastName].filter(Boolean).join(" ") || (user?.email ?? "Patron");
     const member = await inviteTeamMember(team.id, email, patronName, team.name);
-    res.status(201).json(member);
+    res.status(201).json(withoutInviteToken(member));
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Davet gönderilemedi.";
     if (msg === "SEAT_LIMIT_REACHED") {
@@ -222,11 +226,11 @@ teamRouter.get("/report", async (req, res) => {
       return;
     }
 
-    const data = await getTeamDashboard(team.id, userId);
+    const data = await getTeamDashboard(team.id, userId, { from: startDate, to: endDate });
     const ts = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
 
     if (format === "csv") {
-      const csv = generateCSVReport(data, startDate, endDate);
+      const csv = generateCSVReport(data);
       res.setHeader("Content-Type", "text/csv; charset=utf-8");
       res.setHeader("Content-Disposition", `attachment; filename="team-report-${ts}.csv"`);
       res.send(csv);
@@ -243,48 +247,6 @@ teamRouter.get("/report", async (req, res) => {
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Rapor oluşturulamadı.";
     res.status(500).json({ message: msg });
-  }
-});
-
-teamRouter.post("/activity", async (req, res) => {
-  try {
-    const userId = req.authUser!.id;
-    const {
-      toolId,
-      toolName,
-      pageCount,
-      fileSizeMB,
-      durationMs,
-      status,
-      compressionResult,
-    } = req.body as {
-      toolId: string;
-      toolName: string;
-      pageCount?: number | null;
-      fileSizeMB?: number | null;
-      durationMs?: number | null;
-      status?: "SUCCESS" | "FAILED";
-      compressionResult?: {
-        originalSizeMB: number;
-        compressedSizeMB: number;
-        compressionRatio: number;
-      };
-    };
-    const ip = (req.headers["x-forwarded-for"] as string)?.split(",")[0]?.trim() ?? req.socket?.remoteAddress ?? null;
-    await logMemberActivity(
-      userId,
-      toolId,
-      toolName,
-      pageCount ?? null,
-      fileSizeMB ?? null,
-      durationMs ?? null,
-      status ?? "SUCCESS",
-      ip,
-      compressionResult,
-    );
-    res.json({ ok: true });
-  } catch {
-    res.json({ ok: false });
   }
 });
 
@@ -315,10 +277,10 @@ teamRouter.patch("/seats", async (req, res) => {
       return;
     }
 
-    const newTotal = team.maxSeats + extraSeats;
-    if (team.members.length > newTotal) {
+    const capacity = memberSeatCapacity({ maxSeats: team.maxSeats, extraSeats });
+    if (team.members.length > capacity) {
       res.status(400).json({
-        message: `Aktif ${team.members.length} üye var. Koltuk sayısını en az ${Math.max(0, team.members.length - team.maxSeats)} ekstra olarak ayarlayın.`,
+        message: `Aktif ${team.members.length} üye var. Önce üye çıkarın ya da en az ${Math.max(0, team.members.length - memberSeatCapacity({ maxSeats: team.maxSeats, extraSeats: 0 }))} ek koltuk bırakın.`,
       });
       return;
     }
@@ -330,9 +292,9 @@ teamRouter.patch("/seats", async (req, res) => {
 
     res.json({
       ok: true,
-      totalSeats: newTotal,
+      totalSeats: capacity,
       message: extraSeats < team.extraSeats
-        ? `Koltuk sayısı azaltıldı. Çıkardığınız koltukların erişimi bu fatura döneminin sonuna kadar devam edecektir. Gelecek ay faturanız ${5 + extraSeats} kişi üzerinden güncellenecektir.`
+        ? `Koltuk sayısı hemen azaltıldı. Sonraki yenilemede ${team.maxSeats + extraSeats} kişilik paket üzerinden ödeme yapılır; kalan günler için ücret iadesi yapılmaz.`
         : null,
     });
   } catch (err: unknown) {

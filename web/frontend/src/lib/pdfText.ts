@@ -1,17 +1,23 @@
 import * as pdfjsLib from "pdfjs-dist";
 import pdfjsWorker from "pdfjs-dist/build/pdf.worker.mjs?url";
+import { AI_MAX_DOC_CHARS } from "./aiScope";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
-/** Maliyet/istek sınırı: çıkarılan metin bu uzunlukta kesilir (~50K token sunucuda kırpılır). */
-const MAX_TEXT_CHARS = 180_000;
-const MAX_PAGES = 200;
+/**
+ * Yapay zekâ sınırının 1 fazlası okunur: sınırı aşan belge sessizce kısaltılmış halde
+ * gönderilmez, sunucu onu açıkça reddeder.
+ */
+const MAX_TEXT_CHARS = AI_MAX_DOC_CHARS + 1;
+const MAX_PAGES = 2000;
 
 export type PdfTextResult = {
   text: string;
   pageCount: number;
   /** Taranmış/görüntü PDF olma ihtimali yüksek mi (metin yoğunluğu çok düşük)? */
   likelyScanned: boolean;
+  /** Sayfa/uzunluk sınırı yüzünden belgenin tamamı okunamadı. */
+  truncated: boolean;
 };
 
 /**
@@ -19,12 +25,15 @@ export type PdfTextResult = {
  * PDF dosyası cihazda kalır. Şifreli/taranmış (metinsiz) PDF'lerde boş/az metin döner.
  * `likelyScanned`: sayfa başına metin çok az → içerik büyük olasılıkla görüntü (OCR gerek).
  */
-export async function extractPdfText(file: File): Promise<PdfTextResult> {
+export async function extractPdfText(file: File, opts?: { wholeDocument?: boolean }): Promise<PdfTextResult> {
+  // wholeDocument: metin cihazda kalacaksa (ör. kişisel veri taraması) sınır uygulanmaz.
+  const maxChars = opts?.wholeDocument ? Number.POSITIVE_INFINITY : MAX_TEXT_CHARS;
+  const maxPages = opts?.wholeDocument ? Number.POSITIVE_INFINITY : MAX_PAGES;
   const data = new Uint8Array(await file.arrayBuffer());
   const task = pdfjsLib.getDocument({ data, isEvalSupported: false });
   const doc = await task.promise;
   const pageCount = doc.numPages;
-  const pages = Math.min(pageCount, MAX_PAGES);
+  const pages = Math.min(pageCount, maxPages);
   let out = "";
   let pagesWithText = 0;
   let pagesRead = 0;
@@ -37,13 +46,15 @@ export async function extractPdfText(file: File): Promise<PdfTextResult> {
     out += line + "\n\n";
     pagesRead++;
     if (line.replace(/\s+/g, "").length >= 30) pagesWithText++;
-    if (out.length > MAX_TEXT_CHARS) break;
+    if (out.length > maxChars) break;
   }
   await doc.destroy();
-  const text = out.slice(0, MAX_TEXT_CHARS).trim();
+  const truncated = pagesRead < pageCount || out.length > maxChars;
+  // trim() sınır aşımını gizlemesin: kesilen metin kırpılmadan bırakılır.
+  const text = out.length > maxChars ? out.slice(0, maxChars) : out.trim();
   // Taranmış sayılması için metnin neredeyse hiç olmaması ya da sayfaların çoğunun metinsiz olması
   // gerekir. Eskiden "sayfa başına 250 karakter" kuralı kısa notları ve slayt PDF'lerini yanlışlıkla
   // "taranmış" sayıyordu.
   const likelyScanned = text.replace(/\s+/g, "").length < 30 || pagesWithText / Math.max(1, pagesRead) < 0.4;
-  return { text, pageCount, likelyScanned };
+  return { text, pageCount, likelyScanned, truncated };
 }

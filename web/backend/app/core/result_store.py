@@ -32,6 +32,7 @@ handler can redirect the browser directly to the object.
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import logging
 import os
@@ -266,6 +267,17 @@ def _file_sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def _pdf_page_count(source) -> Optional[int]:
+    """PDF sayfa sayısı (ekip raporu için). Okunamazsa None; işlemi asla bozmaz."""
+    try:
+        from pypdf import PdfReader
+
+        count = len(PdfReader(source).pages)
+        return count if count > 0 else None
+    except Exception:
+        return None
+
+
 def save_result(
     payload: bytes,
     filename: str,
@@ -288,6 +300,10 @@ def save_result(
         "has_thumbnail": bool(thumbnail_png),
         "tool": tool,
     }
+    if mime == "application/pdf":
+        pages = _pdf_page_count(io.BytesIO(payload))
+        if pages:
+            meta["page_count"] = pages
 
     s3 = _get_s3()
     if s3:
@@ -326,23 +342,36 @@ def save_result_from_file(
 ) -> ResultHandle:
     """Persist a file from disk without loading the whole payload into RAM."""
     result_id = uuid.uuid4().hex
+    pages = None
+    if mime == "application/pdf":
+        # Dosya tutamacı: pypdf yol verilince dosyanın tamamını belleğe alır.
+        with open(payload_path, "rb") as fh:
+            pages = _pdf_page_count(fh)
 
     s3 = _get_s3()
     if s3:
-        payload = payload_path.read_bytes()
-        size_bytes = len(payload)
+        # Dosya parça parça aktarılır: büyük sonuç belleğe bütün olarak okunmaz
+        # (1 GB'lık çıktı küçük sunucuyu tek başına çökertirdi).
+        size_bytes = payload_path.stat().st_size
         meta = {
             "result_id": result_id,
             "filename": filename,
             "mime": mime,
             "size_bytes": size_bytes,
-            "sha256": hashlib.sha256(payload).hexdigest(),
+            "sha256": _file_sha256(payload_path),
             "user_id": user_id,
             "created_at": time.time(),
             "has_thumbnail": bool(thumbnail_png),
             "tool": tool,
         }
-        _s3_put(f"{result_id}/{_PAYLOAD_FILENAME}", payload, mime)
+        if pages:
+            meta["page_count"] = pages
+        s3.upload_file(
+            str(payload_path),
+            _s3_bucket(),
+            f"{result_id}/{_PAYLOAD_FILENAME}",
+            ExtraArgs={"ContentType": mime},
+        )
         _s3_put(f"{result_id}/{_META_FILENAME}", json.dumps(meta).encode(), "application/json")
         if thumbnail_png:
             _s3_put(f"{result_id}/{_THUMBNAIL_FILENAME}", thumbnail_png, "image/png")
@@ -364,6 +393,8 @@ def save_result_from_file(
             "has_thumbnail": bool(thumbnail_png),
             "tool": tool,
         }
+        if pages:
+            meta["page_count"] = pages
         (entry / _META_FILENAME).write_text(json.dumps(meta), encoding="utf-8")
         if thumbnail_png:
             (entry / _THUMBNAIL_FILENAME).write_bytes(thumbnail_png)

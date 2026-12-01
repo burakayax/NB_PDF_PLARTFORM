@@ -17,7 +17,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
-import { ocrPdfToText } from "../../lib/ocr";
+import { ocrPdfToText, MAX_TEXT_OCR_PAGES } from "../../lib/ocr";
 import { fetchAiQuota, fetchAiToolNotes, type AiError, type AiQuota } from "../../api/ai";
 import {
   deleteContractReview,
@@ -39,6 +39,7 @@ import {
 import {
   annotateContractPdf,
   CONTRACT_MAX_CHARS,
+  CONTRACT_MAX_PAGES,
   contractReportToMarkdown,
   embedProofInPdf,
   extractPdfTextPaged,
@@ -224,13 +225,18 @@ const credits = useMemo(() => (scan?.units ?? (text ? estimateContractCredits(te
     setReading("Belge okunuyor…");
     try {
       const r = await extractPdfTextPaged(f);
+      if (r.pageCount > CONTRACT_MAX_PAGES) {
+        setFile(null);
+        setError(`Belge tek seferde analiz edilemeyecek kadar uzun (${r.pageCount} sayfa). Bölümlere ayırıp deneyin.`);
+        return;
+      }
       let t = r.text;
       let pages = r.pageCount;
       if (r.likelyScanned) {
         setReading("Taranmış belge: cihazınızda metne çevriliyor (birkaç dakika sürebilir)…");
         t = await ocrPdfToText(f, (p) => setReading(`Metne çevriliyor: sayfa ${p.page}/${p.totalPages}`), true);
-        if (pages > 30) setError(`Taranmış belgelerde ilk 30 sayfa okunabilir (belgenizde ${pages} sayfa var). Kalan sayfalar analize girmez.`);
-        pages = Math.min(pages, 30);
+        if (pages > MAX_TEXT_OCR_PAGES) setError(`Taranmış belgelerde ilk ${MAX_TEXT_OCR_PAGES} sayfa okunabilir (belgenizde ${pages} sayfa var). Kalan sayfalar analize girmez.`);
+        pages = Math.min(pages, MAX_TEXT_OCR_PAGES);
       }
       if (t.replace(/<<<SAYFA \d+>>>/g, "").trim().length < 400) {
         setFile(null);

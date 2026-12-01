@@ -221,7 +221,10 @@ function getPerks(planId: PlanId, language: Language, el: EditorLimits): PerkCat
       title: tr ? "Yapay Zekâ Araçları" : "AI Tools",
       perks: [
         {
-          label: tr ? `Ayda ${aiMonthly} yapay zekâ işlemi` : `${aiMonthly} AI operations a month`,
+          label:
+            planId === "BUSINESS"
+              ? tr ? `Ekip havuzu: ayda ${aiMonthly} yapay zekâ hakkı (+20 / ek koltuk); uzun belgede her 60 bin karakter 1 hak` : `Team pool: ${aiMonthly} AI credits a month (+20 per extra seat); long documents use 1 credit per 60,000 characters`
+              : tr ? `Ayda ${aiMonthly} yapay zekâ hakkı; uzun belgede her 60 bin karakter 1 hak` : `${aiMonthly} AI credits a month; long documents use 1 per 60,000 characters`,
           detail: tr
             ? "Her ay yenilenir. Bitince ek kredi paketiyle devam edersiniz; detaylı Sözleşme Denetçisi yalnız ek krediyle çalışır."
             : "Renews every month. When it runs out, continue with an extra credit pack; the detailed Contract Auditor works only with extra credits.",
@@ -232,7 +235,7 @@ function getPerks(planId: PlanId, language: Language, el: EditorLimits): PerkCat
         { label: tr ? "Hassas Veri Gizle + AI Toplu İşlem" : "Redact + AI Batch", detail: tr ? "Kişisel verileri otomatik gizle; onlarca belgeyi toplu işle." : "Auto-redact personal data; process dozens of documents in bulk." },
         ...(planId === "PLUS" || planId === "STARTER"
           ? []
-          : [{ label: tr ? "Geliştirici API erişimi" : "Developer API access", detail: tr ? "AI araçlarını kendi yazılımından çağır." : "Call the AI tools from your own software." }]),
+          : [{ label: tr ? "Geliştirici API erişimi (yapay zekâ uçları)" : "Developer API access (AI endpoints)", detail: tr ? "Özet, veri çıkarma ve çeviriyi kendi yazılımından çağır (istek başına en çok 20 MB)." : "Call summarize, data extraction and translation from your own software (up to 20 MB per request)." }]),
       ],
     });
   }
@@ -244,7 +247,7 @@ function getPerks(planId: PlanId, language: Language, el: EditorLimits): PerkCat
       title: tr ? "Ekip & Yönetim Paneli" : "Team & Admin Panel",
       perks: [
         {
-          label: tr ? "5-50 kullanıcı, koltuk yönetimi" : "5-50 users, seat management",
+          label: tr ? "Siz dahil 5-50 kişi, koltuk yönetimi" : "5-50 people including you, seat management",
           detail: tr
             ? "Ekip üyelerini davet et, koltuk ekle/çıkar, tek faturada yönet."
             : "Invite team members, add/remove seats, manage under one invoice.",
@@ -252,14 +255,14 @@ function getPerks(planId: PlanId, language: Language, el: EditorLimits): PerkCat
         {
           label: tr ? "Ekip kullanım raporu" : "Team usage report",
           detail: tr
-            ? "Her ekip üyesinin işlem sayısı, en çok kullandığı araç, işlediği sayfa ve dosya hacmi, son etkinliği; ekip toplamı tek ekranda."
-            : "Each member's operations, most-used tool, pages and file volume processed and last activity; team totals on one screen.",
+            ? "Her ekip üyesinin sunucu ve yapay zekâ işlem sayısı, en çok kullandığı araç, indirilen çıktıların boyutu ve (PDF'lerde) sayfa sayısı, son etkinliği. Cihazda çalışan araçlar rapora girmez."
+            : "Each member's server and AI operations, most-used tool, size and (for PDFs) page count of downloaded results, and last activity. Tools that run on the device are not included.",
         },
         {
-          label: tr ? "Yönetim paneli (Admin dashboard)" : "Admin dashboard",
+          label: tr ? "Ekip yönetim paneli" : "Team admin panel",
           detail: tr
-            ? "Organizasyon genelinde kullanım, kullanıcı ve fatura yönetimi tek ekranda."
-            : "Org-wide usage, user and billing management in one place.",
+            ? "Üye davet etme ve çıkarma, koltuk yönetimi ve ekip kullanım raporu tek ekranda."
+            : "Invite and remove members, manage seats and see the team usage report in one place.",
         },
       ],
     });

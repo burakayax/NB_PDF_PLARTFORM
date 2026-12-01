@@ -123,7 +123,8 @@ export const AI_MONTHLY_CREDITS: Record<CataloguePlanId, number> = {
   STARTER: 5,
   PLUS: 15,
   PRO: 40,
-  BUSINESS: 100,
+  /** EKİP HAVUZU (kişi başı DEĞİL); ek koltukla BUSINESS_TEAM.extraSeatAiCredits kadar büyür. */
+  BUSINESS: 200,
 };
 
 /** Aylık sunucu işlem sınırı yok anlamına gelen büyük değer (DB'de null yerine bu tutulur). */
@@ -149,8 +150,11 @@ export const PLAN_LIMITS: Record<CataloguePlanId, PlanLimits> = {
   STARTER: { dailyOperationLimit: 25, monthlyOperationLimit: 250, fileSizeLimitMB: 100, batchLimit: 0 },
   PLUS: { dailyOperationLimit: null, monthlyOperationLimit: 600, fileSizeLimitMB: 250, batchLimit: 0 },
   PRO: { dailyOperationLimit: null, monthlyOperationLimit: 1000, fileSizeLimitMB: 500, batchLimit: 25 },
-  BUSINESS: { dailyOperationLimit: null, monthlyOperationLimit: 5000, fileSizeLimitMB: 1000, batchLimit: 100 },
+  BUSINESS: { dailyOperationLimit: null, monthlyOperationLimit: 5000, fileSizeLimitMB: 1000, batchLimit: 50 },
 };
+
+/** PDF sunucusunun tek istekte kabul ettiği en çok dosya (routes.py /batch ile AYNI). Panel ayarı bunu aşamaz. */
+export const MAX_SERVER_BATCH = 50;
 
 /**
  * BUSINESS EKİP SINIRLARI (2026-11-16, finans raporu Ek A) — "sınırsız" vaadi KALDIRILDI.
@@ -162,7 +166,9 @@ export const PLAN_LIMITS: Record<CataloguePlanId, PlanLimits> = {
  * (sahibi + üyeleri) aynı sayaçtan düşer. Havuz, ek koltukla büyür.
  *
  *  - Sunucu işlemi: ayda 5.000 (5 koltuk dahil) + ek koltuk başına 1.000
- *  - Dosya boyutu: 1.000 MB (≈1 GB), toplu işlem: 100 dosya (PLAN_LIMITS.BUSINESS)
+ *  - Dosya boyutu: 1.000 MB (≈1 GB), toplu işlem: 50 dosya (PLAN_LIMITS.BUSINESS); toplu işlemde HER DOSYA hak sayılır
+ *  - Yapay zekâ: ayda 200 (EKİP HAVUZU) + ek koltuk başına 20. Kişi başı verildiğinde 6 kişilik ekip
+ *    haklarını bitirirse Business zarar yazıyordu (2026-12-01 denetimi).
  *  - İmza isteği: ayda 300 + ek koltuk başına 60
  *  - Koltuk: 5 dahil, en fazla 50 (45 ek); fazlası özel teklif
  * Ekranlardaki, e-postalardaki ve SEO sayfalarındaki metinler bu sayıları taşır;
@@ -172,6 +178,8 @@ export const BUSINESS_TEAM = {
   includedSeats: 5,
   maxTotalSeats: 50,
   maxExtraSeats: 45,
+  /** Ek koltuk başına ekip havuzuna eklenen aylık yapay zekâ hakkı. */
+  extraSeatAiCredits: 20,
   /** Ek koltuk başına eklenen aylık sunucu işlemi. */
   extraSeatMonthlyOps: 1000,
   /** Ekip havuzu: ayda imza isteği (5 koltuk için). */
@@ -184,6 +192,12 @@ export const BUSINESS_TEAM = {
 export function businessMonthlyOps(extraSeats: number, base: number = PLAN_LIMITS.BUSINESS.monthlyOperationLimit): number {
   const extra = Math.min(BUSINESS_TEAM.maxExtraSeats, Math.max(0, Math.trunc(extraSeats) || 0));
   return base + extra * BUSINESS_TEAM.extraSeatMonthlyOps;
+}
+
+/** Business ekibinin aylık yapay zekâ havuzu (ek koltuk sayısına göre). */
+export function businessMonthlyAiCredits(extraSeats: number, base: number = AI_MONTHLY_CREDITS.BUSINESS): number {
+  const extra = Math.min(BUSINESS_TEAM.maxExtraSeats, Math.max(0, Math.trunc(extraSeats) || 0));
+  return base + extra * BUSINESS_TEAM.extraSeatAiCredits;
 }
 
 /** Business ekibinin aylık imza isteği havuzu (ek koltuk sayısına göre). */

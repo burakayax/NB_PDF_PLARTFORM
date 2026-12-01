@@ -238,7 +238,7 @@ export const BLOG_POSTS = [
       faq: [
         { q: "Sözleşme tasarısını değiştirtebilir miyim?", a: "Genellikle hayır; teklif vermekle kabul etmiş olursunuz. Bu yüzden itirazlar ve açıklama talepleri, teklif vermeden önce ve ilgili süreler içinde yapılmalıdır." },
         { q: "Sözleşme Denetçisi kamu ihalelerini de inceler mi?", a: "Evet. “Kamu ihalesi / şartname” seçeneğini işaretlediğinizde, ihale mevzuatına aykırılık soruları da dikkate alınır. Sonuç bir ön değerlendirmedir; önemli ihalelerde bir uzmana danışın." },
-        { q: "Taranmış şartnameyi yükleyebilir miyim?", a: "Evet; metin cihazınızda OCR ile okunur (ilk 30 sayfa). Metin içeren PDF’ler daha hızlı ve daha doğru sonuç verir." },
+        { q: "Taranmış şartnameyi yükleyebilir miyim?", a: "Evet; metin cihazınızda OCR ile okunur (ilk 120 sayfa). Metin içeren PDF’ler daha hızlı ve daha doğru sonuç verir." },
       ],
     },
     {
@@ -272,7 +272,7 @@ export const BLOG_POSTS = [
       faq: [
         { q: "Can the draft contract be changed?", a: "Usually not, since bidding means accepting it. Objections and clarification requests have to be made before you bid and within the stated time limits." },
         { q: "Does the Contract Auditor cover public tenders?", a: "Yes. Tick the 'Public tender / specification' option and questions about compliance with procurement rules are also considered. The result is a preliminary assessment; for important tenders consult a specialist." },
-        { q: "Can I upload a scanned specification?", a: "Yes. Text is read on your device with OCR (first 30 pages). PDFs with real text give faster and more accurate results." },
+        { q: "Can I upload a scanned specification?", a: "Yes. Text is read on your device with OCR (first 120 pages). PDFs with real text give faster and more accurate results." },
       ],
     },
   ),
@@ -402,7 +402,7 @@ export const BLOG_POSTS = [
           "Hata yapabilir: bir riski kaçırabilir ya da gereğinden önemli gösterebilir. Bu bir ön değerlendirmedir, hukuki danışmanlık değildir.",
           "Görmediği belgeyi değerlendiremez: belgede metni olmayan ekler analiz edilemez; bu rapora yazılır.",
           "Güncel mevzuat kontrolü yalnızca detaylı denetimde yapılır; hızlı tarama kanun maddesi dayanağı vermez.",
-          "Çok uzun belgeler (yaklaşık 240 bin karakter üstü) bölümlere ayrılmalıdır; taranmış belgelerde ilk 30 sayfa okunur.",
+          "Çok uzun belgeler (yaklaşık 240 bin karakter üstü) bölümlere ayrılmalıdır; taranmış belgelerde ilk 120 sayfa okunur.",
         ] },
         { t: "h2", x: "Hızlı tarama mı, detaylı denetim mi?" },
         { t: "p", x: "Hızlı tarama, belgeye ilk bakış için uygundur: yaklaşık 1-2 dakika sürer ve belge uzunluğuna göre 8 ile 20 hak harcar (önce aylık hakkınızdan, bitince krediden). Detaylı denetim, imzalanacak önemli bir sözleşme içindir: yaklaşık 6-12 dakika sürer ve 85 ile 122 kredi harcar; yalnızca satın alınan krediden düşer. Detaylı denetim daha pahalıdır çünkü en güçlü model belgeyi birkaç kez okur ve hukuki noktaları resmî kaynaklarda arar." },
@@ -444,7 +444,7 @@ export const BLOG_POSTS = [
           "It can be wrong, either missing a risk or overstating one. The output is a preliminary assessment, not legal advice.",
           "It cannot judge what it has not seen. An annex that is not in the file cannot be analysed, and the report says so.",
           "Only the detailed audit checks current law; the quick scan gives no statutory basis.",
-          "Very long documents (above roughly 240,000 characters) have to be split, and for scans the first 30 pages are read.",
+          "Very long documents (above roughly 240,000 characters) have to be split, and for scans the first 120 pages are read.",
         ] },
         { t: "h2", x: "Choosing between the two modes" },
         { t: "p", x: "Use the quick scan for a first look. It takes about 1 to 2 minutes and uses 8 to 20 units depending on length, drawn from the monthly allowance first and then from credits. Use the detailed audit for a contract you are about to sign. It takes about 6 to 12 minutes and uses 85 to 122 credits, from purchased credits only. It costs more because the strongest model reads the document several times and checks legal points against official sources." },

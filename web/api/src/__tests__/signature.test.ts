@@ -198,8 +198,11 @@ describe("aylık kontenjan", () => {
     const k = await svc.imzaKontenjani("u1");
     expect(k.sinir).toBe(420);
     expect(k.kaldi).toBe(320);
-    // Sayım sahibi + kabul etmiş üyelerin tamamını kapsar.
-    expect(requestCount.mock.calls.at(-1)![0].where.ownerId.in).toEqual(["u1", "u2"]);
+    // Sayım: havuz damgalı istekler (üye çıkarılsa da kalır) + damgasız eski kayıtlarda güncel ekip.
+    expect(requestCount.mock.calls.at(-1)![0].where.OR).toEqual([
+      { poolOwnerId: "u1" },
+      { poolOwnerId: null, ownerId: { in: ["u1", "u2"] } },
+    ]);
   });
 
   it("Yönetici sınırsızdır", async () => {

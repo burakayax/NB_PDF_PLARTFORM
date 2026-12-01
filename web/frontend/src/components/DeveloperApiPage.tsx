@@ -43,12 +43,12 @@ export function DeveloperApiPage({ language, isAuthenticated, onLogin, onRegiste
     ? [
         { t: "Pro/Business planına geç", d: "API anahtarı yalnızca Pro ve Business planlarında oluşturulur; anahtarı panelden (nb_live_…) üret." },
         { t: "Uçları çağır", d: "/v1/extract, /v1/summarize, /v1/translate — anahtarınla, JSON gövdeyle." },
-        { t: "JSON al & entegre et", d: "Yapılandırılmış yanıtı kendi sistemine işle. Her istek 1 kredi harcar." },
+        { t: "JSON al & entegre et", d: "Yapılandırılmış yanıtı kendi sistemine işle. Kredi metin uzunluğuna göre düşer: her 60 bin karakter 1 kredi, çeviride her 20 bin karakter 1 kredi." },
       ]
     : [
         { t: "Get a Pro or Business plan", d: "API keys are only available on the Pro and Business plans; generate one (nb_live_…) from the dashboard." },
         { t: "Call the endpoints", d: "/v1/extract, /v1/summarize, /v1/translate — with your key and a JSON body." },
-        { t: "Get JSON & integrate", d: "Process the structured response in your system. Each request uses 1 credit." },
+        { t: "Get JSON & integrate", d: "Process the structured response in your system. Credits depend on text length: 1 per 60,000 characters, translation 1 per 20,000 characters." },
       ];
 
   const faq = tr

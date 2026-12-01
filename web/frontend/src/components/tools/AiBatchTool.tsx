@@ -21,9 +21,11 @@ import { saveBlobToUser } from "../../api";
 import { AiCreditBadge } from "./AiCreditBadge";
 import { TopUpModal } from "./TopUpModal";
 import { AiResultNotice } from "./AiResultNotice";
+import { AiScopeWarning, type AiScopeKind } from "./AiScopeWarning";
+import { AI_MAX_DOC_CHARS, AI_UNIT_CHARS, MAX_TRANSLATE_CHARS, docCreditUnits } from "../../lib/aiScope";
 import { ToolRating } from "../common/ToolRating";
 import { extractPdfText } from "../../lib/pdfText";
-import { ocrPdfToText } from "../../lib/ocr";
+import { ocrPdfToText, MAX_TEXT_OCR_PAGES } from "../../lib/ocr";
 import { summaryToPdf, pdfBytesToBlob } from "../../lib/summaryPdf";
 import {
   aiExtract,
@@ -44,6 +46,9 @@ type BatchFile = {
   status: FileStatus;
   extract?: ExtractedData;
   text?: string; // özet/çeviri sonucu
+  /** Belgenin yalnız bir bölümü işlendiyse gösterilecek uyarı. */
+  scope?: AiScopeKind;
+  units?: number;
   error?: string;
 };
 
@@ -116,10 +121,14 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
     return "other";
   }
 
-  async function readText(file: File): Promise<string> {
+  async function readText(file: File): Promise<{ text: string; scope?: AiScopeKind; units?: number }> {
     const r = await extractPdfText(file);
-    if (r.likelyScanned) return await ocrPdfToText(file);
-    return r.text;
+    const text = r.likelyScanned ? await ocrPdfToText(file) : r.text;
+    const limit = op === "translate" ? MAX_TRANSLATE_CHARS : AI_MAX_DOC_CHARS;
+    if (text.length > limit || (!r.likelyScanned && r.truncated)) return { text, scope: "tooLong" };
+    if (r.likelyScanned && r.pageCount > MAX_TEXT_OCR_PAGES) return { text, scope: "scannedPages" };
+    if (op !== "translate" && text.length > AI_UNIT_CHARS) return { text, scope: "cost", units: docCreditUnits(text.length) };
+    return { text };
   }
 
   async function runBatch() {
@@ -135,7 +144,9 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
         setStatus(bf.id, { status: "reading", error: undefined });
         let text = "";
         try {
-          text = await readText(bf.file);
+          const read = await readText(bf.file);
+          text = read.text;
+          setStatus(bf.id, { scope: read.scope, units: read.units });
         } catch {
           setStatus(bf.id, { status: "error", error: tr ? "Okunamadı" : "Unreadable" });
           continue;
@@ -323,6 +334,13 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
                   <Trash2 className="h-3.5 w-3.5" />{tr ? "Tümünü sil" : "Clear all"}
                 </button>
               </div>
+              {op === "translate" && (
+                <p className="mb-2 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-300">
+                  {tr
+                    ? "Toplu çeviride hak belge uzunluğuna göre düşer: her 20 bin karakter için 1 hak."
+                    : "Batch translation is charged by length: 1 credit per 20,000 characters."}
+                </p>
+              )}
               <ul className="space-y-2">
                 {files.map((f) => (
                   <li key={f.id} className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5">
@@ -338,6 +356,7 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
                         <button type="button" onClick={() => remove(f.id)} className="shrink-0 rounded-md p-1.5 text-slate-400 transition hover:bg-red-500/10 hover:text-red-400"><X className="h-4 w-4" /></button>
                       )}
                     </div>
+                    {f.scope && <div className="mt-2 [&>p]:mb-0"><AiScopeWarning language={language} kind={f.scope} units={f.units} /></div>}
                     {/* Extract sonucu — kompakt önizleme */}
                     {f.status === "done" && f.extract && (f.extract.fields.length > 0) && (
                       <div className="mt-2 flex flex-wrap gap-1.5">

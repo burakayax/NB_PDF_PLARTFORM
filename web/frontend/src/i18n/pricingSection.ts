@@ -62,7 +62,7 @@ export function pricingSectionCopy(lang: Language) {
     basicTitle: tr ? "Basic" : "Basic",
     basicDesc: tr ? "Bireysel kullanıcılar için sınırsız işlem ve tam araç seti." : "Unlimited runs and full toolkit for individuals.",
     proTitle: tr ? "Pro" : "Pro",
-    proDesc: tr ? "Öncelikli işlem, tam kalite ve üretim kullanımı için ideal." : "Priority lane and full quality for daily production use.",
+    proDesc: tr ? "Tam kalite; günlük üretim kullanımı için ideal." : "Full quality for daily production use.",
     annualTitle: tr ? "Pro — Yıllık" : "Pro — Annual",
     annualDesc: tr ? "Pro’nun tüm avantajları, en iyi değer." : "All Pro benefits with the best value.",
     ctaStart: tr ? "Ücretsiz başla" : "Start free",
@@ -74,7 +74,7 @@ export function pricingSectionCopy(lang: Language) {
     featFree3: tr ? "Web erişimi" : "Web access",
     featPaid1: tr ? "Yüksek aylık işlem kotası" : "High monthly operation quota",
     featPaid2: tr ? "Tüm premium araçlar" : "All premium TOOLS",
-    featPaid3: tr ? "Öncelikli işlem (Pro)" : "Priority processing (Pro)",
+    featPaid3: tr ? "Öncelikli e-posta desteği (Pro)" : "Priority email support (Pro)",
     featBasicNote: tr ? "Standart öncelik" : "Standard priority",
     featTeam: tr ? "Çok kullanıcılı (Business planı)" : "Multi-user (Business plan)",
   };

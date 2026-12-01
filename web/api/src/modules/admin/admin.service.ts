@@ -7,6 +7,8 @@ import { normalizeEmailForStorage } from "../../lib/email-identity-normalize.js"
 import { HttpError } from "../../lib/http-error.js";
 import { hashPassword } from "../../lib/password.js";
 import { prisma } from "../../lib/prisma.js";
+import { effectiveOrgPlan, syncTeamSafely } from "../../lib/team-entitlement.js";
+import { createTeamForOwner } from "../team/team.service.js";
 import { getResolvedPackagesConfig, type LimitRow } from "../../lib/packages-config.service.js";
 import { applyTemporaryPlan } from "../organization/organization.service.js";
 import { getSetting, setSetting } from "../../lib/site-config.service.js";
@@ -668,6 +670,9 @@ export async function updateUserForAdmin(
     }
   }
 
+  // Ekip sahibinin planı değiştiyse üyeleri de aynı anda güncellenir.
+  if (data.plan !== undefined) await syncTeamSafely(userId);
+
   await logAdminAudit(actor, "user.update", userId, `Kullanıcı güncellendi: ${existing.email}`, {
     fields: Object.keys(data),
   });
@@ -697,6 +702,7 @@ export async function grantTemporaryPlanForAdmin(
   }
   const { basePlan, overrideExpiresAt } = await applyTemporaryPlan(user.organizationId, plan, days);
   await prisma.user.update({ where: { id: userId }, data: { plan } });
+  await syncTeamSafely(userId);
   await logAdminAudit(
     actor,
     "user.update",
@@ -710,6 +716,33 @@ export async function grantTemporaryPlanForAdmin(
     basePlan,
     overrideExpiresAt: overrideExpiresAt.toISOString(),
   };
+}
+
+/**
+ * Business ekibine yönetim panelinden ek koltuk tanımlar (havale/teklif ile yapılan satışlar).
+ * Koltuklar paket süresiyle birlikte biter. Ödeme almaz.
+ */
+export async function setTeamExtraSeatsForAdmin(userId: string, extraSeats: number, actor: AdminActor) {
+  const user = await prisma.user.findUnique({ where: { id: userId }, include: { organization: true } });
+  if (!user) {
+    throw new HttpError(404, "User not found.");
+  }
+  if (!Number.isInteger(extraSeats) || extraSeats < 0 || extraSeats > BUSINESS_TEAM.maxExtraSeats) {
+    throw new HttpError(400, `Ek koltuk 0 ile ${BUSINESS_TEAM.maxExtraSeats} arasında olmalı.`);
+  }
+  if (user.isTeamMember || effectiveOrgPlan(user.organization) !== "BUSINESS") {
+    throw new HttpError(400, "Ek koltuk yalnız Business paketi geçerli olan ekip sahibine tanımlanabilir. Önce planı verin.");
+  }
+  const team = await createTeamForOwner(
+    userId,
+    [user.firstName, user.lastName].filter(Boolean).join(" ") || user.email.split("@")[0] || "Business",
+  );
+  await prisma.team.update({ where: { id: team.id }, data: { extraSeats } });
+  await syncTeamSafely(userId);
+  await logAdminAudit(actor, "user.update", userId, `Ekip ek koltuk sayısı: ${team.extraSeats} → ${extraSeats} (${user.email})`, {
+    extraSeats,
+  });
+  return { extraSeats, totalPeople: team.maxSeats + extraSeats };
 }
 
 export async function createUserForAdmin(input: {

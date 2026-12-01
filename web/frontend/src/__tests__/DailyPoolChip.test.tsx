@@ -28,7 +28,7 @@ describe("DailyPoolChip", () => {
     render(<DailyPoolChip language="tr" daily={{ used: 2, limit: 4 }} onUpgrade={onUpgrade} />);
     fireEvent.click(screen.getByRole("button", { name: /kaldı/ }));
     expect(screen.getByText(/hakkından düşmez/)).toBeTruthy();
-    expect(screen.getByText(/ayda 40 yapay zekâ işlemi/)).toBeTruthy();
+    expect(screen.getByText(/ayda 40 yapay zekâ hakkı/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Pro'ya geç" }));
     expect(onUpgrade).toHaveBeenCalledTimes(1);
   });

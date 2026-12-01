@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { extractPdfText } from "../../lib/pdfText";
-import { ocrPdfToText } from "../../lib/ocr";
+import { ocrPdfToText, MAX_TEXT_OCR_PAGES } from "../../lib/ocr";
 import { summaryToPdf, pdfBytesToBlob } from "../../lib/summaryPdf";
 import { analyzePdf, editPdfText, EditDailyLimitError, NATIVE_SAVE_DIALOG, type PdfTextEdit, type PdfFontKey } from "../../api";
 import {
@@ -53,6 +53,8 @@ import { AiCreditBadge, creditBalance, monthlyLeft } from "./AiCreditBadge";
 import { AI_MONTHLY_CREDITS_BY_PLAN } from "../../lib/aiCredits";
 import { TopUpModal } from "./TopUpModal";
 import { AiResultNotice } from "./AiResultNotice";
+import { AiScopeWarning } from "./AiScopeWarning";
+import { AI_MAX_DOC_CHARS, AI_QUIZ_CHARS, AI_UNIT_CHARS, docCreditUnits } from "../../lib/aiScope";
 
 type AiMode = "summarize" | "chat" | "extract" | "translate" | "quiz";
 
@@ -154,6 +156,8 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
   const [fileName, setFileName] = useState<string | null>(null);
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [docText, setDocText] = useState("");
+  // Okuma sınırı yüzünden belgenin eksik okunduğu durum (null: tamamı okundu).
+  const [partialRead, setPartialRead] = useState<"scannedPages" | "tooLong" | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [gate, setGate] = useState<null | "login" | "upgrade">(null);
@@ -268,7 +272,8 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
     setPdfFile(f);
     try {
       setBusy(true);
-      const { text, likelyScanned } = await extractPdfText(f);
+      const { text, likelyScanned, truncated, pageCount } = await extractPdfText(f);
+      setPartialRead(likelyScanned ? (pageCount > MAX_TEXT_OCR_PAGES ? "scannedPages" : null) : truncated ? "tooLong" : null);
       if (likelyScanned) {
         // Metin çıkmadı (taranmış/görüntü) → cihazda SESSİZCE hazırla. Kullanıcıya
         // teknik detay (OCR) gösterme; sadece "hazırlanıyor" şeridi.
@@ -921,6 +926,13 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
             </button>
           </div>
           <div className="mb-4 -mt-2"><AiResultNotice language={language} /></div>
+          {mode !== "translate" && partialRead === "scannedPages" && <AiScopeWarning language={language} kind="scannedPages" />}
+          {mode === "quiz" && docText.length > AI_QUIZ_CHARS && <AiScopeWarning language={language} kind="quizFirstPart" />}
+          {mode !== "translate" && mode !== "quiz" && (docText.length > AI_MAX_DOC_CHARS || partialRead === "tooLong" ? (
+            <AiScopeWarning language={language} kind="tooLong" />
+          ) : docText.length > AI_UNIT_CHARS ? (
+            <AiScopeWarning language={language} kind={mode === "chat" ? "chatCost" : "cost"} units={docCreditUnits(docText.length)} />
+          ) : null)}
 
           {mode === "quiz" ? (
             quiz ? (
