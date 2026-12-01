@@ -15,4 +15,4 @@ ALTER TABLE "PaymentCheckout" ADD COLUMN IF NOT EXISTS "seat_term" TEXT;
 ALTER TABLE "contract_review_logs" ADD COLUMN IF NOT EXISTS "charge_detail" TEXT;
 
 -- Yönetici paket sahibi adına aldıysa kim aldı
-ALTER TABLE "PaymentCheckout" ADD COLUMN "purchased_by_user_id" TEXT;
+ALTER TABLE "PaymentCheckout" ADD COLUMN IF NOT EXISTS "purchased_by_user_id" TEXT;
