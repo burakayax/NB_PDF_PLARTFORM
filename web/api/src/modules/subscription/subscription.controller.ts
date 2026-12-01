@@ -1,3 +1,4 @@
+import { resolvePurchaser } from "../../lib/purchaser.js";
 import type { Request, Response } from "express";
 import { logger } from "../../lib/file-log.js";
 import { HttpError } from "../../lib/http-error.js";
@@ -86,7 +87,8 @@ export async function subscriptionStatusController(request: Request, response: R
  * - 7 günden sonra: abonelik süresi dolana kadar aktif kalır, yenileme yapılmaz
  */
 export async function cancelSubscriptionController(request: Request, response: Response) {
-  const userId = requireUserId(request);
+  // Ekipte iptal/iadeyi yalnız paket sahibi ya da yöneticisi yapar; işlem sahibin paketine uygulanır.
+  const userId = (await resolvePurchaser(requireUserId(request))).payerId;
 
   const user = await prisma.user.findUnique({ where: { id: userId } });
   if (!user) throw new HttpError(404, "User not found.");

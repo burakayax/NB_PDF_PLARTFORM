@@ -6,6 +6,7 @@ import { InviteMemberModal } from "./InviteMemberModal";
 import { TeamReportButton } from "./TeamReportButton";
 import { GrowTeamModal, type SeatTerm } from "./GrowTeamModal";
 import { ShrinkTeamModal } from "./ShrinkTeamModal";
+import { BillingInfoModal } from "../pricing/BillingInfoModal";
 import { PaymentSummaryModal, type SeatPeriod } from "../dashboard/PaymentSummaryModal";
 
 type ToolBreakdownItem = {
@@ -68,6 +69,8 @@ type Props = {
   language: Language;
   accessToken: string;
   isOwner?: boolean;
+  /** Koltuk alabilir / bırakabilir: paket sahibi ya da yönetici. Verilmezse yalnız sahip. */
+  canPurchase?: boolean;
   currentUserId?: string;
 };
 
@@ -80,7 +83,9 @@ function SkeletonCard() {
   );
 }
 
-export function TeamDashboard({ language: _language, accessToken, isOwner = true, currentUserId }: Props) {
+export function TeamDashboard({ language: _language, accessToken, isOwner = true, canPurchase = isOwner, currentUserId }: Props) {
+  /** Satın alma onayları verilmeden ödeme özeti açılmaz (sunucu onayı şart koşar). */
+  const [seatConsentDone, setSeatConsentDone] = useState(false);
   const [team, setTeam] = useState<TeamData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -210,7 +215,7 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
         {/* Telefonda eşit boyda iki sütun; geniş ekranda yan yana. */}
         <div className="grid w-full grid-cols-2 gap-2 [&>*]:w-full [&>div>button]:w-full [&>div>button]:justify-center sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3 sm:[&>*]:w-auto">
           <TeamReportButton accessToken={accessToken} teamName={team.name} />
-          {isOwner && (
+          {canPurchase && (
             <>
               <button
                 type="button"
@@ -340,22 +345,23 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
         }}
       />
 
-      {/* Grow Team Modal — sadece patron */}
+      {/* Grow Team Modal — paket sahibi ya da yönetici */}
       <GrowTeamModal
-        open={isOwner && growOpen}
+        open={canPurchase && growOpen}
         onClose={() => setGrowOpen(false)}
         currentExtraSeats={team.extraSeats + grantedSeats}
         seatPeriod={team.seatPurchase ?? null}
         seatMonth={team.seatPurchaseMonth ?? null}
         onPurchaseIntent={(billingCycle, extraSeats, term) => {
           setGrowOpen(false);
+          setSeatConsentDone(false);
           setSeatPayment({ billingCycle, extraSeats, term });
         }}
       />
 
-      {/* Shrink Team Modal — sadece patron */}
+      {/* Shrink Team Modal — paket sahibi ya da yönetici */}
       <ShrinkTeamModal
-        open={isOwner && shrinkOpen}
+        open={canPurchase && shrinkOpen}
         onClose={() => setShrinkOpen(false)}
         currentExtraSeats={team.extraSeats}
         grantedSeats={grantedSeats}
@@ -367,9 +373,20 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
         }}
       />
 
-      {/* Seat Payment Modal */}
-      {seatPayment && (
+      {/* Koltuk ödemesi: önce fatura bilgisi ve onaylar, sonra ödeme özeti */}
+      {seatPayment && !seatConsentDone && (
+        <BillingInfoModal
+          open={true}
+          consentOnly={!isOwner}
+          accessToken={accessToken}
+          language={_language}
+          onClose={() => setSeatPayment(null)}
+          onComplete={() => setSeatConsentDone(true)}
+        />
+      )}
+      {seatPayment && seatConsentDone && (
         <PaymentSummaryModal
+          onEditBilling={() => setSeatConsentDone(false)}
           open={true}
           planId="BUSINESS"
           billingCycle={seatPayment.billingCycle}

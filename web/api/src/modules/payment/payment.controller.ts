@@ -7,6 +7,7 @@ import { createPaymentBodySchema } from "./payment.schema.js";
 import { prisma } from "../../lib/prisma.js";
 import { topupPackById, topupInvoiceLabel } from "../ai/ai.quota.js";
 import { topupCheckoutAmount, CV_PASSES, cvPassById, cvPassCheckoutAmount, cvPassInvoiceLabel, chargeCurrencyForCountry } from "../../lib/plan-catalogue.js";
+import { resolvePurchaser } from "../../lib/purchaser.js";
 import {
   createPaymentCheckoutSession,
   paymentWorkspaceRedirectUrl,
@@ -40,10 +41,13 @@ export async function createPaymentController(request: Request, response: Respon
  * yeniden kullanır; callback plan yerine kredi ekler ve faturayı "Ek AI Hizmet Bedeli"
  * kalemiyle keser. Sadece aktif Pro/Business aboneleri satın alabilir. */
 export async function createTopupCheckoutController(request: Request, response: Response) {
-  const userId = request.authUser?.id;
-  if (!userId) {
+  const actorId = request.authUser?.id;
+  if (!actorId) {
     throw new HttpError(401, "Authentication is required.");
   }
+  // Ekip üyesi kredi alamaz; yöneticinin aldığı kredi paket sahibinin (ekip ortak) hesabına yazılır.
+  const purchaser = await resolvePurchaser(actorId);
+  const userId = purchaser.payerId;
   const packId = typeof request.body?.packId === "string" ? request.body.packId : "";
   const pack = topupPackById(packId);
   if (!pack) {
@@ -76,6 +80,7 @@ export async function createTopupCheckoutController(request: Request, response: 
     priceTryOverride: price,
     checkoutCurrency,
     topupCredits: pack.credits,
+    purchasedByUserId: purchaser.onBehalf ? actorId : null,
     basketItemName: topupInvoiceLabel(pack),
   });
 
@@ -102,6 +107,10 @@ export async function createCvPassCheckoutController(request: Request, response:
   const userId = request.authUser?.id;
   if (!userId) {
     throw new HttpError(401, "Authentication is required.");
+  }
+  // CV Geçişi kişiseldir; ekip hesabından alınamaz (Business'ta CV şablonları zaten açıktır).
+  if ((await resolvePurchaser(userId)).onBehalf) {
+    throw new HttpError(403, "Ekip hesabında CV Geçişi satın alınamaz.");
   }
   const passId = typeof request.body?.passId === "string" ? request.body.passId : "";
   const pass = cvPassById(passId);

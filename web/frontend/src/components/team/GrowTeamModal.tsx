@@ -144,7 +144,7 @@ export function GrowTeamModal({ open, onClose, currentExtraSeats, seatPeriod, se
             <p className="mb-1 text-xs uppercase tracking-wider text-slate-400">Ödenecek tutar</p>
             <p className="text-2xl font-black text-white">{fmt(periodTotal)}</p>
             <p className="mt-1 text-xs text-slate-400">
-              {periodEnd} tarihine kadar · {quote.billedDays} gün{quote.yearly ? " · yıllık koltuk indirimi dahil" : ""}
+              {periodEnd} tarihine kadar · {quote.billedDays} gün
             </p>
           </div>
         ) : (
@@ -158,7 +158,7 @@ export function GrowTeamModal({ open, onClose, currentExtraSeats, seatPeriod, se
             : "Bu koltuklar paketinizle birlikte biter. Yenilerken koltuk sayısını yeniden seçersiniz."}
         </p>
         <p className="mb-3 text-xs text-slate-400 text-center">
-          Her ek koltuk ayda +1.000 sunucu işlemi ve +60 imza isteği ekler. Yapay zekâ hakkı ekip için sabittir, artmaz.
+          Her ek koltuk ayda +500 sunucu işlemi ve +20 imza isteği ekler. Yapay zekâ hakkı ekip için sabittir, artmaz.
         </p>
         <p className="mb-3 text-xs text-slate-400 text-center">
           Ödeme onayında KDV dökümü, promosyon kodu ve yasal onay adımları gösterilecektir.

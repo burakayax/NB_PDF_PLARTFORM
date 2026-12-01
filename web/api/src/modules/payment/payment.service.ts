@@ -487,6 +487,8 @@ export async function createPaymentCheckoutSession(params: {
   seatsOnly?: boolean;
   /** Yalnız koltuk alımında süre: "MONTH" ya da "PERIOD". */
   seatTerm?: "MONTH" | "PERIOD" | null;
+  /** Yönetici, paket sahibi (userId) adına alıyorsa yöneticinin kimliği; onay kaydı ondan alınır. */
+  purchasedByUserId?: string | null;
   /** Top-up: ek AI kredisi satın alması. Doluysa callback planı aktive etmez, kredi ekler. */
   topupCredits?: number;
   /** CV Geçişi satın alması (saat). Doluysa callback planı aktive etmez, User.cvPassUntil uzatılır. */
@@ -575,9 +577,18 @@ export async function createPaymentCheckoutSession(params: {
           : "PDF PLATFORM PRO (1 ay)";
   })();
 
+  // Onay kopyası düğmeye basan kişinindir (yönetici alımında paket sahibinin eski onayı değil).
+  const consentSource = params.purchasedByUserId
+    ? await prisma.user.findUnique({
+        where: { id: params.purchasedByUserId },
+        select: { distanceSalesVersion: true, distanceSalesConsentedAt: true, withdrawalWaivedAt: true, guardianDeclaredAt: true },
+      })
+    : user;
+
   await prisma.paymentCheckout.create({
     data: {
       conversationId,
+      purchasedByUserId: params.purchasedByUserId ?? null,
       userId: user.id,
       plan: params.plan,
       status: "pending",
@@ -598,10 +609,10 @@ export async function createPaymentCheckoutSession(params: {
       bonusAiCredits: params.topupCredits ?? null,
       cvPassHours: params.cvPassHours ?? null,
       // Ödeme anındaki onay kopyası: sonradan kullanıcı kaydı değişse de bu işlemin kanıtı kalır.
-      contractVersion: user.distanceSalesVersion ?? null,
-      distanceSalesConsentedAt: user.distanceSalesConsentedAt ?? null,
-      withdrawalWaivedAt: user.withdrawalWaivedAt ?? null,
-      guardianDeclaredAt: user.guardianDeclaredAt ?? null,
+      contractVersion: consentSource?.distanceSalesVersion ?? null,
+      distanceSalesConsentedAt: consentSource?.distanceSalesConsentedAt ?? null,
+      withdrawalWaivedAt: consentSource?.withdrawalWaivedAt ?? null,
+      guardianDeclaredAt: consentSource?.guardianDeclaredAt ?? null,
     },
   });
 

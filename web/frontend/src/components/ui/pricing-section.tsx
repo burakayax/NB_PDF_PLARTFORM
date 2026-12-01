@@ -433,8 +433,6 @@ function MonthlyOnlyCard({
 /** Pro and Business each manage their own billing cycle toggle internally. */
 /** Ekip en fazla 50 kişi: 5 dahil + 45 ek (sunucudaki BUSINESS_TEAM ile AYNI). */
 const MAX_EXTRA_SEATS = 45;
-/** Yıllık ödemede koltuklara da indirim uygulanır — sunucudaki (payments.controller) katsayıyla AYNI olmalı. */
-const YEARLY_SEAT_DISCOUNT = 0.83;
 
 function CycleAwareCard({
   plan,
@@ -481,14 +479,13 @@ function CycleAwareCard({
   const { pricing: serverPricing } = useSettings();
   const seatUnits = seatUnitFrom(serverPricing); // ek koltuk: yönetim panelindeki fiyat defteri
   const extraSeatUnitPrice = faceValue(currency === "TRY" ? Math.round(seatUnits.TRY * 100) : Math.round(seatUnits.USD * 100));
-  const extraSeatTotal = isBusiness
-    ? extraSeats * extraSeatUnitPrice * (cycle === "YEARLY" ? YEARLY_SEAT_DISCOUNT : 1)
-    : 0;
+  // Koltukta indirim yok (sunucudaki payments.controller ile AYNI).
+  const extraSeatTotal = isBusiness ? extraSeats * extraSeatUnitPrice : 0;
   const displayPrice = baseMonthlyPrice + extraSeatTotal;
   const isYearly = cycle === "YEARLY";
   const baseYearlyTotal = faceValue(plan.pricing.yearly[currency]);
   const yearlyTotal = isBusiness
-    ? baseYearlyTotal + extraSeats * extraSeatUnitPrice * 12 * YEARLY_SEAT_DISCOUNT
+    ? baseYearlyTotal + extraSeats * extraSeatUnitPrice * 12
     : baseYearlyTotal;
   const savePct = yearlySavingsPct(plan, currency);
 
@@ -565,8 +562,8 @@ function CycleAwareCard({
           {!pricesHidden && (
             <p className="mt-0.5 text-center text-[11px] text-slate-400">
               {tr
-                ? `+${currency === "TRY" ? `₺${seatUnits.TRY}` : `$${seatUnits.USD}`}/kişi/ay · havuza +1.000 işlem`
-                : `+${currency === "TRY" ? `₺${seatUnits.TRY}` : `$${seatUnits.USD}`}/seat/mo · +1,000 operations to the pool`}
+                ? `+${currency === "TRY" ? `₺${seatUnits.TRY}` : `$${seatUnits.USD}`}/kişi/ay · havuza +500 işlem`
+                : `+${currency === "TRY" ? `₺${seatUnits.TRY}` : `$${seatUnits.USD}`}/seat/mo · +500 operations to the pool`}
             </p>
           )}
           <div className="mt-2 flex items-center justify-center gap-3">

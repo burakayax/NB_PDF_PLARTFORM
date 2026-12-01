@@ -13,3 +13,6 @@ CREATE UNIQUE INDEX IF NOT EXISTS "team_seat_grants_checkout_conversation_id_key
 CREATE INDEX IF NOT EXISTS "team_seat_grants_team_id_ends_at_idx" ON "team_seat_grants"("team_id", "ends_at");
 ALTER TABLE "PaymentCheckout" ADD COLUMN IF NOT EXISTS "seat_term" TEXT;
 ALTER TABLE "contract_review_logs" ADD COLUMN IF NOT EXISTS "charge_detail" TEXT;
+
+-- Yönetici paket sahibi adına aldıysa kim aldı
+ALTER TABLE "PaymentCheckout" ADD COLUMN "purchased_by_user_id" TEXT;

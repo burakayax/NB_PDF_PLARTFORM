@@ -1,3 +1,4 @@
+import { resolvePurchaser, TEAM_MEMBER_PURCHASE_MESSAGE } from "../../lib/purchaser.js";
 import { Router } from "express";
 import express from "express";
 import { requireAuth } from "../../middleware/auth.middleware.js";
@@ -10,10 +11,16 @@ import {
 
 const router = Router();
 
+/** Bu eski uçlar yalnız hesabın kendisi içindir; ekip üyesi ve yönetici buradan işlem yapamaz. */
+async function assertOwnPurchase(userId: string): Promise<void> {
+  if ((await resolvePurchaser(userId)).onBehalf) throw new Error(TEAM_MEMBER_PURCHASE_MESSAGE);
+}
+
 // POST /api/billing/checkout
 router.post("/checkout", requireAuth(), requirePermission("manage_billing"), async (req, res) => {
   try {
     const user = (req as any).authUser;
+    await assertOwnPurchase(user.id);
     const { plan, billingCycle = "MONTHLY", currency = "TRY" } = req.body;
 
     if (!plan) {
@@ -42,6 +49,7 @@ router.post("/checkout", requireAuth(), requirePermission("manage_billing"), asy
 router.post("/portal", requireAuth(), requirePermission("manage_billing"), async (req, res) => {
   try {
     const user = (req as any).authUser;
+    await assertOwnPurchase(user.id);
     const frontendOrigin = process.env.FRONTEND_ORIGIN ?? "http://localhost:5173";
     const session = await createStripePortalSession(user.organizationId, frontendOrigin);
     res.json({ url: session.url });
@@ -64,6 +72,18 @@ router.post(
     }
   },
 );
+
+// POST /api/billing/consent — yalnız satın alma onayları (yöneticinin paket sahibi adına alımı)
+router.post("/consent", requireAuth(), async (req, res) => {
+  try {
+    const user = (req as any).authUser;
+    const { savePurchaseConsent } = await import("./billing-info.service.js");
+    await savePurchaseConsent(user.id, req.body ?? {});
+    res.json({ success: true });
+  } catch (e: any) {
+    res.status(400).json({ error: e.message });
+  }
+});
 
 // GET /api/billing/info — kayıtlı fatura bilgilerini getir
 router.get("/info", requireAuth(), async (req, res) => {

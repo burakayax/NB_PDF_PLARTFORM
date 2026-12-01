@@ -27,8 +27,8 @@ function getPerks(planId: PlanId, language: Language, el: EditorLimits): PerkCat
         : "Unlimited operations"
       : isBiz
         ? tr
-          ? `Ekip havuzu: ayda ${plan.monthlyOpsLimit.toLocaleString("tr-TR")} sunucu işlemi (+1.000 / ek koltuk)`
-          : `Team pool: ${plan.monthlyOpsLimit.toLocaleString("en-US")} server operations / month (+1,000 per extra seat)`
+          ? `Ekip havuzu: ayda ${plan.monthlyOpsLimit.toLocaleString("tr-TR")} sunucu işlemi (+500 / ek koltuk)`
+          : `Team pool: ${plan.monthlyOpsLimit.toLocaleString("en-US")} server operations / month (+500 per extra seat)`
       : tr
         ? `Ayda ${plan.monthlyOpsLimit.toLocaleString("tr-TR")} işlem`
         : `${plan.monthlyOpsLimit.toLocaleString("en-US")} operations / month`;
@@ -185,7 +185,7 @@ function getPerks(planId: PlanId, language: Language, el: EditorLimits): PerkCat
           signatureQuota === null
             ? tr ? "Sınırsız imza isteği" : "Unlimited signature requests"
             : planId === "BUSINESS"
-              ? tr ? "Ekip havuzu: ayda 300 imza isteği (+60 / ek koltuk)" : "Team pool: 300 signature requests a month (+60 per extra seat)"
+              ? tr ? "Ekip havuzu: ayda 300 imza isteği (+20 / ek koltuk)" : "Team pool: 300 signature requests a month (+20 per extra seat)"
               : tr ? `Ayda ${signatureQuota} imza isteği` : `${signatureQuota} signature requests a month`,
         detail: tr
           ? "Başkalarından PDF üzerinde imza isteyin. Ücretsiz üyede ayda 1 istek."

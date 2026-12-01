@@ -165,11 +165,12 @@ export const MAX_SERVER_BATCH = 50;
  * sınırsız kalır. Sunucu işlemi, imza isteği ve ek koltuk tavanı EKİP HAVUZUDUR: ekibin tamamı
  * (sahibi + üyeleri) aynı sayaçtan düşer. Havuz, ek koltukla büyür.
  *
- *  - Sunucu işlemi: ayda 5.000 (5 koltuk dahil) + ek koltuk başına 1.000
+ *  - Sunucu işlemi: ayda 5.000 (5 koltuk dahil) + ek koltuk başına 500
  *  - Dosya boyutu: 1.000 MB (≈1 GB), toplu işlem: 50 dosya (PLAN_LIMITS.BUSINESS); toplu işlemde HER DOSYA hak sayılır
  *  - Yapay zekâ: ayda SABİT 200 (EKİP HAVUZU; ek koltukla artmaz). Kişi başı verildiğinde 6 kişilik ekip
  *    haklarını bitirirse Business zarar yazıyordu (2026-12-01 denetimi).
- *  - İmza isteği: ayda 300 + ek koltuk başına 60
+ *  - İmza isteği: ayda 300 + ek koltuk başına 20 (2026-12-01: ek koltuk Pro paketinden ucuza geldiği için
+ *    1.000 + 60 yerine 500 + 20 yapıldı)
  *  - Koltuk: 5 dahil, en fazla 50 (45 ek); fazlası özel teklif
  * Ekranlardaki, e-postalardaki ve SEO sayfalarındaki metinler bu sayıları taşır;
  * `plan-limits-sync.test.ts` ön yüz kopyasıyla ayrışmayı yakalar.
@@ -179,11 +180,11 @@ export const BUSINESS_TEAM = {
   maxTotalSeats: 50,
   maxExtraSeats: 45,
   /** Ek koltuk başına eklenen aylık sunucu işlemi. */
-  extraSeatMonthlyOps: 1000,
+  extraSeatMonthlyOps: 500,
   /** Ekip havuzu: ayda imza isteği (5 koltuk için). */
   signatureRequestsBase: 300,
   /** Ek koltuk başına eklenen aylık imza isteği. */
-  extraSeatSignatureRequests: 60,
+  extraSeatSignatureRequests: 20,
 } as const;
 
 /** Business ekibinin aylık sunucu işlem havuzu (ek koltuk sayısına göre). */

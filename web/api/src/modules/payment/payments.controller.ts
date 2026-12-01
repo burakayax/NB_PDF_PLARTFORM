@@ -5,9 +5,10 @@ import { getPriceBook } from "./payment-pricing.js";
 import { HttpError } from "../../lib/http-error.js";
 import { getClientIp } from "../../middleware/api-security.middleware.js";
 import { createPaymentCheckoutSession } from "./payment.service.js";
+import { resolvePurchaser } from "../../lib/purchaser.js";
 import { isCheckoutCurrency, type CheckoutCurrency } from "./pricing-matrix.js";
 import { prisma } from "../../lib/prisma.js";
-import { getSeatQuote, monthSeatQuote, SEAT_MIN_BILLED_DAYS, SEAT_YEARLY_DISCOUNT, type SeatQuote } from "../../lib/seat-pricing.js";
+import { getSeatQuote, monthSeatQuote, SEAT_MIN_BILLED_DAYS, type SeatQuote } from "../../lib/seat-pricing.js";
 import { memberSeatCapacity, totalExtraSeats } from "../../lib/team-entitlement.js";
 import { validateCouponForUser } from "../coupon/coupon.service.js";
 
@@ -102,10 +103,13 @@ function isValidTckn(tckn: string): boolean {
 const PAYMENT_CONSENT_MAX_AGE_MS = 6 * 60 * 60 * 1000;
 
 export async function initializePaymentsController(request: Request, response: Response): Promise<void> {
-  const userId = request.authUser?.id;
-  if (!userId) {
+  const actorId = request.authUser?.id;
+  if (!actorId) {
     throw new HttpError(401, "Authentication is required.");
   }
+  // Ekipte yalnız paket sahibi ya da yöneticisi alım yapar; yöneticinin alımı sahibin hesabına yazılır.
+  const purchaser = await resolvePurchaser(actorId);
+  const userId = purchaser.payerId;
 
   const parsed = planPaymentBodySchema.safeParse(request.body ?? {});
   if (!parsed.success) {
@@ -113,6 +117,18 @@ export async function initializePaymentsController(request: Request, response: R
   }
 
   const { planId, billingCycle, couponCode, seatsOnly, seatTerm, applyExitIntentDiscount } = parsed.data;
+  if (purchaser.onBehalf) {
+    if (planId !== "BUSINESS") {
+      throw new HttpError(403, "Yönetici olarak yalnız ekibin Business paketi için işlem yapabilirsiniz (ek koltuk ve yenileme).");
+    }
+    const payer = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { billingAddressLine: true, city: true },
+    });
+    if (!payer?.billingAddressLine || !payer.city) {
+      throw new HttpError(400, "Paket sahibinin fatura bilgileri eksik. Önce paket sahibi fatura bilgilerini tamamlamalıdır.");
+    }
+  }
   // Ek koltuk yalnız Business'ta satılır.
   const extraSeats = planId === "BUSINESS" ? parsed.data.extraSeats : 0;
   let seatQuote: SeatQuote | null = null;
@@ -178,7 +194,8 @@ export async function initializePaymentsController(request: Request, response: R
   // Mesafeli Sözleşmeler Yönetmeliği m.7/1: ön bilgilerin edinildiği teyit edilmeden sözleşme
   // kurulmuş sayılmaz. Ekrandaki kontrol atlatılabildiği için onay kaydı SUNUCUDA da aranır.
   const consent = await prisma.user.findUnique({
-    where: { id: userId },
+    // Onay, düğmeye BASAN kişiden alınır (yönetici alımında yöneticiden).
+    where: { id: actorId },
     select: { distanceSalesConsentedAt: true, withdrawalWaivedAt: true, guardianDeclaredAt: true },
   });
   const consentAgeMs = consent?.distanceSalesConsentedAt
@@ -200,7 +217,6 @@ export async function initializePaymentsController(request: Request, response: R
   // Güvenlik: USD ödeme + TR fatura adresi → bloke et.
   // TR fatura adresli kullanıcılar TRY kanalını kullanmalıdır.
   if (checkoutCurrency !== "TRY") {
-    const userId = request.authUser?.id;
     if (userId) {
       const user = await prisma.user.findUnique({
         where: { id: userId },
@@ -244,11 +260,11 @@ export async function initializePaymentsController(request: Request, response: R
       ? Number.parseFloat(book.extraSeat.usdMonthly)
       : Number.parseFloat(netFromGrossTry(book.extraSeat.tryGrossMonthly));
   const seatMonthlyTotal = (extraSeats ?? 0) * seatUnitPrice;
-  // Yıllık pakette koltuklarda %17 indirim (aylık * 12 * 0.83). Dönem içi alımda kalan gün katsayısı.
+  // Koltukta indirim yoktur: yıllıkta aylık tutar × 12. Dönem içi alımda kalan gün katsayısı.
   const seatTotal = seatQuote
     ? Math.round(seatMonthlyTotal * seatQuote.factor * 100) / 100
     : isYearly
-      ? Math.round(seatMonthlyTotal * 12 * SEAT_YEARLY_DISCOUNT * 100) / 100
+      ? Math.round(seatMonthlyTotal * 12 * 100) / 100
       : seatMonthlyTotal;
   // seatsOnly=true: mevcut Business sahibi sadece ek koltuk satın alıyor
   const basePriceNum = seatsOnly
@@ -335,6 +351,7 @@ export async function initializePaymentsController(request: Request, response: R
     extraSeats: extraSeats ?? 0,
     seatsOnly: seatsOnly ?? false,
     seatTerm: seatsOnly ? seatTerm : null,
+    purchasedByUserId: purchaser.onBehalf ? actorId : null,
   });
 
   response.status(200).json({

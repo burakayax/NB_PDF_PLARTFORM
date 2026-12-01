@@ -10,7 +10,7 @@ vi.mock("../lib/priceVisibility", () => ({ PRICES_HIDDEN: false }));
 
 afterEach(cleanup);
 
-const yearly = { factor: 12 * 0.83 * (300 / 365), billedDays: 300, periodEndsAt: "2027-09-27T00:00:00Z", yearly: true };
+const yearly = { factor: 12 * (300 / 365), billedDays: 300, periodEndsAt: "2027-09-27T00:00:00Z", yearly: true };
 const month = { factor: 1, billedDays: 30, periodEndsAt: "2026-12-31T00:00:00Z", yearly: false };
 
 function open(seatMonth: typeof month | null) {

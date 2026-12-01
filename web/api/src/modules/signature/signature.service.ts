@@ -67,7 +67,7 @@ const AYLIK_KONTENJAN: Record<string, number> = {
   STARTER: 3,
   PLUS: 10,
   PRO: 20,
-  // BUSINESS burada YOK: ekip havuzudur (ayda 300 + ek koltuk başına 60; bkz. BUSINESS_TEAM) ve
+  // BUSINESS burada YOK: ekip havuzudur (ayda 300 + ek koltuk başına 20; bkz. BUSINESS_TEAM) ve
   // ekibin tamamı (sahibi + üyeleri) aynı sayaçtan düşer. Eskiden sınırsızdı.
 };
 

@@ -16,8 +16,8 @@ describe("dönem içi ek koltuk fiyatı", () => {
 
   it("yıllık dönemde koltuk tek aylık parayla yıl boyu ALINAMAZ", () => {
     const q = seatProration(ends(365), true, now)!;
-    // Tam yıl = yenilemedeki koltuk fiyatı (12 ay, %17 indirimli).
-    expect(q.factor).toBeCloseTo(12 * 0.83);
+    // Tam yıl = yenilemedeki koltuk fiyatı (12 ay, indirimsiz).
+    expect(q.factor).toBeCloseTo(12);
   });
 
   it("yıllık pakette 1 aylık koltuk: tek aylık fiyat, 30 gün", () => {

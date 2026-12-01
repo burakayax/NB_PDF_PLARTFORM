@@ -11,8 +11,6 @@ import type { PlanDefinition, PlanId } from "./planConfig";
  */
 
 export const KDV_RATE = 0.2;
-/** Yıllık ödemede ek koltuklara uygulanan katsayı (10 ay fiyatına 12 ay, %17 indirim) — sunucuyla AYNI. */
-export const YEARLY_SEAT_DISCOUNT = 0.83;
 /** Ek koltuk (kişi/ay) — `web/api/src/lib/plan-catalogue.ts` → EXTRA_SEAT_PRICE ile AYNI. TL KDV dahil. */
 export const EXTRA_SEAT_UNIT = { TRY: 299, USD: 9.99 } as const;
 
@@ -148,7 +146,7 @@ export function buildCheckoutQuote(input: {
     seatsOnly && input.seatFactor != null
       ? round2(seatMonthly * input.seatFactor)
       : yearly
-        ? round2(seatMonthly * 12 * YEARLY_SEAT_DISCOUNT)
+        ? round2(seatMonthly * 12)
         : seatMonthly;
 
   const listNet = round2(planNet + seatTotal);

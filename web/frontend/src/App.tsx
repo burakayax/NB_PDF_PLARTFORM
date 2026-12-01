@@ -138,6 +138,7 @@ import {
   isWorkspaceClientTool,
   CLIENT_PDF_MAX_BYTES,
 } from "./lib/clientPdfFlag";
+import { teamPurchaseRole } from "./lib/teamPurchase";
 import {
   buildResumeDownloadUrl,
   canResumeAfterPayment,
@@ -7578,6 +7579,7 @@ function App() {
                   language={language}
                   accessToken={accessToken}
                   isOwner={!user?.isTeamMember}
+                  canPurchase={teamPurchaseRole(user) !== "employee"}
                   currentUserId={user?.id}
                 />
               </Suspense>

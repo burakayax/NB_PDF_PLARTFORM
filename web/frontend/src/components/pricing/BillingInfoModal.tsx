@@ -39,6 +39,8 @@ export interface BillingInfoModalProps {
   accessToken: string;
   onClose: () => void;
   onComplete: () => void;
+  /** Yönetici, paket sahibi adına alırken: fatura alanları sorulmaz, yalnız satın alma onayları alınır. */
+  consentOnly?: boolean;
 }
 
 // FIX 2: Tam ISO 3166-1 ülke listesi — Türkiye en başta
@@ -306,6 +308,22 @@ function parseApiError(raw: string, tr: boolean): string {
     : "An error occurred. Please try again.";
 }
 
+/** Yalnız satın alma onayları (yönetici alımı). */
+async function savePurchaseConsentApi(accessToken: string, tr: boolean): Promise<void> {
+  const res = await fetch(`${getSaasApiBase()}/api/billing/consent`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}` },
+    credentials: "include",
+    body: JSON.stringify({
+      distanceSalesConsented: true,
+      withdrawalWaived: true,
+      guardianDeclared: true,
+      documentVersion: DISTANCE_SALES_DOCS_VERSION,
+    }),
+  });
+  if (!res.ok) throw new Error(tr ? "Onay kaydedilemedi. Lütfen tekrar deneyin." : "Couldn't save your consent. Please try again.");
+}
+
 async function saveBillingInfoApi(
   token: string,
   data: Omit<
@@ -341,6 +359,7 @@ export function BillingInfoModal({
   accessToken,
   onClose,
   onComplete,
+  consentOnly = false,
 }: BillingInfoModalProps) {
   const tr = language === "tr";
   const [loading, setLoading] = useState(false);
@@ -437,6 +456,9 @@ export function BillingInfoModal({
   }, [form, tr]);
 
   const isValid = useCallback(() => {
+    if (consentOnly) {
+      return form.onBilgilendirmeAccepted && form.contractAccepted && form.withdrawalWaived && form.guardianDeclared;
+    }
     if (!form.firstName.trim() || !form.lastName.trim()) return false;
     if (!form.billingAddressLine.trim()) return false;
     if (!form.city.trim()) return false;
@@ -465,7 +487,7 @@ export function BillingInfoModal({
       if (!/^\d{11}$/.test(tc) || tc[0] === "0") return false;
     }
     return true;
-  }, [form, isTurkish]);
+  }, [form, isTurkish, consentOnly]);
 
   const handleSubmit = useCallback(async () => {
     if (!isValid()) {
@@ -507,6 +529,11 @@ export function BillingInfoModal({
     setError(null);
     setFieldErrors({});
     try {
+      if (consentOnly) {
+        await savePurchaseConsentApi(accessToken, tr);
+        onComplete();
+        return;
+      }
       await saveBillingInfoApi(
         accessToken,
         {
@@ -570,7 +597,7 @@ export function BillingInfoModal({
     } finally {
       setSaving(false);
     }
-  }, [form, isValid, accessToken, tr, onComplete]);
+  }, [form, isValid, accessToken, tr, onComplete, consentOnly]);
 
   if (!open) return null;
 
@@ -662,8 +689,15 @@ export function BillingInfoModal({
             </div>
           ) : (
             <>
-              <div className="grid items-start gap-x-12 gap-y-6 lg:grid-cols-2">
-              <div className="space-y-4">
+              {consentOnly && (
+                <p className="rounded-xl border border-amber-400/30 bg-amber-500/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-amber-200">
+                  {tr
+                    ? "Yönetici olarak paket sahibi adına alım yapıyorsunuz. Fatura, paket sahibinin kayıtlı fatura bilgilerine kesilir; sizden yalnız satın alma onayı istenir."
+                    : "You are buying on behalf of the package owner. The invoice uses the owner's saved billing details; we only need your purchase consent."}
+                </p>
+              )}
+              <div className={`grid items-start gap-x-12 gap-y-6 ${consentOnly ? "" : "lg:grid-cols-2"}`}>
+              <div className={consentOnly ? "hidden" : "space-y-4"}>
               {sec(<ReceiptText className="h-3.5 w-3.5" aria-hidden />, tr ? "Fatura türü ve kimlik" : "Invoice type & identity")}
               <div className="grid gap-4 sm:grid-cols-2">
               {/* FIX 2: Tam ülke listesi */}

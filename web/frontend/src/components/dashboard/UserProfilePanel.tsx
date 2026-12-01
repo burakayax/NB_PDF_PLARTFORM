@@ -1,3 +1,4 @@
+import { teamPurchaseRole } from "../../lib/teamPurchase";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { userEffectiveHasPassword, type AuthUser, type UpdateProfileInput, AUTH_ACCESS_TOKEN_STORAGE_KEY, deleteMyAccount, exportMyData } from "../../api/auth";
 import { validateNewPasswordPolicy } from "../../lib/passwordPolicy";
@@ -431,7 +432,15 @@ export function UserProfilePanel({ user, language, updateProfile, showToast, onO
               <p className="mt-4 text-xs leading-relaxed text-slate-400">{p("upgradeNote", lang)}</p>
             )}
 
-            {isPaidPlan && (
+            {isPaidPlan && teamPurchaseRole(user) === "employee" && (
+              <p className="mt-5 rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-300">
+                {lang === "tr"
+                  ? "Paketiniz ekip üzerinden geliyor. Satın alma, iptal ve iade işlemlerini paket sahibi ya da yönetici olarak belirlediği kişi yapar."
+                  : "Your plan comes from a team. Purchases, cancellations and refunds are handled by the package owner or an appointed manager."}
+              </p>
+            )}
+
+            {isPaidPlan && teamPurchaseRole(user) !== "employee" && (
               <div className="mt-5 border-t border-white/[0.06] pt-5">
                 {!cancelConfirm ? (
                   <button

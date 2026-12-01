@@ -3,8 +3,9 @@
  *
  * KURAL: Ek koltuk, mevcut paket dönemiyle birlikte biter; yenilemede yeniden ücretlendirilir.
  * Bu yüzden dönem ortasında alınan koltuk için KALAN GÜN kadar ücret alınır:
- *   birim fiyat × (kalan gün / 30) × (yıllık dönemdeyse 0,83)
- * En az 7 gün ücretlendirilir (koltuğun aylık işlem ve yapay zekâ havuzu hemen açılır; son gün
+ *   aylık pakette: birim fiyat × (kalan gün / 30)
+ *   yıllık pakette: birim fiyat × 12 × (kalan gün / 365) — tam yıl = 12 aylık fiyat. İndirim yoktur.
+ * En az 7 gün ücretlendirilir (koltuğun aylık işlem ve imza havuzu hemen açılır; son gün
  * birkaç kuruşa havuz büyütülemesin).
  */
 import { prisma } from "./prisma.js";
@@ -13,7 +14,6 @@ import { effectiveOrgPlan } from "./team-entitlement.js";
 export const SEAT_MIN_BILLED_DAYS = 7;
 /** "1 aylık" koltuğun süresi. */
 export const SEAT_MONTH_DAYS = 30;
-export const SEAT_YEARLY_DISCOUNT = 0.83;
 /** Bundan uzun dönem (ör. panelden verilen süresiz paket) için koltuk kendiliğinden satılmaz. */
 const MAX_SELF_SERVICE_PERIOD_DAYS = 366;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -31,13 +31,13 @@ export function seatProration(periodEndsAt: Date, yearly: boolean, now: number =
   const remainingDays = Math.ceil((periodEndsAt.getTime() - now) / DAY_MS);
   if (remainingDays <= 0 || remainingDays > MAX_SELF_SERVICE_PERIOD_DAYS) return null;
   const billedDays = Math.max(SEAT_MIN_BILLED_DAYS, remainingDays);
-  // Yıllıkta tam yıl, yenilemedeki koltuk fiyatıyla aynı çıkar (12 ay × 0,83).
-  const factor = yearly ? (billedDays / 365) * 12 * SEAT_YEARLY_DISCOUNT : billedDays / 30;
+  // Yıllıkta tam yıl, yenilemedeki koltuk fiyatıyla aynı çıkar (12 ay).
+  const factor = yearly ? (billedDays / 365) * 12 : billedDays / 30;
   return { remainingDays, billedDays, yearly, factor, periodEndsAt: periodEndsAt.toISOString() };
 }
 
 /**
- * 1 AYLIK koltuk: bugünden 30 gün, aylık birim fiyat (yıllık indirimsiz). Yalnız paketin bitişine
+ * 1 AYLIK koltuk: bugünden 30 gün, aylık birim fiyat. Yalnız paketin bitişine
  * 30 günden fazla varsa satılır; daha az kaldıysa kullanılamayacak güne ücret alınmaz,
  * "paket bitimine kadar" seçeneği zaten daha kısadır.
  */

@@ -231,7 +231,7 @@ export function PaymentSummaryModal({
 
   // ÖDENECEK TUTAR — sunucudaki hesabın birebir aynısı (lib/checkoutQuote.ts). TL fiyatlar
   // KDV DAHİLDİR: net = fiyat / 1,20; iskonto netten düşer; KDV indirimli net üzerine eklenir.
-  // Ek koltuklar (Business) ve yıllık koltuk indirimi de dahildir.
+  // Ek koltuklar (Business) de dahildir.
   const quote = buildCheckoutQuote({
     plan,
     planId,

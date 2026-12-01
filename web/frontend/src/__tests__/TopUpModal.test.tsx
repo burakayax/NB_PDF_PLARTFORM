@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { TopUpModal, packExample } from "../components/tools/TopUpModal";
 
@@ -39,6 +39,7 @@ vi.mock("../lib/iyzicoLaunch", () => ({
 }));
 
 import { useSettings } from "../hooks/useSettings";
+import { rememberTeamPurchaseRole } from "../lib/teamPurchase";
 import { topupGrant } from "../api/ai";
 import { createTopupCheckout } from "../api/payment";
 import { launchIyzicoCheckout } from "../lib/iyzicoLaunch";
@@ -54,6 +55,28 @@ function paymentsDisabled() {
     flags: { featureFlags: { paymentsDisabled: true } },
   } as unknown as ReturnType<typeof useSettings>);
 }
+
+describe("TopUpModal — ekipte satın alma yetkisi", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    paymentsEnabled();
+  });
+  afterEach(() => rememberTeamPurchaseRole(null));
+
+  it("ekip çalışanına satın alma düğmesi gösterilmez, nedeni yazar", async () => {
+    rememberTeamPurchaseRole({ isTeamMember: true, teamMemberRole: "MEMBER" });
+    render(<TopUpModal language="tr" accessToken="jwt" onClose={vi.fn()} />);
+    expect(await screen.findByText(/Ekip üyeleri kredi satın alamaz/)).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("button", { name: /Satın Al/ })).toBeNull());
+  });
+
+  it("yönetici alabilir; kredinin ortak bakiyeye gideceği yazar", async () => {
+    rememberTeamPurchaseRole({ isTeamMember: true, teamMemberRole: "MANAGER" });
+    render(<TopUpModal language="tr" accessToken="jwt" onClose={vi.fn()} />);
+    expect(await screen.findByText(/ortak bakiyesine eklenir/)).toBeInTheDocument();
+    expect((await screen.findAllByRole("button", { name: /Satın Al/ })).length).toBe(2);
+  });
+});
 
 describe("TopUpModal", () => {
   beforeEach(() => {

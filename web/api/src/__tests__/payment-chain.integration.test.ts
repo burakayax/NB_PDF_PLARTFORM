@@ -43,6 +43,9 @@ execFileSync(process.execPath, [join(apiRoot, "node_modules", "prisma", "build",
 
 const { prisma } = await import("../lib/prisma.js");
 const { initializePaymentsController } = await import("../modules/payment/payments.controller.js");
+const { createTopupCheckoutController, createCvPassCheckoutController } = await import("../modules/payment/payment.controller.js");
+const { cancelSubscriptionController } = await import("../modules/subscription/subscription.controller.js");
+const { TOPUP_PACKS } = await import("../lib/plan-catalogue.js");
 const { processPaytrNotification } = await import("../modules/payment/paytr/paytr.notify.js");
 const { executeAdminRefund } = await import("../modules/payment/admin-refund.service.js");
 const { processDueInvoices } = await import("../modules/payment/invoice-schedule.service.js");
@@ -91,7 +94,26 @@ afterAll(async () => {
 let userId = "";
 let orgId = "";
 
-async function start(body: Record<string, unknown>) {
+function response() {
+  let status = 0;
+  let json: Record<string, unknown> = {};
+  const res = {
+    status(code: number) {
+      status = code;
+      return this;
+    },
+    json(value: Record<string, unknown>) {
+      json = value;
+      return this;
+    },
+  };
+  return { res: res as never, status: () => status, json: () => json };
+}
+
+const request = (actorId: string, body: Record<string, unknown>) =>
+  ({ authUser: { id: actorId, plan: "BUSINESS", role: "USER" }, body, headers: {}, ip: "81.2.3.4", socket: {} }) as never;
+
+async function start(body: Record<string, unknown>, actorId = userId) {
   let status = 0;
   let json: Record<string, unknown> = {};
   const res = {
@@ -106,7 +128,7 @@ async function start(body: Record<string, unknown>) {
   };
   await initializePaymentsController(
     {
-      authUser: { id: userId, plan: "FREE", role: "USER" },
+      authUser: { id: actorId, plan: "FREE", role: "USER" },
       body: { currency: "TRY", billingCycle: "MONTHLY", ...body },
       headers: {},
       ip: "81.2.3.4",
@@ -225,11 +247,11 @@ describe("ödeme → plan/koltuk → fatura → iade", () => {
     expect(mail.text).not.toContain("Erişim bitişi");
   });
 
-  it("yıllık müşteri koltuğu paket sonuna kadar alır: %17 yıllık indirim uygulanır", async () => {
+  it("yıllık müşteri koltuğu paket sonuna kadar alır: indirim yok, tam yıl = 12 aylık fiyat", async () => {
     const before = invoices.length;
     const { checkout, form } = await start({ planId: "BUSINESS", seatsOnly: true, extraSeats: 2, seatTerm: "PERIOD" });
-    // 2 koltuk × 299 ₺ × 12 ay × 0,83 ≈ 5.956 ₺ (indirimsiz olsaydı 7.176 ₺ üstü çıkardı)
-    expect(Number(checkout.priceTry)).toBeCloseTo(2 * 299 * 12 * 0.83, -1);
+    // 2 koltuk × 299 ₺ × 12 ay = 7.176 ₺ (dönemin başında alındığı için tam yıl)
+    expect(Number(checkout.priceTry)).toBeCloseTo(2 * 299 * 12, -1);
     await processPaytrNotification(notification(form));
     expect((await team()).extraSeats).toBe(2);
     await invoiceCount(before + 1);
@@ -307,6 +329,94 @@ describe("ödeme → plan/koltuk → fatura → iade", () => {
     await vi.waitFor(() => {
       const last = mails().at(-1)!;
       expect(last.text.includes(shown) || last.text.includes(en)).toBe(true);
+    });
+  });
+
+  describe("ekipte satın alma ve iade yetkisi", () => {
+    let employeeId = "";
+    let managerId = "";
+
+    beforeAll(async () => {
+      const make = async (email: string, role: "MEMBER" | "MANAGER") =>
+        (
+          await prisma.user.create({
+            data: {
+              email,
+              passwordHash: "x",
+              firstName: "Ekip",
+              lastName: role,
+              organizationId: orgId,
+              isVerified: true,
+              preferredLanguage: "tr",
+              plan: "BUSINESS",
+              isTeamMember: true,
+              teamOwnerId: userId,
+              teamMemberRole: role,
+              // Yöneticinin KENDİ fatura adresi yok; yalnız kendi satın alma onayı var.
+              distanceSalesConsentedAt: new Date(),
+              distanceSalesVersion: "yonetici-onayi",
+              withdrawalWaivedAt: new Date(),
+              guardianDeclaredAt: new Date(),
+            },
+          })
+        ).id;
+      employeeId = await make("calisan@example.test", "MEMBER");
+      managerId = await make("yonetici@example.test", "MANAGER");
+    });
+
+    const seatBody = { planId: "BUSINESS", seatsOnly: true, extraSeats: 1, seatTerm: "MONTH", currency: "TRY", billingCycle: "MONTHLY" };
+
+    it("çalışan koltuk, kredi ve CV geçişi alamaz; aboneliği iptal edemez", async () => {
+      const count = () => prisma.paymentCheckout.count();
+      const before = await count();
+      const blocked = { statusCode: 403 };
+      await expect(initializePaymentsController(request(employeeId, seatBody), response().res)).rejects.toMatchObject(blocked);
+      await expect(createTopupCheckoutController(request(employeeId, { packId: TOPUP_PACKS[0]!.id }), response().res)).rejects.toMatchObject(blocked);
+      await expect(createCvPassCheckoutController(request(employeeId, {}), response().res)).rejects.toMatchObject(blocked);
+      await expect(cancelSubscriptionController(request(employeeId, {}), response().res)).rejects.toMatchObject(blocked);
+      expect(await count()).toBe(before);
+      expect((await org()).plan).toBe("BUSINESS");
+    });
+
+    it("yönetici koltuk alır: koltuk ve fatura paket sahibinindir, onay ve alan kişi yöneticidir", async () => {
+      const seatsBefore = (await team()).seatGrants.length;
+      const invoicesBefore = invoices.length;
+      const { checkout, form } = await start(seatBody, managerId);
+      expect(checkout).toMatchObject({ userId, purchasedByUserId: managerId, contractVersion: "yonetici-onayi" });
+      expect(form.email).toBe("musteri@example.test");
+      await processPaytrNotification(notification(form));
+      expect((await team()).seatGrants).toHaveLength(seatsBefore + 1);
+      expect(await prisma.team.findUnique({ where: { ownerId: managerId } })).toBeNull();
+      await invoiceCount(invoicesBefore + 1);
+      expect((await prisma.invoice.findUniqueOrThrow({ where: { checkoutId: checkout.id } })).userId).toBe(userId);
+    });
+
+    it("yöneticinin aldığı kredi paket sahibinin ortak bakiyesine yazılır", async () => {
+      const credits = async (id: string) => (await prisma.user.findUniqueOrThrow({ where: { id } })).bonusAiCredits;
+      const ownerBefore = await credits(userId);
+      const reply = response();
+      await createTopupCheckoutController(request(managerId, { packId: TOPUP_PACKS[0]!.id }), reply.res);
+      expect(reply.status()).toBe(200);
+      await processPaytrNotification(notification(paytrForms.at(-1)!));
+      expect(await credits(userId)).toBe(ownerBefore + TOPUP_PACKS[0]!.credits);
+      expect(await credits(managerId)).toBe(0);
+    });
+
+    it("yönetici başka bir paket ve CV geçişi alamaz", async () => {
+      await expect(
+        initializePaymentsController(request(managerId, { planId: "PRO", currency: "TRY", billingCycle: "MONTHLY" }), response().res),
+      ).rejects.toMatchObject({ statusCode: 403 });
+      await expect(createCvPassCheckoutController(request(managerId, {}), response().res)).rejects.toMatchObject({ statusCode: 403 });
+    });
+
+    it("yönetici iptal edince işlem paket sahibinin ödemesine uygulanır", async () => {
+      // Önceki testlerde sahibe iade yapıldı; "30 günde bir iade" koruması bu testin konusu değil.
+      await prisma.user.update({ where: { id: userId }, data: { totalRefunds: 0, lastRefundedAt: null } });
+      const reply = response();
+      const refundsBefore = refunds.length;
+      await cancelSubscriptionController(request(managerId, {}), reply.res);
+      expect(reply.json()).toMatchObject({ ok: true });
+      expect(refunds.length).toBe(refundsBefore + 1);
     });
   });
 });

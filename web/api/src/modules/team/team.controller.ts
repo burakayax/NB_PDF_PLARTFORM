@@ -1,3 +1,5 @@
+import { HttpError } from "../../lib/http-error.js";
+import { resolvePurchaser } from "../../lib/purchaser.js";
 import { withoutInviteToken } from "./invite-proof.js";
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
@@ -75,8 +77,12 @@ teamRouter.get("/dashboard", async (req, res) => {
         res.status(404).json({ message: "Ekip bulunamadı." });
         return;
       }
-      const data = await getTeamDashboard(ownerTeam.id, ownerTeam.ownerId);
-      res.json(data);
+      await syncTeamSafely(ownerTeam.ownerId);
+      const [data, seatPurchase] = await Promise.all([
+        getTeamDashboard(ownerTeam.id, ownerTeam.ownerId),
+        getSeatQuote(ownerTeam.ownerId),
+      ]);
+      res.json({ ...data, seatPurchase, seatPurchaseMonth: monthSeatQuote(seatPurchase) });
       return;
     }
 
@@ -254,7 +260,8 @@ teamRouter.get("/report", async (req, res) => {
 // PATCH /api/team/seats — koltuk sayısını azalt (sonraki dönemde devreye girer)
 teamRouter.patch("/seats", async (req, res) => {
   try {
-    const userId = req.authUser!.id;
+    // Koltuk bırakma da alım/iade işidir: paket sahibi ya da yöneticisi.
+    const userId = (await resolvePurchaser(req.authUser!.id)).payerId;
     const { extraSeats } = req.body as { extraSeats: number };
 
     if (!Number.isInteger(extraSeats) || extraSeats < 0 || extraSeats > BUSINESS_TEAM.maxExtraSeats) {
@@ -300,7 +307,7 @@ teamRouter.patch("/seats", async (req, res) => {
     });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Sunucu hatası.";
-    res.status(500).json({ message: msg });
+    res.status(err instanceof HttpError ? err.statusCode : 500).json({ message: msg });
   }
 });
 

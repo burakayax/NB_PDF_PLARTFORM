@@ -8,6 +8,7 @@ import { fetchTopupPacks, topupGrant, type TopupPack } from "../../api/ai";
 import { createTopupCheckout } from "../../api/payment";
 import { launchIyzicoCheckout } from "../../lib/iyzicoLaunch";
 import { estimateContractCredits } from "../../lib/aiCredits";
+import { currentTeamPurchaseRole } from "../../lib/teamPurchase";
 import { AiCreditHelp } from "./AiCreditBadge";
 
 type Props = {
@@ -45,6 +46,7 @@ export function TopUpModal({ language, accessToken, isAdmin, bonus, onClose, onG
   const tr = language === "tr";
   const { flags } = useSettings();
   const paymentsDisabled = flags?.featureFlags?.paymentsDisabled !== false;
+  const teamRole = currentTeamPurchaseRole();
   const [packs, setPacks] = useState<TopupPack[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -99,7 +101,18 @@ export function TopUpModal({ language, accessToken, isAdmin, bonus, onClose, onG
         </div>
 
         <div className="space-y-2.5 p-5">
-          {packs.map((p) => (
+          {teamRole !== "self" && (
+            <p className="rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-3 text-[13px] text-amber-300">
+              {teamRole === "employee"
+                ? tr
+                  ? "Ekip üyeleri kredi satın alamaz. Krediyi paket sahibi ya da yönetici olarak belirlediği kişi alabilir."
+                  : "Team members can't buy credits. Only the package owner or a manager they appoint can."
+                : tr
+                  ? "Aldığınız kredi ekibin ortak bakiyesine eklenir; fatura paket sahibine kesilir."
+                  : "Credits you buy go to the team's shared balance; the invoice is issued to the package owner."}
+            </p>
+          )}
+          {teamRole !== "employee" && packs.map((p) => (
             <div key={p.id} className={`flex items-center justify-between gap-3 rounded-2xl border p-4 ${p.popular ? "border-fuchsia-400/40 bg-fuchsia-500/[0.06]" : "border-white/[0.08] bg-white/[0.02]"}`}>
               <div>
                 <p className="flex items-center gap-2 text-[15px] font-bold text-white">

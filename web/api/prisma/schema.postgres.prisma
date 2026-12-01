@@ -336,6 +336,8 @@ model PaymentCheckout {
   seatsOnly                   Boolean   @default(false) @map("seats_only")
   /// Yalnız koltuk alımında süre: "MONTH" (30 gün) ya da "PERIOD" (paket bitimine kadar).
   seatTerm                    String?   @map("seat_term")
+  /// Yönetici paket sahibi adına aldıysa yöneticinin kimliği (kanıt kaydı).
+  purchasedByUserId String? @map("purchased_by_user_id")
   // Top-up (ek AI kredisi) satın alması → bu değer doluysa plan aktive edilmez, kredi eklenir.
   bonusAiCredits              Int?      @map("bonus_ai_credits")
   // CV Geçişi satın alması (saat). Doluysa plan aktive edilmez, User.cvPassUntil uzatılır.

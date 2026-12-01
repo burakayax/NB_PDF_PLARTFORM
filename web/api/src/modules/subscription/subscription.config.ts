@@ -133,7 +133,7 @@ export const planDefinitions: Record<Plan, PlanDefinition> = {
   BUSINESS: {
     name: "BUSINESS",
     displayName: "Business",
-    description: "For teams: a shared pool of 5,000 server operations a month (+1,000 per extra seat), 5 seats included.",
+    description: "For teams: a shared pool of 5,000 server operations a month (+500 per extra seat), 5 seats included.",
     dailyLimit: null,
     allowedFeatures: [...featureCatalog],
     multiUser: true,

@@ -188,7 +188,7 @@ describe("aylık kontenjan", () => {
     expect(baslangic.getUTCMonth()).toBe(new Date().getUTCMonth());
   });
 
-  it("Business ekip havuzudur: 300 + ek koltuk başına 60 (sınırsız DEĞİL)", async () => {
+  it("Business ekip havuzudur: 300 + ek koltuk başına 20 (sınırsız DEĞİL)", async () => {
     userFindUnique.mockResolvedValue({
       email: "a@b.com", name: "A", firstName: "A", plan: "BUSINESS", role: "USER",
       isTeamMember: false, teamOwnerId: null,
@@ -196,8 +196,8 @@ describe("aylık kontenjan", () => {
     teamFindUnique.mockResolvedValue({ extraSeats: 2, seatGrants: [], members: [{ userId: "u2" }] });
     requestCount.mockResolvedValue(100);
     const k = await svc.imzaKontenjani("u1");
-    expect(k.sinir).toBe(420);
-    expect(k.kaldi).toBe(320);
+    expect(k.sinir).toBe(340);
+    expect(k.kaldi).toBe(240);
     // Sayım: havuz damgalı istekler (üye çıkarılsa da kalır) + damgasız eski kayıtlarda güncel ekip.
     expect(requestCount.mock.calls.at(-1)![0].where.OR).toEqual([
       { poolOwnerId: "u1" },
