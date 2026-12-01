@@ -55,7 +55,7 @@ const PLAN_LABEL: Record<string, string> = {
   STARTER: "Başlangıç",
   PLUS: "Plus",
   PRO: "Pro",
-  BUSINESS: "Business",
+  BUSINESS: "İşletme",
 };
 
 type Filters = {

@@ -1,3 +1,4 @@
+import { isDemoUser, loadDemoContext } from "../demo/demo.state.js";
 import { adminSecondFactorOk } from "../../middleware/admin.middleware.js";
 import { createHash } from "node:crypto";
 import { trackAiUsage, type AiUsage } from "./ai-usage.js";
@@ -32,7 +33,9 @@ import {
 } from "./cv-assist.service.js";
 import { generateQuiz, quizCreditCost, parseQuizTypes, QUIZ_LIMITS, type QuizLevel } from "./quiz.service.js";
 import { isContractReviewOpen } from "./contract-review.controller.js";
-import { closedAiTools, closedAiToolNotes } from "./ai-tool-switch.js";
+import { AI_TOOL_CATALOG, closedAiTools, closedAiToolNotes } from "./ai-tool-switch.js";
+import { demoGrantsAiTool } from "../demo/demo.ai-access.js";
+import { releasedDemoPlan } from "../demo/demo.release.js";
 import { getAiQuota, reserveAiQuota, refundAiQuota, grantAiCredits, resolveAiAccount, aiHoldMessage, TOPUP_PACKS, topupPackById, type AiReceipt } from "./ai.quota.js";
 import { waiveRefundForFullAiAccess } from "./ai-refund-hold.js";
 import { resolvePurchaser } from "../../lib/purchaser.js";
@@ -72,7 +75,9 @@ async function reserveQuota(req: Request, res: Response, op: string, units = 1):
     const quota = await getAiQuota(u.id, u.plan, u.role);
     res.status(429).json({
       error: "quota_exceeded",
-      message: quota.hold
+      message: quota.demo
+        ? "Demo hesabınızdaki yapay zekâ hakkı bu işlem için yetmiyor. Paket satın alabilir ya da bizimle iletişime geçebilirsiniz."
+        : quota.hold
         ? aiHoldMessage(quota.hold, units)
         : "Aylık AI hakkın ve kredin bitti. Aylık hak ay başında yenilenir; dilersen ek kredi alabilirsin.",
       quota,
@@ -136,7 +141,7 @@ async function openAiLedger(req: Request, op: string, units: number): Promise<st
     const xff = req.headers["x-forwarded-for"];
     const ip = typeof xff === "string" && xff.trim() ? xff.split(",")[0]?.trim() ?? null : req.ip ?? null;
     const row = await prisma.aiRequestLog.create({
-      data: { userId: u.id, op, units, planAtTime: u.plan ?? null, inputSha256: sha(req.body), clientIp: ip },
+      data: { userId: u.id, isDemo: await isDemoUser(u.id), op, units, planAtTime: u.plan ?? null, inputSha256: sha(req.body), clientIp: ip },
       select: { id: true },
     });
     return row.id;
@@ -229,7 +234,18 @@ export async function quotaController(req: Request, res: Response): Promise<void
   if (!u) {
     throw new HttpError(401, "Oturum gerekli.");
   }
-  const quota = await getAiQuota(u.id, u.plan, u.role);
+  const demo = u.role === "ADMIN" ? null : await loadDemoContext(u.id);
+  if (demo) {
+    res.json({
+      quota: await getAiQuota(u.id, u.plan, u.role),
+      contractReviewOpen: demoGrantsAiTool(demo, "sozlesme-denetci"),
+      closedTools: AI_TOOL_CATALOG.map((t) => t.id).filter((id) => !demoGrantsAiTool(demo, id)),
+      closedNotes: {},
+    });
+    return;
+  }
+  const plan = (u.role === "ADMIN" ? null : await releasedDemoPlan(u.id)) ?? u.plan;
+  const quota = await getAiQuota(u.id, plan, u.role);
   res.json({ quota, contractReviewOpen: await isContractReviewOpen(u.role), closedTools: await closedAiTools(u.role), closedNotes: await closedAiToolNotes(u.role) });
 }
 

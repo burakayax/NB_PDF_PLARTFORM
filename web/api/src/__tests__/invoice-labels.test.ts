@@ -7,7 +7,7 @@ describe("fatura kalem adı", () => {
     expect(subscriptionInvoiceName({ plan: "PRO", subscriptionDays: 365 })).toBe("Pro Abonelik (1 Yıllık)");
   });
   it("Business + ek koltuk: tutar koltukları da kapsadığı için adda yazılır", () => {
-    expect(subscriptionInvoiceName({ plan: "BUSINESS", subscriptionDays: 365, extraSeats: 3 })).toBe("Business Abonelik + 3 Ek Koltuk (1 Yıllık)");
+    expect(subscriptionInvoiceName({ plan: "BUSINESS", subscriptionDays: 365, extraSeats: 3 })).toBe("İşletme Abonelik + 3 Ek Koltuk (1 Yıllık)");
   });
   it("yalnız koltuk alımı", () => {
     expect(subscriptionInvoiceName({ plan: "BUSINESS", subscriptionDays: 30, extraSeats: 2, seatsOnly: true })).toBe("2 Ek Koltuk (1 Aylık)");

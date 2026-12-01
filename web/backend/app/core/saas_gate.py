@@ -293,10 +293,13 @@ async def saas_user_identity(token: str) -> dict[str, Any]:
     user = data.get("user") if isinstance(data, dict) else None
     if not isinstance(user, dict) or not user.get("id"):
         raise HTTPException(status_code=502, detail="Kullanıcı kimliği bulunamadı.")
+    demo_editor = user.get("demoEditor")
     return {
         "user_id": str(user.get("id")),
         "plan": str(user.get("plan") or "FREE").upper(),
         "role": str(user.get("role") or "USER").upper(),
+        # Yalnız demo hesaplarında dolu: PDF Düzenle iznini paket değil demo ayarı belirler.
+        "demo_editor": demo_editor if isinstance(demo_editor, dict) else None,
     }
 
 
@@ -417,7 +420,8 @@ def plan_locked_payload(exc: PlanLockedError) -> dict[str, Any]:
     d = exc.decision
     return {
         "error": PLAN_LOCKED_REASON,
-        "detail": "Bu araç mevcut planınızda kapalı. Kullanmak için planınızı yükseltin.",
+        # Demo hesabında Node kendi açıklamasını gönderir ("demo hesabınızda kapalı"); o aynen gösterilir.
+        "detail": str(d.get("message") or "Bu araç mevcut planınızda kapalı. Kullanmak için planınızı yükseltin."),
         "tool": exc.tool_id,
         "saasGating": {
             "allowed": False,
@@ -476,6 +480,13 @@ async def entitlement_check(
         and decision.get("reason") == PLAN_LOCKED_REASON
     ):
         raise PlanLockedError(tool_id, decision)
+    # Demo hesabı retleri: Node'un hazırladığı açıklama kullanıcıya aynen iletilir.
+    if (
+        reject_plan_locked
+        and not decision.get("allowed")
+        and str(decision.get("reason") or "").startswith("demo_")
+    ):
+        raise HTTPException(status_code=403, detail=str(decision.get("message") or "Bu işlem demo hesabınızda kapalı."))
     return decision
 
 

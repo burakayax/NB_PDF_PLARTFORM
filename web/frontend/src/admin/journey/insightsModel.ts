@@ -243,7 +243,7 @@ const PLAN_NAMES: Record<string, string> = {
   STARTER: "Başlangıç",
   PLUS: "Plus",
   PRO: "Pro",
-  BUSINESS: "Business",
+  BUSINESS: "İşletme",
   "cv-pass": "CV Geçişi",
 };
 

@@ -699,7 +699,7 @@ function CycleAwareCard({
           : isPro
           ? (tr ? "Pro'ya Geç" : "Go Pro")
           : (tr
-              ? `Business'ı Başlat${extraSeats > 0 ? ` · ${5 + extraSeats} Kişi` : ""}`
+              ? `İşletme paketini başlat${extraSeats > 0 ? ` · ${5 + extraSeats} Kişi` : ""}`
               : `Start Business${extraSeats > 0 ? ` · ${5 + extraSeats} Seats` : ""}`)}
       </button>
       {!comingSoon && <GuvenSatiri language={lang} />}

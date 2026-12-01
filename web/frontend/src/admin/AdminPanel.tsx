@@ -100,12 +100,14 @@ import { AutoHealTab } from "./AutoHealTab";
 import { PaymentsTab } from "./payments/PaymentsTab";
 import { PackagesTab } from "./packages/PackagesTab";
 import { AdminToaster } from "./AdminToaster";
+import { DemoAccountsTab } from "./demo/DemoAccountsTab";
 import { readAccessToken } from "../lib/accessTokenStore";
 
 type AdminTabId =
   | "dashboard"
   | "users"
   | "payments"
+  | "demo"
   | "cmd-mkt"
   | "cmd-coupons"
   | "cmd-emails"
@@ -142,6 +144,7 @@ const NAV_GROUPS: MosaicNavGroup[] = withNavIcon([
       { id: "dashboard", label: "Kontrol paneli" },
       { id: "users", label: "Kullanıcılar" },
       { id: "payments", label: "Ödemeler ve iade" },
+      { id: "demo", label: "Demo hesapları" },
     ],
   },
   {
@@ -413,6 +416,7 @@ export function AdminPanel({
         ) : null}
         {tab === "users" ? <AdminUserManagement accessToken={accessToken} uiMode={uiMode} /> : null}
         {tab === "payments" ? <PaymentsTab accessToken={accessToken} /> : null}
+        {tab === "demo" ? <DemoAccountsTab accessToken={accessToken} /> : null}
 
         {tab === "cmd-mkt" && cmdMkt ? (
           <div className="max-w-5xl space-y-6">

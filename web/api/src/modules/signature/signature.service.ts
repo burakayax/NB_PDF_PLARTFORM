@@ -228,7 +228,7 @@ export async function imzaIstegiOlustur(
     throw new HttpError(
       402,
       `Bu ay için imza isteği hakkınız doldu (${kontenjan.sinir}). Hakkınız ay başında yenilenir. ` +
-        `Daha fazla belge imzalatmak için planınızı yükseltebilirsiniz (Business'ta ek koltuk eklemek de aylık hakkı büyütür).`,
+        `Daha fazla belge imzalatmak için planınızı yükseltebilirsiniz (İşletme paketinde ek koltuk eklemek de aylık hakkı büyütür).`,
     );
   }
 

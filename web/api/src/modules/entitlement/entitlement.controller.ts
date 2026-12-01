@@ -1,3 +1,4 @@
+import { isDemoUser } from "../demo/demo.state.js";
 import type { Request, Response } from "express";
 import { z } from "zod";
 
@@ -53,6 +54,7 @@ export async function entitlementCheckController(
   response.status(200).json({
     allowed: result.allowed,
     reason: result.reason ?? (result.allowed ? "quota_available" : "quota_exceeded"),
+    message: result.message ?? null,
     cost: 0,
     creditsBefore: 0,
     creditsAfter: 0,
@@ -261,6 +263,7 @@ export async function downloadLogCreateController(
   const row = await prisma.downloadLog.create({
     data: {
       userId,
+      isDemo: await isDemoUser(userId),
       resultId: body.resultId,
       toolId: body.toolId,
       clientIp: clientIpFromRequest(request),
@@ -398,6 +401,7 @@ export async function outputRecordController(request: Request, response: Respons
     await prisma.outputRecord.create({
       data: {
         userId: user.id,
+        isDemo: await isDemoUser(user.id),
         toolId: body.toolId,
         resultId: body.resultId,
         fileSha256: body.sha256.toLowerCase(),

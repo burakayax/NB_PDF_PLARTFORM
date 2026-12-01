@@ -970,7 +970,7 @@ export const TOOL_SEO = {
         { q: "Form alanları ve bağlantılar ne olur?", a: "Doldurulabilir form alanları ve tıklanabilir bağlantılar yeni konumlarına taşınır ve çalışmaya devam eder." },
         { q: "Zaten yatay olan sayfalara ne olur?", a: "Dokunulmaz, olduğu gibi kalır. Karışık yönlü belgelerde yalnız dikey sayfalar dönüştürülür; sayfa sırası bozulmaz." },
         { q: "Metin arama ve kopyalamada bir sorun olur mu?", a: "«Yan yana» düzende bir sayfa iki sütuna bölünürse, o sayfanın metni dosyada iki parça hâlinde bulunur. Ekranda tek görünür; ancak arama ya da kopyalamada o sayfanın kelimeleri çift çıkabilir." },
-        { q: "Bu araç hangi planlarda var?", a: "PDF Yatay Yap, Plus, Pro ve Business planlarına dahildir." },
+        { q: "Bu araç hangi planlarda var?", a: "PDF Yatay Yap, Plus, Pro ve İşletme planlarına dahildir." },
       ],
     ),
     en: T(

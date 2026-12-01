@@ -31,7 +31,7 @@ export const refundPolicyCopy: Record<"tr" | "en", RefundCopy> = {
       "7 günü geçtikten sonra iptal ederseniz mevcut abonelik döneminiz sonuna kadar tüm özelliklere erişiminiz kesintisiz devam eder. Paranız boşa gitmez.",
     faqQuestion: "Para iade politikanız nedir?",
     faqAnswer:
-      "Satın alımdan itibaren 7 gün içinde başvurursanız paket ücretinin tamamını, sonradan aldığınız ek koltukların ücretiyle birlikte iade ediyoruz. 7 günü geçtikten sonra aboneliğinizi iptal ederseniz dönem sonuna kadar platforma erişiminiz açık kalır. Pro ve Business paketlerinde, paket ödemesinden sonraki ilk 7 gün aylık yapay zekâ hakkının bir kısmı açıktır (Pro: 10, Business: 40); kalanı 8. gün açılır. Dilerseniz tamamını hemen açabilirsiniz; bu durumda o ödeme için 7 günlük iade garantisinden vazgeçmiş olursunuz.",
+      "Satın alımdan itibaren 7 gün içinde başvurursanız paket ücretinin tamamını, sonradan aldığınız ek koltukların ücretiyle birlikte iade ediyoruz. 7 günü geçtikten sonra aboneliğinizi iptal ederseniz dönem sonuna kadar platforma erişiminiz açık kalır. Pro ve İşletme paketlerinde, paket ödemesinden sonraki ilk 7 gün aylık yapay zekâ hakkının bir kısmı açıktır (Pro: 10, İşletme: 40); kalanı 8. gün açılır. Dilerseniz tamamını hemen açabilirsiniz; bu durumda o ödeme için 7 günlük iade garantisinden vazgeçmiş olursunuz.",
   },
   en: {
     pricingBadge: "7-day money-back guarantee",

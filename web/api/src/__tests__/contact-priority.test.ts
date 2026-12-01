@@ -35,7 +35,7 @@ describe("İletişim formu: öncelikli destek etiketi", () => {
   it("Business üyeden gelen mesaj da etiketlenir", async () => {
     foundPlan = "BUSINESS";
     await submitContactMessage(input);
-    expect(sent[0]?.subject).toBe("[ÖNCELİKLİ · Business] Yeni İletişim Mesajı - Ayşe");
+    expect(sent[0]?.subject).toBe("[ÖNCELİKLİ · İşletme] Yeni İletişim Mesajı - Ayşe");
   });
 
   it("Plus, ücretsiz ya da üye olmayan kişinin mesajı normal gider", async () => {

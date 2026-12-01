@@ -1,3 +1,6 @@
+import { REAL_USERS } from "../demo/demo.stats.js";
+import { createOrganizationForUser } from "../organization/organization.service.js";
+import { loadDemoContext } from "../demo/demo.state.js";
 import { archiveFinancialRecordsBeforeDelete } from "../../lib/financial-archive.js";
 import { purgeUserDataBeforeDelete } from "../../lib/account-purge.js";
 import type { Plan, Prisma, UserRole } from "@prisma/client";
@@ -156,8 +159,9 @@ export async function getAdminOverview(): Promise<AdminOverview> {
     checkoutUsersDistinct,
     pvsLastPresenceWindow,
   ] = await Promise.all([
-    prisma.user.count(),
+    prisma.user.count({ where: REAL_USERS }),
     prisma.user.groupBy({
+      where: REAL_USERS,
       by: ["plan"],
       _count: { _all: true },
     }),
@@ -192,7 +196,7 @@ export async function getAdminOverview(): Promise<AdminOverview> {
      * tutulur (karıştırılmaz).
      */
     prisma.operationLog.findMany({
-      where: { status: "SUCCESS", createdAt: { gte: thirtyDaysAgo } },
+      where: { status: "SUCCESS", createdAt: { gte: thirtyDaysAgo }, user: REAL_USERS },
       select: { createdAt: true, toolType: true, userId: true },
     }),
     prisma.pageView.findMany({
@@ -203,9 +207,9 @@ export async function getAdminOverview(): Promise<AdminOverview> {
       where: { createdAt: { gte: dayStart } },
       select: { createdAt: true },
     }),
-    prisma.user.count({ where: { freeLimitFirstExceededAt: { not: null } } }),
+    prisma.user.count({ where: { ...REAL_USERS, freeLimitFirstExceededAt: { not: null } } }),
     // Aktivasyon: en az bir işlem kaydı olan farklı kullanıcı sayısı.
-    prisma.operationLog.findMany({ select: { userId: true }, distinct: ["userId"] }),
+    prisma.operationLog.findMany({ where: { user: REAL_USERS }, select: { userId: true }, distinct: ["userId"] }),
     prisma.paymentCheckout.findMany({
       where: { status: "completed" },
       select: { userId: true },
@@ -261,7 +265,7 @@ export async function getAdminOverview(): Promise<AdminOverview> {
     // Son 30 günde hiç üye işlemi yoksa (yeni site / düşük hacim), tüm zamana düş.
     const allTimeGroups = await prisma.operationLog.groupBy({
       by: ["toolType"],
-      where: { status: "SUCCESS" },
+      where: { status: "SUCCESS", user: REAL_USERS },
       _count: { _all: true },
     });
     toolGroups = allTimeGroups.map((g) => ({
@@ -316,24 +320,24 @@ export async function getAdminOverview(): Promise<AdminOverview> {
 
   const [usersWithCountry, usersWithCity, countryGroupRows, cityGroupRows, recentRegistrations, recentCheckouts] = await Promise.all([
     prisma.user.count({
-      where: { AND: [{ country: { not: null } }, { country: { not: "" } }] },
+      where: { ...REAL_USERS, AND: [{ country: { not: null } }, { country: { not: "" } }] },
     }),
     prisma.user.count({
-      where: { AND: [{ city: { not: null } }, { city: { not: "" } }] },
+      where: { ...REAL_USERS, AND: [{ city: { not: null } }, { city: { not: "" } }] },
     }),
     // groupBy YERİNE findMany: eski kayıtlarda `country` sabit "Turkey" metni,
     // yeni kayıtlarda ISO kodu ("TR") — DB seviyesinde groupBy ikisini AYRI
     // gruplar sayardı (yanlış/bölünmüş dağılım). JS'te normalize edip topluyoruz.
     prisma.user.findMany({
-      where: { AND: [{ country: { not: null } }, { country: { not: "" } }] },
+      where: { ...REAL_USERS, AND: [{ country: { not: null } }, { country: { not: "" } }] },
       select: { country: true },
     }),
     prisma.user.findMany({
-      where: { AND: [{ city: { not: null } }, { city: { not: "" } }] },
+      where: { ...REAL_USERS, AND: [{ city: { not: null } }, { city: { not: "" } }] },
       select: { city: true, country: true },
     }),
     prisma.user.findMany({
-      where: { createdAt: { gte: thirtyDaysAgo } },
+      where: { ...REAL_USERS, createdAt: { gte: thirtyDaysAgo } },
       select: { createdAt: true },
     }),
     prisma.paymentCheckout.findMany({
@@ -615,6 +619,16 @@ export async function updateUserForAdmin(
         null
       : existing.name;
 
+  if (data.plan !== undefined && (await loadDemoContext(userId))) {
+    throw new HttpError(400, "Bu bir demo hesabı. Paketi “Demo Hesapları” ekranından değiştirin.");
+  }
+
+  // Paket kaydı (organizasyon) olmayan hesapta paket değişikliği haklara yansımıyordu: önce kayıt açılır.
+  let organizationId = existing.organizationId;
+  if (data.plan !== undefined && !organizationId) {
+    organizationId = (await createOrganizationForUser(userId, existing.name ?? existing.email, "FREE")).id;
+  }
+
   const updated = await prisma.user.update({
     where: { id: userId },
     data: {
@@ -641,12 +655,12 @@ export async function updateUserForAdmin(
   // AI erişimi org.plan'dan (getQuotaSummary) okunur; yalnız user.plan güncellenirse
   // profil "Pro" görünürken navbar "Ücretsiz" kalır ve kullanıcı Pro haklarını alamaz.
   // Ekip üyelerinde plan ekip aboneliğinden gelir → onların org'unu değiştirme.
-  if (data.plan !== undefined && existing.organizationId && !existing.isTeamMember) {
+  if (data.plan !== undefined && organizationId && !existing.isTeamMember) {
     const planConfig = await prisma.planConfig.findUnique({ where: { plan: data.plan } });
     if (planConfig) {
       const isFree = data.plan === "FREE";
       await prisma.organization.update({
-        where: { id: existing.organizationId },
+        where: { id: organizationId },
         data: {
           plan: data.plan,
           // null = günlük sınır yok; undefined yazılırsa eski plandan kalan limit silinmez.
@@ -697,6 +711,9 @@ export async function grantTemporaryPlanForAdmin(
   if (user.isTeamMember) {
     throw new HttpError(400, "Ekip üyelerine süreli plan tanımlanamaz; plan ekip aboneliğinden gelir.");
   }
+  if (await loadDemoContext(userId)) {
+    throw new HttpError(400, "Bu bir demo hesabı. Süre ve paketi “Demo Hesapları” ekranından değiştirin.");
+  }
   if (!user.organizationId) {
     throw new HttpError(400, "Kullanıcının organizasyonu yok.");
   }
@@ -731,11 +748,11 @@ export async function setTeamExtraSeatsForAdmin(userId: string, extraSeats: numb
     throw new HttpError(400, `Ek koltuk 0 ile ${BUSINESS_TEAM.maxExtraSeats} arasında olmalı.`);
   }
   if (user.isTeamMember || effectiveOrgPlan(user.organization) !== "BUSINESS") {
-    throw new HttpError(400, "Ek koltuk yalnız Business paketi geçerli olan ekip sahibine tanımlanabilir. Önce planı verin.");
+    throw new HttpError(400, "Ek koltuk yalnız İşletme paketi geçerli olan ekip sahibine tanımlanabilir. Önce planı verin.");
   }
   const team = await createTeamForOwner(
     userId,
-    [user.firstName, user.lastName].filter(Boolean).join(" ") || user.email.split("@")[0] || "Business",
+    [user.firstName, user.lastName].filter(Boolean).join(" ") || user.email.split("@")[0] || "İşletme",
   );
   await prisma.team.update({ where: { id: team.id }, data: { extraSeats } });
   await syncTeamSafely(userId);
@@ -746,14 +763,17 @@ export async function setTeamExtraSeatsForAdmin(userId: string, extraSeats: numb
   return { extraSeats, totalPeople: team.maxSeats + totalExtraSeats({ extraSeats, seatGrants }) };
 }
 
-export async function createUserForAdmin(input: {
-  email: string;
-  password: string;
-  firstName: string;
-  lastName: string;
-  plan: Plan;
-  skipEmailVerification: boolean;
-}) {
+export async function createUserForAdmin(
+  input: {
+    email: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+    plan: Plan;
+    skipEmailVerification: boolean;
+  },
+  actor: AdminActor,
+) {
   let email: string;
   try {
     email = normalizeEmailForStorage(input.email);
@@ -784,7 +804,7 @@ export async function createUserForAdmin(input: {
       role: resolveRoleFromEmail(email),
       isVerified: input.skipEmailVerification,
       verifiedAt: input.skipEmailVerification ? new Date() : null,
-      plan: input.plan,
+      plan: "FREE",
       preferredLanguage: "en",
     },
     select: {
@@ -798,7 +818,13 @@ export async function createUserForAdmin(input: {
     },
   });
 
-  return user;
+  // Paket kaydı hesapla birlikte açılır; ücretli paket seçildiyse haklar da aynı anda tanımlanır.
+  await createOrganizationForUser(user.id, displayName ?? email, "FREE");
+  if (input.plan !== "FREE") {
+    await updateUserForAdmin(user.id, { plan: input.plan }, actor);
+  }
+
+  return { ...user, plan: input.plan };
 }
 
 export async function deleteUserForAdmin(userId: string, actor: AdminActor, blockEmail: boolean) {
@@ -1089,11 +1115,11 @@ async function getToolUsageStats(): Promise<
   const [allTimeGroups, recentRows] = await Promise.all([
     prisma.operationLog.groupBy({
       by: ["toolType"],
-      where: { status: "SUCCESS" },
+      where: { status: "SUCCESS", user: REAL_USERS },
       _count: { _all: true },
     }),
     prisma.operationLog.findMany({
-      where: { status: "SUCCESS", createdAt: { gte: ninetyDaysAgo } },
+      where: { status: "SUCCESS", createdAt: { gte: ninetyDaysAgo }, user: REAL_USERS },
       select: { toolType: true, createdAt: true, userId: true },
     }),
   ]);

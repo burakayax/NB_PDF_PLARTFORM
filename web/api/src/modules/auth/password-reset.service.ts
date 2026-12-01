@@ -1,3 +1,4 @@
+import { assertDemoMay } from "../demo/demo.guard.js";
 import crypto from "node:crypto";
 import type { Language } from "@prisma/client";
 import { HttpError } from "../../lib/http-error.js";
@@ -127,6 +128,9 @@ export async function completePasswordResetWithToken(resetToken: string, newPass
   if (!user?.passwordHash || user.authProvider !== "local") {
     throw new HttpError(400, "This account cannot reset password here.");
   }
+
+  await assertDemoMay(userId, "canChangePassword");
+  await prisma.demoAccount.updateMany({ where: { userId }, data: { mustChangePassword: false } });
 
   const passwordHash = await hashPassword(parsed.data);
 

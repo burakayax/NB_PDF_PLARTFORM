@@ -1,3 +1,4 @@
+import { registerDemoJobs } from "./jobs/demoJobs.js";
 import compression from "compression";
 import cookieParser from "cookie-parser";
 import cors from "cors";
@@ -201,6 +202,7 @@ app.use("/v1", abuseBlockMiddleware, v1Router);
 registerDataRetentionJobs();
 registerCheckoutExpiryJobs();
 registerPlanOverrideJobs();
+registerDemoJobs();
 
 // E-posta atan / dış servise (fatura, yapay zeka, sosyal medya) istek yapan görevler YALNIZ canlıda
 // çalışır. Yerel geliştirme veritabanındaki deneme hesaplarına gerçek e-posta gitmesin, yerel açılış

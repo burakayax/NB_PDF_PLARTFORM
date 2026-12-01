@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { assertNotDemoAccount } from "../demo/demo.state.js";
 import { getSavedLimits } from "../../lib/packages-config.service.js";
 import { AI_TOOL_CATALOG } from "../ai/ai-tool-switch.js";
 import type { Express } from "express";
@@ -408,7 +409,7 @@ export async function adminCreateUserController(
       parsed.error.issues[0]?.message ?? "Invalid body.",
     );
   }
-  const user = await createUserForAdmin(parsed.data);
+  const user = await createUserForAdmin(parsed.data, adminActor(request));
   const actor = adminActor(request);
   await logAdminAudit(
     actor,
@@ -741,6 +742,7 @@ export async function adminGrantCreditsController(
     );
   }
   const { userId, amount, reason } = parsed.data;
+  await assertNotDemoAccount(userId);
   const actor = adminActor(request);
 
   let result;
@@ -793,6 +795,7 @@ export async function adminGrantBonusOpsController(
     throw new HttpError(400, parsed.error.issues[0]?.message ?? "Invalid body.");
   }
   const { userId, amount, reason } = parsed.data;
+  await assertNotDemoAccount(userId);
   const actor = adminActor(request);
 
   let result;
@@ -830,6 +833,7 @@ export async function adminSetCustomDailyLimitController(
     throw new HttpError(400, parsed.error.issues[0]?.message ?? "Invalid body.");
   }
   const { userId, dailyLimit, reason } = parsed.data;
+  await assertNotDemoAccount(userId);
   const actor = adminActor(request);
 
   let result;
@@ -932,6 +936,7 @@ export async function adminAdjustCreditsController(
     );
   }
   const { userId, amount, reason } = parsed.data;
+  await assertNotDemoAccount(userId);
   const actor = adminActor(request);
 
   try {

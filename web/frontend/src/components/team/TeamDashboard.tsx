@@ -138,7 +138,7 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
       });
       await fetchDashboard();
       setRevokeInfoMsg(
-        "Üye ekipten çıkarıldı ve Business erişimi hemen sonlandırıldı (Ücretsiz plana döndü). Koltuk yeniden kullanılabilir; dilersen başka birini davet edebilirsin.",
+        "Üye ekipten çıkarıldı ve İşletme erişimi hemen sonlandırıldı (Ücretsiz plana döndü). Koltuk yeniden kullanılabilir; dilersen başka birini davet edebilirsin.",
       );
     },
     [accessToken, fetchDashboard],

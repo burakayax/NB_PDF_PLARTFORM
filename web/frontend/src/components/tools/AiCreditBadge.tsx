@@ -176,6 +176,21 @@ export function AiCreditBadge({
   const monthly = monthlyLeft(quota);
   const credits = creditBalance(quota);
   const monthlyEmpty = monthly <= 0;
+  // Demo hakkı ay başında yenilenmez ve kredi satışı bu rozetten yapılmaz.
+  if (quota.demo) {
+    return (
+      <span className="inline-flex flex-wrap items-center gap-1.5">
+        <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${monthlyEmpty ? "border-amber-400/40 bg-amber-500/10 text-amber-200" : "border-white/10 bg-white/[0.04] text-slate-300"}`}>
+          {tr ? "Demo yapay zekâ hakkı" : "Demo AI allowance"}: {monthly}/{quota.limit ?? 0}
+        </span>
+        {quota.demo.deepRemaining > 0 ? (
+          <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] font-semibold text-slate-300">
+            {tr ? "Detaylı denetim hakkı" : "Detailed audit allowance"}: {quota.demo.deepRemaining}
+          </span>
+        ) : null}
+      </span>
+    );
+  }
   return (
     <span className={`inline-flex flex-wrap items-center gap-1.5 ${quota.hold ? "w-full basis-full" : ""}`}>
       {(quota.limit ?? 0) > 0 && (

@@ -226,7 +226,7 @@ export async function sendSubscriptionExpiryWarningEmail(params: {
 
   const body = `
     <p style="margin:0 0 16px;font-size:15px;color:#e2e8f0;line-height:1.7;">Merhaba <strong style="color:#f1f5f9;">${patronName}</strong>,</p>
-    <p style="margin:0 0 24px;font-size:15px;color:#e2e8f0;line-height:1.7;"><strong style="color:#f1f5f9;">${teamName}</strong> ekibinizin Business paketi <strong style="color:${highlightColor};">${isUrgent ? "YARIN" : `${daysRemaining} gün içinde`}</strong> sona eriyor.</p>
+    <p style="margin:0 0 24px;font-size:15px;color:#e2e8f0;line-height:1.7;"><strong style="color:#f1f5f9;">${teamName}</strong> ekibinizin İşletme paketi <strong style="color:${highlightColor};">${isUrgent ? "YARIN" : `${daysRemaining} gün içinde`}</strong> sona eriyor.</p>
     ${statBlock([
       { label: "Kalan Gün", value: String(daysRemaining), icon: "⏳" },
       { label: "Aktif Üye", value: String(activeMemberCount), icon: "👥" },
@@ -251,10 +251,10 @@ export async function sendSubscriptionExpiryWarningEmail(params: {
     subject,
     html: emailWrapper(
       isUrgent ? "Paketiniz Yarın Sona Eriyor!" : `Paketiniz ${daysRemaining} Gün İçinde Sona Eriyor`,
-      `${teamName} ekibinizin Business paketini yenileme zamanı.`,
+      `${teamName} ekibinizin İşletme paketini yenileme zamanı.`,
       body,
     ),
-    text: `${teamName} Business paketi ${expiresFormatted} tarihinde sona eriyor. Yenilemek için giriş yapın.`,
+    text: `${teamName} İşletme paketi ${expiresFormatted} tarihinde sona eriyor. Yenilemek için giriş yapın.`,
   });
 }
 

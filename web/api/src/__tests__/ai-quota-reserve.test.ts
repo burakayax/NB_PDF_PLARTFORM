@@ -28,6 +28,7 @@ vi.mock("../lib/prisma.js", () => ({
       update: vi.fn(),
       findUnique: vi.fn(),
     },
+    demoAccount: { findUnique: async () => null },
   },
 }));
 

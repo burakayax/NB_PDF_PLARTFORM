@@ -17,7 +17,7 @@ const T = {
     submit: "Hesap Oluştur ve Daveti Kabul Et",
     submitting: "İşleniyor...",
     successTitle: "Ekibe Katıldınız!",
-    successMsg: "Ekibe başarıyla katıldınız. Artık tüm PDF araçlarına Business erişiminiz var.",
+    successMsg: "Ekibe başarıyla katıldınız. Artık tüm PDF araçlarına İşletme erişiminiz var.",
     goPanel: "Panele Git →",
     errorTitle: "Hata Oluştu",
     retry: "Tekrar Dene",
@@ -77,7 +77,7 @@ const INVITE_ERRORS: Record<string, { tr: string; en: string }> = {
     en: "This invite was sent to a different email address. Accept it with the invited account.",
   },
   TEAM_SUBSCRIPTION_EXPIRED: {
-    tr: "Ekibin Business aboneliği şu an etkin değil. Ekip sahibine bildirin.",
+    tr: "Ekibin İşletme aboneliği şu an etkin değil. Ekip sahibine bildirin.",
     en: "The team's Business subscription is not active. Please tell the team owner.",
   },
   SEAT_LIMIT_REACHED: {
@@ -86,7 +86,7 @@ const INVITE_ERRORS: Record<string, { tr: string; en: string }> = {
   },
   OWNER_CANNOT_JOIN_OWN_TEAM: { tr: "Kendi ekibinize üye olarak katılamazsınız.", en: "You cannot join your own team." },
   ALREADY_TEAM_OWNER: {
-    tr: "Kendi Business ekibiniz varken başka bir ekibe katılamazsınız.",
+    tr: "Kendi İşletme ekibiniz varken başka bir ekibe katılamazsınız.",
     en: "You cannot join another team while you own a Business team.",
   },
   ALREADY_IN_ANOTHER_TEAM: {

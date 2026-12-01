@@ -8,7 +8,7 @@ import type { Language } from "../../i18n/landing";
 import { resolveCmsAssetUrl } from "../../lib/landingCmsMerge";
 import { ws } from "../../i18n/workspace";
 import { Coins, ChevronDown, Download, Sparkles, Zap } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { UserMenu } from "./UserMenu";
 import { DailyPoolChip, type DailyPool } from "./DailyPoolChip";
 import { TopUpModal } from "../tools/TopUpModal";
@@ -177,6 +177,8 @@ type DashboardTopNavProps = {
   showAdminEntry?: boolean;
   onOpenAdmin?: () => void;
   isTeamMember?: boolean;
+  /** Demo hesabı bilgisi; verilirse yükseltme düğmesi her pakette görünür. */
+  demoChip?: ReactNode;
 };
 
 export function DashboardTopNav({
@@ -203,6 +205,7 @@ export function DashboardTopNav({
   showAdminEntry,
   onOpenAdmin,
   isTeamMember,
+  demoChip,
 }: DashboardTopNavProps) {
   const W = ws(language);
   const tr = language === "tr";
@@ -220,11 +223,12 @@ export function DashboardTopNav({
     (creditBalanceLoading || creditBalanceFailed || typeof creditBalance === "number" || plan != null);
   const upgradeVisible = Boolean(
     onUpgradeClick &&
-    showCreditsCenter &&
-    !limitsizProActive &&
-    !creditBalanceFailed &&
-    plan !== "PRO" &&
-    plan !== "BUSINESS",
+    (demoChip ||
+      (showCreditsCenter &&
+        !limitsizProActive &&
+        !creditBalanceFailed &&
+        plan !== "PRO" &&
+        plan !== "BUSINESS")),
   );
   const creditsPanelVisible = Boolean(
     onOpenCreditsPanel && user.role !== "ADMIN",
@@ -285,7 +289,7 @@ export function DashboardTopNav({
   const isLimitExhausted = aiExhausted;
 
   const planLabel = () => {
-    if (plan === "BUSINESS") return tr ? "Business Planı" : "Business Plan";
+    if (plan === "BUSINESS") return tr ? "İşletme Planı" : "Business Plan";
     if (plan === "PRO") return tr ? "Pro Planı" : "Pro Plan";
     if (plan === "PLUS") return tr ? "Plus Planı" : "Plus Plan";
     if (plan === "STARTER") return tr ? "Başlangıç Planı" : "Starter Plan";
@@ -339,8 +343,11 @@ export function DashboardTopNav({
         />
       </button>
 
+      {demoChip}
+
       <div className="ml-auto flex min-w-0 items-center justify-end gap-1 sm:gap-2 md:gap-3 lg:gap-4">
-        {showCreditsCenter ? (
+        {/* Demo hesabında aylık hak / kredi rozeti yok: hakları demo rozeti gösterir. */}
+        {showCreditsCenter && !demoChip ? (
           <>
             {aiChips && aiQuota ? (
               <span className="hidden lg:inline-flex items-center gap-2">
@@ -436,25 +443,27 @@ export function DashboardTopNav({
                 {tr ? "Ek AI" : "Add AI"}
               </button>
             ) : null}
-            {upgradeVisible ? (
-              <button
-                type="button"
-                data-tour="plan"
-                onClick={onUpgradeClick}
-                aria-label={W.navbarUpgrade}
-                className="nb-transition inline-flex shrink-0 items-center gap-1 rounded-full border border-cyan-400/45 bg-gradient-to-r from-cyan-500/28 to-indigo-500/25 min-h-[40px] px-2.5 sm:px-3 py-0.5 sm:min-h-0 sm:px-2.5 sm:py-1 md:px-3 md:py-1.5 text-[12px] sm:text-[11px] md:text-[11px] lg:text-[12px] font-bold uppercase tracking-[0.06em] text-cyan-50 shadow-[0_0_22px_-8px_rgba(34,211,238,0.5)] hover:border-cyan-300/55 hover:from-cyan-500/38 hover:to-indigo-500/35"
-              >
-                <Sparkles
-                  className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5"
-                  aria-hidden
-                />
-                <span className="hidden sm:inline">{W.navbarUpgrade}</span>
-              </button>
-            ) : null}
           </>
         ) : null}
 
-        {!isTeamMember && user.role !== "ADMIN" ? (
+        {/* Yükselt rozet bloğunun dışında: demo hesabında rozetler gizlenir ama Yükselt hep durur. */}
+        {upgradeVisible ? (
+          <button
+            type="button"
+            data-tour="plan"
+            onClick={onUpgradeClick}
+            aria-label={W.navbarUpgrade}
+            className="nb-transition inline-flex shrink-0 items-center gap-1 rounded-full border border-cyan-400/45 bg-gradient-to-r from-cyan-500/28 to-indigo-500/25 min-h-[40px] px-2.5 sm:px-3 py-0.5 sm:min-h-0 sm:px-2.5 sm:py-1 md:px-3 md:py-1.5 text-[12px] sm:text-[11px] md:text-[11px] lg:text-[12px] font-bold uppercase tracking-[0.06em] text-cyan-50 shadow-[0_0_22px_-8px_rgba(34,211,238,0.5)] hover:border-cyan-300/55 hover:from-cyan-500/38 hover:to-indigo-500/35"
+          >
+            <Sparkles
+              className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5"
+              aria-hidden
+            />
+            <span className="hidden sm:inline">{W.navbarUpgrade}</span>
+          </button>
+        ) : null}
+
+        {!demoChip && !isTeamMember && user.role !== "ADMIN" ? (
           <DailyPoolChip language={language} daily={dailyPool} monthly={monthlyPool} onUpgrade={upgradeVisible ? onUpgradeClick : undefined} />
         ) : null}
 
@@ -485,7 +494,7 @@ export function DashboardTopNav({
           onApi={onApi}
           onLogout={onLogout}
           creditsLabel={
-            showCreditsCenter && showAiBalance && aiQuota && !aiQuota.unlimited
+            showCreditsCenter && !demoChip && showAiBalance && aiQuota && !aiQuota.unlimited
               ? `${(aiQuota.limit ?? 0) > 0 ? `${tr ? "Aylık AI" : "Monthly AI"}: ${monthlyLeft(aiQuota)}/${aiQuota.limit} · ` : ""}${tr ? "Kredi" : "Credits"}: ${aiCreditBalance(aiQuota)}`
               : undefined
           }

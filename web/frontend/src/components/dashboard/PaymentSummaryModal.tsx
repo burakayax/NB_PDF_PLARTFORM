@@ -435,7 +435,7 @@ export function PaymentSummaryModal({
   const accent = planAccent[planId] ?? planAccent["PLUS"]!;
   const features = seatsOnly
     ? (tr
-        ? [`${extraSeats} ekstra koltuk`, "Business planı kapsamında", "Hemen aktif", `Koltuk başı ${seatSym}${isTry ? Math.round(seatUnit) : seatUnit}/ay`]
+        ? [`${extraSeats} ekstra koltuk`, "İşletme planı kapsamında", "Hemen aktif", `Koltuk başı ${seatSym}${isTry ? Math.round(seatUnit) : seatUnit}/ay`]
         : [`${extraSeats} extra seat${extraSeats !== 1 ? "s" : ""}`, "Within Business plan", "Active immediately", `${seatSym}${isTry ? Math.round(seatUnit) : seatUnit}/seat/mo`])
     : (plan ? softenGiftLines((tr ? plan.featuresTr : plan.featuresEn).map((f) => fillEditorTokens(f, editorLimits)), tr, aiNotOpen).slice(0, 5) : []);
 

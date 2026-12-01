@@ -235,7 +235,11 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
     } else if (err?.status === 429 || err?.code === "quota_exceeded") {
       if (err.quota) setQuota(err.quota);
       setError(
-        tr
+        err.quota?.demo
+          ? tr
+            ? "Demo yapay zekâ hakkınız bitti."
+            : "Your demo AI allowance is used up."
+          : tr
           ? "Aylık AI hakkın ve kredin bitti — aylık hak ay başında yenilenir; ek kredi alabilirsin."
           : "Your monthly allowance and credits are used up — the allowance renews monthly; you can buy extra credits.",
       );
@@ -801,7 +805,7 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
           </p>
           <p className="mt-0.5 text-emerald-100/80">
             {tr
-              ? `Daha fazlası için Pro'ya geç: ayda ${AI_MONTHLY_CREDITS_BY_PLAN.PRO} yapay zekâ işlemi (Business: ${AI_MONTHLY_CREDITS_BY_PLAN.BUSINESS}).`
+              ? `Daha fazlası için Pro'ya geç: ayda ${AI_MONTHLY_CREDITS_BY_PLAN.PRO} yapay zekâ işlemi (İşletme: ${AI_MONTHLY_CREDITS_BY_PLAN.BUSINESS}).`
               : `Want more? Go Pro: ${AI_MONTHLY_CREDITS_BY_PLAN.PRO} AI operations a month (Business: ${AI_MONTHLY_CREDITS_BY_PLAN.BUSINESS}).`}
           </p>
         </div>
@@ -1227,7 +1231,7 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
           {gate === "upgrade" && (
             <p className="-mt-1 text-[12.5px] text-amber-100/80">
               {tr
-                ? `Aylık yapay zekâ işlemi: Başlangıç ${AI_MONTHLY_CREDITS_BY_PLAN.STARTER}, Plus ${AI_MONTHLY_CREDITS_BY_PLAN.PLUS}, Pro ${AI_MONTHLY_CREDITS_BY_PLAN.PRO}, Business ${AI_MONTHLY_CREDITS_BY_PLAN.BUSINESS}.`
+                ? `Aylık yapay zekâ işlemi: Başlangıç ${AI_MONTHLY_CREDITS_BY_PLAN.STARTER}, Plus ${AI_MONTHLY_CREDITS_BY_PLAN.PLUS}, Pro ${AI_MONTHLY_CREDITS_BY_PLAN.PRO}, İşletme ${AI_MONTHLY_CREDITS_BY_PLAN.BUSINESS}.`
                 : `AI operations a month: Starter ${AI_MONTHLY_CREDITS_BY_PLAN.STARTER}, Plus ${AI_MONTHLY_CREDITS_BY_PLAN.PLUS}, Pro ${AI_MONTHLY_CREDITS_BY_PLAN.PRO}, Business ${AI_MONTHLY_CREDITS_BY_PLAN.BUSINESS}.`}
             </p>
           )}

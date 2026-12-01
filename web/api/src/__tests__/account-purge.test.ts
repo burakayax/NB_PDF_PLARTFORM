@@ -4,7 +4,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const m = vi.hoisted(() => ({ scans: vi.fn(), members: vi.fn() }));
 const release = vi.hoisted(() => vi.fn());
 vi.mock("../lib/prisma.js", () => ({
-  prisma: { scannedDocument: { deleteMany: m.scans }, teamMember: { deleteMany: m.members } },
+  prisma: {
+    scannedDocument: { deleteMany: m.scans },
+    teamMember: { deleteMany: m.members },
+    demoAccount: { findUnique: async () => null },
+  },
 }));
 vi.mock("../lib/team-entitlement.js", () => ({ releaseTeamBeforeOwnerDeletion: release }));
 

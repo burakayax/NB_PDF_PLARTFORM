@@ -12,7 +12,7 @@ export async function createApiKeyController(req: Request, res: Response): Promi
   if (!isAdmin && plan !== "PRO" && plan !== "BUSINESS") {
     throw new HttpError(
       403,
-      "API erişimi Pro ve Business planlarına özeldir. Anahtar oluşturmak için planınızı yükseltin.",
+      "API erişimi Pro ve İşletme planlarına özeldir. Anahtar oluşturmak için planınızı yükseltin.",
     );
   }
   const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";

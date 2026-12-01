@@ -89,7 +89,7 @@ export function ApiKeysPanel({
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/30 to-blue-600/25 text-cyan-100 ring-1 ring-cyan-400/40"><Sparkles className="h-5 w-5" /></div>
             <div className="min-w-0">
               <p className="text-[14px] font-black text-white">{tr ? "API erişimi Pro planına özel" : "API access is a Pro feature"}</p>
-              <p className="mt-0.5 text-[12.5px] leading-snug text-nb-muted">{tr ? "Anahtar oluşturup /v1 uçlarını kendi yazılımınızdan çağırmak için Pro veya Business'a geçin." : "Upgrade to Pro or Business to create keys and call /v1 endpoints from your own software."}</p>
+              <p className="mt-0.5 text-[12.5px] leading-snug text-nb-muted">{tr ? "Anahtar oluşturup /v1 uçlarını kendi yazılımınızdan çağırmak için Pro veya İşletme paketine geçin." : "Upgrade to Pro or Business to create keys and call /v1 endpoints from your own software."}</p>
             </div>
           </div>
           {onUpgrade && (

@@ -88,7 +88,7 @@ const BASKET_NAMES_TR: Record<"STARTER" | "PLUS" | "PRO" | "BUSINESS", string> =
   STARTER: "PDF PLATFORM Başlangıç",
   PLUS: "PDF PLATFORM Plus",
   PRO: "PDF PLATFORM Pro",
-  BUSINESS: "PDF PLATFORM Business",
+  BUSINESS: "PDF PLATFORM İşletme",
 };
 
 /** TC Kimlik No algoritması — 11 hane checksum doğrulaması */
@@ -119,7 +119,7 @@ export async function initializePaymentsController(request: Request, response: R
   const { planId, billingCycle, couponCode, seatsOnly, seatTerm, applyExitIntentDiscount } = parsed.data;
   if (purchaser.onBehalf) {
     if (planId !== "BUSINESS") {
-      throw new HttpError(403, "Yönetici olarak yalnız ekibin Business paketi için işlem yapabilirsiniz (ek koltuk ve yenileme).");
+      throw new HttpError(403, "Yönetici olarak yalnız ekibin İşletme paketi için işlem yapabilirsiniz (ek koltuk ve yenileme).");
     }
     const payer = await prisma.user.findUnique({
       where: { id: userId },
@@ -144,7 +144,7 @@ export async function initializePaymentsController(request: Request, response: R
       select: { extraSeats: true, seatGrants: true },
     });
     if (!ownTeam) {
-      throw new HttpError(400, "Ek koltuk satın almak için önce Business planına sahip olmalısınız.");
+      throw new HttpError(400, "Ek koltuk satın almak için önce İşletme planına sahip olmalısınız.");
     }
     // 1 aylık ya da paket bitimine kadar; ücret süreye göre hesaplanır (lib/seat-pricing.ts).
     const periodQuote = await getSeatQuote(userId);
@@ -155,7 +155,7 @@ export async function initializePaymentsController(request: Request, response: R
     if (!seatQuote) {
       throw new HttpError(
         400,
-        "Ek koltuk için geçerli bir Business döneminiz olmalı. Paketiniz bittiyse yenilerken koltuk sayısını seçebilirsiniz; özel (süresiz) paketler için bizimle iletişime geçin.",
+        "Ek koltuk için geçerli bir İşletme döneminiz olmalı. Paketiniz bittiyse yenilerken koltuk sayısını seçebilirsiniz; özel (süresiz) paketler için bizimle iletişime geçin.",
       );
     }
     if (totalExtraSeats(ownTeam) + extraSeats > BUSINESS_TEAM.maxExtraSeats) {

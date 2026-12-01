@@ -1,3 +1,5 @@
+import { demoAllowedFeatures } from "../demo/demo.view.js";
+import { loadDemoContext } from "../demo/demo.state.js";
 import type { Plan, User } from "@prisma/client";
 import { HttpError } from "../../lib/http-error.js";
 import { prisma } from "../../lib/prisma.js";
@@ -231,6 +233,10 @@ export async function getSubscriptionSummary(userId: string) {
         )
       : null;
 
+  // Demo hesabında araç listesini paket değil demo ayarı belirler.
+  const demo = await loadDemoContext(userId);
+  const demoFeatures = demo ? await demoAllowedFeatures(demo) : null;
+
   const freeBefore = TOOLSCfg.postLimitThrottle.freeOpsBeforeThrottle;
   const conversionTrackingFree =
     user.plan === "FREE"
@@ -284,7 +290,7 @@ export async function getSubscriptionSummary(userId: string) {
       priorityProcessing: true,
       serverThrottleApplies: false,
     },
-    allowedFeatures: plan.allowedFeatures,
+    allowedFeatures: demoFeatures ?? plan.allowedFeatures,
   };
 }
 

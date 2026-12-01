@@ -111,16 +111,20 @@ type ConsentRow = {
   createdAt: Date;
 };
 
-/** Arama terimi: e-posta ya da kullanıcı kimliği içinde geçen metin. */
-function whereFor(q: string) {
+/** Demo hesabı açılmış adresler (silinen demolarda da adres kalır). */
+async function demoEmailSet(emails?: string[]): Promise<Set<string>> {
+  const rows = await prisma.demoAccount.findMany({
+    where: emails ? { emailSnapshot: { in: emails } } : {},
+    select: { emailSnapshot: true },
+  });
+  return new Set(rows.map((r) => r.emailSnapshot.toLowerCase()));
+}
+
+/** Arama terimi: e-posta ya da kullanıcı kimliği içinde geçen metin. `demoOnly`: yalnız demo hesapları. */
+async function whereFor(q: string, demoOnly: boolean) {
   const term = q.trim();
-  if (!term) return {};
-  return {
-    OR: [
-      { email: { contains: term } },
-      { userId: { contains: term } },
-    ],
-  };
+  const search = term ? { OR: [{ email: { contains: term } }, { userId: { contains: term } }] } : {};
+  return demoOnly ? { AND: [search, { email: { in: [...(await demoEmailSet())] } }] } : search;
 }
 
 emailComplianceAdminRouter.get(
@@ -131,7 +135,7 @@ emailComplianceAdminRouter.get(
     const rawOffset = Number(request.query.offset);
     const limit = Math.min(Math.max(Number.isFinite(rawLimit) ? rawLimit : 50, 1), MAX_PAGE);
     const offset = Math.max(Number.isFinite(rawOffset) ? rawOffset : 0, 0);
-    const where = whereFor(q);
+    const where = await whereFor(q, request.query.demo === "1");
 
     const [rows, total, grantedCount] = await Promise.all([
       prisma.marketingConsentLog.findMany({
@@ -144,8 +148,9 @@ emailComplianceAdminRouter.get(
       prisma.marketingConsentLog.count({ where: { ...where, granted: true } }),
     ]);
 
+    const demo = await demoEmailSet(rows.map((r) => r.email));
     response.json({
-      rows,
+      rows: rows.map((r) => ({ ...r, isDemo: demo.has(r.email.toLowerCase()) })),
       total,
       offset,
       limit,
@@ -166,9 +171,10 @@ emailComplianceAdminRouter.get(
   asyncHandler(async (request, response) => {
     const q = String(request.query.q ?? "");
     const rows: ConsentRow[] = await prisma.marketingConsentLog.findMany({
-      where: whereFor(q),
+      where: await whereFor(q, request.query.demo === "1"),
       orderBy: { createdAt: "desc" },
     });
+    const demo = await demoEmailSet(rows.map((r) => r.email));
 
     const header = [
       "Kayıt No",
@@ -180,9 +186,10 @@ emailComplianceAdminRouter.get(
       "IP Adresi",
       "Tarayıcı Bilgisi",
       "Tarih ve Saat",
+      "Demo Hesabı",
     ];
 
-    const csv = [header, ...rows.map(toCsvRow)]
+    const csv = [header, ...rows.map((r) => [...toCsvRow(r), demo.has(r.email.toLowerCase()) ? "Evet" : "Hayır"])]
       .map((cols) => cols.map(csvCell).join(";"))
       .join("\r\n");
 
@@ -212,6 +219,7 @@ emailComplianceAdminRouter.get(
   "/iys/pending",
   asyncHandler(async (_request, response) => {
     const p = await readPendingBatch();
+    const demo = await demoEmailSet(p.batch.map((r) => r.email));
     response.json({
       pendingTotal: p.pendingTotal,
       urgency: iysUrgency(p.oldestAt),
@@ -223,6 +231,7 @@ emailComplianceAdminRouter.get(
         email: r.email,
         granted: r.granted,
         at: r.at.toISOString(),
+        isDemo: demo.has(r.email),
       })),
     });
   }),
@@ -273,6 +282,7 @@ const SOURCE_LABEL: Record<string, string> = {
   settings: "Hesap ayarları",
   unsubscribe_link: "E-postadaki çıkış bağlantısı",
   admin: "Yönetici işlemi",
+  demo_first_login: "Demo ilk giriş onayı",
 };
 
 function toCsvRow(r: ConsentRow): string[] {

@@ -1,0 +1,104 @@
+import type { DemoAccount, Plan, Prisma } from "@prisma/client";
+import { prisma } from "../../lib/prisma.js";
+import { releaseFinishedDemo } from "./demo.release.js";
+import { demoStatus, loadDemoContext } from "./demo.state.js";
+
+const HOUR_MS = 3_600_000;
+
+/**
+ * Girişte: son giriş zamanı yazılır; süre "ilk girişte başlar" seçildiyse burada başlar.
+ * İki cihazdan aynı anda giriş süreyi iki kez başlatmaz (koşullu güncelleme).
+ */
+export async function recordDemoLogin(userId: string, now: Date = new Date()): Promise<void> {
+  const ctx = await loadDemoContext(userId);
+  if (!ctx) {
+    // Demo olmayan kullanıcının girişinde yazma yapılmaz.
+    const released = await prisma.demoAccount.findUnique({ where: { userId } });
+    if (released?.releasedAt && !released.convertedAt) {
+      await prisma.demoAccount.update({ where: { id: released.id }, data: { lastLoginAt: now } });
+    }
+    return;
+  }
+  const { account } = ctx;
+  if (ctx.status === "AWAITING_LOGIN" && account.startMode === "FIRST_LOGIN") {
+    await prisma.demoAccount.updateMany({
+      where: { id: account.id, startsAt: null },
+      data: { startsAt: now, endsAt: new Date(now.getTime() + (account.durationHours ?? 24) * HOUR_MS) },
+    });
+  }
+  await prisma.demoAccount.update({
+    where: { id: account.id },
+    data: { lastLoginAt: now, ...(account.firstLoginAt ? {} : { firstLoginAt: now }) },
+  });
+}
+
+/** Demo kullanıcısının oturum sınırı; demo değilse null (genel sınır geçerli). */
+export async function demoSessionLimit(userId: string): Promise<number | null> {
+  const ctx = await loadDemoContext(userId);
+  return ctx ? ctx.config.security.maxSessions : null;
+}
+
+/**
+ * PAKET SATIN ALINDI → demo biter. Ödeme kaydıyla AYNI transaction içinde çağrılır: yalnız
+ * başarılı ödemede çalışır. Paketin kendisini ve dönemini ödeme akışı yazar; burada demonun
+ * kilit, sayaç ve özel limitleri kaldırılır.
+ */
+export async function convertDemoOnPurchase(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  plan: Plan,
+): Promise<boolean> {
+  const done = await tx.demoAccount.updateMany({
+    where: { userId, convertedAt: null },
+    data: { convertedAt: new Date(), convertedPlan: plan, endedAt: null, suspendedAt: null, mustChangePassword: false },
+  });
+  if (done.count === 0) return false;
+  const user = await tx.user.findUnique({ where: { id: userId }, select: { organizationId: true } });
+  if (user?.organizationId) {
+    await tx.organization.update({
+      where: { id: user.organizationId },
+      data: {
+        // Demo döneminde bitmiş/FREE'ye düşmüş kayıt kalmasın: satın alma dönemi sıfırdan başlar.
+        subscriptionExpiry: null,
+        customDailyLimit: null,
+        bonusDailyOperations: 0,
+        currentDayOperations: 0,
+        currentMonthOperations: 0,
+      },
+    });
+  }
+  return true;
+}
+
+/** Süresi dolan ya da bitirilen demoları ücretsiz hesaba çevirir (giriş yapmayanlar için de). */
+export async function releaseFinishedDemos(now: Date = new Date()): Promise<number> {
+  const rows = await prisma.demoAccount.findMany({
+    where: {
+      convertedAt: null,
+      releasedAt: null,
+      purgedAt: null,
+      userId: { not: null },
+      OR: [{ endedAt: { not: null } }, { endsAt: { lte: now } }, { startsAt: null, firstLoginDeadline: { lte: now } }],
+    },
+  });
+  let n = 0;
+  for (const row of rows) if (await releaseFinishedDemo(row, now)) n++;
+  return n;
+}
+
+/** Demonun fiilen bittiği an; henüz bitmediyse null. */
+export function demoFinishedAt(
+  a: Pick<DemoAccount, "convertedAt" | "endedAt" | "suspendedAt" | "startsAt" | "endsAt" | "firstLoginDeadline">,
+  now: Date = new Date(),
+): Date | null {
+  const status = demoStatus(a, now);
+  if (status === "ENDED") return a.endedAt;
+  if (status === "EXPIRED") return a.startsAt ? a.endsAt : a.firstLoginDeadline;
+  return null;
+}
+
+/** Silinen demo hesaplarının ayrı arşivi, yasal süresi dolunca temizlenir. */
+export async function purgeExpiredDemoArchives(now: Date = new Date()): Promise<number> {
+  const done = await prisma.demoRecordArchive.deleteMany({ where: { retainUntil: { lte: now } } });
+  return done.count;
+}

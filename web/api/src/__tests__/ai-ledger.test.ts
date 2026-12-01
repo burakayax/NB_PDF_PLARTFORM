@@ -18,7 +18,9 @@ const m = vi.hoisted(() => ({
   units: vi.fn(() => 1),
 }));
 
-vi.mock("../lib/prisma.js", () => ({ prisma: { aiRequestLog: { create: m.logCreate, update: m.logUpdate } } }));
+vi.mock("../lib/prisma.js", () => ({
+  prisma: { aiRequestLog: { create: m.logCreate, update: m.logUpdate }, demoAccount: { findUnique: async () => null } },
+}));
 vi.mock("../modules/ai/ai.quota.js", () => ({
   getAiQuota: vi.fn(async () => ({ used: 1 })),
   reserveAiQuota: m.reserve,
@@ -44,7 +46,11 @@ vi.mock("../modules/ai/ai.service.js", () => ({
   docCreditUnits: m.units,
 }));
 vi.mock("../modules/ai/contract-review.controller.js", () => ({ isContractReviewOpen: vi.fn() }));
-vi.mock("../modules/ai/ai-tool-switch.js", () => ({ closedAiTools: vi.fn(), closedAiToolNotes: vi.fn() }));
+vi.mock("../modules/ai/ai-tool-switch.js", async (original) => ({
+  ...(await original<typeof import("../modules/ai/ai-tool-switch.js")>()),
+  closedAiTools: vi.fn(),
+  closedAiToolNotes: vi.fn(),
+}));
 
 import { chatController, summarizeController } from "../modules/ai/ai.controller.js";
 import { recordClaudeUsage } from "../modules/ai/ai-usage.js";

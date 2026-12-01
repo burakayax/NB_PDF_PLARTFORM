@@ -262,6 +262,7 @@ model User {
   paymentCheckouts PaymentCheckout[]
   adminAuditLogs   AdminAuditLog[] @relation("AdminAuditActor")
   invoices         Invoice[]
+  demoAccount  DemoAccount?
   ownedTeam    Team?         @relation("TeamOwner")
   teamMembership TeamMember? @relation("TeamMemberUser")
 
@@ -607,6 +608,7 @@ model DownloadLog {
   isArchived Boolean           @default(false) @map("is_archived")
   archivedAt DateTime?         @map("archived_at")
   createdAt  DateTime          @default(now()) @map("created_at")
+  isDemo Boolean @default(false) @map("is_demo")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -1210,6 +1212,7 @@ model ContractReviewLog {
   reportSignature String?   @map("report_signature")
   finishedAt      DateTime? @map("finished_at")
   createdAt       DateTime  @default(now()) @map("created_at")
+  isDemo Boolean @default(false) @map("is_demo")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -1231,6 +1234,7 @@ model OutputRecord {
   planAtTime   String?  @map("plan_at_time")
   producedAt   DateTime? @map("produced_at")
   createdAt    DateTime @default(now()) @map("created_at")
+  isDemo Boolean @default(false) @map("is_demo")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -1258,6 +1262,7 @@ model AiRequestLog {
   outputTokens Int?      @map("output_tokens")
   createdAt    DateTime  @default(now()) @map("created_at")
   finishedAt   DateTime? @map("finished_at")
+  isDemo Boolean @default(false) @map("is_demo")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -1277,6 +1282,7 @@ model FinancialRecordArchive {
   payload        Json     @map("payload")
   retainUntil    DateTime @map("retain_until")
   createdAt      DateTime @default(now()) @map("created_at")
+  isDemo Boolean @default(false) @map("is_demo")
 
   @@index([emailSnapshot])
   @@index([retainUntil])
@@ -1294,6 +1300,7 @@ model LegalAcceptanceLog {
   ip        String?  @map("ip")
   userAgent String?  @map("user_agent")
   createdAt DateTime @default(now()) @map("created_at")
+  isDemo Boolean @default(false) @map("is_demo")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -1356,4 +1363,79 @@ model CancellationFeedback {
   @@index([createdAt])
   @@index([userId])
   @@map("cancellation_feedback")
+}
+
+// ─── Demo Hesapları ──────────────────────────────────────────────────────────
+// Demo, normal bir hesabın üstüne eklenen KURAL KATMANIDIR. Satır, hesap silinse de durur
+// (userId boşalır): "bu e-posta demo kullandı" bilgisinin kaydıdır.
+model DemoAccount {
+  id                 String    @id @default(cuid())
+  userId             String?   @unique @map("user_id")
+  emailSnapshot      String    @map("email_snapshot")
+  nameSnapshot       String?   @map("name_snapshot")
+  company            String?   @map("company")
+  note               String?   @map("note")
+  plan               Plan      @map("plan")
+  config             Json      @map("config")
+  startMode          String    @map("start_mode") // NOW | FIRST_LOGIN | SCHEDULED
+  durationHours      Int?      @map("duration_hours")
+  startsAt           DateTime? @map("starts_at")
+  endsAt             DateTime? @map("ends_at")
+  firstLoginDeadline DateTime? @map("first_login_deadline")
+  firstLoginAt       DateTime? @map("first_login_at")
+  lastLoginAt        DateTime? @map("last_login_at")
+  suspendedAt        DateTime? @map("suspended_at")
+  endedAt            DateTime? @map("ended_at")
+  convertedAt        DateTime? @map("converted_at")
+  convertedPlan      Plan?     @map("converted_plan")
+  purgedAt           DateTime? @map("purged_at")
+  releasedAt         DateTime? @map("released_at") // süre bitti → hesap ücretsiz hesaba döndü
+  noticeSeenAt       DateTime? @map("notice_seen_at") // "demo bitti" bilgisi okundu
+  consentAcceptedAt  DateTime? @map("consent_accepted_at") // ilk giriş onay ekranı
+  cookieChoice       String?   @map("cookie_choice")
+  reminderSentFor    DateTime? @map("reminder_sent_for") // hatırlatmanın gönderildiği bitiş anı
+  reminderSentAt     DateTime? @map("reminder_sent_at")
+  trialGrantedAt     DateTime? @map("trial_granted_at") // ücretsize dönüşte hediye yapay zekâ hakkı (bir kez)
+  mustChangePassword Boolean   @default(false) @map("must_change_password")
+  emailStatus        String    @default("NOT_SENT") @map("email_status") // NOT_SENT | SENT | FAILED
+  emailSentAt        DateTime? @map("email_sent_at")
+  emailError         String?   @map("email_error")
+  createdByEmail     String    @map("created_by_email")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  user     User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  counters DemoCounter[]
+
+  @@index([createdAt])
+  @@index([endsAt])
+  @@map("demo_accounts")
+}
+
+// Demo kullanım sayaçları. key: ops | ai | deep | tool:<id> | ai:<id> | blocked:<id>
+model DemoCounter {
+  demoAccountId String @map("demo_account_id")
+  key           String @map("key")
+  count         Int    @default(0) @map("count")
+
+  demoAccount DemoAccount @relation(fields: [demoAccountId], references: [id], onDelete: Cascade)
+
+  @@id([demoAccountId, key])
+  @@map("demo_counters")
+}
+
+// Demo hesabı silinirken yasal saklama kayıtlarının AYRI kopyası. Hepsi "demoda kullanıldı" işaretlidir.
+model DemoRecordArchive {
+  id             String   @id @default(cuid())
+  demoAccountId  String   @map("demo_account_id")
+  originalUserId String   @map("original_user_id")
+  emailSnapshot  String   @map("email_snapshot")
+  isDemo         Boolean  @default(true) @map("is_demo")
+  payload        Json     @map("payload")
+  retainUntil    DateTime @map("retain_until")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@index([emailSnapshot])
+  @@index([retainUntil])
+  @@map("demo_record_archives")
 }

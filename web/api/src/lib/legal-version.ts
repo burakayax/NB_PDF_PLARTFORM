@@ -5,7 +5,7 @@
  */
 export const TERMS_VERSION = "2026-11-09";
 
-export type LegalAcceptanceVia = "email" | "google";
+export type LegalAcceptanceVia = "email" | "google" | "demo_first_login";
 
 /** Kayıtta kullanıcıdan alınan ZORUNLU onaylar (Hizmet Şartları+Gizlilik, aydınlatma okundu). Aydınlatma bir bilgilendirmedir (rıza değil). Yaş sınırı YOKTUR. */
 export function legalAcceptanceRows(via: LegalAcceptanceVia, ctx?: { ip?: string | null; userAgent?: string | null }) {

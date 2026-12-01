@@ -13,7 +13,7 @@ type ContactEmailTemplateInput = {
  * HTML sürümü aynı içeriği güvenli kaçışla sunar.
  */
 export function createContactEmailTemplate({ name, email, message, priorityPlan }: ContactEmailTemplateInput) {
-  const planLabel = priorityPlan === "BUSINESS" ? "Business" : "Pro";
+  const planLabel = priorityPlan === "BUSINESS" ? "İşletme" : "Pro";
   const subject = priorityPlan
     ? `[ÖNCELİKLİ · ${planLabel}] Yeni İletişim Mesajı - ${name}`
     : `Yeni İletişim Mesajı - ${name}`;

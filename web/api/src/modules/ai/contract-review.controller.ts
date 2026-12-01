@@ -1,3 +1,6 @@
+import { assertDemoAiAllowed } from "../demo/demo.guard.js";
+import { isDemoUser, loadDemoContext } from "../demo/demo.state.js";
+import { demoAiToolDecision } from "../demo/demo.ai-access.js";
 import { randomUUID } from "node:crypto";
 import type { Request, Response } from "express";
 import { HttpError } from "../../lib/http-error.js";
@@ -206,14 +209,22 @@ export async function recoverContractReviewJobs(): Promise<number> {
 export async function isContractReviewOpen(role: string | undefined): Promise<boolean> {
   return isAiToolOpen("sozlesme-denetci", role);
 }
-async function assertContractReviewOpen(role: string | undefined): Promise<void> {
-  if (!(await isContractReviewOpen(role))) throw new HttpError(503, await aiToolClosedMessage("sozlesme-denetci"));
+async function assertContractReviewOpen(u: { id: string; role?: string }): Promise<void> {
+  const decision = await demoAiToolDecision(u.id, u.role, "sozlesme-denetci");
+  if (decision) {
+    if (!decision.open) throw new HttpError(403, "Bu yapay zekâ aracı demo hesabınızda kapalı.");
+    return;
+  }
+  if (!(await isContractReviewOpen(u.role))) throw new HttpError(503, await aiToolClosedMessage("sozlesme-denetci"));
 }
 
 export async function prescanContractController(req: Request, res: Response): Promise<void> {
   const u = req.authUser;
   if (!u) throw new HttpError(401, "Oturum gerekli.");
-  await assertContractReviewOpen(u.role);
+  await assertContractReviewOpen(u);
+  // Demo: ön tarama da maliyet doğurur; iki denetim türünden en az biri açık olmalı.
+  const demo = u.role === "ADMIN" ? null : await loadDemoContext(u.id);
+  if (demo) await assertDemoAiAllowed(demo, demo.config.ai.contractDeep ? "contract-review" : "contract-quick");
   const text = typeof req.body?.text === "string" ? req.body.text : "";
   checkText(text);
   if (prescanBusy.has(u.id)) throw new HttpError(409, "Önceki belge hâlâ taranıyor. Lütfen bekleyin.");
@@ -255,7 +266,7 @@ export async function prescanContractController(req: Request, res: Response): Pr
 export async function startContractReviewController(req: Request, res: Response): Promise<void> {
   const u = req.authUser;
   if (!u) throw new HttpError(401, "Oturum gerekli.");
-  await assertContractReviewOpen(u.role);
+  await assertContractReviewOpen(u);
 
   const text = typeof req.body?.text === "string" ? req.body.text : "";
   checkText(text);
@@ -329,7 +340,9 @@ export async function startContractReviewController(req: Request, res: Response)
     res.status(429).json({
       error: "quota_exceeded",
       message:
-        mode === "quick" && quota.hold
+        quota.demo
+          ? "Demo hesabınızdaki hak bu denetim için yetmiyor. Paket ya da kredi satın alabilir, ya da bizimle iletişime geçebilirsiniz."
+          : mode === "quick" && quota.hold
           ? aiHoldMessage(quota.hold, units)
           : mode === "quick"
           ? `Hızlı tarama ${units} hak harcar (önce aylık hakkınızdan, bitince krediden). Aylık hakkınız ve krediniz yetmiyor; ek kredi paketi alabilirsiniz.`
@@ -474,6 +487,7 @@ export async function contractReviewDownloadController(req: Request, res: Respon
   await prisma.downloadLog.create({
     data: {
       userId: u.id,
+      isDemo: await isDemoUser(u.id),
       resultId: `${id}:${kind}:${sha}`,
       toolId: "sozlesme-denetci",
       clientIp: clientIpFromRequest(req),

@@ -198,6 +198,8 @@ type DashboardSidebarProps = {
   onTeamClick?: () => void;
   /** AI aracı aç (Özetle / Sohbet / Veri Çıkar / Çeviri / Toplu İşlem). */
   onOpenAi?: (mode: AiToolMode) => void;
+  /** Demo hesabında "gizle" denen yapay zekâ araçları. */
+  hiddenAiModes?: string[];
   /** PDF Düzenle aracını aç (cihazda editör). */
   onOpenEditor?: () => void;
   /** PDF İmzala aracını aç (cihazda imza). */
@@ -268,6 +270,7 @@ export function DashboardSidebar({
   isManagerMember,
   onTeamClick,
   onOpenAi,
+  hiddenAiModes,
   onOpenEditor,
   onOpenSign,
   onOpenAnnotate,
@@ -320,7 +323,8 @@ export function DashboardSidebar({
   const signFavorited = !!onOpenSign && isFavorite(SIGN_FAV_ID);
   const annotateFavorited = !!onOpenAnnotate && isFavorite(ANNOTATE_FAV_ID);
   const scanFavorited = !!onOpenScan && isFavorite(SCAN_FAV_ID);
-  const favAiTools = onOpenAi ? AI_TOOLS.filter((t) => isFavorite(aiFavId(t.mode))) : [];
+  const visibleAiTools = AI_TOOLS.filter((t) => !hiddenAiModes?.includes(t.mode));
+  const favAiTools = onOpenAi ? visibleAiTools.filter((t) => isFavorite(aiFavId(t.mode))) : [];
   const customHandlers: Record<CustomToolKey, (() => void) | undefined> = {
     snip: onOpenSnip,
     "compress-image": onOpenCompressImage,
@@ -447,7 +451,7 @@ export function DashboardSidebar({
       });
     }
     if (onOpenAi) {
-      for (const t of AI_TOOLS) {
+      for (const t of visibleAiTools) {
         const rank = rankOf([t.tr, t.en], false);
         if (rank === null) continue;
         hits.push({
@@ -818,7 +822,7 @@ export function DashboardSidebar({
           )
         ) : null}
         {/* ── Ayrı AI kategorisi (Özetle + Sohbet) — kendi modal'ını açar ── */}
-        {onOpenAi && !searching ? (
+        {onOpenAi && !searching && visibleAiTools.length > 0 ? (
           <section>
             <button
               type="button"
@@ -844,7 +848,7 @@ export function DashboardSidebar({
             </button>
             {openCats.has("ai") ? (
               <div className="flex flex-col gap-1">
-                {AI_TOOLS.map((t) => renderAiRow(t, "ai-"))}
+                {visibleAiTools.map((t) => renderAiRow(t, "ai-"))}
               </div>
             ) : null}
           </section>
@@ -997,6 +1001,7 @@ export function DashboardSidebarMobileLauncher({
   enabledToolIds,
   resolveToolLabel,
   onOpenAi,
+  hiddenAiModes,
   onOpenEditor,
   onOpenSign,
   onOpenAnnotate,
@@ -1095,7 +1100,8 @@ export function DashboardSidebarMobileLauncher({
   const signFavorited = !!onOpenSign && isFavorite(SIGN_FAV_ID);
   const annotateFavorited = !!onOpenAnnotate && isFavorite(ANNOTATE_FAV_ID);
   const scanFavorited = !!onOpenScan && isFavorite(SCAN_FAV_ID);
-  const favAiTools = onOpenAi ? AI_TOOLS.filter((t) => isFavorite(aiFavId(t.mode))) : [];
+  const visibleAiTools = AI_TOOLS.filter((t) => !hiddenAiModes?.includes(t.mode));
+  const favAiTools = onOpenAi ? visibleAiTools.filter((t) => isFavorite(aiFavId(t.mode))) : [];
   const customHandlers: Record<CustomToolKey, (() => void) | undefined> = {
     snip: onOpenSnip,
     "compress-image": onOpenCompressImage,
@@ -1325,7 +1331,7 @@ export function DashboardSidebarMobileLauncher({
               {hasResults ? (
                 <div className="flex flex-col gap-5">
                   {/* AI kategorisi (arama boşken) */}
-                  {onOpenAi && !query.trim() ? (
+                  {onOpenAi && !query.trim() && visibleAiTools.length > 0 ? (
                     <section>
                       <div className="mb-2.5 flex items-center gap-2 px-0.5">
                         <span
@@ -1338,7 +1344,7 @@ export function DashboardSidebarMobileLauncher({
                         <span className="ml-1 h-px flex-1 bg-gradient-to-r from-white/[0.08] to-transparent" />
                       </div>
                       <div className="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] sm:gap-3">
-                        {AI_TOOLS.map((t) => (
+                        {visibleAiTools.map((t) => (
                           <button
                             key={t.mode}
                             type="button"

@@ -7,7 +7,7 @@ const PLAN_LABELS: Record<string, string> = {
   STARTER: "Starter",
   PLUS: "Plus",
   PRO: "Pro",
-  BUSINESS: "Business",
+  BUSINESS: "İşletme",
 };
 
 export function planInvoiceLabel(plan: string | null | undefined): string {

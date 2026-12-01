@@ -523,7 +523,7 @@ export function UserProfilePanel({ user, language, updateProfile, showToast, onO
           ) : aiQuota ? (
             <>
               <div className="mt-4 flex items-baseline justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-sm text-slate-400">{lang === "tr" ? "Aylık hak (bu ay kalan)" : "Monthly allowance (left this month)"}<AiCreditHelp language={language} quota={aiQuota} topic="monthly" /></span>
+                <span className="inline-flex items-center gap-1.5 text-sm text-slate-400">{aiQuota.demo ? (lang === "tr" ? "Demo yapay zekâ hakkı (kalan)" : "Demo AI allowance (left)") : (<>{lang === "tr" ? "Aylık hak (bu ay kalan)" : "Monthly allowance (left this month)"}<AiCreditHelp language={language} quota={aiQuota} topic="monthly" /></>)}</span>
                 <span className={`text-lg font-bold ${aiMonthly <= 0 ? "text-red-400" : "text-nb-text"}`}>
                   {aiMonthly}
                   <span className="text-sm font-medium text-slate-400">/{aiLimit}</span>
@@ -537,9 +537,9 @@ export function UserProfilePanel({ user, language, updateProfile, showToast, onO
               </div>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
                 <span>{lang === "tr" ? `Kullanılan: ${aiLimit - aiMonthly}/${aiLimit}` : `Used: ${aiLimit - aiMonthly}/${aiLimit}`}</span>
-                {aiQuota.resetAt && <span>{lang === "tr" ? "AI hakkı sıfırlanır" : "AI allowance resets"}:{formatDate(aiQuota.resetAt, language)}</span>}
+                {aiQuota.resetAt && !aiQuota.demo && <span>{lang === "tr" ? "AI hakkı sıfırlanır" : "AI allowance resets"}:{formatDate(aiQuota.resetAt, language)}</span>}
               </div>
-              <div className="mt-4 flex items-baseline justify-between gap-2 border-t border-white/[0.06] pt-3">
+              <div className={`mt-4 items-baseline justify-between gap-2 border-t border-white/[0.06] pt-3 ${aiQuota.demo ? "hidden" : "flex"}`}>
                 <span className="inline-flex items-center gap-1.5 text-sm text-slate-400">{lang === "tr" ? "Kredi (satın alınan, süresi dolmaz)" : "Credits (purchased, never expire)"}<AiCreditHelp language={language} quota={aiQuota} topic="credit" onTopUp={() => setTopUpOpen(true)} /></span>
                 <span className={`text-lg font-bold ${aiCredit > 0 ? "text-emerald-300" : "text-slate-400"}`}>{aiCredit}</span>
               </div>
@@ -548,7 +548,7 @@ export function UserProfilePanel({ user, language, updateProfile, showToast, onO
             <p className="mt-4 text-sm text-slate-400">{lang === "tr" ? "AI kullanım bilgisi yükleniyor…" : "Loading AI usage…"}</p>
           )}
 
-          {!aiUnlimited && (
+          {!aiUnlimited && !aiQuota?.demo && (
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button
                 type="button"

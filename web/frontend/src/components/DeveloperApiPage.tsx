@@ -41,7 +41,7 @@ export function DeveloperApiPage({ language, isAuthenticated, onLogin, onRegiste
 
   const steps = tr
     ? [
-        { t: "Pro/Business planına geç", d: "API anahtarı yalnızca Pro ve Business planlarında oluşturulur; anahtarı panelden (nb_live_…) üret." },
+        { t: "Pro/İşletme planına geç", d: "API anahtarı yalnızca Pro ve İşletme planlarında oluşturulur; anahtarı panelden (nb_live_…) üret." },
         { t: "Uçları çağır", d: "/v1/extract, /v1/summarize, /v1/translate — anahtarınla, JSON gövdeyle." },
         { t: "JSON al & entegre et", d: "Yapılandırılmış yanıtı kendi sistemine işle. Kredi metin uzunluğuna göre düşer: her 60 bin karakter 1 kredi, çeviride her 20 bin karakter 1 kredi." },
       ]
@@ -53,8 +53,8 @@ export function DeveloperApiPage({ language, isAuthenticated, onLogin, onRegiste
 
   const faq = tr
     ? [
-        { q: "API'yi nasıl kullanmaya başlarım?", a: "API erişimi yalnızca Pro ve Business planlarındadır. Planınız varsa hesap menüsünden «API Erişimi» ile bir anahtar üretin ve /v1 uçlarını çağırın. Yapay zekâ uçları şu an «çok yakında» durumundadır." },
-        { q: "Faturalandırma nasıl işliyor?", a: "Kullanım kredi bazlıdır. Anahtar oluşturmak Pro veya Business planı gerektirir; her başarılı API çağrısında 1 AI kredisi harcanır. Krediler kredi paketi (top-up) ya da Pro/Business aboneliğiyle gelir; kredi bitince uçlar 402 (insufficient_credits) döner. Fatura otomatik kesilir." },
+        { q: "API'yi nasıl kullanmaya başlarım?", a: "API erişimi yalnızca Pro ve İşletme planlarındadır. Planınız varsa hesap menüsünden «API Erişimi» ile bir anahtar üretin ve /v1 uçlarını çağırın. Yapay zekâ uçları şu an «çok yakında» durumundadır." },
+        { q: "Faturalandırma nasıl işliyor?", a: "Kullanım kredi bazlıdır. Anahtar oluşturmak Pro veya İşletme planı gerektirir; her başarılı API çağrısında 1 AI kredisi harcanır. Krediler kredi paketi (top-up) ya da Pro/İşletme aboneliğiyle gelir; kredi bitince uçlar 402 (insufficient_credits) döner. Fatura otomatik kesilir." },
         { q: "Hangi işlemler var?", a: "Şu an /v1/extract (veri çıkarma), /v1/summarize (özet), /v1/translate (çeviri) ve /v1/me (anahtar/kota kontrolü)." },
       ]
     : [
@@ -99,7 +99,7 @@ export function DeveloperApiPage({ language, isAuthenticated, onLogin, onRegiste
           {/* Fiyat şeffaflığı — anahtar ücretsiz, kullanım kredi bazlı */}
           <p className="mx-auto mt-4 max-w-xl text-[12.5px] leading-relaxed text-slate-400">
             {tr
-              ? "API anahtarı yalnızca Pro ve Business planlarında oluşturulur. Her başarılı API çağrısı 1 AI kredisi harcar. Yapay zekâ uçları şu an çok yakında durumundadır; açıldığında kredi paketi (top-up) ya da Pro/Business aboneliğiyle kullanılır."
+              ? "API anahtarı yalnızca Pro ve İşletme planlarında oluşturulur. Her başarılı API çağrısı 1 AI kredisi harcar. Yapay zekâ uçları şu an çok yakında durumundadır; açıldığında kredi paketi (top-up) ya da Pro/İşletme aboneliğiyle kullanılır."
               : "API keys are only available on the Pro and Business plans. Each successful API call spends 1 AI credit. The AI endpoints are currently coming soon; once open, credits come from a top-up pack or a Pro/Business plan."}
           </p>
         </div>
@@ -160,7 +160,7 @@ export function DeveloperApiPage({ language, isAuthenticated, onLogin, onRegiste
         {/* Son CTA */}
         <div className="mt-14 rounded-3xl border border-cyan-400/25 bg-gradient-to-b from-cyan-500/[0.1] to-transparent p-8 text-center">
           <p className="text-lg font-black text-white">{tr ? "Bugün entegre etmeye başla" : "Start integrating today"}</p>
-          <p className="mx-auto mt-1 max-w-md text-[14px] text-slate-300">{tr ? "Pro veya Business planıyla anahtarını üret ve ilk isteğini dakikalar içinde gönder." : "With a Pro or Business plan, generate your key and send your first request in minutes."}</p>
+          <p className="mx-auto mt-1 max-w-md text-[14px] text-slate-300">{tr ? "Pro veya İşletme planıyla anahtarını üret ve ilk isteğini dakikalar içinde gönder." : "With a Pro or Business plan, generate your key and send your first request in minutes."}</p>
           <button type="button" onClick={primaryAction} className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 px-6 py-3 text-sm font-bold text-white transition hover:brightness-110">{primaryLabel}<ArrowRight className="h-4 w-4" /></button>
         </div>
       </main>
