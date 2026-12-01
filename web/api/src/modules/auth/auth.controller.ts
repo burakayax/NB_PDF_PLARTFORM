@@ -1,4 +1,6 @@
 import { demoEditorAccess } from "../demo/demo.view.js";
+import { demoStatus } from "../demo/demo.state.js";
+import type { DemoAccount } from "@prisma/client";
 import type { CookieOptions, NextFunction, Request, Response } from "express";
 import { DEVICE_COOKIE_NAME, deviceCtx, newDeviceId, parseDeviceId } from "./device-context.js";
 import { z } from "zod";
@@ -1123,6 +1125,40 @@ export async function verifyEmailController(
   }
 }
 
+const DEMO_EXPORT_NOTE_EN =
+  "This account was opened by the service operator as a TIME-LIMITED DEMO account. The plan shown for the demo period was granted for evaluation only; it is not a paid subscription and does not create any right to continued service or to the features of that plan after the demo ended.";
+const DEMO_EXPORT_NOTE_TR =
+  "Bu hesap, hizmeti sağlayan tarafından SÜRELİ BİR DEMO hesabı olarak açılmıştır. Demo süresince görünen paket yalnızca deneme amacıyla verilmiştir; ücretli bir abonelik değildir ve demo bittikten sonra hizmetin ya da o paketin özelliklerinin sürdürüleceği yönünde bir hak doğurmaz.";
+
+function demoEndTime(account: DemoAccount): number {
+  const ends = [account.endsAt, account.endedAt, account.convertedAt]
+    .filter((d): d is Date => d instanceof Date)
+    .map((d) => d.getTime());
+  return ends.length ? Math.min(...ends) : Date.now();
+}
+
+function buildDemoExport(account: DemoAccount) {
+  const status = demoStatus(account);
+  const state =
+    status === "CONVERTED"
+      ? "PURCHASED"
+      : account.releasedAt || status === "EXPIRED" || status === "ENDED"
+        ? "ENDED_NOW_FREE_ACCOUNT"
+        : status;
+  return {
+    status: state,
+    note: DEMO_EXPORT_NOTE_EN,
+    noteTr: DEMO_EXPORT_NOTE_TR,
+    grantedPlanForDemo: account.plan,
+    startedAt: account.startsAt,
+    endsAt: account.endsAt,
+    endedEarlyAt: account.endedAt,
+    becameFreeAccountAt: account.releasedAt,
+    purchasedAt: account.convertedAt,
+    purchasedPlan: account.convertedPlan,
+  };
+}
+
 /** GDPR Madde 20 — Kullanıcı verilerini JSON olarak dışa aktarır. */
 export async function exportMyDataController(request: Request, response: Response) {
   const userId = request.authUser?.id;
@@ -1130,7 +1166,7 @@ export async function exportMyDataController(request: Request, response: Respons
 
   const { prisma } = await import("../../lib/prisma.js");
 
-  const [user, operationLogs, downloadLogs] = await Promise.all([
+  const [user, operationLogs, downloadLogs, demoAccount] = await Promise.all([
     prisma.user.findUnique({
       where: { id: userId },
       select: {
@@ -1150,12 +1186,20 @@ export async function exportMyDataController(request: Request, response: Respons
     }),
     prisma.downloadLog.findMany({
       where: { userId },
-      select: { id: true, toolId: true, status: true, createdAt: true },
+      select: { id: true, toolId: true, status: true, createdAt: true, isDemo: true },
       orderBy: { createdAt: "desc" },
     }),
+    prisma.demoAccount.findUnique({ where: { userId } }),
   ]);
 
   if (!user) throw new HttpError(404, "User not found.");
+
+  // DEMO HESABI: dışa aktarma "bu hesap geçici demoydu" bilgisini açıkça taşır. Böylece belge,
+  // demo süresince verilen paketin ücretli abonelik ya da süre taahhüdü olduğunu ima etmez.
+  const demo = demoAccount ? buildDemoExport(demoAccount) : null;
+  const demoWindow = demoAccount?.startsAt
+    ? { from: demoAccount.startsAt.getTime(), to: demoEndTime(demoAccount) }
+    : null;
 
   // Dışa aktarma isteğini denetim günlüğüne yaz
   await prisma.adminAuditLog.create({
@@ -1170,9 +1214,14 @@ export async function exportMyDataController(request: Request, response: Respons
   const exportPayload = {
     exportedAt: new Date().toISOString(),
     gdprNote: "This export fulfils GDPR Article 20 (data portability). Sensitive fields (password hash, encryption keys) are excluded.",
+    accountType: demo ? "DEMO" : "STANDARD",
+    ...(demo ? { demoAccount: demo } : {}),
     profile: user,
-    operationHistory: operationLogs,
-    downloadHistory: downloadLogs,
+    operationHistory: operationLogs.map((log) => ({
+      ...log,
+      ...(demoWindow ? { duringDemo: log.createdAt.getTime() >= demoWindow.from && log.createdAt.getTime() <= demoWindow.to } : {}),
+    })),
+    downloadHistory: downloadLogs.map(({ isDemo, ...log }) => ({ ...log, ...(demo ? { duringDemo: isDemo } : {}) })),
   };
 
   const filename = `nbpdf-data-export-${userId.slice(0, 8)}-${Date.now()}.json`;
