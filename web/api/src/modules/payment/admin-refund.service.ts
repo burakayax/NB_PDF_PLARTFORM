@@ -1,4 +1,5 @@
 import { HttpError } from "../../lib/http-error.js";
+import { refundSeatsBoughtAfterPackage, type SeatRefundSummary } from "./package-refund-seats.service.js";
 import { processRefund, refundPaytrCheckoutIfApplicable, REFUND_WINDOW_DAYS } from "./payment.service.js";
 
 /**
@@ -10,7 +11,9 @@ export async function executeAdminRefund(
   conversationId: string,
   reason: string,
   forceOverrideWindow: boolean,
-): Promise<{ userId: string; planBefore: string; providerRefunded: boolean }> {
+  /** İadenin istendiği an; kurumsal alıcıda iade faturasının İSTENDİĞİ tarih. */
+  requestedAt?: Date,
+): Promise<{ userId: string; planBefore: string; providerRefunded: boolean; seatRefunds: SeatRefundSummary | null }> {
   let providerRefunded = false;
   const result = await processRefund(
     conversationId,
@@ -36,5 +39,13 @@ export async function executeAdminRefund(
     };
     throw new HttpError(statusMap[result.reason] ?? 400, reasonMsg[result.reason] ?? "Refund failed.");
   }
-  return { userId: result.userId, planBefore: result.planBefore, providerRefunded };
+  // Paket iadesi hesabı Ücretsiz plana düşürdüyse, sonradan alınan ek koltuklar da iade edilir.
+  const seatRefunds = result.downgraded
+    ? await refundSeatsBoughtAfterPackage(
+        conversationId,
+        async (seat) => (await refundPaytrCheckoutIfApplicable(seat)) ?? { ok: true, requiresManualReview: true },
+        { requestedAt, corporateWaitsForInvoice: true },
+      )
+    : null;
+  return { userId: result.userId, planBefore: result.planBefore, providerRefunded, seatRefunds };
 }

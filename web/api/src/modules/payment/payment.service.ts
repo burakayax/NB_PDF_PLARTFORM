@@ -1789,7 +1789,7 @@ export async function issueIyzicoRefund(
 export const REFUND_WINDOW_DAYS = 7;
 
 export type RefundResult =
-  | { ok: true; conversationId: string; userId: string; planBefore: string }
+  | { ok: true; conversationId: string; userId: string; planBefore: string; downgraded: boolean }
   | { ok: false; reason: "not_found" | "already_refunded" | "window_expired" | "not_completed" | "credits_used" }
   | { ok: false; reason: "provider_failed"; detail: string };
 
@@ -1810,7 +1810,8 @@ export async function processRefund(
    * allowUsedCredits — kredi paketinin bir kısmı kullanılmış olsa da iadeyi kaydet (yönetici zorlaması ya da
    * paranın zaten iade edildiğini bildiren sağlayıcı bildirimi); hesapta kalan kredi silinir.
    */
-  opts?: { ignoreWindow?: boolean; allowUsedCredits?: boolean },
+  /** withPackage — paket iadesine bağlı koltuk iadesi: müşterinin iade sayacına ayrıca yazılmaz. */
+  opts?: { ignoreWindow?: boolean; allowUsedCredits?: boolean; withPackage?: boolean },
 ): Promise<RefundResult> {
   const checkout = await prisma.paymentCheckout.findUnique({
     where: { conversationId },
@@ -1870,6 +1871,7 @@ export async function processRefund(
     }
   }
 
+  let downgraded = false;
   await prisma.$transaction(async (tx) => {
     // Checkout kaydını güncelle
     await tx.paymentCheckout.update({
@@ -1886,15 +1888,17 @@ export async function processRefund(
     });
 
     // CV Geçişi / kredi paketi / ek koltuk iadesi PLANI düşürmez; kurallar subscription-period.ts'te.
-    await applyRefundToAccount(tx, checkout);
-    await tx.user.update({
-      where: { id: checkout.userId },
-      data: {
-        ...(checkout.cvPassHours != null ? { cvPassUntil: new Date() } : {}),
-        totalRefunds: { increment: 1 },
-        lastRefundedAt: new Date(),
-      },
-    });
+    ({ downgraded } = await applyRefundToAccount(tx, checkout));
+    if (!opts?.withPackage) {
+      await tx.user.update({
+        where: { id: checkout.userId },
+        data: {
+          ...(checkout.cvPassHours != null ? { cvPassUntil: new Date() } : {}),
+          totalRefunds: { increment: 1 },
+          lastRefundedAt: new Date(),
+        },
+      });
+    }
   });
   // İade edilen ekip sahibinin üyeleri Business'tan çıkar; koltuk iadesinde fazlalık askıya alınır.
   await syncTeamSafely(checkout.userId);
@@ -1911,7 +1915,7 @@ export async function processRefund(
     logger.error("payment",`${REFUND_LOG} triggerCreditNote error`, err instanceof Error ? err.message : err);
   });
 
-  return { ok: true, conversationId, userId: checkout.userId, planBefore };
+  return { ok: true, conversationId, userId: checkout.userId, planBefore, downgraded };
 }
 
 /**

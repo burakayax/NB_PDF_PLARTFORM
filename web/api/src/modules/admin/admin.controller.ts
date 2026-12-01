@@ -1062,6 +1062,8 @@ export async function adminIssueRefundController(
     refundedAt: new Date().toISOString(),
     // true: para PayTR üzerinden otomatik iade edildi. false: iade elle yapılmalı (eski/PayTR dışı ödeme).
     providerRefunded,
+    // Paketle birlikte iade edilen ek koltuk ödemeleri (yoksa null).
+    seatRefunds: done.seatRefunds,
   });
 }
 

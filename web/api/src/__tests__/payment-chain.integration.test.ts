@@ -60,6 +60,8 @@ const paytrForms: Form[] = [];
 const invoices: Array<Record<string, unknown> & { paidPrice: number; basketItems: Array<{ name: string; price: number }> }> = [];
 const refunds: Form[] = [];
 let failRefund = false;
+/** Yalnız bu ödeme numarasının iadesi reddedilir. */
+let failRefundOid = "";
 
 beforeAll(() => {
   vi.stubGlobal("fetch", async (url: unknown, init?: { body?: unknown }) => {
@@ -71,7 +73,7 @@ beforeAll(() => {
       return reply({ status: "success", token: "tkn" });
     }
     if (u.includes("/odeme/iade")) {
-      if (failRefund) return reply({ status: "error", err_no: "001", err_msg: "deneme reddi" });
+      if (failRefund || (failRefundOid && form().merchant_oid === failRefundOid)) return reply({ status: "error", err_no: "001", err_msg: "deneme reddi" });
       refunds.push(form());
       return reply({ status: "success" });
     }
@@ -469,7 +471,7 @@ describe("ödeme → plan/koltuk → fatura → iade", () => {
       expect(t.seatGrants).toHaveLength(0);
     });
 
-    it("iptal düğmesi son ödeme koltuk ya da kredi olsa da PAKET ödemesini iade eder; koltuk ve kredi kalır", async () => {
+    it("iptal düğmesi son ödeme koltuk ya da kredi olsa da PAKET ödemesini iade eder; önceki ödenmiş süre sürerken koltuk ve kredi kalır", async () => {
       await runningBusiness(0, 5);
       const plan = await start({ planId: "BUSINESS" });
       await processPaytrNotification(notification(plan.form));
@@ -498,6 +500,63 @@ describe("ödeme → plan/koltuk → fatura → iade", () => {
       await executeAdminRefund(only.checkout.conversationId, "deneme", true);
       expect(await org()).toMatchObject({ plan: "FREE", subscriptionStatus: "canceled", subscriptionExpiry: null });
       expect((await owner()).plan).toBe("FREE");
+    });
+
+    /** Önceden ödenmiş süresi OLMAYAN hesap: paket + sonradan iki ayrı koltuk ödemesi. */
+    async function packageThenSeats() {
+      await runningBusiness(0, 0);
+      await prisma.organization.update({ where: { id: orgId }, data: { plan: "FREE", subscriptionExpiry: null } });
+      await prisma.paymentCheckout.updateMany({ where: { userId, status: "completed" }, data: { status: "refunded", refundedAt: new Date() } });
+      const buy = async (body: Record<string, unknown>) => {
+        const s = await start(body);
+        await processPaytrNotification(notification(s.form));
+        return row(s.checkout.conversationId);
+      };
+      const plan = await buy({ planId: "BUSINESS" });
+      const first = await buy({ planId: "BUSINESS", seatsOnly: true, extraSeats: 1, seatTerm: "PERIOD" });
+      const second = await buy({ planId: "BUSINESS", seatsOnly: true, extraSeats: 2, seatTerm: "PERIOD" });
+      expect((await team()).extraSeats).toBe(3);
+      return { plan, first, second };
+    }
+
+    it("paket 7 gün içinde iptal edilirse sonradan alınan koltuklar da iade edilir; iade sayacı bir kez artar", async () => {
+      const { plan, first, second } = await packageThenSeats();
+      const before = refunds.length;
+      const reply = response();
+      await cancelSubscriptionController(request(userId, {}), reply.res);
+      expect(refunds.slice(before).map((r) => r.return_amount)).toEqual([plan.priceTry, first.priceTry, second.priceTry]);
+      for (const c of [plan, first, second]) expect((await row(c.conversationId)).status).toBe("refunded");
+      expect((await team()).extraSeats).toBe(0);
+      expect(await owner()).toMatchObject({ plan: "FREE", totalRefunds: 1 });
+      expect(String(reply.json().message)).toMatch(/ek koltukların ücreti de iade edildi/);
+    });
+
+    it("bir koltuk iadesi takılırsa kayıt açık kalır, yöneticiye bildirilir ve sonra yeniden denenebilir", async () => {
+      const { plan, first, second } = await packageThenSeats();
+      failRefundOid = first.iyzicoPaymentId!.replace("paytr:", "");
+      let done;
+      try {
+        done = await executeAdminRefund(plan.conversationId, "deneme", false);
+      } finally {
+        failRefundOid = "";
+      }
+      expect(done.seatRefunds).toMatchObject({ refunded: 1, failed: [first.conversationId] });
+      expect((await row(first.conversationId)).status).toBe("completed");
+      expect((await row(second.conversationId)).status).toBe("refunded");
+      expect(subjects()).toContain("Ek koltuk iadesi: elle işlem gerekiyor");
+      await executeAdminRefund(first.conversationId, "yeniden", false);
+      expect((await row(first.conversationId)).status).toBe("refunded");
+      expect((await team()).extraSeats).toBe(0);
+    });
+
+    it("süre geçtikten sonra yöneticinin zorladığı paket iadesi koltukları kendiliğinden iade etmez", async () => {
+      const { plan, first } = await packageThenSeats();
+      await prisma.paymentCheckout.update({ where: { id: plan.id }, data: { completedAt: new Date(Date.now() - 20 * DAY) } });
+      const before = refunds.length;
+      const done = await executeAdminRefund(plan.conversationId, "takdir", true);
+      expect(refunds.length).toBe(before + 1);
+      expect(done.seatRefunds).toMatchObject({ refunded: 0 });
+      expect((await row(first.conversationId)).status).toBe("completed");
     });
 
     it("hiç kullanılmamış kredi paketi iade edilir ve krediler hesaptan silinir", async () => {

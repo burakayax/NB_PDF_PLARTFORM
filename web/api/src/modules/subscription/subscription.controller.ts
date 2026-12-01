@@ -1,4 +1,5 @@
 import { PLAN_CHECKOUT_WHERE } from "../payment/subscription-period.js";
+import { refundSeatsBoughtAfterPackage } from "../payment/package-refund-seats.service.js";
 import { resolvePurchaser } from "../../lib/purchaser.js";
 import type { Request, Response } from "express";
 import { logger } from "../../lib/file-log.js";
@@ -169,11 +170,22 @@ export async function cancelSubscriptionController(request: Request, response: R
       logger.warn("subscription","cancelSubscription: kullanıcı admin incelemesi için işaretlendi", { userId });
     }
 
+    // Hesap Ücretsiz plana düştüyse paketten sonra alınan ek koltuklar da iade edilir.
+    const seats = result.downgraded
+      ? await refundSeatsBoughtAfterPackage(lastCheckout.conversationId, (seat) => issueIyzicoRefund(seat, rawIp))
+      : null;
+
     // İptal + iade bildirimi e-postası (non-fatal)
     void sendCancellationEmail(user.email, user.plan, user.preferredLanguage, true, undefined);
     void saveCancellationFeedback(request, userId, user.plan, "refunded");
 
-    response.json({ ok: true, action: "refunded", message: "Aboneliğiniz iptal edildi ve ücret iade edildi." });
+    let message = "Aboneliğiniz iptal edildi ve ücret iade edildi.";
+    if (seats && seats.failed.length > 0) {
+      message += " Sonradan aldığınız ek koltukların bir kısmının iadesi otomatik tamamlanamadı; ekibimiz elle tamamlayacak.";
+    } else if (seats && seats.refunded > 0) {
+      message += " Sonradan aldığınız ek koltukların ücreti de iade edildi.";
+    }
+    response.json({ ok: true, action: "refunded", message });
   } else {
     // 7 günden sonra: yenilemeyi iptal et, süre dolana kadar aktif
     const orgId = lastCheckout.organizationId ?? user.organizationId;

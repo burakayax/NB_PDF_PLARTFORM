@@ -54,7 +54,8 @@ export type RefundedCheckout = {
 
 /**
  * Yalnız PAKET ödemeleri (ek koltuk, kredi paketi ve CV Geçişi hariç). Müşterinin kendi iptal/iade düğmesi
- * yalnız bunlara bakar: ek koltuk ücreti iade edilmez, koltuk alınan sürenin sonuna kadar kullanılır.
+ * yalnız bunlara bakar. Sonradan alınan ek koltuk tek başına iade edilmez; yalnız paket süresi içinde iade edilip
+ * hesap Ücretsiz plana düşerse paketle birlikte iade edilir (package-refund-seats.service.ts).
  */
 export const PLAN_CHECKOUT_WHERE = { seatsOnly: false, bonusAiCredits: null, cvPassHours: null } as const;
 

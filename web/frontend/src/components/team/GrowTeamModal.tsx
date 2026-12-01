@@ -156,7 +156,7 @@ export function GrowTeamModal({ open, onClose, currentExtraSeats, seatPeriod, se
           {activeTerm === "MONTH"
             ? `1 aylık koltuk ${periodEnd} tarihinde biter ve kendiliğinden yenilenmez. Süre dolunca ekibe en son katılan üyenin erişimi duraklar; yeniden koltuk alınca geri gelir.`
             : "Bu koltuklar paketinizle birlikte biter. Yenilerken koltuk sayısını yeniden seçersiniz."}{" "}
-          Ek koltuk ücreti iade edilmez.
+          Ek koltuk ücreti tek başına iade edilmez; yalnız paketiniz 7 günlük iade süresinde iade edilirse birlikte iade edilir.
         </p>
         <p className="mb-3 text-xs text-slate-400 text-center">
           Her ek koltuk ayda +500 sunucu işlemi ve +20 imza isteği ekler. Yapay zekâ hakkı ekip için sabittir, artmaz.

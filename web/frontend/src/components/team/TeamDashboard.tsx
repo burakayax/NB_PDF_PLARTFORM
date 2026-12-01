@@ -248,7 +248,7 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
 
       {canPurchase && team.extraSeats + grantedSeats > 0 && (
         <p className="mb-4 rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-2.5 text-xs leading-relaxed text-amber-300">
-          Ek koltuklar alındıkları sürenin sonuna kadar kullanılır; ücreti iade edilmez. Daha az koltuk istiyorsanız
+          Ek koltuklar alındıkları sürenin sonuna kadar kullanılır; ücreti tek başına iade edilmez (yalnız paket 7 günlük iade süresinde iade edilirse birlikte iade edilir). Daha az koltuk istiyorsanız
           paketi yenilerken daha az koltuk seçin.
         </p>
       )}

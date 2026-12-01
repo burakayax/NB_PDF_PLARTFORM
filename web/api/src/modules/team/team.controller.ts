@@ -260,7 +260,7 @@ teamRouter.get("/report", async (req, res) => {
 teamRouter.patch("/seats", (_req, res) => {
   res.status(410).json({
     message:
-      "Ek koltuklar alındıkları sürenin sonuna kadar kullanılır ve ücreti iade edilmez. Daha az koltuk için yenilerken daha az koltuk seçin.",
+      "Ek koltuklar alındıkları sürenin sonuna kadar kullanılır ve ücreti tek başına iade edilmez. Daha az koltuk için yenilerken daha az koltuk seçin.",
   });
 });
 

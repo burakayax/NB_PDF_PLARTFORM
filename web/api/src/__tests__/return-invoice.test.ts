@@ -77,7 +77,8 @@ describe("saatlik tur", () => {
     );
     const tally = await processReturnInvoices(new Date("2026-11-21T10:00:00Z"));
     expect(tally).toEqual({ refunded: 1 });
-    expect(h.refund).toHaveBeenCalledWith("oid-1", expect.stringContaining("IAD2026000000001"), true);
+    // Son bilgi iadenin İSTENDİĞİ tarih: ek koltukların paketle birlikte iadesi bu tarihe göre belirlenir.
+    expect(h.refund).toHaveBeenCalledWith("oid-1", expect.stringContaining("IAD2026000000001"), true, new Date("2026-11-10T10:00:00Z"));
     const datas = h.inv.update.mock.calls.map((c) => c[0].data);
     expect(datas.some((d) => d.returnStatus === "received" && d.returnKdvAmount === "66.50")).toBe(true);
     expect(datas.some((d) => d.returnStatus === "refunded")).toBe(true);
