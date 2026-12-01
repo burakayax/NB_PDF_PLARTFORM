@@ -253,6 +253,13 @@ describe("ekip havuzları", () => {
     expect((await imzaKontenjani(owner.user.id)).kullanilan).toBe(1);
   });
 
+  it("hak denetimi geçerli paketi bildirir (yoğunlukta iş sırası buna göre): üye Business, diğerleri kendi planı", async () => {
+    const { members } = await makeTeam(1);
+    expect((await checkQuota(members[0]!.user.id, "compress", 1, 1)).plan).toBe("BUSINESS");
+    expect((await checkQuota((await makeUser("PRO")).user.id, "compress", 1, 1)).plan).toBe("PRO");
+    expect((await checkQuota((await makeUser("FREE")).user.id, "compress", 1, 1)).plan).toBe("FREE");
+  });
+
   it("toplu işlemde her dosya sayılır ve kalan hak yetmezse başlamaz", async () => {
     const { owner, members } = await makeTeam(1);
     const uid = members[0]!.user.id;

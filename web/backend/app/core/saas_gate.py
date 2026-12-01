@@ -27,6 +27,8 @@ from typing import Any
 import httpx
 from fastapi import HTTPException
 
+from app.core import mem_gate
+
 logger = logging.getLogger(__name__)
 
 # Node SaaS API (Express :4000). Açık zaman aşımı + bağlantı süresi — Windows’ta sonsuz beklemeyi önler.
@@ -467,6 +469,7 @@ async def entitlement_check(
     except Exception as exc:
         raise HTTPException(status_code=502, detail="Entitlement response unreadable.") from exc
     decision = _validate_decision(data)
+    mem_gate.note_plan(decision.get("plan"))  # yoğunlukta ağır işlerin sırası plana göre
     if (
         reject_plan_locked
         and not decision.get("allowed")

@@ -75,7 +75,12 @@ yaparsan Render otomatik uygular. Bu yol kalıcıdır (sonraki deploy'larda koru
    plan: free        →    plan: standard     # (veya starter)
    ```
 
-3. PDF API'yi `standard`'a alıyorsan worker sayısını da artır (RAM arttı):
+3. PDF API'yi `standard`'a alıyorsan **`WEB_CONCURRENCY` 1 kalsın** (aşağıdaki eski
+   "2 yap" adımını UYGULAMA): aynı anda kaç ağır işin çalışacağını sunucu belleğinden
+   kendisi hesaplayan bellek kapısı işlem başınadır; ikinci worker bütçeyi iki kez sayar
+   ve bellek aşılır. Kapı büyütmeyi kendiliğinden algılar, ayar değiştirmek gerekmez.
+
+   Eski adım (yalnız tarih için):
 
    ```yaml
    # nb-pdf-api envVars altında:

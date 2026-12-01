@@ -22,6 +22,7 @@ from src.pdfcore import pages as _pc
 # pdf_engine'den parola açma + OCR (taranmış sayfalar için)
 from src.pdf_engine import (
     _open_pdf_reader,
+    ensure_pdf_openable,
     is_pdf_encrypted,
     get_num_pages,
     ocr_page_text,
@@ -1602,7 +1603,7 @@ def pdf_to_images_zip(
         raise Exception("Görüntü formatı jpg, png veya tiff olmalıdır.")
     ext = "png" if fmt == "png" else ("tiff" if fmt in ("tif", "tiff") else "jpg")
     pwd = (password or "").strip()
-    _open_pdf_reader(pdf_path, password=password)
+    ensure_pdf_openable(pdf_path, password=password)
     n = get_num_pages(pdf_path, password=password)
 
     # Tek sayfa işlendiği için ek iş parçacığı kazanç sağlamaz, yalnızca bellek
@@ -2055,6 +2056,89 @@ def _slayta_gorunmez_metin(slide, sayfa, slide_w, slide_h, sayfa_w_pt, sayfa_h_p
     return eklenen
 
 
+_YAZI_PARCA_SAYFA = 25
+
+
+class _ParcaliYaziOkuyucu:
+    """pdfplumber ile sayfa yazısını PARÇA PARÇA okur.
+
+    pdfminer açık belgede okuduğu her nesneyi (taranmış sayfaların görüntüleri dâhil) elinde tutar;
+    sayfa önbelleğini boşaltmak yetmez, bellek dosya boyutuyla büyür. Belge her
+    ``_YAZI_PARCA_SAYFA`` sayfada bir kapatılıp yalnız sıradaki sayfalar için yeniden açılır.
+    Ölçüm (2026-12-01, 500 sayfalık 465 MB taranmış belge): bu ve ``ensure_pdf_openable`` ile
+    tepe bellek 1964 MB → 605 MB; çıktı ve süre aynı.
+    """
+
+    def __init__(self, yol: str, parola: str, sayfa_sayisi: int) -> None:
+        self._yol, self._parola, self._n = yol, parola or "", sayfa_sayisi
+        self._belge = None
+        self._bas = -1
+
+    def sayfa(self, i: int):
+        """0 tabanlı sayfa; yazı katmanı okunamıyorsa None."""
+        import gc
+
+        import pdfplumber
+
+        if not 0 <= i < self._n:
+            return None
+        bas = i - i % _YAZI_PARCA_SAYFA
+        if bas != self._bas:
+            self.kapat()
+            gc.collect()  # pdfminer nesneleri birbirine bağlı: döngüler hemen toplanmalı
+            self._bas = bas
+            try:
+                numaralar = list(range(bas + 1, min(bas + _YAZI_PARCA_SAYFA, self._n) + 1))
+                self._belge = pdfplumber.open(self._yol, password=self._parola, pages=numaralar)
+            except Exception:
+                self._belge = None
+        if self._belge is None or i - bas >= len(self._belge.pages):
+            return None
+        return self._belge.pages[i - bas]
+
+    def birak(self, i: int) -> None:
+        if self._belge is None or not 0 <= i - self._bas < len(self._belge.pages):
+            return
+        try:
+            s = self._belge.pages[i - self._bas]
+            s.flush_cache()
+            s.get_textmap.cache_clear()
+        except Exception:
+            pass
+
+    def kapat(self) -> None:
+        belge, self._belge = self._belge, None
+        if belge is not None:
+            try:
+                belge.close()
+            except Exception:
+                pass
+
+
+_SLAYT_PNG_ESIK = 400 * 1024
+
+
+def _slayt_resmi_kaydet(im, png_yolu: str) -> str:
+    """Slayta konacak sayfa görüntüsünü yazar; dönüş: kullanılacak dosya.
+
+    Düz yazı/çizim sayfaları PNG kalır (küçük ve kayıpsız). Taranmış ya da fotoğraf ağırlıklı sayfada
+    PNG sayfa başına MB'larca yer tutar (500 sayfada 1,1 GB sunum, 1,7 GB bellek); bunlar yüksek
+    kaliteli, renk örneklemesi düşürülmemiş JPEG olur (ölçüm: 2352 KB → 835 KB, PSNR 40 dB).
+    """
+    im.save(png_yolu, "PNG")
+    png_boyut = os.path.getsize(png_yolu)
+    if png_boyut <= _SLAYT_PNG_ESIK:
+        return png_yolu
+    jpg_yolu = png_yolu[:-4] + ".jpg"
+    rgb = im if im.mode in ("RGB", "L") else im.convert("RGB")
+    rgb.save(jpg_yolu, "JPEG", quality=92, subsampling=0, optimize=True)
+    if os.path.getsize(jpg_yolu) < png_boyut * 0.6:
+        os.remove(png_yolu)
+        return jpg_yolu
+    os.remove(jpg_yolu)
+    return png_yolu
+
+
 def pdf_to_pptx(
     pdf_path: str,
     pptx_path: str,
@@ -2068,7 +2152,7 @@ def pdf_to_pptx(
     import pdfplumber
 
     pwd = (password or "").strip()
-    _open_pdf_reader(pdf_path, password=password)
+    ensure_pdf_openable(pdf_path, password=password)
     n = get_num_pages(pdf_path, password=password)
 
     # Sayfa sayfa ve tek iş parçacığıyla — PDF→Görsel ile aynı sebep: 300 DPI'da
@@ -2080,7 +2164,7 @@ def pdf_to_pptx(
     PT_TO_EMU = 12700
     page_w_pt, page_h_pt = 595.0, 842.0  # A4 varsayılan
     try:
-        with pdfplumber.open(pdf_path, password=pwd or "") as _pdf:
+        with pdfplumber.open(pdf_path, password=pwd or "", pages=[1]) as _pdf:
             if _pdf.pages:
                 p0 = _pdf.pages[0]
                 page_w_pt = float(p0.width)
@@ -2104,14 +2188,7 @@ def pdf_to_pptx(
     # Metin katmanı için pdfplumber belgesi döngü boyunca açık kalır. Sayfalar
     # tembel yüklenir ve her sayfadan sonra önbelleği boşaltılır: 200 sayfalık bir
     # belgede bellek sayfa sayısıyla büyümesin (sunucu 512 MB ile çalışıyor).
-    _pdfplumber_belge = None
-    _pdfplumber_sayfalari = None
-    try:
-        _pdfplumber_belge = pdfplumber.open(pdf_path, password=pwd or "")
-        _pdfplumber_sayfalari = _pdfplumber_belge.pages
-    except Exception:
-        _pdfplumber_belge = None
-        _pdfplumber_sayfalari = None
+    _yazi = _ParcaliYaziOkuyucu(pdf_path, pwd, n)
 
     _done = 0
     for start in range(1, n + 1, _RASTER_PAGE_BATCH):
@@ -2128,7 +2205,7 @@ def pdf_to_pptx(
             fd, tmp = tempfile.mkstemp(suffix=".png")
             os.close(fd)
             try:
-                im.save(tmp, "PNG")
+                resim_yolu = _slayt_resmi_kaydet(im, tmp)
                 img_w_px, img_h_px = im.size
                 # En-boy oranını koruyarak slayta sığdır (letterbox)
                 scale = min(slide_w / img_w_px, slide_h / img_h_px)
@@ -2136,43 +2213,26 @@ def pdf_to_pptx(
                 pic_h = Emu(int(img_h_px * scale))
                 left = Emu(int((slide_w - pic_w) / 2))
                 top = Emu(int((slide_h - pic_h) / 2))
-                slide.shapes.add_picture(tmp, left, top, width=pic_w, height=pic_h)
+                slide.shapes.add_picture(resim_yolu, left, top, width=pic_w, height=pic_h)
                 # Görselin üzerine seçilebilir (görünmez) metin katmanı.
                 try:
-                    if _pdfplumber_sayfalari is not None:
-                        _sayfa_no = _done - 1
-                        if 0 <= _sayfa_no < len(_pdfplumber_sayfalari):
-                            _slayta_gorunmez_metin(
-                                slide,
-                                _pdfplumber_sayfalari[_sayfa_no],
-                                slide_w,
-                                slide_h,
-                                page_w_pt,
-                                page_h_pt,
-                            )
+                    _sayfa = _yazi.sayfa(_done - 1)
+                    if _sayfa is not None:
+                        _slayta_gorunmez_metin(slide, _sayfa, slide_w, slide_h, page_w_pt, page_h_pt)
                 except Exception:
                     # Metin katmanı eklenemezse slayt yine geçerlidir (yalnız görsel).
                     pass
             finally:
-                try:
-                    os.remove(tmp)
-                except OSError:
-                    pass
+                for gecici in (tmp, tmp[:-4] + ".jpg"):
+                    try:
+                        os.remove(gecici)
+                    except OSError:
+                        pass
             # Sayfa önbelleğini bırak: uzun belgelerde bellek birikmesin.
-            try:
-                if _pdfplumber_sayfalari is not None and 0 <= _done - 1 < len(_pdfplumber_sayfalari):
-                    _s = _pdfplumber_sayfalari[_done - 1]
-                    _s.flush_cache()
-                    _s.get_textmap.cache_clear()
-            except Exception:
-                pass
+            _yazi.birak(_done - 1)
             del im
 
-    if _pdfplumber_belge is not None:
-        try:
-            _pdfplumber_belge.close()
-        except Exception:
-            pass
+    _yazi.kapat()
 
     prs.save(pptx_path)
     return True

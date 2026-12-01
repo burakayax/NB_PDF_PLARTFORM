@@ -60,6 +60,7 @@ from app.api.guest_compress_routes import router as guest_compress_router
 from app.api.tool_routes_extra import router as tool_routes_extra
 from app.api.internal_billing import router as internal_billing_router
 from app.core.result_store import start_ttl_sweeper
+from app.core import mem_gate
 from app.core.thread_pool import (
     CpuCapacityTimeout,
     init_pdf_thread_pool,
@@ -106,6 +107,7 @@ async def _app_lifespan(app: FastAPI):
     from app.core.pdf_security import log_pdf_library_versions
     app.state.pdf_library_versions = log_pdf_library_versions()
     init_pdf_thread_pool()
+    mem_gate.get_gate()  # bütçe, iş yokken (boştaki bellek doğru ölçülürken) hesaplanır
     start_ttl_sweeper()
     # Hizmet sağlık kaydı: her dakika Node'a kalp atışı (kendi kesinti kaydımız; dış izleyiciden bağımsız).
     from app.core.service_health import heartbeat_loop
@@ -196,6 +198,7 @@ else:
         expose_headers=["X-SaaS-Gating"],
     )
 
+app.add_middleware(mem_gate.RequestPathMiddleware)
 app.add_middleware(SlowAPIMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
 

@@ -20,6 +20,8 @@ export interface QuotaCheckResult {
   watermarkEnabled?: boolean;
   fileSizeLimitMB?: number;
   batchLimit?: number;
+  /** Geçerli paket (aktif ekip üyesinde BUSINESS). PDF sunucusu yoğunlukta iş sırasını buna göre verir. */
+  plan?: string;
 }
 
 /**
@@ -234,6 +236,7 @@ export async function checkQuota(
     return {
       allowed: true,
       reason: "admin_bypass",
+      plan: "BUSINESS",
       fileSizeLimitMB: 999999,
       watermarkEnabled: false,
       batchLimit: 999,
@@ -346,6 +349,7 @@ export async function checkQuota(
 
   return {
     allowed: true,
+    plan: poolOrg ? "BUSINESS" : currentOrg.plan,
     dailyUsed: currentOrg.currentDayOperations,
     dailyLimit: effDailyLimit,
     monthlyUsed: currentOrg.currentMonthOperations,

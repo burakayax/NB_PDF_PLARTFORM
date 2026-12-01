@@ -63,6 +63,7 @@ export async function entitlementCheckController(
     resetAt: result.resetAt?.toISOString() ?? null,
     watermarkEnabled: result.watermarkEnabled ?? false,
     fileSizeLimitMB: result.fileSizeLimitMB ?? 999999,
+    plan: result.plan ?? null,
   });
 }
 

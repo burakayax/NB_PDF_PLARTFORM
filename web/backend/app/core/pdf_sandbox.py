@@ -44,6 +44,7 @@ import traceback
 from collections.abc import Callable
 from typing import Any, TypeVar
 
+from app.core import mem_gate
 from app.core.thread_pool import (
     CpuCapacityTimeout,
     _acquire_timeout_sec,
@@ -178,13 +179,24 @@ async def run_sandboxed(func: Callable[..., R], *args: Any, **kwargs: Any) -> R:
     op_timeout = _operation_timeout_sec()
     retry_after = _retry_after_header_sec()
 
+    # Önce BELLEK yeri, sonra iş parçacığı: sırada bekleyen ağır işler küçüklerin yerini kaplamasın.
+    cost = await asyncio.to_thread(mem_gate.request_cost_mb)
+    memory_wait = mem_gate.queue_wait_sec()
     try:
-        await asyncio.wait_for(slots.acquire(), timeout=acquire_timeout)
-    except asyncio.TimeoutError:
-        logger.warning("pdf_sandbox_saturated timeout_sec=%s", acquire_timeout)
+        reserved = await mem_gate.acquire_async(cost, timeout=memory_wait)
+    except mem_gate.GateTimeout:
+        logger.warning("pdf_mem_gate_saturated cost_mb=%s timeout_sec=%s", cost, memory_wait)
         raise CpuCapacityTimeout(retry_after_sec=retry_after) from None
 
-    loop = asyncio.get_running_loop()
+    try:
+        await asyncio.wait_for(slots.acquire(), timeout=acquire_timeout)
+    except BaseException as exc:
+        mem_gate.release(reserved)
+        if isinstance(exc, asyncio.TimeoutError):
+            logger.warning("pdf_sandbox_saturated timeout_sec=%s", acquire_timeout)
+            raise CpuCapacityTimeout(retry_after_sec=retry_after) from None
+        raise
+
     executor = _executor_singleton()
 
     if args or kwargs:
@@ -194,16 +206,21 @@ async def run_sandboxed(func: Callable[..., R], *args: Any, **kwargs: Any) -> R:
 
     try:
         if _sandbox_enabled():
-            future = loop.run_in_executor(
-                executor,
-                functools.partial(_run_in_subprocess, callable_func, op_timeout),
-            )
+            job = functools.partial(_run_in_subprocess, callable_func, op_timeout)
             # Subprocess kendi timeout'unu uygular; ek 15s tampon ile sarmala.
-            return await asyncio.wait_for(future, timeout=op_timeout + 15)
+            wait_limit = op_timeout + 15
         else:
             # Geliştirme (Windows) veya sandbox kapalı: thread havuzu.
-            future = loop.run_in_executor(executor, callable_func)
-            return await asyncio.wait_for(future, timeout=op_timeout)
+            job = callable_func
+            wait_limit = op_timeout
+        try:
+            running = executor.submit(job)
+        except BaseException:
+            mem_gate.release(reserved)
+            raise
+        # Bellek yeri iş GERÇEKTEN bitince bırakılır: zaman aşımında iş parçacığı çalışmayı sürdürür.
+        running.add_done_callback(lambda _f: mem_gate.release(reserved))
+        return await asyncio.wait_for(asyncio.wrap_future(running), timeout=wait_limit)
     except (asyncio.TimeoutError, TimeoutError):
         logger.error("pdf_sandbox_op_timeout op_timeout_sec=%s", op_timeout)
         raise CpuCapacityTimeout(retry_after_sec=retry_after) from None
