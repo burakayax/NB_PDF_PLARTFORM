@@ -81,6 +81,7 @@ export async function createCvPassCheckout(accessToken: string, passId: string):
 export async function createTopupCheckout(
   accessToken: string,
   packId: string,
+  consent: { termsAccepted: boolean; noRefundAccepted: boolean; documentVersion: string },
 ): Promise<CreatePaymentResponse> {
   const response = await fetch(`${getSaasApiBase()}/api/payment/topup`, {
     method: "POST",
@@ -89,7 +90,7 @@ export async function createTopupCheckout(
       "Content-Type": "application/json",
     },
     credentials: "include",
-    body: JSON.stringify({ packId }),
+    body: JSON.stringify({ packId, consent }),
   });
   await ensureOk(response, "Payment could not be started.");
   return response.json() as Promise<CreatePaymentResponse>;

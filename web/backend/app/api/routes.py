@@ -71,6 +71,7 @@ from app.core.result_store import (
 )
 from app.core.saas_gate import (
     entitlement_check,
+    charge_batch_extra,
     entitlement_consume,
     settle_download,
     saas_current_user_id,
@@ -1363,6 +1364,8 @@ async def batch_process(
             )
 
         handle = await run_sandboxed(_store_zip)
+        # Her dosya bir işlem sayılır: ilki indirmede, kalanı burada düşülür.
+        await charge_batch_extra(token, tool_type, len(output_paths))
         return {
             "result_id": handle.result_id,
             "filename": handle.filename,
@@ -1679,7 +1682,9 @@ async def download_result(
     )
     background_tasks.add_task(delete_result, result_id)
     # Kota: tarayıcı onayına güvenme; teslimden sonra sunucu da düşer (çift sayım yok).
-    background_tasks.add_task(settle_download, token, result_id, tool)
+    background_tasks.add_task(
+        settle_download, token, result_id, tool, meta.get("size_bytes"), meta.get("page_count")
+    )
 
     # S3 backend: download from S3 and stream to browser (avoids CORS issues).
     # Local backend: return local file path.

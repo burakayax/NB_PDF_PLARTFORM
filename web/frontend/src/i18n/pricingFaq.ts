@@ -5,7 +5,7 @@ export type PricingFaqItem = { question: string; answer: string };
 export const PRICING_FAQ_TR: PricingFaqItem[] = [
   {
     question: "7 günlük para iade garantisi nasıl çalışır?",
-    answer: "İlk ödemenizden itibaren 7 gün içinde, herhangi bir neden göstermeksizin tam iade talep edebilirsiniz. İade talebinizi destek ekibimize iletmeniz yeterli — işlem 3–5 iş günü içinde tamamlanır. 7 günü geçtikten sonra iptal ederseniz mevcut abonelik döneminizin sonuna kadar tüm özelliklere erişiminiz kesintisiz devam eder; paranız boşa gitmez.",
+    answer: "İlk ödemenizden itibaren 7 gün içinde, herhangi bir neden göstermeksizin tam iade talep edebilirsiniz. İade talebinizi destek ekibimize iletmeniz yeterli — işlem 3–5 iş günü içinde tamamlanır. 7 günü geçtikten sonra iptal ederseniz mevcut abonelik döneminizin sonuna kadar tüm özelliklere erişiminiz kesintisiz devam eder; paranız boşa gitmez. Paket bu süre içinde iade edilirse sonradan aldığınız ek koltukların ücreti de iade edilir; sonradan alınan koltuk tek başına iade edilmez. Yapay zekâ kredi paketi hemen yüklendiği için iade edilmez (bizden kaynaklanan hatalar hariç). Pro ve Business paketlerinde, paket ödemesinden sonraki ilk 7 gün aylık yapay zekâ hakkının bir kısmı açıktır (Pro: 10, Business: 40); kalanı 8. gün açılır. Dilerseniz tamamını hemen açabilirsiniz; bu durumda o ödeme için 7 günlük iade garantisinden vazgeçmiş olursunuz.",
   },
   {
     question: "Aboneliğim kendiliğinden yenilenir mi?",
@@ -21,7 +21,7 @@ export const PRICING_FAQ_TR: PricingFaqItem[] = [
   },
   {
     question: "Pro ve Business arasındaki fark nedir?",
-    answer: "Pro bireysel güç kullanıcıları için optimize edilmiştir. Business ise çok kullanıcılı ekipler içindir: 5 kişi dahildir (ek koltukla en çok 50 kişi), ekip ayda 5.000 sunucu işlemi ve 300 imza isteğini ortak havuzdan kullanır (ek koltuk başına +1.000 işlem, +60 imza isteği), tek seferde 100 dosya ve 1 GB'a kadar dosya işlenir. Cihazında çalışan araçlar sayılmaz.",
+    answer: "Pro bireysel güç kullanıcıları için optimize edilmiştir. Business ise çok kullanıcılı ekipler içindir: 5 kişi dahildir (ek koltukla en çok 50 kişi), ekip ayda 5.000 sunucu işlemi ve 300 imza isteğini ortak havuzdan kullanır (ek koltuk başına +500 işlem, +20 imza isteği), yapay zekâda ekip ortak aylık 200 hak kullanır (ek koltuk yapay zekâ hakkı eklemez; ekip sahibinin satın aldığı ek kredi de ortaktır; kısa belgede bir işlem 1 hak, uzun belgede her 60 bin karakter 1 hak, çeviride her 20 bin karakter 1 hak), tek seferde 50 dosya (her dosya 1 işlem) ve 1 GB'a kadar dosya işlenir (bazı araçlarda sınır daha düşüktür). 5 kişiye siz de dahilsiniz. Ek koltuğu 1 aylık ya da paketiniz bitene kadar alabilirsiniz. Cihazında çalışan araçlar sayılmaz.",
   },
   {
     question: "Yıllık plana geçince hemen mi uygulanır?",
@@ -36,7 +36,7 @@ export const PRICING_FAQ_TR: PricingFaqItem[] = [
 export const PRICING_FAQ_EN: PricingFaqItem[] = [
   {
     question: "How does the 7-day money-back guarantee work?",
-    answer: "Within 7 days of your first payment, you can request a full refund for any reason. Just contact our support team — refunds are processed within 3–5 business days. If you cancel after 7 days, you keep full access until your current billing period ends, so your money never goes to waste.",
+    answer: "Within 7 days of your first payment, you can request a full refund for any reason. Just contact our support team — refunds are processed within 3–5 business days. If you cancel after 7 days, you keep full access until your current billing period ends, so your money never goes to waste. If the plan is refunded in this window, extra seats you bought later are refunded too; a later seat is not refunded on its own. AI credit packs are added immediately and are not refundable (except for errors on our side). On Pro and Business, only part of the monthly AI allowance is open during the first 7 days after a plan payment (Pro: 10, Business: 40); the rest opens on day 8. You may open all of it immediately, in which case you give up the 7-day refund guarantee for that payment.",
   },
   {
     question: "Does my subscription renew automatically?",
@@ -52,7 +52,7 @@ export const PRICING_FAQ_EN: PricingFaqItem[] = [
   },
   {
     question: "What's the difference between Pro and Business?",
-    answer: "Pro is optimized for individual power users. Business is built for teams: 5 seats are included (up to 50 with extra seats), and the team shares a pool of 5,000 server operations and 300 signature requests a month (+1,000 operations and +60 requests per extra seat), with 100 files per batch and files up to 1 GB. Tools that run on your device are not counted.",
+    answer: "Pro is optimized for individual power users. Business is built for teams: 5 seats are included (up to 50 with extra seats), and the team shares a pool of 5,000 server operations and 300 signature requests a month (+500 operations and +20 requests per extra seat), plus a shared pool of 200 AI credits a month (extra seats add no AI credits; credits bought by the team owner are shared too; a short document uses 1 credit per operation, long documents 1 per 60,000 characters, translation 1 per 20,000 characters), 50 files per batch (each file counts as 1 operation) and files up to 1 GB (some tools have a lower limit). The 5 seats include you. Extra seats can be bought for 1 month or until your plan period ends. Tools that run on your device are not counted.",
   },
   {
     question: "Does switching to yearly take effect immediately?",

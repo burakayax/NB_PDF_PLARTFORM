@@ -8,6 +8,7 @@ import {
   fetchAdminUsers,
   patchAdminUser,
   grantAdminTempPlan,
+  setAdminTeamSeats,
   postAdminBlockedEmail,
   deleteAdminBlockedEmail,
   adminResetUserRateLimit,
@@ -969,6 +970,9 @@ function UserManagePanel({
   const [tempDays, setTempDays] = useState(3);
   const [tempBusy, setTempBusy] = useState(false);
   const [tempMsg, setTempMsg] = useState<string | null>(null);
+  const [seatCount, setSeatCount] = useState(0);
+  const [seatBusy, setSeatBusy] = useState(false);
+  const [seatMsg, setSeatMsg] = useState<string | null>(null);
   const [resetRateLimitBusy, setResetRateLimitBusy] = useState(false);
   const [resetRateLimitMsg, setResetRateLimitMsg] = useState<string | null>(null);
 
@@ -977,6 +981,8 @@ function UserManagePanel({
       setPlan(user.plan);
       setVok(user.isVerified);
       setTempMsg(null);
+      setSeatCount(0);
+      setSeatMsg(null);
     }
   }, [user]);
 
@@ -1020,6 +1026,12 @@ function UserManagePanel({
                 <option value="BUSINESS">BUSINESS</option>
               </select>
             </AdminField>
+            {plan !== "FREE" && (
+              <p className="rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-[11px] leading-snug text-amber-300">
+                Buradan verilen plan <span className="font-semibold">süresizdir</span>, kendiliğinden bitmez. Satılan ya da
+                deneme paketleri için aşağıdaki “Süreli plan” bölümünü kullanın (en çok 365 gün).
+              </p>
+            )}
             <AdminToggle
               id="uv"
               label="E-posta doğrulandı"
@@ -1109,6 +1121,47 @@ function UserManagePanel({
             </button>
             {tempMsg ? <p className="text-[11px] leading-snug text-fuchsia-200/90">{tempMsg}</p> : null}
           </div>
+
+          {user.plan === "BUSINESS" && (
+            <div className="space-y-3 rounded-2xl border border-slate-800/50 bg-slate-800/20 p-4">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Business ek koltuk</p>
+              <p className="text-[11px] leading-snug text-slate-400">
+                Pakette ekip sahibi dahil 5 kişi vardır. Buraya yazılan sayı mevcut ek koltuk sayısının yerine geçer
+                (0–45). Yalnız ekip sahibinde kullanılır.
+              </p>
+              <AdminField label="Ek koltuk">
+                <input
+                  type="number"
+                  min={0}
+                  max={45}
+                  className={adminInputClass}
+                  value={seatCount}
+                  onChange={(e) => setSeatCount(Math.max(0, Math.min(45, Math.floor(Number(e.target.value) || 0))))}
+                />
+              </AdminField>
+              <button
+                type="button"
+                disabled={seatBusy}
+                onClick={async () => {
+                  setSeatBusy(true);
+                  setSeatMsg(null);
+                  try {
+                    const res = await setAdminTeamSeats(accessToken, user.id, seatCount);
+                    setSeatMsg(`Kaydedildi: ek koltuk ${res.extraSeats}, toplam ${res.totalPeople} kişi.`);
+                    onRefresh();
+                  } catch (e) {
+                    setSeatMsg(e instanceof Error ? e.message : "Hata");
+                  } finally {
+                    setSeatBusy(false);
+                  }
+                }}
+                className="w-full rounded-xl border border-cyan-500/40 bg-cyan-500/15 py-2.5 text-sm font-semibold text-cyan-100 hover:bg-cyan-500/25 disabled:opacity-50"
+              >
+                {seatBusy ? "…" : "Ek koltuk sayısını kaydet"}
+              </button>
+              {seatMsg ? <p className="text-[11px] leading-snug text-cyan-200">{seatMsg}</p> : null}
+            </div>
+          )}
 
           <div className="grid grid-cols-2 gap-3 text-[11px]">
             <div className="rounded-xl border border-slate-800/50 bg-slate-800/20 p-3">

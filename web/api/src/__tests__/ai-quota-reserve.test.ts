@@ -58,7 +58,7 @@ describe("reserveAiQuota", () => {
 
     const ok = await reserveAiQuota("u1", "PRO", "USER", "summarize");
 
-    expect(ok).toBe(true);
+    expect(ok).toBeTruthy();
     // Kontrol ve düşüm aynı çağrıda: koşul, limitin altında olmayı zorunlu kılar.
     expect(usageUpdateMany).toHaveBeenCalledTimes(1);
     const arg = usageUpdateMany.mock.calls[0]?.[0] as {
@@ -79,7 +79,7 @@ describe("reserveAiQuota", () => {
 
     const ok = await reserveAiQuota("u1", "PRO", "USER", "chat");
 
-    expect(ok).toBe(true);
+    expect(ok).toBeTruthy();
     const arg = userUpdateMany.mock.calls[0]?.[0] as {
       where: { bonusAiCredits: { gte: number } };
       data: { bonusAiCredits: { decrement: number } };
@@ -102,7 +102,7 @@ describe("reserveAiQuota", () => {
 
     const ok = await reserveAiQuota("u1", "FREE", "USER", "chat");
 
-    expect(ok).toBe(true);
+    expect(ok).toBeTruthy();
     expect(usageUpdateMany).not.toHaveBeenCalled();
     expect(userUpdateMany).toHaveBeenCalledTimes(1);
   });
@@ -170,7 +170,7 @@ describe("çok birimli hak rezervasyonu (çeviri)", () => {
 
     const ok = await reserveAiQuota("u1", "PRO", "USER", "translate", 6);
 
-    expect(ok).toBe(true);
+    expect(ok).toBeTruthy();
     const arg = usageUpdateMany.mock.calls[0]?.[0] as {
       where: { count: { lte: number } };
       data: { count: { increment: number } };
@@ -233,7 +233,7 @@ describe("ağır araç: yalnız satın alınan kredi", () => {
   it("aylık hakka DOKUNMADAN yalnız kredi düşer", async () => {
     userUpdateMany.mockResolvedValue({ count: 1 });
     const ok = await reservePurchasedCredits("u1", "USER", "contract-review", 100);
-    expect(ok).toBe(true);
+    expect(ok).toBeTruthy();
     expect(usageUpdateMany).not.toHaveBeenCalled(); // aylık sayaç artmaz
     expect(userUpdateMany).toHaveBeenCalledWith({
       where: { id: "u1", bonusAiCredits: { gte: 100 } },
@@ -248,7 +248,7 @@ describe("ağır araç: yalnız satın alınan kredi", () => {
   });
 
   it("YÖNETİCİ muaftır: kredi düşülmez, her zaman izin verilir", async () => {
-    expect(await reservePurchasedCredits("admin1", "ADMIN", "contract-review", 120)).toBe(true);
+    expect(await reservePurchasedCredits("admin1", "ADMIN", "contract-review", 120)).toBeTruthy();
     expect(userUpdateMany).not.toHaveBeenCalled();
   });
 

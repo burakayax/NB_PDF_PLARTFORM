@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 const fetchAiQuota = vi.fn();
 vi.mock("../api/ai", () => ({ fetchAiQuota: (t: string) => fetchAiQuota(t) }));
 vi.mock("../components/tools/TopUpModal", () => ({ TopUpModal: () => null }));
+vi.mock("../components/tools/AiHoldNote", () => ({ AiHoldNote: () => <p>TAMAMINI AC</p> }));
 
 import { withAiMemberGate } from "../components/tools/withAiMemberGate";
 
@@ -29,6 +30,12 @@ describe("yapay zekâ kapısı", () => {
     render(<Gated {...base} />);
     await waitFor(() => expect(screen.getByText("Yapay zekâ hakkınız bitti")).toBeTruthy());
     expect(screen.queryByText("ARAC ACIK")).toBeNull();
+  });
+
+  it("ilk 7 gün sınırı yüzünden hakkı biten üye kartta açma seçeneğini görür", async () => {
+    fetchAiQuota.mockResolvedValue({ ...quota(0), hold: { openUnits: 10, lockedUnits: 30, unlocksAt: "2027-01-01T00:00:00.000Z" } });
+    render(<Gated {...base} />);
+    await waitFor(() => expect(screen.getByText("TAMAMINI AC")).toBeTruthy());
   });
 
   it.each([quota(1), quota(null, true), null])("hak varsa (ya da sorgu başarısızsa) açılır: %o", async (q) => {

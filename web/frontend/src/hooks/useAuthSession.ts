@@ -1,3 +1,4 @@
+import { rememberTeamPurchaseRole } from "../lib/teamPurchase";
 import { useCallback, useEffect, useState } from "react";
 import {
   AUTH_ACCESS_TOKEN_STORAGE_KEY,
@@ -46,6 +47,7 @@ export function useAuthSession() {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [isRestoring, setIsRestoring] = useState(true);
+  rememberTeamPurchaseRole(user);
 
   const persistSession = useCallback((nextAccessToken: string, nextUser: AuthUser) => {
     setAccessToken(nextAccessToken);

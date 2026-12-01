@@ -60,6 +60,11 @@ Ek olarak ücretsiz dönemde kısıtlanan şeyler:
 
 ---
 
+**Güncel durum (2026-12-01):** nb-pdf-api `standard` (2 GB), nb-auth-api `starter`. Tek sunucu düzeninde
+PDF sunucusunu küçültmeyin (aşağıda "Office dönüşümü için ayrı sunucu").
+
+---
+
 ## 🔧 Adım 1 — Planı yükseltmek (2 yol var)
 
 ### Yol A — render.yaml üzerinden (önerilen, kalıcı)
@@ -75,7 +80,12 @@ yaparsan Render otomatik uygular. Bu yol kalıcıdır (sonraki deploy'larda koru
    plan: free        →    plan: standard     # (veya starter)
    ```
 
-3. PDF API'yi `standard`'a alıyorsan worker sayısını da artır (RAM arttı):
+3. PDF API'yi `standard`'a alıyorsan **`WEB_CONCURRENCY` 1 kalsın** (aşağıdaki eski
+   "2 yap" adımını UYGULAMA): aynı anda kaç ağır işin çalışacağını sunucu belleğinden
+   kendisi hesaplayan bellek kapısı işlem başınadır; ikinci worker bütçeyi iki kez sayar
+   ve bellek aşılır. Kapı büyütmeyi kendiliğinden algılar, ayar değiştirmek gerekmez.
+
+   Eski adım (yalnız tarih için):
 
    ```yaml
    # nb-pdf-api envVars altında:
@@ -166,7 +176,7 @@ için Dockerfile'ın onları da kurmasını sağla:
 ## 🧾 Özet — "Ücretsiz → Canlı" geçişinde yapılacaklar
 
 1. `render.yaml`: `plan: free` → `starter`/`standard` (Auth + PDF API).
-2. PDF API `standard` ise: `WEB_CONCURRENCY=2`, `PDF_SANDBOX_MEM_MB=1024`.
+2. PDF API `standard` ise: `WEB_CONCURRENCY` **1 kalır** (bellek kapısı işlem başınadır).
 3. Yapay zeka OCR lazımsa: Dockerfile'a `requirements-ocr.txt` ekle (yalnız `standard`+).
 4. Veritabanını kalıcı/ücretli plana taşı, `DATABASE_URL`'i güncelle.
 5. `git push` → Render otomatik deploy → kontrol listesini uygula.
@@ -217,3 +227,21 @@ hakkını kullanır. Sunucu maliyeti olan bir araç olduğu için kapı dar tutu
   (`INTERNAL_SERVICE_SECRET` iki serviste aynı olmalı; panel durumu gösterir).
 - **Tam geri alma ve ayrıntılar:** `docs/rehber/11-SIKISTIRMA-MISAFIR-HAKKI.md`.
 
+---
+
+## 🖨️ Office dönüşümü için ayrı sunucu (şu an KAPALI — maliyet için tek sunucu)
+
+2026-12-01 kararı: Word/Excel/PowerPoint → PDF şimdilik PDF sunucusunun (nb-pdf-api) içinde yapılır.
+Bu düzen **en az 2 GB** PDF sunucusu içindir; ağır Office dönüşümleri sırayla, tek tek çalışır.
+
+**Yayından sonra Render panelinde (bir kez, elle):**
+1. nb-pdf-api → Environment → `GOTENBERG_URL` satırı duruyorsa silin (dosyadan kaldırmak paneldeki değeri silmez).
+2. Birkaç gerçek Word, Excel ve sunum dosyasını sitede PDF'e çevirip görünümü kontrol edin.
+3. Sorun yoksa **nb-gotenberg** servisini durdurun (Suspend) ki ücret işlemesin.
+
+**Gerçek sunucuda ölçüm:** Bellek payları Windows'ta ölçüldü. Office dönüşümünün taban payı
+`PDF_MEM_OFFICE_BASE_MB` (varsayılan 650) ortam değişkeniyle ayarlanabilir; ölçmeden düşürmeyin.
+
+**Ayrı sunucuya geri dönüş (gelir artınca):** `git log -p -- render.yaml` içinden nb-gotenberg servis bloğunu ve
+nb-pdf-api altındaki `GOTENBERG_URL` (fromService) satırlarını geri ekleyin, servisi 2 GB planla açın.
+Kod tarafında değişiklik gerekmez (`infra/gotenberg/Dockerfile` duruyor).

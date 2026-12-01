@@ -8,7 +8,10 @@ import { fetchTopupPacks, topupGrant, type TopupPack } from "../../api/ai";
 import { createTopupCheckout } from "../../api/payment";
 import { launchIyzicoCheckout } from "../../lib/iyzicoLaunch";
 import { estimateContractCredits } from "../../lib/aiCredits";
+import { currentTeamPurchaseRole } from "../../lib/teamPurchase";
 import { AiCreditHelp } from "./AiCreditBadge";
+import { LegalDocumentBody, type LegalDocKey } from "../legal/LegalPage";
+import { DISTANCE_SALES_DOCS_VERSION } from "../../content/legalVersion";
 
 type Props = {
   language: Language;
@@ -45,9 +48,15 @@ export function TopUpModal({ language, accessToken, isAdmin, bonus, onClose, onG
   const tr = language === "tr";
   const { flags } = useSettings();
   const paymentsDisabled = flags?.featureFlags?.paymentsDisabled !== false;
+  const teamRole = currentTeamPurchaseRole();
   const [packs, setPacks] = useState<TopupPack[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [termsAccepted, setTermsAccepted] = useState(false);
+  const [noRefundAccepted, setNoRefundAccepted] = useState(false);
+  const [legalDoc, setLegalDoc] = useState<LegalDocKey | null>(null);
+  const consented = termsAccepted && noRefundAccepted;
+  const needsConsent = !paymentsDisabled && teamRole !== "employee";
 
   useEffect(() => { void fetchTopupPacks(accessToken).then(setPacks); }, [accessToken]);
   useEffect(() => {
@@ -67,10 +76,14 @@ export function TopUpModal({ language, accessToken, isAdmin, bonus, onClose, onG
   }
 
   async function buy(p: TopupPack) {
-    if (!accessToken) return;
+    if (!accessToken || !consented) return;
     setBusy(p.id); setMsg(null);
     try {
-      const session = await createTopupCheckout(accessToken, p.id);
+      const session = await createTopupCheckout(accessToken, p.id, {
+        termsAccepted,
+        noRefundAccepted,
+        documentVersion: DISTANCE_SALES_DOCS_VERSION,
+      });
       launchIyzicoCheckout(session); // iyzico formuna/sayfasına yönlendirir
     } catch (e) {
       setMsg(e instanceof Error ? e.message : tr ? "Ödeme başlatılamadı." : "Couldn't start payment.");
@@ -83,7 +96,7 @@ export function TopUpModal({ language, accessToken, isAdmin, bonus, onClose, onG
 
   return createPortal(
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-white/[0.1] bg-[#0b1020] shadow-2xl">
+      <div className="relative max-h-[94dvh] w-full max-w-lg overflow-y-auto rounded-3xl border border-white/[0.1] bg-[#0b1020] shadow-2xl">
         <button type="button" onClick={onClose} aria-label={tr ? "Kapat" : "Close"} className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white/10 hover:text-white"><X className="h-4 w-4" /></button>
         <div className="border-b border-white/[0.06] bg-gradient-to-b from-fuchsia-500/[0.08] to-transparent px-6 py-5">
           <div className="flex items-center gap-2">
@@ -99,7 +112,46 @@ export function TopUpModal({ language, accessToken, isAdmin, bonus, onClose, onG
         </div>
 
         <div className="space-y-2.5 p-5">
-          {packs.map((p) => (
+          {teamRole !== "self" && (
+            <p className="rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-3 text-[13px] text-amber-300">
+              {teamRole === "employee"
+                ? tr
+                  ? "Ekip üyeleri kredi satın alamaz. Krediyi paket sahibi ya da yönetici olarak belirlediği kişi alabilir."
+                  : "Team members can't buy credits. Only the package owner or a manager they appoint can."
+                : tr
+                  ? "Aldığınız kredi ekibin ortak bakiyesine eklenir; fatura paket sahibine kesilir."
+                  : "Credits you buy go to the team's shared balance; the invoice is issued to the package owner."}
+            </p>
+          )}
+          {needsConsent && (
+            <div className="space-y-2 rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-3 text-[12.5px] leading-relaxed text-amber-200">
+              <label className="flex items-start gap-2">
+                <input type="checkbox" className="mt-0.5" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} />
+                <span>
+                  {tr
+                    ? "Ön Bilgilendirme Formu ile Mesafeli Satış Sözleşmesi'ni okudum, onaylıyorum. 18 yaşından büyüğüm ya da yasal temsilcimin iznine sahibim."
+                    : "I have read and accept the Pre-Contract Information Form and the Distance Sales Agreement. I am over 18 or have my legal guardian's permission."}
+                </span>
+              </label>
+              <label className="flex items-start gap-2">
+                <input type="checkbox" className="mt-0.5" checked={noRefundAccepted} onChange={(e) => setNoRefundAccepted(e.target.checked)} />
+                <span>
+                  {tr
+                    ? "Kredilerin hemen yüklenmesini istiyorum. Yüklendikten sonra cayma hakkımın sona ereceğini ve kredi paketinin iade edilmeyeceğini kabul ediyorum."
+                    : "I want the credits added immediately. I accept that once they are added my right of withdrawal ends and the credit pack is not refundable."}
+                </span>
+              </label>
+              <p className="flex flex-wrap gap-3 pl-6">
+                {(["on-bilgilendirme", "mesafeli-satis"] as const).map((key) => (
+                  <button key={key} type="button" className="font-semibold underline underline-offset-2" onClick={() => setLegalDoc(key)}>
+                    {key === "on-bilgilendirme" ? (tr ? "Ön Bilgilendirme Formu" : "Pre-Contract Information Form") : tr ? "Mesafeli Satış Sözleşmesi" : "Distance Sales Agreement"}
+                  </button>
+                ))}
+              </p>
+              {!consented && <p className="pl-6 font-semibold">{tr ? "Satın almak için iki kutuyu da işaretleyin." : "Tick both boxes to buy."}</p>}
+            </div>
+          )}
+          {teamRole !== "employee" && packs.map((p) => (
             <div key={p.id} className={`flex items-center justify-between gap-3 rounded-2xl border p-4 ${p.popular ? "border-fuchsia-400/40 bg-fuchsia-500/[0.06]" : "border-white/[0.08] bg-white/[0.02]"}`}>
               <div>
                 <p className="flex items-center gap-2 text-[15px] font-bold text-white">
@@ -120,7 +172,7 @@ export function TopUpModal({ language, accessToken, isAdmin, bonus, onClose, onG
                   <span className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-[13px] font-bold text-slate-400">{tr ? "Yakında" : "Coming soon"}</span>
                 )
               ) : (
-                <button type="button" onClick={() => void buy(p)} disabled={busy === p.id}
+                <button type="button" onClick={() => void buy(p)} disabled={busy === p.id || !consented}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-indigo-600 px-4 py-2 text-[13px] font-bold text-white transition hover:brightness-110 disabled:opacity-50">
                   {busy === p.id ? <Loader2 className="h-4 w-4 animate-spin" /> : null}{tr ? "Satın Al" : "Buy"}
                 </button>
@@ -133,6 +185,20 @@ export function TopUpModal({ language, accessToken, isAdmin, bonus, onClose, onG
           )}
         </div>
       </div>
+      {legalDoc && (
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm" role="dialog" aria-modal="true">
+          <div className="flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0b1020] shadow-2xl">
+            <div className="flex shrink-0 justify-end border-b border-white/[0.08] px-5 py-3">
+              <button type="button" onClick={() => setLegalDoc(null)} className="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-slate-200">
+                {tr ? "Metni kapat" : "Close text"}
+              </button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-left">
+              <LegalDocumentBody language={language} documentKey={legalDoc} />
+            </div>
+          </div>
+        </div>
+      )}
     </div>,
     document.body,
   );

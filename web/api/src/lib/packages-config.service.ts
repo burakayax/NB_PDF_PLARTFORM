@@ -86,7 +86,7 @@ function mergePriceBook(raw: unknown): PriceBook {
  * LİMİT DEFTERİ — plan başına günlük/aylık sunucu işlemi, dosya boyutu, toplu işlem ve aylık yapay zekâ hakkı.
  * Varsayılan `plan-catalogue.ts`'tir. Panelde KAYDEDİLEN alanlar (`saved`) kota kontrolünde geçerlidir;
  * hiç kaydedilmemiş alan eskisi gibi kodu/veritabanı satırını izler (kayıtsız plan davranışı DEĞİŞMEZ).
- * Business'ta aylık işlem, 5 koltuğun HAVUZUDUR (ek koltuk başına +1.000 kodda sabittir).
+ * Business'ta aylık işlem, 5 koltuğun HAVUZUDUR (ek koltuk başına +500 kodda sabittir).
  */
 export type LimitRow = PlanLimits & { aiMonthlyCredits: number };
 export type LimitBook = Record<CataloguePlanId, LimitRow>;

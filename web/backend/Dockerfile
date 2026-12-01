@@ -19,6 +19,8 @@ ENV PYTHONUNBUFFERED=1 \
 #   libreoffice-{writer,calc,impress} → word/excel/ppt → PDF (soffice --headless).
 #     Yalın kurulum: yalnız gerekli bileşenler + --no-install-recommends (tam meta paketten küçük).
 #     fonts-liberation → dönüşümlerde temel yazı tipleri (Arial/Times benzeri metrikler).
+#     carlito/caladea → Calibri/Cambria ile aynı ölçüde (yoksa Word belgesinde satır ve sayfalar kayar);
+#     dejavu/noto-core → geniş karakter desteği. Liste, ayrı Office sunucusundaki (Gotenberg 8) ile uyumlu tutulur.
 RUN apt-get update && apt-get install -y --no-install-recommends \
       wkhtmltopdf \
       tesseract-ocr \
@@ -31,6 +33,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       libreoffice-calc \
       libreoffice-impress \
       fonts-liberation \
+      fonts-liberation2 \
+      fonts-crosextra-carlito \
+      fonts-crosextra-caladea \
+      fonts-dejavu \
+      fonts-noto-core \
       curl \
     && rm -rf /var/lib/apt/lists/*
 

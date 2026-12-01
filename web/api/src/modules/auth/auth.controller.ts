@@ -68,6 +68,7 @@ import {
   kapatOturum,
   kapatDigerOturumlar,
 } from "./auth.service.js";
+import { inviteProvesEmail } from "../team/invite-proof.js";
 import {
   getDesktopDeviceIdFromHeaders,
   isDesktopClient,
@@ -343,10 +344,13 @@ export async function registerController(request: Request, response: Response) {
     );
   }
 
+  // Doğrulama yalnız bu adrese gönderilmiş geçerli bir ekip daveti koduyla atlanır; istemcinin
+  // tek başına gönderdiği bayrak yeterli DEĞİLDİR (başkasının adresine doğrulanmış hesap açılırdı).
+  const rawBody =
+    typeof request.body === "object" && request.body !== null ? (request.body as Record<string, unknown>) : {};
   const skipEmailVerification =
-    typeof request.body === "object" &&
-    request.body !== null &&
-    (request.body as Record<string, unknown>)["skipEmailVerification"] === true;
+    rawBody["skipEmailVerification"] === true &&
+    (await inviteProvesEmail(rawBody["inviteToken"], parsed.data.email));
 
   try {
     const result = await registerUser(parsed.data, {

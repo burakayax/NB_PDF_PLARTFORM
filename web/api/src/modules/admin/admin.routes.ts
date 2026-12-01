@@ -64,6 +64,7 @@ import {
   adminTOOLSController,
   adminUpdateUserController,
   adminGrantTempPlanController,
+  adminSetTeamSeatsController,
   adminUploadMediaController,
   adminUsageExportController,
   adminUsageSeriesController,
@@ -104,6 +105,7 @@ adminRouter.get("/users/:id/detail", asyncHandler(adminGetUserDetailController))
 adminRouter.delete("/users/:id", asyncHandler(adminDeleteUserController));
 adminRouter.patch("/users/:id", asyncHandler(adminUpdateUserController));
 adminRouter.post("/users/:id/temp-plan", asyncHandler(adminGrantTempPlanController));
+adminRouter.post("/users/:id/team-seats", asyncHandler(adminSetTeamSeatsController));
 
 adminRouter.get("/coupons", asyncHandler(adminListCouponsController));
 adminRouter.post("/coupons", asyncHandler(adminCreateCouponController));

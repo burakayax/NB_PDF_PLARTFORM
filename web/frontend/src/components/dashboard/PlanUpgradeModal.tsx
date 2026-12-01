@@ -109,6 +109,16 @@ export function PlanUpgradeModal({
   const handleSelectPlan = useCallback(
     (planId: "STARTER" | "PLUS" | "PRO" | "BUSINESS", billingCycle: "MONTHLY" | "YEARLY" = "MONTHLY", extraSeats = 0) => {
       if (!accessToken || !user) return;
+      if (user.isTeamMember) {
+        showToast?.(
+          "info",
+          language === "tr" ? "Satın alma yetkisi" : "Purchases",
+          language === "tr"
+            ? "Paketiniz ekip üzerinden geliyor. Satın alma işlemlerini paket sahibi ya da yönetici olarak belirlediği kişi yapar."
+            : "Your plan comes from a team. Purchases are handled by the package owner or an appointed manager.",
+        );
+        return;
+      }
       // Huni 2. adım: kullanıcı bir plan seçti (fatura adımına geçiyor).
       trackFunnelEvent("select_plan", { plan: planId, billing_cycle: billingCycle });
       setBillingInfoPlanId(planId);
@@ -116,7 +126,7 @@ export function PlanUpgradeModal({
       setSelectedExtraSeats(extraSeats);
       setBillingInfoOpen(true);
     },
-    [accessToken, user],
+    [accessToken, user, showToast, language],
   );
 
   const handleBillingInfoComplete = useCallback(() => {

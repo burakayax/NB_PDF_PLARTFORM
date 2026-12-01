@@ -15,6 +15,8 @@ type PaymentSuccessInput = {
   currency: string;     // "TRY" | "USD" | "EUR"
   periodEnd?: string;   // ISO veya yerelleştirilmiş tarih
   lang?: Locale;
+  /** Yalnız ek koltuk alımı: paket değişmez; periodEnd koltuğun bitiş tarihidir. */
+  seatPurchase?: { seats: number; term: "MONTH" | "PERIOD" };
 };
 
 /** Planın müşteriye görünen adı (veritabanındaki STARTER/PLUS/... kodu e-postada gösterilmez). */
@@ -35,7 +37,9 @@ export function createPaymentSuccessEmailTemplate({
   currency,
   periodEnd,
   lang = "tr",
+  seatPurchase,
 }: PaymentSuccessInput) {
+  if (seatPurchase) return createSeatPurchaseEmailTemplate({ amount, currency, periodEnd, lang, seatPurchase });
   const tr = lang === "tr";
   const planLabel = planDisplayName(planName, tr);
   const safePlan = escapeHtml(planLabel);
@@ -120,6 +124,84 @@ export function createPaymentSuccessEmailTemplate({
     `${tr ? "Çalışma alanına git" : "Go to workspace"}: ${workspaceUrl}`,
     "",
     tr ? "Faturanız ayrı bir e-posta ile gönderilir." : "Your invoice is sent in a separate email.",
+    "",
+    `${SELLER.name} · ${SELLER.taxOffice} V.D. ${SELLER.taxNo} · ${SELLER.address}`,
+  ].join("\n");
+
+  return { subject, html, text };
+}
+
+/** Ek koltuk alımı: "planınız aktif / erişiminiz bitiyor" DEMEZ — paketin bitiş tarihi değişmez. */
+function createSeatPurchaseEmailTemplate({
+  amount,
+  currency,
+  periodEnd,
+  lang = "tr",
+  seatPurchase,
+}: Omit<PaymentSuccessInput, "planName"> & { seatPurchase: NonNullable<PaymentSuccessInput["seatPurchase"]> }) {
+  const tr = lang === "tr";
+  const { seats, term } = seatPurchase;
+  const workspaceUrl = `${env.FRONTEND_ORIGIN.replace(/\/$/, "")}/workspace`;
+  const title = tr
+    ? `${seats} ek koltuk ekibinize eklendi`
+    : `${seats} extra seat${seats > 1 ? "s" : ""} added to your team`;
+  const subject = tr ? `Ödemeniz alındı, ${title} — ${PRODUCT}` : `Payment received, ${title} — ${PRODUCT}`;
+  const endLabel = tr ? "Ek koltuk bitişi" : "Extra seat ends";
+  const notes = [
+    term === "MONTH"
+      ? tr
+        ? "Bu koltuk 1 aylıktır. Süre dolunca kendiliğinden kalkar; ekip kişi sınırını aşarsa en son katılan üye askıya alınır."
+        : "This seat lasts 1 month. It ends automatically; if the team is then over its limit, the most recently joined member is paused."
+      : tr
+        ? "Bu koltuk mevcut paket döneminizin sonuna kadar geçerlidir."
+        : "This seat is valid until the end of your current plan period.",
+    tr ? "İşletme paketinizin bitiş tarihi değişmedi." : "Your Business plan end date has not changed.",
+    tr
+      ? "Faturanız, ödeme tarihinizden itibaren en geç 7 gün içinde ayrı bir e-posta ile gönderilir."
+      : "Your invoice is sent in a separate email within 7 days of your payment at the latest.",
+    tr
+      ? "Kendiliğinden yenilenme yoktur, kartınızdan onayınız olmadan ücret çekilmez."
+      : "Nothing renews automatically and your card is never charged without your confirmation.",
+  ];
+  const rows = [
+    { label: tr ? "Ek koltuk" : "Extra seats", value: String(seats) },
+    { label: tr ? "Ödenen tutar" : "Amount paid", value: escapeHtml(`${amount} ${currency}`) },
+    ...(periodEnd ? [{ label: endLabel, value: escapeHtml(periodEnd) }] : []),
+  ];
+
+  const html = renderCorporateEmail({
+    eyebrow: tr ? "Ödeme onaylandı" : "Payment confirmed",
+    title,
+    intro: tr
+      ? `Ödemeniz başarıyla alındı. ${PRODUCT} ekibinize yeni üye davet edebilirsiniz.`
+      : `We received your payment. You can now invite more people to your ${PRODUCT} team.`,
+    bodyHtml: `
+      ${sectionTitle(tr ? "Ödeme özeti" : "Payment summary")}
+      ${detailTable(rows)}
+      ${ctaButton(workspaceUrl, tr ? "Çalışma alanına git" : "Go to workspace")}
+      ${sectionTitle(tr ? "Bilmeniz gerekenler" : "Good to know")}
+      ${checkList(notes)}
+      <p style="margin:20px 0 0;font-size:13px;line-height:1.6;color:#64748b;">${
+        tr
+          ? "Bir sorunuz mu var? Bu e-postaya yanıt vermek yerine info@pdfplatform.app adresine yazabilirsiniz."
+          : "Questions? Instead of replying to this email, write to info@pdfplatform.app."
+      }</p>
+    `,
+    footerText: escapeHtml(`${PRODUCT} · ${SELLER.name} · ${SELLER.taxOffice} V.D. ${SELLER.taxNo} · ${SELLER.address}`),
+    productName: PRODUCT,
+    preheader: title,
+  });
+
+  const text = [
+    subject,
+    "",
+    `${tr ? "Ek koltuk" : "Extra seats"}: ${seats}`,
+    `${tr ? "Ödenen tutar" : "Amount paid"}: ${amount} ${currency}`,
+    ...(periodEnd ? [`${endLabel}: ${periodEnd}`] : []),
+    "",
+    ...notes,
+    "",
+    `${tr ? "Çalışma alanına git" : "Go to workspace"}: ${workspaceUrl}`,
     "",
     `${SELLER.name} · ${SELLER.taxOffice} V.D. ${SELLER.taxNo} · ${SELLER.address}`,
   ].join("\n");

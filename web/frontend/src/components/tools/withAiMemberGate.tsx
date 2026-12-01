@@ -3,6 +3,7 @@ import { Loader2, Lock } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { fetchAiQuota, type AiQuota } from "../../api/ai";
 import { TopUpModal } from "./TopUpModal";
+import { AiHoldNote } from "./AiHoldNote";
 
 type GateProps = { language: Language; accessToken: string | null; onLogin: () => void; onUpgrade: () => void; comingSoon?: boolean };
 
@@ -34,6 +35,8 @@ export function withAiMemberGate<P extends GateProps>(Tool: ComponentType<P>, { 
     const signedIn = !!accessToken;
     const [access, setAccess] = useState<"checking" | "open" | "empty">(checkRight ? "checking" : "open");
     const [topUpOpen, setTopUpOpen] = useState(false);
+    /** Hak "ilk 7 gün sınırı" yüzünden bittiyse açıklaması ve "Tamamını şimdi aç" kartta durur. */
+    const [hold, setHold] = useState<AiQuota["hold"]>(null);
     const token = useRef(accessToken);
     token.current = accessToken;
 
@@ -41,7 +44,11 @@ export function withAiMemberGate<P extends GateProps>(Tool: ComponentType<P>, { 
       if (!signedIn || comingSoon || !checkRight) return;
       let alive = true;
       // Sorgu başarısız olursa araç açılır: sunucu her işlemde hakkı ayrıca denetler.
-      void fetchAiQuota(token.current).then((q) => alive && setAccess(hasNoAiRight(q) ? "empty" : "open"));
+      void fetchAiQuota(token.current).then((q) => {
+        if (!alive) return;
+        setHold(q?.hold ?? null);
+        setAccess(hasNoAiRight(q) ? "empty" : "open");
+      });
       return () => { alive = false; };
     }, [signedIn, comingSoon]);
 
@@ -86,6 +93,11 @@ export function withAiMemberGate<P extends GateProps>(Tool: ComponentType<P>, { 
               {tr ? "Ek kredi al" : "Buy credits"}
             </button>
           </div>
+          {hold ? (
+            <div className="mt-5 flex justify-center text-left">
+              <AiHoldNote hold={hold} language={language} accessToken={accessToken} onUnlocked={(q) => { setHold(q.hold ?? null); if (!hasNoAiRight(q)) setAccess("open"); }} />
+            </div>
+          ) : null}
           {topUpOpen && (
             <TopUpModal
               language={language}

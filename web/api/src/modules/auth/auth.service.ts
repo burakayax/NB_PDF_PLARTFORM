@@ -1,3 +1,4 @@
+import { PLAN_CHECKOUT_WHERE } from "../payment/subscription-period.js";
 import { randomUUID } from "node:crypto";
 import type {
   AuthProvider,
@@ -347,6 +348,12 @@ async function createSession(
   return (await issueSession(user, isDesktop, bilgi, undefined, rememberMe))!;
 }
 
+/** İade hakkı hangi hesabın ödemesine bakar: ekip üyesinde yok, yöneticide paket sahibi. */
+function refundAccountId(user: Pick<User, "id" | "isTeamMember" | "teamOwnerId" | "teamMemberRole">): string | null {
+  if (!user.isTeamMember || !user.teamOwnerId) return user.id;
+  return user.teamMemberRole === "MANAGER" ? user.teamOwnerId : null;
+}
+
 async function sessionResult(
   user: User,
   accessToken: string,
@@ -358,14 +365,14 @@ async function sessionResult(
   if (user.plan !== "FREE") {
     try {
       const lastCheckout = await prisma.paymentCheckout.findFirst({
-        where: { userId: user.id, status: "completed" },
+        where: { userId: refundAccountId(user) ?? "", status: "completed", ...PLAN_CHECKOUT_WHERE },
         orderBy: { completedAt: "desc" },
-        select: { completedAt: true, createdAt: true },
+        select: { completedAt: true, createdAt: true, aiFullAccessAt: true },
       });
       if (lastCheckout) {
         const completedAt = lastCheckout.completedAt ?? lastCheckout.createdAt;
         const ageMs = Date.now() - completedAt.getTime();
-        publicUser.refundEligible = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000;
+        publicUser.refundEligible = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000 && !lastCheckout.aiFullAccessAt;
       } else {
         publicUser.refundEligible = false;
       }
@@ -1095,14 +1102,14 @@ export async function getUserById(userId: string) {
 
   if (user.plan !== "FREE") {
     const lastCheckout = await prisma.paymentCheckout.findFirst({
-      where: { userId, status: "completed" },
+      where: { userId: refundAccountId(user) ?? "", status: "completed", ...PLAN_CHECKOUT_WHERE },
       orderBy: { completedAt: "desc" },
-      select: { completedAt: true, createdAt: true },
+      select: { completedAt: true, createdAt: true, aiFullAccessAt: true },
     });
     if (lastCheckout) {
       const completedAt = lastCheckout.completedAt ?? lastCheckout.createdAt;
       const ageMs = Date.now() - completedAt.getTime();
-      publicUser.refundEligible = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000;
+      publicUser.refundEligible = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000 && !lastCheckout.aiFullAccessAt;
     } else {
       publicUser.refundEligible = false;
     }

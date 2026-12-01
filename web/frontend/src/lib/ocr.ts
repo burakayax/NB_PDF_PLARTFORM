@@ -5,8 +5,11 @@ import { prepareForOcr, type OcrPrepared } from "./ocrPrep";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
-const MAX_OCR_PAGES = 30; // OCR yavaş — sayfa sınırı (maliyet/süre)
-const MAX_TEXT_CHARS = 180_000;
+export const MAX_OCR_PAGES = 30;
+/** Metin okumada (yapay zekâ araçları, sözleşme denetçisi) sayfa sınırı. */
+export const MAX_TEXT_OCR_PAGES = 120; // OCR yavaş — sayfa sınırı (maliyet/süre)
+/** Yapay zekâ sınırının 1 fazlası: aşan belge sessizce kısalmaz, açıkça reddedilir. */
+const MAX_TEXT_CHARS = 360_001;
 
 /**
  * Self-host dil verisi: tessdata_best (float LSTM). Ölçümde tessdata 4.0.0'a göre belirgin daha az hata
@@ -371,7 +374,7 @@ export async function ocrPdfToText(
 ): Promise<string> {
   const data = new Uint8Array(await file.arrayBuffer());
   const doc = await pdfjsLib.getDocument({ data, isEvalSupported: false }).promise;
-  const totalPages = Math.min(doc.numPages, MAX_OCR_PAGES);
+  const totalPages = Math.min(doc.numPages, MAX_TEXT_OCR_PAGES);
 
   let completedPages = 0;
   const worker = await createWorker("tur+eng", 1, {
@@ -419,5 +422,5 @@ export async function ocrPdfToText(
     await worker.terminate();
     await doc.destroy();
   }
-  return out.slice(0, MAX_TEXT_CHARS).trim();
+  return out.length > MAX_TEXT_CHARS ? out.slice(0, MAX_TEXT_CHARS) : out.trim();
 }

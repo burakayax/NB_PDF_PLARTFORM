@@ -16,6 +16,10 @@ import {
   translationCreditCost,
   totalSegmentChars,
   MAX_TRANSLATE_CHARS,
+  AI_MAX_DOC_CHARS,
+  AI_MAX_COMPARE_CHARS,
+  docCreditUnits,
+  translationTextCreditCost,
   type ChatTurn,
 } from "./ai.service.js";
 import {
@@ -30,10 +34,23 @@ import { grantRedactPass } from "./redact-access.js";
 import { generateQuiz, quizCreditCost, parseQuizTypes, QUIZ_LIMITS, type QuizLevel } from "./quiz.service.js";
 import { isContractReviewOpen } from "./contract-review.controller.js";
 import { closedAiTools, closedAiToolNotes } from "./ai-tool-switch.js";
-import { getAiQuota, reserveAiQuota, refundAiQuota, grantAiCredits, TOPUP_PACKS, topupPackById } from "./ai.quota.js";
+import { getAiQuota, reserveAiQuota, refundAiQuota, grantAiCredits, resolveAiAccount, aiHoldMessage, TOPUP_PACKS, topupPackById, type AiReceipt } from "./ai.quota.js";
+import { waiveRefundForFullAiAccess } from "./ai-refund-hold.js";
+import { resolvePurchaser } from "../../lib/purchaser.js";
+import { logger } from "../../lib/file-log.js";
 
-/** Gönderilebilecek ham metin üst sınırı (service ayrıca 60K'ya kırpar). */
+/** Soru üretiminde gönderilen ham metin üst sınırı (service ayrıca ilk bölümü kullanır). */
 const MAX_TEXT = 200_000;
+
+/** Sınırı aşan belge yarım işlenmez; hak düşülmeden reddedilir. */
+function ensureReadable(chars: number, limit = AI_MAX_DOC_CHARS): void {
+  if (chars <= limit) return;
+  throw new HttpError(
+    413,
+    `Belge tek işlemde okunamayacak kadar uzun (${Math.round(chars / 1000)} bin karakter; üst sınır ` +
+      `${limit / 1000} bin). Belgeyi bölüp parça parça işleyin. Hakkınız düşülmedi.`,
+  );
+}
 
 function getLang(req: Request): "tr" | "en" {
   return req.body?.lang === "en" ? "en" : "tr";
@@ -46,7 +63,7 @@ function getLang(req: Request): "tr" | "en" {
  * Rezervasyon başarılıysa çağıran, yapay zekâ isteği hata verdiğinde
  * `releaseQuota` ile hakkı iade etmekle yükümlüdür.
  */
-async function reserveQuota(req: Request, res: Response, op: string, units = 1): Promise<boolean> {
+async function reserveQuota(req: Request, res: Response, op: string, units = 1): Promise<AiReceipt | null> {
   const u = req.authUser;
   if (!u) {
     throw new HttpError(401, "Oturum gerekli.");
@@ -56,20 +73,21 @@ async function reserveQuota(req: Request, res: Response, op: string, units = 1):
     const quota = await getAiQuota(u.id, u.plan, u.role);
     res.status(429).json({
       error: "quota_exceeded",
-      message:
-        "Aylık AI hakkın ve kredin bitti. Aylık hak ay başında yenilenir; dilersen ek kredi alabilirsin.",
+      message: quota.hold
+        ? aiHoldMessage(quota.hold, units)
+        : "Aylık AI hakkın ve kredin bitti. Aylık hak ay başında yenilenir; dilersen ek kredi alabilirsin.",
       quota,
     });
-    return true;
+    return null;
   }
-  return false;
+  return reserved;
 }
 
 /** İstek başarısız olursa rezerve edilen hakkı iade eder. */
-async function releaseQuota(req: Request, units = 1): Promise<void> {
+async function releaseQuota(req: Request, units = 1, receipt?: AiReceipt): Promise<void> {
   const u = req.authUser;
   if (!u) return;
-  await refundAiQuota(u.id, u.plan, u.role, units);
+  await refundAiQuota(u.id, u.plan, u.role, units, receipt);
 }
 
 /**
@@ -82,8 +100,11 @@ async function runWithQuota<T>(
   op: string,
   work: () => Promise<T>,
   units = 1,
+  /** İşlem sonunda geri verilecek hak (ör. önbellekten yanıtlanan uzun belge sorusu). */
+  refundAfter?: (usage: AiUsage) => number,
 ): Promise<{ ok: true; value: T } | { ok: false }> {
-  if (await reserveQuota(req, res, op, units)) {
+  const receipt = await reserveQuota(req, res, op, units);
+  if (!receipt) {
     return { ok: false };
   }
   const logId = await openAiLedger(req, op, units);
@@ -93,9 +114,14 @@ async function runWithQuota<T>(
       usage = u;
     });
     await closeAiLedger(logId, "DONE", false, value, usage);
+    const back = usage && refundAfter ? Math.min(units - 1, refundAfter(usage)) : 0;
+    if (back > 0) {
+      await releaseQuota(req, back, receipt);
+      if (logId) await prisma.aiRequestLog.update({ where: { id: logId }, data: { units: units - back } }).catch(() => {});
+    }
     return { ok: true, value };
   } catch (error) {
-    await releaseQuota(req, units);
+    await releaseQuota(req, units, receipt);
     await closeAiLedger(logId, "FAILED", true, undefined, usage);
     throw error;
   }
@@ -171,6 +197,33 @@ export async function toolStatusController(_req: Request, res: Response): Promis
   res.json({ notes: await closedAiToolNotes(undefined) });
 }
 
+/**
+ * POST /api/ai/refund-hold/unlock { accept: true } → { quota }
+ * İlk 7 gün sınırını kaldırır; karşılığında o paket ödemesinin 7 günlük iade garantisi sona erer.
+ * Yalnız paket sahibi ya da yöneticisi (para kararı).
+ */
+export async function unlockAiHoldController(req: Request, res: Response): Promise<void> {
+  const u = req.authUser;
+  if (!u) {
+    throw new HttpError(401, "Oturum gerekli.");
+  }
+  if (req.body?.accept !== true) {
+    throw new HttpError(400, "7 günlük iade garantisinden vazgeçtiğinizi onaylamanız gerekir.");
+  }
+  const purchaser = await resolvePurchaser(u.id);
+  const payer = await prisma.user.findUnique({ where: { id: purchaser.payerId }, select: { plan: true } });
+  const account = await resolveAiAccount(purchaser.payerId, payer?.plan, undefined);
+  if (!account.hold) {
+    throw new HttpError(409, "Hesabınızda ilk 7 gün sınırı bulunmuyor.");
+  }
+  await waiveRefundForFullAiAccess(account.usageUserId, purchaser.actorId);
+  logger.info("ai", "ilk 7 gün sınırı kaldırıldı, iade garantisinden vazgeçildi", {
+    userId: account.usageUserId,
+    actorId: purchaser.actorId,
+  });
+  res.json({ quota: await getAiQuota(u.id, u.plan, u.role) });
+}
+
 /** GET /api/ai/quota → { quota } */
 export async function quotaController(req: Request, res: Response): Promise<void> {
   const u = req.authUser;
@@ -181,14 +234,31 @@ export async function quotaController(req: Request, res: Response): Promise<void
   res.json({ quota, contractReviewOpen: await isContractReviewOpen(u.role), closedTools: await closedAiTools(u.role), closedNotes: await closedAiToolNotes(u.role) });
 }
 
+/** Modelin yarım ya da okunamayan yanıtı kullanıcıya anlaşılır hata olur; hak iade edilir. */
+async function asAiResult<T>(work: () => Promise<T>): Promise<T> {
+  try {
+    return await work();
+  } catch (e) {
+    if (e instanceof Error && e.message === "AI_OUTPUT_TRUNCATED") {
+      throw new HttpError(422, "Sonuç tamamlanamadı: belge bu işlem için fazla yoğun. Belgeyi bölüp tekrar deneyin. Hakkınız düşülmedi.");
+    }
+    if (e instanceof Error && e.message === "AI_REDACT_PARSE") {
+      throw new HttpError(422, "Tarama sonucu okunamadı. Hakkınız düşülmedi; lütfen tekrar deneyin.");
+    }
+    throw e;
+  }
+}
+
 /** POST /api/ai/summarize — { text, lang? } → { summary, quota } */
 export async function summarizeController(req: Request, res: Response): Promise<void> {
   const text = typeof req.body?.text === "string" ? req.body.text : "";
   if (!text.trim()) {
     throw new HttpError(400, "Özetlenecek metin boş. PDF'ten metin çıkarılamamış olabilir.");
   }
+  ensureReadable(text.length);
   const run = await runWithQuota(req, res, "summarize", () =>
-    summarizeDocument(text.slice(0, MAX_TEXT), getLang(req)),
+    asAiResult(() => summarizeDocument(text, getLang(req))),
+    docCreditUnits(text.length),
   );
   if (!run.ok) return;
   const u = req.authUser!;
@@ -202,20 +272,29 @@ export async function extractController(req: Request, res: Response): Promise<vo
   if (!text.trim()) {
     throw new HttpError(400, "Veri çıkarılacak metin boş. PDF'ten metin çıkarılamamış olabilir.");
   }
-  const run = await runWithQuota(req, res, "extract", async () => {
+  ensureReadable(text.length);
+  const run = await runWithQuota(req, res, "extract", () => asAiResult(async () => {
     try {
-      return await extractData(text.slice(0, MAX_TEXT), getLang(req));
+      return await extractData(text, getLang(req));
     } catch (e) {
       if (e instanceof Error && e.message === "AI_EXTRACT_PARSE") {
         throw new HttpError(422, "Belgeden yapılandırılmış veri çıkarılamadı. Farklı bir belge deneyin.");
       }
       throw e;
     }
-  });
+  }), docCreditUnits(text.length));
   if (!run.ok) return;
   const u = req.authUser!;
   const quota = await getAiQuota(u.id, u.plan, u.role);
   res.json({ data: run.value, quota });
+}
+
+function translateTooLong(chars: number): HttpError {
+  return new HttpError(
+    413,
+    `Belge tek seferde çevrilemeyecek kadar uzun (${Math.round(chars / 1000)} bin karakter; ` +
+      `üst sınır ${Math.round(MAX_TRANSLATE_CHARS / 1000)} bin). Belgeyi bölüp parça parça çevirin.`,
+  );
 }
 
 /** POST /api/ai/translate — { text, target } → { translation, quota } */
@@ -225,8 +304,13 @@ export async function translateController(req: Request, res: Response): Promise<
   if (!text.trim()) {
     throw new HttpError(400, "Çevrilecek metin boş. PDF'ten metin çıkarılamamış olabilir.");
   }
-  const run = await runWithQuota(req, res, "translate", () =>
-    translateDocument(text.slice(0, MAX_TEXT), target),
+  if (text.length > MAX_TRANSLATE_CHARS) throw translateTooLong(text.length);
+  const run = await runWithQuota(
+    req,
+    res,
+    "translate",
+    () => asAiResult(() => translateDocument(text, target)),
+    translationTextCreditCost(text),
   );
   if (!run.ok) return;
   const u = req.authUser!;
@@ -245,13 +329,7 @@ export async function translateSegmentsController(req: Request, res: Response): 
     throw new HttpError(400, "Çevrilecek metin bulunamadı. PDF'te metin katmanı olmayabilir.");
   }
   const chars = totalSegmentChars(segments);
-  if (chars > MAX_TRANSLATE_CHARS) {
-    throw new HttpError(
-      413,
-      `Belge tek seferde çevrilemeyecek kadar uzun (${Math.round(chars / 1000)} bin karakter; ` +
-        `üst sınır ${Math.round(MAX_TRANSLATE_CHARS / 1000)} bin). Belgeyi bölüp parça parça çevirin.`,
-    );
-  }
+  if (chars > MAX_TRANSLATE_CHARS) throw translateTooLong(chars);
   const cost = translationCreditCost(segments);
   const run = await runWithQuota(req, res, "translate", () => translateSegments(segments, target), cost);
   if (!run.ok) return;
@@ -267,16 +345,18 @@ export async function compareController(req: Request, res: Response): Promise<vo
   if (!textA.trim() || !textB.trim()) {
     throw new HttpError(400, "Karşılaştırmak için iki belge metni de gerekli.");
   }
-  const run = await runWithQuota(req, res, "compare", async () => {
+  ensureReadable(textA.length, AI_MAX_COMPARE_CHARS);
+  ensureReadable(textB.length, AI_MAX_COMPARE_CHARS);
+  const run = await runWithQuota(req, res, "compare", () => asAiResult(async () => {
     try {
-      return await compareDocuments(textA.slice(0, MAX_TEXT), textB.slice(0, MAX_TEXT), getLang(req));
+      return await compareDocuments(textA, textB, getLang(req));
     } catch (e) {
       if (e instanceof Error && e.message === "AI_COMPARE_PARSE") {
         throw new HttpError(422, "Belgeler karşılaştırılamadı. Farklı belgeler deneyin.");
       }
       throw e;
     }
-  });
+  }), docCreditUnits(textA.length + textB.length));
   if (!run.ok) return;
   const u = req.authUser!;
   const quota = await getAiQuota(u.id, u.plan, u.role);
@@ -289,8 +369,10 @@ export async function detectSensitiveController(req: Request, res: Response): Pr
   if (!text.trim()) {
     throw new HttpError(400, "Metin boş.");
   }
+  ensureReadable(text.length);
   const run = await runWithQuota(req, res, "redact", () =>
-    detectSensitive(text.slice(0, MAX_TEXT), getLang(req)),
+    asAiResult(() => detectSensitive(text, getLang(req))),
+    docCreditUnits(text.length),
   );
   if (!run.ok) return;
   const u = req.authUser!;
@@ -323,8 +405,16 @@ export async function chatController(req: Request, res: Response): Promise<void>
     }
   }
 
-  const run = await runWithQuota(req, res, "chat", () =>
-    chatWithDocument(text.slice(0, MAX_TEXT), history, question.slice(0, 2000), getLang(req)),
+  ensureReadable(text.length);
+  const units = docCreditUnits(text.length);
+  const run = await runWithQuota(
+    req,
+    res,
+    "chat",
+    () => chatWithDocument(text, history, question.slice(0, 2000), getLang(req)),
+    units,
+    // Belge önbellekten okunduysa (peş peşe soru) maliyet 1 hakkın altındadır: fazlası geri verilir.
+    (usage) => ((usage.cacheReadTokens ?? 0) > usage.inputTokens / 2 ? units - 1 : 0),
   );
   if (!run.ok) return;
   const u = req.authUser!;
@@ -436,7 +526,7 @@ export async function quizController(req: Request, res: Response): Promise<void>
         throw e;
       }
     },
-    quizCreditCost(count),
+    quizCreditCost(count, text.length),
   );
   if (!run.ok) return;
   const u = req.authUser!;

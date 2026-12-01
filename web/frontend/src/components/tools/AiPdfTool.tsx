@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { extractPdfText } from "../../lib/pdfText";
-import { ocrPdfToText } from "../../lib/ocr";
+import { ocrPdfToText, MAX_TEXT_OCR_PAGES } from "../../lib/ocr";
 import { summaryToPdf, pdfBytesToBlob } from "../../lib/summaryPdf";
 import { analyzePdf, editPdfText, EditDailyLimitError, NATIVE_SAVE_DIALOG, type PdfTextEdit, type PdfFontKey } from "../../api";
 import {
@@ -53,6 +53,8 @@ import { AiCreditBadge, creditBalance, monthlyLeft } from "./AiCreditBadge";
 import { AI_MONTHLY_CREDITS_BY_PLAN } from "../../lib/aiCredits";
 import { TopUpModal } from "./TopUpModal";
 import { AiResultNotice } from "./AiResultNotice";
+import { AiScopeWarning } from "./AiScopeWarning";
+import { AI_MAX_DOC_CHARS, AI_QUIZ_CHARS, AI_UNIT_CHARS, docCreditUnits, quizCreditUnits } from "../../lib/aiScope";
 
 type AiMode = "summarize" | "chat" | "extract" | "translate" | "quiz";
 
@@ -154,6 +156,8 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
   const [fileName, setFileName] = useState<string | null>(null);
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [docText, setDocText] = useState("");
+  // Okuma sınırı yüzünden belgenin eksik okunduğu durum (null: tamamı okundu).
+  const [partialRead, setPartialRead] = useState<"scannedPages" | "tooLong" | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [gate, setGate] = useState<null | "login" | "upgrade">(null);
@@ -268,7 +272,8 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
     setPdfFile(f);
     try {
       setBusy(true);
-      const { text, likelyScanned } = await extractPdfText(f);
+      const { text, likelyScanned, truncated, pageCount } = await extractPdfText(f);
+      setPartialRead(likelyScanned ? (pageCount > MAX_TEXT_OCR_PAGES ? "scannedPages" : null) : truncated ? "tooLong" : null);
       if (likelyScanned) {
         // Metin çıkmadı (taranmış/görüntü) → cihazda SESSİZCE hazırla. Kullanıcıya
         // teknik detay (OCR) gösterme; sadece "hazırlanıyor" şeridi.
@@ -780,12 +785,12 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
           <Sparkles className="h-7 w-7" />
         </div>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-black tracking-tight text-white">{title}</h1>
             <span className="rounded-full border border-fuchsia-400/35 bg-fuchsia-500/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-fuchsia-300">
               Pro
             </span>
-            {quota ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} /> : null}
+            {quota ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} accessToken={accessToken} onUnlocked={setQuota} /> : null}
           </div>
           <p className="mt-1 text-sm text-slate-400">{subtitle}</p>
         </div>
@@ -926,6 +931,13 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
             </button>
           </div>
           <div className="mb-4 -mt-2"><AiResultNotice language={language} /></div>
+          {mode !== "translate" && partialRead === "scannedPages" && <AiScopeWarning language={language} kind="scannedPages" />}
+          {mode === "quiz" && docText.length > AI_QUIZ_CHARS && <AiScopeWarning language={language} kind="quizFirstPart" />}
+          {mode !== "translate" && mode !== "quiz" && (docText.length > AI_MAX_DOC_CHARS || partialRead === "tooLong" ? (
+            <AiScopeWarning language={language} kind="tooLong" />
+          ) : docText.length > AI_UNIT_CHARS ? (
+            <AiScopeWarning language={language} kind={mode === "chat" ? "chatCost" : "cost"} units={docCreditUnits(docText.length)} />
+          ) : null)}
 
           {mode === "quiz" ? (
             quiz ? (
@@ -951,7 +963,7 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
               </p>
             ) : (
               <>
-                <QuizOptions tr={tr} count={quizCount} types={quizTypes} level={quizLevel} cost={quizCount > 10 ? 2 : 1} onCount={setQuizCount} onTypes={setQuizTypes} onLevel={setQuizLevel} examTitle={quizExamTitle} label={quizLabel} showPoints={quizPoints} onExamTitle={setQuizExamTitle} onLabel={setQuizLabel} examDate={quizDate} onExamDate={setQuizDate} onShowPoints={setQuizPoints} />
+                <QuizOptions tr={tr} count={quizCount} types={quizTypes} level={quizLevel} cost={quizCreditUnits(quizCount, docText.length)} onCount={setQuizCount} onTypes={setQuizTypes} onLevel={setQuizLevel} examTitle={quizExamTitle} label={quizLabel} showPoints={quizPoints} onExamTitle={setQuizExamTitle} onLabel={setQuizLabel} examDate={quizDate} onExamDate={setQuizDate} onShowPoints={setQuizPoints} />
                 <button type="button" onClick={() => void runQuiz()}
                   className="group flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-violet-600 to-indigo-600 px-6 py-4 text-[15px] font-bold text-white shadow-[0_12px_32px_-10px_rgba(168,85,247,0.7)] transition hover:brightness-110">
                   <ListChecks className="h-5 w-5" />

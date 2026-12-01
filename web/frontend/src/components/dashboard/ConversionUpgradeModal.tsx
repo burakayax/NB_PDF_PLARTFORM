@@ -19,20 +19,20 @@ function copy(language: Language) {
       ? "Limit sizi yavaşlatmasın. Üst planla daha fazla işlem, daha büyük dosyalar ve tüm yapay zekâ araçları anında açılır."
       : "Don't let limits slow you down. A higher plan instantly unlocks more operations, larger files, and every AI tool.",
     speedStrip: tr
-      ? "Üst planlarda daha fazla işlem, daha büyük dosyalar ve öncelikli işlem kuyruğu."
-      : "Higher plans include more operations, larger files, and a priority queue.",
+      ? "Üst planlarda daha fazla işlem ve daha büyük dosyalar."
+      : "Higher plans include more operations and larger files.",
     features: tr
       ? [
           "Daha fazla aylık işlem",
           "Daha büyük dosya boyutu",
           "✨ Yapay zekâ araçları (özetle, veri çıkar…)",
-          "Öncelikli işlem kuyruğu",
+          "Daha çok araç açık",
         ]
       : [
           "More monthly operations",
           "Larger file size support",
           "✨ AI tools (summarize, extract…)",
-          "Priority processing queue",
+          "More tools unlocked",
         ],
     guarantee: tr
       ? "🛡️ 7 gün para iade garantisi — risksiz deneyin."

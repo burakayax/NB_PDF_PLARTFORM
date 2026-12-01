@@ -1,3 +1,4 @@
+import { inviteMatchesEmail, withoutInviteToken } from "./invite-proof.js";
 import crypto from "crypto";
 import { prisma } from "../../lib/prisma.js";
 import { HttpError } from "../../lib/http-error.js";
@@ -10,13 +11,24 @@ import {
 } from "../email/teamEmails.js";
 
 import { businessMonthlyOps } from "../../lib/plan-catalogue.js";
+import {
+  memberSeatCapacity,
+  totalExtraSeats,
+  releaseTeamUser,
+  syncTeamEntitlement,
+  syncTeamSafely,
+} from "../../lib/team-entitlement.js";
 import { getSavedLimits } from "../../lib/packages-config.service.js";
 
-export async function createTeamForOwner(ownerId: string, ownerName: string) {
-  const existing = await prisma.team.findUnique({ where: { ownerId } });
+export async function createTeamForOwner(
+  ownerId: string,
+  ownerName: string,
+  db: Pick<typeof prisma, "team"> = prisma,
+) {
+  const existing = await db.team.findUnique({ where: { ownerId } });
   if (existing) return existing;
 
-  return prisma.team.create({
+  return db.team.create({
     data: {
       name: `${ownerName} Ekibi`,
       ownerId,
@@ -37,13 +49,15 @@ export async function inviteTeamMember(
     where: { id: teamId },
     include: {
       members: { where: { inviteStatus: { not: "REVOKED" } } },
+      seatGrants: true,
     },
   });
   if (!team) throw new HttpError(404, "Ekip bulunamadı.");
 
-  const totalSeats = team.maxSeats + team.extraSeats;
-  const activeCount = team.members.length;
-  if (activeCount >= totalSeats) {
+  if (team.subscriptionStatus !== "ACTIVE") throw new HttpError(403, "TEAM_SUBSCRIPTION_EXPIRED");
+
+  // "5 kişi dahil" ekip sahibini de sayar.
+  if (team.members.length >= memberSeatCapacity(team)) {
     throw new HttpError(402, "SEAT_LIMIT_REACHED");
   }
 
@@ -75,7 +89,34 @@ export async function acceptTeamInvite(token: string, userId: string) {
   });
   if (!member) throw new HttpError(404, "INVITE_NOT_FOUND");
   if (member.inviteStatus !== "PENDING") throw new HttpError(400, "INVITE_ALREADY_USED");
-  if (member.team.subscriptionStatus !== "ACTIVE") throw new HttpError(403, "TEAM_SUBSCRIPTION_EXPIRED");
+  // Durum veritabanındaki bayrağa değil, sahibin GERÇEK paketine göre belirlenir.
+  const state = await syncTeamEntitlement(member.team.ownerId);
+  if (!state?.entitled) throw new HttpError(403, "TEAM_SUBSCRIPTION_EXPIRED");
+
+  if (member.team.ownerId === userId) throw new HttpError(400, "OWNER_CANNOT_JOIN_OWN_TEAM");
+  // Davet kişiye özeldir: yalnız davet edilen adresin hesabı kabul edebilir.
+  const account = await prisma.user.findUnique({ where: { id: userId }, select: { email: true } });
+  if (!account || !inviteMatchesEmail(member.inviteEmail, account.email)) {
+    throw new HttpError(403, "INVITE_EMAIL_MISMATCH");
+  }
+  const ownTeam = await prisma.team.findUnique({ where: { ownerId: userId } });
+  if (ownTeam?.subscriptionStatus === "ACTIVE") throw new HttpError(400, "ALREADY_TEAM_OWNER");
+
+  // Bir kullanıcının tek üyelik satırı olabilir: başka ekipte etkinse reddet, eski kaydı boşa çıkar.
+  const previous = await prisma.teamMember.findUnique({ where: { userId }, include: { team: true } });
+  if (previous && previous.id !== member.id) {
+    if (previous.inviteStatus === "ACCEPTED" && previous.team.subscriptionStatus === "ACTIVE") {
+      throw new HttpError(400, "ALREADY_IN_ANOTHER_TEAM");
+    }
+    await prisma.teamMember.update({
+      where: { id: previous.id },
+      data: { userId: null, inviteStatus: "REVOKED", revokedAt: previous.revokedAt ?? new Date() },
+    });
+  }
+
+  const seated = await prisma.teamMember.count({ where: { teamId: member.teamId, inviteStatus: "ACCEPTED" } });
+  const seatGrants = await prisma.teamSeatGrant.findMany({ where: { teamId: member.teamId } });
+  if (seated >= memberSeatCapacity({ ...member.team, seatGrants })) throw new HttpError(402, "SEAT_LIMIT_REACHED");
 
   const updated = await prisma.teamMember.update({
     where: { id: member.id },
@@ -115,21 +156,34 @@ export async function revokeTeamMember(teamId: string, memberId: string, ownerId
     data: { inviteStatus: "REVOKED", revokedAt: new Date() },
   });
 
-  // Üyenin kişisel planı FREE'ye düşürülür ve ekip bağlantısı kesilir.
-  // Ancak ekibin ödenen koltuk kapasitesi (extraSeats) DEĞİŞMEZ —
-  // o koltuk boşalır ve sahibi başka birini davet edebilir.
+  // Üye KENDİ planına döner ve ekip bağlantısı kesilir. Ödenen koltuk sayısı (extraSeats) DEĞİŞMEZ:
+  // koltuk boşalır, sahibi başka birini davet edebilir. Yapay zekâ ve imza hakları ekip havuzunda
+  // sayıldığı için üye değiştirmek yeni hak doğurmaz.
   if (member.userId) {
-    await prisma.user.update({
-      where: { id: member.userId },
-      data: { isTeamMember: false, teamOwnerId: null, plan: "FREE", teamMemberRole: null },
-    });
+    const user = await prisma.user.findUnique({ where: { id: member.userId }, select: { teamOwnerId: true } });
+    if (user?.teamOwnerId === ownerId) await releaseTeamUser(member.userId);
   }
+  // Koltuk açıldıysa askıdaki üye (varsa) geri gelir.
+  await syncTeamSafely(ownerId);
 }
 
-export async function getTeamDashboard(teamId: string, ownerId: string) {
+/** Rapor tarih aralığı (bitiş günü dahil). Verilmezse tüm kayıtlar. */
+export type ActivityRange = { from?: Date; to?: Date };
+
+export function activityRangeWhere(range: ActivityRange = {}) {
+  const valid = (d?: Date) => (d && !Number.isNaN(d.getTime()) ? d : undefined);
+  const from = valid(range.from);
+  const to = valid(range.to);
+  if (!from && !to) return {};
+  const endOfDay = to ? new Date(to.getTime() + 24 * 60 * 60 * 1000 - 1) : undefined;
+  return { createdAt: { ...(from ? { gte: from } : {}), ...(endOfDay ? { lte: endOfDay } : {}) } };
+}
+
+export async function getTeamDashboard(teamId: string, ownerId: string, range: ActivityRange = {}) {
   const team = await prisma.team.findUnique({
     where: { id: teamId },
     include: {
+      seatGrants: true,
       members: {
         include: {
           user: {
@@ -160,7 +214,8 @@ export async function getTeamDashboard(teamId: string, ownerId: string) {
   const enrichedMembers = await Promise.all(
     team.members.map(async (m) => {
       const allActivities = await prisma.teamMemberActivity.findMany({
-        where: { memberId: m.id },
+        where: { memberId: m.id, ...activityRangeWhere(range) },
+        orderBy: { createdAt: "desc" },
       });
       const thisMonth = allActivities.filter((a) => a.createdAt >= monthStart);
 
@@ -199,7 +254,9 @@ export async function getTeamDashboard(teamId: string, ownerId: string) {
   const acceptedMembers = enrichedMembers.filter((m) => m.inviteStatus === "ACCEPTED");
   const summary = {
     activeMembers: acceptedMembers.length,
-    totalSeats: team.maxSeats + team.extraSeats,
+    // Üye koltuğu (ekip sahibi toplam kişi sayısının içindedir, burada sayılmaz).
+    totalSeats: memberSeatCapacity(team),
+    totalPeople: team.maxSeats + totalExtraSeats(team),
     totalOpsThisMonth: acceptedMembers.reduce((s, m) => s + m.stats.thisMonthOps, 0),
     totalPagesAllTime: acceptedMembers.reduce((s, m) => s + m.stats.totalPagesProcessed, 0),
     totalFileSizeGB:
@@ -208,51 +265,12 @@ export async function getTeamDashboard(teamId: string, ownerId: string) {
       ) / 100,
   };
 
-  return { ...team, members: enrichedMembers, summary };
-}
-
-export async function logMemberActivity(
-  userId: string,
-  toolId: string,
-  toolName: string,
-  pageCount: number | null,
-  fileSizeMB: number | null,
-  durationMs: number | null,
-  status: "SUCCESS" | "FAILED",
-  ipAddress: string | null,
-  compressionResult?: {
-    originalSizeMB: number;
-    compressedSizeMB: number;
-    compressionRatio: number;
-  },
-) {
-  const user = await prisma.user.findUnique({ where: { id: userId } });
-  if (!user?.isTeamMember) return;
-
-  const member = await prisma.teamMember.findFirst({
-    where: { userId, inviteStatus: "ACCEPTED" },
-  });
-  if (!member) return;
-
-  await prisma.teamMemberActivity.create({
-    data: {
-      memberId: member.id,
-      toolId,
-      toolName,
-      pageCount,
-      fileSizeMB,
-      durationMs,
-      status,
-      ipAddress,
-      ...(compressionResult
-        ? {
-            originalSizeMB: compressionResult.originalSizeMB,
-            compressedSizeMB: compressionResult.compressedSizeMB,
-            compressionRatio: compressionResult.compressionRatio,
-          }
-        : {}),
-    },
-  });
+  // Süreli (ör. 1 aylık) koltuklardan yalnız süresi dolmamış olanlar ekrana gider.
+  const seatGrants = team.seatGrants
+    .filter((g) => g.endsAt.getTime() > Date.now())
+    .sort((a, b) => a.endsAt.getTime() - b.endsAt.getTime())
+    .map((g) => ({ seats: g.seats, endsAt: g.endsAt }));
+  return { ...team, seatGrants, members: enrichedMembers.map(withoutInviteToken), summary };
 }
 
 export async function setMemberRole(
@@ -276,13 +294,6 @@ export async function setMemberRole(
   return { ok: true, role };
 }
 
-export async function expireTeamSubscription(ownerId: string) {
-  await prisma.team.updateMany({
-    where: { ownerId },
-    data: { subscriptionStatus: "EXPIRED" },
-  });
-}
-
 export async function checkUsageAndNotify() {
   const now = new Date();
   const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -290,6 +301,7 @@ export async function checkUsageAndNotify() {
   const teams = await prisma.team.findMany({
     where: { subscriptionStatus: "ACTIVE" },
     include: {
+      seatGrants: true,
       owner: {
         select: {
           email: true,
@@ -307,7 +319,7 @@ export async function checkUsageAndNotify() {
     const org = team.owner.organization;
     // Sayaç ay başında tembel sıfırlanır; geçen aydan kalan sayı bu ayın kullanımı sayılmaz.
     const usedOps = org && org.lastMonthlyReset >= monthStart ? org.currentMonthOperations : 0;
-    const poolLimit = businessMonthlyOps(team.extraSeats, savedBusinessBase);
+    const poolLimit = businessMonthlyOps(totalExtraSeats(team), savedBusinessBase);
     const usageRatio = usedOps / poolLimit;
     if (usageRatio >= 0.8 && usageRatio < 1.0) {
       const patronName = [team.owner.firstName, team.owner.lastName].filter(Boolean).join(" ") || team.owner.email;

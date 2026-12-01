@@ -9,12 +9,16 @@ import {
   incrementQuota,
   checkAndIncrementQuota,
   getQuotaSummary,
+  chargeExtraOperations,
+  operationWeight,
 } from "../../lib/quota.js";
+import { MAX_SERVER_BATCH } from "../../lib/plan-catalogue.js";
 import { canExecute } from "./entitlement.engine.js";
 import { notePdfHeartbeat, recordHttpFailure } from "../../lib/service-health.js";
 import { recordToolCall } from "../../lib/tool-call-log.js";
 import { consumeEditorDownload, peekEditorDownload } from "./editor-download.service.js";
 import { downloadLogCreateSchema, entitlementBodySchema } from "./entitlement.schema.js";
+import { getSpendableBonus } from "../ai/ai.quota.js";
 
 function clientIpFromRequest(request: Request): string | null {
   const xff = request.headers["x-forwarded-for"];
@@ -59,7 +63,21 @@ export async function entitlementCheckController(
     resetAt: result.resetAt?.toISOString() ?? null,
     watermarkEnabled: result.watermarkEnabled ?? false,
     fileSizeLimitMB: result.fileSizeLimitMB ?? 999999,
+    plan: result.plan ?? null,
   });
+}
+
+/** POST /api/entitlement/charge-extra — toplu işlemin ek dosyaları için hak düşer. */
+export async function chargeExtraController(request: Request, response: Response) {
+  const userId = request.authUser?.id;
+  if (!userId) {
+    throw new HttpError(401, "Authentication is required.");
+  }
+  const { toolId, files } = z
+    .object({ toolId: z.string().trim().min(1).max(64), files: z.number().int().min(2).max(MAX_SERVER_BATCH) })
+    .parse(request.body);
+  const charged = await chargeExtraOperations(userId, (files - 1) * operationWeight(toolId));
+  response.status(200).json({ ok: true, charged });
 }
 
 /**
@@ -134,7 +152,7 @@ export async function entitlementBalanceController(
   }
 
   // Hoş geldin hediyesi / satın alınmış AI kredisi (ücretsiz üyede AI araçlarını açar).
-  const aiRow = await prisma.user.findUnique({ where: { id: userId }, select: { bonusAiCredits: true } });
+  const aiBonusCredits = await getSpendableBonus(userId, summary.plan, request.authUser?.role);
 
   // Ücretli planlar için abonelik başlangıç ve bitiş tarihleri
   let subscriptionExpiry: string | null = null;
@@ -179,7 +197,7 @@ export async function entitlementBalanceController(
     // Süreli (geçici) plan: bitiş tarihi + bitince dönülecek plan (yoksa null).
     overrideExpiresAt: summary.overrideExpiresAt,
     basePlan: summary.basePlan,
-    aiBonusCredits: Math.max(0, aiRow?.bonusAiCredits ?? 0),
+    aiBonusCredits,
   });
 }
 

@@ -22,6 +22,8 @@ import { ToolRating } from "../common/ToolRating";
 import { AiCreditBadge } from "./AiCreditBadge";
 import { TopUpModal } from "./TopUpModal";
 import { AiResultNotice } from "./AiResultNotice";
+import { AiScopeWarning } from "./AiScopeWarning";
+import { AI_MAX_DOC_CHARS, AI_UNIT_CHARS, docCreditUnits } from "../../lib/aiScope";
 import { detectSensitiveByRegex } from "../../lib/redactDetectors";
 
 type Item = { id: string; type: string; label: string; value: string; checked: boolean };
@@ -109,7 +111,7 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
       const extras = await inspectRedactExtras(f);
       setLimits(extras);
       setFile(f);
-      const pageText = (await extractPdfText(f)).text;
+      const pageText = (await extractPdfText(f, { wholeDocument: true })).text;
       const text = [pageText, extras.fieldText].filter((t) => t.trim()).join("\n");
       setDocText(text);
       setItems(regexDetect(text));
@@ -122,7 +124,7 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
     setError(null); setGate(null);
     try {
       setAiBusy(true);
-      const { items: found, quota: q } = await aiDetectSensitive(docText, tr ? "tr" : "en", accessToken, file ? await fileSha256(file) : undefined);
+      const { items: found, quota: q } = await aiDetectSensitive(docText.slice(0, AI_MAX_DOC_CHARS), tr ? "tr" : "en", accessToken, file ? await fileSha256(file) : undefined);
       if (q) setQuota(q);
       const mapped: Item[] = found.map((i) => {
         const lbl = AI_TYPE_LABEL[i.type];
@@ -167,6 +169,8 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
 
   const selectedCount = items.filter((i) => i.checked).length;
   const limitWarnings = redactLimitWarnings(limits, tr ? "tr" : "en");
+  /** Bu belgede isim/adres aramanın bedeli (uzun belge birden çok hak harcar). */
+  const searchUnits = docCreditUnits(docText.length);
   const allChecked = items.length > 0 && items.every((i) => i.checked);
   /** Etikete göre gruplanmış öğeler — kategori bazlı toplu seçim için. */
   const groupedItems = useMemo(() => {
@@ -184,10 +188,10 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
       <div className="mb-5 flex items-start gap-4">
         <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500/25 via-violet-500/20 to-indigo-600/20 text-fuchsia-200 ring-1 ring-fuchsia-400/30 shadow-[0_0_30px_-8px_rgba(232,121,249,0.6)]"><EyeOff className="h-7 w-7" /></div>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-black tracking-tight text-white">{tr ? "Hassas Veri Gizle" : "Redact Sensitive Data"}</h1>
             <span className="rounded-full border border-fuchsia-400/35 bg-fuchsia-500/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-fuchsia-300">Pro</span>
-            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} /> : null}
+            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} accessToken={accessToken} onUnlocked={setQuota} /> : null}
           </div>
           <p className="mt-1 text-sm text-slate-400">{tr ? "TC, IBAN, telefon ve e-postayı cihazda bulur; isim/adresi yapay zekâ ile tespit eder; onayladıklarınızı PDF'ten GERÇEKTEN kaldırır (örtme değil)." : "Finds ID, IBAN, phone and email on your device; detects names/addresses with AI; truly removes what you confirm (not just covers)."}</p>
         </div>
@@ -230,6 +234,11 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
           <TotalSizeWarning message={rejected} className="mb-3" />
           {/* Dosya kabul edilmeden çıkan hata (okunamadı, PDF değil) burada görünür; aksi halde ekran sessiz kalır. */}
           {!file && error ? <p role="alert" className="mb-3 rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300">{error}</p> : null}
+          {file && docText.length > AI_MAX_DOC_CHARS ? (
+            <AiScopeWarning language={language} kind="redactTooLong" />
+          ) : file && !result && docText.length > AI_UNIT_CHARS ? (
+            <AiScopeWarning language={language} kind="cost" units={docCreditUnits(docText.length)} />
+          ) : null}
 
           {!file ? (
             <div onDragOver={(e) => { e.preventDefault(); e.currentTarget.dataset.over = "true"; }} onDragLeave={(e) => { delete e.currentTarget.dataset.over; }}
@@ -255,11 +264,15 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
                 <p key={w} data-redact-limit className="mb-3 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 text-[13px] font-medium text-amber-200">{w}</p>
               ))}
 
-              {quota && !quota.unlimited && quota.remaining === 1 && !aiDone ? (
+              {quota && !quota.unlimited && quota.remaining === searchUnits && !aiDone ? (
                 <p className="mb-3 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 text-[13px] font-medium text-amber-200">
-                  {tr
-                    ? "Son yapay zekâ hakkınız. Bununla isim/adres aratırsanız bu belgeyi bir kez daha gizleyebilirsiniz; gizlemeden sayfadan çıkmayın."
-                    : "This is your last AI allowance. If you use it to find names or addresses, you can still redact this document once. Don't leave the page before you do."}
+                  {searchUnits === 1
+                    ? tr
+                      ? "Son yapay zekâ hakkınız. Bununla isim/adres aratırsanız bu belgeyi bir kez daha gizleyebilirsiniz; gizlemeden sayfadan çıkmayın."
+                      : "This is your last AI allowance. If you use it to find names or addresses, you can still redact this document once. Don't leave the page before you do."
+                    : tr
+                      ? `Bu belgede isim/adres aramak kalan ${searchUnits} hakkınızın tamamını kullanır. Sonrasında bu belgeyi bir kez daha gizleyebilirsiniz; gizlemeden sayfadan çıkmayın.`
+                      : `Searching this document for names or addresses uses all ${searchUnits} of your remaining credits. You can still redact it once afterwards. Don't leave the page before you do.`}
                 </p>
               ) : null}
               {aiDone && quota && !quota.unlimited && (quota.remaining ?? 0) <= 0 ? (

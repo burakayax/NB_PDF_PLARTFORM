@@ -9,6 +9,7 @@ from pathlib import Path
 
 from fastapi import HTTPException
 
+from app.core import mem_gate
 from app.core.operations import cleanup_path, get_engine
 
 engine = get_engine()
@@ -18,6 +19,44 @@ _lock = threading.Lock()
 
 def _now() -> float:
     return time.time()
+
+
+_BUSY_MESSAGE = "Sunucu şu an çok yoğun, işlem başlatılamadı. Lütfen birkaç dakika sonra tekrar deneyin."
+
+
+def _reserve_memory(
+    job: dict,
+    files: tuple[str, ...],
+    *,
+    page_heavy: bool,
+    rank: int,
+    per_file: float = mem_gate.PER_FILE_MB,
+    scan_look: bool = False,
+) -> tuple[bool, int]:
+    """Bellekte yer açılana kadar sessizce bekler (iş "çalışıyor" görünür).
+
+    Dönüş: (devam edilsin mi, bırakılacak ağırlık). İlki False → beklerken iptal edildi.
+    """
+    cost = (
+        mem_gate.estimate_cost_mb(files, page_heavy=page_heavy, per_file=per_file, scan_look=scan_look)
+        if files
+        else 0
+    )
+
+    def cancelled() -> bool:
+        with _lock:
+            return bool(job.get("cancelled"))
+
+    try:
+        reserved = mem_gate.acquire_blocking(
+            cost,
+            timeout=mem_gate.queue_wait_sec("PDF_MEM_JOB_WAIT_SEC", 1800.0),
+            rank=rank,
+            cancelled=cancelled,
+        )
+    except mem_gate.GateTimeout:
+        raise Exception(_BUSY_MESSAGE) from None
+    return reserved is not None, reserved or 0
 
 
 def _serialize(job: dict) -> dict:
@@ -68,7 +107,7 @@ def create_merge_job(
         # sahibinin çıktısını indirebilir ve KENDİ hakkını harcatabilirdi.
         "owner_id": owner_id,
         "status": "queued",
-        "message": "Sıraya alındı.",
+        "message": "Hazırlanıyor...",
         "where": "",
         "current": 0,
         "total": 1,
@@ -83,8 +122,12 @@ def create_merge_job(
     with _lock:
         _jobs[job_id] = job
 
+    files = tuple(str(p) for p in saved_paths)
+    rank = mem_gate.current_rank()
+
     def worker():
         workdir_path = workdir
+        reserved = 0
         try:
             with _lock:
                 if job.get("cancelled"):
@@ -109,6 +152,14 @@ def create_merge_job(
                     job["where"] = where_text
                     job["message"] = "İşlem sürüyor..."
                 return True
+
+            go, reserved = _reserve_memory(job, files, page_heavy=False, rank=rank)
+            if not go:
+                with _lock:
+                    job["status"] = "cancelled"
+                    job["message"] = "İptal edildi."
+                    job["finished_at"] = _now()
+                return
 
             engine.merge_pdfs([str(p) for p in saved_paths], str(output_path), progress_callback=progress_cb, passwords=passwords)
             # Markalama (non-fatal): iptal edilmediyse görünür filigran (sadece
@@ -141,6 +192,7 @@ def create_merge_job(
                     job["message"] = "Birleştirme başarısız oldu."
                 job["finished_at"] = _now()
         finally:
+            mem_gate.release(reserved)
             with _lock:
                 st = job.get("status")
             if st == "cancelled":
@@ -188,7 +240,7 @@ def create_conversion_job(
         "id": job_id,
         "owner_id": owner_id,
         "status": "queued",
-        "message": "Sıraya alındı.",
+        "message": "Hazırlanıyor...",
         "where": "",
         "current": 0,
         "total": 1,
@@ -203,8 +255,14 @@ def create_conversion_job(
     }
     with _lock:
         _jobs[job_id] = job
+    # İsteğin yüklediği dosyalar iş parçacığına elle taşınır (bağlam değişkeni geçmez).
+    files = mem_gate.current_uploads()
+    rank = mem_gate.current_rank()
+    per_file = mem_gate.per_file_mb()
+    scan_look = mem_gate.scan_look_requested()
 
     def worker():
+        reserved = 0
         try:
             with _lock:
                 if job.get("cancelled"):
@@ -224,6 +282,16 @@ def create_conversion_job(
                     job["where"] = where_text
                     job["message"] = running_message
                 return True
+
+            go, reserved = _reserve_memory(
+                job, files, page_heavy=True, rank=rank, per_file=per_file, scan_look=scan_look
+            )
+            if not go:
+                with _lock:
+                    job["status"] = "cancelled"
+                    job["message"] = "İptal edildi."
+                    job["finished_at"] = _now()
+                return
 
             output_path = run(progress_cb)
 
@@ -261,6 +329,7 @@ def create_conversion_job(
                     job["message"] = fail_message
                 job["finished_at"] = _now()
         finally:
+            mem_gate.release(reserved)
             # Çıktı sonuç deposuna kopyalandığı için geçici klasör her durumda
             # temizlenebilir; disk dolmasın.
             cleanup_path(Path(str(workdir)))

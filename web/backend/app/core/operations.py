@@ -20,6 +20,7 @@ from typing import Any, Iterable
 from fastapi import BackgroundTasks, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 
+from app.core import mem_gate
 from app.core.tool_errors import public_message_for_exception
 
 logger = logging.getLogger(__name__)
@@ -142,6 +143,7 @@ async def save_upload(upload: UploadFile, workdir: Path, filename: str | None = 
                 raise HTTPException(status_code=413, detail=f"Bu dosya {limit_mb} MB'tan büyük. Planınızda dosya başına en fazla {limit_mb} MB yüklenebilir; dosyayı sıkıştırıp ya da bölüp tekrar deneyin.")
             output.write(chunk)
     await upload.close()
+    mem_gate.note_upload(target_path)
     return target_path
 
 
@@ -170,6 +172,7 @@ async def save_any_upload(upload: UploadFile, workdir: Path, filename: str | Non
                 raise HTTPException(status_code=413, detail=f"Bu dosya {limit_mb} MB'tan büyük. Planınızda dosya başına en fazla {limit_mb} MB yüklenebilir; dosyayı sıkıştırıp ya da bölüp tekrar deneyin.")
             output.write(chunk)
     await upload.close()
+    mem_gate.note_upload(target_path)
     return target_path
 
 
@@ -201,6 +204,14 @@ async def save_office_upload(upload: UploadFile, workdir: Path, filename: str | 
                 raise HTTPException(status_code=413, detail=f"Bu dosya {limit_mb} MB'tan büyük. Planınızda dosya başına en fazla {limit_mb} MB yüklenebilir; dosyayı sıkıştırıp ya da bölüp tekrar deneyin.")
             output.write(chunk)
     await upload.close()
+    if mem_gate.office_too_big(str(target_path)):
+        target_path.unlink(missing_ok=True)
+        raise HTTPException(
+            status_code=413,
+            detail="Bu dosya tek seferde PDF'e çevrilemeyecek kadar büyük (çok fazla satır ya da sayfa). "
+            "Dosyayı bölüp parça parça çevirin. Hakkınız düşülmedi.",
+        )
+    mem_gate.note_upload(target_path)
     return target_path
 
 
@@ -231,7 +242,7 @@ def cleanup_path(path: str | Path) -> None:
 # AĞIR DÖNÜŞÜMLERDE SAYFA SINIRI
 #
 # Word ve PowerPoint dönüşümü sayfa başına ~1 sn sürer ve belleği sayfa sayısıyla
-# büyütür. Sunucu küçük (512 MB bellek, yarım işlemci): 3000+ sayfalık bir belge
+# büyütür. Küçük sunucuda (512 MB bellek, yarım işlemci) 3000+ sayfalık bir belge
 # dakikalarca çalışıp belleği doldurur, sunucu düşer ve sitedeki HERKES "PDF
 # sunucusuna ulaşılamadı" hatası alır. Bu yüzden iş başlamadan, açık bir mesajla
 # reddedilir. Sınırlar ortam değişkeniyle değiştirilebilir.
@@ -242,8 +253,16 @@ _AGIR_ISLEM_SAYFA_SINIRI = {
 }
 
 
+# Büyük sunucuda (bellek kapısı bütçesi bunun üstündeyse; 2 GB'ta ~1400 MB) sınır yükselir.
+# 500 sayfalık, her sayfası farklı taranmış belgeyle ölçüldü (2026-12-01).
+_BUYUK_SUNUCU_BUTCE_MB = 900
+_BUYUK_SUNUCU_SAYFA_SINIRI = 500
+
+
 def _sayfa_siniri(tool: str) -> int:
     env_adi, varsayilan, _ad = _AGIR_ISLEM_SAYFA_SINIRI[tool]
+    if mem_gate.get_gate().budget >= _BUYUK_SUNUCU_BUTCE_MB:
+        varsayilan = _BUYUK_SUNUCU_SAYFA_SINIRI
     try:
         return max(1, int(os.environ.get(env_adi, str(varsayilan))))
     except ValueError:

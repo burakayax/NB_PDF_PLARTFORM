@@ -26,6 +26,7 @@
 import { createHash } from "node:crypto";
 import { prisma } from "../../lib/prisma.js";
 import { businessMonthlySignatureRequests } from "../../lib/plan-catalogue.js";
+import { totalExtraSeats } from "../../lib/team-entitlement.js";
 import { env } from "../../config/env.js";
 import { HttpError } from "../../lib/http-error.js";
 import { createUrlSafeToken, hashToken } from "../../lib/token.js";
@@ -66,13 +67,21 @@ const AYLIK_KONTENJAN: Record<string, number> = {
   STARTER: 3,
   PLUS: 10,
   PRO: 20,
-  // BUSINESS burada YOK: ekip havuzudur (ayda 300 + ek koltuk başına 60; bkz. BUSINESS_TEAM) ve
+  // BUSINESS burada YOK: ekip havuzudur (ayda 300 + ek koltuk başına 20; bkz. BUSINESS_TEAM) ve
   // ekibin tamamı (sahibi + üyeleri) aynı sayaçtan düşer. Eskiden sınırsızdı.
 };
 
 function ayBasi(): Date {
   const simdi = new Date();
   return new Date(Date.UTC(simdi.getUTCFullYear(), simdi.getUTCMonth(), 1));
+}
+
+/** İsteğin düşeceği havuz: ekip üyesiyse ekip sahibi, değilse kullanıcının kendisi. */
+function imzaHavuzSahibi(
+  ownerId: string,
+  kullanici: { isTeamMember: boolean; teamOwnerId: string | null } | null,
+): string {
+  return kullanici?.isTeamMember && kullanici.teamOwnerId ? kullanici.teamOwnerId : ownerId;
 }
 
 /** Bu ay kaç istek gönderilmiş ve hak kaldı mı. */
@@ -98,11 +107,12 @@ export async function imzaKontenjani(ownerId: string): Promise<{
   // BUSINESS: ekip havuzu. Sahibi ve kabul etmiş tüm üyelerin bu ay gönderdiği istekler toplanır;
   // sınır ek koltukla büyür. Ekibi olmayan Business (ör. yönetici hediyesi) tek kişilik havuzdur.
   if (plan === "BUSINESS") {
-    const havuzSahibi = kullanici?.isTeamMember && kullanici.teamOwnerId ? kullanici.teamOwnerId : ownerId;
+    const havuzSahibi = imzaHavuzSahibi(ownerId, kullanici);
     const ekip = await prisma.team.findUnique({
       where: { ownerId: havuzSahibi },
       select: {
         extraSeats: true,
+        seatGrants: true,
         members: { where: { inviteStatus: "ACCEPTED", userId: { not: null } }, select: { userId: true } },
       },
     });
@@ -110,9 +120,14 @@ export async function imzaKontenjani(ownerId: string): Promise<{
       havuzSahibi,
       ...((ekip?.members ?? []).map((m) => m.userId).filter((v): v is string => typeof v === "string")),
     ];
-    const sinir = businessMonthlySignatureRequests(ekip?.extraSeats ?? 0);
+    const sinir = businessMonthlySignatureRequests(ekip ? totalExtraSeats(ekip) : 0);
+    // Havuz damgası olan istekler, gönderen sonradan ekipten çıkarılsa da sayılır (üye değiştirerek
+    // havuz sıfırlanamaz). Damgasız eski kayıtlar şu anki ekip üzerinden sayılmaya devam eder.
     const kullanilan = await prisma.signatureRequest.count({
-      where: { ownerId: { in: kimlikler }, createdAt: { gte: ayBasi() } },
+      where: {
+        createdAt: { gte: ayBasi() },
+        OR: [{ poolOwnerId: havuzSahibi }, { poolOwnerId: null, ownerId: { in: kimlikler } }],
+      },
     });
     return { kullanilan, sinir, kaldi: Math.max(0, sinir - kullanilan) };
   }
@@ -218,9 +233,14 @@ export async function imzaIstegiOlustur(
   }
 
   const token = createUrlSafeToken(32);
+  const gonderenPaket = await prisma.user.findUnique({
+    where: { id: ownerId },
+    select: { plan: true, isTeamMember: true, teamOwnerId: true },
+  });
   const istek = await prisma.signatureRequest.create({
     data: {
       ownerId,
+      poolOwnerId: gonderenPaket?.plan === "BUSINESS" ? imzaHavuzSahibi(ownerId, gonderenPaket) : null,
       title: (girdi.title || girdi.filename || "Belge").slice(0, 200),
       filename: (girdi.filename || "belge.pdf").slice(0, 200),
       originalData: bufferToBytes(girdi.belge),

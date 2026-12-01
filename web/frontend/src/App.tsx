@@ -2,6 +2,7 @@
 // Oturum, abonelik ve dosya yükleme durumunun modüller arasında paylaşılması için tek React ağacında toplanır.
 // Bu bileşen parçalanırsa üst düzey hook ve görünüm geçişleri yeniden kablolanmak zorunda kalır.
 import { withAiMemberGate } from "./components/tools/withAiMemberGate";
+import { ScannedWordNote } from "./components/tools/ScannedWordNote";
 import { applyTheme, isLightReady, setLightReady, useThemePreference } from "./lib/theme";
 import { ACCOUNT_PANEL_PATHS, accountPanelFromPath } from "./lib/accountPaths";
 import {
@@ -140,6 +141,7 @@ import {
   isWorkspaceClientTool,
   CLIENT_PDF_MAX_BYTES,
 } from "./lib/clientPdfFlag";
+import { teamPurchaseRole } from "./lib/teamPurchase";
 import {
   buildResumeDownloadUrl,
   canResumeAfterPayment,
@@ -276,7 +278,6 @@ import {
   formatTargetKb,
 } from "./lib/compressTarget";
 import { runClientPdfTool } from "./lib/clientToolRun";
-import { reportTeamActivity } from "./lib/teamActivity";
 import {
   checkToolSubmission,
   splitNeedsPages,
@@ -2359,61 +2360,6 @@ function App() {
             /* optional */
           }
         }
-        if (isTeamMember && currentToken) {
-          const TOOL_NAMES_TR: Record<string, string> = {
-            split: "PDF Böl",
-            merge: "PDF Birleştir",
-            compress: "PDF Sıkıştır",
-            "pdf-to-word": "PDF'ten Word'e",
-            "word-to-pdf": "Word'den PDF'e",
-            "excel-to-pdf": "Excel'den PDF'e",
-            "pdf-to-excel": "PDF'ten Excel'e",
-            encrypt: "PDF Şifrele",
-            "unlock-pdf": "PDF Kilidi Aç",
-            "delete-pages": "Sayfa Sil",
-            "rotate-pdf": "PDF Döndür",
-            "organize-pdf": "Sayfa Sırala",
-            watermark: "Filigran",
-            "page-numbers": "Sayfa Numarası",
-            "repair-pdf": "PDF Onar",
-            "pdf-to-ppt": "PDF'ten PowerPoint'e",
-            "ppt-to-pdf": "PowerPoint'ten PDF'e",
-            "pdf-to-image": "PDF'ten Görsele",
-            "image-to-pdf": "Görselden PDF'e",
-            "html-to-pdf": "HTML'den PDF'e",
-            "pdf-to-text": "PDF'ten Metne",
-            "flatten-pdf": "PDF Düzleştir",
-            "grayscale-pdf": "PDF Siyah-Beyaz Yap",
-            "resize-pdf": "PDF Sayfa Boyutunu Değiştir",
-            "flip-pdf": "PDF Çevir (Ayna)",
-            "pdf-yatay-yap": "PDF Yatay Yap",
-            "alternate-mix-pdf": "PDF Sırayla Birleştir",
-            "deskew-pdf": "PDF Eğri Taramayı Düzelt",
-            "pdf-to-pdfa": "PDF'ten PDF/A'ya (Arşiv)",
-            "form-doldur": "PDF Form Doldur",
-            "ustveri-temizle": "PDF Gizli Bilgi Temizle",
-            "sayfa-duzeni": "Sayfa Düzeni",
-            "pdf-qr-ekle": "PDF'ye QR Kod Ekle",
-            "pdf-birlestir-icindekiler": "Birleştir + İçindekiler",
-            "imza-iste": "İmza İste",
-            "extract-images": "PDF'ten Görsel Çıkar",
-          };
-          fetch("/api/team/activity", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${currentToken}`,
-            },
-            body: JSON.stringify({
-              toolId,
-              toolName: TOOL_NAMES_TR[toolId] ?? toolId,
-              status: "SUCCESS",
-              pageCount: pageCount ?? null,
-            }),
-          }).catch(() => {
-            /* noop */
-          });
-        }
         applyWorkspaceCleanSlateAfterDownload(toolId);
         // Dosya belleğe alındı ama HENÜZ diske yazılmadı: sonuç ekranı çizilir,
         // kaydetme yeri kullanıcı "İndir"e bastığında sorulur. Aynı baytlar
@@ -2513,9 +2459,6 @@ function App() {
           } catch {
             /* noop */
           }
-        }
-        if (isTeamMember && accessToken) {
-          reportTeamActivity({ accessToken, toolId: "merge", language });
         }
         applyWorkspaceCleanSlateAfterDownload("merge");
         // Keep the already-downloaded bytes so the user can re-open/share them
@@ -3847,11 +3790,13 @@ function App() {
   // PDF'ten Word'e: yüklenen dosya taranmış (görüntü) ise önceden bilgi verilir.
   // Kontrol cihazda yapılır; dosya bu iş için sunucuya gönderilmez.
   const [scannedWordWarn, setScannedWordWarn] = useState(false);
+  const [scannedWordPages, setScannedWordPages] = useState(0);
   const wordWarnFile =
     selectedFeatureId === "pdf-to-word" ? uploads[0]?.file ?? null : null;
   const wordWarnEncrypted = uploads[0]?.encrypted ?? false;
   useEffect(() => {
     setScannedWordWarn(false);
+    setScannedWordPages(0);
     if (!wordWarnFile || wordWarnEncrypted) {
       return;
     }
@@ -3861,6 +3806,7 @@ function App() {
       .then((r) => {
         if (!cancelled && r.likelyScanned) {
           setScannedWordWarn(true);
+          setScannedWordPages(r.pageCount);
         }
       })
       .catch(() => {
@@ -5387,14 +5333,6 @@ function App() {
         } catch {
           /* noop */
         }
-      }
-      if (isTeamMember && accessToken) {
-        reportTeamActivity({
-          accessToken,
-          toolId: selectedFeature.id,
-          language,
-          pageCount: directDownloadPageCount ?? null,
-        });
       }
       // Sonuç ekranda gösterilir (ortak ToolResultPanel); dosya henüz diske
       // yazılmadı — kullanıcı "İndir"e basınca kaydetme yeri sorulacak.
@@ -7158,9 +7096,12 @@ function App() {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">
                 {language === "tr"
-                  ? "Taranmış belgelerde metin görüntü olarak durduğundan, yazıları tanıyıp düzenlenebilir hâle getiriyoruz. Orijinal görünümü korumak için elimizden gelenin en iyisini yapacağız; ancak yazı tipi, boşluk ve düzen gibi bazı ayrıntılarda çıktı ile orijinal arasında farklılıklar oluşabilir. Dönüşümden sonra belgeyi gözden geçirmenizi öneririz."
-                  : "In scanned documents the text is stored as an image, so we recognize it and make it editable. We will do our best to preserve the original look; however, some details such as fonts, spacing and layout may differ between the output and the original. We recommend reviewing the document after conversion."}
+                  ? "Taranmış belgelerde metin görüntü olarak durduğundan, yazıları tanıyıp düzenlenebilir hâle getiriyoruz. Yazı tipi, boşluk ve düzen gibi bazı ayrıntılarda çıktı ile orijinal arasında farklılıklar oluşabilir. Dönüşümden sonra belgeyi gözden geçirmenizi öneririz."
+                  : "In scanned documents the text is stored as an image, so we recognize it and make it editable. Some details such as fonts, spacing and layout may differ between the output and the original. We recommend reviewing the document after conversion."}
               </p>
+              <div className="mt-3">
+                <ScannedWordNote language={language} pages={scannedWordPages} />
+              </div>
               <div className="mt-5 flex flex-wrap justify-end gap-2">
                 <button
                   type="button"
@@ -7666,6 +7607,7 @@ function App() {
                   language={language}
                   accessToken={accessToken}
                   isOwner={!user?.isTeamMember}
+                  canPurchase={teamPurchaseRole(user) !== "employee"}
                   currentUserId={user?.id}
                 />
               </Suspense>
@@ -9108,6 +9050,10 @@ function App() {
                               ? "Düz metin içerikli PDF'lerde iyi sonuç alınır. Karmaşık düzen, tablo ve görseller tam olarak korunamayabilir."
                               : "Works well for text-based PDFs. Complex layouts, tables, and images may not be fully preserved."}
                           </div>
+                        ) : null}
+
+                        {selectedFeature.id === "pdf-to-word" && scannedWordWarn ? (
+                          <ScannedWordNote language={language} pages={scannedWordPages} />
                         ) : null}
 
                         {selectedFeature.id === "pdf-to-excel" ? (

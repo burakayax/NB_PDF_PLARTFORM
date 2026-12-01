@@ -708,13 +708,16 @@ function RefundDialog({
   const [err, setErr] = useState<string | null>(null);
 
   const outsideWindow = !row.withinRefundWindow;
-  const canSubmit = reason.trim().length > 0 && (!outsideWindow || force) && !busy;
+  const creditPack = row.kind === "topup";
+  const aiUnlocked = Boolean(row.aiFullAccessAt);
+  const needsForce = outsideWindow || creditPack || aiUnlocked;
+  const canSubmit = reason.trim().length > 0 && (!needsForce || force) && !busy;
 
   const submit = async () => {
     setBusy(true);
     setErr(null);
     try {
-      onDone(await refundAdminPayment(accessToken, row.conversationId, reason.trim(), outsideWindow && force));
+      onDone(await refundAdminPayment(accessToken, row.conversationId, reason.trim(), needsForce && force));
     } catch (e) {
       setErr(e instanceof Error ? e.message : "İade yapılamadı.");
       setBusy(false);
@@ -735,13 +738,19 @@ function RefundDialog({
 
         <p className="mt-3 text-[12px] leading-relaxed text-amber-200">
           Bu işlem geri alınamaz. {row.provider === "paytr" ? "Tutar müşterinin kartına PayTR üzerinden iade edilir. " : ""}
-          Müşterinin planı Ücretsiz'e düşer.
+          {creditPack ? "Hesapta kalan paket kredisi silinir; planı değişmez." : "Müşterinin planı Ücretsiz'e düşer."}
         </p>
 
-        {outsideWindow && (
+        {needsForce && (
           <label className="mt-3 flex items-start gap-2 rounded-lg border border-amber-400/30 bg-amber-500/10 p-3 text-[12px] text-amber-100">
             <input type="checkbox" className="mt-0.5" checked={force} onChange={(e) => setForce(e.target.checked)} />
-            <span>Ödeme {windowDays} günlük iade süresini aşmış. Süreyi bilerek aşarak iade etmek istiyorum.</span>
+            <span>
+              {aiUnlocked && !creditPack
+                ? "Müşteri yapay zekâ hakkının tamamını açıp 7 günlük iade garantisinden vazgeçti. Yine de iade ediyorum."
+                : creditPack
+                ? "Kredi paketi iade edilmez. Bizden kaynaklanan bir hata (ör. çift çekim) olduğu için iade ediyorum."
+                : `Ödeme ${windowDays} günlük iade süresini aşmış. Süreyi bilerek aşarak iade etmek istiyorum.`}
+            </span>
           </label>
         )}
 
