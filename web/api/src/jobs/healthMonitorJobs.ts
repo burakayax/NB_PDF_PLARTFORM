@@ -69,7 +69,8 @@ async function probeGotenberg(healthUrl: string): Promise<void> {
     const r = await fetch(depsUrl, { signal: ctrl.signal });
     clearTimeout(timer);
     const body = (await r.json().catch(() => null)) as { gotenberg?: string } | null;
-    if (!body || typeof body.gotenberg !== "string") return;
+    // "not_configured": ayrı Office sunucusu kullanılmıyor (dönüşüm PDF sunucusunda). Kesinti DEĞİLDİR.
+    if (!body || typeof body.gotenberg !== "string" || body.gotenberg === "not_configured") return;
     await recordHealth("gotenberg", body.gotenberg === "up", body.gotenberg === "up" ? {} : { detail: `gotenberg: ${body.gotenberg}` });
   } catch {
     /* PDF API'ye ulaşılamadı: bu Gotenberg bilgisi değildir, yazılmaz */

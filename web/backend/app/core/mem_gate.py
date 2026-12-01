@@ -27,6 +27,7 @@ import logging
 import os
 import threading
 import time
+import zipfile
 from collections.abc import Callable, Iterable
 from contextvars import ContextVar
 from pathlib import Path
@@ -50,6 +51,17 @@ _DEFAULT_BUDGET_MB = 1450  # sınır okunamazsa (Windows geliştirme): 2 GB sunu
 _MIN_BASELINE_MB = 350  # sonradan yüklenen kütüphaneler için boştaki kullanımın alt sınırı
 _POLL_SEC = 0.2
 AGING_STEP_SEC = 120.0
+# Office → PDF (LibreOffice) ayrı hesaplanır: bellek dosya boyutuyla değil, sıkıştırılmış paketin AÇIK yazı
+# büyüklüğüyle (Excel'de satır sayısı) artar. 2026-12-01 ölçümü (Windows, tepe): küçük dosya ve 26-52 MB
+# görselli Word/sunum ≈620 MB; Excel 30 bin satır 672, 70 bin 1364, 150 bin 1916 MB; Word 1000 sayfa 867 MB.
+OFFICE_BASE_MB = 650
+OFFICE_PER_TEXT_MB = 48
+OFFICE_PER_MEDIA_MB = 0.5
+_OFFICE_LEGACY_PER_FILE_MB = 8
+_OFFICE_FREE_TEXT_MB = {"excel": 8, "other": 3}
+_OFFICE_EXTENSIONS = (".docx", ".doc", ".xlsx", ".xlsm", ".xltx", ".xltm", ".xls", ".pptx", ".ppt")
+_OFFICE_TOO_BIG_SLACK_MB = 150
+_OFFICE_LIMIT_MIN_BUDGET_MB = 900  # küçük sunucuda ret uygulanmaz (eski davranış)
 PLAN_RANKS = {"BUSINESS": 5, "PRO": 4, "PLUS": 3, "STARTER": 2, "FREE": 1}
 GUEST_RANK = 0
 
@@ -234,6 +246,40 @@ def _page_count(path: str) -> int:
         return 0  # şifreli/okunamayan dosya: yalnız boyuttan hesaplanır
 
 
+def office_cost_mb(path: str) -> int:
+    """Bir Office dosyasını PDF'e çevirmenin tahmini bellek ağırlığı."""
+    try:
+        base = int(os.getenv("PDF_MEM_OFFICE_BASE_MB", "").strip() or OFFICE_BASE_MB)
+    except ValueError:
+        base = OFFICE_BASE_MB
+    lower = str(path).lower()
+    try:
+        with zipfile.ZipFile(path) as package:
+            text = media = 0
+            for item in package.infolist():
+                if item.filename.endswith(".xml"):
+                    text += item.file_size
+                elif not item.filename.endswith(".rels"):
+                    media += item.file_size
+    except (OSError, zipfile.BadZipFile):
+        # Eski biçim (.doc/.xls/.ppt): içi okunamaz, dosya boyutundan tahmin edilir.
+        try:
+            return int(base + _OFFICE_LEGACY_PER_FILE_MB * os.path.getsize(path) / (1024 * 1024))
+        except OSError:
+            return base
+    free = _OFFICE_FREE_TEXT_MB["excel" if lower.endswith((".xlsx", ".xlsm", ".xltx", ".xltm")) else "other"]
+    over = max(0.0, text / (1024 * 1024) - free)
+    return int(base + OFFICE_PER_TEXT_MB * over + OFFICE_PER_MEDIA_MB * media / (1024 * 1024))
+
+
+def office_too_big(path: str) -> bool:
+    """Bu dosya sunucuda TEK BAŞINA çalışsa bile belleğe sığmaz mı? (Sığmayanı denemek sunucuyu düşürür.)"""
+    if not str(path).lower().endswith(_OFFICE_EXTENSIONS):
+        return False
+    budget = get_gate().budget
+    return budget >= _OFFICE_LIMIT_MIN_BUDGET_MB and office_cost_mb(str(path)) > budget + _OFFICE_TOO_BIG_SLACK_MB
+
+
 def per_file_mb() -> float:
     """Süren isteğin aracına göre dosya boyutu katsayısı."""
     path = _path.get()
@@ -243,7 +289,11 @@ def per_file_mb() -> float:
 def estimate_cost_mb(files: Iterable[str], *, page_heavy: bool, per_file: float = PER_FILE_MB) -> int:
     size = 0
     pages = 0
+    office = 0  # Office dosyaları sırayla çevrilir: toplam değil, en ağırı sayılır
     for item in files:
+        if str(item).lower().endswith(_OFFICE_EXTENSIONS):
+            office = max(office, office_cost_mb(str(item)))
+            continue
         try:
             size += os.path.getsize(item)
         except OSError:
@@ -251,7 +301,7 @@ def estimate_cost_mb(files: Iterable[str], *, page_heavy: bool, per_file: float 
         if str(item).lower().endswith(".pdf"):
             pages += _page_count(str(item))
     per_page = PER_PAGE_HEAVY_MB if page_heavy else PER_PAGE_LIGHT_MB
-    return int(BASE_MB + per_file * size / (1024 * 1024) + per_page * pages)
+    return max(office, int(BASE_MB + per_file * size / (1024 * 1024) + per_page * pages))
 
 
 def current_uploads() -> tuple[str, ...]:

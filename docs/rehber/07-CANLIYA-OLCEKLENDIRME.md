@@ -222,3 +222,21 @@ hakkını kullanır. Sunucu maliyeti olan bir araç olduğu için kapı dar tutu
   (`INTERNAL_SERVICE_SECRET` iki serviste aynı olmalı; panel durumu gösterir).
 - **Tam geri alma ve ayrıntılar:** `docs/rehber/11-SIKISTIRMA-MISAFIR-HAKKI.md`.
 
+---
+
+## 🖨️ Office dönüşümü için ayrı sunucu (şu an KAPALI — maliyet için tek sunucu)
+
+2026-12-01 kararı: Word/Excel/PowerPoint → PDF şimdilik PDF sunucusunun (nb-pdf-api) içinde yapılır.
+Bu düzen **en az 2 GB** PDF sunucusu içindir; ağır Office dönüşümleri sırayla, tek tek çalışır.
+
+**Yayından sonra Render panelinde (bir kez, elle):**
+1. nb-pdf-api → Environment → `GOTENBERG_URL` satırı duruyorsa silin (dosyadan kaldırmak paneldeki değeri silmez).
+2. Birkaç gerçek Word, Excel ve sunum dosyasını sitede PDF'e çevirip görünümü kontrol edin.
+3. Sorun yoksa **nb-gotenberg** servisini durdurun (Suspend) ki ücret işlemesin.
+
+**Gerçek sunucuda ölçüm:** Bellek payları Windows'ta ölçüldü. Office dönüşümünün taban payı
+`PDF_MEM_OFFICE_BASE_MB` (varsayılan 650) ortam değişkeniyle ayarlanabilir; ölçmeden düşürmeyin.
+
+**Ayrı sunucuya geri dönüş (gelir artınca):** `git log -p -- render.yaml` içinden nb-gotenberg servis bloğunu ve
+nb-pdf-api altındaki `GOTENBERG_URL` (fromService) satırlarını geri ekleyin, servisi 2 GB planla açın.
+Kod tarafında değişiklik gerekmez (`infra/gotenberg/Dockerfile` duruyor).

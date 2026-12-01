@@ -204,6 +204,13 @@ async def save_office_upload(upload: UploadFile, workdir: Path, filename: str | 
                 raise HTTPException(status_code=413, detail=f"Bu dosya {limit_mb} MB'tan büyük. Planınızda dosya başına en fazla {limit_mb} MB yüklenebilir; dosyayı sıkıştırıp ya da bölüp tekrar deneyin.")
             output.write(chunk)
     await upload.close()
+    if mem_gate.office_too_big(str(target_path)):
+        target_path.unlink(missing_ok=True)
+        raise HTTPException(
+            status_code=413,
+            detail="Bu dosya tek seferde PDF'e çevrilemeyecek kadar büyük (çok fazla satır ya da sayfa). "
+            "Dosyayı bölüp parça parça çevirin. Hakkınız düşülmedi.",
+        )
     mem_gate.note_upload(target_path)
     return target_path
 
