@@ -259,10 +259,7 @@ export function topupCheckoutAmount(
  * Kredi başına fiyat, paket büyüdükçe düşer (50 → 500).
  */
 export const TOPUP_PACKS = [
-  // Pay-per-use — abone olmayan kullanıcı için tek/az işlem (basit araçlar).
-  { id: "ai-1", credits: 1, priceUSD: 0.99, priceTRY: 29 },
-  { id: "ai-5", credits: 5, priceUSD: 3.49, priceTRY: 89 },
-  // Toplu paketler.
+  // En küçük paket 50 kredidir (2026-12-01); 1 ve 5 kredilik paketler kaldırıldı.
   { id: "ai-50", credits: 50, priceUSD: 4.99, priceTRY: 359 },
   // Tek bir (en uzun belge dahil) sözleşme denetimini karşılayan en küçük paket.
   { id: "ai-125", credits: 125, priceUSD: 10.49, priceTRY: 759 },
