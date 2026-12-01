@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { HelpCircle } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import type { AiQuota } from "../../api/ai";
+import { AiHoldNote } from "./AiHoldNote";
 import { AI_TOOL_COSTS } from "../../lib/aiCredits";
 
 /** Aylık kalan hak (kredi HARİÇ). Eski/yeni sunucu uyumu için yedekli hesap. */
@@ -153,10 +154,15 @@ export function AiCreditBadge({
   quota,
   language,
   onTopUp,
+  accessToken,
+  onUnlocked,
 }: {
   quota: AiQuota;
   language: Language;
   onTopUp?: () => void;
+  /** İlk 7 gün sınırı için "Tamamını şimdi aç" (ikisi de verilirse düğme çıkar). */
+  accessToken?: string | null;
+  onUnlocked?: (quota: AiQuota) => void;
 }) {
   const tr = language === "tr";
   if (quota.unlimited) {
@@ -171,7 +177,7 @@ export function AiCreditBadge({
   const credits = creditBalance(quota);
   const monthlyEmpty = monthly <= 0;
   return (
-    <span className="inline-flex flex-wrap items-center gap-1.5">
+    <span className={`inline-flex flex-wrap items-center gap-1.5 ${quota.hold ? "w-full basis-full" : ""}`}>
       {(quota.limit ?? 0) > 0 && (
         <>
           <span
@@ -200,6 +206,7 @@ export function AiCreditBadge({
           + {tr ? "Kredi" : "Credits"}
         </button>
       )}
+      {quota.hold && <AiHoldNote hold={quota.hold} language={language} accessToken={accessToken ?? null} onUnlocked={onUnlocked} />}
     </span>
   );
 }

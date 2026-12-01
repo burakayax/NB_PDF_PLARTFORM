@@ -11,8 +11,6 @@ import type { PlanDefinition, PlanId } from "./planConfig";
  */
 
 export const KDV_RATE = 0.2;
-/** Yıllık ödemede ek koltuklara uygulanan katsayı (10 ay fiyatına 12 ay, %17 indirim) — sunucuyla AYNI. */
-export const YEARLY_SEAT_DISCOUNT = 0.83;
 /** Ek koltuk (kişi/ay) — `web/api/src/lib/plan-catalogue.ts` → EXTRA_SEAT_PRICE ile AYNI. TL KDV dahil. */
 export const EXTRA_SEAT_UNIT = { TRY: 299, USD: 9.99 } as const;
 
@@ -125,6 +123,8 @@ export function buildCheckoutQuote(input: {
   exportExemption?: boolean;
   /** Sunucudaki güncel ek koltuk fiyatı (verilmezse koddaki varsayılan). */
   seatUnit?: { TRY: number; USD: number };
+  /** Dönem içi ek koltuk alımı (seatsOnly): sunucunun verdiği kalan gün katsayısı. */
+  seatFactor?: number | null;
 }): CheckoutQuote | null {
   const { plan, cycle, currency, seatsOnly } = input;
   if (!seatsOnly && !plan) return null;
@@ -142,7 +142,12 @@ export function buildCheckoutQuote(input: {
   const seatUnitGross = (input.seatUnit ?? EXTRA_SEAT_UNIT)[currency];
   const seatUnitNet = currency === "TRY" ? round2(seatUnitGross / (1 + KDV_RATE)) : seatUnitGross;
   const seatMonthly = seatCount * seatUnitNet;
-  const seatTotal = yearly ? round2(seatMonthly * 12 * YEARLY_SEAT_DISCOUNT) : seatMonthly;
+  const seatTotal =
+    seatsOnly && input.seatFactor != null
+      ? round2(seatMonthly * input.seatFactor)
+      : yearly
+        ? round2(seatMonthly * 12)
+        : seatMonthly;
 
   const listNet = round2(planNet + seatTotal);
   let net = listNet;

@@ -1,11 +1,18 @@
 import type { Request, Response } from "express";
-import { summarizeDocument, extractData, translateDocument } from "../ai/ai.service.js";
-import { getAiQuota, reserveAiQuota, refundAiQuota } from "../ai/ai.quota.js";
+import {
+  summarizeDocument,
+  extractData,
+  translateDocument,
+  translationTextCreditCost,
+  AI_MAX_DOC_CHARS,
+  MAX_TRANSLATE_CHARS,
+  docCreditUnits,
+} from "../ai/ai.service.js";
+import { getAiQuota, reserveAiQuota, refundAiQuota, type AiReceipt } from "../ai/ai.quota.js";
 import { extractPdfText } from "../../lib/pdf-text.js";
 import { problem } from "./v1.errors.js";
 import type { ApiUser } from "./v1.middleware.js";
 
-const MAX_TEXT = 200_000;
 
 function apiUser(res: Response): ApiUser {
   return (res.locals as { apiUser?: ApiUser }).apiUser as ApiUser;
@@ -42,17 +49,21 @@ function getLang(req: Request): "tr" | "en" {
  * İşlemden ÖNCE 1 kredi REZERVE eder (kontrol ve düşüm tek adımda). Kredi yoksa
  * 402 döner ve `true` verir. Aynı anda gelen istekler aynı krediyi harcayamaz.
  */
-async function reserveCredit(res: Response, op: string): Promise<boolean> {
+async function reserveCredit(res: Response, op: string, units = 1): Promise<boolean> {
   const u = apiUser(res);
-  if (await reserveAiQuota(u.id, u.plan, u.role, op)) return false;
+  const receipt = await reserveAiQuota(u.id, u.plan, u.role, op, units);
+  if (receipt) {
+    res.locals.aiReceipt = receipt;
+    return false;
+  }
   problem(res, 402, "insufficient_credits", "AI krediniz tükendi. Kredi paketi (top-up) ekleyin.");
   return true;
 }
 
 /** İstek karşılanamadıysa rezerve edilen krediyi iade eder. */
-async function releaseCredit(res: Response): Promise<void> {
+async function releaseCredit(res: Response, units = 1): Promise<void> {
   const u = apiUser(res);
-  await refundAiQuota(u.id, u.plan, u.role);
+  await refundAiQuota(u.id, u.plan, u.role, units, res.locals.aiReceipt as AiReceipt | undefined);
 }
 
 /** Yanıt: kalan krediyi başlık ve gövdeye ekle (düşüm rezervasyonda yapıldı). */
@@ -89,17 +100,25 @@ async function run(
     problem(res, 400, "invalid_request", "'text' alanı ya da 'file' (PDF) zorunludur.");
     return;
   }
-  if (await reserveCredit(res, opName)) return;
+  // Metin kesilmez: sınırı aşan istek reddedilir, ücret uzunlukla orantılıdır.
+  const translating = opName === "translate";
+  const limit = translating ? MAX_TRANSLATE_CHARS : AI_MAX_DOC_CHARS;
+  if (resolved.text.length > limit) {
+    problem(res, 422, "unprocessable_entity", `Metin çok uzun; bu işlemde tek istekte en çok ${limit} karakter işlenir.`);
+    return;
+  }
+  const units = translating ? translationTextCreditCost(resolved.text) : docCreditUnits(resolved.text.length);
+  if (await reserveCredit(res, opName, units)) return;
   let payload: Record<string, unknown>;
   try {
-    payload = await op(resolved.text.slice(0, MAX_TEXT));
+    payload = await op(resolved.text);
   } catch (error) {
-    await releaseCredit(res);
+    await releaseCredit(res, units);
     throw error;
   }
   if (res.headersSent) {
     // op zaten hata yanıtı yazdı (ör. çıkarım parse hatası) → kredi iade edilir.
-    await releaseCredit(res);
+    await releaseCredit(res, units);
     return;
   }
   await withUsage(res, payload);

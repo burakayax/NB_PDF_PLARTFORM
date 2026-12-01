@@ -9,8 +9,8 @@ import {
   reserveAiQuota,
   refundAiQuota,
   reservePurchasedCredits,
-  refundPurchasedCredits,
-} from "./ai.quota.js";
+  aiHoldMessage,
+  refundPurchasedCredits, type AiReceipt } from "./ai.quota.js";
 import { contractAuditCredits, quickScanCredits } from "../../lib/plan-catalogue.js";
 import {
   prescanContract,
@@ -154,18 +154,29 @@ function clientIpFromRequest(request: Request): string | null {
   return typeof raw === "string" ? raw : null;
 }
 
+function parseReceipt(raw: string | null | undefined): AiReceipt | undefined {
+  if (!raw) return undefined;
+  try {
+    const r = JSON.parse(raw) as AiReceipt;
+    return Array.isArray(r.bonus) ? r : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Düşülen hak/krediyi geri yükler (aylık hak → kredi sırası `refundAiQuota` içinde). */
-async function giveBack(userId: string, mode: string, units: number): Promise<void> {
+async function giveBack(userId: string, mode: string, units: number, chargeDetail?: string | null): Promise<void> {
   const u = await prisma.user.findUnique({ where: { id: userId }, select: { plan: true, role: true } });
-  if (mode === "quick") await refundAiQuota(userId, String(u?.plan ?? ""), String(u?.role ?? ""), units);
-  else await refundPurchasedCredits(userId, String(u?.role ?? ""), units);
+  const receipt = parseReceipt(chargeDetail);
+  if (mode === "quick") await refundAiQuota(userId, String(u?.plan ?? ""), String(u?.role ?? ""), units, receipt);
+  else await refundPurchasedCredits(userId, String(u?.role ?? ""), units, receipt);
 }
 
 /** İşi başarısız işaretle ve (yalnızca bir kez) iade et. Hata iade sırasında olsa bile işlem sürer. */
 async function failAndRefund(jobId: string, reason: string): Promise<void> {
   try {
     const claim = await claimRefund(jobId, reason);
-    if (claim) await giveBack(claim.userId, claim.mode, claim.units);
+    if (claim) await giveBack(claim.userId, claim.mode, claim.units, claim.chargeDetail);
   } catch (e) {
     logApiFailure({ service: "contract-review", operation: "refund-failed", message: `${jobId}: ${e instanceof Error ? e.message.slice(0, 160) : "unknown"}` });
   }
@@ -318,7 +329,9 @@ export async function startContractReviewController(req: Request, res: Response)
     res.status(429).json({
       error: "quota_exceeded",
       message:
-        mode === "quick"
+        mode === "quick" && quota.hold
+          ? aiHoldMessage(quota.hold, units)
+          : mode === "quick"
           ? `Hızlı tarama ${units} hak harcar (önce aylık hakkınızdan, bitince krediden). Aylık hakkınız ve krediniz yetmiyor; ek kredi paketi alabilirsiniz.`
           : `Detaylı denetim ${units} KREDİ harcar (belge uzunluğuna göre) ve aylık hakkınızdan düşmez, yalnız satın alınan kredi kullanılır. Krediniz yetmiyor; ek kredi paketi alabilirsiniz.`,
       quota,
@@ -337,6 +350,7 @@ export async function startContractReviewController(req: Request, res: Response)
       mode,
       units,
       chargeSource: isAdmin ? "admin_exempt" : mode === "quick" ? "monthly_then_credit" : "credit",
+      chargeDetail: JSON.stringify(reserved),
       chars: text.length,
       docSha256: sha256Hex(text),
       consentVersion: consent.version.slice(0, 40),
@@ -344,7 +358,7 @@ export async function startContractReviewController(req: Request, res: Response)
       userAgent: typeof ua === "string" ? ua.slice(0, 1024) : null,
     });
   } catch (e) {
-    await (isAdmin ? Promise.resolve() : giveBack(u.id, mode, units)).catch(() => undefined);
+    await (isAdmin ? Promise.resolve() : giveBack(u.id, mode, units, JSON.stringify(reserved))).catch(() => undefined);
     logApiFailure({ service: "contract-review", operation: "ledger-create", message: e instanceof Error ? e.message.slice(0, 200) : "unknown" });
     throw new HttpError(503, "İşlem kaydı oluşturulamadı; hak/kredi düşülmedi. Lütfen tekrar deneyin.");
   }

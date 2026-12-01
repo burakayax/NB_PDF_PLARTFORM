@@ -1,3 +1,6 @@
+import { PLAN_CHECKOUT_WHERE } from "../payment/subscription-period.js";
+import { refundSeatsBoughtAfterPackage } from "../payment/package-refund-seats.service.js";
+import { resolvePurchaser } from "../../lib/purchaser.js";
 import type { Request, Response } from "express";
 import { logger } from "../../lib/file-log.js";
 import { HttpError } from "../../lib/http-error.js";
@@ -86,7 +89,8 @@ export async function subscriptionStatusController(request: Request, response: R
  * - 7 günden sonra: abonelik süresi dolana kadar aktif kalır, yenileme yapılmaz
  */
 export async function cancelSubscriptionController(request: Request, response: Response) {
-  const userId = requireUserId(request);
+  // Ekipte iptal/iadeyi yalnız paket sahibi ya da yöneticisi yapar; işlem sahibin paketine uygulanır.
+  const userId = (await resolvePurchaser(requireUserId(request))).payerId;
 
   const user = await prisma.user.findUnique({ where: { id: userId } });
   if (!user) throw new HttpError(404, "User not found.");
@@ -94,19 +98,22 @@ export async function cancelSubscriptionController(request: Request, response: R
     throw new HttpError(400, "Aktif ücretli bir aboneliğiniz bulunmamaktadır.");
   }
 
-  // En son tamamlanmış ödemeyi bul
+  // En son tamamlanmış PAKET ödemesi. Ek koltuk ve kredi paketi bu düğmeyle iade edilmez
+  // (eskiden son ödeme neyse o iade ediliyor, "aboneliğiniz iptal edildi" deniyordu).
   const lastCheckout = await prisma.paymentCheckout.findFirst({
-    where: { userId, status: "completed" },
+    where: { userId, status: "completed", ...PLAN_CHECKOUT_WHERE },
     orderBy: { completedAt: "desc" },
   });
 
   if (!lastCheckout) {
-    throw new HttpError(404, "Ödeme kaydı bulunamadı.");
+    throw new HttpError(404, "Paket ödemesi kaydı bulunamadı. Destek ekibiyle iletişime geçin.");
   }
 
   const completedAt = lastCheckout.completedAt ?? lastCheckout.createdAt;
   const ageMs = Date.now() - completedAt.getTime();
-  const withinWindow = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000;
+  // Yapay zekâ hakkının tamamını açan müşteride iade yok: iptal, süre sonuna kadar kullanımdır.
+  // Bu karar para sağlayıcıya GÖNDERİLMEDEN verilmelidir.
+  const withinWindow = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000 && !lastCheckout.aiFullAccessAt;
 
   if (withinWindow) {
     // Kötüye kullanım koruması
@@ -165,14 +172,25 @@ export async function cancelSubscriptionController(request: Request, response: R
       logger.warn("subscription","cancelSubscription: kullanıcı admin incelemesi için işaretlendi", { userId });
     }
 
+    // Hesap Ücretsiz plana düştüyse paketten sonra alınan ek koltuklar da iade edilir.
+    const seats = result.downgraded
+      ? await refundSeatsBoughtAfterPackage(lastCheckout.conversationId, (seat) => issueIyzicoRefund(seat, rawIp))
+      : null;
+
     // İptal + iade bildirimi e-postası (non-fatal)
     void sendCancellationEmail(user.email, user.plan, user.preferredLanguage, true, undefined);
     void saveCancellationFeedback(request, userId, user.plan, "refunded");
 
-    response.json({ ok: true, action: "refunded", message: "Aboneliğiniz iptal edildi ve ücret iade edildi." });
+    let message = "Aboneliğiniz iptal edildi ve ücret iade edildi.";
+    if (seats && seats.failed.length > 0) {
+      message += " Sonradan aldığınız ek koltukların bir kısmının iadesi otomatik tamamlanamadı; ekibimiz elle tamamlayacak.";
+    } else if (seats && seats.refunded > 0) {
+      message += " Sonradan aldığınız ek koltukların ücreti de iade edildi.";
+    }
+    response.json({ ok: true, action: "refunded", message });
   } else {
     // 7 günden sonra: yenilemeyi iptal et, süre dolana kadar aktif
-    const orgId = lastCheckout.organizationId;
+    const orgId = lastCheckout.organizationId ?? user.organizationId;
     if (orgId) {
       await prisma.organization.update({
         where: { id: orgId },

@@ -44,6 +44,7 @@ from app.core.operations import (
     save_office_upload,
     save_any_upload,
     max_bytes_from_decision,
+    add_to_upload_total,
 )
 from app.core.jobs import (
     cleanup_job,
@@ -70,6 +71,7 @@ from app.core.result_store import (
 )
 from app.core.saas_gate import (
     entitlement_check,
+    charge_batch_extra,
     entitlement_consume,
     settle_download,
     saas_current_user_id,
@@ -1223,6 +1225,7 @@ async def batch_process(
         output_paths: list[tuple[Path, str]] = []
 
         _office_tools = {"word-to-pdf", "excel-to-pdf", "ppt-to-pdf"}
+        total_bytes = 0
         for idx, upload in enumerate(files):
             orig_name = Path(upload.filename or f"file_{idx}.pdf").name
             unique_name = f"{idx:04d}__{orig_name}"
@@ -1232,6 +1235,7 @@ async def batch_process(
                 saved = await save_any_upload(upload, workdir, filename=unique_name, max_bytes=max_bytes_from_decision(decision))
             else:
                 saved = await save_upload(upload, workdir, filename=unique_name, max_bytes=max_bytes_from_decision(decision))
+            total_bytes = add_to_upload_total(total_bytes, saved, max_bytes_from_decision(decision))
             sp = str(saved)
 
             def _process_one(sp=sp, orig_name=orig_name, idx=idx) -> tuple[Path, str]:
@@ -1358,6 +1362,8 @@ async def batch_process(
             )
 
         handle = await run_sandboxed(_store_zip)
+        # Her dosya bir işlem sayılır: ilki indirmede, kalanı burada düşülür.
+        await charge_batch_extra(token, tool_type, len(output_paths))
         return {
             "result_id": handle.result_id,
             "filename": handle.filename,
@@ -1674,7 +1680,9 @@ async def download_result(
     )
     background_tasks.add_task(delete_result, result_id)
     # Kota: tarayıcı onayına güvenme; teslimden sonra sunucu da düşer (çift sayım yok).
-    background_tasks.add_task(settle_download, token, result_id, tool)
+    background_tasks.add_task(
+        settle_download, token, result_id, tool, meta.get("size_bytes"), meta.get("page_count")
+    )
 
     # S3 backend: download from S3 and stream to browser (avoids CORS issues).
     # Local backend: return local file path.

@@ -142,6 +142,30 @@ export async function saveBillingInfo(userId: string, input: BillingInfoInput): 
   });
 }
 
+/**
+ * Yalnız satın alma onaylarını kaydeder. Yönetici, paket sahibi adına alım yaparken kendi fatura bilgisi
+ * İSTENMEZ (fatura sahibe kesilir) ama sözleşme onayını kendisi verir.
+ */
+export async function savePurchaseConsent(
+  userId: string,
+  input: Pick<BillingInfoInput, "distanceSalesConsented" | "withdrawalWaived" | "guardianDeclared" | "documentVersion">,
+): Promise<void> {
+  if (!input.distanceSalesConsented || !input.withdrawalWaived || !input.guardianDeclared) {
+    throw new Error("Satın alma onaylarının tamamı gereklidir.");
+  }
+  const now = new Date();
+  const version = typeof input.documentVersion === "string" ? input.documentVersion.trim() : "";
+  await prisma.user.update({
+    where: { id: userId },
+    data: {
+      distanceSalesConsentedAt: now,
+      distanceSalesVersion: /^[\w.-]{1,40}$/.test(version) ? version : null,
+      withdrawalWaivedAt: now,
+      guardianDeclaredAt: now,
+    },
+  });
+}
+
 export async function getBillingInfo(userId: string): Promise<BillingInfoOutput> {
   const user = await prisma.user.findUnique({
     where: { id: userId },

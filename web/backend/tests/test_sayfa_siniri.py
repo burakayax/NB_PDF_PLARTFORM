@@ -9,7 +9,8 @@ from fastapi import HTTPException
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))
 
-from app.core.operations import ensure_page_limit
+from app.core import mem_gate
+from app.core.operations import ensure_page_limit, page_limits
 
 
 def _pdf(tmp_path, sayfa):
@@ -41,6 +42,24 @@ def test_ppt_sinir_ayri_ayarlanir(tmp_path, monkeypatch):
     with pytest.raises(HTTPException):
         ensure_page_limit(_pdf(tmp_path, 3), None, "pdf-to-ppt")
     ensure_page_limit(_pdf(tmp_path, 3), None, "pdf-to-word")
+
+
+@pytest.fixture(autouse=True)
+def _kucuk_sunucu():
+    """Aksi belirtilmedikçe testler küçük (512 MB) sunucuyu varsayar."""
+    mem_gate.reset_gate(64)
+    yield
+    mem_gate.reset_gate()
+
+
+def test_buyuk_sunucuda_sinir_500(tmp_path, monkeypatch):
+    monkeypatch.delenv("NB_WORD_MAX_PAGES", raising=False)
+    monkeypatch.delenv("NB_PPT_MAX_PAGES", raising=False)
+    mem_gate.reset_gate(1440)
+    assert page_limits() == {"pdf-to-word": 500, "pdf-to-ppt": 500}
+    ensure_page_limit(_pdf(tmp_path, 500), None, "pdf-to-word")
+    with pytest.raises(HTTPException):
+        ensure_page_limit(_pdf(tmp_path, 501), None, "pdf-to-ppt")
 
 
 def test_varsayilan_sinir_150(tmp_path, monkeypatch):

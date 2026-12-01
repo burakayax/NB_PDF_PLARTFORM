@@ -17,7 +17,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
-import { ocrPdfToText } from "../../lib/ocr";
+import { ocrPdfToText, MAX_TEXT_OCR_PAGES } from "../../lib/ocr";
 import { fetchAiQuota, fetchAiToolNotes, type AiError, type AiQuota } from "../../api/ai";
 import {
   deleteContractReview,
@@ -39,6 +39,7 @@ import {
 import {
   annotateContractPdf,
   CONTRACT_MAX_CHARS,
+  CONTRACT_MAX_PAGES,
   contractReportToMarkdown,
   embedProofInPdf,
   extractPdfTextPaged,
@@ -224,13 +225,18 @@ const credits = useMemo(() => (scan?.units ?? (text ? estimateContractCredits(te
     setReading("Belge okunuyor…");
     try {
       const r = await extractPdfTextPaged(f);
+      if (r.pageCount > CONTRACT_MAX_PAGES) {
+        setFile(null);
+        setError(`Belge tek seferde analiz edilemeyecek kadar uzun (${r.pageCount} sayfa). Bölümlere ayırıp deneyin.`);
+        return;
+      }
       let t = r.text;
       let pages = r.pageCount;
       if (r.likelyScanned) {
         setReading("Taranmış belge: cihazınızda metne çevriliyor (birkaç dakika sürebilir)…");
         t = await ocrPdfToText(f, (p) => setReading(`Metne çevriliyor: sayfa ${p.page}/${p.totalPages}`), true);
-        if (pages > 30) setError(`Taranmış belgelerde ilk 30 sayfa okunabilir (belgenizde ${pages} sayfa var). Kalan sayfalar analize girmez.`);
-        pages = Math.min(pages, 30);
+        if (pages > MAX_TEXT_OCR_PAGES) setError(`Taranmış belgelerde ilk ${MAX_TEXT_OCR_PAGES} sayfa okunabilir (belgenizde ${pages} sayfa var). Kalan sayfalar analize girmez.`);
+        pages = Math.min(pages, MAX_TEXT_OCR_PAGES);
       }
       if (t.replace(/<<<SAYFA \d+>>>/g, "").trim().length < 400) {
         setFile(null);
@@ -381,7 +387,7 @@ const credits = useMemo(() => (scan?.units ?? (text ? estimateContractCredits(te
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-black tracking-tight text-white">{tr ? "Sözleşme Denetçisi" : "Contract Auditor"}</h1>
             <span title={tr ? "Hızlı tarama aylık hakkınızdan (bitince krediden), detaylı denetim yalnızca satın alınan krediden düşer" : "Quick scan uses your monthly allowance (then credits); the detailed audit uses purchased credits only"} className="rounded-full border border-fuchsia-400/35 bg-fuchsia-500/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-fuchsia-300">{tr ? "Hak · Kredi" : "Allowance · Credits"}</span>
-            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} /> : null}
+            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} accessToken={accessToken} onUnlocked={setQuota} /> : null}
           </div>
           <p className="mt-1 text-sm text-slate-400">
             {tr

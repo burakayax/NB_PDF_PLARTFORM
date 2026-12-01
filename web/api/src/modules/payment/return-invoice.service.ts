@@ -208,7 +208,12 @@ export async function processReturnInvoices(now = new Date()): Promise<Record<st
         });
       }
       try {
-        await executeAdminRefund(inv.checkout.conversationId, `iade faturası alındı (${match?.invoice_no ?? inv.returnInvoiceNo ?? uuid})`, true);
+        await executeAdminRefund(
+          inv.checkout.conversationId,
+          `iade faturası alındı (${match?.invoice_no ?? inv.returnInvoiceNo ?? uuid})`,
+          true,
+          inv.returnRequestedAt ?? undefined,
+        );
         await prisma.invoice.update({ where: { id: inv.id }, data: { returnStatus: "refunded" } });
         bump("refunded");
       } catch (err) {

@@ -1,4 +1,5 @@
 import ExcelJS from "exceljs";
+import { activityRangeWhere } from "./team.service.js";
 
 const COLORS = {
   primary: "FF0E7490",
@@ -41,11 +42,8 @@ function applyDataRowStyle(row: Row, isEven: boolean) {
 
 type TeamData = Awaited<ReturnType<typeof import("./team.service.js").getTeamDashboard>>;
 
-export function generateCSVReport(
-  team: TeamData,
-  _startDate?: Date,
-  _endDate?: Date,
-): string {
+/** `team` zaten istenen tarih aralığına göre hazırlanmış olmalıdır (getTeamDashboard). */
+export function generateCSVReport(team: TeamData): string {
   const headers = [
     "Üye Adı",
     "Email",
@@ -54,6 +52,7 @@ export function generateCSVReport(
     "Toplam İşlem",
     "Bu Ay İşlem",
     "Toplam Sayfa",
+    "Toplam Dosya (MB)",
     "En Çok Kullanılan Araç",
     "Son Giriş",
     "Son İşlem",
@@ -89,6 +88,7 @@ export function generateCSVReport(
       m.stats.totalOps,
       m.stats.thisMonthOps,
       m.stats.totalPagesProcessed,
+      Math.round(m.stats.totalFileSizeGB * 1024),
       `"${m.stats.mostUsedTool ?? ""}"`,
       `"${lastLogin}"`,
       `"${lastOp}"`,
@@ -100,8 +100,8 @@ export function generateCSVReport(
 
 export async function generateExcelReport(
   team: TeamData,
-  _startDate?: Date,
-  _endDate?: Date,
+  startDate?: Date,
+  endDate?: Date,
 ): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
   wb.creator = "PDF Platform";
@@ -256,7 +256,7 @@ export async function generateExcelReport(
 
     const activities = await import("../../lib/prisma.js").then(({ prisma }) =>
       prisma.teamMemberActivity.findMany({
-        where: { memberId: m.id },
+        where: { memberId: m.id, ...activityRangeWhere({ from: startDate, to: endDate }) },
         orderBy: { createdAt: "desc" },
       }),
     );

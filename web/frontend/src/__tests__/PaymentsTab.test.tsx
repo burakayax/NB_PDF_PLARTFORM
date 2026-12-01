@@ -110,6 +110,20 @@ describe("PaymentsTab — ödemeler ve iade", () => {
     await waitFor(() => expect(refund).toHaveBeenCalledWith("t", "oid-1", "istisna", true));
   });
 
+  it("yapay zekâ hakkının tamamı açılmış ödemede uyarı kutusu işaretlenmeden iade edilemez", async () => {
+    fetchPayments.mockResolvedValue(page([row({ plan: "PRO", aiFullAccessAt: "2026-11-10T10:00:00.000Z" })]));
+    refund.mockResolvedValue({ ok: true, conversationId: "oid-1", planAfter: "FREE", refundedAt: "x", providerRefunded: true });
+    render(<PaymentsTab accessToken="t" />);
+    fireEvent.click(await screen.findByText("İade et"));
+    fireEvent.change(screen.getByLabelText(/İade nedeni/), { target: { value: "istisna" } });
+    const go = screen.getByText("İadeyi yap").closest("button") as HTMLButtonElement;
+    expect(go.disabled).toBe(true);
+    expect(screen.getByText(/7 günlük iade garantisinden vazgeçti/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(go);
+    await waitFor(() => expect(refund).toHaveBeenCalledWith("t", "oid-1", "istisna", true));
+  });
+
   it("PayTR dışı ödemede parayı elle iade etme uyarısı gösterir; iade edilmişlerde düğme yok", async () => {
     fetchPayments.mockResolvedValue(
       page([row({ provider: "diger" }), row({ conversationId: "oid-2", status: "refunded", refundable: false })]),

@@ -351,7 +351,7 @@ export const API_SEO = {
     faq: [
       { q: "PDF Platform API'si ne yapar?", a: "PDF/belge metninden yapılandırılmış veri çıkarma, özetleme ve çeviriyi programatik sunar. /v1 uçlarını API anahtarınızla çağırır, JSON yanıt alırsınız." },
       { q: "Nasıl başlarım?", a: "API anahtarı yalnızca Pro ve Business planlarında üretilir. Planınız varsa panelden bir anahtar üretin ve /v1/extract, /v1/summarize, /v1/translate uçlarını çağırın; her istek AI kredinizden düşer. Yapay zekâ uçları şu an çok yakında durumundadır." },
-      { q: "Faturalandırma nasıl?", a: "Kullanım kredi bazlıdır: kredi paketi (top-up) alır, her API çağrısında 1 kredi harcarsınız. Fatura otomatik kesilir." },
+      { q: "Faturalandırma nasıl?", a: "Kullanım kredi bazlıdır: kredi paketi (top-up) alır, her API çağrısı metin uzunluğuna göre kredi harcar (her 60 bin karakter 1 kredi; çeviride her 20 bin karakter 1 kredi). Fatura otomatik kesilir." },
       { q: "Hangi işlemler API üzerinden yapılabiliyor?", a: "Faturalardan ve tablolardan yapılandırılmış veri çıkarma, uzun belgeleri özetleme, 12'den fazla dile çeviri ve iki belgeyi karşılaştırma. Hepsi tek API anahtarı ve aynı istek biçimiyle çalışır." },
       { q: "Yanıtlar hangi biçimde geliyor?", a: "Tüm uçlar JSON döner. Veri çıkarma uçlarında alan adları sabittir, böylece yanıtı doğrudan kendi veritabanınıza ya da muhasebe yazılımınıza yazabilirsiniz; serbest metin ayrıştırmanıza gerek kalmaz." },
       { q: "Gönderdiğim belgeler saklanıyor mu?", a: "API'ye gönderilen dosyalar işlem tamamlandıktan sonra sunucudan silinir; model eğitimi için kullanılmaz. Saklama süreleri ve veri işleme ayrıntıları gizlilik politikasında yazılıdır." },
@@ -369,7 +369,7 @@ export const API_SEO = {
     faq: [
       { q: "What does the PDF Platform API do?", a: "It offers programmatic structured-data extraction, summarization and translation from PDF/document text. Call the /v1 endpoints with your API key and get JSON responses." },
       { q: "How do I get started?", a: "Create an account, generate an API key from the dashboard, and call /v1/extract, /v1/summarize, /v1/translate. Each request uses one AI credit." },
-      { q: "How is it billed?", a: "Usage is credit-based: buy a credit pack (top-up) and spend 1 credit per API call. Invoices are issued automatically." },
+      { q: "How is it billed?", a: "Usage is credit-based: buy a credit pack (top-up) and spend credits per call by text length (1 per 60,000 characters; translation 1 per 20,000 characters). Invoices are issued automatically." },
       { q: "Which operations are available through the API?", a: "Structured data extraction from invoices and tables, summarization of long documents, translation into more than 12 languages, and comparison of two documents. All of them use one API key and the same request shape." },
       { q: "What format do responses come in?", a: "Every endpoint returns JSON. Extraction endpoints use fixed field names, so you can write the response straight into your own database or accounting software without parsing free text." },
       { q: "Are the documents I send stored?", a: "Files sent to the API are removed from the server once processing finishes and are never used to train models. Retention periods and processing details are set out in the privacy policy." },

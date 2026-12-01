@@ -27,7 +27,7 @@ tüketiciye gösterilen fiyatın vergi dahil olması yasal zorunluluktur.
 | Ek koltuk | 299 ₺ | — | $9.99 | — | — |
 
 **Business sınırlı model (2026-11-16):** "sınırsız" kaldırıldı. Ekip havuzu: ayda 5.000 sunucu işlemi
-(+1.000 / ek koltuk), ayda 300 imza isteği (+60 / ek koltuk), tek seferde 100 dosya, dosya ≤ 1 GB,
+(+500 / ek koltuk), ayda 300 imza isteği (+20 / ek koltuk), tek seferde 100 dosya, dosya ≤ 1 GB,
 5 koltuk dahil, en çok 50 kişi (45 ek). Cihazında çalışan araçlar sayılmaz; yapay zekâ 100/ay. Ekibin tamamı
 (sahip + üyeler) aynı havuzdan düşer. Tek kaynak: `plan-catalogue.ts` → `PLAN_LIMITS.BUSINESS`, `BUSINESS_TEAM`.
 Sunucu kapasitesi kullanıcı arttıkça büyütülecek; sınırlar da ona göre gevşetilebilir.

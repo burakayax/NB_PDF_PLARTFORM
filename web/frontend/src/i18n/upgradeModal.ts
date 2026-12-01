@@ -22,8 +22,8 @@ export function upgradeModalCopy(lang: Language) {
       ? ["Günlük sınır yok", "Tüm araçlar", "Standart öncelik"]
       : ["No daily limit", "Full toolkit", "Standard priority"],
     proBullets: tr
-      ? ["Günlük sınır yok", "Öncelikli işlem hattı", "Tam kalite çıktı"]
-      : ["No daily limit", "Priority processing lane", "Full quality output"],
+      ? ["Günlük sınır yok", "Toplu işlem", "Tam kalite çıktı"]
+      : ["No daily limit", "Batch processing", "Full quality output"],
     annualBullets: tr
       ? ["Pro’nun tümü", "En iyi aylık değer", "Tek yıllık ödeme"]
       : ["Everything in Pro", "Best monthly value", "One annual payment"],

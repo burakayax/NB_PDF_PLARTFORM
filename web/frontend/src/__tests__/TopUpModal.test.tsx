@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { TopUpModal, packExample } from "../components/tools/TopUpModal";
 
@@ -39,6 +39,7 @@ vi.mock("../lib/iyzicoLaunch", () => ({
 }));
 
 import { useSettings } from "../hooks/useSettings";
+import { rememberTeamPurchaseRole } from "../lib/teamPurchase";
 import { topupGrant } from "../api/ai";
 import { createTopupCheckout } from "../api/payment";
 import { launchIyzicoCheckout } from "../lib/iyzicoLaunch";
@@ -54,6 +55,34 @@ function paymentsDisabled() {
     flags: { featureFlags: { paymentsDisabled: true } },
   } as unknown as ReturnType<typeof useSettings>);
 }
+
+/** Satın alma düğmeleri iki onay işaretlenince açılır. */
+async function acceptConsent() {
+  const boxes = await screen.findAllByRole("checkbox");
+  boxes.forEach((box) => fireEvent.click(box));
+}
+
+describe("TopUpModal — ekipte satın alma yetkisi", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    paymentsEnabled();
+  });
+  afterEach(() => rememberTeamPurchaseRole(null));
+
+  it("ekip çalışanına satın alma düğmesi gösterilmez, nedeni yazar", async () => {
+    rememberTeamPurchaseRole({ isTeamMember: true, teamMemberRole: "MEMBER" });
+    render(<TopUpModal language="tr" accessToken="jwt" onClose={vi.fn()} />);
+    expect(await screen.findByText(/Ekip üyeleri kredi satın alamaz/)).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("button", { name: /Satın Al/ })).toBeNull());
+  });
+
+  it("yönetici alabilir; kredinin ortak bakiyeye gideceği yazar", async () => {
+    rememberTeamPurchaseRole({ isTeamMember: true, teamMemberRole: "MANAGER" });
+    render(<TopUpModal language="tr" accessToken="jwt" onClose={vi.fn()} />);
+    expect(await screen.findByText(/ortak bakiyesine eklenir/)).toBeInTheDocument();
+    expect((await screen.findAllByRole("button", { name: /Satın Al/ })).length).toBe(2);
+  });
+});
 
 describe("TopUpModal", () => {
   beforeEach(() => {
@@ -85,11 +114,29 @@ describe("TopUpModal", () => {
     }
   });
 
+  it("iki onay işaretlenmeden satın alınamaz", async () => {
+    render(<TopUpModal language="tr" accessToken="jwt" onClose={vi.fn()} />);
+    const buyButtons = await screen.findAllByRole("button", { name: /Satın Al/ });
+    expect(buyButtons[0]).toBeDisabled();
+    fireEvent.click(screen.getAllByRole("checkbox")[0]!);
+    expect(buyButtons[0]).toBeDisabled();
+    fireEvent.click(buyButtons[0]!);
+    expect(createTopupCheckout).not.toHaveBeenCalled();
+    expect(screen.getByText(/kredi paketinin iade edilmeyeceğini/)).toBeInTheDocument();
+  });
+
   it("starts iyzico checkout when a pack is purchased (payments enabled)", async () => {
     render(<TopUpModal language="tr" accessToken="jwt" onClose={vi.fn()} />);
     const buyButtons = await screen.findAllByRole("button", { name: /Satın Al/ });
+    await acceptConsent();
     fireEvent.click(buyButtons[0]!);
-    await waitFor(() => expect(createTopupCheckout).toHaveBeenCalledWith("jwt", "ai-50"));
+    await waitFor(() =>
+      expect(createTopupCheckout).toHaveBeenCalledWith("jwt", "ai-50", {
+        termsAccepted: true,
+        noRefundAccepted: true,
+        documentVersion: expect.any(String),
+      }),
+    );
     await waitFor(() => expect(launchIyzicoCheckout).toHaveBeenCalledTimes(1));
   });
 
@@ -97,6 +144,7 @@ describe("TopUpModal", () => {
     vi.mocked(createTopupCheckout).mockRejectedValueOnce(new Error("Ödeme hatası XY"));
     render(<TopUpModal language="tr" accessToken="jwt" onClose={vi.fn()} />);
     const buyButtons = await screen.findAllByRole("button", { name: /Satın Al/ });
+    await acceptConsent();
     fireEvent.click(buyButtons[0]!);
     expect(await screen.findByText(/Ödeme hatası XY/)).toBeInTheDocument();
     expect(launchIyzicoCheckout).not.toHaveBeenCalled();

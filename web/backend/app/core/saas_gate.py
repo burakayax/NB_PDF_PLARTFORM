@@ -27,6 +27,8 @@ from typing import Any
 import httpx
 from fastapi import HTTPException
 
+from app.core import mem_gate
+
 logger = logging.getLogger(__name__)
 
 # Node SaaS API (Express :4000). Açık zaman aşımı + bağlantı süresi — Windows’ta sonsuz beklemeyi önler.
@@ -467,6 +469,7 @@ async def entitlement_check(
     except Exception as exc:
         raise HTTPException(status_code=502, detail="Entitlement response unreadable.") from exc
     decision = _validate_decision(data)
+    mem_gate.note_plan(decision.get("plan"))  # yoğunlukta ağır işlerin sırası plana göre
     if (
         reject_plan_locked
         and not decision.get("allowed")
@@ -504,7 +507,33 @@ async def entitlement_consume(token: str, tool_id: str) -> dict[str, Any]:
     return _validate_consume(data)
 
 
-async def settle_download(token: str, result_id: str, tool_id: str) -> None:
+async def charge_batch_extra(token: str, tool_id: str, files: int) -> None:
+    """Toplu işlemde 2. dosyadan itibaren hakkı düşer (ilk dosyanınki indirmede düşer).
+
+    Hata teslimatı bozmaz — yalnızca loglanır.
+    """
+    if files < 2:
+        return
+    try:
+        r = await _httpx_post_json_with_retry(
+            f"{saas_api_base()}/api/entitlement/charge-extra",
+            headers=_user_headers(token),
+            json_body={"toolId": tool_id, "files": files},
+            attempts=1,
+        )
+        if r.status_code != 200:
+            logger.warning("charge_batch_extra non-200: %s %s", r.status_code, r.text[:200])
+    except Exception as exc:
+        logger.warning("charge_batch_extra failed tool=%s files=%s: %s", tool_id, files, exc)
+
+
+async def settle_download(
+    token: str,
+    result_id: str,
+    tool_id: str,
+    size_bytes: int | None = None,
+    page_count: int | None = None,
+) -> None:
     """Dosya teslim edildikten sonra kotayı SUNUCU tarafında da düşürür.
 
     Tarayıcı "indirdim" onayını hiç göndermese bile hak yanar; onay sonradan gelirse
@@ -514,10 +543,16 @@ async def settle_download(token: str, result_id: str, tool_id: str) -> None:
     """
     try:
         await asyncio.sleep(3)
+        body: dict[str, Any] = {"resultId": result_id, "toolId": tool_id}
+        # Boyut/sayfa yalnız ekip kullanım raporu içindir.
+        if isinstance(size_bytes, int) and size_bytes >= 0:
+            body["sizeBytes"] = size_bytes
+        if isinstance(page_count, int) and page_count > 0:
+            body["pageCount"] = page_count
         r = await _httpx_post_json_with_retry(
             f"{saas_api_base()}/api/entitlement/download-settle",
             headers=_user_headers(token),
-            json_body={"resultId": result_id, "toolId": tool_id},
+            json_body=body,
             attempts=2,
         )
         if r.status_code != 200:

@@ -3,8 +3,11 @@ import { prisma } from "./prisma.js";
 import { createOrganizationForUser, revertExpiredOverride } from "../modules/organization/organization.service.js";
 import { getPlanDefinitionsResolved } from "../modules/subscription/plan-runtime.js";
 import { isFeatureKey } from "../modules/subscription/subscription.config.js";
-import { PLAN_LIMITS, businessMonthlyOps } from "./plan-catalogue.js";
+import { PLAN_LIMITS, MAX_SERVER_BATCH, businessMonthlyOps } from "./plan-catalogue.js";
+import { ownerGrantsBusiness } from "./team-entitlement.js";
+import { recordTeamActivity } from "./team-activity.js";
 import { getSavedLimits, type SavedLimits } from "./packages-config.service.js";
+import { totalExtraSeats } from "./team-entitlement.js";
 
 export interface QuotaCheckResult {
   allowed: boolean;
@@ -17,6 +20,8 @@ export interface QuotaCheckResult {
   watermarkEnabled?: boolean;
   fileSizeLimitMB?: number;
   batchLimit?: number;
+  /** Geçerli paket (aktif ekip üyesinde BUSINESS). PDF sunucusu yoğunlukta iş sırasını buna göre verir. */
+  plan?: string;
 }
 
 /**
@@ -38,7 +43,8 @@ export const OPERATION_WEIGHTS: Readonly<Record<string, number>> = {
 };
 
 export function operationWeight(toolType: string): number {
-  const w = OPERATION_WEIGHTS[toolType];
+  // Toplu işlem ("batch-<araç>") dosya başına o aracın ağırlığıyla sayılır.
+  const w = OPERATION_WEIGHTS[toolType.replace(/^batch-/, "")];
   return Number.isInteger(w) && w >= 1 ? w : 1;
 }
 
@@ -65,14 +71,14 @@ export function effectiveOrgLimits(
     return {
       monthly: businessMonthlyOps(extraSeats, b?.monthlyOperationLimit ?? PLAN_LIMITS.BUSINESS.monthlyOperationLimit),
       fileSizeLimitMB: b?.fileSizeLimitMB ?? PLAN_LIMITS.BUSINESS.fileSizeLimitMB,
-      batchLimit: b?.batchLimit ?? PLAN_LIMITS.BUSINESS.batchLimit,
+      batchLimit: Math.min(MAX_SERVER_BATCH, b?.batchLimit ?? PLAN_LIMITS.BUSINESS.batchLimit),
     };
   }
   const p = saved?.[org.plan as keyof SavedLimits];
   return {
     monthly: p?.monthlyOperationLimit ?? org.monthlyOperationLimit,
     fileSizeLimitMB: p?.fileSizeLimitMB ?? org.fileSizeLimitMB,
-    batchLimit: p?.batchLimit ?? org.batchLimit,
+    batchLimit: Math.min(MAX_SERVER_BATCH, p?.batchLimit ?? org.batchLimit),
   };
 }
 
@@ -83,14 +89,15 @@ async function extraSeatsForOrg(
 ): Promise<number> {
   const team = await db.team.findFirst({
     where: { owner: { organizationId: orgId } },
-    select: { extraSeats: true },
+    select: { extraSeats: true, seatGrants: true },
   });
-  return team?.extraSeats ?? 0;
+  return team ? totalExtraSeats(team) : 0;
 }
 
 /**
  * Aktif ekibin üyesiyse: işlemlerin düşeceği HAVUZ org'u (ekip sahibinin org'u). Üye değilse,
- * ekip aboneliği bitmişse ya da sahibin org'u bulunamazsa null (üye kendi planına bakılır).
+ * sahibin paketi bitmişse ya da sahibin org'u bulunamazsa null (üye kendi planına bakılır).
+ * Karar yalnız ekip satırındaki bayrağa değil, sahibin GERÇEK paketine bakılarak verilir.
  */
 async function teamPoolOrg(
   db: Pick<typeof prisma, "team" | "user">,
@@ -103,7 +110,7 @@ async function teamPoolOrg(
     where: { id: user.teamOwnerId },
     include: { organization: true },
   });
-  return owner?.organization ?? null;
+  return ownerGrantsBusiness(owner) ? (owner?.organization ?? null) : null;
 }
 
 function getNextMidnightInTimezone(timezone: string): Date {
@@ -229,6 +236,7 @@ export async function checkQuota(
     return {
       allowed: true,
       reason: "admin_bypass",
+      plan: "BUSINESS",
       fileSizeLimitMB: 999999,
       watermarkEnabled: false,
       batchLimit: 999,
@@ -300,6 +308,18 @@ export async function checkQuota(
     }
   }
 
+  // Toplu işlemde her dosya hak sayılır: tamamına yetecek hak yoksa hiç başlamaz.
+  if (fileCount > 1 && lim.monthly < 999999) {
+    if (currentOrg.currentMonthOperations + fileCount * operationWeight(toolType) > lim.monthly) {
+      return {
+        allowed: false,
+        reason: "monthly_limit_reached",
+        monthlyUsed: currentOrg.currentMonthOperations,
+        monthlyLimit: lim.monthly,
+      };
+    }
+  }
+
   // Check daily limit (kullanıcıya özel limit + bugünlük bonus dahil)
   const effDailyLimit = effectiveDailyLimit(currentOrg, savedLimits);
   if (effDailyLimit !== null) {
@@ -329,6 +349,7 @@ export async function checkQuota(
 
   return {
     allowed: true,
+    plan: poolOrg ? "BUSINESS" : currentOrg.plan,
     dailyUsed: currentOrg.currentDayOperations,
     dailyLimit: effDailyLimit,
     monthlyUsed: currentOrg.currentMonthOperations,
@@ -382,6 +403,7 @@ export async function incrementQuota(
       },
     }),
   ]);
+  if (user.isTeamMember) await recordTeamActivity(userId, toolType);
 }
 
 /**
@@ -395,7 +417,8 @@ export async function checkAndIncrementQuota(
   totalSizeMB: number,
   processingTimeMs?: number,
 ): Promise<QuotaCheckResult> {
-  return prisma.$transaction(async (tx) => {
+  let teamMember = false;
+  const result: QuotaCheckResult = await prisma.$transaction(async (tx): Promise<QuotaCheckResult> => {
     const user = await tx.user.findUnique({
       where: { id: userId },
       include: { organization: true },
@@ -425,13 +448,9 @@ export async function checkAndIncrementQuota(
     }
 
     // Aktif Business ekibinin üyesi: sınırlar ve sayaç ekip sahibinin HAVUZUNDADIR (Business sınırları
-    // geçerli; ekip aboneliği bitmişse üye kendi planına döner). Yalnızca ekip sahibinin org kaydı
-    // bulunamayan nadir durumda eski davranış (izin) korunur.
+    // geçerli; sahibin paketi bitmişse üye kendi planına döner).
     const poolOrg = await teamPoolOrg(tx, user);
-    if (user.isTeamMember && user.teamOwnerId && !poolOrg) {
-      const t = await tx.team.findUnique({ where: { ownerId: user.teamOwnerId } });
-      if (t?.subscriptionStatus === "ACTIVE") return { allowed: true, reason: "team_member_business" };
-    }
+    teamMember = user.isTeamMember;
 
     let org = poolOrg ?? user.organization;
     if (!org) return { allowed: false, reason: "no_organization" };
@@ -493,6 +512,28 @@ export async function checkAndIncrementQuota(
       fileSizeLimitMB: lim.fileSizeLimitMB,
     };
   });
+  if (result.allowed && teamMember) await recordTeamActivity(userId, toolType);
+  return result;
+}
+
+/**
+ * Toplu işlemde ilk dosyanın hakkı indirmede düşer; kalan dosyaların hakkı İŞLEM SIRASINDA burada
+ * düşülür. Eskiden 50 dosyalık bir toplu işlem tek hak sayılıyordu. Yalnız sayacı artırır.
+ */
+export async function chargeExtraOperations(userId: string, units: number): Promise<number> {
+  const amount = Math.min(500, Math.max(0, Math.trunc(units) || 0));
+  if (amount === 0) return 0;
+  const user = await prisma.user.findUnique({ where: { id: userId }, include: { organization: true } });
+  if (!user || user.role === "ADMIN") return 0;
+  const org = (await teamPoolOrg(prisma, user)) ?? user.organization;
+  if (!org) return 0;
+  const timezone = user.timezone || "Europe/Istanbul";
+  await resetMonthlyIfNeeded(await resetDailyIfNeeded(org, timezone), timezone);
+  await prisma.organization.update({
+    where: { id: org.id },
+    data: { currentDayOperations: { increment: amount }, currentMonthOperations: { increment: amount } },
+  });
+  return amount;
 }
 
 /**

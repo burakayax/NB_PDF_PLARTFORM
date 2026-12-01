@@ -2,7 +2,10 @@
  * YEDEK sağlayıcı — `PAYMENTS_PROVIDER=iyzico` ile seçilir (varsayılan paytr).
  * Do not add new features here. See `.cursor/plans/stripe-phase-1-systemmap_*.plan.md`.
  */
+import { currentYearMonth } from "../ai/ai.quota.js";
+import { isAddOnCheckout } from "./subscription-period.js";
 import { invoicePaymentId, subscriptionInvoiceName } from "./invoice-labels.js";
+import { SEAT_MONTH_DAYS } from "../../lib/seat-pricing.js";
 import { randomUUID } from "node:crypto";
 import { logger } from "../../lib/file-log.js";
 import type { User } from "@prisma/client";
@@ -10,6 +13,8 @@ import { env } from "../../config/env.js";
 import { HttpError } from "../../lib/http-error.js";
 import { logSuspiciousActivity } from "../../lib/app-logger.js";
 import { prisma } from "../../lib/prisma.js";
+import { syncTeamSafely } from "../../lib/team-entitlement.js";
+import { applyRefundToAccount, nextSubscriptionExpiry } from "./subscription-period.js";
 import { hashToken } from "../../lib/token.js";
 import {
   eqIyzicoMoney,
@@ -482,10 +487,16 @@ export async function createPaymentCheckoutSession(params: {
   extraSeats?: number;
   /** True: mevcut Business sahibi sadece koltuk genişletiyor — plan aboneliği değişmiyor */
   seatsOnly?: boolean;
+  /** Yalnız koltuk alımında süre: "MONTH" ya da "PERIOD". */
+  seatTerm?: "MONTH" | "PERIOD" | null;
+  /** Yönetici, paket sahibi (userId) adına alıyorsa yöneticinin kimliği; onay kaydı ondan alınır. */
+  purchasedByUserId?: string | null;
   /** Top-up: ek AI kredisi satın alması. Doluysa callback planı aktive etmez, kredi ekler. */
   topupCredits?: number;
   /** CV Geçişi satın alması (saat). Doluysa callback planı aktive etmez, User.cvPassUntil uzatılır. */
   cvPassHours?: number;
+  /** Bu ödeme için o anda alınan onay (kredi paketi); verilirse kullanıcı kaydındaki eski onayın yerine yazılır. */
+  purchaseConsent?: { documentVersion: string; at: Date };
 }): Promise<{
   token: string;
   checkoutFormContent: string;
@@ -558,7 +569,7 @@ export async function createPaymentCheckoutSession(params: {
     if (params.basketItemName) return params.basketItemName;
     if (params.seatsOnly && (params.extraSeats ?? 0) > 0) {
       const seats = params.extraSeats!;
-      const period = params.billing === "annual" ? "1 yıl" : "1 ay";
+      const period = subscriptionDays === 30 ? "1 ay" : subscriptionDays >= 365 ? "1 yıl" : `${subscriptionDays} gün`;
       return `PDF PLATFORM ${seats} Ekstra Koltuk (${period})`;
     }
     return params.plan === "BUSINESS"
@@ -570,10 +581,28 @@ export async function createPaymentCheckoutSession(params: {
           : "PDF PLATFORM PRO (1 ay)";
   })();
 
+  // Onay kopyası düğmeye basan kişinindir (yönetici alımında paket sahibinin eski onayı değil).
+  const consentSource = params.purchaseConsent
+    ? {
+        distanceSalesVersion: params.purchaseConsent.documentVersion,
+        distanceSalesConsentedAt: params.purchaseConsent.at,
+        withdrawalWaivedAt: params.purchaseConsent.at,
+        guardianDeclaredAt: params.purchaseConsent.at,
+      }
+    : params.purchasedByUserId
+    ? await prisma.user.findUnique({
+        where: { id: params.purchasedByUserId },
+        select: { distanceSalesVersion: true, distanceSalesConsentedAt: true, withdrawalWaivedAt: true, guardianDeclaredAt: true },
+      })
+    : user;
+
   await prisma.paymentCheckout.create({
     data: {
       conversationId,
+      purchasedByUserId: params.purchasedByUserId ?? null,
       userId: user.id,
+      // İade ve iptal kurum kaydını bu alandan bulur (eskiden hiç yazılmıyordu: iade sonrası kurum ücretli kalıyordu).
+      organizationId: user.organizationId ?? null,
       plan: params.plan,
       status: "pending",
       priceTry: grossPrice,
@@ -588,20 +617,22 @@ export async function createPaymentCheckoutSession(params: {
       originalNetAmount: params.originalNetAmount ?? null,
       extraSeats: params.extraSeats ?? 0,
       seatsOnly: params.seatsOnly ?? false,
+      seatTerm: params.seatTerm ?? null,
+      billingCycle: isAnnualPlan ? "YEARLY" : "MONTHLY",
       bonusAiCredits: params.topupCredits ?? null,
       cvPassHours: params.cvPassHours ?? null,
       // Ödeme anındaki onay kopyası: sonradan kullanıcı kaydı değişse de bu işlemin kanıtı kalır.
-      contractVersion: user.distanceSalesVersion ?? null,
-      distanceSalesConsentedAt: user.distanceSalesConsentedAt ?? null,
-      withdrawalWaivedAt: user.withdrawalWaivedAt ?? null,
-      guardianDeclaredAt: user.guardianDeclaredAt ?? null,
+      contractVersion: consentSource?.distanceSalesVersion ?? null,
+      distanceSalesConsentedAt: consentSource?.distanceSalesConsentedAt ?? null,
+      withdrawalWaivedAt: consentSource?.withdrawalWaivedAt ?? null,
+      guardianDeclaredAt: consentSource?.guardianDeclaredAt ?? null,
     },
   });
 
   // PayTR seçiliyse ödeme oturumunu PayTR başlatır; iyzico kodu aşağıda yedek olarak durur.
   if (isPaytrSelected()) {
     try {
-      const gsm = venue.gsmNumber.replace(/D/g, "");
+      const gsm = venue.gsmNumber.replace(/\D/g, "");
       const session = await startPaytrSession({
         conversationId,
         grossPrice,
@@ -1203,8 +1234,12 @@ export async function fulfillPaidCheckout(
   }
 
   const subscriptionDays = pending.subscriptionDays ?? 30;
-  const expiry = new Date();
+  let expiry = new Date();
   expiry.setDate(expiry.getDate() + subscriptionDays);
+  // Aynı bildirim iki kez (eşzamanlı) gelirse koltuk gibi işlemler YALNIZ ilk uygulamada çalışır.
+  let appliedNow = false;
+  /** Süren Business döneminin yenilemeden ÖNCEKİ bitişi — parası ödenmiş koltuklar o güne kadar kalır. */
+  let paidSeatsUntil: Date | null = null;
 
   // Plan limitlerini DB'den veya varsayılanlardan al
   const planLimits = await resolvePlanLimits(pending.plan);
@@ -1217,6 +1252,7 @@ export async function fulfillPaidCheckout(
       if (!current || current.status === "completed") {
         return;
       }
+      appliedNow = true;
 
       if (current.cvPassHours != null) {
         // CV GEÇİŞİ: plan/org değişmez — süre, mevcut geçişin (varsa) ÜSTÜNE eklenir.
@@ -1245,21 +1281,90 @@ export async function fulfillPaidCheckout(
         // Kullanıcının organizasyonunu güncelle (getQuotaSummary org.plan okur)
         const orgId = current.organizationId ?? updatedUser.organizationId;
         if (orgId && !current.seatsOnly) {
+          const currentOrg = await tx.organization.findUnique({ where: { id: orgId } });
+          const oldEnd = currentOrg?.subscriptionExpiry?.getTime() ?? 0;
+          if (
+            current.plan === "BUSINESS" &&
+            currentOrg?.plan === "BUSINESS" &&
+            !currentOrg.overrideExpiresAt &&
+            oldEnd > Date.now() &&
+            oldEnd - Date.now() <= 400 * 24 * 60 * 60 * 1000
+          ) {
+            paidSeatsUntil = currentOrg.subscriptionExpiry;
+          }
+          expiry = nextSubscriptionExpiry(currentOrg, current.plan, subscriptionDays);
           await tx.organization.update({
             where: { id: orgId },
             data: {
               plan: current.plan,
               subscriptionStatus: "active",
               subscriptionExpiry: expiry,
+              // Satın alma, bekleyen geçici (panel) planı kapatır; yoksa o bitince ödenen paket geri alınırdı.
+              basePlan: null,
+              overrideExpiresAt: null,
               ...planLimits,
             },
           });
         }
       }
 
+      // Business: ekip ve satın alınan koltuk, ödeme kaydıyla AYNI işlemde yazılır. Biri yazılamazsa
+      // ödeme "tamamlandı" sayılmaz ve sağlayıcı bildirimi yeniden gönderir (para alınıp koltuk kaybolmaz).
+      if (current.plan === "BUSINESS" && current.bonusAiCredits == null && current.cvPassHours == null) {
+        const owner = await tx.user.findUnique({
+          where: { id: current.userId },
+          select: { firstName: true, lastName: true, email: true },
+        });
+        const ownerName =
+          [owner?.firstName, owner?.lastName].filter(Boolean).join(" ") || owner?.email?.split("@")[0] || "Business";
+        const team = await createTeamForOwner(current.userId, ownerName, tx);
+        if (!current.seatsOnly) {
+          // Paket alımı/yenilemesi: ek koltuk sayısı SATIN ALINANA eşitlenir. Ek koltuksuz yenilemede
+          // eskiler biter (eskiden bir kez ödenen koltuk sonsuza kadar kalıyordu).
+          // Süren dönemde DAHA AZ koltukla yenilenirse, eski dönemin parası ödenmiş koltukları o dönem
+          // bitene kadar kalır (koltuk ücreti iade edilmediği için hemen silinemez).
+          const dropped = team.extraSeats - (current.extraSeats ?? 0);
+          if (dropped > 0 && paidSeatsUntil) {
+            await tx.teamSeatGrant.create({
+              data: {
+                teamId: team.id,
+                seats: dropped,
+                endsAt: paidSeatsUntil,
+                checkoutConversationId: current.conversationId,
+              },
+            });
+          }
+          await tx.team.update({ where: { id: team.id }, data: { extraSeats: current.extraSeats ?? 0 } });
+        } else if (current.seatTerm === "MONTH") {
+          // 1 aylık koltuk: kendi bitiş tarihiyle tutulur, süre dolunca kendiliğinden düşer.
+          await tx.teamSeatGrant.create({
+            data: {
+              teamId: team.id,
+              seats: current.extraSeats,
+              endsAt: new Date(Date.now() + SEAT_MONTH_DAYS * 24 * 60 * 60 * 1000),
+              checkoutConversationId: current.conversationId,
+            },
+          });
+        } else {
+          await tx.team.update({ where: { id: team.id }, data: { extraSeats: { increment: current.extraSeats } } });
+        }
+      }
+
+      // İlk 7 gün yapay zekâ sınırı: ödeme anındaki aylık sayaç saklanır (yalnız paket ödemesi).
+      let aiSnapshot: { aiUsedBefore: number; aiUsedBeforeMonth: string } | null = null;
+      if (!isAddOnCheckout(current)) {
+        const yearMonth = currentYearMonth();
+        const usage = await tx.aiUsage.findUnique({
+          where: { userId_yearMonth: { userId: current.userId, yearMonth } },
+          select: { count: true },
+        });
+        aiSnapshot = { aiUsedBefore: usage?.count ?? 0, aiUsedBeforeMonth: yearMonth };
+      }
+
       await tx.paymentCheckout.update({
         where: { conversationId },
         data: {
+          ...(aiSnapshot ?? {}),
           status: "completed",
           completedAt: new Date(),
           cardCountry: result.cardCountry ?? null,
@@ -1285,41 +1390,10 @@ export async function fulfillPaidCheckout(
       }
     });
 
-    // Auto-create team for new BUSINESS subscribers (idempotent — returns existing if already created).
-    // Top-up satın almasında (bonusAiCredits) plan değişmediği için ekip oluşturulmaz.
-    if (pending.plan === "BUSINESS" && pending.bonusAiCredits == null && pending.cvPassHours == null) {
-      try {
-        const owner = await prisma.user.findUnique({
-          where: { id: pending.userId },
-          select: { firstName: true, lastName: true, email: true },
-        });
-        const ownerName =
-          [owner?.firstName, owner?.lastName].filter(Boolean).join(" ") ||
-          owner?.email?.split("@")[0] ||
-          "Business";
-        const team = await createTeamForOwner(pending.userId, ownerName);
-        // Update extraSeats if purchaser requested additional seats.
-        // Atomic transaction: iki eşzamanlı seatsOnly ödemesi race condition yaratamaz.
-        if ((pending.extraSeats ?? 0) > 0) {
-          await prisma.$transaction(async (tx) => {
-            if (pending.seatsOnly) {
-              // seatsOnly: kümülatif güncelleme — yeni toplam = mevcut + satın alınan
-              await tx.team.update({
-                where: { id: team.id },
-                data: { extraSeats: { increment: pending.extraSeats } },
-              });
-            } else {
-              await tx.team.update({
-                where: { id: team.id },
-                data: { extraSeats: pending.extraSeats },
-              });
-            }
-          });
-        }
-      } catch (teamErr) {
-        // Non-fatal: payment succeeded; team creation failure is recoverable.
-        logger.error("payment",`${PC_LOG} team auto-create failed (non-fatal)`, teamErr instanceof Error ? teamErr.message : teamErr);
-      }
+    // Yenileme askıdaki üyeleri geri getirir; başka pakete geçiş üyeleri bırakır.
+    // Hata ödemeyi bozmaz (kendi içinde yakalanır; saatlik tur ve ekip ekranı yeniden dener).
+    if (appliedNow && pending.bonusAiCredits == null && pending.cvPassHours == null) {
+      await syncTeamSafely(pending.userId);
     }
   } catch (dbErr) {
     // Payment was verified by iyzico but our DB write failed. Throw so the
@@ -1345,13 +1419,16 @@ export async function fulfillPaidCheckout(
       if (buyer?.email) {
         const { createPaymentSuccessEmailTemplate } = await import("../subscription/subscription.email.js");
         const lang = buyer.preferredLanguage === "tr" ? "tr" : "en";
-        const expiryDate = new Date(Date.now() + (pending.subscriptionDays ?? 30) * 86400000);
         const tpl = createPaymentSuccessEmailTemplate({
           planName: pending.plan,
           amount: pending.priceTry,
           currency: pending.paymentCurrency ?? "TRY",
-          periodEnd: expiryDate.toLocaleDateString(lang === "tr" ? "tr-TR" : "en-US", { dateStyle: "long" }),
+          // Paket alımında "expiry" erken yenilemede kalan günleri de içerir; yalnız koltukta koltuğun bitişidir.
+          periodEnd: expiry.toLocaleDateString(lang === "tr" ? "tr-TR" : "en-US", { dateStyle: "long", timeZone: "Europe/Istanbul" }),
           lang,
+          ...(pending.seatsOnly
+            ? { seatPurchase: { seats: pending.extraSeats, term: pending.seatTerm === "MONTH" ? "MONTH" as const : "PERIOD" as const } }
+            : {}),
         });
         const { sendMail } = await import("../../lib/mailer.js");
         await sendMail({ to: buyer.email, ...tpl });
@@ -1735,8 +1812,8 @@ export async function issueIyzicoRefund(
 export const REFUND_WINDOW_DAYS = 7;
 
 export type RefundResult =
-  | { ok: true; conversationId: string; userId: string; planBefore: string }
-  | { ok: false; reason: "not_found" | "already_refunded" | "window_expired" | "not_completed" }
+  | { ok: true; conversationId: string; userId: string; planBefore: string; downgraded: boolean }
+  | { ok: false; reason: "not_found" | "already_refunded" | "window_expired" | "not_completed" | "ai_unlocked" | "credit_pack_final" }
   | { ok: false; reason: "provider_failed"; detail: string };
 
 /**
@@ -1751,6 +1828,14 @@ export async function processRefund(
   reason: string,
   /** Doğrulamalar geçtikten SONRA, veritabanı değişmeden ÖNCE çağrılır (ör. PayTR'ye iade). Başarısızsa hiçbir şey değişmez. */
   providerRefund?: (checkout: { conversationId: string; iyzicoPaymentId: string | null; priceTry: string }) => Promise<{ ok: boolean; error?: string }>,
+  /**
+   * ignoreWindow — yalnız yönetici: 7 günlük süre aşılmış olsa da iade et (diğer bütün adımlar aynıdır).
+   * allowUsedCredits — KREDİ PAKETİ İADE EDİLMEZ; yalnız bu verilirse iade kaydedilir (bizden kaynaklanan hata
+   * için yönetici zorlaması ya da paranın zaten iade edildiğini bildiren sağlayıcı bildirimi). Hesapta kalan
+   * paket kredisi silinir.
+   */
+  /** withPackage — paket iadesine bağlı koltuk iadesi: müşterinin iade sayacına ayrıca yazılmaz. */
+  opts?: { ignoreWindow?: boolean; allowUsedCredits?: boolean; withPackage?: boolean },
 ): Promise<RefundResult> {
   const checkout = await prisma.paymentCheckout.findUnique({
     where: { conversationId },
@@ -1775,7 +1860,7 @@ export async function processRefund(
   const completedAt = checkout.completedAt ?? checkout.createdAt;
   const windowMs = REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000;
   const ageMs = Date.now() - completedAt.getTime();
-  if (ageMs > windowMs) {
+  if (ageMs > windowMs && !opts?.ignoreWindow) {
     const ageDays = Math.floor(ageMs / (24 * 60 * 60 * 1000));
     logger.warn("payment",`${REFUND_LOG} refund window expired`, { conversationId, ageDays, windowDays: REFUND_WINDOW_DAYS });
     return { ok: false, reason: "window_expired" };
@@ -1783,14 +1868,41 @@ export async function processRefund(
 
   const planBefore = checkout.plan;
 
+  // Yapay zekâ hakkının tamamını açan müşteri 7 günlük iade garantisinden vazgeçmiştir; yalnız yönetici
+  // zorlaması ya da paranın zaten iade edildiğini bildiren sağlayıcı bildirimi iade kaydedebilir.
+  if (checkout.aiFullAccessAt && !opts?.ignoreWindow && !opts?.allowUsedCredits) {
+    logger.warn("payment", `${REFUND_LOG} yapay zekâ hakkı tamamen açılmış, garanti sona erdi`, { conversationId });
+    return { ok: false, reason: "ai_unlocked" };
+  }
+
+  if (checkout.bonusAiCredits != null && opts?.allowUsedCredits !== true) {
+    logger.warn("payment", `${REFUND_LOG} kredi paketi iade edilmez`, { conversationId });
+    return { ok: false, reason: "credit_pack_final" };
+  }
+  // Kredi paketi: krediler PARA İADE EDİLMEDEN ÖNCE geri alınır (iade sürerken harcanamasın).
+  const reclaimed = await reclaimPackCredits(checkout);
+  const giveCreditsBack = async () => {
+    if (reclaimed > 0) {
+      await prisma.user.update({ where: { id: checkout.userId }, data: { bonusAiCredits: { increment: reclaimed } } });
+    }
+  };
+
   if (providerRefund) {
-    const pr = await providerRefund(checkout);
+    let pr: { ok: boolean; error?: string };
+    try {
+      pr = await providerRefund(checkout);
+    } catch (err) {
+      await giveCreditsBack();
+      throw err;
+    }
     if (!pr.ok) {
+      await giveCreditsBack();
       logger.error("payment", `${REFUND_LOG} sağlayıcı iadesi başarısız — kayıt değiştirilmedi`, { conversationId, error: pr.error });
       return { ok: false, reason: "provider_failed", detail: pr.error ?? "unknown" };
     }
   }
 
+  let downgraded = false;
   await prisma.$transaction(async (tx) => {
     // Checkout kaydını güncelle
     await tx.paymentCheckout.update({
@@ -1806,30 +1918,21 @@ export async function processRefund(
       },
     });
 
-    // CV Geçişi / kredi paketi iadesi PLANI düşürmez (plan hiç değişmemişti): geçiş iptal edilir.
-    const isAddOn = checkout.cvPassHours != null || checkout.bonusAiCredits != null;
-    await tx.user.update({
-      where: { id: checkout.userId },
-      data: {
-        ...(isAddOn ? {} : { plan: "FREE" as const }),
-        ...(checkout.cvPassHours != null ? { cvPassUntil: new Date() } : {}),
-        totalRefunds: { increment: 1 },
-        lastRefundedAt: new Date(),
-      },
-    });
-
-    // Organizasyon varsa org planını da düşür ve subscription'ı sona erdir
-    if (checkout.organizationId && !isAddOn) {
-      await tx.organization.update({
-        where: { id: checkout.organizationId },
+    // CV Geçişi / kredi paketi / ek koltuk iadesi PLANI düşürmez; kurallar subscription-period.ts'te.
+    ({ downgraded } = await applyRefundToAccount(tx, checkout));
+    if (!opts?.withPackage) {
+      await tx.user.update({
+        where: { id: checkout.userId },
         data: {
-          plan: "FREE",
-          subscriptionStatus: "canceled",
-          subscriptionExpiry: null,
+          ...(checkout.cvPassHours != null ? { cvPassUntil: new Date() } : {}),
+          totalRefunds: { increment: 1 },
+          lastRefundedAt: new Date(),
         },
       });
     }
   });
+  // İade edilen ekip sahibinin üyeleri Business'tan çıkar; koltuk iadesinde fazlalık askıya alınır.
+  await syncTeamSafely(checkout.userId);
 
   logger.info("payment",`${REFUND_LOG} refund processed`, {
     conversationId,
@@ -1843,7 +1946,27 @@ export async function processRefund(
     logger.error("payment",`${REFUND_LOG} triggerCreditNote error`, err instanceof Error ? err.message : err);
   });
 
-  return { ok: true, conversationId, userId: checkout.userId, planBefore };
+  return { ok: true, conversationId, userId: checkout.userId, planBefore, downgraded };
+}
+
+/**
+ * İade edilen kredi paketinin kredilerini hesaptan düşer; bir kısmı harcanmışsa kalanı silinir.
+ * Dönüş: düşülen kredi.
+ */
+async function reclaimPackCredits(checkout: { userId: string; bonusAiCredits: number | null }): Promise<number> {
+  const pack = checkout.bonusAiCredits ?? 0;
+  if (pack <= 0) return 0;
+  const take = async (amount: number) =>
+    (
+      await prisma.user.updateMany({
+        where: { id: checkout.userId, bonusAiCredits: { gte: amount } },
+        data: { bonusAiCredits: { decrement: amount } },
+      })
+    ).count === 1;
+  if (await take(pack)) return pack;
+  const holder = await prisma.user.findUnique({ where: { id: checkout.userId }, select: { bonusAiCredits: true } });
+  const left = Math.min(pack, holder?.bonusAiCredits ?? 0);
+  return left > 0 && (await take(left)) ? left : 0;
 }
 
 // ---------------------------------------------------------------------------
@@ -1890,7 +2013,8 @@ export async function processIyzicoRefundWebhook(body: Record<string, unknown>):
     return;
   }
 
-  const result = await processRefund(conversationId, "iyzico_refund_webhook");
+  // Sağlayıcı parayı zaten iade etmiş: kredi kullanılmış olsa da kayıt işlenir.
+  const result = await processRefund(conversationId, "iyzico_refund_webhook", undefined, { allowUsedCredits: true });
   if (!result.ok) {
     logger.warn("payment",`${REFUND_LOG} webhook refund skipped`, { conversationId, reason: result.reason });
   }

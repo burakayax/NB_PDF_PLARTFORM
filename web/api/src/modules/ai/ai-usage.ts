@@ -5,7 +5,14 @@ import { AsyncLocalStorage } from "node:async_hooks";
  * `runWithQuota` işi bu bağlamda çalıştırır; `callClaude` her yanıtta kullanımı ekler (bir istek birden çok
  * model çağrısı yapabilir, ör. çeviri). Bağlam yoksa (ör. başka çağıranlar) hiçbir şey yapılmaz.
  */
-export type AiUsage = { model: string | null; inputTokens: number; outputTokens: number; calls: number };
+export type AiUsage = {
+  model: string | null;
+  inputTokens: number;
+  outputTokens: number;
+  calls: number;
+  /** Girdinin önbellekten okunan kısmı (inputTokens toplamına dahildir). */
+  cacheReadTokens?: number;
+};
 
 const store = new AsyncLocalStorage<AiUsage>();
 
@@ -26,7 +33,20 @@ export function recordClaudeUsage(data: unknown): void {
   try {
     const u = store.getStore();
     if (!u || !data || typeof data !== "object") return;
-    const d = data as { model?: unknown; usage?: { input_tokens?: unknown; output_tokens?: unknown } };
+    const d = data as {
+      model?: unknown;
+      usage?: {
+        input_tokens?: unknown;
+        output_tokens?: unknown;
+        cache_creation_input_tokens?: unknown;
+        cache_read_input_tokens?: unknown;
+      };
+    };
+    // Önbelleğe yazılan/okunan girdi `input_tokens` içinde GELMEZ; maliyet defteri eksik kalmasın.
+    const written = Math.max(0, Math.round(Number(d.usage?.cache_creation_input_tokens) || 0));
+    const read = Math.max(0, Math.round(Number(d.usage?.cache_read_input_tokens) || 0));
+    if (read) u.cacheReadTokens = (u.cacheReadTokens ?? 0) + read;
+    u.inputTokens += written + read;
     const inT = Number(d.usage?.input_tokens);
     const outT = Number(d.usage?.output_tokens);
     if (Number.isFinite(inT)) u.inputTokens += Math.max(0, Math.round(inT));

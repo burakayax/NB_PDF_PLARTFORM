@@ -15,8 +15,8 @@ const DESCRIPTIONS: Record<PlanName, { tr: string; en: string }> = {
     en: "Access to every tool with no daily cap and 600 operations a month.",
   },
   PRO: {
-    tr: "Öncelikli işlem, tam araç seti; günlük kota yok, aylık 1000 işlem.",
-    en: "Priority processing, the full toolkit, no daily cap and 1000 operations a month.",
+    tr: "Tam araç seti; günlük kota yok, aylık 1000 işlem.",
+    en: "The full toolkit, no daily cap and 1000 operations a month.",
   },
   BUSINESS: {
     tr: "Ekipler için tam araç seti: 5 kişi dahil, ayda 5.000 sunucu işlemi ortak havuzu (ek koltukla büyür).",

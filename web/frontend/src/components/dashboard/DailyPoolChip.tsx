@@ -156,8 +156,8 @@ export function DailyPoolChip({
             </p>
             <p className="mt-1 text-fuchsia-100/85">
               {tr
-                ? `Günlük sınır yok${proMonthly ? `, ayda ${proMonthly.toLocaleString("tr-TR")} işlem` : ""} ve ayda ${AI_MONTHLY_CREDITS_BY_PLAN.PRO} yapay zekâ işlemi.`
-                : `No daily limit${proMonthly ? `, ${proMonthly.toLocaleString("en-US")} operations a month` : ""} and ${AI_MONTHLY_CREDITS_BY_PLAN.PRO} AI operations a month.`}
+                ? `Günlük sınır yok${proMonthly ? `, ayda ${proMonthly.toLocaleString("tr-TR")} işlem` : ""} ve ayda ${AI_MONTHLY_CREDITS_BY_PLAN.PRO} yapay zekâ hakkı.`
+                : `No daily limit${proMonthly ? `, ${proMonthly.toLocaleString("en-US")} operations a month` : ""} and ${AI_MONTHLY_CREDITS_BY_PLAN.PRO} AI credits a month.`}
             </p>
             {onUpgrade ? (
               <button

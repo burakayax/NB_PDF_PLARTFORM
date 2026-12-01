@@ -12,6 +12,7 @@ import {
   compareController,
   detectSensitiveController,
   quotaController,
+  unlockAiHoldController,
   toolStatusController,
   topupPacksController,
   topupGrantController,
@@ -34,6 +35,7 @@ aiRouter.get("/tool-status", asyncHandler(toolStatusController));
 // Kota göstergesi (araç bunu okuyup "kalan hak"ı gösterir).
 // Bakiye göstergesi AI erişimi olmayanlara da "Kredi 0" gösterebilsin diye yalnızca giriş ister (salt okunur).
 aiRouter.get("/quota", requireAuth, asyncHandler(quotaController));
+aiRouter.post("/refund-hold/unlock", requireAuth, asyncHandler(unlockAiHoldController));
 
 // requireAuth → authUser'ı set eder; requireAiAccess → anahtar/flag/plan kontrolü.
 aiRouter.post(

@@ -1,3 +1,4 @@
+import { syncTeamsForOrganization } from "../../lib/team-entitlement.js";
 import type { Plan, BillingCycle, Currency } from "@prisma/client";
 import { prisma } from "../../lib/prisma.js";
 import { applyPlanLimitsToOrg } from "../organization/organization.service.js";
@@ -131,12 +132,14 @@ export async function handleStripeWebhook(
     throw new Error("Invalid Stripe signature");
   }
 
+  let changedOrgId: string | undefined;
   switch (event.type) {
     case "checkout.session.completed": {
       const session = event.data.object as import("stripe").Stripe.Checkout.Session;
       const { organizationId, plan, billingCycle } = session.metadata ?? {};
 
       if (organizationId && plan) {
+        changedOrgId = organizationId;
         await applyPlanLimitsToOrg(organizationId, plan as Plan);
         await prisma.organization.update({
           where: { id: organizationId },
@@ -158,6 +161,7 @@ export async function handleStripeWebhook(
       );
       const orgId = subscription.metadata?.organizationId;
       if (orgId) {
+        changedOrgId = orgId;
         await prisma.organization.update({
           where: { id: orgId },
           data: {
@@ -175,6 +179,7 @@ export async function handleStripeWebhook(
       const sub = event.data.object as import("stripe").Stripe.Subscription;
       const orgId = sub.metadata?.organizationId;
       if (orgId) {
+        changedOrgId = orgId;
         await applyPlanLimitsToOrg(orgId, "FREE");
         await prisma.organization.update({
           where: { id: orgId },
@@ -193,6 +198,7 @@ export async function handleStripeWebhook(
       const orgId = sub.metadata?.organizationId;
       const newPlan = sub.metadata?.plan as Plan | undefined;
       if (orgId && newPlan) {
+        changedOrgId = orgId;
         await applyPlanLimitsToOrg(orgId, newPlan);
         await prisma.organization.update({
           where: { id: orgId },
@@ -205,6 +211,7 @@ export async function handleStripeWebhook(
       break;
     }
   }
+  if (changedOrgId) await syncTeamsForOrganization(changedOrgId);
 
   return { received: true };
 }

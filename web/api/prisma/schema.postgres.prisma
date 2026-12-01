@@ -334,6 +334,17 @@ model PaymentCheckout {
   originalNetAmount           String?   @map("original_net_amount")
   extraSeats                  Int       @default(0)     @map("extra_seats")
   seatsOnly                   Boolean   @default(false) @map("seats_only")
+  /// Yalnız koltuk alımında süre: "MONTH" (30 gün) ya da "PERIOD" (paket bitimine kadar).
+  seatTerm                    String?   @map("seat_term")
+  /// Yönetici paket sahibi adına aldıysa yöneticinin kimliği (kanıt kaydı).
+  purchasedByUserId String? @map("purchased_by_user_id")
+  /// İlk 7 gün yapay zekâ sınırı: paket ödemesi tamamlandığı andaki aylık sayaç ve ayı.
+  /// Boşsa (kuraldan önceki ödeme) sınır uygulanmaz.
+  aiUsedBefore        Int?      @map("ai_used_before")
+  aiUsedBeforeMonth   String?   @map("ai_used_before_month")
+  /// "Tamamını şimdi aç": 7 günlük iade garantisinden vazgeçme anı ve onaylayan (kanıt kaydı).
+  aiFullAccessAt      DateTime? @map("ai_full_access_at")
+  aiFullAccessByUserId String?  @map("ai_full_access_by_user_id")
   // Top-up (ek AI kredisi) satın alması → bu değer doluysa plan aktive edilmez, kredi eklenir.
   bonusAiCredits              Int?      @map("bonus_ai_credits")
   // CV Geçişi satın alması (saat). Doluysa plan aktive edilmez, User.cvPassUntil uzatılır.
@@ -776,9 +787,25 @@ model Team {
   owner    User          @relation("TeamOwner", fields: [ownerId], references: [id], onDelete: Cascade)
   members  TeamMember[]
   invoices TeamInvoice[]
+  seatGrants TeamSeatGrant[]
 
   @@index([ownerId])
   @@map("teams")
+}
+
+/// Süreli ek koltuk (ör. 1 aylık). Paket dönemiyle biten koltuklar Team.extraSeats'tedir.
+model TeamSeatGrant {
+  id                     String   @id @default(cuid())
+  teamId                 String   @map("team_id")
+  seats                  Int
+  endsAt                 DateTime @map("ends_at")
+  checkoutConversationId String?  @unique @map("checkout_conversation_id")
+  createdAt              DateTime @default(now()) @map("created_at")
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@index([teamId, endsAt])
+  @@map("team_seat_grants")
 }
 
 model TeamMember {
@@ -1044,6 +1071,8 @@ model SignatureRequest {
   owner        User     @relation("SignatureRequestOwner", fields: [ownerId], references: [id], onDelete: Cascade)
   title        String
   filename     String
+  /// İsteğin düştüğü ekip havuzu (ekip sahibinin kimliği). Üye ekipten çıksa da hak havuzda sayılmaya devam eder.
+  poolOwnerId  String?  @map("pool_owner_id")
   /// İmzalanacak özgün belge.
   originalData Bytes    @map("original_data")
   /// Özgün belgenin parmak izi (SHA-256) — sonradan değişmediğini kanıtlar.
@@ -1073,6 +1102,7 @@ model SignatureRequest {
   events       SignatureEvent[]
 
   @@index([ownerId, createdAt])
+  @@index([poolOwnerId, createdAt])
   @@index([signerEmail])
   @@map("signature_requests")
 }
@@ -1165,6 +1195,8 @@ model ContractReviewLog {
   mode            String    @map("mode")
   units           Int       @map("units")
   chargeSource    String    @map("charge_source")
+  /// Düşülen hakkın kaynağı (iade aynı yere döner).
+  chargeDetail    String?   @map("charge_detail")
   chars           Int       @map("chars")
   docSha256       String    @map("doc_sha256")
   consentVersion  String    @map("consent_version")

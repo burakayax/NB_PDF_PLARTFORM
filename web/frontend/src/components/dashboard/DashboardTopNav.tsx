@@ -1,6 +1,6 @@
 import type { AuthUser } from "../../api/auth";
 import type { PlanName } from "../../api/entitlement";
-import { fetchAiQuota, type AiQuota } from "../../api/ai";
+import { AI_QUOTA_CHANGED_EVENT, fetchAiQuota, type AiQuota } from "../../api/ai";
 import { AiCreditHelp, creditBalance as aiCreditBalance, monthlyLeft } from "../tools/AiCreditBadge";
 import { getSaasApiBase } from "../../api/saasBase";
 import { useSettings } from "../../hooks/useSettings";
@@ -263,9 +263,12 @@ export function DashboardTopNav({
       });
     void load();
     const id = window.setInterval(() => void load(), 60_000);
+    const onChanged = () => void load();
+    window.addEventListener(AI_QUOTA_CHANGED_EVENT, onChanged);
     return () => {
       alive = false;
       window.clearInterval(id);
+      window.removeEventListener(AI_QUOTA_CHANGED_EVENT, onChanged);
     };
   }, [showAiBalance, accessToken]);
 

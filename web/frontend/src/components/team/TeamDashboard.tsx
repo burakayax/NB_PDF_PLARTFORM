@@ -4,9 +4,9 @@ import { getSaasApiBase } from "../../api/saasBase";
 import { TeamMemberCard } from "./TeamMemberCard";
 import { InviteMemberModal } from "./InviteMemberModal";
 import { TeamReportButton } from "./TeamReportButton";
-import { GrowTeamModal } from "./GrowTeamModal";
-import { ShrinkTeamModal } from "./ShrinkTeamModal";
-import { PaymentSummaryModal } from "../dashboard/PaymentSummaryModal";
+import { GrowTeamModal, type SeatTerm } from "./GrowTeamModal";
+import { BillingInfoModal } from "../pricing/BillingInfoModal";
+import { PaymentSummaryModal, type SeatPeriod } from "../dashboard/PaymentSummaryModal";
 
 type ToolBreakdownItem = {
   toolId: string;
@@ -58,12 +58,18 @@ type TeamData = {
   subscriptionStatus: string;
   members: TeamMemberItem[];
   summary: TeamSummary;
+  seatPurchase?: (SeatPeriod & { yearly: boolean }) | null;
+  seatPurchaseMonth?: (SeatPeriod & { yearly: boolean }) | null;
+  /** Süresi dolmamış 1 aylık koltuklar. */
+  seatGrants?: Array<{ seats: number; endsAt: string }>;
 };
 
 type Props = {
   language: Language;
   accessToken: string;
   isOwner?: boolean;
+  /** Koltuk alabilir / bırakabilir: paket sahibi ya da yönetici. Verilmezse yalnız sahip. */
+  canPurchase?: boolean;
   currentUserId?: string;
 };
 
@@ -76,15 +82,16 @@ function SkeletonCard() {
   );
 }
 
-export function TeamDashboard({ language: _language, accessToken, isOwner = true, currentUserId }: Props) {
+export function TeamDashboard({ language: _language, accessToken, isOwner = true, canPurchase = isOwner, currentUserId }: Props) {
+  /** Satın alma onayları verilmeden ödeme özeti açılmaz (sunucu onayı şart koşar). */
+  const [seatConsentDone, setSeatConsentDone] = useState(false);
   const [team, setTeam] = useState<TeamData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [revokeInfoMsg, setRevokeInfoMsg] = useState<string | null>(null);
   const [growOpen, setGrowOpen] = useState(false);
-  const [shrinkOpen, setShrinkOpen] = useState(false);
-  const [seatPayment, setSeatPayment] = useState<{ billingCycle: "MONTHLY" | "YEARLY"; extraSeats: number } | null>(null);
+  const [seatPayment, setSeatPayment] = useState<{ billingCycle: "MONTHLY" | "YEARLY"; extraSeats: number; term: SeatTerm } | null>(null);
 
   const handleRoleChange = useCallback(
     (memberId: string, newRole: "MEMBER" | "MANAGER") => {
@@ -167,13 +174,13 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
   const seatsUsed = summary.activeMembers;
   const seatsTotal = summary.totalSeats;
   const seatsAvailable = seatsTotal - seatsUsed;
-  const seatUsagePercent = Math.round((seatsUsed / seatsTotal) * 100);
+  const seatUsagePercent = seatsTotal > 0 ? Math.round((seatsUsed / seatsTotal) * 100) : 0;
 
   const summaryCards = [
     {
       icon: "👥",
       value: `${seatsUsed}/${seatsTotal}`,
-      label: "Aktif Üye",
+      label: "Aktif Üye (siz hariç)",
     },
     {
       icon: "⚡",
@@ -192,6 +199,7 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
     },
   ];
 
+  const grantedSeats = (team.seatGrants ?? []).reduce((sum, g) => sum + g.seats, 0);
   return (
     <div className="p-4 md:p-6">
       {/* Header */}
@@ -205,15 +213,8 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
         {/* Telefonda eşit boyda iki sütun; geniş ekranda yan yana. */}
         <div className="grid w-full grid-cols-2 gap-2 [&>*]:w-full [&>div>button]:w-full [&>div>button]:justify-center sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3 sm:[&>*]:w-auto">
           <TeamReportButton accessToken={accessToken} teamName={team.name} />
-          {isOwner && (
+          {canPurchase && (
             <>
-              <button
-                type="button"
-                onClick={() => setShrinkOpen(true)}
-                className="rounded-xl border border-amber-400/35 bg-amber-500/10 px-4 py-2 text-sm font-semibold text-amber-300 transition-all hover:bg-amber-500/18 active:scale-[0.97]"
-              >
-                ➖ Ekibi Küçült
-              </button>
               <button
                 type="button"
                 onClick={() => setGrowOpen(true)}
@@ -244,6 +245,13 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
           )}
         </div>
       </div>
+
+      {canPurchase && team.extraSeats + grantedSeats > 0 && (
+        <p className="mb-4 rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-2.5 text-xs leading-relaxed text-amber-300">
+          Ek koltuklar alındıkları sürenin sonuna kadar kullanılır; ücreti tek başına iade edilmez (yalnız paket 7 günlük iade süresinde iade edilirse birlikte iade edilir). Daha az koltuk istiyorsanız
+          paketi yenilerken daha az koltuk seçin.
+        </p>
+      )}
 
       {/* Seat reduction info message */}
       {revokeInfoMsg && (
@@ -291,6 +299,21 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
         </p>
       </div>
 
+      {(team.seatGrants?.length ?? 0) > 0 && (
+        <div className="mb-6 rounded-[14px] border border-amber-500/25 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
+          {team.seatGrants!.map((g) => (
+            <p key={`${g.endsAt}-${g.seats}`}>
+              1 aylık ek koltuk: {g.seats} adet, {new Date(g.endsAt).toLocaleDateString("tr-TR")} tarihine kadar.
+            </p>
+          ))}
+          <p className="mt-1 text-xs">Süre dolunca koltuk kalmazsa ekibe en son katılan üyenin erişimi duraklar.</p>
+        </div>
+      )}
+      <p className="mb-4 text-xs text-slate-400">
+        Yapay zekâ hakkı ekip için ortaktır. Ekip sahibinin satın aldığı ek krediyi de tüm ekip kullanır; üyenin kendi
+        aldığı kredi yalnız kendisine aittir.
+      </p>
+
       {/* Member List */}
       <div className="space-y-3">
         {team.members
@@ -320,38 +343,42 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
         }}
       />
 
-      {/* Grow Team Modal — sadece patron */}
+      {/* Grow Team Modal — paket sahibi ya da yönetici */}
       <GrowTeamModal
-        open={isOwner && growOpen}
+        open={canPurchase && growOpen}
         onClose={() => setGrowOpen(false)}
-        currentExtraSeats={team.extraSeats}
-        onPurchaseIntent={(billingCycle, extraSeats) => {
+        currentExtraSeats={team.extraSeats + grantedSeats}
+        seatPeriod={team.seatPurchase ?? null}
+        seatMonth={team.seatPurchaseMonth ?? null}
+        onPurchaseIntent={(billingCycle, extraSeats, term) => {
           setGrowOpen(false);
-          setSeatPayment({ billingCycle, extraSeats });
+          setSeatConsentDone(false);
+          setSeatPayment({ billingCycle, extraSeats, term });
         }}
       />
 
-      {/* Shrink Team Modal — sadece patron */}
-      <ShrinkTeamModal
-        open={isOwner && shrinkOpen}
-        onClose={() => setShrinkOpen(false)}
-        currentExtraSeats={team.extraSeats}
-        activeMembers={summary.activeMembers}
-        accessToken={accessToken}
-        onSuccess={() => {
-          setShrinkOpen(false);
-          void fetchDashboard();
-        }}
-      />
-
-      {/* Seat Payment Modal */}
-      {seatPayment && (
+      {/* Koltuk ödemesi: önce fatura bilgisi ve onaylar, sonra ödeme özeti */}
+      {seatPayment && !seatConsentDone && (
+        <BillingInfoModal
+          open={true}
+          consentOnly={!isOwner}
+          seatsOnly={true}
+          accessToken={accessToken}
+          language={_language}
+          onClose={() => setSeatPayment(null)}
+          onComplete={() => setSeatConsentDone(true)}
+        />
+      )}
+      {seatPayment && seatConsentDone && (
         <PaymentSummaryModal
+          onEditBilling={() => setSeatConsentDone(false)}
           open={true}
           planId="BUSINESS"
           billingCycle={seatPayment.billingCycle}
           extraSeats={seatPayment.extraSeats}
           seatsOnly={true}
+          seatPeriod={(seatPayment.term === "MONTH" ? team.seatPurchaseMonth : team.seatPurchase) ?? null}
+          seatTerm={seatPayment.term}
           accessToken={accessToken}
           language={_language}
           onClose={() => setSeatPayment(null)}

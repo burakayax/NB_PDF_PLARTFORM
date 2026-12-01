@@ -13,13 +13,15 @@ import {
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { extractPdfText } from "../../lib/pdfText";
-import { ocrPdfToText } from "../../lib/ocr";
+import { ocrPdfToText, MAX_TEXT_OCR_PAGES } from "../../lib/ocr";
 import { redactPdf, saveBlobToUser } from "../../api";
 import { aiDetectSensitive, fetchAiQuota, type AiError, type AiQuota } from "../../api/ai";
 import { ToolRating } from "../common/ToolRating";
 import { AiCreditBadge } from "./AiCreditBadge";
 import { TopUpModal } from "./TopUpModal";
 import { AiResultNotice } from "./AiResultNotice";
+import { AiScopeWarning } from "./AiScopeWarning";
+import { AI_MAX_DOC_CHARS, AI_UNIT_CHARS, docCreditUnits } from "../../lib/aiScope";
 import { detectSensitiveByRegex } from "../../lib/redactDetectors";
 
 type Item = { id: string; type: string; label: string; value: string; checked: boolean };
@@ -53,6 +55,7 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
   const tr = language === "tr";
   const [file, setFile] = useState<File | null>(null);
   const [docText, setDocText] = useState("");
+  const [scannedPartial, setScannedPartial] = useState(false);
   const [items, setItems] = useState<Item[]>([]);
   const [busy, setBusy] = useState(false);
   const [aiBusy, setAiBusy] = useState(false);
@@ -93,7 +96,9 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
     setFile(f);
     try {
       setBusy(true);
-      const r = await extractPdfText(f);
+      // Metin cihazda taranır: belgenin tamamı okunur (sunucuya yalnız ilk bölüm gider).
+      const r = await extractPdfText(f, { wholeDocument: true });
+      setScannedPartial(r.likelyScanned && r.pageCount > MAX_TEXT_OCR_PAGES);
       const text = r.likelyScanned ? await ocrPdfToText(f) : r.text;
       setDocText(text);
       setItems(regexDetect(text));
@@ -106,7 +111,7 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
     setError(null); setGate(null);
     try {
       setAiBusy(true);
-      const { items: found, quota: q } = await aiDetectSensitive(docText, tr ? "tr" : "en", accessToken);
+      const { items: found, quota: q } = await aiDetectSensitive(docText.slice(0, AI_MAX_DOC_CHARS), tr ? "tr" : "en", accessToken);
       if (q) setQuota(q);
       const mapped: Item[] = found.map((i) => {
         const lbl = AI_TYPE_LABEL[i.type];
@@ -162,10 +167,10 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
       <div className="mb-5 flex items-start gap-4">
         <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500/25 via-violet-500/20 to-indigo-600/20 text-fuchsia-200 ring-1 ring-fuchsia-400/30 shadow-[0_0_30px_-8px_rgba(232,121,249,0.6)]"><EyeOff className="h-7 w-7" /></div>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-black tracking-tight text-white">{tr ? "Hassas Veri Gizle" : "Redact Sensitive Data"}</h1>
             <span className="rounded-full border border-fuchsia-400/35 bg-fuchsia-500/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-fuchsia-300">Pro</span>
-            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} /> : null}
+            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} accessToken={accessToken} onUnlocked={setQuota} /> : null}
           </div>
           <p className="mt-1 text-sm text-slate-400">{tr ? "TC, IBAN, telefon ve e-postayı cihazda bulur; isim/adresi yapay zekâ ile tespit eder; onayladıklarınızı PDF'ten GERÇEKTEN kaldırır (örtme değil)." : "Finds ID, IBAN, phone and email on your device; detects names/addresses with AI; truly removes what you confirm (not just covers)."}</p>
         </div>
@@ -201,6 +206,13 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
             <p>{tr ? "Gerçek gizleme için dosyanız güvenli sunucumuzda işlenir (metin tespiti cihazınızda yapılır), işlem biter bitmez silinir." : "For true redaction your file is processed on our secure server (detection runs on your device) and deleted right after."}</p>
           </div>
+
+          {file && scannedPartial && <AiScopeWarning language={language} kind="scannedPages" />}
+          {file && docText.length > AI_MAX_DOC_CHARS ? (
+            <AiScopeWarning language={language} kind="redactTooLong" />
+          ) : file && !result && docText.length > AI_UNIT_CHARS ? (
+            <AiScopeWarning language={language} kind="cost" units={docCreditUnits(docText.length)} />
+          ) : null}
 
           {!file ? (
             <div onDragOver={(e) => { e.preventDefault(); e.currentTarget.dataset.over = "true"; }} onDragLeave={(e) => { delete e.currentTarget.dataset.over; }}

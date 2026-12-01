@@ -331,6 +331,19 @@ def is_pdf_encrypted(pdf_path: str) -> bool:
     return req
 
 
+def ensure_pdf_openable(pdf_path: str, password: Optional[str] = None, context: str = "Bu işlem") -> None:
+    """Belge bu parolayla açılabiliyor mu? Açılamıyorsa açıklamalı hata verir.
+
+    pypdf okuyucusu dosyanın TAMAMINI belleğe kopyalar (büyük taranmış belgede yüzlerce MB); yalnız
+    "açılıyor mu" sorusu için kullanılmaz. PDFium açamazsa hata iletisi yine pypdf yolundan üretilir.
+    """
+    try:
+        _pdfium_page_count(pdf_path, password=password)
+        return
+    except Exception:
+        _open_pdf_reader(pdf_path, password=password, context=context)
+
+
 def validate_pdf_password(pdf_path: str, password: str) -> bool:
     """Parola PDF'i açabiliyorsa True döndürür; şifresiz dosyada her zaman True.
     Şifreli dosyada yalnızca verilen parola denenir (yanlış girişte boş parolaya düşülmez)."""
@@ -348,7 +361,11 @@ def validate_pdf_password(pdf_path: str, password: str) -> bool:
 def get_num_pages(pdf_path: str, password: Optional[str] = None) -> int:
     """PDF içindeki sayfa sayısını döndürür; şifreliyse parola ile açar.
     Bölme ve önizleme akışları sayfa sınırı bilmek zorundadır.
-    pypdf başarısız olursa PDFium ile sayfa sayısı denenir."""
+    Önce PDFium (dosyayı belleğe kopyalamaz); o açamazsa pypdf ve ayrıntılı hata iletisi."""
+    try:
+        return _pdfium_page_count(pdf_path, password=password)
+    except Exception:
+        pass
     try:
         reader = _open_pdf_reader(pdf_path, password=password, context="Sayfa bilgisi okuma")
         return len(reader.pages)
