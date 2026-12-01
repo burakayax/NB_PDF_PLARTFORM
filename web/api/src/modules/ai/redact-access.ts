@@ -1,6 +1,9 @@
 import { randomUUID } from "node:crypto";
 import type { Request, Response } from "express";
 import { prisma } from "../../lib/prisma.js";
+import { demoStateDenial } from "../demo/demo.guard.js";
+import { releasedDemoPlan } from "../demo/demo.release.js";
+import { loadDemoContext } from "../demo/demo.state.js";
 import { hasAiQuota } from "./ai.quota.js";
 
 /**
@@ -54,7 +57,22 @@ async function openPasses(userId: string, docSha: string, now: number): Promise<
   return passes.map((p) => p.id).filter((id) => !spent.has(useId(id)));
 }
 
-export async function canRedact(user: User, docSha: unknown, now = Date.now()): Promise<boolean> {
+/**
+ * Demo hesabı: onay/şifre adımı bekleyen ya da etkin olmayan demo gizleyemez.
+ * Demodan ücretsize dönen: oturum anahtarındaki eski paket değil, güncel paket geçerlidir.
+ * `null` → bu kullanıcı şu an gizleyemez.
+ */
+async function effectiveUser(user: User): Promise<User | null> {
+  if (user.role === "ADMIN") return user;
+  const demo = await loadDemoContext(user.id);
+  if (demo) return demoStateDenial(demo) ? null : user;
+  const plan = await releasedDemoPlan(user.id);
+  return plan ? { ...user, plan } : user;
+}
+
+export async function canRedact(requester: User, docSha: unknown, now = Date.now()): Promise<boolean> {
+  const user = await effectiveUser(requester);
+  if (!user) return false;
   if (await hasAiQuota(user.id, user.plan, user.role)) return true;
   return isDocSha(docSha) && (await openPasses(user.id, docSha, now)).length > 0;
 }
@@ -63,7 +81,9 @@ export async function canRedact(user: User, docSha: unknown, now = Date.now()): 
  * Dosya BAŞARIYLA hazırlandıktan sonra, teslimden önce. Belgenin dahil gizlemesi varsa o harcanır;
  * yoksa kalan yapay zekâ hakkı şarttır. Hiçbir yapay zekâ hakkı DÜŞMEZ.
  */
-export async function consumeRedact(user: User, docSha: unknown, now = Date.now()): Promise<boolean> {
+export async function consumeRedact(requester: User, docSha: unknown, now = Date.now()): Promise<boolean> {
+  const user = await effectiveUser(requester);
+  if (!user) return false;
   if (isDocSha(docSha)) {
     for (const passId of await openPasses(user.id, docSha, now)) {
       try {

@@ -93,7 +93,7 @@ function getPerks(planId: PlanId, language: Language, el: EditorLimits): PerkCat
           detail:
             plan.batchLimit === 0
               ? tr
-                ? "Her dosyayı tek tek işlersin. Birden fazla dosyayı tek seferde işlemek Pro ve Business'tadır."
+                ? "Her dosyayı tek tek işlersin. Birden fazla dosyayı tek seferde işlemek Pro ve İşletme paketlerindedir."
                 : "You process files one at a time. Handling several files in one run is on Pro and Business."
               : tr
                 ? "Birden fazla dosyayı tek seferde yükleyip topluca işle."

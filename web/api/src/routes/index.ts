@@ -1,3 +1,4 @@
+import { demoAdminRouter } from "../modules/demo/demo.admin.routes.js";
 import { Router } from "express";
 import { accessRouter } from "../modules/access/access.routes.js";
 import { asyncHandler } from "../lib/async-handler.js";
@@ -97,6 +98,7 @@ apiRouter.use("/admin/social", socialRouter);
 apiRouter.use("/admin/guest-compress", guestCompressAdminRouter);
 apiRouter.use("/admin/autoheal", autoHealAdminRouter);
 apiRouter.use("/admin/editor-limits", editorLimitsAdminRouter);
+apiRouter.use("/admin/demo", demoAdminRouter);
 apiRouter.use("/admin", adminRouter);
 // Gecelik özet: yalnız Bearer token ile (NIGHTLY_SUMMARY_TOKEN tanımlı değilse uç kapalı/404). Kişisel veri yok.
 apiRouter.get("/internal/nightly-summary", asyncHandler(nightlySummaryController));

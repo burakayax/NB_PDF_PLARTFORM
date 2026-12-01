@@ -37,7 +37,7 @@ const T = {
   teamMemberLabel:         { tr: "Ekip Üyesi",   en: "Team Member" },
   teamRoleManager:         { tr: "Yönetici rolüyle ekibe dahilsiniz.", en: "You are a manager in this team." },
   teamRoleMember:          { tr: "Üye olarak ekibe dahilsiniz.",       en: "You are a member of this team." },
-  teamManagedByOwner:      { tr: "Bu hesabınız bir Business ekibine dahil edilmiştir. Abonelik yönetimi (yenileme, iptal, plan değişikliği) ekip sahibinin sorumluluğundadır.", en: "This account is part of a Business team. Subscription management (renewal, cancellation, plan changes) is handled by the team owner." },
+  teamManagedByOwner:      { tr: "Bu hesabınız bir İşletme ekibine dahil edilmiştir. Abonelik yönetimi (yenileme, iptal, plan değişikliği) ekip sahibinin sorumluluğundadır.", en: "This account is part of a Business team. Subscription management (renewal, cancellation, plan changes) is handled by the team owner." },
 
   // ─── Password ────────────────────────────────────────────────────────────
   headChangePassword: { tr: "Şifre değiştir",  en: "Change password" },

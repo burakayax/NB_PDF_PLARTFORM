@@ -50,6 +50,7 @@ from app.core.jobs import create_conversion_job
 from app.core.saas_gate import (
     consume_editor_download,
     entitlement_check,
+    entitlement_consume,
     record_output_proof,
     saas_current_user_id,
     saas_user_identity,
@@ -447,6 +448,15 @@ def _hex_to_rgb01(hex_str: str | None) -> tuple[float, float, float]:
     return (0.0, 0.0, 0.0)
 
 
+async def _require_demo_editor(token: str, demo_editor: dict[str, Any]) -> None:
+    """Demo hesabı PDF Düzenle kullanabilir mi? Kapalıysa ya da hak bittiyse 403."""
+    if not demo_editor.get("allowed"):
+        raise HTTPException(status_code=403, detail=str(demo_editor.get("message") or "Bu araç demo hesabınızda kapalı."))
+    decision = await entitlement_check(token, "pdf-duzenle")
+    if not decision.get("allowed"):
+        raise HTTPException(status_code=403, detail=str(decision.get("message") or "Demo işlem hakkınız bitti."))
+
+
 async def _editor_quota_identity(request: Request, authorization: str | None) -> dict[str, Any]:
     """PDF Düzenle günlük hak kimliği: {unlimited, key, limit, guest, user_id}.
 
@@ -458,13 +468,19 @@ async def _editor_quota_identity(request: Request, authorization: str | None) ->
     if token:
         try:
             ident = await saas_user_identity(token)
+        except HTTPException:
+            ident = None  # geçersiz/eksik jeton → misafir muamelesi
+        if ident is not None and ident.get("demo_editor") is not None:
+            # DEMO: paket sayacı yerine demo kuralları. Ret burada YUTULMAZ (misafir hakkına düşmez).
+            await _require_demo_editor(token, ident["demo_editor"])
+            return {"unlimited": True, "key": None, "limit": 0, "guest": False,
+                    "user_id": ident["user_id"], "demo_token": token}
+        if ident is not None:
             if ident["role"] == "ADMIN" or ident["plan"] in ("PLUS", "PRO", "BUSINESS"):
                 return {"unlimited": True, "key": None, "limit": 0, "guest": False, "user_id": ident["user_id"]}
             _lim = _edl.STARTER_DAILY_LIMIT if ident["plan"] == "STARTER" else _edl.FREE_DAILY_LIMIT
             return {"unlimited": False, "key": _edl.user_key(ident["user_id"]), "limit": _lim,
                     "guest": False, "user_id": ident["user_id"], "plan": ident["plan"]}
-        except HTTPException:
-            pass  # geçersiz/eksik jeton → misafir muamelesi
     return {"unlimited": False, "key": key, "limit": limit, "guest": True, "user_id": None}
 
 
@@ -546,9 +562,12 @@ async def tool_edit_text(
         if not _tok:
             raise HTTPException(status_code=401, detail="Bu işlem için oturum açın.")
         _ident = await saas_user_identity(_tok)
+        _demo = _ident.get("demo_editor")
+        if _demo is not None and not _demo.get("translateAllowed"):
+            await _require_demo_editor(_tok, _demo)
         # Tek kural (indirme yoluyla aynı): yalnız Plus/Pro/Business ve yönetici sınırsız; Başlangıç ve
         # ücretsiz üye günlük hakka tabidir.
-        if not (_ident["role"] == "ADMIN" or _ident["plan"] in ("PLUS", "PRO", "BUSINESS")):
+        if _demo is None and not (_ident["role"] == "ADMIN" or _ident["plan"] in ("PLUS", "PRO", "BUSINESS")):
             _key = _edl.user_key(_ident["user_id"])
             _dec = await consume_editor_download(_key, plan=_ident["plan"])
             if _dec is None:
@@ -624,6 +643,11 @@ async def tool_edit_text(
         if _store_result:
             handle = result_or_bytes
             quota: dict[str, Any] = {"unlimited": True}
+            if _quota_ident and _quota_ident.get("demo_token"):
+                _spent = await entitlement_consume(_quota_ident["demo_token"], "pdf-duzenle")
+                if _spent.get("status") != "ok":  # yarış: ön kontrolden sonra demo hakkı doldu
+                    delete_result(handle.result_id)
+                    raise HTTPException(status_code=403, detail="Demo işlem hakkınız bitti.")
             if _quota_ident and not _quota_ident["unlimited"]:
                 _dec = await _editor_quota_consume(_quota_ident)
                 if not _dec.get("allowed"):  # yarış: ön kontrolden sonra hak doldu

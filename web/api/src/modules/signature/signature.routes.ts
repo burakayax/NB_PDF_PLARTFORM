@@ -1,3 +1,4 @@
+import { demoGate } from "../demo/demo.middleware.js";
 import { Router } from "express";
 import multer from "multer";
 import rateLimit from "express-rate-limit";
@@ -26,7 +27,7 @@ const belgeYukleme = multer({
 });
 
 signatureRouter.get("/", asyncHandler(listSignatureRequestsController));
-signatureRouter.post("/", belgeYukleme.single("file"), asyncHandler(createSignatureRequestController));
+signatureRouter.post("/", demoGate("canSignatureRequest"), belgeYukleme.single("file"), asyncHandler(createSignatureRequestController));
 signatureRouter.get("/:id", asyncHandler(signatureRequestDetailController));
 signatureRouter.post("/:id/cancel", asyncHandler(cancelSignatureRequestController));
 signatureRouter.delete("/:id", asyncHandler(deleteSignatureRequestController));

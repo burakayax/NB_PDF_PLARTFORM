@@ -245,7 +245,7 @@ export const PLANS: PlanDefinition[] = [
   },
   {
     id: "BUSINESS",
-    nameTr: "Business",
+    nameTr: "İşletme",
     nameEn: "Business",
     taglineTr: "Ekipler ve kurumlar için.",
     taglineEn: "For teams and organizations.",

@@ -7,6 +7,8 @@ export type AiQuota = {
   /** Yalnızca plandan gelen AYLIK hakkın kalanı (kredi hariç); admin → null. */
   monthlyRemaining?: number | null;
   bonus?: number; // satın alınan kredi (kalıcı; ağır araçlar yalnız bunu kullanır)
+  /** Yalnız demo hesabında: detaylı sözleşme denetimi için ayrılan kalan hak. */
+  demo?: { deepRemaining: number };
   unlimited: boolean;
   resetAt: string;
   /** Bu ay araç bazında istek sayıları: { summarize: 5, chat: 3, ... } */

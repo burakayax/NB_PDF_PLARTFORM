@@ -1,3 +1,5 @@
+import { assertDemoPaymentAllowed } from "../demo/demo.payments.js";
+import { convertDemoOnPurchase } from "../demo/demo.lifecycle.js";
 /**
  * YEDEK sağlayıcı — `PAYMENTS_PROVIDER=iyzico` ile seçilir (varsayılan paytr).
  * Do not add new features here. See `.cursor/plans/stripe-phase-1-systemmap_*.plan.md`.
@@ -503,6 +505,11 @@ export async function createPaymentCheckoutSession(params: {
   paymentPageUrl?: string;
   conversationId: string;
 }> {
+  // Demo hesabında ödeme izni panelden ayarlanır; tüm ödeme türleri bu tek kapıdan geçer.
+  await assertDemoPaymentAllowed(
+    params.userId,
+    params.topupCredits != null || params.cvPassHours != null || params.seatsOnly ? null : params.plan,
+  );
   const book = await getPriceBook();
   const isAnnualPlan = params.billing === "annual";
   const subscriptionDays = params.subscriptionDaysOverride ?? (isAnnualPlan ? 365 : 30);
@@ -573,7 +580,7 @@ export async function createPaymentCheckoutSession(params: {
       return `PDF PLATFORM ${seats} Ekstra Koltuk (${period})`;
     }
     return params.plan === "BUSINESS"
-      ? "PDF PLATFORM Business (1 ay)"
+      ? "PDF PLATFORM İşletme (1 ay)"
       : params.plan === "PLUS"
         ? "PDF PLATFORM Plus (1 ay)"
         : (params.plan === "PRO" && isAnnualPlan)
@@ -1271,6 +1278,9 @@ export async function fulfillPaidCheckout(
           data: { bonusAiCredits: { increment: current.bonusAiCredits } },
         });
       } else {
+        // DEMO → ÜCRETLİ: paket satın alındıysa demo bu işlemle birlikte biter.
+        if (!current.seatsOnly) await convertDemoOnPurchase(tx, current.userId, current.plan);
+
         // ABONELİK: seatsOnly ise sadece koltuk; değilse planı aktive et.
         const updatedUser = await tx.user.update({
           where: { id: current.userId },
@@ -1316,7 +1326,7 @@ export async function fulfillPaidCheckout(
           select: { firstName: true, lastName: true, email: true },
         });
         const ownerName =
-          [owner?.firstName, owner?.lastName].filter(Boolean).join(" ") || owner?.email?.split("@")[0] || "Business";
+          [owner?.firstName, owner?.lastName].filter(Boolean).join(" ") || owner?.email?.split("@")[0] || "İşletme";
         const team = await createTeamForOwner(current.userId, ownerName, tx);
         if (!current.seatsOnly) {
           // Paket alımı/yenilemesi: ek koltuk sayısı SATIN ALINANA eşitlenir. Ek koltuksuz yenilemede

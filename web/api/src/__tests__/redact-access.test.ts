@@ -7,6 +7,7 @@ const hasAiQuota = vi.fn();
 vi.mock("../modules/ai/ai.quota.js", () => ({ hasAiQuota: (...a: unknown[]) => hasAiQuota(...a) }));
 vi.mock("../lib/prisma.js", () => ({
   prisma: {
+    demoAccount: { findUnique: async () => null },
     aiRequestLog: {
       create: async ({ data }: { data: Row }) => {
         if (rows.some((r) => r.id === data.id)) throw new Error("benzersizlik");

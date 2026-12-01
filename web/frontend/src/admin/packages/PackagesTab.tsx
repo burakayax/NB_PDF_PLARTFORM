@@ -109,7 +109,7 @@ const PLAN_LABEL: Record<PlanKey, string> = {
   STARTER: "Başlangıç",
   PLUS: "Plus",
   PRO: "Pro",
-  BUSINESS: "Business",
+  BUSINESS: "İşletme",
 };
 
 /** Tailwind sınıfları tam yazılmalı (dinamik birleştirme derlenmez). */
@@ -703,7 +703,7 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
 
           {/* Ek koltuk + ekip havuzu */}
           <Panel
-            title="Business ekip havuzu ve ek koltuk"
+            title="İşletme ekip havuzu ve ek koltuk"
             help="Ek koltuk fiyatı buradan değişir. Havuz sayıları (5 dahil koltuk, işlem ve imza havuzu) kodda tanımlıdır; ekranlar, e-postalar ve ödeme aynı sayıları taşıdığı için birlikte güncellenmeleri gerekir."
           >
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -730,7 +730,7 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
           <ConfirmModal
             open={confirmPrices}
             title="Fiyatlar canlıya geçsin mi?"
-            message={`Başlangıç ${fmtTry(num(book.plans.STARTER.tryGrossMonthly))}, Plus ${fmtTry(num(book.plans.PLUS.tryGrossMonthly))}, Pro ${fmtTry(num(book.plans.PRO.tryGrossMonthly))}, Business ${fmtTry(num(book.plans.BUSINESS.tryGrossMonthly))} (aylık, KDV dahil). Dolar: $${book.plans.STARTER.usdMonthly} / $${book.plans.PLUS.usdMonthly} / $${book.plans.PRO.usdMonthly} / $${book.plans.BUSINESS.usdMonthly}. Kaydettiğiniz anda ödeme ekranı ve fiyat kartları bu tutarları kullanır.`}
+            message={`Başlangıç ${fmtTry(num(book.plans.STARTER.tryGrossMonthly))}, Plus ${fmtTry(num(book.plans.PLUS.tryGrossMonthly))}, Pro ${fmtTry(num(book.plans.PRO.tryGrossMonthly))}, İşletme ${fmtTry(num(book.plans.BUSINESS.tryGrossMonthly))} (aylık, KDV dahil). Dolar: $${book.plans.STARTER.usdMonthly} / $${book.plans.PLUS.usdMonthly} / $${book.plans.PRO.usdMonthly} / $${book.plans.BUSINESS.usdMonthly}. Kaydettiğiniz anda ödeme ekranı ve fiyat kartları bu tutarları kullanır.`}
             confirmLabel="Evet, kaydet"
             busy={pricesBusy}
             onConfirm={savePrices}
@@ -828,7 +828,7 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
           <ConfirmModal
             open={confirmLimits}
             title="Limitler canlıya geçsin mi?"
-            message={`Aylık sunucu işlemi — Ücretsiz ${fmtNum(Math.round(num(limitForms.FREE.monthly)))}, Başlangıç ${fmtNum(Math.round(num(limitForms.STARTER.monthly)))}, Plus ${fmtNum(Math.round(num(limitForms.PLUS.monthly)))}, Pro ${fmtNum(Math.round(num(limitForms.PRO.monthly)))}, Business ${fmtNum(Math.round(num(limitForms.BUSINESS.monthly)))}. Kaydettiğiniz anda yeni işlemler bu sınırlara göre kontrol edilir; kullanıcı ekranındaki kalan hak sayıları da değişir.`}
+            message={`Aylık sunucu işlemi — Ücretsiz ${fmtNum(Math.round(num(limitForms.FREE.monthly)))}, Başlangıç ${fmtNum(Math.round(num(limitForms.STARTER.monthly)))}, Plus ${fmtNum(Math.round(num(limitForms.PLUS.monthly)))}, Pro ${fmtNum(Math.round(num(limitForms.PRO.monthly)))}, İşletme ${fmtNum(Math.round(num(limitForms.BUSINESS.monthly)))}. Kaydettiğiniz anda yeni işlemler bu sınırlara göre kontrol edilir; kullanıcı ekranındaki kalan hak sayıları da değişir.`}
             confirmLabel="Evet, kaydet"
             busy={limitsBusy}
             onConfirm={saveLimits}

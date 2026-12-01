@@ -1,3 +1,4 @@
+import { assertDemoMay } from "../demo/demo.guard.js";
 import { withoutInviteToken } from "./invite-proof.js";
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
@@ -89,13 +90,13 @@ teamRouter.get("/dashboard", async (req, res) => {
     if (!team) {
       const user = dbUser;
       if (user?.plan !== "BUSINESS") {
-        res.status(403).json({ message: "Ekip özelliği sadece Business planına dahildir." });
+        res.status(403).json({ message: "Ekip özelliği sadece İşletme planına dahildir." });
         return;
       }
       const ownerName =
         [user.firstName, user.lastName].filter(Boolean).join(" ") ||
         user.email?.split("@")[0] ||
-        "Business";
+        "İşletme";
       team = await createTeamForOwner(userId, ownerName);
     }
 
@@ -113,6 +114,7 @@ teamRouter.get("/dashboard", async (req, res) => {
 teamRouter.post("/invite", async (req, res) => {
   try {
     const userId = req.authUser!.id;
+    await assertDemoMay(userId, "teamInvite");
     const { email } = req.body as { email: string };
     const user = await prisma.user.findUnique({
       where: { id: userId },
@@ -135,13 +137,13 @@ teamRouter.post("/invite", async (req, res) => {
     let team = await prisma.team.findUnique({ where: { ownerId: userId } });
     if (!team) {
       if (user?.plan !== "BUSINESS") {
-        res.status(403).json({ message: "Ekip özelliği sadece Business planına dahildir." });
+        res.status(403).json({ message: "Ekip özelliği sadece İşletme planına dahildir." });
         return;
       }
       const ownerName =
         [user?.firstName, user?.lastName].filter(Boolean).join(" ") ||
         user?.email?.split("@")[0] ||
-        "Business";
+        "İşletme";
       team = await createTeamForOwner(userId, ownerName);
     }
     const patronName =
@@ -162,6 +164,7 @@ teamRouter.post("/invite/accept", async (req, res) => {
   try {
     const userId = req.authUser!.id;
     const { token } = req.body as { token: string };
+    await assertDemoMay(userId, "teamInvite");
     const member = await acceptTeamInvite(token, userId);
     res.json(member);
   } catch (err: unknown) {

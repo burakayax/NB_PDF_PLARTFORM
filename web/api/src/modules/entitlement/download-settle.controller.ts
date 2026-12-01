@@ -1,3 +1,4 @@
+import { isDemoUser } from "../demo/demo.state.js";
 import type { Request, Response } from "express";
 import { z } from "zod";
 
@@ -51,7 +52,7 @@ export async function downloadSettleController(request: Request, response: Respo
   if (!row) {
     // Tarayıcı hiç kayıt açmadı (doğrudan indirme): kaydı biz açıp sayarız.
     row = await prisma.downloadLog.create({
-      data: { userId, resultId: body.resultId, toolId: body.toolId, status: "PENDING" },
+      data: { userId, isDemo: await isDemoUser(userId), resultId: body.resultId, toolId: body.toolId, status: "PENDING" },
     });
   }
 

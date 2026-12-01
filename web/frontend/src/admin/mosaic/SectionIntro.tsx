@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, Users, Wrench, Megaphone, Ticket, Mail,
-  Package, PenSquare, Image as ImageIcon, Settings, BarChart3, ScrollText,
+  Package, PenSquare, Image as ImageIcon, Settings, BarChart3, ScrollText, Timer,
   type LucideIcon,
 } from "lucide-react";
 
@@ -17,6 +17,12 @@ const INTRO: Record<string, { icon: LucideIcon; title: string; what: string; how
     title: "Kullanıcılar",
     what: "Tüm hesapları ara ve yönet: plan/rol değiştir, kredi ver, günlük limit ayarla, hesabı sil.",
     how: "Bir kullanıcıya tıkla → detay paneli açılır (ödemeleri ve araç kullanımı).",
+  },
+  demo: {
+    icon: Timer,
+    title: "Demo hesapları",
+    what: "Müşteriye süreli bir deneme hesabı açarsınız; paketi, açık araçları, yapay zekâ hakkını ve ödeme iznini siz belirlersiniz.",
+    how: "\"Yeni demo hesabı\" ile açın. Listede bir satıra tıklayınca süreyi uzatabilir, durdurabilir ya da ayarları değiştirebilirsiniz.",
   },
   "cmd-mkt": {
     icon: Megaphone,
@@ -39,7 +45,7 @@ const INTRO: Record<string, { icon: LucideIcon; title: string; what: string; how
   packages: {
     icon: Package,
     title: "Paket & fiyat",
-    what: "Beş planın fiyatını ve limitini görürsünüz; Pro/Business TL fiyatını, hangi araç hangi pakette açık olduğunu ve ana sayfadaki fiyat kartı yazılarını düzenlersiniz.",
+    what: "Beş planın fiyatını ve limitini görürsünüz; Pro/İşletme TL fiyatını, hangi araç hangi pakette açık olduğunu ve ana sayfadaki fiyat kartı yazılarını düzenlersiniz.",
     how: "Üç sekme var: Fiyatlar, Erişim ve limitler, Ana sayfa kartları. Kaydetmeden önce altta değişiklik çubuğu çıkar.",
   },
   TOOLS: {

@@ -1,5 +1,6 @@
 import { prisma } from "./prisma.js";
 import { releaseTeamBeforeOwnerDeletion } from "./team-entitlement.js";
+import { archiveDemoRecordsBeforeDelete } from "../modules/demo/demo.records.js";
 
 /**
  * Hesap silinirken, kullanıcıya veritabanı ilişkisiyle (Cascade) BAĞLI OLMAYAN kişisel verileri siler.
@@ -18,6 +19,8 @@ export async function purgeUserDataBeforeDelete(userId: string): Promise<{ scans
   // Silinen kişi ekip sahibiyse: ekip kayıtları silinmeden ÖNCE üyeler kendi planlarına döndürülür
   // (yoksa sahibi olmayan bir ekipten kalan Business hakkıyla yaşamaya devam ederlerdi).
   await releaseTeamBeforeOwnerDeletion(userId);
+  // Demo hesabında yasal kayıtlar hesapla birlikte silinmeden önce ayrı arşive alınır.
+  await archiveDemoRecordsBeforeDelete(userId);
   const [scans, memberships] = await Promise.all([
     prisma.scannedDocument.deleteMany({ where: { userId } }),
     prisma.teamMember.deleteMany({ where: { userId } }),

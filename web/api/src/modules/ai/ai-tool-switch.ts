@@ -97,7 +97,17 @@ export async function closedAiToolNotes(role: string | undefined): Promise<Recor
 /** Rota koruması: araç kapalıysa 503 (maliyet ve kredi doğmadan). */
 export function requireAiTool(id: AiToolId) {
   return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    if (!(await isAiToolOpen(id, req.authUser?.role))) {
+    const u = req.authUser;
+    // Dinamik içe aktarma: demo ayarı bu dosyadaki araç listesini kullandığı için döngü oluşmasın.
+    const { demoAiToolDecision } = await import("../demo/demo.ai-access.js");
+    const decision = u ? await demoAiToolDecision(u.id, u.role, id) : null;
+    if (decision && !decision.open) {
+      const { noteBlockedAttempt } = await import("../demo/demo.guard.js");
+      await noteBlockedAttempt(decision.demo.account.id, id);
+      res.status(403).json({ error: "demo_blocked", message: "Bu yapay zekâ aracı demo hesabınızda kapalı." });
+      return;
+    }
+    if (!decision && !(await isAiToolOpen(id, u?.role))) {
       res.status(503).json({ error: "ai_unavailable", message: await aiToolClosedMessage(id) });
       return;
     }

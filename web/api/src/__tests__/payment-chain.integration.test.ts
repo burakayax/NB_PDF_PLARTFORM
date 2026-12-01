@@ -214,7 +214,7 @@ describe("ödeme → plan/koltuk → fatura → iade", () => {
 
     await invoiceCount(1);
     expect(invoices[0]!.paidPrice).toBe(Number(checkout.priceTry));
-    expect(invoices[0]!.basketItems[0]!.name).toBe("Business Abonelik (1 Yıllık)");
+    expect(invoices[0]!.basketItems[0]!.name).toBe("İşletme Abonelik (1 Yıllık)");
     expect(String(invoices[0]!.paymentId)).toBe(`paytr:${form.merchant_oid}`);
     const record = await prisma.invoice.findUniqueOrThrow({ where: { checkoutId: checkout.id } });
     expect(Number(record.grossAmount)).toBe(Number(checkout.priceTry));
@@ -331,7 +331,7 @@ describe("ödeme → plan/koltuk → fatura → iade", () => {
     const expiry = (await org()).subscriptionExpiry!;
     expect(Math.round((expiry.getTime() - Date.now()) / DAY)).toBe(35);
     await invoiceCount(before + 1);
-    expect(invoices.at(-1)!.basketItems[0]!.name).toBe("Business Abonelik + 1 Ek Koltuk (1 Aylık)");
+    expect(invoices.at(-1)!.basketItems[0]!.name).toBe("İşletme Abonelik + 1 Ek Koltuk (1 Aylık)");
     expect(invoices.at(-1)!.paidPrice).toBe(Number(checkout.priceTry));
     const shown = expiry.toLocaleDateString("tr-TR", { dateStyle: "long", timeZone: "Europe/Istanbul" });
     const en = expiry.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "Europe/Istanbul" });

@@ -97,6 +97,25 @@ const DashboardScannedDocs = lazyWithRetry(() =>
 import { PaymentSuccessModal } from "./components/dashboard/PaymentSuccessModal";
 import { userGreetingLine } from "./components/dashboard/userDisplayName";
 import { isFeatureLockedByPlan } from "./lib/planGate";
+import { useDemoAccount } from "./hooks/useDemoAccount";
+import { markDemoNoticeSeen, submitDemoConsent } from "./api/demo";
+import {
+  blockedDemoTool,
+  hiddenDemoAiModes,
+  demoGate,
+  isDemoFinishedStatus,
+  isDemoToolAllowed,
+  isDemoToolHidden,
+} from "./lib/demoAccess";
+import {
+  DemoConsentScreen,
+  DemoContactDialog,
+  DemoNavChip,
+  DemoPasswordScreen,
+  DemoStatusScreen,
+  DemoToolLocked,
+} from "./components/demo/DemoScreens";
+import { TOOLS as DEMO_TOOL_CATALOG } from "./lib/toolCatalog";
 import { SeoRouteManager } from "./components/seo/SeoRouteManager";
 import {
   fetchSubscriptionStatus,
@@ -840,6 +859,15 @@ function App() {
   );
   const [changePasswordModalOpen, setChangePasswordModalOpen] = useState(false);
   const isTeamMember = Boolean(user?.isTeamMember);
+  // DEMO HESABI (demo değilse null). Paket değişince / ödeme sonrası hemen yeniden okunur.
+  const { demo, reload: reloadDemo } = useDemoAccount(
+    isAuthenticated ? (accessToken ?? null) : null,
+    user?.id ?? null,
+    `${user?.plan}|${userBalance?.plan}|${userBalance?.subscriptionExpiry ?? ""}|${paymentSuccessModal?.planName ?? ""}`,
+  );
+  const demoActive = demo?.status === "ACTIVE";
+  /** İlk giriş onayı, durum bilgisi ya da ilk şifre değişikliği bekliyorsa çalışma alanı kapalıdır. */
+  const demoGateScreen = demoGate(demo);
   // Plan bilgisini uygulama geneline duyur — sonuç ekranındaki üyelik daveti
   // ücretli aboneye çıkmasın (araçların çoğu kimlik bilgisini prop almıyor).
   useEffect(() => {
@@ -1354,8 +1382,8 @@ function App() {
         user?.role === "ADMIN"
           ? TOOLSPublic.disabledFeatures
           : [...TOOLSPublic.disabledFeatures, ...(TOOLSPublic.adminOnlyFeatures ?? [])],
-      ),
-    [language, cms, TOOLSPublic.disabledFeatures, TOOLSPublic.adminOnlyFeatures, user?.role],
+      ).filter((f) => !isDemoToolHidden(demo, f.id)),
+    [language, cms, TOOLSPublic.disabledFeatures, TOOLSPublic.adminOnlyFeatures, user?.role, demo],
   );
 
   const selectedFeature = useMemo((): Feature => {
@@ -1389,10 +1417,14 @@ function App() {
     };
     if (user?.role === "ADMIN") return next; // admin: hiçbir araç kilitli olmaz
     for (const f of workspaceFeatures) {
-      if (isFeatureLockedByPlan(f.id, gate)) next.add(f.id);
+      // Demo hesabında kilidi paket değil demo ayarı belirler.
+      const locked = demoActive && demo ? !isDemoToolAllowed(demo, f.id) : isFeatureLockedByPlan(f.id, gate);
+      if (locked) next.add(f.id);
     }
     return next;
   }, [
+    demo,
+    demoActive,
     user?.role,
     isAuthenticated,
     subscriptionSummary,
@@ -1419,13 +1451,17 @@ function App() {
   const selectedFeatureAllowed = useMemo(
     () =>
       user?.role === "ADMIN" ||
-      !isFeatureLockedByPlan(selectedFeatureId, {
-        isAuthenticated,
-        allowedFeatures: subscriptionSummary?.allowedFeatures ?? null,
-        loading: subscriptionLoading,
-        failed: subscriptionFailed,
-      }),
+      (demoActive && demo
+        ? isDemoToolAllowed(demo, selectedFeatureId)
+        : !isFeatureLockedByPlan(selectedFeatureId, {
+            isAuthenticated,
+            allowedFeatures: subscriptionSummary?.allowedFeatures ?? null,
+            loading: subscriptionLoading,
+            failed: subscriptionFailed,
+          })),
     [
+      demo,
+      demoActive,
       user?.role,
       isAuthenticated,
       subscriptionFailed,
@@ -2216,6 +2252,17 @@ function App() {
     setSubscriptionSummary(summary);
     setUserBalance(balance);
   }, [accessToken, isAuthenticated, user]);
+
+  // Demo süresi dolunca hesap sunucuda ücretsize döner: ekrandaki paket bilgisi hemen yenilenir.
+  const demoJustFinished = !!demo && isDemoFinishedStatus(demo.status);
+  useEffect(() => {
+    if (!demoJustFinished) return;
+    void refreshSession()
+      .catch(() => null)
+      .then(() => refreshSubscriptionState());
+    // Yalnız "bitti" durumuna geçişte bir kez çalışır.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [demoJustFinished]);
 
   useEffect(() => {
     if (!isAuthenticated || !accessToken || !user) {
@@ -5603,14 +5650,16 @@ function App() {
   // yetkili olmayan kullanıcı (ADMIN/PRO/BUSINESS değil) AI araçlarında "Çok Yakında"
   // görür; yetkili kullanıcı gerçek aracı kullanır. Admin, ödeme açmadan erişir.
   const aiAllowed =
-    user?.role === "ADMIN" ||
-    userBalance?.isAdmin === true ||
-    ["STARTER", "PLUS", "PRO", "BUSINESS"].includes(userBalance?.plan ?? "") ||
-    // Hoş geldin hediyesi (ya da satın alınmış kredi) olan ücretsiz üye AI araçlarını açık görür;
-    // kredi bitince yine kapanır. Gerçek yetki/düşüm sunucuda (requireAiAccess + reserveAiQuota).
-    (userBalance?.aiBonusCredits ?? 0) > 0;
+    demo
+      ? demoActive && demo.ai.enabled && demo.ai.tools.length > 0
+      : user?.role === "ADMIN" ||
+        userBalance?.isAdmin === true ||
+        ["STARTER", "PLUS", "PRO", "BUSINESS"].includes(userBalance?.plan ?? "") ||
+        // Hoş geldin hediyesi (ya da satın alınmış kredi) olan ücretsiz üye AI araçlarını açık görür;
+        // kredi bitince yine kapanır. Gerçek yetki/düşüm sunucuda (requireAiAccess + reserveAiQuota).
+        (userBalance?.aiBonusCredits ?? 0) > 0;
   const aiComingSoon =
-    flags?.featureFlags?.paymentsDisabled !== false && !aiAllowed;
+    !demo && flags?.featureFlags?.paymentsDisabled !== false && !aiAllowed;
   const aiIsAdmin = user?.role === "ADMIN" || userBalance?.isAdmin === true;
 
   // Tarayıcı-üstü giriş/kayıt overlay'i (misafir "Pro'ya Geç"). Portal + z-[120]
@@ -6873,6 +6922,15 @@ function App() {
     );
   }
 
+  /** Demo ayarı "gizle" ise aracın menü satırı çizilmez (işlev verilmez). */
+  const demoMenu = <T,>(slug: string, open: T): T | undefined => (isDemoToolHidden(demo, slug) ? undefined : open);
+  const demoHiddenAiModes = hiddenDemoAiModes(demo);
+  // Belge Tarayıcı bir pencere olarak açılır; demoda kapalıysa kilit ekranına götürülür.
+  const openScannerFromMenu = () => {
+    if (demo && demoActive && !isDemoToolAllowed(demo, "belge-tara")) setContentPanel("scanner");
+    else setScannerOpen(true);
+  };
+
   return (
     <CheckoutCurrencyProvider>
       <SeoRouteManager
@@ -6903,14 +6961,57 @@ function App() {
           addedSeats={paymentSuccessModal?.addedSeats}
         />
 
-        {!isTeamMember && (
+        {demo && !demo.payments.open && upgradeModalOpen ? (
+          <DemoContactDialog demo={demo} language={language} onClose={() => setUpgradeModalOpen(false)} />
+        ) : null}
+
+        {demo && demoGateScreen === "status" ? (
+          <DemoStatusScreen
+            demo={demo}
+            language={language}
+            onUpgrade={() => setUpgradeModalOpen(true)}
+            onContinueFree={async () => {
+              if (accessToken) await markDemoNoticeSeen(accessToken).catch(() => null);
+              await reloadDemo();
+            }}
+            onLogout={() => void handleLogout()}
+          />
+        ) : null}
+        {demoGateScreen === "consent" ? (
+          <DemoConsentScreen
+            language={language}
+            initialCookies={{
+              analytics: cookiePrefs.analytics,
+              errorMonitoring: cookiePrefs.errorMonitoring,
+              marketing: cookiePrefs.marketing,
+            }}
+            onSubmit={async (input) => {
+              if (!accessToken) return;
+              await submitDemoConsent(accessToken, input);
+              saveCookiePreferences(input.cookies);
+              await reloadDemo();
+            }}
+            onLogout={() => void handleLogout()}
+          />
+        ) : null}
+        {demoGateScreen === "password" ? (
+          <DemoPasswordScreen
+            language={language}
+            changePassword={changePassword}
+            onDone={reloadDemo}
+            onLogout={() => void handleLogout()}
+          />
+        ) : null}
+
+        {!isTeamMember && !(demo && !demo.payments.open) && (
           <Suspense fallback={<ModalSkeleton />}>
             <PlanUpgradeModal
               open={upgradeModalOpen}
               onClose={() => { setUpgradeModalOpen(false); setUpgradeReasonTool(null); setUpgradeReasonKind(null); }}
               language={language}
               accessToken={accessToken ?? undefined}
-              user={user}
+              // Demo paketi "mevcut paket" sayılmaz: kullanıcı aynı paketi de satın alabilir.
+              user={demo && user ? { ...user, plan: "FREE" as const } : user}
               updateProfile={updateProfile}
               showToast={showToast}
               onOpenTerms={() => openLegalPage("terms")}
@@ -7141,7 +7242,7 @@ function App() {
 
         <ProductTour
           steps={tourSteps}
-          open={tourOpen}
+          open={tourOpen && !demoGateScreen}
           language={language}
           onClose={handleTourClose}
         />
@@ -7169,12 +7270,17 @@ function App() {
           onLogoClick={handleDashboardLogoClick}
           onProfile={handleNavProfile}
           onPassword={handleNavPassword}
-          onApi={() => { openWorkspace(); setContentPanel("api"); }}
+          onApi={demo && !demo.security.canApiKeys ? undefined : () => { openWorkspace(); setContentPanel("api"); }}
           onLogout={() => void handleLogout()}
           onUpgradeClick={
-            isTeamMember || limitsizProActive
+            !demo && (isTeamMember || limitsizProActive)
               ? undefined
               : () => setUpgradeModalOpen(true)
+          }
+          demoChip={
+            demo && demoActive ? (
+              <DemoNavChip demo={demo} language={language} placement="nav" onUpgrade={() => setUpgradeModalOpen(true)} />
+            ) : undefined
           }
           onOpenCreditsPanel={
             user?.role !== "ADMIN" ? openCreditsWorkspaceFromNav : undefined
@@ -7222,27 +7328,28 @@ function App() {
           isManagerMember={user?.teamMemberRole === "MANAGER"}
           onTeamClick={() => setContentPanel("team" as ContentPanel)}
           onOpenAi={(mode) => { void openAiWithOpenPdf(mode); }}
-          onOpenEditor={() => { void openPanelWithOpenPdf("editor"); }}
-          onOpenSign={() => { void openPanelWithOpenPdf("sign"); }}
-          onOpenAnnotate={() => { void openPanelWithOpenPdf("annotate"); }}
-          onOpenSnip={() => { void openPanelWithOpenPdf("snip"); }}
-          onOpenCompressImage={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("compress-image"); }}
-          onOpenResizeImage={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("resize-image"); }}
-          onOpenUdf={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("udf"); }}
-          onOpenDocConv={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("docconv"); }}
-          onOpenIdcard={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("idcard"); }}
-          onOpenTts={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tts"); }}
-          onOpenHeaderFooter={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("headerfooter"); }}
-          onOpenTiff={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tiff"); }}
-          onOpenCv={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("cv-olustur"); setContentPanel("cv"); }}
-          onOpenSearchable={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("aranabilir-pdf"); setContentPanel("searchable"); }}
-          onOpenLayout={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("sayfa-duzeni"); setContentPanel("layout"); }}
-          onOpenFormFill={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("form-doldur"); setContentPanel("formfill"); }}
-          onOpenSignRequest={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("imza-iste"); setContentPanel("signrequest"); }}
-          onOpenMetadata={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("ustveri-temizle"); setContentPanel("metadata"); }}
-          onOpenQr={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-qr-ekle"); setContentPanel("qr"); }}
-          onOpenToc={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-birlestir-icindekiler"); setContentPanel("toc"); }}
-          onOpenScan={() => setScannerOpen(true)}
+          hiddenAiModes={demoHiddenAiModes}
+          onOpenEditor={demoMenu("pdf-duzenle", () => { void openPanelWithOpenPdf("editor"); })}
+          onOpenSign={demoMenu("pdf-imzala", () => { void openPanelWithOpenPdf("sign"); })}
+          onOpenAnnotate={demoMenu("pdf-yorumla", () => { void openPanelWithOpenPdf("annotate"); })}
+          onOpenSnip={demoMenu("pdf-kesit-al", () => { void openPanelWithOpenPdf("snip"); })}
+          onOpenCompressImage={demoMenu("gorsel-sikistir", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("compress-image"); })}
+          onOpenResizeImage={demoMenu("gorsel-boyutlandir", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("resize-image"); })}
+          onOpenUdf={demoMenu("udf-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("udf"); })}
+          onOpenDocConv={demoMenu("txt-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("docconv"); })}
+          onOpenIdcard={demoMenu("kimlik-karti-tek-sayfa", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("idcard"); })}
+          onOpenTts={demoMenu("pdf-sesli-oku", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tts"); })}
+          onOpenHeaderFooter={demoMenu("pdf-ust-alt-bilgi", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("headerfooter"); })}
+          onOpenTiff={demoMenu("tiff-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tiff"); })}
+          onOpenCv={demoMenu("cv-olustur", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("cv-olustur"); setContentPanel("cv"); })}
+          onOpenSearchable={demoMenu("aranabilir-pdf", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("aranabilir-pdf"); setContentPanel("searchable"); })}
+          onOpenLayout={demoMenu("sayfa-duzeni", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("sayfa-duzeni"); setContentPanel("layout"); })}
+          onOpenFormFill={demoMenu("form-doldur", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("form-doldur"); setContentPanel("formfill"); })}
+          onOpenSignRequest={demoMenu("imza-iste", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("imza-iste"); setContentPanel("signrequest"); })}
+          onOpenMetadata={demoMenu("ustveri-temizle", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("ustveri-temizle"); setContentPanel("metadata"); })}
+          onOpenQr={demoMenu("pdf-qr-ekle", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-qr-ekle"); setContentPanel("qr"); })}
+          onOpenToc={demoMenu("pdf-birlestir-icindekiler", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-birlestir-icindekiler"); setContentPanel("toc"); })}
+          onOpenScan={demoMenu("belge-tara", openScannerFromMenu)}
           onScansClick={accessToken ? handleNavScans : undefined}
           contentPanel={contentPanel}
           overlay={narrowShell}
@@ -7269,27 +7376,28 @@ function App() {
             contentPanel={contentPanel}
             aiMode={aiModal}
             onOpenAi={(mode) => { void openAiWithOpenPdf(mode); }}
-          onOpenEditor={() => { void openPanelWithOpenPdf("editor"); }}
-          onOpenSign={() => { void openPanelWithOpenPdf("sign"); }}
-          onOpenAnnotate={() => { void openPanelWithOpenPdf("annotate"); }}
-          onOpenSnip={() => { void openPanelWithOpenPdf("snip"); }}
-          onOpenCompressImage={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("compress-image"); }}
-          onOpenResizeImage={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("resize-image"); }}
-          onOpenUdf={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("udf"); }}
-          onOpenDocConv={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("docconv"); }}
-          onOpenIdcard={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("idcard"); }}
-          onOpenTts={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tts"); }}
-          onOpenHeaderFooter={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("headerfooter"); }}
-          onOpenTiff={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tiff"); }}
-          onOpenCv={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("cv-olustur"); setContentPanel("cv"); }}
-          onOpenSearchable={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("aranabilir-pdf"); setContentPanel("searchable"); }}
-          onOpenLayout={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("sayfa-duzeni"); setContentPanel("layout"); }}
-          onOpenFormFill={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("form-doldur"); setContentPanel("formfill"); }}
-          onOpenSignRequest={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("imza-iste"); setContentPanel("signrequest"); }}
-          onOpenMetadata={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("ustveri-temizle"); setContentPanel("metadata"); }}
-          onOpenQr={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-qr-ekle"); setContentPanel("qr"); }}
-          onOpenToc={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-birlestir-icindekiler"); setContentPanel("toc"); }}
-          onOpenScan={() => setScannerOpen(true)}
+            hiddenAiModes={demoHiddenAiModes}
+          onOpenEditor={demoMenu("pdf-duzenle", () => { void openPanelWithOpenPdf("editor"); })}
+          onOpenSign={demoMenu("pdf-imzala", () => { void openPanelWithOpenPdf("sign"); })}
+          onOpenAnnotate={demoMenu("pdf-yorumla", () => { void openPanelWithOpenPdf("annotate"); })}
+          onOpenSnip={demoMenu("pdf-kesit-al", () => { void openPanelWithOpenPdf("snip"); })}
+          onOpenCompressImage={demoMenu("gorsel-sikistir", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("compress-image"); })}
+          onOpenResizeImage={demoMenu("gorsel-boyutlandir", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("resize-image"); })}
+          onOpenUdf={demoMenu("udf-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("udf"); })}
+          onOpenDocConv={demoMenu("txt-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("docconv"); })}
+          onOpenIdcard={demoMenu("kimlik-karti-tek-sayfa", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("idcard"); })}
+          onOpenTts={demoMenu("pdf-sesli-oku", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tts"); })}
+          onOpenHeaderFooter={demoMenu("pdf-ust-alt-bilgi", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("headerfooter"); })}
+          onOpenTiff={demoMenu("tiff-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tiff"); })}
+          onOpenCv={demoMenu("cv-olustur", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("cv-olustur"); setContentPanel("cv"); })}
+          onOpenSearchable={demoMenu("aranabilir-pdf", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("aranabilir-pdf"); setContentPanel("searchable"); })}
+          onOpenLayout={demoMenu("sayfa-duzeni", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("sayfa-duzeni"); setContentPanel("layout"); })}
+          onOpenFormFill={demoMenu("form-doldur", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("form-doldur"); setContentPanel("formfill"); })}
+          onOpenSignRequest={demoMenu("imza-iste", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("imza-iste"); setContentPanel("signrequest"); })}
+          onOpenMetadata={demoMenu("ustveri-temizle", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("ustveri-temizle"); setContentPanel("metadata"); })}
+          onOpenQr={demoMenu("pdf-qr-ekle", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-qr-ekle"); setContentPanel("qr"); })}
+          onOpenToc={demoMenu("pdf-birlestir-icindekiler", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-birlestir-icindekiler"); setContentPanel("toc"); })}
+          onOpenScan={demoMenu("belge-tara", openScannerFromMenu)}
           onScansClick={accessToken ? handleNavScans : undefined}
           />
           )}
@@ -7307,7 +7415,25 @@ function App() {
               accessToken={accessToken}
             />
           </Suspense>
+          {demo && demoActive ? (
+            <DemoNavChip demo={demo} language={language} placement="bar" onUpgrade={() => setUpgradeModalOpen(true)} />
+          ) : null}
           <div className={`mx-auto w-full max-w-5xl px-2 py-2 sm:px-4 sm:py-3 md:px-8 md:py-4 lg:max-w-6xl ${toolsCollapsed && !narrowShell ? "xl:max-w-[1760px]" : contentPanel === "cv" ? "xl:max-w-[1500px] 2xl:max-w-[1700px]" : "xl:max-w-7xl"}`}>
+            {(() => {
+              // Demoda kapalı araç: hangi yoldan açılırsa açılsın aracın yerine kilit ekranı gelir.
+              const lockedTool = blockedDemoTool(demo, contentPanel, aiModal, selectedFeatureId);
+              if (!demo || !lockedTool) return null;
+              const entry = DEMO_TOOL_CATALOG.find((t) => t.id === lockedTool);
+              return (
+                <DemoToolLocked
+                  demo={demo}
+                  language={language}
+                  toolName={entry?.[language].name ?? lockedTool}
+                  onUpgrade={() => setUpgradeModalOpen(true)}
+                />
+              );
+            })()}
+            {blockedDemoTool(demo, contentPanel, aiModal, selectedFeatureId) || demoGateScreen ? null : (<>
             {isAuthenticated &&
             contentPanel !== "tool" &&
             contentPanel !== "ai" &&
@@ -7613,7 +7739,9 @@ function App() {
               </Suspense>
             ) : null}
 
-            {contentPanel === "pricing" &&
+            {contentPanel === "pricing" && demo && !demo.payments.open ? (
+              <DemoContactDialog demo={demo} language={language} onClose={() => setContentPanel("subscription")} />
+            ) : contentPanel === "pricing" &&
             accessToken &&
             user &&
             !isTeamMember ? (
@@ -7623,7 +7751,7 @@ function App() {
                   onClose={() => setContentPanel("subscription")}
                   language={language}
                   accessToken={accessToken}
-                  user={user}
+                  user={demo ? { ...user, plan: "FREE" as const } : user}
                   updateProfile={updateProfile}
                   showToast={showToast}
                   onOpenTerms={() => openLegalPage("terms")}
@@ -9695,6 +9823,7 @@ function App() {
                 </section>
               </>
             ) : null}
+            </>)}
           </div>
           {TOOLSuccessBarActive && toolProgressSuccess ? (
             <ToolSuccessBar

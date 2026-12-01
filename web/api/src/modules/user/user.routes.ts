@@ -1,3 +1,6 @@
+import { getDemoView } from "../demo/demo.view.js";
+import { acceptDemoConsent, demoConsentSchema, markDemoNoticeSeen } from "../demo/demo.consent.js";
+import { HttpError } from "../../lib/http-error.js";
 import { Router } from "express";
 import multer from "multer";
 import { asyncHandler } from "../../lib/async-handler.js";
@@ -17,6 +20,32 @@ export const userRouter = Router();
 userRouter.use(requireAuth);
 
 userRouter.get("/profile", asyncHandler(profileController));
+// Demo hesabı bilgisi (demo değilse { demo: null }).
+userRouter.get(
+  "/demo",
+  asyncHandler(async (request, response) => {
+    response.json({ demo: await getDemoView(request.authUser!.id) });
+  }),
+);
+// İlk giriş onayı (şartlar, aydınlatma, çerez seçimi, isteğe bağlı ticari ileti izni).
+userRouter.post(
+  "/demo/consent",
+  asyncHandler(async (request, response) => {
+    const parsed = demoConsentSchema.safeParse(request.body);
+    if (!parsed.success) throw new HttpError(400, parsed.error.issues[0]?.message ?? "Geçersiz istek.");
+    const userId = request.authUser!.id;
+    await acceptDemoConsent(userId, parsed.data, { ip: request.ip ?? null, userAgent: request.get("user-agent") ?? null });
+    response.json({ demo: await getDemoView(userId) });
+  }),
+);
+userRouter.post(
+  "/demo/notice-seen",
+  asyncHandler(async (request, response) => {
+    const userId = request.authUser!.id;
+    await markDemoNoticeSeen(userId);
+    response.json({ demo: await getDemoView(userId) });
+  }),
+);
 /** Alias of PATCH /api/auth/profile — billing fields for checkout (same handler). */
 userRouter.patch("/profile", asyncHandler(updateProfileController));
 

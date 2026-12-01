@@ -212,7 +212,7 @@ export function ApiDocsPage({ language, isAuthenticated, onLogin, onRegister, on
             <li className="flex gap-2"><span className="text-cyan-400">•</span>{tr ? <span>İstek sınırı başlıkları IETF <code className="text-slate-200">RateLimit</code> taslağına uyar.</span> : <span>Rate-limit headers follow the IETF <code className="text-slate-200">RateLimit</code> draft.</span>}</li>
             <li className="flex gap-2"><span className="text-cyan-400">•</span>{tr ? <span>POST istekleri <code className="text-slate-200">Idempotency-Key</code> ile tekrar-güvenlidir.</span> : <span>POST requests are retry-safe via <code className="text-slate-200">Idempotency-Key</code>.</span>}</li>
           </ul>
-          <P>{tr ? "API erişimi Pro ve Business planlarında bulunur." : "API access is available on the Pro and Business plans."}</P>
+          <P>{tr ? "API erişimi Pro ve İşletme planlarında bulunur." : "API access is available on the Pro and Business plans."}</P>
 
           <H id="auth">{tr ? "Kimlik doğrulama" : "Authentication"}</H>
           <P>{tr ? "Dashboard → hesap menüsü → «API Erişimi»'nden bir anahtar (nb_live_…) üretin. Anahtarı her istekte Authorization başlığında gönderin. Anahtarı gizli tutun ve yalnızca sunucu tarafında kullanın — tarayıcıya gömülen anahtar herkese açıktır." : "Generate a key (nb_live_…) from Dashboard → account menu → «API Access». Send it in the Authorization header on every request. Keep it secret and use it server-side only — a key embedded in a browser is public."}</P>
@@ -436,7 +436,7 @@ Link: <https://www.pdfplatform.app/pdf-api/docs#changelog>; rel="deprecation"; t
 
           <div className="mt-10 rounded-2xl border border-cyan-400/25 bg-gradient-to-b from-cyan-500/[0.1] to-transparent p-6 text-center">
             <p className="text-[15px] font-bold text-white">{tr ? "Başlamaya hazır mısınız?" : "Ready to start?"}</p>
-            <p className="mt-1 text-[13px] text-slate-400">{tr ? "API erişimi Pro ve Business planlarında." : "API access is on the Pro and Business plans."}</p>
+            <p className="mt-1 text-[13px] text-slate-400">{tr ? "API erişimi Pro ve İşletme planlarında." : "API access is on the Pro and Business plans."}</p>
             <button type="button" onClick={isAuthenticated ? (onOpenApiKeys ?? onRegister) : onRegister} className="mt-3 inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 px-6 py-3 text-sm font-bold text-white">{isAuthenticated ? (tr ? "API anahtarı oluştur" : "Create an API key") : (tr ? "Hesap oluştur" : "Create an account")}</button>
           </div>
         </main>

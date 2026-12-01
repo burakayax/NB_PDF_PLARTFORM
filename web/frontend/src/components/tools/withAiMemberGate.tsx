@@ -37,6 +37,8 @@ export function withAiMemberGate<P extends GateProps>(Tool: ComponentType<P>, { 
     const [topUpOpen, setTopUpOpen] = useState(false);
     /** Hak "ilk 7 gün sınırı" yüzünden bittiyse açıklaması ve "Tamamını şimdi aç" kartta durur. */
     const [hold, setHold] = useState<AiQuota["hold"]>(null);
+    /** Demo hesabında ek kredi satılmaz ve önerilmez. */
+    const [isDemo, setIsDemo] = useState(false);
     const token = useRef(accessToken);
     token.current = accessToken;
 
@@ -47,6 +49,7 @@ export function withAiMemberGate<P extends GateProps>(Tool: ComponentType<P>, { 
       void fetchAiQuota(token.current).then((q) => {
         if (!alive) return;
         setHold(q?.hold ?? null);
+        setIsDemo(Boolean(q?.demo));
         setAccess(hasNoAiRight(q) ? "empty" : "open");
       });
       return () => { alive = false; };
@@ -85,13 +88,19 @@ export function withAiMemberGate<P extends GateProps>(Tool: ComponentType<P>, { 
           <LockIcon />
           <p className="mt-4 text-lg font-bold text-white">{tr ? "Yapay zekâ hakkınız bitti" : "You have no AI allowance left"}</p>
           <p className="mx-auto mt-2 max-w-md text-[13px] leading-relaxed text-slate-300">
-            {tr ? "Yapay zekâ araçlarını kullanmak için ek kredi alın ya da planınızı yükseltin." : "Buy extra credits or upgrade your plan to use the AI tools."}
+            {isDemo
+              ? tr
+                ? "Demo hesabınızdaki yapay zekâ hakkı bitti. Paketleri inceleyebilir ya da bizimle iletişime geçebilirsiniz."
+                : "Your demo AI allowance is used up. You can look at the plans or contact us."
+              : tr ? "Yapay zekâ araçlarını kullanmak için ek kredi alın ya da planınızı yükseltin." : "Buy extra credits or upgrade your plan to use the AI tools."}
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <button type="button" onClick={onUpgrade} className={PRIMARY}>{tr ? "Planları gör" : "See plans"}</button>
-            <button type="button" onClick={() => setTopUpOpen(true)} className="rounded-2xl border border-white/15 px-6 py-3 text-sm font-semibold text-slate-200 hover:bg-white/[0.06]">
-              {tr ? "Ek kredi al" : "Buy credits"}
-            </button>
+            {isDemo ? null : (
+              <button type="button" onClick={() => setTopUpOpen(true)} className="rounded-2xl border border-white/15 px-6 py-3 text-sm font-semibold text-slate-200 hover:bg-white/[0.06]">
+                {tr ? "Ek kredi al" : "Buy credits"}
+              </button>
+            )}
           </div>
           {hold ? (
             <div className="mt-5 flex justify-center text-left">

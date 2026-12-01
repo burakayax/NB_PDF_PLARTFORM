@@ -1,6 +1,8 @@
 import type { Request, Response, NextFunction } from "express";
 import { isAiConfigured, isAiEnabledByFlag } from "./ai.service.js";
 import { prisma } from "../../lib/prisma.js";
+import { demoStatusMessage, loadDemoContext } from "../demo/demo.state.js";
+import { releasedDemoPlan } from "../demo/demo.release.js";
 
 /**
  * AI uçları için erişim koruması:
@@ -15,14 +17,42 @@ export async function requireAiAccess(
   res: Response,
   next: NextFunction,
 ): Promise<void> {
-  if (!isAiConfigured() || !(await isAiEnabledByFlag())) {
-    res.status(503).json({
-      error: "ai_unavailable",
-      message: "AI özelliği şu an kullanılamıyor.",
-    });
+  const unavailable = () => {
+    res.status(503).json({ error: "ai_unavailable", message: "AI özelliği şu an kullanılamıyor." });
+  };
+  if (!isAiConfigured()) {
+    unavailable();
     return;
   }
   const u = req.authUser;
+  // DEMO: erişimi paket değil demo ayarı belirler (araç bazındaki izin hak düşülürken denetlenir).
+  if (u && u.role !== "ADMIN") {
+    const demo = await loadDemoContext(u.id);
+    if (demo) {
+      if (demo.status === "ACTIVE" && demo.config.ai.enabled && demo.config.ai.tools.length > 0) {
+        next();
+        return;
+      }
+      res.status(403).json({
+        error: "demo_blocked",
+        message:
+          demo.status === "ACTIVE"
+            ? "Yapay zekâ araçları demo hesabınızda kapalı."
+            : demoStatusMessage(demo.status, demo.account),
+      });
+      return;
+    }
+  }
+  // Genel anahtar demodan SONRA bakılır: yapay zekâ sitede kapalıyken de demoya verilebilir.
+  if (!(await isAiEnabledByFlag())) {
+    unavailable();
+    return;
+  }
+  // Demodan ücretsize dönen kullanıcı: oturum anahtarındaki eski paket geçerli sayılmaz.
+  if (u && u.role !== "ADMIN") {
+    const releasedPlan = await releasedDemoPlan(u.id);
+    if (releasedPlan) u.plan = releasedPlan;
+  }
   // Ücretli tüm planlar AI'a erişir (aylık kota plana göre; STARTER/PLUS az, PRO/BUSINESS çok).
   const paidPlans = ["STARTER", "PLUS", "PRO", "BUSINESS"];
   let allowed = !!u && (u.role === "ADMIN" || paidPlans.includes(u.plan));

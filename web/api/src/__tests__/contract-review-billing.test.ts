@@ -37,6 +37,7 @@ vi.mock("../lib/site-config.service.js", () => ({ getSetting: vi.fn(async () => 
 vi.mock("../lib/app-logger.js", () => ({ logApiFailure: vi.fn() }));
 vi.mock("../lib/prisma.js", () => ({
   prisma: {
+    demoAccount: { findUnique: async () => null },
     contractReviewLog: {
       create: m.logCreate,
       updateMany: m.logUpdateMany,

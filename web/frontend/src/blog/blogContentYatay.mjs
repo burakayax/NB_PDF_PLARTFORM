@@ -62,7 +62,7 @@ export const YATAY_POSTS = [
         { q: "Yazıda ya da rakamlarda değişiklik olur mu?", a: "Hayır. İçerik yeniden yazılmaz; sayfa olduğu gibi taşınır." },
         { q: "Taranmış PDF'lerde çalışır mı?", a: "Evet. Taranmış sayfalar da yerleştirilir; resmin çözünürlüğü değişmez." },
         { q: "Zaten yatay olan sayfalara ne olur?", a: "Dokunulmaz. Karışık belgelerde yalnız dikey sayfalar dönüştürülür." },
-        { q: "Bu araç hangi planlarda var?", a: "Plus, Pro ve Business planlarına dahildir." },
+        { q: "Bu araç hangi planlarda var?", a: "Plus, Pro ve İşletme planlarına dahildir." },
       ],
     },
     {
@@ -154,7 +154,7 @@ export const YATAY_POSTS = [
         { q: "Sayfayı döndürmek çözer mi?", a: "Genellikle hayır. Tablo yan yatar ve dikey sayfanın kısa kenarına düşer; yazı yine küçük kalır." },
         { q: "Rakamlar yeniden mi yazılıyor?", a: "Hayır. Görüntü ya da metin olduğu gibi taşınır; yeniden üretilmez." },
         { q: "Bulanık taramayı netleştirir mi?", a: "Hayır. Resmin kendi çözünürlüğü değişmez." },
-        { q: "Bu araç hangi planlarda var?", a: "Plus, Pro ve Business planlarına dahildir." },
+        { q: "Bu araç hangi planlarda var?", a: "Plus, Pro ve İşletme planlarına dahildir." },
       ],
     },
     {
@@ -242,7 +242,7 @@ export const YATAY_POSTS = [
         { q: "Sayfa sırası bozulur mu?", a: "Hayır. Sıra korunur; yatay sayfalar yerinde kalır." },
         { q: "Çıktının sayfa sayısı neden azalabilir?", a: "İki dikey sayfanın içeriği tek yatay sayfaya iki sütun olarak sığabildiği için." },
         { q: "Bunun yerine sadece döndürebilir miyim?", a: "Evet, «PDF Döndür» aracı sayfaları çevirir; ama içerik yatay sayfaya yerleşmez, yazı yan yatar." },
-        { q: "Bu araç hangi planlarda var?", a: "Plus, Pro ve Business planlarına dahildir." },
+        { q: "Bu araç hangi planlarda var?", a: "Plus, Pro ve İşletme planlarına dahildir." },
       ],
     },
     {

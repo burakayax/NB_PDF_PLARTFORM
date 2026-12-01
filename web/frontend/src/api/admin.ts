@@ -33,6 +33,8 @@ async function notifyMutation(method: string, res: Response): Promise<void> {
   });
 }
 
+export { adminFetch as adminRequest };
+
 async function adminFetch(accessToken: string, path: string, init?: RequestInit): Promise<Response> {
   const token = readLatestAccessToken(accessToken);
   const method = (init?.method ?? "GET").toUpperCase();

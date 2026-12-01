@@ -70,7 +70,7 @@ describe("Paket ve fiyat ekranı", () => {
   it("beş planın hepsini ve TL + USD fiyatlarını gösterir; kodla farklı kaydı uyarır", async () => {
     render(<PackagesTab accessToken="t" />);
     await screen.findByText("Paket ve fiyat");
-    for (const n of ["Ücretsiz", "Başlangıç", "Plus", "Pro", "Business"]) {
+    for (const n of ["Ücretsiz", "Başlangıç", "Plus", "Pro", "İşletme"]) {
       expect(screen.getAllByText(n).length).toBeGreaterThan(0);
     }
     expect(screen.getByDisplayValue("129.00")).toBeTruthy(); // Başlangıç TL — artık düzenlenebilir

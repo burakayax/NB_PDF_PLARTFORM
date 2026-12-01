@@ -43,7 +43,7 @@ const PLAN_LABELS: Record<string, { tr: string; en: string }> = {
   STARTER: { tr: "Başlangıç", en: "Starter" },
   PLUS: { tr: "Plus", en: "Plus" },
   PRO: { tr: "Pro", en: "Pro" },
-  BUSINESS: { tr: "Business", en: "Business" },
+  BUSINESS: { tr: "İşletme", en: "Business" },
 };
 
 async function runCheckoutRecovery(): Promise<void> {

@@ -1,3 +1,4 @@
+import { isDemoUser } from "../demo/demo.state.js";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { prisma } from "../../lib/prisma.js";
 import { env } from "../../config/env.js";
@@ -83,7 +84,7 @@ export type NewLog = {
 };
 
 export async function createLog(l: NewLog): Promise<void> {
-  await prisma.contractReviewLog.create({ data: { ...l, consentAt: new Date() } });
+  await prisma.contractReviewLog.create({ data: { ...l, isDemo: await isDemoUser(l.userId), consentAt: new Date() } });
 }
 
 export async function markDone(id: string, proof: ProofRecord): Promise<void> {

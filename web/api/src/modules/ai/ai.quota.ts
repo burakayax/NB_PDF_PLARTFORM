@@ -4,6 +4,9 @@ import { TOPUP_PACKS as TOPUP_PACKS_LIST } from "../../lib/plan-catalogue.js";
 import { recordTeamActivity } from "../../lib/team-activity.js";
 import { getSavedLimits } from "../../lib/packages-config.service.js";
 import { findAiRefundHold, type AiRefundHold } from "./ai-refund-hold.js";
+import { loadDemoContext, type DemoContext } from "../demo/demo.state.js";
+import { assertDemoAiAllowed, giveBackDemoAi, takeDemoAi, type DemoAiCharge } from "../demo/demo.guard.js";
+import { COUNTER, readCounters } from "../demo/demo.counters.js";
 
 /** Geçerli ay anahtarı, ör. "2026-07" (UTC). */
 export function currentYearMonth(d = new Date()): string {
@@ -131,6 +134,8 @@ export async function getSpendableBonus(userId: string, plan?: string, role?: st
 export type AiReceipt = {
   monthly: { userId: string; yearMonth: string; units: number } | null;
   bonus: Array<{ userId: string; units: number }>;
+  /** Demo hakkından düşüldüyse. */
+  demo?: DemoAiCharge | null;
 };
 
 const emptyReceipt = (): AiReceipt => ({ monthly: null, bonus: [] });
@@ -144,6 +149,11 @@ async function refundToReceipt(receipt: AiReceipt, units: number): Promise<void>
     if (back <= 0) continue;
     await prisma.user.updateMany({ where: { id: part.userId }, data: { bonusAiCredits: { increment: back } } });
     part.units -= back;
+    left -= back;
+  }
+  if (left > 0 && receipt.demo && receipt.demo.units > 0) {
+    const back = Math.min(receipt.demo.units, left);
+    await giveBackDemoAi(receipt.demo, back);
     left -= back;
   }
   const m = receipt.monthly;
@@ -170,6 +180,8 @@ export type AiQuota = {
   byOp: Record<string, number>;
   /** İlk 7 gün sınırı sürüyorsa: açılacağı an ve şu an kilitli duran hak. */
   hold: { openUnits: number; lockedUnits: number; unlocksAt: string } | null;
+  /** Demo hesabında: toplam demo hakkı (ay başında YENİLENMEZ) ve detaylı denetim hakkı. */
+  demo?: { deepRemaining: number };
 };
 
 /** Json alanını güvenle Record<string, number>'a çevirir. */
@@ -184,11 +196,58 @@ function normalizeOpCounts(v: unknown): Record<string, number> {
   return {};
 }
 
+async function demoAiQuota(userId: string, ctx: DemoContext): Promise<AiQuota> {
+  const [counters, balances] = await Promise.all([readCounters(ctx.account.id), walletBalances([userId])]);
+  const { ai } = ctx.config;
+  const open = ctx.status === "ACTIVE" && ai.enabled;
+  const limit = open ? ai.totalCredits : 0;
+  const used = counters[COUNTER.ai] ?? 0;
+  const bonus = balances.reduce((sum, w) => sum + w.balance, 0);
+  const monthlyRemaining = Math.max(0, limit - used);
+  return {
+    used,
+    limit,
+    hold: null,
+    remaining: monthlyRemaining + bonus,
+    monthlyRemaining,
+    bonus,
+    unlimited: false,
+    resetAt: (ctx.account.endsAt ?? new Date()).toISOString(),
+    byOp: {},
+    demo: { deepRemaining: open && ai.contractDeep ? Math.max(0, ai.deepCredits - (counters[COUNTER.deep] ?? 0)) : 0 },
+  };
+}
+
+/**
+ * Demo hesabında hak: önce demonun kendi hakkı, yetmezse kullanıcının SATIN ALDIĞI kredi.
+ * Araç kapalıysa ya da demo etkin değilse 403 atar.
+ */
+async function reserveDemoAi(
+  userId: string,
+  ctx: DemoContext,
+  role: string | undefined,
+  op: string | undefined,
+  need: number,
+): Promise<AiReceipt | false> {
+  const tool = await assertDemoAiAllowed(ctx, op ?? "");
+  const yearMonth = currentYearMonth();
+  const charge = await takeDemoAi(ctx, tool, op ?? "", need);
+  if (charge) {
+    await bumpOperationCounter(userId, yearMonth, op);
+    return { monthly: null, bonus: [], demo: charge };
+  }
+  return reserveFromBonus([userId], userId, yearMonth, op, need);
+}
+
 export async function getAiQuota(
   userId: string,
   plan?: string,
   role?: string,
 ): Promise<AiQuota> {
+  if (role !== "ADMIN") {
+    const demo = await loadDemoContext(userId);
+    if (demo) return demoAiQuota(userId, demo);
+  }
   const { usageUserId, wallets, limit, fullLimit, hold } = await resolveAiAccount(userId, plan, role);
   const yearMonth = currentYearMonth();
   const [row, balances] = await Promise.all([
@@ -255,6 +314,10 @@ export async function reserveAiQuota(
   units = 1,
 ): Promise<AiReceipt | false> {
   const need = Math.max(1, Math.floor(units));
+  if (role !== "ADMIN") {
+    const demo = await loadDemoContext(userId);
+    if (demo) return reserveDemoAi(userId, demo, role, op, need);
+  }
   const account = await resolveAiAccount(userId, plan, role);
   const ok = await reserveFromAccount(account, userId, op, need);
   if (ok && account.teamMember) await recordTeamActivity(userId, `ai-${op ?? "islem"}`);
@@ -336,6 +399,8 @@ export async function reservePurchasedCredits(
     await bumpUsageCounters(userId, yearMonth, op, { incrementCount: false });
     return emptyReceipt();
   }
+  const demo = await loadDemoContext(userId);
+  if (demo) return reserveDemoAi(userId, demo, role, op, need);
   const row = await prisma.user.findUnique({ where: { id: userId }, select: { plan: true } });
   const account = await resolveAiAccount(userId, row?.plan, role);
   const ok = await reserveFromBonus(account.wallets, userId, yearMonth, op, need);
@@ -413,7 +478,7 @@ export async function refundAiQuota(
   receipt?: AiReceipt | null,
 ): Promise<void> {
   const back = Math.max(1, Math.floor(units));
-  if (receipt && (receipt.monthly || receipt.bonus.length > 0)) return refundToReceipt(receipt, back);
+  if (receipt && (receipt.monthly || receipt.demo || receipt.bonus.length > 0)) return refundToReceipt(receipt, back);
   const yearMonth = currentYearMonth();
   const { usageUserId, limit } = await resolveAiAccount(userId, plan, role);
   if (limit === null) {

@@ -52,7 +52,7 @@ function userStatus(
     return { label: "Ücretsiz", className: "bg-slate-500/20 text-slate-200 ring-slate-500/35" };
   }
   // Ücretli abone — planı göster (Starter / Plus / Pro / Business).
-  const paidLabels: Record<string, string> = { STARTER: "Starter", PLUS: "Plus", BUSINESS: "Business" };
+  const paidLabels: Record<string, string> = { STARTER: "Starter", PLUS: "Plus", BUSINESS: "İşletme" };
   return { label: paidLabels[u.plan] ?? "Pro", className: "bg-emerald-500/20 text-emerald-200 ring-emerald-500/30" };
 }
 
@@ -1124,7 +1124,7 @@ function UserManagePanel({
 
           {user.plan === "BUSINESS" && (
             <div className="space-y-3 rounded-2xl border border-slate-800/50 bg-slate-800/20 p-4">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Business ek koltuk</p>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">İşletme ek koltuk</p>
               <p className="text-[11px] leading-snug text-slate-400">
                 Pakette ekip sahibi dahil 5 kişi vardır. Buraya yazılan sayı mevcut ek koltuk sayısının yerine geçer
                 (0–45). Yalnız ekip sahibinde kullanılır.

@@ -38,6 +38,7 @@ type ConsentRow = {
   ip: string | null;
   userAgent: string | null;
   createdAt: string;
+  isDemo?: boolean;
 };
 
 type Payload = {
@@ -53,7 +54,18 @@ const SOURCE_LABEL: Record<string, string> = {
   settings: "Hesap ayarları",
   unsubscribe_link: "Çıkış bağlantısı",
   admin: "Yönetici",
+  unsubscribe_page: "Çıkış sayfası",
+  demo_first_login: "Demo ilk giriş",
 };
+
+/** Kaydın bir demo hesabına ait olduğunu gösterir. */
+function DemoMark() {
+  return (
+    <span className="ml-2 inline-block rounded-full border border-violet-400/40 bg-violet-500/15 px-2 py-0.5 text-[10px] font-bold text-violet-200">
+      Demo
+    </span>
+  );
+}
 
 function formatDateTime(iso: string): string {
   try {
@@ -81,7 +93,7 @@ type IysPending = {
   batchSize: number;
   until: string | null;
   uploadedUntil: string | null;
-  rows: { email: string; granted: boolean; at: string }[];
+  rows: { email: string; granted: boolean; at: string; isDemo?: boolean }[];
 };
 
 /**
@@ -220,6 +232,7 @@ function IysUploadCard({ accessToken }: { accessToken: string }) {
               {p.rows.map((r) => (
                 <li key={r.email}>
                   {r.granted ? "Onay" : "Ret"} · {r.email} · {formatDateTime(r.at)}
+                  {r.isDemo ? <DemoMark /> : null}
                 </li>
               ))}
             </ul>
@@ -239,6 +252,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
   const [queryDraft, setQueryDraft] = useState("");
   const [query, setQuery] = useState("");
   const [downloading, setDownloading] = useState(false);
+  const [demoOnly, setDemoOnly] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -249,6 +263,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
         offset: String(offset),
       });
       if (query) params.set("q", query);
+      if (demoOnly) params.set("demo", "1");
       const res = await saasFetch(`/api/admin/email-compliance/consents?${params.toString()}`, {
         headers: { authorization: `Bearer ${accessToken}` },
       });
@@ -259,7 +274,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
     } finally {
       setLoading(false);
     }
-  }, [accessToken, offset, query]);
+  }, [accessToken, offset, query, demoOnly]);
 
   useEffect(() => {
     void load();
@@ -278,6 +293,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
     try {
       const params = new URLSearchParams();
       if (query) params.set("q", query);
+      if (demoOnly) params.set("demo", "1");
       const res = await fetch(
         buildSaasApiUrl(`/api/admin/email-compliance/consents/export?${params.toString()}`),
         { headers: { authorization: `Bearer ${accessToken}` }, credentials: "include" },
@@ -410,6 +426,18 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
         >
           Ara
         </button>
+        <label className="flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.04] px-3 text-sm text-slate-200">
+          <input
+            type="checkbox"
+            className="h-4 w-4 accent-cyan-500"
+            checked={demoOnly}
+            onChange={(e) => {
+              setOffset(0);
+              setDemoOnly(e.target.checked);
+            }}
+          />
+          Yalnız demo
+        </label>
         {query ? (
           <button
             type="button"
@@ -467,6 +495,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
                     </td>
                     <td className="px-4 py-3">
                       <span className="text-slate-200">{r.email}</span>
+                      {r.isDemo ? <DemoMark /> : null}
                       {r.consentText ? (
                         <p
                           className="mt-1 max-w-md text-xs leading-relaxed text-slate-500"

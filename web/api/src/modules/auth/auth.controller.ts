@@ -1,3 +1,4 @@
+import { demoEditorAccess } from "../demo/demo.view.js";
 import type { CookieOptions, NextFunction, Request, Response } from "express";
 import { DEVICE_COOKIE_NAME, deviceCtx, newDeviceId, parseDeviceId } from "./device-context.js";
 import { z } from "zod";
@@ -516,7 +517,9 @@ export async function meController(request: Request, response: Response) {
   }
 
   const user = await getUserById(request.authUser.id);
-  response.json({ user });
+  // PDF sunucusu PDF Düzenle iznini buradan okur (yalnız demo hesaplarında alan vardır).
+  const demoEditor = await demoEditorAccess(request.authUser.id);
+  response.json({ user: demoEditor ? { ...user, demoEditor } : user });
 }
 
 export async function updatePreferredLanguageController(

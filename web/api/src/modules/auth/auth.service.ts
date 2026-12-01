@@ -1,3 +1,5 @@
+import { assertDemoMay } from "../demo/demo.guard.js";
+import { demoSessionLimit, recordDemoLogin } from "../demo/demo.lifecycle.js";
 import { PLAN_CHECKOUT_WHERE } from "../payment/subscription-period.js";
 import { randomUUID } from "node:crypto";
 import type {
@@ -239,12 +241,13 @@ export type OturumBilgisi = {
  * Yeni oturum açılmadan ÖNCE çağrılır, bu yüzden sınır-1 kadar yer bırakır.
  */
 async function eskiOturumlariBudaOturum(userId: string) {
+  const sinir = (await demoSessionLimit(userId)) ?? MAX_ACTIVE_SESSIONS;
   const acik = await prisma.refreshToken.findMany({
     where: { userId, revokedAt: null, expiresAt: { gt: new Date() } },
     orderBy: { lastUsedAt: "desc" },
     select: { id: true },
   });
-  const fazla = acik.slice(MAX_ACTIVE_SESSIONS - 1);
+  const fazla = acik.slice(sinir - 1);
   if (fazla.length) {
     await prisma.refreshToken.updateMany({
       where: { id: { in: fazla.map((t) => t.id) } },
@@ -882,6 +885,8 @@ export async function loginUser(
   }
 
   user = await prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
+  // Demo: süre "ilk girişte başlar" ise burada başlar.
+  await recordDemoLogin(user.id);
   authLog.info("login: success", { userId: user.id, email: user.email });
   return createSession(user, Boolean(deviceId), bilgi, deviceId ? undefined : input.rememberMe);
 }
@@ -1069,6 +1074,8 @@ export async function deleteUserAccount(userId: string, password?: string): Prom
     }
   }
 
+  await assertDemoMay(userId, "canDeleteAccount");
+
   // Explicitly delete refresh tokens before the user row so any in-flight
   // token rotation cannot race past the cascade (defensive; cascade covers it).
   await prisma.refreshToken.deleteMany({ where: { userId } });
@@ -1219,6 +1226,8 @@ export async function changeUserPassword(
     );
   }
 
+  await assertDemoMay(userId, "canChangePassword");
+
   const currentMatches = await verifyPassword(
     input.currentPassword,
     user.passwordHash,
@@ -1245,6 +1254,7 @@ export async function changeUserPassword(
     where: { id: userId },
     data: { passwordHash },
   });
+  await prisma.demoAccount.updateMany({ where: { userId }, data: { mustChangePassword: false } });
 
   authLog.info("security_event", {
     event: "password_changed",

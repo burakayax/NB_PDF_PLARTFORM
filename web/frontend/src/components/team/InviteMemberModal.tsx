@@ -33,7 +33,7 @@ export function InviteMemberModal({ open, onClose, accessToken, onSuccess }: Pro
         const data = await res.json() as { message?: string };
         if (res.status === 402) throw new Error("Tüm koltuklar doldu. Yeni koltuk ekleyerek devam edebilirsiniz.");
         if (data.message === "ALREADY_INVITED") throw new Error("Bu adrese zaten davet gönderilmiş ya da kişi ekipte.");
-        if (data.message === "TEAM_SUBSCRIPTION_EXPIRED") throw new Error("Business aboneliğiniz etkin değil. Davet için aboneliği yenileyin.");
+        if (data.message === "TEAM_SUBSCRIPTION_EXPIRED") throw new Error("İşletme aboneliğiniz etkin değil. Davet için aboneliği yenileyin.");
         throw new Error(data.message ?? "Davet gönderilemedi.");
       }
       setEmail("");
