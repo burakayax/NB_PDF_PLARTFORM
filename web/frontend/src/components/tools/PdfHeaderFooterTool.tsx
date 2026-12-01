@@ -7,6 +7,7 @@
  *  • Üst bilgi ve alt bilginin görünümü ayrı; boyut, renk ve kalınlık her sütun (sol/orta/sağ) için ayrı.
  *  • Önizleme büyüktür: sayfa geçişi, yakınlaştırma ve fareyle tutup sürükleyerek gezme.
  */
+import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, Loader2, Pencil, Trash2, ZoomIn, ZoomOut } from "lucide-react";
 import type { Language } from "../../i18n/landing";
@@ -20,7 +21,6 @@ import {
   type HeaderFooterOptions, type HeaderFooterRule, type PageScope, type PartStyle, type Slot3,
 } from "../../lib/pdfHeaderFooter";
 
-const MAX_BYTES = 50 * 1024 * 1024;
 const PREVIEW_PX = 1500;
 
 type Preset = { id: string; tr: string; en: string; header: Slot3; footer: Slot3 };
@@ -44,7 +44,6 @@ const T = {
     reading: "Belge okunuyor…",
     encrypted: "Bu dosya şifreli. Lütfen şifresini kaldırıp tekrar yükleyin.",
     broken: "Dosya okunamadı. Bozuk olabilir; başka bir PDF dene.",
-    tooBig: "Dosya 50 MB'dan büyük. Önce sıkıştırıp tekrar dene.",
     presets: "Hazır düzen",
     presetsHelp: "Birine tıkla; üst ve alt bilgi kutuları dolar, sonra istediğin gibi değiştirebilirsin. Sayfa numarası her sayfada kendi numarasını yazar.",
     modeTitle: "Hangi sayfalara yazılsın?",
@@ -89,7 +88,6 @@ const T = {
     reading: "Reading the document…",
     encrypted: "This file is encrypted. Please remove the password and try again.",
     broken: "The file could not be read. It may be corrupt; try another PDF.",
-    tooBig: "The file is larger than 50 MB. Compress it first and try again.",
     presets: "Quick layouts",
     presetsHelp: "Click one to fill the header and footer boxes, then edit as you like. The page number writes each page's own number.",
     modeTitle: "Which pages?",
@@ -362,10 +360,11 @@ export function PdfHeaderFooterTool({ language }: { language: Language }) {
     fileName,
   });
 
+  const sizeLimit = useToolSizeLimit(language, { paidCapMB: 80 });
   const load = async (f: File | undefined) => {
     if (!f) return;
     setError(null);
-    if (f.size > MAX_BYTES) return setError(t.tooBig);
+    if (sizeLimit.reject([f])) return;
     setReading(true);
     try {
       const b = new Uint8Array(await f.arrayBuffer());
@@ -577,6 +576,8 @@ export function PdfHeaderFooterTool({ language }: { language: Language }) {
         <div className="tool-form">
           <WorkspaceUploadField
             toolId="pdf-ust-alt-bilgi"
+            limitMB={sizeLimit.limitMB}
+            warning={sizeLimit.message}
             language={language}
             accept="application/pdf,.pdf"
             note={t.hint}

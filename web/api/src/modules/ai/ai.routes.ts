@@ -3,6 +3,7 @@ import { asyncHandler } from "../../lib/async-handler.js";
 import { requireAuth } from "../../middleware/auth.middleware.js";
 import { requireAiAccess } from "./ai.middleware.js";
 import { requireAiTool } from "./ai-tool-switch.js";
+import { redactAccessController, redactConsumeController } from "./redact-access.js";
 import {
   summarizeController,
   chatController,
@@ -48,6 +49,9 @@ aiRouter.post("/extract", requireAuth, requireAiAccess, requireAiTool("pdf-veri-
 aiRouter.post("/translate", requireAuth, requireAiAccess, requireAiTool("pdf-ceviri"), asyncHandler(translateController));
 aiRouter.post("/translate-segments", requireAuth, requireAiAccess, requireAiTool("pdf-ceviri"), asyncHandler(translateSegmentsController));
 aiRouter.post("/compare", requireAuth, requireAiAccess, requireAiTool("pdf-karsilastir"), asyncHandler(compareController));
+// PDF API silme işleminden önce sorar (GET), dosya hazır olunca teslimden önce onaylatır (POST). Hak düşmez.
+aiRouter.get("/redact-access", requireAuth, requireAiTool("hassas-veri-gizle"), asyncHandler(redactAccessController));
+aiRouter.post("/redact-access", requireAuth, requireAiTool("hassas-veri-gizle"), asyncHandler(redactConsumeController));
 aiRouter.post("/detect-sensitive", requireAuth, requireAiAccess, requireAiTool("hassas-veri-gizle"), asyncHandler(detectSensitiveController));
 
 aiRouter.post("/quiz", requireAuth, requireAiAccess, requireAiTool("pdf-sinav-olustur"), asyncHandler(quizController));

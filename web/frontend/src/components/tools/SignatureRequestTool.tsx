@@ -9,6 +9,7 @@
  * burada iş, BAŞKASINDAN imza almaktır — bu yüzden ekranda istek listesi ve
  * durum takibi ön plandadır.
  */
+import { SIGNATURE_REQUEST_MAX_MB, useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -177,6 +178,7 @@ export function SignatureRequestTool({
   initialFile?: File | null;
 }) {
   const dil = language === "tr" ? "tr" : "en";
+  const sizeLimit = useToolSizeLimit(language, { fixedMB: SIGNATURE_REQUEST_MAX_MB });
   const t = METIN[dil];
   const [dosya, setDosya] = useState<File | null>(null);
   const [baslik, setBaslik] = useState("");
@@ -406,12 +408,14 @@ export function SignatureRequestTool({
         ) : (
           <WorkspaceUploadField
             toolId="imza-iste"
+            limitMB={sizeLimit.limitMB}
+            warning={sizeLimit.message}
             language={language}
             accept="application/pdf,.pdf"
             note={t.hint}
             onFiles={(files) => {
               const f = files[0];
-              if (f) {
+              if (f && !sizeLimit.reject([f])) {
                 setDosya(f);
                 if (!baslik) setBaslik(f.name.replace(/\.pdf$/i, ""));
               }

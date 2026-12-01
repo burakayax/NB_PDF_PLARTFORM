@@ -8,6 +8,7 @@
  *
  * Her şey cihazda yapılır — gizlilik aracının dosyayı sunucuya yüklemesi çelişki olurdu.
  */
+import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useCallback, useState } from "react";
 import { Eraser, FileText, Loader2, Lock, Sparkles } from "lucide-react";
 import type { Language } from "../../i18n/landing";
@@ -138,9 +139,11 @@ export function PdfMetadataTool({
   const [sonuc, setSonuc] = useState<Sonuc | null>(null);
   const [kayitDuvari, setKayitDuvari] = useState(false);
 
+  const sizeLimit = useToolSizeLimit(language, { paidCapMB: null });
   const dosyaYukle = useCallback(
     async (f: File | undefined) => {
       if (!f) return;
+      if (sizeLimit.reject([f])) return;
       setOkuyor(true);
       setHata(null);
       setOzet(null);
@@ -212,6 +215,8 @@ export function PdfMetadataTool({
         <div className="tool-form">
           <WorkspaceUploadField
             toolId="ustveri-temizle"
+            limitMB={sizeLimit.limitMB}
+            warning={sizeLimit.message}
             language={language}
             accept="application/pdf,.pdf"
             note={t.hint}

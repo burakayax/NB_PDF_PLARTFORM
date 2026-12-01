@@ -4,6 +4,7 @@
   sonuna "-en" alır ve dile göre otomatik seçilir (bkz. lib/langAsset.ts).
   Galeri bileşeni: components/landing/ProductGallery.tsx
 */
+import { withAiMemberGate } from "../tools/withAiMemberGate";
 import { isDocToolSlug } from "../../lib/docToolSlugs";
 import { useCallback, useEffect, useRef, useState, Suspense, Fragment } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
@@ -138,27 +139,27 @@ import { usePwaInstall } from "../../pwa/usePwaInstall";
 // Ağır araçlar (pdf-lib/pdfjs/OCR çeker): ana sayfa açılışında değil, araç seçilince yüklenir.
 const AiPdfTool = lazyWithRetry(() =>
   import("../tools/AiPdfTool").then((module) => ({
-    default: module.AiPdfTool,
+    default: withAiMemberGate(module.AiPdfTool),
   })),
 );
 const AiBatchTool = lazyWithRetry(() =>
   import("../tools/AiBatchTool").then((module) => ({
-    default: module.AiBatchTool,
+    default: withAiMemberGate(module.AiBatchTool),
   })),
 );
 const AiCompareTool = lazyWithRetry(() =>
   import("../tools/AiCompareTool").then((module) => ({
-    default: module.AiCompareTool,
+    default: withAiMemberGate(module.AiCompareTool),
   })),
 );
 const ContractReviewTool = lazyWithRetry(() =>
   import("../tools/ContractReviewTool").then((module) => ({
-    default: module.ContractReviewTool,
+    default: withAiMemberGate(module.ContractReviewTool, { checkRight: false }),
   })),
 );
 const AiRedactTool = lazyWithRetry(() =>
   import("../tools/AiRedactTool").then((module) => ({
-    default: module.AiRedactTool,
+    default: withAiMemberGate(module.AiRedactTool),
   })),
 );
 const PdfEditor = lazyWithRetry(() =>

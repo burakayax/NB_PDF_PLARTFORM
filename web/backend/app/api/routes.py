@@ -44,6 +44,7 @@ from app.core.operations import (
     save_office_upload,
     save_any_upload,
     max_bytes_from_decision,
+    add_to_upload_total,
 )
 from app.core.jobs import (
     cleanup_job,
@@ -279,11 +280,13 @@ async def merge_pdfs(
     workdir = create_workdir()
     try:
         saved_paths: list[Path] = []
+        total_bytes = 0
         for idx, upload in enumerate(files):
             orig_name = Path(upload.filename or "upload.pdf").name
             unique_name = f"{idx:04d}__{orig_name}"
             saved = await save_upload(upload, workdir, filename=unique_name, max_bytes=max_bytes_from_decision(decision))
             validate_pdf_before_processing(saved, filename=orig_name, expected_max_bytes=max_bytes_from_decision(decision))
+            total_bytes = add_to_upload_total(total_bytes, saved, max_bytes_from_decision(decision))
             saved_paths.append(saved)
 
         passwords: dict[str, str] = {}
@@ -1223,6 +1226,7 @@ async def batch_process(
         output_paths: list[tuple[Path, str]] = []
 
         _office_tools = {"word-to-pdf", "excel-to-pdf", "ppt-to-pdf"}
+        total_bytes = 0
         for idx, upload in enumerate(files):
             orig_name = Path(upload.filename or f"file_{idx}.pdf").name
             unique_name = f"{idx:04d}__{orig_name}"
@@ -1232,6 +1236,7 @@ async def batch_process(
                 saved = await save_any_upload(upload, workdir, filename=unique_name, max_bytes=max_bytes_from_decision(decision))
             else:
                 saved = await save_upload(upload, workdir, filename=unique_name, max_bytes=max_bytes_from_decision(decision))
+            total_bytes = add_to_upload_total(total_bytes, saved, max_bytes_from_decision(decision))
             sp = str(saved)
 
             def _process_one(sp=sp, orig_name=orig_name, idx=idx) -> tuple[Path, str]:

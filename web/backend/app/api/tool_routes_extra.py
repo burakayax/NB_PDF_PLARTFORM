@@ -31,6 +31,7 @@ from app.core.operations import (
     save_office_upload,
     save_any_upload,
     max_bytes_from_decision,
+    add_to_upload_total,
 )
 from app.core.preview_thumbnail import (
     generate_blurred_pdf_thumbnail_from_path,
@@ -722,14 +723,28 @@ async def tool_redact_pdf(
     file: UploadFile = File(...),
     terms: str = Form("[]"),
     password: str = Form(""),
+    token: str = Depends(extract_pdf_access_token),
 ):
     """Hassas veri gizleme: verilen metin parçalarını (TC/IBAN/telefon/e-posta/isim…)
     TÜM sayfalarda bulup GERÇEKTEN kaldırır. Siyah kutu yerine, kaldırılan
     bölgenin orijinal görüntüsü BULANIKLAŞTIRILARAK geri konur — renk korunur, metin
-    PDF'ten silinir (geri getirilemez), örtme değil. `terms`: JSON string listesi. Misafire açık (token yok);
-    boyut/oran/sandbox korur. NOT: dosya sunucuya yüklenir (frontend'de gizlilik uyarısı)."""
+    PDF'ten silinir (geri getirilemez), örtme değil. `terms`: JSON string listesi. MİSAFİRE KAPALI: oturum +
+    plan/kalan hak gerekir. NOT: dosya sunucuya yüklenir (frontend'de gizlilik uyarısı)."""
     import json as _json
 
+    import hashlib
+
+    from app.core import saas_gate as _gate
+
+    # Belgenin parmak izi: yapay zekâ aramasına dahil gizleme yalnız aynı belge için geçerlidir.
+    digest = hashlib.sha256()
+    while chunk := file.file.read(1024 * 1024):
+        digest.update(chunk)
+        if file.file.tell() > 50 * 1024 * 1024:
+            break  # boyut sınırı aşılmış; save_upload reddedecek
+    file.file.seek(0)
+    doc_sha = digest.hexdigest()
+    await _gate.require_redact_access(token, doc_sha)
     decision = {"fileSizeLimitMB": 50}
     workdir = create_workdir()
     try:
@@ -737,7 +752,7 @@ async def tool_redact_pdf(
         _after_save_validate(saved, request, decision, file.filename)
         try:
             raw_terms = _json.loads(terms or "[]")
-            term_list = [str(t) for t in raw_terms if isinstance(t, (str, int, float)) and str(t).strip()]
+            term_list = [str(t).strip() for t in raw_terms if isinstance(t, (str, int, float)) and str(t).strip()]
         except Exception:
             term_list = []
         # Uzun terimler önce (kısa alt-dizeleri gereksiz eşlemeyi azalt); tekilleştir.
@@ -746,7 +761,7 @@ async def tool_redact_pdf(
         sp = str(saved)
         out_p = workdir / format_derived_filename(file.filename or saved.name, "Gizlenmis", "pdf")
 
-        def _run() -> bytes:
+        def _run(precise: bool) -> tuple[str | None, bytes]:
             import io as _io
             from PIL import ImageFilter as _ImageFilter
             from src.pdfcore import PdfiumReader
@@ -755,12 +770,16 @@ async def tool_redact_pdf(
             from src.pdfcore import pages as _pc
             from src.pdfcore.errors import PdfPasswordRequired, PdfPasswordWrong
             from app.core import edit_apply as _ea
+            from app.core import redact_safety as _rs
+            from app.core import redact_hidden as _rh
 
             try:
                 doc = _pc.open_pdf(sp, pwd)
             except (PdfPasswordRequired, PdfPasswordWrong):
                 raise HTTPException(status_code=400, detail="Şifreli PDF için doğru parola gerekli.")
             try:
+                # Form alanları ve notlar sayfaya işlenir: içlerindeki yazı da aynı yöntemle silinir.
+                _rh.flatten_interactive(doc)
                 # Koordinatlar tek uzayda (görünen sayfa) kalsın diye döndürme kaldırılır.
                 for _pg in doc.pages:
                     try:
@@ -769,14 +788,21 @@ async def tool_redact_pdf(
                         pass
                 reader = PdfiumReader(_pc.pdf_to_bytes(doc))
                 builders: dict[int, Any] = {}
+                found: set[str] = set()
                 try:
+                    taranmis = _rs.scanned_pages(reader)
+                    if taranmis:
+                        return _rs.SCANNED_MESSAGE.format(pages=", ".join(map(str, taranmis[:10]))), b""
                     for pi in range(len(doc.pages)):
                         page = doc.pages[pi]
                         # 1. Gizlenecek tüm bölgeleri bul (büyük/küçük harf duyarsız).
                         rects: list[tuple[float, float, float, float]] = []
                         for term in term_list:
                             try:
-                                rects.extend(reader.search_rects(pi, term))
+                                hits = _rs.find_rects(reader, pi, term)
+                                if hits:
+                                    found.add(term)
+                                    rects.extend(hits)
                             except Exception:
                                 pass
                         if not rects:
@@ -800,7 +826,11 @@ async def tool_redact_pdf(
                             _ea.blank_image_pixels(doc, page, rects, (1.0, 1.0, 1.0))
                         except Exception:
                             pass
-                        _ct.remove_in_rects(doc, page, rects, text=True, paths=True)
+                        # Hassas kip: yalnız ortası kutuda kalan harf silinir (komşu satır korunur).
+                        _ct.remove_in_rects(
+                            doc, page, rects, text=True, paths=True,
+                            glyph_filter=_rs.glyph_center_inside(rects) if precise else None,
+                        )
 
                         # 4. Beyaz zemin + bulanık raster (kaldırmadan SONRA, sayfa üstüne).
                         def _draw(cv, rects=rects, blur_imgs=blur_imgs):
@@ -813,14 +843,38 @@ async def tool_redact_pdf(
                         builders[pi] = _draw
                 finally:
                     reader.close()
+                # Seçilenlerden BİRİ bile bulunamadıysa dosya verilmez (kullanıcı hepsinin silindiğini sanır).
+                missing = [t for t in term_list if t not in found]
+                if missing or not term_list:
+                    return _rs.missing_message(missing), b""
                 if builders:
                     _ov.stamp_pages(doc, builders)
+                # Görünmeyen yerler (bağlantı, belge özellikleri, yer imi, ekli dosya...).
+                _rh.scrub(doc, term_list)
                 _pc.save_pdf(doc, out_p)
-                return out_p.read_bytes()
+                result = out_p.read_bytes()
+                check = PdfiumReader(result)
+                try:
+                    if _rs.has_leftover(check, term_list) or _rh.hidden_leftover(result, term_list):
+                        return _rs.LEFTOVER_MESSAGE, b""
+                finally:
+                    check.close()
+                return None, result
             finally:
                 doc.close()
 
-        pdf_bytes = await run_sandboxed(_run)
+        # Hata metni süreç sınırını güvenle geçsin diye istisna değil DEĞER döner.
+        error, pdf_bytes = await run_sandboxed(_run, True)
+        if error:
+            from app.core import redact_safety as _rs_msg
+
+            if error == _rs_msg.LEFTOVER_MESSAGE:
+                # Güvenlik ağı: sıra dışı yazı tipi ölçülerinde iz kaldıysa geniş silmeyle yeniden dene.
+                error, pdf_bytes = await run_sandboxed(_run, False)
+        if error:
+            raise HTTPException(status_code=422, detail=error)
+        # Yalnız BAŞARILI sonuçta: hata alan kullanıcının dahil gizlemesi yanmaz.
+        await _gate.consume_redact_access(token, doc_sha)
         return Response(
             content=pdf_bytes,
             media_type="application/pdf",
@@ -1632,8 +1686,10 @@ async def tool_image_to_pdf(
     workdir = create_workdir()
     try:
         paths: list[str] = []
+        total_bytes = 0
         for i, up in enumerate(files):
             p = await save_any_upload(up, workdir, filename=f"{i:04d}_{Path(up.filename or 'img').name}", max_bytes=max_bytes_from_decision(decision))
+            total_bytes = add_to_upload_total(total_bytes, p, max_bytes_from_decision(decision))
             paths.append(str(p))
         user_id = await saas_current_user_id(token)
         out_p = workdir / "fotograflar.pdf"
@@ -2069,9 +2125,11 @@ async def tool_alternate_mix_pdf(
     try:
         user_id = await saas_current_user_id(token)
         yollar = []
+        total_bytes = 0
         for idx, up in enumerate(files):
             ad = Path(up.filename or f"dosya{idx}.pdf").name
             kayit = await save_upload(up, workdir, filename=f"{idx:02d}__{ad}", max_bytes=max_bytes_from_decision(decision))
+            total_bytes = add_to_upload_total(total_bytes, kayit, max_bytes_from_decision(decision))
             _after_save_validate(kayit, request, decision, ad)
             yollar.append(str(kayit))
         out_p = workdir / "serpistirilmis.pdf"

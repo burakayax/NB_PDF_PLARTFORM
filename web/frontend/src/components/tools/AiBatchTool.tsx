@@ -22,6 +22,8 @@ import { AiCreditBadge } from "./AiCreditBadge";
 import { TopUpModal } from "./TopUpModal";
 import { AiResultNotice } from "./AiResultNotice";
 import { ToolRating } from "../common/ToolRating";
+import { TotalSizeWarning } from "../common/TotalSizeWarning";
+import { limitHint, totalSizeLimitMessage, useFileLimitMB } from "../../lib/uploadLimits";
 import { extractPdfText } from "../../lib/pdfText";
 import { ocrPdfToText } from "../../lib/ocr";
 import { summaryToPdf, pdfBytesToBlob } from "../../lib/summaryPdf";
@@ -75,6 +77,8 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
   const [error, setError] = useState<string | null>(null);
   const [gate, setGate] = useState<null | "login" | "upgrade">(null);
   const [dragOver, setDragOver] = useState(false);
+  const limitMB = useFileLimitMB();
+  const totalSizeError = totalSizeLimitMessage(files.map((f) => f.file), limitMB, language);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -123,6 +127,7 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
   }
 
   async function runBatch() {
+    if (totalSizeError) return;
     setError(null);
     setGate(null);
     setRunning(true);
@@ -306,7 +311,7 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
               onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
             <div className="nb-dropzone__icon mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500/30 to-indigo-600/30 text-fuchsia-100"><UploadCloud className="h-7 w-7" strokeWidth={2.25} /></div>
             <p className="nb-dropzone__title mt-3 text-base">{touchifyDropText(tr ? "PDF'leri buraya sürükle" : "Drag your PDFs here")}</p>
-            <p className="nb-dropzone__hint mt-1 text-[13px]">{tr ? `ya da tıklayıp seç · en fazla ${MAX_FILES} dosya` : `or click to choose · up to ${MAX_FILES} files`}</p>
+            <p className="nb-dropzone__hint mt-1 text-[13px]">{[tr ? "ya da tıklayıp seç" : "or click to choose", tr ? `en fazla ${MAX_FILES} dosya` : `up to ${MAX_FILES} files`, limitHint(limitMB, true, language)].filter(Boolean).join(" · ")}</p>
           </div>
 
           {error && <p className="mt-3 rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300">{error}</p>}
@@ -356,6 +361,8 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
                 ))}
               </ul>
 
+              <TotalSizeWarning message={totalSizeError} className="mt-4" />
+
               {/* Çalıştır / ilerleme */}
               {running ? (
                 <div className="mt-4">
@@ -365,7 +372,7 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
                   <p className="mt-2 text-center text-[12px] text-slate-400">{tr ? `İşleniyor… ${progress}/${files.length}` : `Processing… ${progress}/${files.length}`}</p>
                 </div>
               ) : (
-                <button type="button" onClick={() => void runBatch()} disabled={files.every((f) => f.status === "done" || f.status === "skipped")}
+                <button type="button" onClick={() => void runBatch()} disabled={totalSizeError !== null || files.every((f) => f.status === "done" || f.status === "skipped")}
                   className="mt-4 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-violet-600 to-indigo-600 px-6 py-4 text-[15px] font-bold text-white shadow-[0_12px_32px_-10px_rgba(168,85,247,0.7)] transition hover:brightness-110 disabled:opacity-40">
                   <Sparkles className="h-5 w-5" />
                   {tr ? `${files.filter((f) => f.status !== "done" && f.status !== "skipped").length} dosyayı işle` : `Process ${files.filter((f) => f.status !== "done" && f.status !== "skipped").length} files`}

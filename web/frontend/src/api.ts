@@ -430,7 +430,7 @@ export async function redactPdf(
       const j = await response.json();
       if (j?.detail) msg = String(j.detail);
     } catch { /* JSON değilse varsayılan */ }
-    throw new Error(msg);
+    throw Object.assign(new Error(msg), { status: response.status });
   }
   return response.blob();
 }

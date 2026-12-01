@@ -4521,7 +4521,7 @@ export const BLOG_POSTS = [
         {"t": "h2", "x": "Gizledikten sonra doğrulama"},
         {"t": "ul", "items": ["Belgeyi yeniden açıp gizlediğiniz bilgiyi arayın; sonuç çıkıyorsa kaldırma gerçekleşmemiştir.", "Metni seçip başka bir yere yapıştırın; gizlenen kısım gelmemeli.", "Tüm sayfaları gözden geçirin; aynı bilgi başka sayfada tekrarlanıyor olabilir.", "Belge özelliklerine bakın; üstveride isim ya da yol bilgisi kalmış olabilir.", "Gizlenmiş sürümü ayrı bir adla kaydedin ve paylaşımı o dosyadan yapın."]},
         {"t": "h2", "x": "Taranmış belgelerde durum farklı"},
-        {"t": "p", "x": "Taranmış bir belgede sayfa görüntüdür; metin katmanı yoksa kaldırılacak bir metin de yoktur ve alanın üzerinin kapatılması görüntü üzerinde kalıcı olur. Ancak belge daha önce OCR'dan geçirildiyse altında görünmez bir metin katmanı bulunur ve o katmandaki bilgi kopyalanabilir. Bu yüzden taranmış belgelerde de metin katmanının varlığını kontrol etmek gerekir."},
+        {"t": "p", "x": "Taranmış bir belgede sayfa görüntüdür; metin katmanı yoksa kaldırılacak bir metin de yoktur ve alanın üzerinin kapatılması görüntü üzerinde kalıcı olur. Ancak belge daha önce OCR'dan geçirildiyse altında görünmez bir metin katmanı bulunur ve o katmandaki bilgi kopyalanabilir. Bu yüzden taranmış belgelerde de metin katmanının varlığını kontrol etmek gerekir. Hassas Veri Gizle aracımız yalnız görüntüden oluşan sayfaları kabul etmez."},
       ],
       faq: [
         {"q": "Gizlenen bilgi geri getirilebilir mi?", "a": "Kalıcı kaldırma yapıldığında ilgili metin belgeden çıkarılır; kopyalanamaz, aranamaz ve kurtarılamaz. Yalnızca üzerine kutu çizen yöntemlerde bilgi dosyada kalır ve geri okunabilir."},
@@ -4568,7 +4568,7 @@ export const BLOG_POSTS = [
         { t: "h2", x: "Verify afterwards" },
         { t: "ul", items: ["Reopen the document and search for what you removed. Any result means removal did not happen.", "Select the text and paste it elsewhere; the redacted part should not appear.", "Review every page, because the same detail may repeat elsewhere.", "Check document properties, since a name or file path may remain in the metadata.", "Save the redacted version under a new name and share from that file."] },
         { t: "h2", x: "Scans behave differently" },
-        { t: "p", x: "In a scanned document the page is an image. With no text layer there is no text to remove, and covering an area stays permanent on the image. But if the document has been through OCR, an invisible text layer sits beneath it, and the information in that layer can still be copied. With scans, check whether a text layer exists." },
+        { t: "p", x: "In a scanned document the page is an image. With no text layer there is no text to remove, and covering an area stays permanent on the image. But if the document has been through OCR, an invisible text layer sits beneath it, and the information in that layer can still be copied. With scans, check whether a text layer exists. Our redaction tool does not accept pages that are only an image." },
       ],
       faq: [
         { q: "Can redacted information be recovered?", a: "With permanent removal the text is taken out of the document, so it cannot be copied, searched or recovered. With methods that only draw a box, the information stays in the file and can be read back." },
@@ -6592,8 +6592,8 @@ export const BLOG_POSTS = [
         { t: "cta", title: "Hassas Veri Gizle", x: "Kimlik numarası, IBAN ve adresi belgeden gerçekten kaldırın — üstünü boyamakla yetinmeyin.", btn: "Aracı aç", tool: "/tools/hassas-veri-gizle" },
 
         { t: "h2", x: "Taranmış belgelerde durum farklı" },
-        { t: "p", x: "Belgeniz taranmış ya da fotoğrafla oluşturulmuşsa içindeki yazı aslında bir resimdir; seçilebilir bir metin katmanı yoktur. Bu, iki yönlü bir haberdir." },
-        { t: "p", x: "İyi tarafı: metin zaten kopyalanamaz. Kötü tarafı: gözle okunabilir olduğu için üzerini kapatmanız yine de gerekir, ve kapatma işleminin görselin kendisine uygulanması şarttır. Böyle bir belgede gizlediğiniz alanın gerçekten kapandığından emin olmak için indirdiğiniz dosyayı yakınlaştırarak kontrol edin." },
+        { t: "p", x: "Belgeniz taranmış ya da fotoğrafla oluşturulmuşsa içindeki yazı aslında bir resimdir; seçilebilir bir metin katmanı yoktur. Metin kopyalanamasa da gözle okunur." },
+        { t: "p", x: "Hassas Veri Gizle aracımız taranmış belgeleri kabul etmez: fotoğraftaki yazıyı güvenli biçimde silemez ve bilginin gizlenmeden kalması riskini doğurur. Araca, yazıları fareyle seçilebilen bir PDF yükleyin." },
 
         { t: "h2", x: "Neyi gizlemeli, neyi gizlememeli?" },
         { t: "p", x: "Aşırı gizleme belgeyi işe yaramaz hâle getirir; az gizleme sizi korumaz. Pratik bir ölçü: karşı tarafın yapacağı iş için gerekmeyen her şey gizlenebilir." },
@@ -6613,7 +6613,7 @@ export const BLOG_POSTS = [
         { q: "Gizlediğim bilginin gerçekten kaldırıldığını nasıl anlarım?", a: "İnen dosyada o alanı fareyle seçip kopyalamayı deneyin ve bir metin kutusuna yapıştırın. Hiçbir şey gelmiyorsa veri belgeden çıkarılmıştır." },
         { q: "Hangi bilgiler otomatik bulunuyor?", a: "TC kimlik numarası, telefon numarası ve IBAN gibi belirli kalıba sahip veriler otomatik tespit edilir; listeden hangilerinin kaldırılacağını siz seçersiniz." },
         { q: "Resmî kuruma verdiğim belgede kimlik numaramı gizlemeli miyim?", a: "Hayır. Kurum kimlik doğrulaması yapacaktır ve gizlenmiş belge eksik sayılarak reddedilebilir. Gizleme, bilgiye ihtiyacı olmayan özel taraflara gönderdiğiniz belgeler için anlamlıdır." },
-        { q: "Taranmış belgede gizleme çalışır mı?", a: "Taranmış belgede yazı bir görseldir; seçilebilir metin katmanı yoktur. Bu yüzden kapatma işlemi görselin kendisine uygulanır — indirdikten sonra alanı yakınlaştırarak kontrol edin." },
+        { q: "Taranmış belgede gizleme çalışır mı?", a: "Hayır. Taranmış belgede yazı bir görseldir ve Hassas Veri Gizle aracımız bu belgeleri kabul etmez. Yazıları fareyle seçilebilen bir PDF yükleyin." },
       ],
     },
     {
@@ -6638,8 +6638,8 @@ export const BLOG_POSTS = [
         ] },
         { t: "cta", title: "Redact Sensitive Data", x: "Truly remove identity numbers, bank details and addresses instead of painting over them.", btn: "Open the tool", tool: "/tools/hassas-veri-gizle" },
         { t: "h2", x: "Scanned documents behave differently" },
-        { t: "p", x: "If your document was scanned or photographed, the writing is an image and there is no selectable text layer. That is both good and bad news." },
-        { t: "p", x: "The good news is that the text cannot be copied anyway. The bad news is that it is still readable by eye, so you still need to cover it, and the covering has to be applied to the image itself. Zoom into the redacted area in the downloaded file to confirm it is genuinely covered." },
+        { t: "p", x: "If your document was scanned or photographed, the writing is an image and there is no selectable text layer. The text cannot be copied, but it is still readable by eye." },
+        { t: "p", x: "Our redaction tool does not accept scanned documents: it cannot safely delete writing inside a photo, so the information could stay visible. Upload a PDF whose text you can select with the mouse." },
         { t: "h2", x: "What to hide for whom" },
         { t: "p", x: "Over-redacting makes a document useless, and under-redacting does not protect you. A practical rule: anything the recipient does not need for the task can be hidden." },
         { t: "ul", items: [
@@ -6656,7 +6656,7 @@ export const BLOG_POSTS = [
         { q: "How do I know the information was really removed?", a: "In the downloaded file, select that area, copy it and paste into a text box. If nothing comes out, the data has been taken out of the document." },
         { q: "Which details are detected automatically?", a: "Patterned data such as national identity numbers, phone numbers and bank account numbers is detected automatically, and you choose from the list which ones to remove." },
         { q: "Should I hide my identity number on a document for a government body?", a: "No. They will verify your identity, and a redacted document may be treated as incomplete and rejected. Redaction makes sense for private parties who do not need the data." },
-        { q: "Does redaction work on scanned documents?", a: "In a scanned document the writing is an image with no selectable text layer, so the covering is applied to the image itself. Zoom into the area after downloading to check it." },
+        { q: "Does redaction work on scanned documents?", a: "No. In a scanned document the writing is an image, and our redaction tool does not accept these files. Upload a PDF whose text you can select with the mouse." },
       ],
     },
   ),

@@ -162,6 +162,39 @@ def _detail_from_response(r: httpx.Response) -> str:
     return text or getattr(r, "reason_phrase", None) or "SaaS isteği başarısız."
 
 
+async def _redact_decision(token: str, doc_sha256: str, *, consume: bool) -> None:
+    """Gizleme iznini Node verir. Doğrulanamazsa işlem YAPILMAZ / dosya VERİLMEZ (kapalı kalır)."""
+    url = f"{saas_api_base()}/api/ai/redact-access"
+    busy = "Üyelik şu an doğrulanamadı. Lütfen biraz sonra tekrar deneyin."
+    try:
+        async with httpx.AsyncClient(timeout=_SAAS_QUICK_GET_TIMEOUT) as client:
+            if consume:
+                r = await client.post(url, headers=_user_headers(token), json={"doc": doc_sha256})
+            else:
+                r = await client.get(url, headers=_user_headers(token), params={"doc": doc_sha256})
+    except httpx.HTTPError as exc:
+        logger.warning("redact access check unreachable: %s", exc)
+        raise HTTPException(status_code=503, detail=busy)
+    if r.status_code == 200:
+        return
+    if r.status_code == 401:
+        raise HTTPException(status_code=401, detail="Oturumunuz sona ermiş. Lütfen tekrar giriş yapın.")
+    if r.status_code == 403:
+        raise HTTPException(status_code=403, detail=_detail_from_response(r))
+    logger.warning("redact access check failed: status=%s", r.status_code)
+    raise HTTPException(status_code=503, detail=busy)
+
+
+async def require_redact_access(token: str, doc_sha256: str) -> None:
+    """İşlemden ÖNCE: kalan hak ya da bu belgenin dahil gizlemesi var mı? Hiçbir şey harcamaz."""
+    await _redact_decision(token, doc_sha256, consume=False)
+
+
+async def consume_redact_access(token: str, doc_sha256: str) -> None:
+    """Dosya hazır, teslimden ÖNCE: varsa belgenin dahil gizlemesi burada harcanır."""
+    await _redact_decision(token, doc_sha256, consume=True)
+
+
 # ---------------------------------------------------------------------------
 # Session / identity helpers (unchanged)
 # ---------------------------------------------------------------------------
