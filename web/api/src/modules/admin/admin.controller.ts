@@ -1019,6 +1019,13 @@ export async function adminIssueRefundController(
   {
     const { prisma } = await import("../../lib/prisma.js");
     const co = await prisma.paymentCheckout.findUnique({ where: { conversationId } });
+    // Kural kurumsal alıcıdan iade faturası istenmeden ÖNCE uygulanır.
+    if (co && co.status === "completed" && co.bonusAiCredits != null && !forceOverrideWindow) {
+      throw new HttpError(
+        422,
+        "Kredi paketi iade edilmez. Bizden kaynaklanan bir hata (ör. çift çekim) için zorlayarak iade edin; hesapta kalan paket kredisi silinir.",
+      );
+    }
     if (co && co.status === "completed") {
       const { findCorporateIssuedInvoice, requestReturnInvoice } = await import("../payment/return-invoice.service.js");
       const inv = await findCorporateIssuedInvoice(co.id);

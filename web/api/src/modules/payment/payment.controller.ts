@@ -53,6 +53,20 @@ export async function createTopupCheckoutController(request: Request, response: 
   if (!pack) {
     throw new HttpError(400, "Geçersiz paket.");
   }
+  // Kredi paketi iade edilmez; bunun dayanağı ödemeden ÖNCE alınan onaydır. Ekran atlatılabildiği için
+  // onay sunucuda da aranır ve ödeme kaydına yazılır (onay düğmeye basan kişinindir).
+  const consent = (request.body?.consent ?? {}) as {
+    termsAccepted?: unknown;
+    noRefundAccepted?: unknown;
+    documentVersion?: unknown;
+  };
+  const documentVersion = typeof consent.documentVersion === "string" ? consent.documentVersion : "";
+  if (consent.termsAccepted !== true || consent.noRefundAccepted !== true || !/^\d{4}-\d{2}-\d{2}$/.test(documentVersion)) {
+    throw new HttpError(
+      403,
+      "Kredi satın almadan önce sözleşme onayı ile “krediler hemen yüklenir, iade edilmez” onayını işaretlemeniz gerekir.",
+    );
+  }
   const user = await prisma.user.findUnique({
     where: { id: userId },
     select: { plan: true, billingCountryCode: true },
@@ -80,6 +94,7 @@ export async function createTopupCheckoutController(request: Request, response: 
     priceTryOverride: price,
     checkoutCurrency,
     topupCredits: pack.credits,
+    purchaseConsent: { documentVersion, at: new Date() },
     purchasedByUserId: purchaser.onBehalf ? actorId : null,
     basketItemName: topupInvoiceLabel(pack),
   });

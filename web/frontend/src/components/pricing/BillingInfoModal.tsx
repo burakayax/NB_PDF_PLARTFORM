@@ -1117,8 +1117,8 @@ export function BillingInfoModal({
                   </div>
                   <p className="mt-2.5 text-[12px] leading-relaxed text-slate-300">
                     {tr
-                      ? "Memnun kalmazsanız ilk 7 gün içinde kimseyle iletişime geçmenize gerek kalmadan, hesabınızdaki \"İptal Et ve Tam İade Al\" düğmesiyle ücretin tamamını geri alabilirsiniz. Bu, gönüllü taahhüdümüzdür. Paket bu süre içinde iade edilirse sonradan aldığınız ek koltukların ücreti de iade edilir; sonradan alınan koltuk tek başına iade edilmez. Kredi paketi yalnız hiç kullanılmadıysa destek üzerinden iade edilir."
-                      : "If you are not satisfied, within the first 7 days you can get your money back in full without contacting anyone, using the \"Cancel & Get Full Refund\" button in your account. This is our voluntary commitment. If the plan is refunded in this window, extra seats you bought later are refunded too; a later seat is not refunded on its own. A credit pack is refunded via support only if unused."}
+                      ? "Memnun kalmazsanız ilk 7 gün içinde kimseyle iletişime geçmenize gerek kalmadan, hesabınızdaki \"İptal Et ve Tam İade Al\" düğmesiyle ücretin tamamını geri alabilirsiniz. Bu, gönüllü taahhüdümüzdür. Paket bu süre içinde iade edilirse sonradan aldığınız ek koltukların ücreti de iade edilir; sonradan alınan koltuk tek başına iade edilmez. Yapay zekâ kredi paketi hemen yüklendiği için iade edilmez (bizden kaynaklanan hatalar hariç)."
+                      : "If you are not satisfied, within the first 7 days you can get your money back in full without contacting anyone, using the \"Cancel & Get Full Refund\" button in your account. This is our voluntary commitment. If the plan is refunded in this window, extra seats you bought later are refunded too; a later seat is not refunded on its own. AI credit packs are added immediately and are not refundable (except for errors on our side)."}
                   </p>
                   <p className="mt-1.5 text-[10.5px] leading-snug text-slate-500">
                     {tr

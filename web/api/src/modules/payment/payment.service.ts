@@ -493,6 +493,8 @@ export async function createPaymentCheckoutSession(params: {
   topupCredits?: number;
   /** CV Geçişi satın alması (saat). Doluysa callback planı aktive etmez, User.cvPassUntil uzatılır. */
   cvPassHours?: number;
+  /** Bu ödeme için o anda alınan onay (kredi paketi); verilirse kullanıcı kaydındaki eski onayın yerine yazılır. */
+  purchaseConsent?: { documentVersion: string; at: Date };
 }): Promise<{
   token: string;
   checkoutFormContent: string;
@@ -578,7 +580,14 @@ export async function createPaymentCheckoutSession(params: {
   })();
 
   // Onay kopyası düğmeye basan kişinindir (yönetici alımında paket sahibinin eski onayı değil).
-  const consentSource = params.purchasedByUserId
+  const consentSource = params.purchaseConsent
+    ? {
+        distanceSalesVersion: params.purchaseConsent.documentVersion,
+        distanceSalesConsentedAt: params.purchaseConsent.at,
+        withdrawalWaivedAt: params.purchaseConsent.at,
+        guardianDeclaredAt: params.purchaseConsent.at,
+      }
+    : params.purchasedByUserId
     ? await prisma.user.findUnique({
         where: { id: params.purchasedByUserId },
         select: { distanceSalesVersion: true, distanceSalesConsentedAt: true, withdrawalWaivedAt: true, guardianDeclaredAt: true },
@@ -1790,7 +1799,7 @@ export const REFUND_WINDOW_DAYS = 7;
 
 export type RefundResult =
   | { ok: true; conversationId: string; userId: string; planBefore: string; downgraded: boolean }
-  | { ok: false; reason: "not_found" | "already_refunded" | "window_expired" | "not_completed" | "credits_used" }
+  | { ok: false; reason: "not_found" | "already_refunded" | "window_expired" | "not_completed" | "credit_pack_final" }
   | { ok: false; reason: "provider_failed"; detail: string };
 
 /**
@@ -1807,8 +1816,9 @@ export async function processRefund(
   providerRefund?: (checkout: { conversationId: string; iyzicoPaymentId: string | null; priceTry: string }) => Promise<{ ok: boolean; error?: string }>,
   /**
    * ignoreWindow — yalnız yönetici: 7 günlük süre aşılmış olsa da iade et (diğer bütün adımlar aynıdır).
-   * allowUsedCredits — kredi paketinin bir kısmı kullanılmış olsa da iadeyi kaydet (yönetici zorlaması ya da
-   * paranın zaten iade edildiğini bildiren sağlayıcı bildirimi); hesapta kalan kredi silinir.
+   * allowUsedCredits — KREDİ PAKETİ İADE EDİLMEZ; yalnız bu verilirse iade kaydedilir (bizden kaynaklanan hata
+   * için yönetici zorlaması ya da paranın zaten iade edildiğini bildiren sağlayıcı bildirimi). Hesapta kalan
+   * paket kredisi silinir.
    */
   /** withPackage — paket iadesine bağlı koltuk iadesi: müşterinin iade sayacına ayrıca yazılmaz. */
   opts?: { ignoreWindow?: boolean; allowUsedCredits?: boolean; withPackage?: boolean },
@@ -1844,12 +1854,12 @@ export async function processRefund(
 
   const planBefore = checkout.plan;
 
-  // Kredi paketi: krediler PARA İADE EDİLMEDEN ÖNCE geri alınır (iade sürerken harcanamasın).
-  const reclaimed = await reclaimPackCredits(checkout, opts?.allowUsedCredits === true);
-  if (reclaimed === null) {
-    logger.warn("payment", `${REFUND_LOG} kredi paketi kullanılmış — iade edilmedi`, { conversationId });
-    return { ok: false, reason: "credits_used" };
+  if (checkout.bonusAiCredits != null && opts?.allowUsedCredits !== true) {
+    logger.warn("payment", `${REFUND_LOG} kredi paketi iade edilmez`, { conversationId });
+    return { ok: false, reason: "credit_pack_final" };
   }
+  // Kredi paketi: krediler PARA İADE EDİLMEDEN ÖNCE geri alınır (iade sürerken harcanamasın).
+  const reclaimed = await reclaimPackCredits(checkout);
   const giveCreditsBack = async () => {
     if (reclaimed > 0) {
       await prisma.user.update({ where: { id: checkout.userId }, data: { bonusAiCredits: { increment: reclaimed } } });
@@ -1919,13 +1929,10 @@ export async function processRefund(
 }
 
 /**
- * İade edilen kredi paketinin kredilerini hesaptan düşer. Kural: paket ancak HİÇ KULLANILMADIYSA iade edilir
- * (hesapta paket kadar satın alınmış kredi duruyor olmalı). Dönüş: düşülen kredi; null → kullanılmış, iade yok.
+ * İade edilen kredi paketinin kredilerini hesaptan düşer; bir kısmı harcanmışsa kalanı silinir.
+ * Dönüş: düşülen kredi.
  */
-async function reclaimPackCredits(
-  checkout: { userId: string; bonusAiCredits: number | null },
-  allowUsed: boolean,
-): Promise<number | null> {
+async function reclaimPackCredits(checkout: { userId: string; bonusAiCredits: number | null }): Promise<number> {
   const pack = checkout.bonusAiCredits ?? 0;
   if (pack <= 0) return 0;
   const take = async (amount: number) =>
@@ -1936,7 +1943,6 @@ async function reclaimPackCredits(
       })
     ).count === 1;
   if (await take(pack)) return pack;
-  if (!allowUsed) return null;
   const holder = await prisma.user.findUnique({ where: { id: checkout.userId }, select: { bonusAiCredits: true } });
   const left = Math.min(pack, holder?.bonusAiCredits ?? 0);
   return left > 0 && (await take(left)) ? left : 0;

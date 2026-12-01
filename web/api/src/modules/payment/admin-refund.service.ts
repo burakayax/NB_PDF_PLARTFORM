@@ -28,14 +28,14 @@ export async function executeAdminRefund(
   );
   if (!result.ok) {
     if (result.reason === "provider_failed") throw new HttpError(502, `PayTR iadesi başarısız, kayıt değiştirilmedi: ${result.detail}`);
-    const statusMap: Record<string, number> = { not_found: 404, already_refunded: 409, window_expired: 422, not_completed: 400, credits_used: 422 };
+    const statusMap: Record<string, number> = { not_found: 404, already_refunded: 409, window_expired: 422, not_completed: 400, credit_pack_final: 422 };
     const reasonMsg: Record<string, string> = {
       not_found: "Payment record not found.",
       already_refunded: "This payment has already been refunded.",
       window_expired: `Refund window of ${REFUND_WINDOW_DAYS} days has expired. Use forceOverrideWindow: true to override.`,
       not_completed: "Cannot refund a payment that has not been completed.",
-      credits_used:
-        "Credits from this pack have been used, so it is not refundable. Use forceOverrideWindow: true to refund anyway (remaining credits are removed).",
+      credit_pack_final:
+        "Kredi paketi iade edilmez. Bizden kaynaklanan bir hata (ör. çift çekim) için zorlayarak iade edin; hesapta kalan paket kredisi silinir.",
     };
     throw new HttpError(statusMap[result.reason] ?? 400, reasonMsg[result.reason] ?? "Refund failed.");
   }

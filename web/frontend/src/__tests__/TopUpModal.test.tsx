@@ -56,6 +56,12 @@ function paymentsDisabled() {
   } as unknown as ReturnType<typeof useSettings>);
 }
 
+/** Satın alma düğmeleri iki onay işaretlenince açılır. */
+async function acceptConsent() {
+  const boxes = await screen.findAllByRole("checkbox");
+  boxes.forEach((box) => fireEvent.click(box));
+}
+
 describe("TopUpModal — ekipte satın alma yetkisi", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -108,11 +114,29 @@ describe("TopUpModal", () => {
     }
   });
 
+  it("iki onay işaretlenmeden satın alınamaz", async () => {
+    render(<TopUpModal language="tr" accessToken="jwt" onClose={vi.fn()} />);
+    const buyButtons = await screen.findAllByRole("button", { name: /Satın Al/ });
+    expect(buyButtons[0]).toBeDisabled();
+    fireEvent.click(screen.getAllByRole("checkbox")[0]!);
+    expect(buyButtons[0]).toBeDisabled();
+    fireEvent.click(buyButtons[0]!);
+    expect(createTopupCheckout).not.toHaveBeenCalled();
+    expect(screen.getByText(/kredi paketinin iade edilmeyeceğini/)).toBeInTheDocument();
+  });
+
   it("starts iyzico checkout when a pack is purchased (payments enabled)", async () => {
     render(<TopUpModal language="tr" accessToken="jwt" onClose={vi.fn()} />);
     const buyButtons = await screen.findAllByRole("button", { name: /Satın Al/ });
+    await acceptConsent();
     fireEvent.click(buyButtons[0]!);
-    await waitFor(() => expect(createTopupCheckout).toHaveBeenCalledWith("jwt", "ai-50"));
+    await waitFor(() =>
+      expect(createTopupCheckout).toHaveBeenCalledWith("jwt", "ai-50", {
+        termsAccepted: true,
+        noRefundAccepted: true,
+        documentVersion: expect.any(String),
+      }),
+    );
     await waitFor(() => expect(launchIyzicoCheckout).toHaveBeenCalledTimes(1));
   });
 
@@ -120,6 +144,7 @@ describe("TopUpModal", () => {
     vi.mocked(createTopupCheckout).mockRejectedValueOnce(new Error("Ödeme hatası XY"));
     render(<TopUpModal language="tr" accessToken="jwt" onClose={vi.fn()} />);
     const buyButtons = await screen.findAllByRole("button", { name: /Satın Al/ });
+    await acceptConsent();
     fireEvent.click(buyButtons[0]!);
     expect(await screen.findByText(/Ödeme hatası XY/)).toBeInTheDocument();
     expect(launchIyzicoCheckout).not.toHaveBeenCalled();

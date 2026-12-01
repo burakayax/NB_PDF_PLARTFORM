@@ -44,6 +44,7 @@ execFileSync(process.execPath, [join(apiRoot, "node_modules", "prisma", "build",
 const { prisma } = await import("../lib/prisma.js");
 const { initializePaymentsController } = await import("../modules/payment/payments.controller.js");
 const { createTopupCheckoutController, createCvPassCheckoutController } = await import("../modules/payment/payment.controller.js");
+const CONSENT = { termsAccepted: true, noRefundAccepted: true, documentVersion: "2026-12-01" };
 const { cancelSubscriptionController } = await import("../modules/subscription/subscription.controller.js");
 const { TOPUP_PACKS } = await import("../lib/plan-catalogue.js");
 const { processPaytrNotification } = await import("../modules/payment/paytr/paytr.notify.js");
@@ -375,7 +376,7 @@ describe("ödeme → plan/koltuk → fatura → iade", () => {
       const before = await count();
       const blocked = { statusCode: 403 };
       await expect(initializePaymentsController(request(employeeId, seatBody), response().res)).rejects.toMatchObject(blocked);
-      await expect(createTopupCheckoutController(request(employeeId, { packId: TOPUP_PACKS[0]!.id }), response().res)).rejects.toMatchObject(blocked);
+      await expect(createTopupCheckoutController(request(employeeId, { packId: TOPUP_PACKS[0]!.id, consent: CONSENT }), response().res)).rejects.toMatchObject(blocked);
       await expect(createCvPassCheckoutController(request(employeeId, {}), response().res)).rejects.toMatchObject(blocked);
       await expect(cancelSubscriptionController(request(employeeId, {}), response().res)).rejects.toMatchObject(blocked);
       expect(await count()).toBe(before);
@@ -399,7 +400,7 @@ describe("ödeme → plan/koltuk → fatura → iade", () => {
       const credits = async (id: string) => (await prisma.user.findUniqueOrThrow({ where: { id } })).bonusAiCredits;
       const ownerBefore = await credits(userId);
       const reply = response();
-      await createTopupCheckoutController(request(managerId, { packId: TOPUP_PACKS[0]!.id }), reply.res);
+      await createTopupCheckoutController(request(managerId, { packId: TOPUP_PACKS[0]!.id, consent: CONSENT }), reply.res);
       expect(reply.status()).toBe(200);
       await processPaytrNotification(notification(paytrForms.at(-1)!));
       expect(await credits(userId)).toBe(ownerBefore + TOPUP_PACKS[0]!.credits);
@@ -424,14 +425,14 @@ describe("ödeme → plan/koltuk → fatura → iade", () => {
     });
   });
 
-  describe("koltuk iadesi yok; iptal yalnız paket ödemesini, kredi iadesi yalnız kullanılmamış paketi iade eder", () => {
+  describe("koltuk iadesi yok; iptal yalnız paket ödemesini, kredi paketi iade edilmez", () => {
     const pack = () => TOPUP_PACKS[0]!;
     const owner = () => prisma.user.findUniqueOrThrow({ where: { id: userId } });
     const row = (conversationId: string) => prisma.paymentCheckout.findUniqueOrThrow({ where: { conversationId } });
 
     async function buyPack() {
       const reply = response();
-      await createTopupCheckoutController(request(userId, { packId: pack().id }), reply.res);
+      await createTopupCheckoutController(request(userId, { packId: pack().id, consent: CONSENT }), reply.res);
       const form = paytrForms.at(-1)!;
       await processPaytrNotification(notification(form));
       return prisma.paymentCheckout.findFirstOrThrow({
@@ -559,25 +560,41 @@ describe("ödeme → plan/koltuk → fatura → iade", () => {
       expect((await row(first.conversationId)).status).toBe("completed");
     });
 
-    it("hiç kullanılmamış kredi paketi iade edilir ve krediler hesaptan silinir", async () => {
+    it("onay işaretlenmeden kredi satılmaz; verilen onay ödeme kaydına yazılır", async () => {
+      const forms = paytrForms.length;
+      for (const consent of [undefined, { ...CONSENT, noRefundAccepted: false }, { ...CONSENT, termsAccepted: false }, { ...CONSENT, documentVersion: "" }]) {
+        await expect(
+          createTopupCheckoutController(request(userId, { packId: pack().id, consent }), response().res),
+        ).rejects.toMatchObject({ statusCode: 403 });
+      }
+      expect(paytrForms.length).toBe(forms);
       await prisma.user.update({ where: { id: userId }, data: { bonusAiCredits: 0 } });
       const bought = await buyPack();
-      await executeAdminRefund(bought.conversationId, "deneme", false);
-      expect((await row(bought.conversationId)).status).toBe("refunded");
-      expect((await owner()).bonusAiCredits).toBe(0);
+      expect(bought.contractVersion).toBe("2026-12-01");
+      expect(bought.withdrawalWaivedAt).toBeInstanceOf(Date);
+      expect(bought.distanceSalesConsentedAt).toBeInstanceOf(Date);
+      expect(bought.guardianDeclaredAt).toBeInstanceOf(Date);
     });
 
-    it("kullanılmış paket iade edilmez; zorla iadede kalan kredi silinir", async () => {
+    it("kredi paketi hiç kullanılmamış olsa da iade edilmez; bizden kaynaklı hata için zorla iadede krediler silinir", async () => {
       await prisma.user.update({ where: { id: userId }, data: { bonusAiCredits: 0 } });
       const bought = await buyPack();
-      await prisma.user.update({ where: { id: userId }, data: { bonusAiCredits: pack().credits - 1 } });
       const before = refunds.length;
       await expect(executeAdminRefund(bought.conversationId, "deneme", false)).rejects.toMatchObject({ statusCode: 422 });
       expect(refunds.length).toBe(before);
       expect((await row(bought.conversationId)).status).toBe("completed");
-      expect((await owner()).bonusAiCredits).toBe(pack().credits - 1);
+      expect((await owner()).bonusAiCredits).toBe(pack().credits);
 
-      await executeAdminRefund(bought.conversationId, "deneme", true);
+      await executeAdminRefund(bought.conversationId, "çift çekim", true);
+      expect((await row(bought.conversationId)).status).toBe("refunded");
+      expect((await owner()).bonusAiCredits).toBe(0);
+    });
+
+    it("bir kısmı harcanmış pakette zorla iade kalan krediyi siler", async () => {
+      await prisma.user.update({ where: { id: userId }, data: { bonusAiCredits: 0 } });
+      const bought = await buyPack();
+      await prisma.user.update({ where: { id: userId }, data: { bonusAiCredits: pack().credits - 1 } });
+      await executeAdminRefund(bought.conversationId, "çift çekim", true);
       expect((await owner()).bonusAiCredits).toBe(0);
     });
 
@@ -586,7 +603,7 @@ describe("ödeme → plan/koltuk → fatura → iade", () => {
       const bought = await buyPack();
       failRefund = true;
       try {
-        await expect(executeAdminRefund(bought.conversationId, "deneme", false)).rejects.toMatchObject({ statusCode: 502 });
+        await expect(executeAdminRefund(bought.conversationId, "deneme", true)).rejects.toMatchObject({ statusCode: 502 });
       } finally {
         failRefund = false;
       }
