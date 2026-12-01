@@ -12,6 +12,8 @@ import {
   type CompressOutcome,
   type OutputFormat,
 } from "../../lib/imageCompress";
+import { totalSizeLimitMessage, useFileLimitMB } from "../../lib/uploadLimits";
+import { TotalSizeWarning } from "../common/TotalSizeWarning";
 
 /**
  * GÖRSEL SIKIŞTIR — Görsel→PDF (GuestToolCore) ile AYNI akış/kabuk:
@@ -80,7 +82,6 @@ function kaliteYorumu(q: number, tr: boolean): string {
 }
 
 const MAX_FILES = 30;
-const MAX_BYTES = 80 * 1024 * 1024;
 
 const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 function humanSize(b: number): string {
@@ -105,6 +106,7 @@ function resolveFormat(chosen: Format, file: File): OutputFormat {
 
 export function ImageCompressTool({ language }: { language: Language }) {
   const tr = language === "tr";
+  const limitMB = useFileLimitMB();
   // Araç zaten anlatılmış bir sayfanın (GuestSeoToolPage) ya da Hero'nun kendi
   // tanıtım şeridinin İÇİNDEYSE, yükleme panelinin kendi başlığı tekrar etmesin.
   const { describesTool } = useToolPageContext();
@@ -158,6 +160,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
   };
 
   const totalIn = files.reduce((s, f) => s + f.file.size, 0);
+  const totalSizeError = totalSizeLimitMessage(files.map((f) => f.file), limitMB, language);
 
   const run = async () => {
     setError(null);
@@ -165,10 +168,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
       setError(tr ? "En az 1 görsel ekleyin." : "Add at least 1 image.");
       return;
     }
-    if (totalIn > MAX_BYTES) {
-      setError(tr ? "Toplam boyut 80 MB'ı aşıyor." : "Total exceeds 80 MB.");
-      return;
-    }
+    if (totalSizeError) return;
     const q = Math.min(0.95, Math.max(0.2, quality / 100));
     const targetBytes = mode === "target" ? Math.max(1, Math.round(targetKb * 1024)) : undefined;
     const multi = files.length > 1;
@@ -318,13 +318,14 @@ export function ImageCompressTool({ language }: { language: Language }) {
       <div className="tool-form">
         <WorkspaceUploadField
             toolId="gorsel-sikistir"
+            limitMB={limitMB}
           language={language}
           accept="image/png,image/jpeg,image/jpg,image/webp"
           multiple
           disabled={busy}
           appendMode={files.length > 0}
           label={tr ? "Görselleri buraya sürükle" : "Drag your images here"}
-          note={tr ? "JPG, PNG, WebP · 80 MB'a kadar" : "JPG, PNG, WebP · up to 80 MB"}
+          note="JPG, PNG, WebP"
           hideHeader={describesTool}
           onFiles={(fl) => addFiles(fl)}
         />
@@ -507,7 +508,9 @@ export function ImageCompressTool({ language }: { language: Language }) {
           </p>
         )}
 
-        <button type="button" className="primary-action" onClick={() => void run()} disabled={busy || files.length === 0}>
+        <TotalSizeWarning message={totalSizeError} className="field--full" />
+
+        <button type="button" className="primary-action" onClick={() => void run()} disabled={busy || files.length === 0 || totalSizeError !== null}>
           {busy ? (
             <span className="inline-flex items-center gap-2">
               <Loader2 className="h-4 w-4 animate-spin" />

@@ -213,12 +213,13 @@ export function ImageResizeTool({ language }: { language: Language }) {
       <div className="tool-form">
         <WorkspaceUploadField
             toolId="gorsel-boyutlandir"
+            limitMB={MAX_BYTES / (1024 * 1024)}
           language={language}
           accept="image/png,image/jpeg,image/jpg,image/webp"
           disabled={busy}
           appendMode={!!file}
           label={tr ? "Görseli buraya sürükle" : "Drag your image here"}
-          note={tr ? "JPG, PNG, WebP · 80 MB'a kadar" : "JPG, PNG, WebP · up to 80 MB"}
+          note="JPG, PNG, WebP"
           hideHeader={describesTool}
           onFiles={addFiles}
         />

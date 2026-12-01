@@ -12,8 +12,9 @@ import {
   renderPdfToCanvases,
 } from "../../lib/ocr";
 import { canvasToJpegBlob } from "../../lib/documentScan";
+import { totalSizeLimitMessage, useFileLimitMB } from "../../lib/uploadLimits";
+import { TotalSizeWarning } from "../common/TotalSizeWarning";
 
-const MAX_BYTES = 80 * 1024 * 1024;
 
 /**
  * ARANABİLİR PDF aracı (SEO araç sayfası çekirdeği). Taranmış PDF veya görselleri
@@ -41,6 +42,7 @@ export function SearchablePdfTool({
   initialFile?: File | null;
 }) {
   const tr = language === "tr";
+  const limitMB = useFileLimitMB();
   const [files, setFiles] = useState<File[]>([]);
   const [ocrPct, setOcrPct] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -54,11 +56,6 @@ export function SearchablePdfTool({
     );
     if (arr.length === 0) {
       setError(tr ? "Lütfen PDF veya görsel ekleyin." : "Please add a PDF or images.");
-      return;
-    }
-    const total = arr.reduce((s, f) => s + f.size, 0);
-    if (total > MAX_BYTES) {
-      setError(tr ? "Toplam boyut 80 MB'ı aşıyor." : "Total exceeds 80 MB.");
       return;
     }
     setFiles((prev) => [...prev, ...arr]);
@@ -83,8 +80,10 @@ export function SearchablePdfTool({
     setOcrPct(null);
   };
 
+  const totalSizeError = totalSizeLimitMessage(files, limitMB, language);
+
   async function run() {
-    if (files.length === 0) return;
+    if (files.length === 0 || totalSizeError) return;
     if (!isSignedIn) {
       setShowJoin(true);
       return;
@@ -224,11 +223,11 @@ export function SearchablePdfTool({
         showBenefits={files.length === 0}
         onFiles={(fl) => addFiles(fl)}
         title={tr ? "PDF veya görselleri buraya sürükle" : "Drag a PDF or images here"}
-        hint={
-          tr
-            ? "ya da tıklayıp seç · taranmış PDF, JPG, PNG · 80 MB'a kadar"
-            : "or click to choose · scanned PDF, JPG, PNG · up to 80 MB"
-        }
+        hint={[
+          tr ? "ya da tıklayıp seç" : "or click to choose",
+          tr ? "taranmış PDF, JPG, PNG" : "scanned PDF, JPG, PNG",
+        ].filter(Boolean).join(" · ")}
+        limitMB={limitMB}
       />
 
       {files.length > 0 && (
@@ -280,10 +279,12 @@ export function SearchablePdfTool({
         </p>
       )}
 
+      <TotalSizeWarning message={totalSizeError} className="mt-3" />
+
       <button
         type="button"
         onClick={() => void run()}
-        disabled={ocrPct !== null || files.length === 0}
+        disabled={ocrPct !== null || files.length === 0 || totalSizeError !== null}
         className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-4 text-[16px] font-bold text-white shadow-[0_18px_44px_-12px_rgba(124,58,237,0.7)] ring-1 ring-white/10 transition hover:from-violet-500 hover:to-fuchsia-500 disabled:pointer-events-none disabled:opacity-40"
       >
         {ocrPct !== null ? (

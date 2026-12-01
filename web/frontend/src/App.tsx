@@ -1,6 +1,7 @@
 // Web uygulamasının kök bileşeni: karşılama, kimlik, yasal sayfalar ve PDF araçları görünümlerini tek state ile yönetir.
 // Oturum, abonelik ve dosya yükleme durumunun modüller arasında paylaşılması için tek React ağacında toplanır.
 // Bu bileşen parçalanırsa üst düzey hook ve görünüm geçişleri yeniden kablolanmak zorunda kalır.
+import { withAiMemberGate } from "./components/tools/withAiMemberGate";
 import { ScannedWordNote } from "./components/tools/ScannedWordNote";
 import { applyTheme, isLightReady, setLightReady, useThemePreference } from "./lib/theme";
 import { ACCOUNT_PANEL_PATHS, accountPanelFromPath } from "./lib/accountPaths";
@@ -8,6 +9,7 @@ import {
   Suspense,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -264,7 +266,8 @@ import {
   type ToolProgressSuccessState,
 } from "./components/workspace/ToolSuccessBar";
 import { inspectUploadItems } from "./lib/uploadInspection";
-import { uploadLimitMessage, planFileLimitMB, sizeLimitMessage } from "./lib/uploadLimits";
+import { uploadLimitMessage, planFileLimitMB, sizeLimitMessage, totalSizeLimitMessage, setFileLimitMB, GUEST_FILE_LIMIT_MB } from "./lib/uploadLimits";
+import { TotalSizeWarning } from "./components/common/TotalSizeWarning";
 import { DEFAULT_MINI_OPTIONS, type MiniToolOptions,
   buildToolFormData,
   buildBatchFormData,
@@ -346,13 +349,13 @@ const TeamInviteAcceptPageLazy = lazyWithRetry(() =>
 // inmez; yalnız ilgili rota/panelde talep üzerine yüklenir). pdf-lib/fontkit/pdf
 // metin çıkarma gibi ağır bağımlılıklar bu chunk'lara taşınır.
 const AiPdfTool = lazyWithRetry(() =>
-  import("./components/tools/AiPdfTool").then((m) => ({ default: m.AiPdfTool })),
+  import("./components/tools/AiPdfTool").then((m) => ({ default: withAiMemberGate(m.AiPdfTool) })),
 );
 const AiBatchTool = lazyWithRetry(() =>
-  import("./components/tools/AiBatchTool").then((m) => ({ default: m.AiBatchTool })),
+  import("./components/tools/AiBatchTool").then((m) => ({ default: withAiMemberGate(m.AiBatchTool) })),
 );
 const AiCompareTool = lazyWithRetry(() =>
-  import("./components/tools/AiCompareTool").then((m) => ({ default: m.AiCompareTool })),
+  import("./components/tools/AiCompareTool").then((m) => ({ default: withAiMemberGate(m.AiCompareTool) })),
 );
 const PhotoStudioTool = lazyWithRetry(() =>
   import("./components/tools/PhotoStudioTool").then((m) => ({ default: m.PhotoStudioTool })),
@@ -361,10 +364,10 @@ const CvMakerTool = lazyWithRetry(() =>
   import("./components/tools/cv/CvMakerTool").then((m) => ({ default: m.CvMakerTool })),
 );
 const ContractReviewTool = lazyWithRetry(() =>
-  import("./components/tools/ContractReviewTool").then((m) => ({ default: m.ContractReviewTool })),
+  import("./components/tools/ContractReviewTool").then((m) => ({ default: withAiMemberGate(m.ContractReviewTool, { checkRight: false }) })),
 );
 const AiRedactTool = lazyWithRetry(() =>
-  import("./components/tools/AiRedactTool").then((m) => ({ default: m.AiRedactTool })),
+  import("./components/tools/AiRedactTool").then((m) => ({ default: withAiMemberGate(m.AiRedactTool) })),
 );
 const PdfEditor = lazyWithRetry(() =>
   import("./components/tools/PdfEditor").then((m) => ({ default: m.PdfEditor })),
@@ -843,6 +846,11 @@ function App() {
     // Admin her zaman en üst düzey (Business) özelliklerle çalışır.
     setCurrentPlan(user?.role === "ADMIN" ? "BUSINESS" : (user?.plan ?? null), Boolean(user?.isTeamMember), user?.cvPassUntil ?? null);
   }, [user?.plan, user?.role, user?.isTeamMember, user?.cvPassUntil]);
+  // Boyut sınırını da duyur: kendi yükleme alanını çizen araçlar plana göre sınır göstersin.
+  useEffect(() => {
+    setFileLimitMB(isAuthenticated ? currentFileLimitMB() : GUEST_FILE_LIMIT_MB);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- currentFileLimitMB aşağıdaki değerlerden hesaplanır
+  }, [isAuthenticated, user?.role, userBalance?.fileSizeLimitMB, subscriptionSummary?.currentPlan.name]);
   const [upgradeModalOpen, setUpgradeModalOpen] = useState(false);
   // Yükseltme modalını hangi aracın (payment_required) açtığı — modalda o araca özgü
   // bağlam banner'ı gösterip dönüşümü artırmak için. Modal kapanınca temizlenir.
@@ -3329,7 +3337,9 @@ function App() {
     return true;
   }, []);
 
-  useEffect(() => {
+  // useLayoutEffect: geçiş ekran BOYANMADAN yapılır. useEffect ile üyeye bir an varsayılan araç
+  // (PDF Böl) görünüyordu; o anda seçilen/sürüklenen dosya yanlış araca gidip kayboluyordu.
+  useLayoutEffect(() => {
     if (!isAuthenticated || isRestoring) return;
     syncPanelFromSeoToolPath();
   }, [isAuthenticated, isRestoring, syncPanelFromSeoToolPath]);
@@ -3943,8 +3953,18 @@ function App() {
     }
     return `${W.compressResultGain(formatFileSize(from), formatFileSize(to), pct)} ${W.compressSignatureNote}`;
   }, [resultReady, W]);
+  // Çok dosyalı araçlarda plan sınırı dosyaların TOPLAMI içindir.
+  const totalSizeError =
+    selectedFeature.multiple && toolNeedsUpload
+      ? totalSizeLimitMessage(
+          uploads.map((u) => u.file),
+          currentFileLimitMB(),
+          language,
+        )
+      : null;
   const submitDisabled =
     submitting ||
+    totalSizeError !== null ||
     (toolNeedsUpload && uploads.length === 0) ||
     !selectedFeatureAllowed ||
     (selectedFeature.id === "split" &&
@@ -5413,9 +5433,10 @@ function App() {
     const fileSizeLimitMB = currentFileLimitMB();
     const MAX_FILE_BYTES =
       fileSizeLimitMB >= 999999 ? Infinity : fileSizeLimitMB * 1024 * 1024;
-    // Birleştirme (misafir aracıyla aynı): büyük dosya listeye eklenir, satırında sınır
-    // yazılır ve sunucuya hiç gönderilmez. Diğer araçlar eskisi gibi listeye almaz.
-    const showSizeInRow = selectedFeature.id === "merge";
+    // Çok dosyalı araçlar (misafir aracıyla aynı): büyük dosya listeye eklenir, satırında
+    // sınır yazılır, sunucuya hiç gönderilmez ve toplam uyarısı düğmeyi kapatır.
+    // Tek dosyalı araçlar eskisi gibi listeye almaz.
+    const showSizeInRow = Boolean(selectedFeature.multiple);
     const oversized =
       MAX_FILE_BYTES === Infinity || showSizeInRow
         ? []
@@ -7911,6 +7932,7 @@ function App() {
                               language={language}
                               accept={selectedFeature.accept || "*"}
                               multiple={Boolean(selectedFeature.multiple)}
+                              limitMB={currentFileLimitMB()}
                               disabled={submitting}
                               busy={submitting}
                               compact={uploads.length > 0}
@@ -7919,6 +7941,9 @@ function App() {
                           </div>
                         ) : null}
 
+                        {/* Araç ayarları dosya yüklendikten sonra görünür (dosya istemeyen araçlar hariç). */}
+                        {!toolNeedsUpload || uploads.length > 0 ? (
+                          <>
                         {selectedFeature.id === "split" ? (
                           <>
                             {!["every", "size", "outline"].includes(splitMode) ? (
@@ -9165,6 +9190,9 @@ function App() {
                           </>
                         ) : null}
 
+                          </>
+                        ) : null}
+
                         {toolNeedsUpload ? (
                           <div className="selected-files">
                             <div className="selected-files__header">
@@ -9600,6 +9628,11 @@ function App() {
                             </p>
                           </div>
                         ) : null}
+
+                        <TotalSizeWarning
+                          message={totalSizeError}
+                          className="field--full"
+                        />
 
                         <button
                           ref={primaryActionRef}

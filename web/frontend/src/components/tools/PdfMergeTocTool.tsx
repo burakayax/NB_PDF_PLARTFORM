@@ -18,10 +18,12 @@ import { ToolResultPanel } from "../common/ToolResultPanel";
 import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
 import { useToolPageContext } from "../common/toolPageContext";
 import { MemberGateModal } from "../common/MemberGateModal";
+import { TotalSizeWarning } from "../common/TotalSizeWarning";
+import { sizeLimitMessage, totalSizeLimitMessage, useFileLimitMB } from "../../lib/uploadLimits";
 import { PdfThumbError, renderPdfPage } from "../../lib/pdfThumbs";
 import {
   type TocSub, readOutline, MAX_SUBS, MAX_GROUPS,
-  TOC_DEFAULT_OUTPUT, TOC_MAX_FILES, TOC_MAX_FILE_BYTES, TocFileError, defaultTitle, mergeWithToc,
+  TOC_DEFAULT_OUTPUT, TOC_MAX_FILES, TocFileError, defaultTitle, mergeWithToc,
 } from "../../lib/pdfToc";
 import { type TocGroup, MAX_GROUP_NAME, normalizeTr, orderByGroups, suggestGroup, ungroupedItems } from "../../lib/tocGroups";
 
@@ -53,7 +55,6 @@ const T = {
     az: "A-Z sırala", pages: "sayfa", up: "Yukarı taşı", down: "Aşağı taşı", remove: "Kaldır", titleLabel: "Bölüm başlığı",
     encrypted: "Bu dosya şifreli. Lütfen şifresini kaldırıp tekrar yükleyin.",
     broken: "Bu dosya okunamadı (bozuk olabilir). Birleştirmeye dahil edilmeyecek.",
-    tooBig: "Bu dosya 50 MB'dan büyük, eklenmedi.",
     tooMany: "En fazla 20 dosya ekleyebilirsin; fazlası eklenmedi.",
     subsTitle: "PDF'in içindeki başlıklar", subsAdd: "Başlık ekle", subsTitleLabel: "Başlık", subsPage: "Sayfa", subsImport: "Dosyanın kendi yer imlerini al", subsNone: "Henüz başlık yok.", subsHint: "Bu başlıklar içindekilerde bölümün altında görünür; tıklanınca o sayfaya gider.",
     needTwo: "Birleştirmek için en az 2 geçerli PDF gerekli.",
@@ -85,7 +86,6 @@ const T = {
     az: "Sort A-Z", pages: "pages", up: "Move up", down: "Move down", remove: "Remove", titleLabel: "Section title",
     encrypted: "This file is password-protected. Remove the password and upload it again.",
     broken: "This file could not be read (it may be corrupt). It will not be merged.",
-    tooBig: "This file is larger than 50 MB and was not added.",
     tooMany: "You can add at most 20 files; the rest were not added.",
     subsTitle: "Headings inside the PDF", subsAdd: "Add heading", subsTitleLabel: "Heading", subsPage: "Page", subsImport: "Use the file's own bookmarks", subsNone: "No headings yet.", subsHint: "These headings appear under the section in the contents; a click jumps to that page.",
     needTwo: "At least 2 valid PDFs are needed to merge.",
@@ -120,7 +120,8 @@ type Item = {
   pageCount: number;
   thumb: string | null;
   title: string;
-  error: "encrypted" | "broken" | null;
+  error: "encrypted" | "broken" | "toobig" | null;
+  size: number;
   subs: TocSub[];
   outline: TocSub[];
   open: boolean;
@@ -153,6 +154,7 @@ export function PdfMergeTocTool({
   const dil = language === "tr" ? "tr" : "en";
   const t = T[dil];
   const { describesTool } = useToolPageContext();
+  const limitMB = useFileLimitMB();
   const [items, setItems] = useState<Item[]>([]);
   const [groups, setGroups] = useState<TocGroup[]>([]);
   const [secili, setSecili] = useState<number[]>([]);
@@ -195,13 +197,14 @@ export function PdfMergeTocTool({
         yeniNotlar.push(t.tooMany);
         break;
       }
-      if (f.size > TOC_MAX_FILE_BYTES) {
-        yeniNotlar.push(`${f.name}: ${t.tooBig}`);
+      kalan--;
+      // Sınırı tek başına aşan dosya okunmaz; listede boyutuyla görünür ve toplam uyarısı düğmeyi kapatır.
+      if (limitMB < 999999 && f.size > limitMB * 1024 * 1024) {
+        eklenecek.push({ id: ++sayac, name: f.name, bytes: new Uint8Array(0), size: f.size, pageCount: 0, thumb: null, title: defaultTitle(f.name), error: "toobig", subs: [], outline: [], open: false, gid: null, sid: null });
         continue;
       }
-      kalan--;
       const bytes = new Uint8Array(await f.arrayBuffer());
-      const item: Item = { id: ++sayac, name: f.name, bytes, pageCount: 0, thumb: null, title: defaultTitle(f.name), error: null, subs: [], outline: [], open: false, gid: null, sid: null };
+      const item: Item = { id: ++sayac, name: f.name, bytes, size: f.size, pageCount: 0, thumb: null, title: defaultTitle(f.name), error: null, subs: [], outline: [], open: false, gid: null, sid: null };
       try {
         const th = await renderPdfPage(bytes, 0, 140);
         item.pageCount = th.pageCount;
@@ -319,6 +322,12 @@ export function PdfMergeTocTool({
   };
 
   const gecerli = items.filter((i) => !i.error);
+  // Plan sınırı dosyaların toplamı içindir; boyutu aşan dosya da toplama girer.
+  const totalSizeError = totalSizeLimitMessage(
+    items.filter((i) => !i.error || i.error === "toobig").map((i) => ({ name: i.name, size: i.size })),
+    limitMB,
+    language,
+  );
   const toplamSayfa = gecerli.reduce((n, i) => n + i.pageCount, 0);
   const gruplanmamis = ungroupedItems(gecerli, groups);
 
@@ -328,7 +337,7 @@ export function PdfMergeTocTool({
   }, [uyar, gruplanmamis.length]);
 
   const birlestir = async () => {
-    if (gecerli.length < 2) return;
+    if (gecerli.length < 2 || totalSizeError) return;
     if (KAYIT_GEREKLI && !isSignedIn) {
       setKapi(true);
       return;
@@ -402,6 +411,7 @@ export function PdfMergeTocTool({
         <div className="tool-form">
           <WorkspaceUploadField
             toolId="pdf-birlestir-icindekiler"
+            limitMB={limitMB}
             language={language}
             accept="application/pdf,.pdf"
             multiple
@@ -474,7 +484,7 @@ export function PdfMergeTocTool({
           {it.error && (
             <p className="mt-0.5 flex items-start gap-1 text-[12px] text-rose-300" role="alert">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              {it.error === "encrypted" ? t.encrypted : t.broken}
+              {it.error === "toobig" ? sizeLimitMessage(it.size, limitMB, language) : it.error === "encrypted" ? t.encrypted : t.broken}
             </p>
           )}
           {kirmizi && (
@@ -752,14 +762,16 @@ export function PdfMergeTocTool({
         </div>
       </div>
 
-      {gecerli.length < 2 && <p className="mt-3 text-[13px] text-amber-300" role="status">{t.needTwo}</p>}
+      {gecerli.length < 2 && !totalSizeError && <p className="mt-3 text-[13px] text-amber-300" role="status">{t.needTwo}</p>}
       {uyar && gruplanmamis.length > 0 && <p className="mt-3 text-[13px] font-semibold text-rose-300" role="alert">{gruplanmamis.length} {t.ungroupedWarn} — {t.ungroupedMsg}</p>}
       {hata && <p className="mt-3 text-[13px] text-rose-300" role="alert">{hata}</p>}
+
+      <TotalSizeWarning message={totalSizeError} className="mt-3" />
 
       <button
         type="button"
         onClick={() => void birlestir()}
-        disabled={gecerli.length < 2 || calisiyor}
+        disabled={gecerli.length < 2 || calisiyor || totalSizeError !== null}
         className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-4 text-[16px] font-bold text-white shadow-[0_18px_44px_-12px_rgba(79,70,229,0.7)] ring-1 ring-white/10 transition hover:from-blue-500 hover:to-indigo-500 disabled:pointer-events-none disabled:opacity-70 disabled:saturate-50"
       >
         {calisiyor ? <><Loader2 className="h-5 w-5 animate-spin" />{t.working}</> : <>{t.build} →</>}

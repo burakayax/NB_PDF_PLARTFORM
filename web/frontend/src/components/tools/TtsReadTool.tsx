@@ -1,3 +1,4 @@
+import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useEffect, useRef, useState } from "react";
 import { Download, Loader2, Pause, Play, Square } from "lucide-react";
 import type { Language } from "../../i18n/landing";
@@ -48,9 +49,11 @@ export function TtsReadTool({ language }: { language: Language }) {
     [],
   );
 
+  const sizeLimit = useToolSizeLimit(language, { paidCapMB: null });
   const onPdf = async (files: File[]) => {
     const f = files.find((x) => /\.pdf$/i.test(x.name));
     if (!f) return setMsg(tr ? "Lütfen bir PDF seçin." : "Please choose a PDF.");
+    if (sizeLimit.reject([f])) return;
     setMsg(null);
     setPhase("idle");
     try {
@@ -186,6 +189,8 @@ export function TtsReadTool({ language }: { language: Language }) {
         <>
           <WorkspaceUploadField
             toolId="pdf-sesli-oku"
+            limitMB={sizeLimit.limitMB}
+            warning={sizeLimit.message}
             language={language}
             accept=".pdf,application/pdf"
             disabled={running || phase === "loading"}

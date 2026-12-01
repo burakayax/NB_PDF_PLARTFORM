@@ -1,3 +1,13 @@
+import {
+  TEXT_CONVERT_MAX_MB,
+  TXT_PHONE_NOTE_BYTES,
+  TXT_TO_PDF_APPROX_PAGES,
+  TXT_TO_PDF_MAX_MB,
+  pageLimitLabel,
+  useToolSizeLimit,
+} from "../../lib/toolSizeLimit";
+import { isPhone } from "../../lib/touchCopy";
+import { TotalSizeWarning } from "../common/TotalSizeWarning";
 import { useState } from "react";
 import { FileText, Loader2, Trash2 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
@@ -7,7 +17,7 @@ import { ToolResultPanel } from "../common/ToolResultPanel";
 import { ValueMomentNudge } from "./ValueMomentNudge";
 import { DocReadError, decodeText, epubToBlocks, mdToBlocks, odtToBlocks, rtfToBlocks, txtToBlocks, type Block } from "../../lib/docText";
 import { blocksToEpub, blocksToMarkdown, pdfToBlocks } from "../../lib/docExport";
-import { blocksToPdf } from "../../lib/blocksPdf";
+import { blocksToPdfInBackground } from "../../lib/blocksPdfWorker";
 import { ScannedPdfError } from "../../lib/pdfToUdf";
 
 /**
@@ -20,43 +30,42 @@ export const DOC_MODES: DocMode[] = ["txt-to-pdf", "markdown-to-pdf", "rtf-to-pd
 
 type Result = { blob: Blob; filename: string; note: string };
 
-const MAX_BYTES = 60 * 1024 * 1024;
 
 const CFG: Record<DocMode, { accept: string; ext: RegExp; tr: { label: string; note: string; run: string }; en: { label: string; note: string; run: string } }> = {
   "txt-to-pdf": {
     accept: ".txt,.text,.log,text/plain", ext: /\.(txt|text|log)$/i,
-    tr: { label: "Metin (.txt) dosyasını buraya sürükle", note: "Türkçe karakterler korunur (UTF-8 ve eski ANSI) · 60 MB · cihazda dönüşür", run: "PDF'ye çevir" },
-    en: { label: "Drag your text (.txt) file here", note: "Turkish and other characters preserved (UTF-8 and legacy ANSI) · 60 MB · converted on device", run: "Convert to PDF" },
+    tr: { label: "Metin (.txt) dosyasını buraya sürükle", note: "Türkçe karakterler korunur (UTF-8 ve eski ANSI) · cihazda dönüşür", run: "PDF'ye çevir" },
+    en: { label: "Drag your text (.txt) file here", note: "Turkish and other characters preserved (UTF-8 and legacy ANSI) · converted on device", run: "Convert to PDF" },
   },
   "markdown-to-pdf": {
     accept: ".md,.markdown,.txt", ext: /\.(md|markdown|txt)$/i,
-    tr: { label: "Markdown (.md) dosyasını buraya sürükle", note: "Başlık, liste, alıntı, kod ve tablo satırları · 60 MB · cihazda dönüşür", run: "PDF'ye çevir" },
-    en: { label: "Drag your Markdown (.md) file here", note: "Headings, lists, quotes, code and table rows · 60 MB · converted on device", run: "Convert to PDF" },
+    tr: { label: "Markdown (.md) dosyasını buraya sürükle", note: "Başlık, liste, alıntı, kod ve tablo satırları · cihazda dönüşür", run: "PDF'ye çevir" },
+    en: { label: "Drag your Markdown (.md) file here", note: "Headings, lists, quotes, code and table rows · converted on device", run: "Convert to PDF" },
   },
   "rtf-to-pdf": {
     accept: ".rtf,application/rtf,text/rtf", ext: /\.rtf$/i,
-    tr: { label: "RTF dosyasını buraya sürükle", note: "Zengin Metin Biçimi (.rtf) · 60 MB · cihazda dönüşür", run: "PDF'ye çevir" },
-    en: { label: "Drag your RTF file here", note: "Rich Text Format (.rtf) · 60 MB · converted on device", run: "Convert to PDF" },
+    tr: { label: "RTF dosyasını buraya sürükle", note: "Zengin Metin Biçimi (.rtf) · cihazda dönüşür", run: "PDF'ye çevir" },
+    en: { label: "Drag your RTF file here", note: "Rich Text Format (.rtf) · converted on device", run: "Convert to PDF" },
   },
   "odt-to-pdf": {
     accept: ".odt,application/vnd.oasis.opendocument.text", ext: /\.odt$/i,
-    tr: { label: "ODT dosyasını buraya sürükle", note: "LibreOffice / OpenOffice belgesi (.odt) · 60 MB · cihazda dönüşür", run: "PDF'ye çevir" },
-    en: { label: "Drag your ODT file here", note: "LibreOffice / OpenOffice document (.odt) · 60 MB · converted on device", run: "Convert to PDF" },
+    tr: { label: "ODT dosyasını buraya sürükle", note: "LibreOffice / OpenOffice belgesi (.odt) · cihazda dönüşür", run: "PDF'ye çevir" },
+    en: { label: "Drag your ODT file here", note: "LibreOffice / OpenOffice document (.odt) · converted on device", run: "Convert to PDF" },
   },
   "epub-to-pdf": {
     accept: ".epub,application/epub+zip", ext: /\.epub$/i,
-    tr: { label: "EPUB e-kitabını buraya sürükle", note: "DRM'siz e-kitap (.epub) · 60 MB · cihazda dönüşür", run: "PDF'ye çevir" },
-    en: { label: "Drag your EPUB e-book here", note: "DRM-free e-book (.epub) · 60 MB · converted on device", run: "Convert to PDF" },
+    tr: { label: "EPUB e-kitabını buraya sürükle", note: "DRM'siz e-kitap (.epub) · cihazda dönüşür", run: "PDF'ye çevir" },
+    en: { label: "Drag your EPUB e-book here", note: "DRM-free e-book (.epub) · converted on device", run: "Convert to PDF" },
   },
   "pdf-to-epub": {
     accept: ".pdf,application/pdf", ext: /\.pdf$/i,
-    tr: { label: "PDF dosyasını buraya sürükle", note: "Metin içeren PDF · 60 MB · cihazda dönüşür", run: "EPUB'a çevir" },
-    en: { label: "Drag your PDF here", note: "PDF with selectable text · 60 MB · converted on device", run: "Convert to EPUB" },
+    tr: { label: "PDF dosyasını buraya sürükle", note: "Metin içeren PDF · cihazda dönüşür", run: "EPUB'a çevir" },
+    en: { label: "Drag your PDF here", note: "PDF with selectable text · converted on device", run: "Convert to EPUB" },
   },
   "pdf-to-markdown": {
     accept: ".pdf,application/pdf", ext: /\.pdf$/i,
-    tr: { label: "PDF dosyasını buraya sürükle", note: "Metin içeren PDF · 60 MB · cihazda dönüşür", run: "Markdown'a çevir" },
-    en: { label: "Drag your PDF here", note: "PDF with selectable text · 60 MB · converted on device", run: "Convert to Markdown" },
+    tr: { label: "PDF dosyasını buraya sürükle", note: "Metin içeren PDF · cihazda dönüşür", run: "Markdown'a çevir" },
+    en: { label: "Drag your PDF here", note: "PDF with selectable text · converted on device", run: "Convert to Markdown" },
   },
 };
 
@@ -91,6 +100,16 @@ export function DocConvertTool({ language, mode }: { language: Language; mode: D
     setError(null);
   };
 
+  const isTxt = mode === "txt-to-pdf";
+  const sizeLimit = useToolSizeLimit(
+    language,
+    mode.startsWith("pdf-to-")
+      ? { paidCapMB: 80 }
+      : isTxt
+        ? { fixedMB: TXT_TO_PDF_MAX_MB, approxPages: TXT_TO_PDF_APPROX_PAGES }
+        : { fixedMB: TEXT_CONVERT_MAX_MB },
+  );
+  const slowOnPhone = isTxt && file !== null && file.size > TXT_PHONE_NOTE_BYTES && isPhone();
   const add = (incoming: File[]) => {
     setError(null);
     const ok = incoming.find((f) => cfg.ext.test(f.name));
@@ -98,16 +117,13 @@ export function DocConvertTool({ language, mode }: { language: Language; mode: D
       setError(tr ? "Bu araç için uygun bir dosya seçin." : "Please choose a file this tool supports.");
       return;
     }
+    if (sizeLimit.reject([ok])) return;
     setFile(ok);
   };
 
   const run = async () => {
     setError(null);
     if (!file) return;
-    if (file.size > MAX_BYTES) {
-      setError(tr ? "Dosya 60 MB'ı aşıyor." : "File exceeds 60 MB.");
-      return;
-    }
     setBusy(true);
     try {
       const name = baseName(file.name);
@@ -139,7 +155,7 @@ export function DocConvertTool({ language, mode }: { language: Language; mode: D
           note: tr ? "Metin e-kitaba aktarıldı (başlıklara göre bölümlendi, içindekiler eklendi). Görseller ve sayfa düzeni aktarılmaz." : "Text was carried into the e-book (split by headings, with a table of contents). Images and page layout are not included.",
         });
       } else {
-        const pdf = await blocksToPdf(blocks, { title });
+        const pdf = await blocksToPdfInBackground(blocks, { title });
         setResult({
           blob: new Blob([pdf as BlobPart], { type: "application/pdf" }),
           filename: `${name}.pdf`,
@@ -170,6 +186,9 @@ export function DocConvertTool({ language, mode }: { language: Language; mode: D
       <div className="tool-form">
         <WorkspaceUploadField
           toolId={mode}
+          limitMB={sizeLimit.limitMB}
+          limitLabel={isTxt ? (free) => pageLimitLabel(TXT_TO_PDF_APPROX_PAGES, free, language) : undefined}
+          warning={sizeLimit.message}
           language={language}
           accept={cfg.accept}
           multiple={false}
@@ -201,6 +220,17 @@ export function DocConvertTool({ language, mode }: { language: Language; mode: D
             </li>
           </ul>
         )}
+
+        <TotalSizeWarning
+          className="field--full"
+          message={
+            slowOnPhone
+              ? tr
+                ? "Büyük dosyaları dönüştürmek telefonda uzun sürebilir. Bilgisayarda çok daha hızlıdır."
+                : "Converting large files can take a while on a phone. It is much faster on a computer."
+              : null
+          }
+        />
 
         {error && (
           <p className="field--full rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300" role="alert">

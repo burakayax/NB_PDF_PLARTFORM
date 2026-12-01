@@ -73,6 +73,30 @@ def _load_document(src: PdfSource, password: Optional[str]) -> "pdfium.PdfDocume
         raise
 
 
+def _fold(c: str) -> str:
+    return c.lower()[:1]
+
+
+def _line_boxes(tp, indices, h: float) -> List[Tuple[float, float, float, float]]:
+    """Karakter kutularını satır başına tek kutuda birleştirir (görünen koordinat, üst-sol başlangıç)."""
+    out: List[Tuple[float, float, float, float]] = []
+    line: Optional[List[float]] = None
+    for ci in indices:
+        l, b, r, t = tp.get_charbox(ci)
+        if r <= l or t <= b:
+            continue
+        if line is not None and abs(((b + t) / 2) - (line[1] + line[3]) / 2) > max(line[3] - line[1], t - b) * 0.8:
+            out.append((line[0], h - line[3], line[2], h - line[1]))
+            line = None
+        if line is None:
+            line = [l, b, r, t]
+        else:
+            line = [min(line[0], l), min(line[1], b), max(line[2], r), max(line[3], t)]
+    if line is not None:
+        out.append((line[0], h - line[3], line[2], h - line[1]))
+    return out
+
+
 class PdfiumReader:
     """Bir PDF'i açık tutar; sayfa görüntüsü, metin, boyut ve görsel sayısı verir.
 
@@ -208,24 +232,42 @@ class PdfiumReader:
                             if hit is None:
                                 break
                             start, count = hit
-                            line: Optional[List[float]] = None
-                            last_y = None
-                            for ci in range(start, start + count):
-                                l, b, r, t = tp.get_charbox(ci)
-                                if r <= l or t <= b:
-                                    continue
-                                if line is not None and abs(((b + t) / 2) - (line[1] + line[3]) / 2) > max(line[3] - line[1], t - b) * 0.8:
-                                    out.append((line[0], h - line[3], line[2], h - line[1]))
-                                    line = None
-                                if line is None:
-                                    line = [l, b, r, t]
-                                else:
-                                    line = [min(line[0], l), min(line[1], b), max(line[2], r), max(line[3], t)]
-                                last_y = (b + t) / 2
-                            if line is not None:
-                                out.append((line[0], h - line[3], line[2], h - line[1]))
+                            out.extend(_line_boxes(tp, range(start, start + count), h))
                     finally:
                         searcher.close()
+                finally:
+                    tp.close()
+            finally:
+                page.close()
+        return out
+
+    def search_rects_loose(self, index: int, term: str) -> List[Tuple[float, float, float, float]]:
+        """Boşluk ve satır farkını yok sayan arama (büyük/küçük harf duyarsız). İki satıra bölünen ya da
+        harfleri ayrık yazılmış değerler için; kutular `search_rects` ile aynı biçimdedir."""
+        needle = "".join(_fold(c) for c in term if not c.isspace())
+        out: List[Tuple[float, float, float, float]] = []
+        if not needle:
+            return out
+        with _LOCK:
+            page = self._page(index)
+            try:
+                _w, h = page.get_size()
+                tp = page.get_textpage()
+                try:
+                    chars: List[str] = []
+                    where: List[int] = []
+                    for i in range(tp.count_chars()):
+                        c = chr(pdfium_c.FPDFText_GetUnicode(tp, i))
+                        # Satır sonu tiresi ve görünmez ayraçlar eşleşmeyi bozmasın.
+                        if c.isspace() or c in "\x00\x02\u00ad\ufffe":
+                            continue
+                        chars.append(_fold(c))
+                        where.append(i)
+                    hay = "".join(chars)
+                    pos = hay.find(needle)
+                    while pos >= 0:
+                        out.extend(_line_boxes(tp, where[pos : pos + len(needle)], h))
+                        pos = hay.find(needle, pos + len(needle))
                 finally:
                     tp.close()
             finally:
@@ -242,6 +284,22 @@ class PdfiumReader:
                 for _o in page.get_objects(filter=(pdfium_c.FPDF_PAGEOBJ_IMAGE,)):
                     n += 1
                 return n
+            finally:
+                page.close()
+
+    def image_share(self, index: int) -> float:
+        """Sayfa alanının görüntülerle kaplı oranı (0-1; üst üste binenler ayrı sayılır)."""
+        with _LOCK:
+            page = self._page(index)
+            try:
+                w, h = page.get_size()
+                if w <= 0 or h <= 0:
+                    return 0.0
+                area = 0.0
+                for o in page.get_objects(filter=(pdfium_c.FPDF_PAGEOBJ_IMAGE,)):
+                    l, b, r, t = o.get_bounds()
+                    area += abs((r - l) * (t - b))
+                return min(1.0, area / (w * h))
             finally:
                 page.close()
 

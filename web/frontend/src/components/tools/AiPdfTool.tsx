@@ -398,6 +398,11 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
     setError(null);
     setGate(null);
     if (!pdfFile) return;
+    // Hak bittiyse çevirinin sunucuda çalışan analiz adımı da başlamaz.
+    if (quota && !quota.unlimited && (quota.remaining ?? 0) <= 0) {
+      setError(tr ? "Yapay zekâ hakkınız bitti. Ek kredi alabilir ya da planınızı yükseltebilirsiniz." : "You have no AI allowance left. Buy extra credits or upgrade your plan.");
+      return;
+    }
     try {
       setBusy(true);
       setTranslatedBlob(null);

@@ -10,6 +10,8 @@ import { writeUdf } from "../../lib/udfWrite";
 import { ConvertError, docxToUdf, imagesToUdf, udfToDocx } from "../../lib/udfConvert";
 import { ScannedPdfError, pdfToUdf } from "../../lib/pdfToUdf";
 import { isTiffFile, tiffToPngPages } from "../../lib/tiffPages";
+import { totalSizeLimitMessage } from "../../lib/uploadLimits";
+import { TotalSizeWarning } from "../common/TotalSizeWarning";
 
 /**
  * UYAP / UDF araç ailesi — hepsi CİHAZDA çalışır, dosya sunucuya gitmez.
@@ -22,7 +24,8 @@ export type UdfMode = "pdf-to-udf" | "word-to-udf" | "udf-to-word" | "udf-viewer
 
 type Result = { blob: Blob; filename: string; note: string };
 
-const MAX_BYTES = 40 * 1024 * 1024;
+/** Aracın kendi sınırı (tüm dosyaların toplamı); en küçük plan sınırından da düşüktür. */
+const MAX_TOTAL_MB = 40;
 const IMAGE_EXT = /\.(png|jpe?g|webp|gif|bmp|tiff?)$/i;
 
 export const UDF_DISCLAIMER_TR =
@@ -33,18 +36,18 @@ export const UDF_DISCLAIMER_EN =
 const CFG: Record<UdfMode, { accept: string; multiple: boolean; ext: RegExp; tr: { label: string; note: string; run: string; busy: string }; en: { label: string; note: string; run: string; busy: string } }> = {
   "pdf-to-udf": {
     accept: ".pdf,application/pdf", multiple: false, ext: /\.pdf$/i,
-    tr: { label: "PDF dosyasını buraya sürükle", note: "Metin içeren PDF · 40 MB · cihazda dönüşür", run: "UDF'ye çevir", busy: "Çevriliyor…" },
-    en: { label: "Drag your PDF here", note: "PDF with selectable text · 40 MB · converted on device", run: "Convert to UDF", busy: "Converting…" },
+    tr: { label: "PDF dosyasını buraya sürükle", note: "Metin içeren PDF · cihazda dönüşür", run: "UDF'ye çevir", busy: "Çevriliyor…" },
+    en: { label: "Drag your PDF here", note: "PDF with selectable text · converted on device", run: "Convert to UDF", busy: "Converting…" },
   },
   "word-to-udf": {
     accept: ".docx", multiple: false, ext: /\.docx$/i,
-    tr: { label: "Word (.docx) dosyasını buraya sürükle", note: "Word belgesi (.docx) · 40 MB · cihazda dönüşür", run: "UDF'ye çevir", busy: "Çevriliyor…" },
-    en: { label: "Drag your Word (.docx) file here", note: "Word document (.docx) · 40 MB · converted on device", run: "Convert to UDF", busy: "Converting…" },
+    tr: { label: "Word (.docx) dosyasını buraya sürükle", note: "Word belgesi (.docx) · cihazda dönüşür", run: "UDF'ye çevir", busy: "Çevriliyor…" },
+    en: { label: "Drag your Word (.docx) file here", note: "Word document (.docx) · converted on device", run: "Convert to UDF", busy: "Converting…" },
   },
   "udf-to-word": {
     accept: ".udf", multiple: false, ext: /\.udf$/i,
-    tr: { label: "UDF dosyasını buraya sürükle", note: "UYAP'tan indirdiğiniz .udf · 40 MB · cihazda dönüşür", run: "Word'e çevir", busy: "Çevriliyor…" },
-    en: { label: "Drag your UDF file here", note: ".udf from UYAP · 40 MB · converted on device", run: "Convert to Word", busy: "Converting…" },
+    tr: { label: "UDF dosyasını buraya sürükle", note: "UYAP'tan indirdiğiniz .udf · cihazda dönüşür", run: "Word'e çevir", busy: "Çevriliyor…" },
+    en: { label: "Drag your UDF file here", note: ".udf from UYAP · converted on device", run: "Convert to Word", busy: "Converting…" },
   },
   "udf-viewer": {
     accept: ".udf", multiple: false, ext: /\.udf$/i,
@@ -53,8 +56,8 @@ const CFG: Record<UdfMode, { accept: string; multiple: boolean; ext: RegExp; tr:
   },
   "image-to-udf": {
     accept: ".png,.jpg,.jpeg,.webp,.gif,.bmp,.tif,.tiff", multiple: true, ext: IMAGE_EXT,
-    tr: { label: "Görselleri buraya sürükle", note: "JPG, PNG, TIFF (çok sayfalı dahil) · her görsel ayrı sayfa · 40 MB", run: "UDF'ye çevir", busy: "Çevriliyor…" },
-    en: { label: "Drag your images here", note: "JPG, PNG, TIFF (multi-page too) · one page per image · 40 MB", run: "Convert to UDF", busy: "Converting…" },
+    tr: { label: "Görselleri buraya sürükle", note: "JPG, PNG, TIFF (çok sayfalı dahil) · her görsel ayrı sayfa", run: "UDF'ye çevir", busy: "Çevriliyor…" },
+    en: { label: "Drag your images here", note: "JPG, PNG, TIFF (multi-page too) · one page per image", run: "Convert to UDF", busy: "Converting…" },
   },
 };
 
@@ -126,13 +129,11 @@ export function UdfConvertTool({ language, mode }: { language: Language; mode: U
     setFiles((prev) => (cfg.multiple ? [...prev, ...ok].slice(0, 30) : [ok[0]!]));
   };
 
+  const totalSizeError = totalSizeLimitMessage(files, MAX_TOTAL_MB, language, { toolCap: true });
+
   const run = async () => {
     setError(null);
-    if (files.length === 0) return;
-    if (files.reduce((s, f) => s + f.size, 0) > MAX_BYTES) {
-      setError(tr ? "Toplam boyut 40 MB'ı aşıyor." : "Total size exceeds 40 MB.");
-      return;
-    }
+    if (files.length === 0 || totalSizeError) return;
     setBusy(true);
     const first = files[0]!;
     try {
@@ -236,6 +237,7 @@ export function UdfConvertTool({ language, mode }: { language: Language; mode: U
       <div className="tool-form">
         <WorkspaceUploadField
           toolId={mode}
+          limitMB={MAX_TOTAL_MB}
           language={language}
           accept={cfg.accept}
           multiple={cfg.multiple}
@@ -276,7 +278,9 @@ export function UdfConvertTool({ language, mode }: { language: Language; mode: U
           </p>
         )}
 
-        <button type="button" className="primary-action" onClick={() => void run()} disabled={busy || files.length === 0}>
+        <TotalSizeWarning message={totalSizeError} className="field--full" />
+
+        <button type="button" className="primary-action" onClick={() => void run()} disabled={busy || files.length === 0 || totalSizeError !== null}>
           {busy ? (
             <span className="inline-flex items-center gap-2">
               <Loader2 className="h-4 w-4 animate-spin" />

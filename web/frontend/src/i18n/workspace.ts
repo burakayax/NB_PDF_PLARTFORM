@@ -206,7 +206,7 @@ export function ws(lang: Language) {
     splitModeLabel: tr ? "Ayırma modu" : "Split mode",
     splitModeSingle: tr ? "Tek PDF'de birleştir" : "Single merged PDF",
     splitModeSeparate: tr ? "Ayrı ayrı kaydet (ZIP)" : "Separate files (ZIP)",
-    splitPickerOpen: tr ? "Görsel seçici" : "Visual picker",
+    splitPickerOpen: tr ? "Düzenle" : "Edit",
     splitPickerWaitHint: tr
       ? "PDF yükleyip sayfa bilgisinin gelmesini bekleyin."
       : "Upload a PDF and wait for page metadata to load.",

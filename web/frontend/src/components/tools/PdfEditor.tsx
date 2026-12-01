@@ -1,3 +1,4 @@
+import { EDITOR_SERVER_MAX_MB, useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useId, Fragment, useEffect, useRef, useState, useCallback, useMemo, type ReactNode } from "react";
 import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 import { createPortal } from "react-dom";
@@ -657,12 +658,14 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
     setEditorOpen(true);
   }
 
+  const sizeLimit = useToolSizeLimit(language, { fixedMB: EDITOR_SERVER_MAX_MB });
   async function pickFile(f: File | undefined) {
     setError(null);
     setResult(null);
     setQuotaPopup(null);
     if (!f) return;
     if (f.type !== "application/pdf") { setError(tr ? "Lütfen bir PDF seçin." : "Please choose a PDF."); return; }
+    if (sizeLimit.reject([f])) return;
     // Hakkı kalmayanın dosyası sunucuya HİÇ gönderilmez, düzenleme ekranı açılmaz.
     setLoadingMsg(tr ? "Hak durumu kontrol ediliyor…" : "Checking your allowance…");
     if (await blockedByQuota()) { setLoadingMsg(null); return; }
@@ -1911,6 +1914,8 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
           <div className="field field--full">
             <WorkspaceUploadField
               toolId="pdf-duzenle"
+              limitMB={sizeLimit.limitMB}
+              warning={sizeLimit.message}
               language={language}
               accept="application/pdf,.pdf"
               label={tr ? "PDF'i buraya sürükle" : "Drag your PDF here"}
