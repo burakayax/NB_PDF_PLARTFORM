@@ -60,6 +60,11 @@ Ek olarak ücretsiz dönemde kısıtlanan şeyler:
 
 ---
 
+**Güncel durum (2026-12-01):** nb-pdf-api `standard` (2 GB), nb-auth-api `starter`. Tek sunucu düzeninde
+PDF sunucusunu küçültmeyin (aşağıda "Office dönüşümü için ayrı sunucu").
+
+---
+
 ## 🔧 Adım 1 — Planı yükseltmek (2 yol var)
 
 ### Yol A — render.yaml üzerinden (önerilen, kalıcı)
@@ -171,7 +176,7 @@ için Dockerfile'ın onları da kurmasını sağla:
 ## 🧾 Özet — "Ücretsiz → Canlı" geçişinde yapılacaklar
 
 1. `render.yaml`: `plan: free` → `starter`/`standard` (Auth + PDF API).
-2. PDF API `standard` ise: `WEB_CONCURRENCY=2`, `PDF_SANDBOX_MEM_MB=1024`.
+2. PDF API `standard` ise: `WEB_CONCURRENCY` **1 kalır** (bellek kapısı işlem başınadır).
 3. Yapay zeka OCR lazımsa: Dockerfile'a `requirements-ocr.txt` ekle (yalnız `standard`+).
 4. Veritabanını kalıcı/ücretli plana taşı, `DATABASE_URL`'i güncelle.
 5. `git push` → Render otomatik deploy → kontrol listesini uygula.
