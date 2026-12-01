@@ -1,6 +1,7 @@
 // Web uygulamasının kök bileşeni: karşılama, kimlik, yasal sayfalar ve PDF araçları görünümlerini tek state ile yönetir.
 // Oturum, abonelik ve dosya yükleme durumunun modüller arasında paylaşılması için tek React ağacında toplanır.
 // Bu bileşen parçalanırsa üst düzey hook ve görünüm geçişleri yeniden kablolanmak zorunda kalır.
+import { ScannedWordNote } from "./components/tools/ScannedWordNote";
 import { applyTheme, isLightReady, setLightReady, useThemePreference } from "./lib/theme";
 import { ACCOUNT_PANEL_PATHS, accountPanelFromPath } from "./lib/accountPaths";
 import {
@@ -3779,11 +3780,13 @@ function App() {
   // PDF'ten Word'e: yüklenen dosya taranmış (görüntü) ise önceden bilgi verilir.
   // Kontrol cihazda yapılır; dosya bu iş için sunucuya gönderilmez.
   const [scannedWordWarn, setScannedWordWarn] = useState(false);
+  const [scannedWordPages, setScannedWordPages] = useState(0);
   const wordWarnFile =
     selectedFeatureId === "pdf-to-word" ? uploads[0]?.file ?? null : null;
   const wordWarnEncrypted = uploads[0]?.encrypted ?? false;
   useEffect(() => {
     setScannedWordWarn(false);
+    setScannedWordPages(0);
     if (!wordWarnFile || wordWarnEncrypted) {
       return;
     }
@@ -3793,6 +3796,7 @@ function App() {
       .then((r) => {
         if (!cancelled && r.likelyScanned) {
           setScannedWordWarn(true);
+          setScannedWordPages(r.pageCount);
         }
       })
       .catch(() => {
@@ -7071,9 +7075,12 @@ function App() {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">
                 {language === "tr"
-                  ? "Taranmış belgelerde metin görüntü olarak durduğundan, yazıları tanıyıp düzenlenebilir hâle getiriyoruz. Orijinal görünümü korumak için elimizden gelenin en iyisini yapacağız; ancak yazı tipi, boşluk ve düzen gibi bazı ayrıntılarda çıktı ile orijinal arasında farklılıklar oluşabilir. Dönüşümden sonra belgeyi gözden geçirmenizi öneririz."
-                  : "In scanned documents the text is stored as an image, so we recognize it and make it editable. We will do our best to preserve the original look; however, some details such as fonts, spacing and layout may differ between the output and the original. We recommend reviewing the document after conversion."}
+                  ? "Taranmış belgelerde metin görüntü olarak durduğundan, yazıları tanıyıp düzenlenebilir hâle getiriyoruz. Yazı tipi, boşluk ve düzen gibi bazı ayrıntılarda çıktı ile orijinal arasında farklılıklar oluşabilir. Dönüşümden sonra belgeyi gözden geçirmenizi öneririz."
+                  : "In scanned documents the text is stored as an image, so we recognize it and make it editable. Some details such as fonts, spacing and layout may differ between the output and the original. We recommend reviewing the document after conversion."}
               </p>
+              <div className="mt-3">
+                <ScannedWordNote language={language} pages={scannedWordPages} />
+              </div>
               <div className="mt-5 flex flex-wrap justify-end gap-2">
                 <button
                   type="button"
@@ -9018,6 +9025,10 @@ function App() {
                               ? "Düz metin içerikli PDF'lerde iyi sonuç alınır. Karmaşık düzen, tablo ve görseller tam olarak korunamayabilir."
                               : "Works well for text-based PDFs. Complex layouts, tables, and images may not be fully preserved."}
                           </div>
+                        ) : null}
+
+                        {selectedFeature.id === "pdf-to-word" && scannedWordWarn ? (
+                          <ScannedWordNote language={language} pages={scannedWordPages} />
                         ) : null}
 
                         {selectedFeature.id === "pdf-to-excel" ? (

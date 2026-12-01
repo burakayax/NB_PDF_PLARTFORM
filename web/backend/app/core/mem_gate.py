@@ -58,6 +58,11 @@ OFFICE_BASE_MB = 650
 OFFICE_PER_TEXT_MB = 48
 OFFICE_PER_MEDIA_MB = 0.5
 _OFFICE_LEGACY_PER_FILE_MB = 8
+# Taranmış belgede "aslına benzeyen" Word (en çok bu kadar sayfa) dosya boyutundan bağımsız olarak sayfa
+# başına bellek ister: ölçülen artış 10 sayfada ≈240, 30 sayfada ≈330 MB. Normal PDF'lere uygulanmaz.
+SCAN_LOOK_MAX_PAGES = 50
+SCAN_LOOK_BASE_MB = 200
+SCAN_LOOK_PER_PAGE_MB = 5.5
 _OFFICE_FREE_TEXT_MB = {"excel": 8, "other": 3}
 _OFFICE_EXTENSIONS = (".docx", ".doc", ".xlsx", ".xlsm", ".xltx", ".xltm", ".xls", ".pptx", ".ppt")
 _OFFICE_TOO_BIG_SLACK_MB = 150
@@ -280,16 +285,33 @@ def office_too_big(path: str) -> bool:
     return budget >= _OFFICE_LIMIT_MIN_BUDGET_MB and office_cost_mb(str(path)) > budget + _OFFICE_TOO_BIG_SLACK_MB
 
 
+def _is_scanned(path: str) -> bool:
+    try:
+        from src.pdf_engine import _is_scanned_pdf  # dönüştürücünün kullandığı aynı ölçüt
+
+        return bool(_is_scanned_pdf(path))
+    except Exception:
+        return False
+
+
+def scan_look_requested() -> bool:
+    """Süren istek taranmış belgeyi aslına benzeyen Word'e çevirebilecek araç mı?"""
+    return "pdf-to-word" in _path.get()
+
+
 def per_file_mb() -> float:
     """Süren isteğin aracına göre dosya boyutu katsayısı."""
     path = _path.get()
     return next((value for part, value in _PER_FILE_BY_PATH.items() if part in path), PER_FILE_MB)
 
 
-def estimate_cost_mb(files: Iterable[str], *, page_heavy: bool, per_file: float = PER_FILE_MB) -> int:
+def estimate_cost_mb(
+    files: Iterable[str], *, page_heavy: bool, per_file: float = PER_FILE_MB, scan_look: bool = False
+) -> int:
     size = 0
     pages = 0
     office = 0  # Office dosyaları sırayla çevrilir: toplam değil, en ağırı sayılır
+    scanned_floor = 0
     for item in files:
         if str(item).lower().endswith(_OFFICE_EXTENSIONS):
             office = max(office, office_cost_mb(str(item)))
@@ -299,9 +321,12 @@ def estimate_cost_mb(files: Iterable[str], *, page_heavy: bool, per_file: float 
         except OSError:
             continue
         if str(item).lower().endswith(".pdf"):
-            pages += _page_count(str(item))
+            count = _page_count(str(item))
+            pages += count
+            if scan_look and 0 < count <= SCAN_LOOK_MAX_PAGES and _is_scanned(str(item)):
+                scanned_floor = max(scanned_floor, int(SCAN_LOOK_BASE_MB + SCAN_LOOK_PER_PAGE_MB * count))
     per_page = PER_PAGE_HEAVY_MB if page_heavy else PER_PAGE_LIGHT_MB
-    return max(office, int(BASE_MB + per_file * size / (1024 * 1024) + per_page * pages))
+    return max(office, scanned_floor, int(BASE_MB + per_file * size / (1024 * 1024) + per_page * pages))
 
 
 def current_uploads() -> tuple[str, ...]:
@@ -318,7 +343,7 @@ def request_cost_mb(*, page_heavy: bool | None = None, files: Iterable[str] | No
         return 0
     if page_heavy is None:
         page_heavy = any(part in path for part in _PAGE_HEAVY_PATHS)
-    return estimate_cost_mb(used, page_heavy=page_heavy, per_file=per_file_mb())
+    return estimate_cost_mb(used, page_heavy=page_heavy, per_file=per_file_mb(), scan_look=scan_look_requested())
 
 
 # ── bekleme ──────────────────────────────────────────────────────────────

@@ -25,13 +25,23 @@ _BUSY_MESSAGE = "Sunucu şu an çok yoğun, işlem başlatılamadı. Lütfen bir
 
 
 def _reserve_memory(
-    job: dict, files: tuple[str, ...], *, page_heavy: bool, rank: int, per_file: float = mem_gate.PER_FILE_MB
+    job: dict,
+    files: tuple[str, ...],
+    *,
+    page_heavy: bool,
+    rank: int,
+    per_file: float = mem_gate.PER_FILE_MB,
+    scan_look: bool = False,
 ) -> tuple[bool, int]:
     """Bellekte yer açılana kadar sessizce bekler (iş "çalışıyor" görünür).
 
     Dönüş: (devam edilsin mi, bırakılacak ağırlık). İlki False → beklerken iptal edildi.
     """
-    cost = mem_gate.estimate_cost_mb(files, page_heavy=page_heavy, per_file=per_file) if files else 0
+    cost = (
+        mem_gate.estimate_cost_mb(files, page_heavy=page_heavy, per_file=per_file, scan_look=scan_look)
+        if files
+        else 0
+    )
 
     def cancelled() -> bool:
         with _lock:
@@ -249,6 +259,7 @@ def create_conversion_job(
     files = mem_gate.current_uploads()
     rank = mem_gate.current_rank()
     per_file = mem_gate.per_file_mb()
+    scan_look = mem_gate.scan_look_requested()
 
     def worker():
         reserved = 0
@@ -272,7 +283,9 @@ def create_conversion_job(
                     job["message"] = running_message
                 return True
 
-            go, reserved = _reserve_memory(job, files, page_heavy=True, rank=rank, per_file=per_file)
+            go, reserved = _reserve_memory(
+                job, files, page_heavy=True, rank=rank, per_file=per_file, scan_look=scan_look
+            )
             if not go:
                 with _lock:
                     job["status"] = "cancelled"
