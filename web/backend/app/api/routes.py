@@ -20,7 +20,7 @@ from typing import Annotated, Any, Optional
 
 from pathlib import Path
 
-from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, Request, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from app.api.pdf_auth import extract_bearer_header_only, extract_pdf_access_token
 from app.core.operations import (
@@ -46,6 +46,7 @@ from app.core.operations import (
     max_bytes_from_decision,
     add_to_upload_total,
 )
+from src.office_locale import locale_from_accept_language  # noqa: E402  (yol, operations içe aktarılınca eklenir)
 from app.core.jobs import (
     cleanup_job,
     create_merge_job,
@@ -677,6 +678,7 @@ async def excel_to_pdf(
     background_tasks: BackgroundTasks,
     token: Annotated[str, Depends(extract_pdf_access_token)],
     file: UploadFile = File(...),
+    accept_language: str | None = Header(default=None),
 ):
     decision = await entitlement_check(token, "excel-to-pdf")
     workdir = create_workdir()
@@ -685,7 +687,10 @@ async def excel_to_pdf(
         sp = str(saved_file)
         output_name = format_derived_filename(file.filename or saved_file.name, "PDF", "pdf")
         output_path = workdir / output_name
-        await run_sandboxed(engine.excel_to_pdf, sp, str(output_path))
+        await run_sandboxed(
+            engine.excel_to_pdf, sp, str(output_path),
+            number_locale=locale_from_accept_language(accept_language),
+        )
         user_id = await saas_current_user_id(token)
 
         def _store():
@@ -1167,6 +1172,7 @@ async def batch_process(
     color: str = Form(default="#666666"),
     pages: str = Form(default=""),
     header_footer_json: str = Form(default=""),
+    accept_language: str | None = Header(default=None),
 ):
     """Birden fazla dosyayı aynı araçla işle; sonuçları ZIP olarak döndür."""
     tool_type = tool_type.strip().lower()
@@ -1262,7 +1268,7 @@ async def batch_process(
                 elif tool_type == "excel-to-pdf":
                     out_name = format_derived_filename(orig_name, "PDF", "pdf")
                     out_path = workdir / f"{idx:04d}_{out_name}"
-                    engine.excel_to_pdf(sp, str(out_path))
+                    engine.excel_to_pdf(sp, str(out_path), number_locale=locale_from_accept_language(accept_language))
                     return out_path, out_name
                 elif tool_type == "encrypt":
                     if not u_pwd:
