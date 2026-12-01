@@ -59,6 +59,7 @@ type Form = Record<string, string>;
 const paytrForms: Form[] = [];
 const invoices: Array<Record<string, unknown> & { paidPrice: number; basketItems: Array<{ name: string; price: number }> }> = [];
 const refunds: Form[] = [];
+let failRefund = false;
 
 beforeAll(() => {
   vi.stubGlobal("fetch", async (url: unknown, init?: { body?: unknown }) => {
@@ -70,6 +71,7 @@ beforeAll(() => {
       return reply({ status: "success", token: "tkn" });
     }
     if (u.includes("/odeme/iade")) {
+      if (failRefund) return reply({ status: "error", err_no: "001", err_msg: "deneme reddi" });
       refunds.push(form());
       return reply({ status: "success" });
     }
@@ -417,6 +419,120 @@ describe("ödeme → plan/koltuk → fatura → iade", () => {
       await cancelSubscriptionController(request(managerId, {}), reply.res);
       expect(reply.json()).toMatchObject({ ok: true });
       expect(refunds.length).toBe(refundsBefore + 1);
+    });
+  });
+
+  describe("koltuk iadesi yok; iptal yalnız paket ödemesini, kredi iadesi yalnız kullanılmamış paketi iade eder", () => {
+    const pack = () => TOPUP_PACKS[0]!;
+    const owner = () => prisma.user.findUniqueOrThrow({ where: { id: userId } });
+    const row = (conversationId: string) => prisma.paymentCheckout.findUniqueOrThrow({ where: { conversationId } });
+
+    async function buyPack() {
+      const reply = response();
+      await createTopupCheckoutController(request(userId, { packId: pack().id }), reply.res);
+      const form = paytrForms.at(-1)!;
+      await processPaytrNotification(notification(form));
+      return prisma.paymentCheckout.findFirstOrThrow({
+        where: { userId, bonusAiCredits: pack().credits, status: "completed" },
+        orderBy: { completedAt: "desc" },
+      });
+    }
+
+    async function runningBusiness(extraSeats: number, daysLeft: number) {
+      await prisma.teamSeatGrant.deleteMany({});
+      await prisma.team.update({ where: { ownerId: userId }, data: { extraSeats } });
+      await prisma.user.update({ where: { id: userId }, data: { plan: "BUSINESS", totalRefunds: 0, lastRefundedAt: null } });
+      await prisma.organization.update({
+        where: { id: orgId },
+        data: { plan: "BUSINESS", subscriptionStatus: "active", subscriptionExpiry: new Date(Date.now() + daysLeft * DAY), overrideExpiresAt: null },
+      });
+    }
+
+    it("daha az koltukla erken yenilemede ödenmiş koltuklar eski bitişe kadar kalır; yenileme iade edilirse geri döner", async () => {
+      // Eski dönemin ödemesi gerçek bir paket satın almasıdır.
+      await runningBusiness(0, 5);
+      const base = await start({ planId: "BUSINESS" });
+      await processPaytrNotification(notification(base.form));
+      await runningBusiness(3, 5);
+      const oldEnd = (await org()).subscriptionExpiry!.getTime();
+      const { checkout, form } = await start({ planId: "BUSINESS", extraSeats: 1 });
+      await processPaytrNotification(notification(form));
+      let t = await team();
+      expect(t.extraSeats).toBe(1);
+      expect(t.seatGrants).toHaveLength(1);
+      expect(t.seatGrants[0]).toMatchObject({ seats: 2 });
+      expect(t.seatGrants[0]!.endsAt.getTime()).toBe(oldEnd);
+
+      await executeAdminRefund(checkout.conversationId, "deneme", false);
+      t = await team();
+      expect(t.extraSeats).toBe(3);
+      expect(t.seatGrants).toHaveLength(0);
+    });
+
+    it("iptal düğmesi son ödeme koltuk ya da kredi olsa da PAKET ödemesini iade eder; koltuk ve kredi kalır", async () => {
+      await runningBusiness(0, 5);
+      const plan = await start({ planId: "BUSINESS" });
+      await processPaytrNotification(notification(plan.form));
+      const seat = await start({ planId: "BUSINESS", seatsOnly: true, extraSeats: 1, seatTerm: "PERIOD" });
+      await processPaytrNotification(notification(seat.form));
+      const credits = await buyPack();
+      const creditsBefore = (await owner()).bonusAiCredits;
+
+      await cancelSubscriptionController(request(userId, {}), response().res);
+      expect(refunds.at(-1)!.return_amount).toBe(plan.checkout.priceTry);
+      expect((await row(plan.checkout.conversationId)).status).toBe("refunded");
+      expect((await row(seat.checkout.conversationId)).status).toBe("completed");
+      expect((await row(credits.conversationId)).status).toBe("completed");
+      expect((await team()).extraSeats).toBe(1);
+      expect((await owner()).bonusAiCredits).toBe(creditsBefore);
+    });
+
+    it("plan iadesi kurum kaydını da kapatır — kurum alanı boş olan eski ödeme kaydında bile", async () => {
+      await runningBusiness(0, 0);
+      await prisma.organization.update({ where: { id: orgId }, data: { plan: "FREE", subscriptionExpiry: null } });
+      await prisma.paymentCheckout.updateMany({ where: { userId, status: "completed" }, data: { status: "refunded", refundedAt: new Date() } });
+      const only = await start({ planId: "BUSINESS" });
+      expect(only.checkout.organizationId).toBe(orgId);
+      await processPaytrNotification(notification(only.form));
+      await prisma.paymentCheckout.update({ where: { id: only.checkout.id }, data: { organizationId: null } });
+      await executeAdminRefund(only.checkout.conversationId, "deneme", true);
+      expect(await org()).toMatchObject({ plan: "FREE", subscriptionStatus: "canceled", subscriptionExpiry: null });
+      expect((await owner()).plan).toBe("FREE");
+    });
+
+    it("hiç kullanılmamış kredi paketi iade edilir ve krediler hesaptan silinir", async () => {
+      await prisma.user.update({ where: { id: userId }, data: { bonusAiCredits: 0 } });
+      const bought = await buyPack();
+      await executeAdminRefund(bought.conversationId, "deneme", false);
+      expect((await row(bought.conversationId)).status).toBe("refunded");
+      expect((await owner()).bonusAiCredits).toBe(0);
+    });
+
+    it("kullanılmış paket iade edilmez; zorla iadede kalan kredi silinir", async () => {
+      await prisma.user.update({ where: { id: userId }, data: { bonusAiCredits: 0 } });
+      const bought = await buyPack();
+      await prisma.user.update({ where: { id: userId }, data: { bonusAiCredits: pack().credits - 1 } });
+      const before = refunds.length;
+      await expect(executeAdminRefund(bought.conversationId, "deneme", false)).rejects.toMatchObject({ statusCode: 422 });
+      expect(refunds.length).toBe(before);
+      expect((await row(bought.conversationId)).status).toBe("completed");
+      expect((await owner()).bonusAiCredits).toBe(pack().credits - 1);
+
+      await executeAdminRefund(bought.conversationId, "deneme", true);
+      expect((await owner()).bonusAiCredits).toBe(0);
+    });
+
+    it("ödeme kuruluşu iadeyi reddederse krediler hesapta kalır", async () => {
+      await prisma.user.update({ where: { id: userId }, data: { bonusAiCredits: 0 } });
+      const bought = await buyPack();
+      failRefund = true;
+      try {
+        await expect(executeAdminRefund(bought.conversationId, "deneme", false)).rejects.toMatchObject({ statusCode: 502 });
+      } finally {
+        failRefund = false;
+      }
+      expect((await row(bought.conversationId)).status).toBe("completed");
+      expect((await owner()).bonusAiCredits).toBe(pack().credits);
     });
   });
 });

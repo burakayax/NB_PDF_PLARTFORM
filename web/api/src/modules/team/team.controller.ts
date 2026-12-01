@@ -1,5 +1,3 @@
-import { HttpError } from "../../lib/http-error.js";
-import { resolvePurchaser } from "../../lib/purchaser.js";
 import { withoutInviteToken } from "./invite-proof.js";
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
@@ -257,58 +255,13 @@ teamRouter.get("/report", async (req, res) => {
   }
 });
 
-// PATCH /api/team/seats — koltuk sayısını azalt (sonraki dönemde devreye girer)
-teamRouter.patch("/seats", async (req, res) => {
-  try {
-    // Koltuk bırakma da alım/iade işidir: paket sahibi ya da yöneticisi.
-    const userId = (await resolvePurchaser(req.authUser!.id)).payerId;
-    const { extraSeats } = req.body as { extraSeats: number };
-
-    if (!Number.isInteger(extraSeats) || extraSeats < 0 || extraSeats > BUSINESS_TEAM.maxExtraSeats) {
-      res.status(400).json({ message: "Geçersiz koltuk sayısı." });
-      return;
-    }
-
-    const team = await prisma.team.findUnique({
-      where: { ownerId: userId },
-      include: { members: { where: { inviteStatus: "ACCEPTED" } }, seatGrants: true },
-    });
-    if (!team) {
-      res.status(404).json({ message: "Ekip bulunamadı." });
-      return;
-    }
-
-    // Bu uç YALNIZCA koltuk AZALTMAK içindir. Koltuk eklemek ödeme gerektirir (ödeme akışı sayıyı
-    // ödeme onaylanınca artırır); buradan artırmak ücretsiz koltuk vermek olurdu.
-    if (extraSeats > team.extraSeats) {
-      res.status(400).json({ message: "Koltuk eklemek için ödeme gerekir. Bu işlem yalnızca koltuk azaltmak içindir." });
-      return;
-    }
-
-    const capacity = memberSeatCapacity({ maxSeats: team.maxSeats, extraSeats, seatGrants: team.seatGrants });
-    if (team.members.length > capacity) {
-      res.status(400).json({
-        message: `Aktif ${team.members.length} üye var. Önce üye çıkarın ya da en az ${Math.max(0, team.members.length - memberSeatCapacity({ maxSeats: team.maxSeats, extraSeats: 0, seatGrants: team.seatGrants }))} ek koltuk bırakın.`,
-      });
-      return;
-    }
-
-    await prisma.team.update({
-      where: { id: team.id },
-      data: { extraSeats },
-    });
-
-    res.json({
-      ok: true,
-      totalSeats: capacity,
-      message: extraSeats < team.extraSeats
-        ? `Koltuk sayısı hemen azaltıldı. Sonraki yenilemede ${team.maxSeats + extraSeats} kişilik paket üzerinden ödeme yapılır; kalan günler için ücret iadesi yapılmaz.`
-        : null,
-    });
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Sunucu hatası.";
-    res.status(err instanceof HttpError ? err.statusCode : 500).json({ message: msg });
-  }
+// PATCH /api/team/seats — KAPALI. Ek koltuk ücreti iade edilmez; koltuk, alınan sürenin sonuna kadar kullanılır.
+// Daha az koltuk isteyen yenilerken daha az seçer. (Eskiden bu uç ödenmiş koltuğu hemen siliyordu.)
+teamRouter.patch("/seats", (_req, res) => {
+  res.status(410).json({
+    message:
+      "Ek koltuklar alındıkları sürenin sonuna kadar kullanılır ve ücreti iade edilmez. Daha az koltuk için yenilerken daha az koltuk seçin.",
+  });
 });
 
 export default teamRouter;

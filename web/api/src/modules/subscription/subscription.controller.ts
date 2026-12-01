@@ -1,3 +1,4 @@
+import { PLAN_CHECKOUT_WHERE } from "../payment/subscription-period.js";
 import { resolvePurchaser } from "../../lib/purchaser.js";
 import type { Request, Response } from "express";
 import { logger } from "../../lib/file-log.js";
@@ -96,14 +97,15 @@ export async function cancelSubscriptionController(request: Request, response: R
     throw new HttpError(400, "Aktif ücretli bir aboneliğiniz bulunmamaktadır.");
   }
 
-  // En son tamamlanmış ödemeyi bul
+  // En son tamamlanmış PAKET ödemesi. Ek koltuk ve kredi paketi bu düğmeyle iade edilmez
+  // (eskiden son ödeme neyse o iade ediliyor, "aboneliğiniz iptal edildi" deniyordu).
   const lastCheckout = await prisma.paymentCheckout.findFirst({
-    where: { userId, status: "completed" },
+    where: { userId, status: "completed", ...PLAN_CHECKOUT_WHERE },
     orderBy: { completedAt: "desc" },
   });
 
   if (!lastCheckout) {
-    throw new HttpError(404, "Ödeme kaydı bulunamadı.");
+    throw new HttpError(404, "Paket ödemesi kaydı bulunamadı. Destek ekibiyle iletişime geçin.");
   }
 
   const completedAt = lastCheckout.completedAt ?? lastCheckout.createdAt;
@@ -174,7 +176,7 @@ export async function cancelSubscriptionController(request: Request, response: R
     response.json({ ok: true, action: "refunded", message: "Aboneliğiniz iptal edildi ve ücret iade edildi." });
   } else {
     // 7 günden sonra: yenilemeyi iptal et, süre dolana kadar aktif
-    const orgId = lastCheckout.organizationId;
+    const orgId = lastCheckout.organizationId ?? user.organizationId;
     if (orgId) {
       await prisma.organization.update({
         where: { id: orgId },

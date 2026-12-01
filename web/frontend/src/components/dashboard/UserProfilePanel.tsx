@@ -455,7 +455,7 @@ export function UserProfilePanel({ user, language, updateProfile, showToast, onO
                     <p className="font-semibold text-red-300">
                       {maybeRefundEligible ? p("cancelConfirmRefund", lang) : p("cancelConfirmNoRefund", lang)}
                     </p>
-                    <p className="mt-1.5 text-xs text-slate-400">
+                    <p className={`mt-1.5 text-xs ${maybeRefundEligible ? "text-amber-300" : "text-slate-400"}`}>
                       {maybeRefundEligible ? p("cancelNoteRefund", lang) : p("cancelNoteNoRefund", lang)}
                     </p>
                     <label className="mt-3 block text-xs font-semibold text-slate-300">

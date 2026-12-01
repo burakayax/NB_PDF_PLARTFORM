@@ -1,3 +1,4 @@
+import { PLAN_CHECKOUT_WHERE } from "../payment/subscription-period.js";
 import { randomUUID } from "node:crypto";
 import type {
   AuthProvider,
@@ -364,7 +365,7 @@ async function sessionResult(
   if (user.plan !== "FREE") {
     try {
       const lastCheckout = await prisma.paymentCheckout.findFirst({
-        where: { userId: refundAccountId(user) ?? "", status: "completed" },
+        where: { userId: refundAccountId(user) ?? "", status: "completed", ...PLAN_CHECKOUT_WHERE },
         orderBy: { completedAt: "desc" },
         select: { completedAt: true, createdAt: true },
       });
@@ -1101,7 +1102,7 @@ export async function getUserById(userId: string) {
 
   if (user.plan !== "FREE") {
     const lastCheckout = await prisma.paymentCheckout.findFirst({
-      where: { userId: refundAccountId(user) ?? "", status: "completed" },
+      where: { userId: refundAccountId(user) ?? "", status: "completed", ...PLAN_CHECKOUT_WHERE },
       orderBy: { completedAt: "desc" },
       select: { completedAt: true, createdAt: true },
     });

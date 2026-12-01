@@ -27,7 +27,7 @@ const T = {
   cancelRefundBtn:       { tr: "İptal Et ve Tam İade Al",        en: "Cancel & Get Full Refund" },
   cancelConfirmRefund:   { tr: "Aboneliğinizi iptal edip tam iade almak istediğinize emin misiniz?", en: "Are you sure you want to cancel and get a full refund?" },
   cancelConfirmNoRefund: { tr: "Aboneliğinizi iptal etmek istediğinize emin misiniz?",              en: "Are you sure you want to cancel your subscription?" },
-  cancelNoteRefund:      { tr: "Ücretiniz iade edilecek ve planınız hemen Ücretsiz plana düşürülecektir.",     en: "Your payment will be refunded and your plan will immediately downgrade to Free." },
+  cancelNoteRefund:      { tr: "Paket ücretiniz iade edilecek ve planınız hemen Ücretsiz plana düşürülecektir. Ayrıca satın aldığınız ek koltuk ve kredi paketi ücretleri bu işlemle iade edilmez.", en: "Your plan payment will be refunded and your plan will immediately downgrade to Free. Separately bought extra seats and credit packs are not refunded by this action." },
   cancelNoteNoRefund:    { tr: "Mevcut dönem sonunda planınız Ücretsiz plana düşürülecektir.",                 en: "Your plan will downgrade to Free at the end of the current period." },
   btnProcessing:         { tr: "İşleniyor…", en: "Processing…" },
   btnYesCancel:          { tr: "Evet, İptal Et", en: "Yes, Cancel" },

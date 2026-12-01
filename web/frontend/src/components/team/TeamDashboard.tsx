@@ -5,7 +5,6 @@ import { TeamMemberCard } from "./TeamMemberCard";
 import { InviteMemberModal } from "./InviteMemberModal";
 import { TeamReportButton } from "./TeamReportButton";
 import { GrowTeamModal, type SeatTerm } from "./GrowTeamModal";
-import { ShrinkTeamModal } from "./ShrinkTeamModal";
 import { BillingInfoModal } from "../pricing/BillingInfoModal";
 import { PaymentSummaryModal, type SeatPeriod } from "../dashboard/PaymentSummaryModal";
 
@@ -92,7 +91,6 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
   const [inviteOpen, setInviteOpen] = useState(false);
   const [revokeInfoMsg, setRevokeInfoMsg] = useState<string | null>(null);
   const [growOpen, setGrowOpen] = useState(false);
-  const [shrinkOpen, setShrinkOpen] = useState(false);
   const [seatPayment, setSeatPayment] = useState<{ billingCycle: "MONTHLY" | "YEARLY"; extraSeats: number; term: SeatTerm } | null>(null);
 
   const handleRoleChange = useCallback(
@@ -219,13 +217,6 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
             <>
               <button
                 type="button"
-                onClick={() => setShrinkOpen(true)}
-                className="rounded-xl border border-amber-400/35 bg-amber-500/10 px-4 py-2 text-sm font-semibold text-amber-300 transition-all hover:bg-amber-500/18 active:scale-[0.97]"
-              >
-                ➖ Ekibi Küçült
-              </button>
-              <button
-                type="button"
                 onClick={() => setGrowOpen(true)}
                 className="rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-300 transition-all hover:bg-emerald-500/18 active:scale-[0.97]"
               >
@@ -254,6 +245,13 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
           )}
         </div>
       </div>
+
+      {canPurchase && team.extraSeats + grantedSeats > 0 && (
+        <p className="mb-4 rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-2.5 text-xs leading-relaxed text-amber-300">
+          Ek koltuklar alındıkları sürenin sonuna kadar kullanılır; ücreti iade edilmez. Daha az koltuk istiyorsanız
+          paketi yenilerken daha az koltuk seçin.
+        </p>
+      )}
 
       {/* Seat reduction info message */}
       {revokeInfoMsg && (
@@ -356,20 +354,6 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
           setGrowOpen(false);
           setSeatConsentDone(false);
           setSeatPayment({ billingCycle, extraSeats, term });
-        }}
-      />
-
-      {/* Shrink Team Modal — paket sahibi ya da yönetici */}
-      <ShrinkTeamModal
-        open={canPurchase && shrinkOpen}
-        onClose={() => setShrinkOpen(false)}
-        currentExtraSeats={team.extraSeats}
-        grantedSeats={grantedSeats}
-        activeMembers={summary.activeMembers}
-        accessToken={accessToken}
-        onSuccess={() => {
-          setShrinkOpen(false);
-          void fetchDashboard();
         }}
       />
 

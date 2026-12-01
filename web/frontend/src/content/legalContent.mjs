@@ -317,6 +317,7 @@ export const legalDocuments = {
             "The subscription period is monthly or yearly, depending on the plan you choose. The subscription does not renew automatically: a reminder is sent before the period ends, and a new payment is taken only if you confirm the renewal.",
             "The service is delivered electronically. Once the payment is approved, the subscription is activated in your account immediately; there is no delivery or shipping. The total price including VAT is shown separately in the order summary on the payment screen.",
             "While there is no statutory refund obligation for the remaining period once the subscription term has commenced, the SELLER honours, under its own commercial guarantee, any refund request made within 7 days of the first payment, with no reason required. Outside that window, access continues until the end of the paid period.",
+            "The 7-day refund guarantee covers the subscription plan payment (including extra seats bought in the same payment). Extra seats bought separately afterwards are not refunded; the seat stays usable until the end of the period it was bought for. An extra AI credit pack is refunded only if none of its credits have been used, on request to support within 7 days of purchase; refunded credits are removed from the account.",
           ],
         },
         {
@@ -394,6 +395,7 @@ export const legalDocuments = {
             "Under the Distance Sales Regulation a consumer may withdraw within 14 days without giving a reason. However, under the exceptions in Article 15 of the Regulation, this right cannot be exercised for services performed instantly in electronic form, or for services whose performance has begun with the consumer's consent before the withdrawal period ends (Article 15/1(ğ) and 15/1(h)).",
             "At the payment step the BUYER has expressly declared that they request performance of the Service to begin immediately upon payment, that they were informed in advance that they lose the statutory right of withdrawal once performance begins, and that they waive that right.",
             "Nevertheless, under its commercial guarantee the SELLER honours refund requests made within 7 days of the first payment, with no reason required. After those 7 days there is no statutory refund obligation; if the subscription is cancelled, access continues until the end of the paid period.",
+            "The 7-day refund guarantee covers the subscription plan payment (including extra seats bought in the same payment). Extra seats bought separately afterwards are not refunded; the seat stays usable until the end of the period it was bought for. An extra AI credit pack is refunded only if none of its credits have been used, on request to support within 7 days of purchase; refunded credits are removed from the account.",
             "If the Service is completely unavailable, the situation will be evaluated upon contact with the SELLER. Refunds may be refused where the BUYER has deliberately abused the Service.",
           ],
         },
@@ -462,6 +464,7 @@ export const legalDocuments = {
           title: "3. 7-day commercial refund guarantee",
           paragraphs: [
             "Independently of the statutory rule, PDF Platform honours refund requests made within 7 days of the first payment, with no reason required. Reasonable limits apply to repeated or abusive requests.",
+            "The 7-day refund guarantee covers the subscription plan payment (including extra seats bought in the same payment). Extra seats bought separately afterwards are not refunded; the seat stays usable until the end of the period it was bought for. An extra AI credit pack is refunded only if none of its credits have been used, on request to support within 7 days of purchase; refunded credits are removed from the account.",
             "After the 7 days there is no statutory refund obligation. If you cancel, you keep full access until the end of the period you paid for.",
           ],
         },
@@ -916,6 +919,7 @@ export const legalDocuments = {
             "Abonelik süresi seçtiğiniz plana göre aylıktır veya yıllıktır. Abonelik kendiliğinden yenilenmez: dönem bitmeden size hatırlatma gönderilir ve yeni ödeme yalnızca yenilemeyi onaylarsanız alınır.",
             "Hizmet elektronik ortamda sunulur. Ödemenin onaylanmasının ardından abonelik hemen hesabınızda etkinleştirilir; teslimat veya kargo yoktur. KDV dahil toplam bedel, ödeme ekranında sipariş özetinde ayrıca gösterilir.",
             "Abonelik süresi başladıktan sonra kalan süre için kanuni bir iade yükümlülüğü bulunmamakla birlikte, SATICI kendi ticari garantisi kapsamında ilk ödeme tarihinden itibaren 7 gün içinde yapılan iade taleplerini gerekçe aranmaksızın karşılar (tekrarlayan veya kötüye kullanıma dayalı taleplerde makul sınırlar saklıdır) (aşağıda «Ticari İade Garantisi»). Bu süre dışındaki iptallerde, ödenmiş dönem sonuna kadar hizmete erişim devam eder.",
+            "7 günlük iade garantisi abonelik paketi ücretini kapsar (paketle aynı ödemede alınan ek koltuklar dahil). Sonradan ayrıca satın alınan ek koltukların ücreti iade edilmez; koltuk, alındığı sürenin sonuna kadar kullanılır. Ek yapay zekâ kredi paketi yalnız paketteki krediler hiç kullanılmamışsa, satın almadan itibaren 7 gün içinde destek ekibine başvurularak iade edilir; iade edilen krediler hesaptan silinir.",
           ],
         },
         {
@@ -994,6 +998,7 @@ export const legalDocuments = {
             "Mesafeli Sözleşmeler Yönetmeliği uyarınca tüketici, 14 gün içinde gerekçe göstermeden cayma hakkına sahiptir. Ancak bu hak; Yönetmeliğin 15. maddesindeki istisnalar kapsamında, elektronik ortamda anında ifa edilen hizmetler ile cayma süresi sona ermeden tüketicinin onayıyla ifasına başlanan hizmetler için kullanılamaz (15/1-ğ ve 15/1-h).",
             "ALICI, ödeme adımında; hizmetin ödeme anında derhal ifasına başlanmasını talep ettiğini, ifaya başlanması halinde kanuni cayma hakkını kaybedeceği konusunda önceden bilgilendirildiğini ve bu hakkından feragat ettiğini açıkça beyan etmiştir.",
             "Bununla birlikte SATICI, ticari garantisi kapsamında ilk ödeme tarihinden itibaren 7 gün içinde iletilen iade taleplerini gerekçe aranmaksızın karşılar. 7 günlük süre dolduktan sonra kanuni bir iade yükümlülüğü doğmaz; abonelik iptal edilse dahi ödenmiş dönem sonuna kadar hizmete erişim sürer.",
+            "7 günlük iade garantisi abonelik paketi ücretini kapsar (paketle aynı ödemede alınan ek koltuklar dahil). Sonradan ayrıca satın alınan ek koltukların ücreti iade edilmez; koltuk, alındığı sürenin sonuna kadar kullanılır. Ek yapay zekâ kredi paketi yalnız paketteki krediler hiç kullanılmamışsa, satın almadan itibaren 7 gün içinde destek ekibine başvurularak iade edilir; iade edilen krediler hesaptan silinir.",
             "Hizmetin tamamen kullanılamaması durumunda SATICI ile iletişime geçilmesi halinde değerlendirme yapılacaktır. ALICI'nın hizmeti kasten kötüye kullanması halinde iade yapılmayabilir.",
           ],
         },
@@ -1062,6 +1067,7 @@ export const legalDocuments = {
           title: "3. 7 günlük ticari iade garantisi",
           paragraphs: [
             "Kanuni kuraldan bağımsız olarak PDF Platform, ilk ödeme tarihinden itibaren 7 gün içinde iletilen iade taleplerini gerekçe aranmaksızın karşılar. Tekrarlayan veya kötüye kullanıma dayalı taleplerde makul sınırlar uygulanır.",
+            "7 günlük iade garantisi abonelik paketi ücretini kapsar (paketle aynı ödemede alınan ek koltuklar dahil). Sonradan ayrıca satın alınan ek koltukların ücreti iade edilmez; koltuk, alındığı sürenin sonuna kadar kullanılır. Ek yapay zekâ kredi paketi yalnız paketteki krediler hiç kullanılmamışsa, satın almadan itibaren 7 gün içinde destek ekibine başvurularak iade edilir; iade edilen krediler hesaptan silinir.",
             "7 günün ardından kanuni bir iade yükümlülüğü doğmaz. İptal etseniz de ödediğiniz dönemin sonuna kadar tüm özelliklere erişiminiz sürer.",
           ],
         },

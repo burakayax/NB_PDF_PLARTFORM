@@ -590,6 +590,8 @@ export async function createPaymentCheckoutSession(params: {
       conversationId,
       purchasedByUserId: params.purchasedByUserId ?? null,
       userId: user.id,
+      // İade ve iptal kurum kaydını bu alandan bulur (eskiden hiç yazılmıyordu: iade sonrası kurum ücretli kalıyordu).
+      organizationId: user.organizationId ?? null,
       plan: params.plan,
       status: "pending",
       priceTry: grossPrice,
@@ -1225,6 +1227,8 @@ export async function fulfillPaidCheckout(
   expiry.setDate(expiry.getDate() + subscriptionDays);
   // Aynı bildirim iki kez (eşzamanlı) gelirse koltuk gibi işlemler YALNIZ ilk uygulamada çalışır.
   let appliedNow = false;
+  /** Süren Business döneminin yenilemeden ÖNCEKİ bitişi — parası ödenmiş koltuklar o güne kadar kalır. */
+  let paidSeatsUntil: Date | null = null;
 
   // Plan limitlerini DB'den veya varsayılanlardan al
   const planLimits = await resolvePlanLimits(pending.plan);
@@ -1267,6 +1271,16 @@ export async function fulfillPaidCheckout(
         const orgId = current.organizationId ?? updatedUser.organizationId;
         if (orgId && !current.seatsOnly) {
           const currentOrg = await tx.organization.findUnique({ where: { id: orgId } });
+          const oldEnd = currentOrg?.subscriptionExpiry?.getTime() ?? 0;
+          if (
+            current.plan === "BUSINESS" &&
+            currentOrg?.plan === "BUSINESS" &&
+            !currentOrg.overrideExpiresAt &&
+            oldEnd > Date.now() &&
+            oldEnd - Date.now() <= 400 * 24 * 60 * 60 * 1000
+          ) {
+            paidSeatsUntil = currentOrg.subscriptionExpiry;
+          }
           expiry = nextSubscriptionExpiry(currentOrg, current.plan, subscriptionDays);
           await tx.organization.update({
             where: { id: orgId },
@@ -1296,6 +1310,19 @@ export async function fulfillPaidCheckout(
         if (!current.seatsOnly) {
           // Paket alımı/yenilemesi: ek koltuk sayısı SATIN ALINANA eşitlenir. Ek koltuksuz yenilemede
           // eskiler biter (eskiden bir kez ödenen koltuk sonsuza kadar kalıyordu).
+          // Süren dönemde DAHA AZ koltukla yenilenirse, eski dönemin parası ödenmiş koltukları o dönem
+          // bitene kadar kalır (koltuk ücreti iade edilmediği için hemen silinemez).
+          const dropped = team.extraSeats - (current.extraSeats ?? 0);
+          if (dropped > 0 && paidSeatsUntil) {
+            await tx.teamSeatGrant.create({
+              data: {
+                teamId: team.id,
+                seats: dropped,
+                endsAt: paidSeatsUntil,
+                checkoutConversationId: current.conversationId,
+              },
+            });
+          }
           await tx.team.update({ where: { id: team.id }, data: { extraSeats: current.extraSeats ?? 0 } });
         } else if (current.seatTerm === "MONTH") {
           // 1 aylık koltuk: kendi bitiş tarihiyle tutulur, süre dolunca kendiliğinden düşer.
@@ -1763,7 +1790,7 @@ export const REFUND_WINDOW_DAYS = 7;
 
 export type RefundResult =
   | { ok: true; conversationId: string; userId: string; planBefore: string }
-  | { ok: false; reason: "not_found" | "already_refunded" | "window_expired" | "not_completed" }
+  | { ok: false; reason: "not_found" | "already_refunded" | "window_expired" | "not_completed" | "credits_used" }
   | { ok: false; reason: "provider_failed"; detail: string };
 
 /**
@@ -1778,8 +1805,12 @@ export async function processRefund(
   reason: string,
   /** Doğrulamalar geçtikten SONRA, veritabanı değişmeden ÖNCE çağrılır (ör. PayTR'ye iade). Başarısızsa hiçbir şey değişmez. */
   providerRefund?: (checkout: { conversationId: string; iyzicoPaymentId: string | null; priceTry: string }) => Promise<{ ok: boolean; error?: string }>,
-  /** Yalnız yönetici: 7 günlük süre aşılmış olsa da iade et (diğer bütün adımlar aynıdır). */
-  opts?: { ignoreWindow?: boolean },
+  /**
+   * ignoreWindow — yalnız yönetici: 7 günlük süre aşılmış olsa da iade et (diğer bütün adımlar aynıdır).
+   * allowUsedCredits — kredi paketinin bir kısmı kullanılmış olsa da iadeyi kaydet (yönetici zorlaması ya da
+   * paranın zaten iade edildiğini bildiren sağlayıcı bildirimi); hesapta kalan kredi silinir.
+   */
+  opts?: { ignoreWindow?: boolean; allowUsedCredits?: boolean },
 ): Promise<RefundResult> {
   const checkout = await prisma.paymentCheckout.findUnique({
     where: { conversationId },
@@ -1812,9 +1843,28 @@ export async function processRefund(
 
   const planBefore = checkout.plan;
 
+  // Kredi paketi: krediler PARA İADE EDİLMEDEN ÖNCE geri alınır (iade sürerken harcanamasın).
+  const reclaimed = await reclaimPackCredits(checkout, opts?.allowUsedCredits === true);
+  if (reclaimed === null) {
+    logger.warn("payment", `${REFUND_LOG} kredi paketi kullanılmış — iade edilmedi`, { conversationId });
+    return { ok: false, reason: "credits_used" };
+  }
+  const giveCreditsBack = async () => {
+    if (reclaimed > 0) {
+      await prisma.user.update({ where: { id: checkout.userId }, data: { bonusAiCredits: { increment: reclaimed } } });
+    }
+  };
+
   if (providerRefund) {
-    const pr = await providerRefund(checkout);
+    let pr: { ok: boolean; error?: string };
+    try {
+      pr = await providerRefund(checkout);
+    } catch (err) {
+      await giveCreditsBack();
+      throw err;
+    }
     if (!pr.ok) {
+      await giveCreditsBack();
       logger.error("payment", `${REFUND_LOG} sağlayıcı iadesi başarısız — kayıt değiştirilmedi`, { conversationId, error: pr.error });
       return { ok: false, reason: "provider_failed", detail: pr.error ?? "unknown" };
     }
@@ -1864,6 +1914,30 @@ export async function processRefund(
   return { ok: true, conversationId, userId: checkout.userId, planBefore };
 }
 
+/**
+ * İade edilen kredi paketinin kredilerini hesaptan düşer. Kural: paket ancak HİÇ KULLANILMADIYSA iade edilir
+ * (hesapta paket kadar satın alınmış kredi duruyor olmalı). Dönüş: düşülen kredi; null → kullanılmış, iade yok.
+ */
+async function reclaimPackCredits(
+  checkout: { userId: string; bonusAiCredits: number | null },
+  allowUsed: boolean,
+): Promise<number | null> {
+  const pack = checkout.bonusAiCredits ?? 0;
+  if (pack <= 0) return 0;
+  const take = async (amount: number) =>
+    (
+      await prisma.user.updateMany({
+        where: { id: checkout.userId, bonusAiCredits: { gte: amount } },
+        data: { bonusAiCredits: { decrement: amount } },
+      })
+    ).count === 1;
+  if (await take(pack)) return pack;
+  if (!allowUsed) return null;
+  const holder = await prisma.user.findUnique({ where: { id: checkout.userId }, select: { bonusAiCredits: true } });
+  const left = Math.min(pack, holder?.bonusAiCredits ?? 0);
+  return left > 0 && (await take(left)) ? left : 0;
+}
+
 // ---------------------------------------------------------------------------
 // triggerCreditNote — iade sonrası fatura işlemi.
 // KARAR (muhasebeci): satılan hizmet için biz ASLA iade faturası kesmeyiz.
@@ -1908,7 +1982,8 @@ export async function processIyzicoRefundWebhook(body: Record<string, unknown>):
     return;
   }
 
-  const result = await processRefund(conversationId, "iyzico_refund_webhook");
+  // Sağlayıcı parayı zaten iade etmiş: kredi kullanılmış olsa da kayıt işlenir.
+  const result = await processRefund(conversationId, "iyzico_refund_webhook", undefined, { allowUsedCredits: true });
   if (!result.ok) {
     logger.warn("payment",`${REFUND_LOG} webhook refund skipped`, { conversationId, reason: result.reason });
   }

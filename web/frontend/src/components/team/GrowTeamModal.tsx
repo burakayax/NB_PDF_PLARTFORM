@@ -155,7 +155,8 @@ export function GrowTeamModal({ open, onClose, currentExtraSeats, seatPeriod, se
         <p className="mb-3 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-center text-xs text-amber-300">
           {activeTerm === "MONTH"
             ? `1 aylık koltuk ${periodEnd} tarihinde biter ve kendiliğinden yenilenmez. Süre dolunca ekibe en son katılan üyenin erişimi duraklar; yeniden koltuk alınca geri gelir.`
-            : "Bu koltuklar paketinizle birlikte biter. Yenilerken koltuk sayısını yeniden seçersiniz."}
+            : "Bu koltuklar paketinizle birlikte biter. Yenilerken koltuk sayısını yeniden seçersiniz."}{" "}
+          Ek koltuk ücreti iade edilmez.
         </p>
         <p className="mb-3 text-xs text-slate-400 text-center">
           Her ek koltuk ayda +500 sunucu işlemi ve +20 imza isteği ekler. Yapay zekâ hakkı ekip için sabittir, artmaz.

@@ -52,9 +52,26 @@ export type RefundedCheckout = {
   bonusAiCredits: number | null;
 };
 
+/**
+ * Yalnız PAKET ödemeleri (ek koltuk, kredi paketi ve CV Geçişi hariç). Müşterinin kendi iptal/iade düğmesi
+ * yalnız bunlara bakar: ek koltuk ücreti iade edilmez, koltuk alınan sürenin sonuna kadar kullanılır.
+ */
+export const PLAN_CHECKOUT_WHERE = { seatsOnly: false, bonusAiCredits: null, cvPassHours: null } as const;
+
 /** Ek ürün: iadesi PLANI düşürmez. */
 export function isAddOnCheckout(c: Pick<RefundedCheckout, "seatsOnly" | "cvPassHours" | "bonusAiCredits">): boolean {
   return c.seatsOnly || c.cvPassHours != null || c.bonusAiCredits != null;
+}
+
+/**
+ * Daha az koltukla yapılan erken yenileme geri alınırsa, eski dönemden "bitişe kadar" taşınan koltuklar
+ * yeniden paket koltuğu olur.
+ */
+async function restoreCarriedSeats(tx: Prisma.TransactionClient, conversationId: string): Promise<void> {
+  const carried = await tx.teamSeatGrant.findUnique({ where: { checkoutConversationId: conversationId } });
+  if (!carried) return;
+  await tx.team.update({ where: { id: carried.teamId }, data: { extraSeats: { increment: carried.seats } } });
+  await tx.teamSeatGrant.delete({ where: { id: carried.id } });
 }
 
 /**
@@ -86,9 +103,12 @@ export async function applyRefundToAccount(
   }
   if (isAddOnCheckout(checkout)) return { downgraded: false };
 
-  const org = checkout.organizationId
-    ? await tx.organization.findUnique({ where: { id: checkout.organizationId } })
-    : null;
+  // Eski ödeme kayıtlarında kurum alanı boştur: hesabın kurumu kullanılır (satın alma da öyle uygular).
+  const orgId =
+    checkout.organizationId ??
+    (await tx.user.findUnique({ where: { id: checkout.userId }, select: { organizationId: true } }))?.organizationId ??
+    null;
+  const org = orgId ? await tx.organization.findUnique({ where: { id: orgId } }) : null;
 
   if (org && org.plan === checkout.plan && org.subscriptionExpiry) {
     const shortened = org.subscriptionExpiry.getTime() - checkout.subscriptionDays * DAY_MS;
@@ -98,23 +118,22 @@ export async function applyRefundToAccount(
           userId: checkout.userId,
           plan: org.plan,
           status: "completed",
-          seatsOnly: false,
-          bonusAiCredits: null,
-          cvPassHours: null,
+          ...PLAN_CHECKOUT_WHERE,
           conversationId: { not: checkout.conversationId },
         },
       });
       if (otherPaid > 0) {
         await tx.organization.update({ where: { id: org.id }, data: { subscriptionExpiry: new Date(shortened) } });
+        await restoreCarriedSeats(tx, checkout.conversationId);
         return { downgraded: false };
       }
     }
   }
 
   await tx.user.update({ where: { id: checkout.userId }, data: { plan: "FREE" } });
-  if (checkout.organizationId) {
+  if (orgId) {
     await tx.organization.update({
-      where: { id: checkout.organizationId },
+      where: { id: orgId },
       data: { plan: "FREE", subscriptionStatus: "canceled", subscriptionExpiry: null },
     });
   }
