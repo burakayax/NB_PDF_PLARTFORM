@@ -281,11 +281,13 @@ async def merge_pdfs(
     workdir = create_workdir()
     try:
         saved_paths: list[Path] = []
+        total_bytes = 0
         for idx, upload in enumerate(files):
             orig_name = Path(upload.filename or "upload.pdf").name
             unique_name = f"{idx:04d}__{orig_name}"
             saved = await save_upload(upload, workdir, filename=unique_name, max_bytes=max_bytes_from_decision(decision))
             validate_pdf_before_processing(saved, filename=orig_name, expected_max_bytes=max_bytes_from_decision(decision))
+            total_bytes = add_to_upload_total(total_bytes, saved, max_bytes_from_decision(decision))
             saved_paths.append(saved)
 
         passwords: dict[str, str] = {}

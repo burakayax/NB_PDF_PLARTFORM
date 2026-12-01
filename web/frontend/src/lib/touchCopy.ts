@@ -7,6 +7,15 @@ export function isCoarsePointer(): boolean {
   }
 }
 
+/** Telefon mu? Dokunmatik VE kısa kenarı dar ekran (tabletler dışarıda kalır). */
+export function isPhone(): boolean {
+  try {
+    return isCoarsePointer() && Math.min(window.screen.width, window.screen.height) < 600;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * "…buraya sürükle" / "Drag … here" yükleme metnini dokunmatik cihazda "…seç" / "Choose …" yapar.
  * Masaüstünde metni olduğu gibi bırakır.

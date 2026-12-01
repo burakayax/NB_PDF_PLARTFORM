@@ -503,6 +503,28 @@ describe("ücretsize dönüşte hediye yapay zekâ hakkı", () => {
   });
 });
 
+describe("veri gizleme izni", () => {
+  it("onay bekleyen demo gizleyemez; onaydan sonra hakkı varsa gizler", async () => {
+    const { canRedact, consumeRedact } = await import("../modules/ai/redact-access.js");
+    const d = await makeDemo({}, undefined, true);
+    const user = { id: d.userId, plan: "PRO", role: "USER" };
+    expect(await canRedact(user, undefined)).toBe(false);
+    expect(await consumeRedact(user, undefined)).toBe(false);
+    await prisma.demoAccount.update({ where: { id: d.id }, data: { consentAcceptedAt: new Date() } });
+    expect(await canRedact(user, undefined)).toBe(true);
+  });
+
+  it("ücretsize dönen kullanıcıda oturumdaki eski paket gizleme hakkı vermez", async () => {
+    const { canRedact } = await import("../modules/ai/redact-access.js");
+    const d = await makeDemo();
+    await demo.applyDemoAction(d.id, { action: "end" }, actor);
+    const stale = { id: d.userId, plan: "BUSINESS", role: "USER" };
+    expect(await canRedact(stale, undefined)).toBe(true); // hediye hak duruyor
+    await prisma.user.update({ where: { id: d.userId }, data: { bonusAiCredits: 0 } });
+    expect(await canRedact(stale, undefined)).toBe(false);
+  });
+});
+
 describe("güvenlik ayarları", () => {
   it("şifre değiştirme, hesap silme, imza, API anahtarı ve ekip daveti ayara göre kapalı", async () => {
     const d = await makeDemo({}, (c) => {

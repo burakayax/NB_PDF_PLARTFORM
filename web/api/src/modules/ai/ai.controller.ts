@@ -31,6 +31,7 @@ import {
   tailorToJob,
   writeCoverLetter,
 } from "./cv-assist.service.js";
+import { grantRedactPass } from "./redact-access.js";
 import { generateQuiz, quizCreditCost, parseQuizTypes, QUIZ_LIMITS, type QuizLevel } from "./quiz.service.js";
 import { isContractReviewOpen } from "./contract-review.controller.js";
 import { AI_TOOL_CATALOG, closedAiTools, closedAiToolNotes } from "./ai-tool-switch.js";
@@ -391,6 +392,8 @@ export async function detectSensitiveController(req: Request, res: Response): Pr
   );
   if (!run.ok) return;
   const u = req.authUser!;
+  // Bu hak, aranan belgenin bir kez gizlenmesini de kapsar.
+  await grantRedactPass(u.id, req.body?.docSha256);
   const quota = await getAiQuota(u.id, u.plan, u.role);
   res.json({ items: run.value, quota });
 }

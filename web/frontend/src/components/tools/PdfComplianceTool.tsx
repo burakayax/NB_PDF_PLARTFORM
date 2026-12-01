@@ -1,3 +1,4 @@
+import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useState } from "react";
 import { AlertTriangle, CheckCircle2, FileText, Loader2, XCircle } from "lucide-react";
 import type { Language } from "../../i18n/landing";
@@ -14,7 +15,6 @@ import { fixSize, fixToA4, readPdfFacts } from "../../lib/pdfComplianceIo";
  */
 
 const SIZE_PRESETS_MB = [0.5, 1, 2, 5, 10, 20] as const;
-const MAX_FILE = 100 * 1024 * 1024;
 
 export function PdfComplianceTool({ language }: { language: Language }) {
   const tr = language === "tr";
@@ -51,16 +51,14 @@ export function PdfComplianceTool({ language }: { language: Language }) {
     setError(null);
   };
 
+  const sizeLimit = useToolSizeLimit(language, { paidCapMB: 100 });
   const pick = (fl: File[]) => {
     const f = fl.find((x) => /\.pdf$/i.test(x.name));
     if (!f) {
       setError(tr ? "Lütfen bir PDF dosyası seçin." : "Please choose a PDF file.");
       return;
     }
-    if (f.size > MAX_FILE) {
-      setError(tr ? "Dosya 100 MB'ı aşıyor." : "File exceeds 100 MB.");
-      return;
-    }
+    if (sizeLimit.reject([f])) return;
     setError(null);
     setFile(f);
     setChecks(null);
@@ -143,12 +141,14 @@ export function PdfComplianceTool({ language }: { language: Language }) {
     <div className="tool-form">
       <WorkspaceUploadField
         toolId="e-basvuru-uyumluluk"
+        limitMB={sizeLimit.limitMB}
+        warning={sizeLimit.message}
         language={language}
         accept=".pdf,application/pdf"
         disabled={busy !== null}
         appendMode={!!file}
         label={tr ? "PDF dosyasını buraya sürükle" : "Drag your PDF here"}
-        note={tr ? "Dosya sunucuya yüklenmez · 100 MB'a kadar" : "Not uploaded · up to 100 MB"}
+        note={tr ? "Dosya sunucuya yüklenmez" : "Not uploaded"}
         hideHeader={describesTool}
         onFiles={pick}
       />

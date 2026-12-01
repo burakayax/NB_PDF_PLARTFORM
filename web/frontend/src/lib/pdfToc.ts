@@ -497,7 +497,6 @@ export async function mergeWithToc(files: TocFile[], o: TocOptions): Promise<Toc
 }
 
 export const TOC_MAX_FILES = 20;
-export const TOC_MAX_FILE_BYTES = 50 * 1024 * 1024;
 export const TOC_DEFAULT_OUTPUT = "birlestirilmis_icindekiler.pdf";
 
 /**

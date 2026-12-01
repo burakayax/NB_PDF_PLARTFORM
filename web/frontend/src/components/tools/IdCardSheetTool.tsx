@@ -1,3 +1,4 @@
+import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Crop, LayoutTemplate, Eye, Loader2, Trash2, X } from "lucide-react";
@@ -135,6 +136,7 @@ export function IdCardSheetTool({ language }: { language: Language }) {
   const aspect = CARD_MM[kind].w / CARD_MM[kind].h;
 
   // Dosya seçilince doğrudan kırpma penceresi açılır.
+  const sizeLimit = useToolSizeLimit(language, { paidCapMB: null });
   const pick = (i: 0 | 1, files: File[]) => {
     const f = files[0];
     if (!f) return;
@@ -142,6 +144,8 @@ export function IdCardSheetTool({ language }: { language: Language }) {
       setError(tr ? "Lütfen JPG veya PNG fotoğraf seçin." : "Please choose a JPG or PNG photo.");
       return;
     }
+    const other = count === 2 ? slots[i === 0 ? 1 : 0]?.original : undefined;
+    if (sizeLimit.reject(other ? [other, f] : [f])) return;
     setError(null);
     setCrop({ i, file: f });
   };
@@ -282,6 +286,8 @@ export function IdCardSheetTool({ language }: { language: Language }) {
           ) : (
             <WorkspaceUploadField
               toolId="kimlik-karti-tek-sayfa"
+              limitMB={sizeLimit.limitMB}
+              warning={i === (slots[0] ? 1 : 0) ? sizeLimit.message : null}
               language={language}
               accept="image/*"
               disabled={busy}

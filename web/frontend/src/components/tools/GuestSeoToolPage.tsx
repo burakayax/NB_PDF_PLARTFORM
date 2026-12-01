@@ -44,6 +44,7 @@ type Props = {
  */
 import { ON_DEVICE_SEO_TOOLS } from "../../lib/onDeviceTools";
 import { ToolPageContext } from "../common/toolPageContext";
+import { AI_MEMBER_SEO_TOOLS } from "../../lib/aiMemberTools";
 export { ON_DEVICE_SEO_TOOLS };
 
 export function GuestSeoToolPage({ slug, language, onLogin, onRegister, children, wide, isAuthenticated, onOpenApp, userName, overlay }: Props) {
@@ -128,7 +129,9 @@ export function GuestSeoToolPage({ slug, language, onLogin, onRegister, children
         <div className="text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[12px] font-semibold text-cyan-300">
             <Sparkles className="h-3.5 w-3.5" />
-            {onDevice
+            {AI_MEMBER_SEO_TOOLS.has(slug)
+              ? tr ? "Yapay zekâ · Üyelik gerekir · Kurulum yok" : "AI · Membership required · No install"
+              : onDevice
               ? tr ? "Ücretsiz · Gizli · Kurulum yok" : "Free · Private · No install"
               : tr ? "Ücretsiz · Güvenli · Kurulum yok" : "Free · Secure · No install"}
           </span>

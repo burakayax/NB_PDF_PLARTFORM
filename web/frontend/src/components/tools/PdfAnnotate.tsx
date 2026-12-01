@@ -1,3 +1,4 @@
+import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 import { createPortal } from "react-dom";
@@ -204,18 +205,11 @@ export function PdfAnnotate({ language, initialFile }: { language: Language; acc
     | null
   >(null); // select modu: taşıma/boyutlandırma sürükleme durumu
 
+  const sizeLimit = useToolSizeLimit(language, { paidCapMB: 150 });
   const openFile = useCallback(
     async (f: File) => {
       setError(null);
-      // Cihazda işlenen araçta çok büyük dosya tarayıcıyı kilitleyebilir → nazik uyarı.
-      if (f.size > 150 * 1024 * 1024) {
-        setError(
-          tr
-            ? "Dosya çok büyük (150 MB üzeri). Cihazda işlemek için daha küçük bir PDF deneyin."
-            : "File too large (over 150 MB). Try a smaller PDF for on-device processing.",
-        );
-        return;
-      }
+      if (sizeLimit.reject([f])) return;
       try {
         const bytes = new Uint8Array(await f.arrayBuffer());
         setSrcBytes(bytes);
@@ -704,6 +698,8 @@ export function PdfAnnotate({ language, initialFile }: { language: Language; acc
         <div className="tool-form">
           <WorkspaceUploadField
             toolId="pdf-yorumla"
+            limitMB={sizeLimit.limitMB}
+            warning={sizeLimit.message}
             language={language}
             accept=".pdf,application/pdf"
             label={tr ? "PDF'i buraya sürükle" : "Drag your PDF here"}

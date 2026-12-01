@@ -4,7 +4,10 @@ import { Lock, Loader2, ShieldCheck, Trash2, UploadCloud, Zap, type LucideIcon }
 import type { Language } from "../../i18n/landing";
 import { TOOLS, TOOL_HUE, HUES } from "../../lib/toolCatalog";
 import { isOnDeviceTool } from "../../lib/onDeviceTools";
+import { toolAccessBadge } from "../../lib/toolAccess";
+import { GUEST_FILE_LIMIT_MB, uploadAreaHint, useFileLimitMB } from "../../lib/uploadLimits";
 import { getToolBenefits } from "./toolBenefits";
+import { TotalSizeWarning } from "./TotalSizeWarning";
 import { useToolPageContext } from "./toolPageContext";
 
 /**
@@ -44,8 +47,14 @@ type Props = {
   showBenefits?: boolean;
   /** Bırakma alanının başlığı — verilmezse araca göre standart metin. */
   title?: string;
-  /** Başlığın altındaki ince satır (ör. kabul edilen biçimler, boyut sınırı). */
+  /** Başlığın altındaki ince satır (ör. kabul edilen biçimler). Boyut sınırını buraya yazma. */
   hint?: string;
+  /** Aracın uyguladığı boyut sınırı (MB). Panel bunu ve ücretsizse «ücretsiz»i satıra ekler. */
+  limitMB?: number | null;
+  /** Sınır MB yerine başka birimle anlatılacaksa (ör. sayfa); verilirse `limitMB` yazısının yerine geçer. */
+  limitLabel?: (free: boolean) => string;
+  /** Dosya kabul edilmediyse alanın altında sarı uyarı. */
+  warning?: string | null;
   /** Kök öğeye eklenecek sınıf — araç formlarının ızgarasında tam satır kaplaması için. */
   className?: string;
   onFiles: (files: File[]) => void;
@@ -73,6 +82,9 @@ export function ToolUploadPanel({
   showBenefits = true,
   title,
   hint,
+  limitMB = null,
+  limitLabel,
+  warning,
   className,
   onFiles,
 }: Props) {
@@ -85,6 +97,11 @@ export function ToolUploadPanel({
   const { Icon, tile, icon } = toolVisual(toolId);
   const onDevice = isOnDeviceTool(toolId);
   const benefits = getToolBenefits(toolId);
+  // «Ücretsiz» yalnız ücretsiz araçta ve misafir/ücretsiz üye düzeyinde yazılır.
+  const userLimitMB = useFileLimitMB();
+  const tone = tool ? toolAccessBadge(tool, true).tone : null;
+  const isFree = userLimitMB === GUEST_FILE_LIMIT_MB && (tone === "guest" || tone === "account");
+  const limitText = limitLabel ? limitLabel(isFree) : uploadAreaHint(limitMB, Boolean(multiple), isFree, tr ? "tr" : "en");
   // Araç zaten kendini anlatan bir sayfanın içindeyse (misafir araç sayfası)
   // başlık şeridi ve fayda kutuları aynı şeyi üçüncü kez söylemiş olur.
   const { describesTool, showBenefitsAnyway } = useToolPageContext();
@@ -98,6 +115,12 @@ export function ToolUploadPanel({
     if (!files.length) return;
     onFiles(multiple ? files : files.slice(0, 1));
   };
+
+  const chipColors = [
+    { box: "border-sky-400/40 bg-sky-500/15 text-sky-100", icon: "text-sky-300" },
+    { box: "border-violet-400/40 bg-violet-500/15 text-violet-100", icon: "text-violet-300" },
+    { box: "border-fuchsia-400/40 bg-fuchsia-500/15 text-fuchsia-100", icon: "text-fuchsia-300" },
+  ];
 
   const chips: { Icon: LucideIcon; label: string }[] = onDevice
     ? [
@@ -187,17 +210,17 @@ export function ToolUploadPanel({
                     : tr ? "Dosyayı buraya sürükle" : "Drag your file here"))}
             </p>
             <p className="nb-dropzone__hint relative mt-1.5 text-sm">
-              {hint ?? (tr ? "ya da tıklayıp seç" : "or click to choose")}
+              {[hint ?? (tr ? "ya da tıklayıp seç" : "or click to choose"), limitText].filter(Boolean).join(" · ")}
             </p>
-            <div className="relative mt-6 hidden flex-wrap items-center justify-center gap-2 text-[12px] font-semibold text-slate-300 sm:flex">
-              {chips.map((c) => {
+            <div className="relative mt-6 hidden flex-wrap items-center justify-center gap-2 text-[12px] font-semibold sm:flex">
+              {chips.map((c, i) => {
                 const ChipIcon = c.Icon;
                 return (
                   <span
                     key={c.label}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5"
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 ${chipColors[i % chipColors.length].box}`}
                   >
-                    <ChipIcon className="h-3 w-3 text-slate-400" />
+                    <ChipIcon className={`h-3 w-3 ${chipColors[i % chipColors.length].icon}`} />
                     {c.label}
                   </span>
                 );
@@ -206,6 +229,8 @@ export function ToolUploadPanel({
           </>
         )}
       </div>
+
+      <TotalSizeWarning message={warning ?? null} className="mt-3" />
 
       {showBenefits && !compact && (!describesTool || showBenefitsAnyway) && (
         <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">

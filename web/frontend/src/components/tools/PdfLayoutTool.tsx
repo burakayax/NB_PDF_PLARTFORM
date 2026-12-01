@@ -11,6 +11,7 @@
  * Kitapçıkta sıralamayı kullanıcı düşünmez; yazdırma yönergesi ekranda yazılıdır
  * çünkü yanlış yazdırma ancak kâğıt katlandıktan sonra fark edilir.
  */
+import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 import { createPortal } from "react-dom";
@@ -439,9 +440,11 @@ export function PdfLayoutTool({
   const [hata, setHata] = useState<string | null>(null);
   const [sonuc, setSonuc] = useState<Sonuc | null>(null);
 
+  const sizeLimit = useToolSizeLimit(language, { paidCapMB: null });
   const dosyaYukle = useCallback(
     async (f: File | undefined) => {
       if (!f) return;
+      if (sizeLimit.reject([f])) return;
       setHata(null);
       try {
         const buf = await f.arrayBuffer();
@@ -512,6 +515,8 @@ export function PdfLayoutTool({
         <div className="tool-form">
           <WorkspaceUploadField
             toolId="sayfa-duzeni"
+            limitMB={sizeLimit.limitMB}
+            warning={sizeLimit.message}
             language={language}
             accept="application/pdf,.pdf"
             label={t.dropTitle}

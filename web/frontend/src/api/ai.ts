@@ -197,8 +197,10 @@ export async function aiDetectSensitive(
   text: string,
   lang: "tr" | "en",
   token: string | null,
+  /** Belgenin parmak izi: bu aramanın hakkı, aynı belgenin bir kez gizlenmesini de kapsar. */
+  docSha256?: string,
 ): Promise<{ items: SensitiveItem[]; quota?: AiQuota }> {
-  const d = await postAi<{ items?: SensitiveItem[]; quota?: AiQuota }>("detect-sensitive", { text, lang }, token);
+  const d = await postAi<{ items?: SensitiveItem[]; quota?: AiQuota }>("detect-sensitive", { text, lang, docSha256 }, token);
   return { items: Array.isArray(d.items) ? d.items : [], quota: d.quota };
 }
 

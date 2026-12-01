@@ -14,6 +14,12 @@ type Props = {
   label?: string;
   /** Başlığın altındaki ince satır (kabul edilen biçimler, boyut sınırı…). */
   note?: string;
+  /** Aracın uyguladığı boyut sınırı (MB). */
+  limitMB?: number | null;
+  /** Sınır MB yerine başka birimle anlatılacaksa (ör. sayfa). */
+  limitLabel?: (free: boolean) => string;
+  /** Dosya kabul edilmediyse alanın altında sarı uyarı. */
+  warning?: string | null;
   /** Üstteki araç adı + açıklama + çalışma yeri rozeti gizlensin mi? */
   hideHeader?: boolean;
   /** Üç fayda kutusu gizlensin mi? */
@@ -38,6 +44,9 @@ export function WorkspaceUploadField({
   appendMode,
   label,
   note,
+  limitMB,
+  limitLabel,
+  warning,
   hideHeader,
   hideBenefits,
   onFiles,
@@ -55,6 +64,9 @@ export function WorkspaceUploadField({
       showBenefits={!hideBenefits}
       title={label}
       hint={note}
+      limitMB={limitMB}
+      limitLabel={limitLabel}
+      warning={warning}
       onFiles={onFiles}
     />
   );
