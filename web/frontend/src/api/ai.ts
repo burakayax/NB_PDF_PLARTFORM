@@ -100,6 +100,9 @@ export async function fetchAiQuota(token: string | null): Promise<AiQuota | null
   }
 }
 
+/** Yapay zekâ hakkı değiştiğinde üst çubuğun beklemeden yenilenmesi için. */
+export const AI_QUOTA_CHANGED_EVENT = "nb:ai-quota-changed";
+
 /** İlk 7 gün sınırını kaldırır; o paket ödemesinin 7 günlük iade garantisi sona erer. */
 export async function unlockAiRefundHold(token: string | null): Promise<AiQuota> {
   const res = await fetch(`${getSaasApiBase()}/api/ai/refund-hold/unlock`, {
@@ -110,6 +113,7 @@ export async function unlockAiRefundHold(token: string | null): Promise<AiQuota>
   });
   const data = (await res.json().catch(() => ({}))) as { quota?: AiQuota; message?: string; error?: string };
   if (!res.ok || !data.quota) throw new Error(data.message ?? data.error ?? "İşlem tamamlanamadı.");
+  window.dispatchEvent(new Event(AI_QUOTA_CHANGED_EVENT));
   return data.quota;
 }
 

@@ -177,7 +177,7 @@ export function AiCreditBadge({
   const credits = creditBalance(quota);
   const monthlyEmpty = monthly <= 0;
   return (
-    <span className="inline-flex flex-wrap items-center gap-1.5">
+    <span className={`inline-flex flex-wrap items-center gap-1.5 ${quota.hold ? "w-full basis-full" : ""}`}>
       {(quota.limit ?? 0) > 0 && (
         <>
           <span

@@ -362,6 +362,7 @@ export function TeamDashboard({ language: _language, accessToken, isOwner = true
         <BillingInfoModal
           open={true}
           consentOnly={!isOwner}
+          seatsOnly={true}
           accessToken={accessToken}
           language={_language}
           onClose={() => setSeatPayment(null)}

@@ -41,6 +41,8 @@ export interface BillingInfoModalProps {
   onComplete: () => void;
   /** Yönetici, paket sahibi adına alırken: fatura alanları sorulmaz, yalnız satın alma onayları alınır. */
   consentOnly?: boolean;
+  /** Yalnız ek koltuk alımı: paket iade garantisi kutusu yerine koltuk iade kuralı gösterilir. */
+  seatsOnly?: boolean;
 }
 
 // FIX 2: Tam ISO 3166-1 ülke listesi — Türkiye en başta
@@ -360,6 +362,7 @@ export function BillingInfoModal({
   onClose,
   onComplete,
   consentOnly = false,
+  seatsOnly = false,
 }: BillingInfoModalProps) {
   const tr = language === "tr";
   const [loading, setLoading] = useState(false);
@@ -1103,6 +1106,13 @@ export function BillingInfoModal({
                 </div>
 
                 {/* Blok B: Gönüllü iade garantisi — öne çıkan kutu */}
+                {seatsOnly ? (
+                  <p role="note" className="rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-2.5 text-[12px] leading-relaxed text-amber-200">
+                    {tr
+                      ? "Ek koltuk ücreti tek başına iade edilmez. Yalnız paketiniz 7 günlük iade süresinde iade edilirse koltuk ücreti de birlikte iade edilir."
+                      : "Extra seat fees are not refunded on their own. They are refunded only together with your plan, if the plan is refunded within its 7-day window."}
+                  </p>
+                ) : (
                 <div className="relative overflow-hidden rounded-2xl border border-emerald-400/35 bg-gradient-to-br from-emerald-500/[0.16] via-emerald-500/[0.07] to-transparent p-4 shadow-[0_10px_30px_-18px_rgba(16,185,129,0.6)]">
                   <div className="flex items-start gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/20 text-xl ring-1 ring-emerald-300/30" aria-hidden>🛡️</span>
@@ -1131,6 +1141,7 @@ export function BillingInfoModal({
                       : "To prevent abuse, limits may apply to repeated refund requests."}
                   </p>
                 </div>
+                )}
 
                 {/* Ön bilgilendirme onayı */}
                 <label className="flex cursor-pointer gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-3 text-left text-[12px] leading-relaxed text-slate-400 transition duration-150 hover:border-white/[0.16] has-[:checked]:border-indigo-400/40 has-[:checked]:bg-indigo-500/[0.07]">

@@ -32,3 +32,21 @@ describe("yönetici alımı: yalnız satın alma onayı", () => {
     expect(posts[0]).toMatch(/\/api\/billing\/consent$/);
   });
 });
+
+describe("yalnız ek koltuk alımı", () => {
+  const mount = (seatsOnly: boolean) => {
+    vi.stubGlobal("fetch", async () => ({ ok: true, status: 200, json: async () => ({}) }));
+    render(<BillingInfoModal open consentOnly seatsOnly={seatsOnly} language="tr" accessToken="jwt" onClose={() => {}} onComplete={() => {}} />);
+  };
+
+  it("paket iade garantisi gösterilmez, koltuk iade kuralı yazar", async () => {
+    mount(true);
+    expect((await screen.findByRole("note")).textContent).toContain("Ek koltuk ücreti tek başına iade edilmez");
+    expect(screen.queryByText("7 Gün Tam İade Garantisi")).toBeNull();
+  });
+
+  it("paket alımında garanti kutusu durur", async () => {
+    mount(false);
+    expect(await screen.findByText("7 Gün Tam İade Garantisi")).toBeTruthy();
+  });
+});
