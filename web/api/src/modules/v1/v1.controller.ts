@@ -8,7 +8,7 @@ import {
   MAX_TRANSLATE_CHARS,
   docCreditUnits,
 } from "../ai/ai.service.js";
-import { getAiQuota, reserveAiQuota, refundAiQuota } from "../ai/ai.quota.js";
+import { getAiQuota, reserveAiQuota, refundAiQuota, type AiReceipt } from "../ai/ai.quota.js";
 import { extractPdfText } from "../../lib/pdf-text.js";
 import { problem } from "./v1.errors.js";
 import type { ApiUser } from "./v1.middleware.js";
@@ -51,7 +51,11 @@ function getLang(req: Request): "tr" | "en" {
  */
 async function reserveCredit(res: Response, op: string, units = 1): Promise<boolean> {
   const u = apiUser(res);
-  if (await reserveAiQuota(u.id, u.plan, u.role, op, units)) return false;
+  const receipt = await reserveAiQuota(u.id, u.plan, u.role, op, units);
+  if (receipt) {
+    res.locals.aiReceipt = receipt;
+    return false;
+  }
   problem(res, 402, "insufficient_credits", "AI krediniz tükendi. Kredi paketi (top-up) ekleyin.");
   return true;
 }
@@ -59,7 +63,7 @@ async function reserveCredit(res: Response, op: string, units = 1): Promise<bool
 /** İstek karşılanamadıysa rezerve edilen krediyi iade eder. */
 async function releaseCredit(res: Response, units = 1): Promise<void> {
   const u = apiUser(res);
-  await refundAiQuota(u.id, u.plan, u.role, units);
+  await refundAiQuota(u.id, u.plan, u.role, units, res.locals.aiReceipt as AiReceipt | undefined);
 }
 
 /** Yanıt: kalan krediyi başlık ve gövdeye ekle (düşüm rezervasyonda yapıldı). */

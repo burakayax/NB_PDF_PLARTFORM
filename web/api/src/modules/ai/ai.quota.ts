@@ -1,6 +1,6 @@
 import { prisma } from "../../lib/prisma.js";
 import { env } from "../../config/env.js";
-import { TOPUP_PACKS as TOPUP_PACKS_LIST, businessMonthlyAiCredits } from "../../lib/plan-catalogue.js";
+import { TOPUP_PACKS as TOPUP_PACKS_LIST } from "../../lib/plan-catalogue.js";
 import { recordTeamActivity } from "../../lib/team-activity.js";
 import { getSavedLimits } from "../../lib/packages-config.service.js";
 
@@ -44,42 +44,93 @@ export async function resolveAiLimit(plan: string | undefined, role: string | un
 
 /** Aylık hakkın hangi sayaçtan düşeceği ve sınırı. */
 export type AiAccount = {
-  /** Aylık sayacın tutulduğu kullanıcı (Business ekibinde: ekip SAHİBİ). Satın alınan kredi kişiseldir. */
+  /** Aylık sayacın tutulduğu kullanıcı (Business ekibinde: ekip SAHİBİ). */
   usageUserId: string;
+  /**
+   * Satın alınmış kredinin harcanacağı cüzdanlar, sırayla. Business ekip üyesinde önce ekip
+   * sahibinin kredisi (ORTAK HAVUZ), o yetmezse üyenin kendi kredisi.
+   */
+  wallets: string[];
   plan: string | undefined;
   limit: number | null;
   teamMember: boolean;
 };
 
 /**
- * BUSINESS YAPAY ZEKÂ HAKKI EKİP HAVUZUDUR: sahibi ve tüm üyeler ekip sahibinin sayacından harcar,
- * sınır ek koltukla büyür. Eskiden her üye kendi 100 hakkını alıyordu; üye çıkarıp yenisini eklemek
- * de sıfırdan hak doğuruyordu.
+ * BUSINESS YAPAY ZEKÂ HAKKI EKİP HAVUZUDUR: sahibi ve tüm üyeler ekip sahibinin sayacından harcar.
+ * Hak SABİTTİR, ek koltukla büyümez. Ekip sahibinin satın aldığı kredi de ekiple ortaktır.
  *
  * Plan oturum anahtarından değil veritabanından doğrulanır: anahtar 15 dakika boyunca eski planı
  * taşıyabilir, ekipten çıkarılan üye bu sürede havuzdan harcayamamalı.
  */
 export async function resolveAiAccount(userId: string, plan?: string, role?: string): Promise<AiAccount> {
-  if (role === "ADMIN" || plan !== "BUSINESS") {
-    return { usageUserId: userId, plan, limit: await resolveAiLimit(plan, role), teamMember: false };
-  }
+  const personal = async (p: string | undefined): Promise<AiAccount> => ({
+    usageUserId: userId,
+    wallets: [userId],
+    plan: p,
+    limit: await resolveAiLimit(p, role),
+    teamMember: false,
+  });
+  if (role === "ADMIN" || plan !== "BUSINESS") return personal(plan);
   const user = await prisma.user.findUnique({
     where: { id: userId },
     select: { plan: true, isTeamMember: true, teamOwnerId: true },
   });
-  if (user && user.plan !== "BUSINESS") {
-    return { usageUserId: userId, plan: user.plan, limit: await resolveAiLimit(user.plan, role), teamMember: false };
-  }
+  if (user && user.plan !== "BUSINESS") return personal(user.plan);
   const teamMember = Boolean(user?.isTeamMember && user.teamOwnerId);
   const ownerId = teamMember ? user!.teamOwnerId! : userId;
-  const team = await prisma.team.findUnique({ where: { ownerId }, select: { extraSeats: true } });
-  const base = (await resolveAiLimit("BUSINESS", role)) ?? 0;
   return {
     usageUserId: ownerId,
+    wallets: teamMember ? [ownerId, userId] : [userId],
     plan: "BUSINESS",
-    limit: businessMonthlyAiCredits(team?.extraSeats ?? 0, base),
+    limit: await resolveAiLimit("BUSINESS", role),
     teamMember,
   };
+}
+
+/** Kullanıcının harcayabileceği satın alınmış kredi (ekip havuzu dahil). */
+async function walletBalances(wallets: string[]): Promise<Array<{ userId: string; balance: number }>> {
+  const out: Array<{ userId: string; balance: number }> = [];
+  for (const id of wallets) {
+    const row = await prisma.user.findUnique({ where: { id }, select: { bonusAiCredits: true } });
+    out.push({ userId: id, balance: Math.max(0, row?.bonusAiCredits ?? 0) });
+  }
+  return out;
+}
+
+export async function getSpendableBonus(userId: string, plan?: string, role?: string): Promise<number> {
+  const { wallets } = await resolveAiAccount(userId, plan, role);
+  return (await walletBalances(wallets)).reduce((sum, w) => sum + w.balance, 0);
+}
+
+/** Düşülen hakkın kaynağı: iade AYNI yere döner (ekip kredisi üyeye, üye kredisi ekibe geçmez). */
+export type AiReceipt = {
+  monthly: { userId: string; yearMonth: string; units: number } | null;
+  bonus: Array<{ userId: string; units: number }>;
+};
+
+const emptyReceipt = (): AiReceipt => ({ monthly: null, bonus: [] });
+
+/** Makbuzdaki kaynaklara iade: önce satın alınmış kredi, sonra aylık hak. Makbuz eksiltilir. */
+async function refundToReceipt(receipt: AiReceipt, units: number): Promise<void> {
+  let left = units;
+  for (let i = receipt.bonus.length - 1; i >= 0 && left > 0; i--) {
+    const part = receipt.bonus[i]!;
+    const back = Math.min(part.units, left);
+    if (back <= 0) continue;
+    await prisma.user.updateMany({ where: { id: part.userId }, data: { bonusAiCredits: { increment: back } } });
+    part.units -= back;
+    left -= back;
+  }
+  const m = receipt.monthly;
+  if (left > 0 && m && m.units > 0) {
+    const back = Math.min(m.units, left);
+    await prisma.aiUsage.updateMany({
+      where: { userId: m.userId, yearMonth: m.yearMonth, count: { gte: back } },
+      data: { count: { decrement: back } },
+    });
+    m.units -= back;
+  }
 }
 
 export type AiQuota = {
@@ -112,14 +163,14 @@ export async function getAiQuota(
   plan?: string,
   role?: string,
 ): Promise<AiQuota> {
-  const { usageUserId, limit } = await resolveAiAccount(userId, plan, role);
+  const { usageUserId, wallets, limit } = await resolveAiAccount(userId, plan, role);
   const yearMonth = currentYearMonth();
-  const [row, user] = await Promise.all([
+  const [row, balances] = await Promise.all([
     prisma.aiUsage.findUnique({ where: { userId_yearMonth: { userId: usageUserId, yearMonth } } }),
-    prisma.user.findUnique({ where: { id: userId }, select: { bonusAiCredits: true } }),
+    walletBalances(wallets),
   ]);
   const used = row?.count ?? 0;
-  const bonus = Math.max(0, user?.bonusAiCredits ?? 0);
+  const bonus = balances.reduce((sum, w) => sum + w.balance, 0);
   const monthlyRemaining = limit === null ? null : Math.max(0, limit - used);
   return {
     used,
@@ -154,7 +205,6 @@ export async function hasAiQuota(
  * yapılıyor, düşüm en sonda uygulanıyordu; 1 hakkı kalan bir kullanıcı aynı anda
  * 20 istek göndererek 20 ücretli çağrı yaptırabiliyordu.
  *
- * @returns rezerve edildiyse `true`; hak kalmadıysa `false`.
  */
 /**
  * Hak rezerve eder. `units` > 1 olabilir: maliyeti belge boyutuyla büyüyen
@@ -163,6 +213,8 @@ export async function hasAiQuota(
  * NEDEN ÖNEMLİ: Çeviri, belgeyi parçalara bölüp her parça için ayrı model
  * çağrısı yapar. Tek hak düşseydi 200 sayfalık bir belge, bir özetin ~80 katı
  * maliyet çıkarır ve abonelik ücretini kat kat aşardı.
+ *
+ * @returns rezerve edildiyse hakkın kaynağını tutan makbuz; hak kalmadıysa `false`.
  */
 export async function reserveAiQuota(
   userId: string,
@@ -170,7 +222,7 @@ export async function reserveAiQuota(
   role?: string,
   op?: string,
   units = 1,
-): Promise<boolean> {
+): Promise<AiReceipt | false> {
   const need = Math.max(1, Math.floor(units));
   const account = await resolveAiAccount(userId, plan, role);
   const ok = await reserveFromAccount(account, userId, op, need);
@@ -183,18 +235,19 @@ async function reserveFromAccount(
   userId: string,
   op: string | undefined,
   need: number,
-): Promise<boolean> {
+): Promise<AiReceipt | false> {
   const yearMonth = currentYearMonth();
-  const { usageUserId, limit } = account;
+  const { usageUserId, wallets, limit } = account;
+  const fromMonthly = (): AiReceipt => ({ monthly: { userId: usageUserId, yearMonth, units: need }, bonus: [] });
 
   // Sınırsız (admin): yalnızca sayaç ilerlet.
   if (limit === null) {
     await bumpUsageCounters(usageUserId, yearMonth, op, { incrementCount: true, amount: need });
-    return true;
+    return fromMonthly();
   }
   if (limit <= 0) {
     // Aylık hak yok; yalnızca satın alınmış ek kredi kullanılabilir.
-    return reserveFromBonus(userId, yearMonth, op, need);
+    return reserveFromBonus(wallets, userId, yearMonth, op, need);
   }
 
   // 1) Aylık kotadan koşullu düşüm — satır varsa ve TAMAMI sığıyorsa tek adımda artır.
@@ -204,7 +257,7 @@ async function reserveFromAccount(
   });
   if (claimed.count === 1) {
     await bumpOperationCounter(usageUserId, yearMonth, op);
-    return true;
+    return fromMonthly();
   }
 
   // 2) Satır henüz yoksa oluştur. Aynı anda başka istek oluşturduysa (benzersizlik
@@ -217,7 +270,7 @@ async function reserveFromAccount(
       await prisma.aiUsage.create({
         data: { userId: usageUserId, yearMonth, count: need, operationCounts: op ? { [op]: 1 } : undefined },
       });
-      return true;
+      return fromMonthly();
     } catch {
       const retry = await prisma.aiUsage.updateMany({
         where: { userId: usageUserId, yearMonth, count: { lte: limit - need } },
@@ -225,13 +278,13 @@ async function reserveFromAccount(
       });
       if (retry.count === 1) {
         await bumpOperationCounter(usageUserId, yearMonth, op);
-        return true;
+        return fromMonthly();
       }
     }
   }
 
   // 3) Aylık kota yetmedi → satın alınmış ek krediden düş.
-  return reserveFromBonus(userId, yearMonth, op, need);
+  return reserveFromBonus(wallets, userId, yearMonth, op, need);
 }
 
 /**
@@ -245,14 +298,18 @@ export async function reservePurchasedCredits(
   role: string | undefined,
   op: string | undefined,
   units: number,
-): Promise<boolean> {
+): Promise<AiReceipt | false> {
   const need = Math.max(1, Math.floor(units));
   const yearMonth = currentYearMonth();
   if (role === "ADMIN") {
     await bumpUsageCounters(userId, yearMonth, op, { incrementCount: false });
-    return true;
+    return emptyReceipt();
   }
-  return reserveFromBonus(userId, yearMonth, op, need);
+  const row = await prisma.user.findUnique({ where: { id: userId }, select: { plan: true } });
+  const account = await resolveAiAccount(userId, row?.plan, role);
+  const ok = await reserveFromBonus(account.wallets, userId, yearMonth, op, need);
+  if (ok && account.teamMember) await recordTeamActivity(userId, `ai-${op ?? "islem"}`);
+  return ok;
 }
 
 /** `reservePurchasedCredits` ile düşülen krediyi (iş hata verirse) geri yükler. Admin: işlem yok. */
@@ -260,28 +317,57 @@ export async function refundPurchasedCredits(
   userId: string,
   role: string | undefined,
   units: number,
+  receipt?: AiReceipt | null,
 ): Promise<void> {
   if (role === "ADMIN") return;
   const back = Math.max(1, Math.floor(units));
+  if (receipt) return refundToReceipt(receipt, back);
   await prisma.user.updateMany({ where: { id: userId }, data: { bonusAiCredits: { increment: back } } });
 }
 
-/** Ek (satın alınmış) krediden koşullu düşüm — tamamı yoksa hiç düşmez. */
+/**
+ * Satın alınmış krediden koşullu düşüm — tamamı yoksa HİÇ düşmez. Tek cüzdan yetmiyorsa
+ * cüzdanlar sırayla birlikte kullanılır.
+ */
 async function reserveFromBonus(
+  wallets: string[],
   userId: string,
   yearMonth: string,
   op?: string,
   units = 1,
-): Promise<boolean> {
-  const claimed = await prisma.user.updateMany({
-    where: { id: userId, bonusAiCredits: { gte: units } },
-    data: { bonusAiCredits: { decrement: units } },
-  });
-  if (claimed.count !== 1) {
+): Promise<AiReceipt | false> {
+  const take = async (id: string, amount: number): Promise<boolean> =>
+    (
+      await prisma.user.updateMany({
+        where: { id, bonusAiCredits: { gte: amount } },
+        data: { bonusAiCredits: { decrement: amount } },
+      })
+    ).count === 1;
+
+  const receipt = emptyReceipt();
+  for (const id of wallets) {
+    if (await take(id, units)) {
+      receipt.bonus.push({ userId: id, units });
+      await bumpOperationCounter(userId, yearMonth, op);
+      return receipt;
+    }
+  }
+  if (wallets.length < 2) return false;
+
+  let left = units;
+  for (const w of await walletBalances(wallets)) {
+    const part = Math.min(w.balance, left);
+    if (part > 0 && (await take(w.userId, part))) {
+      receipt.bonus.push({ userId: w.userId, units: part });
+      left -= part;
+    }
+  }
+  if (left > 0) {
+    await refundToReceipt(receipt, units - left);
     return false;
   }
   await bumpOperationCounter(userId, yearMonth, op);
-  return true;
+  return receipt;
 }
 
 /**
@@ -293,8 +379,10 @@ export async function refundAiQuota(
   plan?: string,
   role?: string,
   units = 1,
+  receipt?: AiReceipt | null,
 ): Promise<void> {
   const back = Math.max(1, Math.floor(units));
+  if (receipt && (receipt.monthly || receipt.bonus.length > 0)) return refundToReceipt(receipt, back);
   const yearMonth = currentYearMonth();
   const { usageUserId, limit } = await resolveAiAccount(userId, plan, role);
   if (limit === null) {

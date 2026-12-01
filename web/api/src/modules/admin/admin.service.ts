@@ -7,7 +7,7 @@ import { normalizeEmailForStorage } from "../../lib/email-identity-normalize.js"
 import { HttpError } from "../../lib/http-error.js";
 import { hashPassword } from "../../lib/password.js";
 import { prisma } from "../../lib/prisma.js";
-import { effectiveOrgPlan, syncTeamSafely } from "../../lib/team-entitlement.js";
+import { effectiveOrgPlan, syncTeamSafely, totalExtraSeats } from "../../lib/team-entitlement.js";
 import { createTeamForOwner } from "../team/team.service.js";
 import { getResolvedPackagesConfig, type LimitRow } from "../../lib/packages-config.service.js";
 import { applyTemporaryPlan } from "../organization/organization.service.js";
@@ -742,7 +742,8 @@ export async function setTeamExtraSeatsForAdmin(userId: string, extraSeats: numb
   await logAdminAudit(actor, "user.update", userId, `Ekip ek koltuk sayısı: ${team.extraSeats} → ${extraSeats} (${user.email})`, {
     extraSeats,
   });
-  return { extraSeats, totalPeople: team.maxSeats + extraSeats };
+  const seatGrants = await prisma.teamSeatGrant.findMany({ where: { teamId: team.id } });
+  return { extraSeats, totalPeople: team.maxSeats + totalExtraSeats({ extraSeats, seatGrants }) };
 }
 
 export async function createUserForAdmin(input: {

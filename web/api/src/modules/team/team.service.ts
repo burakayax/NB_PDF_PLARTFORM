@@ -13,17 +13,22 @@ import {
 import { businessMonthlyOps } from "../../lib/plan-catalogue.js";
 import {
   memberSeatCapacity,
+  totalExtraSeats,
   releaseTeamUser,
   syncTeamEntitlement,
   syncTeamSafely,
 } from "../../lib/team-entitlement.js";
 import { getSavedLimits } from "../../lib/packages-config.service.js";
 
-export async function createTeamForOwner(ownerId: string, ownerName: string) {
-  const existing = await prisma.team.findUnique({ where: { ownerId } });
+export async function createTeamForOwner(
+  ownerId: string,
+  ownerName: string,
+  db: Pick<typeof prisma, "team"> = prisma,
+) {
+  const existing = await db.team.findUnique({ where: { ownerId } });
   if (existing) return existing;
 
-  return prisma.team.create({
+  return db.team.create({
     data: {
       name: `${ownerName} Ekibi`,
       ownerId,
@@ -44,6 +49,7 @@ export async function inviteTeamMember(
     where: { id: teamId },
     include: {
       members: { where: { inviteStatus: { not: "REVOKED" } } },
+      seatGrants: true,
     },
   });
   if (!team) throw new HttpError(404, "Ekip bulunamadı.");
@@ -109,7 +115,8 @@ export async function acceptTeamInvite(token: string, userId: string) {
   }
 
   const seated = await prisma.teamMember.count({ where: { teamId: member.teamId, inviteStatus: "ACCEPTED" } });
-  if (seated >= memberSeatCapacity(member.team)) throw new HttpError(402, "SEAT_LIMIT_REACHED");
+  const seatGrants = await prisma.teamSeatGrant.findMany({ where: { teamId: member.teamId } });
+  if (seated >= memberSeatCapacity({ ...member.team, seatGrants })) throw new HttpError(402, "SEAT_LIMIT_REACHED");
 
   const updated = await prisma.teamMember.update({
     where: { id: member.id },
@@ -176,6 +183,7 @@ export async function getTeamDashboard(teamId: string, ownerId: string, range: A
   const team = await prisma.team.findUnique({
     where: { id: teamId },
     include: {
+      seatGrants: true,
       members: {
         include: {
           user: {
@@ -248,7 +256,7 @@ export async function getTeamDashboard(teamId: string, ownerId: string, range: A
     activeMembers: acceptedMembers.length,
     // Üye koltuğu (ekip sahibi toplam kişi sayısının içindedir, burada sayılmaz).
     totalSeats: memberSeatCapacity(team),
-    totalPeople: team.maxSeats + team.extraSeats,
+    totalPeople: team.maxSeats + totalExtraSeats(team),
     totalOpsThisMonth: acceptedMembers.reduce((s, m) => s + m.stats.thisMonthOps, 0),
     totalPagesAllTime: acceptedMembers.reduce((s, m) => s + m.stats.totalPagesProcessed, 0),
     totalFileSizeGB:
@@ -257,7 +265,12 @@ export async function getTeamDashboard(teamId: string, ownerId: string, range: A
       ) / 100,
   };
 
-  return { ...team, members: enrichedMembers.map(withoutInviteToken), summary };
+  // Süreli (ör. 1 aylık) koltuklardan yalnız süresi dolmamış olanlar ekrana gider.
+  const seatGrants = team.seatGrants
+    .filter((g) => g.endsAt.getTime() > Date.now())
+    .sort((a, b) => a.endsAt.getTime() - b.endsAt.getTime())
+    .map((g) => ({ seats: g.seats, endsAt: g.endsAt }));
+  return { ...team, seatGrants, members: enrichedMembers.map(withoutInviteToken), summary };
 }
 
 export async function setMemberRole(
@@ -288,6 +301,7 @@ export async function checkUsageAndNotify() {
   const teams = await prisma.team.findMany({
     where: { subscriptionStatus: "ACTIVE" },
     include: {
+      seatGrants: true,
       owner: {
         select: {
           email: true,
@@ -305,7 +319,7 @@ export async function checkUsageAndNotify() {
     const org = team.owner.organization;
     // Sayaç ay başında tembel sıfırlanır; geçen aydan kalan sayı bu ayın kullanımı sayılmaz.
     const usedOps = org && org.lastMonthlyReset >= monthStart ? org.currentMonthOperations : 0;
-    const poolLimit = businessMonthlyOps(team.extraSeats, savedBusinessBase);
+    const poolLimit = businessMonthlyOps(totalExtraSeats(team), savedBusinessBase);
     const usageRatio = usedOps / poolLimit;
     if (usageRatio >= 0.8 && usageRatio < 1.0) {
       const patronName = [team.owner.firstName, team.owner.lastName].filter(Boolean).join(" ") || team.owner.email;

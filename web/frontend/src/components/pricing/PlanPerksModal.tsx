@@ -223,7 +223,7 @@ function getPerks(planId: PlanId, language: Language, el: EditorLimits): PerkCat
         {
           label:
             planId === "BUSINESS"
-              ? tr ? `Ekip havuzu: ayda ${aiMonthly} yapay zekâ hakkı (+20 / ek koltuk); uzun belgede her 60 bin karakter 1 hak` : `Team pool: ${aiMonthly} AI credits a month (+20 per extra seat); long documents use 1 credit per 60,000 characters`
+              ? tr ? `Ekip havuzu: ayda ${aiMonthly} yapay zekâ hakkı (ek koltukla artmaz); uzun belgede her 60 bin karakter 1 hak` : `Team pool: ${aiMonthly} AI credits a month (extra seats add none); long documents use 1 credit per 60,000 characters`
               : tr ? `Ayda ${aiMonthly} yapay zekâ hakkı; uzun belgede her 60 bin karakter 1 hak` : `${aiMonthly} AI credits a month; long documents use 1 per 60,000 characters`,
           detail: tr
             ? "Her ay yenilenir. Bitince ek kredi paketiyle devam edersiniz; detaylı Sözleşme Denetçisi yalnız ek krediyle çalışır."

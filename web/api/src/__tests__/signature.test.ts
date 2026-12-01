@@ -193,7 +193,7 @@ describe("aylık kontenjan", () => {
       email: "a@b.com", name: "A", firstName: "A", plan: "BUSINESS", role: "USER",
       isTeamMember: false, teamOwnerId: null,
     });
-    teamFindUnique.mockResolvedValue({ extraSeats: 2, members: [{ userId: "u2" }] });
+    teamFindUnique.mockResolvedValue({ extraSeats: 2, seatGrants: [], members: [{ userId: "u2" }] });
     requestCount.mockResolvedValue(100);
     const k = await svc.imzaKontenjani("u1");
     expect(k.sinir).toBe(420);

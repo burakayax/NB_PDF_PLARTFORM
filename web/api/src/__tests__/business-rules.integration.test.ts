@@ -36,7 +36,9 @@ const { syncTeamEntitlement, syncAllTeams } = await import("../lib/team-entitlem
 const { acceptTeamInvite, createTeamForOwner, inviteTeamMember, revokeTeamMember, getTeamDashboard } = await import(
   "../modules/team/team.service.js"
 );
-const { reserveAiQuota, getAiQuota } = await import("../modules/ai/ai.quota.js");
+const { reserveAiQuota, getAiQuota, refundAiQuota, reservePurchasedCredits, refundPurchasedCredits } = await import(
+  "../modules/ai/ai.quota.js"
+);
 const { checkQuota, checkAndIncrementQuota, chargeExtraOperations, getQuotaSummary } = await import("../lib/quota.js");
 const { applyRefundToAccount, nextSubscriptionExpiry } = await import("../modules/payment/subscription-period.js");
 const { purgeUserDataBeforeDelete } = await import("../lib/account-purge.js");
@@ -210,18 +212,18 @@ describe("ekip havuzları", () => {
     const [a, b] = members;
     expect((await getAiQuota(owner.user.id, "BUSINESS")).limit).toBe(200);
 
-    expect(await reserveAiQuota(a!.user.id, "BUSINESS", "USER", "summarize", 150)).toBe(true);
+    expect(await reserveAiQuota(a!.user.id, "BUSINESS", "USER", "summarize", 150)).toBeTruthy();
     expect((await getAiQuota(b!.user.id, "BUSINESS")).monthlyRemaining).toBe(50);
-    expect(await reserveAiQuota(b!.user.id, "BUSINESS", "USER", "chat", 50)).toBe(true);
+    expect(await reserveAiQuota(b!.user.id, "BUSINESS", "USER", "chat", 50)).toBeTruthy();
     expect(await reserveAiQuota(owner.user.id, "BUSINESS", "USER", "chat", 1)).toBe(false);
 
     await revokeTeamMember(team.id, a!.memberRowId, owner.user.id);
     const fresh = await addMember(team.id);
     expect(await reserveAiQuota(fresh.user.id, "BUSINESS", "USER", "chat", 1)).toBe(false);
 
-    // Ek koltuk havuzu büyütür.
+    // Ek koltuk yapay zekâ hakkı EKLEMEZ.
     await prisma.team.update({ where: { id: team.id }, data: { extraSeats: 2 } });
-    expect((await getAiQuota(owner.user.id, "BUSINESS")).limit).toBe(240);
+    expect((await getAiQuota(owner.user.id, "BUSINESS")).limit).toBe(200);
   });
 
   it("ekipten çıkarılan üye eski oturum anahtarıyla havuzdan harcayamaz", async () => {
@@ -294,5 +296,108 @@ describe("abonelik süresi", () => {
     expect(nextSubscriptionExpiry(soon, "PRO", 30, now).getTime()).toBe(now + 30 * DAY);
     const forever = { ...org, subscriptionExpiry: new Date(now + 36_500 * DAY) };
     expect(nextSubscriptionExpiry(forever, "BUSINESS", 30, now).getTime()).toBe(now + 30 * DAY);
+  });
+});
+
+describe("satın alınan kredi ekip sahibinde ortak havuzdur", () => {
+  const bonusOf = async (id: string) => (await prisma.user.findUniqueOrThrow({ where: { id } })).bonusAiCredits;
+  const setBonus = (id: string, bonusAiCredits: number) => prisma.user.update({ where: { id }, data: { bonusAiCredits } });
+
+  it("üye, sahibin kredisiyle detaylı denetim yapabilir; iade sahibe döner", async () => {
+    const { owner, members } = await makeTeam(1);
+    const uid = members[0]!.user.id;
+    await setBonus(owner.user.id, 125);
+    await setBonus(uid, 0);
+    expect((await getAiQuota(uid, "BUSINESS")).bonus).toBe(125);
+
+    const receipt = await reservePurchasedCredits(uid, "USER", "contract-review", 90);
+    expect(receipt).toBeTruthy();
+    expect(await bonusOf(owner.user.id)).toBe(35);
+
+    await refundPurchasedCredits(uid, "USER", 90, receipt || undefined);
+    expect(await bonusOf(owner.user.id)).toBe(125);
+    expect(await bonusOf(uid)).toBe(0);
+  });
+
+  it("havuz yetmezse üyenin kendi kredisi tamamlar; iade herkesin kendi hesabına döner", async () => {
+    const { owner, members } = await makeTeam(1);
+    const uid = members[0]!.user.id;
+    await setBonus(owner.user.id, 60);
+    await setBonus(uid, 40);
+
+    expect(await reservePurchasedCredits(uid, "USER", "contract-review", 101)).toBe(false);
+    expect([await bonusOf(owner.user.id), await bonusOf(uid)]).toEqual([60, 40]);
+
+    const receipt = await reservePurchasedCredits(uid, "USER", "contract-review", 90);
+    expect([await bonusOf(owner.user.id), await bonusOf(uid)]).toEqual([0, 10]);
+    await refundPurchasedCredits(uid, "USER", 90, receipt || undefined);
+    expect([await bonusOf(owner.user.id), await bonusOf(uid)]).toEqual([60, 40]);
+  });
+
+  it("aylık havuz doluyken krediden düşülen işlem hata verirse aylık sayaç değil kredi geri döner", async () => {
+    const { owner, members } = await makeTeam(1);
+    const uid = members[0]!.user.id;
+    await setBonus(owner.user.id, 10);
+    expect(await reserveAiQuota(uid, "BUSINESS", "USER", "summarize", 199)).toBeTruthy();
+    const receipt = await reserveAiQuota(uid, "BUSINESS", "USER", "summarize", 5);
+    expect(await bonusOf(owner.user.id)).toBe(5);
+    await refundAiQuota(uid, "BUSINESS", "USER", 5, receipt || undefined);
+    expect(await bonusOf(owner.user.id)).toBe(10);
+    expect((await getAiQuota(uid, "BUSINESS")).used).toBe(199);
+  });
+
+  it("ekipten çıkan üye sahibin kredisini kullanamaz", async () => {
+    const { owner, team, members } = await makeTeam(1);
+    await setBonus(owner.user.id, 125);
+    await setBonus(members[0]!.user.id, 0);
+    await revokeTeamMember(team.id, members[0]!.memberRowId, owner.user.id);
+    expect(await reservePurchasedCredits(members[0]!.user.id, "USER", "contract-review", 90)).toBe(false);
+    expect(await bonusOf(owner.user.id)).toBe(125);
+  });
+});
+
+describe("1 aylık ek koltuk", () => {
+  const grant = (teamId: string, endsAt: Date, key: string) =>
+    prisma.teamSeatGrant.create({ data: { teamId, seats: 1, endsAt, checkoutConversationId: key } });
+
+  it("süresince 6. kişiyi açar; süre dolunca en son katılan askıya alınır, yeni koltukla geri gelir", async () => {
+    const { owner, team } = await makeTeam(4);
+    await grant(team.id, new Date(Date.now() + 30 * DAY), `${run}-ay1`);
+    const sixth = await addMember(team.id);
+    expect(await planOf(sixth.user.id)).toBe("BUSINESS");
+    expect((await getTeamDashboard(team.id, owner.user.id)).summary.totalPeople).toBe(6);
+
+    await prisma.teamSeatGrant.updateMany({ where: { teamId: team.id }, data: { endsAt: new Date(Date.now() - 1000) } });
+    const synced = await syncTeamEntitlement(owner.user.id);
+    expect(synced?.releasedUserIds).toEqual([sixth.user.id]);
+    expect(await planOf(sixth.user.id)).toBe("FREE");
+
+    await grant(team.id, new Date(Date.now() + 30 * DAY), `${run}-ay2`);
+    await syncTeamEntitlement(owner.user.id);
+    expect(await planOf(sixth.user.id)).toBe("BUSINESS");
+  });
+
+  it("iadesi yalnız o süreli koltuğu siler; paket koltuklarına dokunmaz", async () => {
+    const { owner, team } = await makeTeam(0);
+    await prisma.team.update({ where: { id: team.id }, data: { extraSeats: 2 } });
+    const key = `${run}-ay-iade`;
+    await grant(team.id, new Date(Date.now() + 30 * DAY), key);
+    await prisma.$transaction((tx) =>
+      applyRefundToAccount(tx, {
+        conversationId: key,
+        userId: owner.user.id,
+        organizationId: owner.org.id,
+        plan: "BUSINESS",
+        seatsOnly: true,
+        seatTerm: "MONTH",
+        extraSeats: 1,
+        subscriptionDays: 30,
+        cvPassHours: null,
+        bonusAiCredits: null,
+      }),
+    );
+    expect(await prisma.teamSeatGrant.count({ where: { teamId: team.id } })).toBe(0);
+    expect((await prisma.team.findUniqueOrThrow({ where: { id: team.id } })).extraSeats).toBe(2);
+    expect(await planOf(owner.user.id)).toBe("BUSINESS");
   });
 });

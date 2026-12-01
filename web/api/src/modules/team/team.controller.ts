@@ -14,7 +14,7 @@ import {
   setMemberRole,
 } from "./team.service.js";
 import { generateCSVReport, generateExcelReport } from "./report.generator.js";
-import { getSeatQuote } from "../../lib/seat-pricing.js";
+import { getSeatQuote, monthSeatQuote } from "../../lib/seat-pricing.js";
 import { memberSeatCapacity, syncTeamSafely } from "../../lib/team-entitlement.js";
 
 const teamRouter = Router();
@@ -97,8 +97,9 @@ teamRouter.get("/dashboard", async (req, res) => {
 
     await syncTeamSafely(userId);
     const [data, seatPurchase] = await Promise.all([getTeamDashboard(team.id, userId), getSeatQuote(userId)]);
-    // seatPurchase: dönem içinde ek koltuk fiyatı (null → şu an kendiliğinden satılamaz).
-    res.json({ ...data, seatPurchase });
+    // seatPurchase: paket bitimine kadar koltuk fiyatı (null → şu an kendiliğinden satılamaz).
+    // seatPurchaseMonth: 1 aylık koltuk fiyatı (null → pakette 30 günden az kaldı).
+    res.json({ ...data, seatPurchase, seatPurchaseMonth: monthSeatQuote(seatPurchase) });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Sunucu hatası.";
     res.status(500).json({ message: msg });
@@ -263,7 +264,7 @@ teamRouter.patch("/seats", async (req, res) => {
 
     const team = await prisma.team.findUnique({
       where: { ownerId: userId },
-      include: { members: { where: { inviteStatus: "ACCEPTED" } } },
+      include: { members: { where: { inviteStatus: "ACCEPTED" } }, seatGrants: true },
     });
     if (!team) {
       res.status(404).json({ message: "Ekip bulunamadı." });
@@ -277,10 +278,10 @@ teamRouter.patch("/seats", async (req, res) => {
       return;
     }
 
-    const capacity = memberSeatCapacity({ maxSeats: team.maxSeats, extraSeats });
+    const capacity = memberSeatCapacity({ maxSeats: team.maxSeats, extraSeats, seatGrants: team.seatGrants });
     if (team.members.length > capacity) {
       res.status(400).json({
-        message: `Aktif ${team.members.length} üye var. Önce üye çıkarın ya da en az ${Math.max(0, team.members.length - memberSeatCapacity({ maxSeats: team.maxSeats, extraSeats: 0 }))} ek koltuk bırakın.`,
+        message: `Aktif ${team.members.length} üye var. Önce üye çıkarın ya da en az ${Math.max(0, team.members.length - memberSeatCapacity({ maxSeats: team.maxSeats, extraSeats: 0, seatGrants: team.seatGrants }))} ek koltuk bırakın.`,
       });
       return;
     }

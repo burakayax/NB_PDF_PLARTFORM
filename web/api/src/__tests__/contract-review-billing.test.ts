@@ -170,7 +170,7 @@ describe("ödeme ve defter", () => {
   it("defter yazılamazsa kredi hemen geri verilir ve işlem başlamaz", async () => {
     m.logCreate.mockRejectedValue(new Error("db down"));
     await expect(ctl.startContractReviewController(mkReq(), mkRes() as never)).rejects.toMatchObject({ statusCode: 503 });
-    expect(m.refundPurchased).toHaveBeenCalledWith("u1", "USER", FULL_UNITS);
+    expect(m.refundPurchased).toHaveBeenCalledWith("u1", "USER", FULL_UNITS, undefined);
     expect(m.runFull).not.toHaveBeenCalled();
   });
 
@@ -211,7 +211,7 @@ describe("sonuç: imza ve iade", () => {
     const res = mkRes();
     await ctl.startContractReviewController(mkReq(), res as never);
     await vi.waitFor(() => expect(m.refundPurchased).toHaveBeenCalledTimes(1));
-    expect(m.refundPurchased).toHaveBeenCalledWith("u1", "USER", FULL_UNITS);
+    expect(m.refundPurchased).toHaveBeenCalledWith("u1", "USER", FULL_UNITS, undefined);
 
     const jobId = (res.payload as { jobId: string }).jobId;
     const sreq = mkReq();

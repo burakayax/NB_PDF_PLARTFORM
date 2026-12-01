@@ -259,7 +259,7 @@ export const PLANS: PlanDefinition[] = [
       yearly: { TRY: 1500000, USD: 50400 },
     },
     featuresTr: [
-      "Pro'daki her şey — ekip için ortak aylık 200 yapay zekâ hakkı (ek kişi başına +20); Sözleşme Denetçisi ek krediyle",
+      "Pro'daki her şey — ekip için ortak aylık 200 yapay zekâ hakkı (ek koltukla artmaz); Sözleşme Denetçisi ek krediyle",
       "Ekip yönetimi: siz dahil 5 kişi, ek kişiyle en çok 50 kişi",
       "Ekip paneli: kişi başı sunucu ve yapay zekâ kullanım raporu, tek fatura",
       "Ekip havuzu: ayda 5.000 sunucu işlemi (ek kişi başına +1.000)",
@@ -270,7 +270,7 @@ export const PLANS: PlanDefinition[] = [
       "Öncelikli destek: e-postan öne alınır",
     ],
     featuresEn: [
-      "Everything in Pro — a shared team pool of 200 AI credits a month (+20 per extra seat); Contract Auditor with extra credits",
+      "Everything in Pro — a shared team pool of 200 AI credits a month (extra seats do not add AI credits); Contract Auditor with extra credits",
       "Team management: 5 people including you, up to 50 with extra seats",
       "Team panel: per-member report of server and AI usage, one invoice",
       "Team pool: 5,000 server operations a month (+1,000 per extra seat)",

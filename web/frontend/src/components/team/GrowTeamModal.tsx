@@ -14,12 +14,16 @@ type Props = {
   open: boolean;
   onClose: () => void;
   currentExtraSeats: number;
-  /** null: şu an kendiliğinden koltuk satılamaz (süresiz/bitmiş paket). */
+  /** Paket bitimine kadar koltuk teklifi. null: şu an kendiliğinden satılamaz (süresiz/bitmiş paket). */
   seatPeriod: (SeatPeriod & { yearly: boolean }) | null;
-  onPurchaseIntent: (billingCycle: "MONTHLY" | "YEARLY", extraSeats: number) => void;
+  /** 1 aylık koltuk teklifi. null: pakette 30 günden az kaldı. */
+  seatMonth?: (SeatPeriod & { yearly: boolean }) | null;
+  onPurchaseIntent: (billingCycle: "MONTHLY" | "YEARLY", extraSeats: number, term: SeatTerm) => void;
 };
 
-export function GrowTeamModal({ open, onClose, currentExtraSeats, seatPeriod, onPurchaseIntent }: Props) {
+export type SeatTerm = "MONTH" | "PERIOD";
+
+export function GrowTeamModal({ open, onClose, currentExtraSeats, seatPeriod, seatMonth = null, onPurchaseIntent }: Props) {
   const { currency } = useCheckoutCurrency();
   const { pricing } = useSettings();
   const seatUnits = seatUnitFrom(pricing);
@@ -34,12 +38,16 @@ export function GrowTeamModal({ open, onClose, currentExtraSeats, seatPeriod, on
       : `$${n.toFixed(2)}`;
 
   const [newSeats, setNewSeats] = useState(1);
+  const [term, setTerm] = useState<SeatTerm>("PERIOD");
+  const activeTerm: SeatTerm = term === "MONTH" && seatMonth ? "MONTH" : "PERIOD";
+  const quote = activeTerm === "MONTH" ? seatMonth : seatPeriod;
 
   const basePeople = 5;
   const currentTotal = basePeople + currentExtraSeats;
   const newTotal = currentTotal + newSeats;
-  const periodTotal = seatPeriod ? newSeats * unitPrice * seatPeriod.factor : 0;
-  const periodEnd = seatPeriod ? new Date(seatPeriod.periodEndsAt).toLocaleDateString("tr-TR") : "";
+  const dateTr = (iso: string) => new Date(iso).toLocaleDateString("tr-TR");
+  const periodTotal = quote ? newSeats * unitPrice * quote.factor : 0;
+  const periodEnd = quote ? dateTr(quote.periodEndsAt) : "";
   const canBuy = !PRICES_HIDDEN && seatPeriod !== null && currentTotal < 5 + MAX_EXTRA_SEATS;
 
   if (!open) return null;
@@ -107,13 +115,36 @@ export function GrowTeamModal({ open, onClose, currentExtraSeats, seatPeriod, on
           </div>
         </div>
 
+        {/* Süre seçimi */}
+        {seatPeriod && seatMonth && (
+          <div role="radiogroup" aria-label="Koltuk süresi" className="mb-4 grid grid-cols-2 gap-2">
+            {([
+              { id: "MONTH" as const, title: "1 aylık", q: seatMonth },
+              { id: "PERIOD" as const, title: seatPeriod.yearly ? "Yıllık (paket sonuna kadar)" : "Paket sonuna kadar", q: seatPeriod },
+            ]).map((o) => (
+              <button
+                key={o.id}
+                type="button"
+                role="radio"
+                aria-checked={activeTerm === o.id}
+                onClick={() => setTerm(o.id)}
+                className={`rounded-xl border p-3 text-left transition ${activeTerm === o.id ? "border-emerald-400/70 bg-emerald-500/10" : "border-white/10 bg-white/[0.03] hover:bg-white/[0.06]"}`}
+              >
+                <span className="block text-sm font-bold text-white">{o.title}</span>
+                <span className="mt-0.5 block text-xs text-slate-400">{o.q.billedDays} gün · {dateTr(o.q.periodEndsAt)}</span>
+                <span className="mt-1 block text-sm font-semibold text-emerald-300">{fmt(newSeats * unitPrice * o.q.factor)}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* Pricing */}
-        {seatPeriod ? (
+        {quote ? (
           <div className="mb-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 text-center">
-            <p className="mb-1 text-xs uppercase tracking-wider text-slate-400">Bu dönem için ödenecek</p>
+            <p className="mb-1 text-xs uppercase tracking-wider text-slate-400">Ödenecek tutar</p>
             <p className="text-2xl font-black text-white">{fmt(periodTotal)}</p>
             <p className="mt-1 text-xs text-slate-400">
-              {periodEnd} tarihine kadar · {seatPeriod.billedDays} gün{seatPeriod.yearly ? " · yıllık koltuk indirimi dahil" : ""}
+              {periodEnd} tarihine kadar · {quote.billedDays} gün{quote.yearly ? " · yıllık koltuk indirimi dahil" : ""}
             </p>
           </div>
         ) : (
@@ -122,7 +153,12 @@ export function GrowTeamModal({ open, onClose, currentExtraSeats, seatPeriod, on
           </p>
         )}
         <p className="mb-3 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-center text-xs text-amber-300">
-          Ek koltuklar paket döneminizle birlikte biter. Yenilerken koltuk sayısını yeniden seçersiniz.
+          {activeTerm === "MONTH"
+            ? `1 aylık koltuk ${periodEnd} tarihinde biter ve kendiliğinden yenilenmez. Süre dolunca ekibe en son katılan üyenin erişimi duraklar; yeniden koltuk alınca geri gelir.`
+            : "Bu koltuklar paketinizle birlikte biter. Yenilerken koltuk sayısını yeniden seçersiniz."}
+        </p>
+        <p className="mb-3 text-xs text-slate-400 text-center">
+          Her ek koltuk ayda +1.000 sunucu işlemi ve +60 imza isteği ekler. Yapay zekâ hakkı ekip için sabittir, artmaz.
         </p>
         <p className="mb-3 text-xs text-slate-400 text-center">
           Ödeme onayında KDV dökümü, promosyon kodu ve yasal onay adımları gösterilecektir.
@@ -131,7 +167,7 @@ export function GrowTeamModal({ open, onClose, currentExtraSeats, seatPeriod, on
         <button
           type="button"
           disabled={!canBuy}
-          onClick={() => { onPurchaseIntent(seatPeriod?.yearly ? "YEARLY" : "MONTHLY", newSeats); }}
+          onClick={() => { onPurchaseIntent(quote?.yearly ? "YEARLY" : "MONTHLY", newSeats, activeTerm); }}
           className="w-full rounded-xl disabled:cursor-not-allowed disabled:opacity-50 bg-gradient-to-r from-emerald-600 to-teal-600 py-3 text-sm font-bold text-white hover:from-emerald-500 hover:to-teal-500"
         >
           {PRICES_HIDDEN ? "Yakında" : "Ödemeye Geç"}

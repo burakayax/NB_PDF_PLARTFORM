@@ -18,6 +18,7 @@ import { notePdfHeartbeat, recordHttpFailure } from "../../lib/service-health.js
 import { recordToolCall } from "../../lib/tool-call-log.js";
 import { consumeEditorDownload, peekEditorDownload } from "./editor-download.service.js";
 import { downloadLogCreateSchema, entitlementBodySchema } from "./entitlement.schema.js";
+import { getSpendableBonus } from "../ai/ai.quota.js";
 
 function clientIpFromRequest(request: Request): string | null {
   const xff = request.headers["x-forwarded-for"];
@@ -150,7 +151,7 @@ export async function entitlementBalanceController(
   }
 
   // Hoş geldin hediyesi / satın alınmış AI kredisi (ücretsiz üyede AI araçlarını açar).
-  const aiRow = await prisma.user.findUnique({ where: { id: userId }, select: { bonusAiCredits: true } });
+  const aiBonusCredits = await getSpendableBonus(userId, summary.plan, request.authUser?.role);
 
   // Ücretli planlar için abonelik başlangıç ve bitiş tarihleri
   let subscriptionExpiry: string | null = null;
@@ -195,7 +196,7 @@ export async function entitlementBalanceController(
     // Süreli (geçici) plan: bitiş tarihi + bitince dönülecek plan (yoksa null).
     overrideExpiresAt: summary.overrideExpiresAt,
     basePlan: summary.basePlan,
-    aiBonusCredits: Math.max(0, aiRow?.bonusAiCredits ?? 0),
+    aiBonusCredits,
   });
 }
 

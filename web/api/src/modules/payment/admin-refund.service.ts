@@ -1,7 +1,4 @@
 import { HttpError } from "../../lib/http-error.js";
-import { prisma } from "../../lib/prisma.js";
-import { syncTeamSafely } from "../../lib/team-entitlement.js";
-import { applyRefundToAccount } from "./subscription-period.js";
 import { processRefund, refundPaytrCheckoutIfApplicable, REFUND_WINDOW_DAYS } from "./payment.service.js";
 
 /**
@@ -15,31 +12,17 @@ export async function executeAdminRefund(
   forceOverrideWindow: boolean,
 ): Promise<{ userId: string; planBefore: string; providerRefunded: boolean }> {
   let providerRefunded = false;
-  if (forceOverrideWindow) {
-    const checkout = await prisma.paymentCheckout.findUnique({ where: { conversationId } });
-    if (!checkout) throw new HttpError(404, "Payment not found.");
-    if (checkout.status === "refunded") throw new HttpError(409, "Payment already refunded.");
-    if (checkout.status !== "completed") throw new HttpError(400, `Cannot refund a payment with status "${checkout.status}".`);
-    const gw = await refundPaytrCheckoutIfApplicable(checkout);
-    if (gw && !gw.ok) throw new HttpError(502, `PayTR iadesi başarısız, kayıt değiştirilmedi: ${gw.error ?? "bilinmeyen hata"}`);
-    providerRefunded = gw !== null;
-    await prisma.$transaction(async (tx) => {
-      await tx.paymentCheckout.update({
-        where: { conversationId },
-        data: { status: "refunded", refundedAt: new Date(), refundReason: `[admin-force] ${reason}`.slice(0, 500) },
-      });
-      await applyRefundToAccount(tx, checkout);
-    });
-    await syncTeamSafely(checkout.userId);
-    return { userId: checkout.userId, planBefore: checkout.plan, providerRefunded };
-  }
-
-  const result = await processRefund(conversationId, `admin: ${reason}`, async (c) => {
-    const gw = await refundPaytrCheckoutIfApplicable(c);
-    if (gw === null) return { ok: true }; // PayTR ödemesi değil: eski akış (iade elle yapılır)
-    providerRefunded = true;
-    return gw;
-  });
+  const result = await processRefund(
+    conversationId,
+    `${forceOverrideWindow ? "[admin-force]" : "admin:"} ${reason}`,
+    async (checkout) => {
+      const gw = await refundPaytrCheckoutIfApplicable(checkout);
+      if (gw === null) return { ok: true }; // PayTR ödemesi değil: eski akış (iade elle yapılır)
+      providerRefunded = true;
+      return gw;
+    },
+    { ignoreWindow: forceOverrideWindow },
+  );
   if (!result.ok) {
     if (result.reason === "provider_failed") throw new HttpError(502, `PayTR iadesi başarısız, kayıt değiştirilmedi: ${result.detail}`);
     const statusMap: Record<string, number> = { not_found: 404, already_refunded: 409, window_expired: 422, not_completed: 400 };

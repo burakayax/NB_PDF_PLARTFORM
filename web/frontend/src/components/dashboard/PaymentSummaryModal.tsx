@@ -50,6 +50,7 @@ async function initializePlanPayment(
   _extraSeats = 0,
   _seatsOnly = false,
   applyExitIntentDiscount = false,
+  seatTerm: "MONTH" | "PERIOD" = "PERIOD",
 ): Promise<PlanCheckoutResponse> {
   const token = readToken(accessToken);
   const response = await saasAuthorizedFetch(token, (t) =>
@@ -60,7 +61,7 @@ async function initializePlanPayment(
         "Content-Type": "application/json",
       },
       credentials: "include",
-      body: JSON.stringify({ planId, currency, billingCycle, couponCode: couponCode || undefined, extraSeats: _extraSeats, seatsOnly: _seatsOnly, applyExitIntentDiscount }),
+      body: JSON.stringify({ planId, currency, billingCycle, couponCode: couponCode || undefined, extraSeats: _extraSeats, seatsOnly: _seatsOnly, seatTerm, applyExitIntentDiscount }),
     }),
   );
   if (!response.ok) {
@@ -128,6 +129,8 @@ type Props = {
   seatsOnly?: boolean;
   /** Ek koltuk alımında kalan döneme göre fiyat katsayısı. */
   seatPeriod?: SeatPeriod | null;
+  /** Ek koltuk süresi: 1 ay ya da paket bitimine kadar. */
+  seatTerm?: "MONTH" | "PERIOD";
   accessToken: string;
   language: Language;
   onClose: () => void;
@@ -150,6 +153,7 @@ export function PaymentSummaryModal({
   extraSeats = 0,
   seatsOnly = false,
   seatPeriod = null,
+  seatTerm = "PERIOD",
   accessToken,
   language,
   onClose,
@@ -380,7 +384,7 @@ export function PaymentSummaryModal({
       // Exit-intent indirimi yalnızca manuel kupon girilmediyse uygulanır (stacking yok).
       const useExitIntent = exitIntentActive && !promoInput.trim();
       const couponToSend = useExitIntent ? null : (promoApplied ? promoInput.trim() : null);
-      const session = await initializePlanPayment(accessToken, planId, checkoutCurrency, billingCycle, couponToSend, extraSeats, seatsOnly, useExitIntent);
+      const session = await initializePlanPayment(accessToken, planId, checkoutCurrency, billingCycle, couponToSend, extraSeats, seatsOnly, useExitIntent, seatTerm);
       if (session.mode === "fake") {
         onBeforeExternalCheckout?.();
         const result = await confirmFakeCheckout(accessToken, session.sessionId);
@@ -409,7 +413,7 @@ export function PaymentSummaryModal({
         msg || (tr ? "Ödeme başlatılamadı. Daha sonra tekrar deneyin." : "Payment could not start. Please try again later."),
       );
     }
-  }, [legalAccepted, tr, accessToken, planId, checkoutCurrency, billingCycle, promoApplied, promoInput, exitIntentActive, extraSeats, seatsOnly, onBeforeExternalCheckout, onPurchaseSuccess]);
+  }, [legalAccepted, tr, accessToken, planId, checkoutCurrency, billingCycle, promoApplied, promoInput, exitIntentActive, extraSeats, seatsOnly, seatTerm, onBeforeExternalCheckout, onPurchaseSuccess]);
 
   const handleBackdropMouseDown = useCallback(
     (event: MouseEvent) => {

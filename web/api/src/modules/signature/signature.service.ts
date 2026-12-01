@@ -26,6 +26,7 @@
 import { createHash } from "node:crypto";
 import { prisma } from "../../lib/prisma.js";
 import { businessMonthlySignatureRequests } from "../../lib/plan-catalogue.js";
+import { totalExtraSeats } from "../../lib/team-entitlement.js";
 import { env } from "../../config/env.js";
 import { HttpError } from "../../lib/http-error.js";
 import { createUrlSafeToken, hashToken } from "../../lib/token.js";
@@ -111,6 +112,7 @@ export async function imzaKontenjani(ownerId: string): Promise<{
       where: { ownerId: havuzSahibi },
       select: {
         extraSeats: true,
+        seatGrants: true,
         members: { where: { inviteStatus: "ACCEPTED", userId: { not: null } }, select: { userId: true } },
       },
     });
@@ -118,7 +120,7 @@ export async function imzaKontenjani(ownerId: string): Promise<{
       havuzSahibi,
       ...((ekip?.members ?? []).map((m) => m.userId).filter((v): v is string => typeof v === "string")),
     ];
-    const sinir = businessMonthlySignatureRequests(ekip?.extraSeats ?? 0);
+    const sinir = businessMonthlySignatureRequests(ekip ? totalExtraSeats(ekip) : 0);
     // Havuz damgası olan istekler, gönderen sonradan ekipten çıkarılsa da sayılır (üye değiştirerek
     // havuz sıfırlanamaz). Damgasız eski kayıtlar şu anki ekip üzerinden sayılmaya devam eder.
     const kullanilan = await prisma.signatureRequest.count({

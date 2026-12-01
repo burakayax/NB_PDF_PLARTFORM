@@ -332,6 +332,8 @@ model PaymentCheckout {
   originalNetAmount           String?   @map("original_net_amount")
   extraSeats                  Int       @default(0)     @map("extra_seats")
   seatsOnly                   Boolean   @default(false) @map("seats_only")
+  /// Yalnız koltuk alımında süre: "MONTH" (30 gün) ya da "PERIOD" (paket bitimine kadar).
+  seatTerm                    String?   @map("seat_term")
   // Top-up (ek AI kredisi) satın alması → bu değer doluysa plan aktive edilmez, kredi eklenir.
   bonusAiCredits              Int?      @map("bonus_ai_credits")
   // CV Geçişi satın alması (saat). Doluysa plan aktive edilmez, User.cvPassUntil uzatılır.
@@ -775,9 +777,25 @@ model Team {
   owner    User          @relation("TeamOwner", fields: [ownerId], references: [id], onDelete: Cascade)
   members  TeamMember[]
   invoices TeamInvoice[]
+  seatGrants TeamSeatGrant[]
 
   @@index([ownerId])
   @@map("teams")
+}
+
+/// Süreli ek koltuk (ör. 1 aylık). Paket dönemiyle biten koltuklar Team.extraSeats'tedir.
+model TeamSeatGrant {
+  id                     String   @id @default(cuid())
+  teamId                 String   @map("team_id")
+  seats                  Int
+  endsAt                 DateTime @map("ends_at")
+  checkoutConversationId String?  @unique @map("checkout_conversation_id")
+  createdAt              DateTime @default(now()) @map("created_at")
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@index([teamId, endsAt])
+  @@map("team_seat_grants")
 }
 
 model TeamMember {
@@ -1168,6 +1186,8 @@ model ContractReviewLog {
   mode            String    @map("mode")
   units           Int       @map("units")
   chargeSource    String    @map("charge_source")
+  /// Düşülen hakkın kaynağı (iade aynı yere döner).
+  chargeDetail    String?   @map("charge_detail")
   chars           Int       @map("chars")
   docSha256       String    @map("doc_sha256")
   consentVersion  String    @map("consent_version")

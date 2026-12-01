@@ -1,0 +1,312 @@
+/**
+ * ÖDEME → PLAN/KOLTUK → FATURA → İADE zinciri, gerçek (deneme) veritabanında uçtan uca.
+ *
+ * PayTR, fatura servisi ve e-posta SAHTEDİR (dışarıya istek gitmez); aradaki her adım gerçek koddur:
+ * ödeme başlatma ucu, PayTR formu ve imzası, imzalı bildirim işleme, plan/koltuk açma,
+ * faturaya giden bilgiler ve iade.
+ */
+import { createHmac } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+// E-posta en alt katmanda sahtedir: bu testten dışarıya hiçbir ileti çıkamaz.
+const smtp = vi.hoisted(() => ({ send: vi.fn(async (_m: { subject: string; text: string }) => ({})) }));
+vi.mock("nodemailer", () => ({ default: { createTransport: () => ({ sendMail: smtp.send, verify: async () => true }) } }));
+vi.mock("../lib/feature-switches.js", async (original) => ({
+  ...(await original<Record<string, unknown>>()),
+  invoicingPaused: vi.fn(async () => false),
+  exportExemptionOpen: vi.fn(async () => false),
+  foreignPaymentsOpen: vi.fn(async () => false),
+}));
+
+const apiRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const dbDir = mkdtempSync(join(tmpdir(), "nbpdf-pay-"));
+Object.assign(process.env, {
+  DATABASE_URL: `file:${join(dbDir, "pay.db").split(sep).join("/")}`,
+  PAYMENTS_PROVIDER: "paytr",
+  PAYTR_MERCHANT_ID: "100000",
+  PAYTR_MERCHANT_KEY: "test-key",
+  PAYTR_MERCHANT_SALT: "test-salt",
+  PAYTR_TEST_MODE: "true",
+  INVOICE_DELAY_HOURS: "0",
+  BILLING_ENCRYPTION_KEY: process.env.BILLING_ENCRYPTION_KEY || "a".repeat(64),
+});
+execFileSync(process.execPath, [join(apiRoot, "node_modules", "prisma", "build", "index.js"), "db", "push"], {
+  cwd: apiRoot,
+  env: process.env,
+  stdio: "pipe",
+});
+
+const { prisma } = await import("../lib/prisma.js");
+const { initializePaymentsController } = await import("../modules/payment/payments.controller.js");
+const { processPaytrNotification } = await import("../modules/payment/paytr/paytr.notify.js");
+const { executeAdminRefund } = await import("../modules/payment/admin-refund.service.js");
+const { processDueInvoices } = await import("../modules/payment/invoice-schedule.service.js");
+const { triggerInvoiceGeneration } = await import("../modules/payment/payment.service.js");
+
+const mails = () => smtp.send.mock.calls.map(([m]) => m);
+const subjects = () => mails().map((m) => m.subject);
+
+const DAY = 24 * 60 * 60 * 1000;
+type Form = Record<string, string>;
+const paytrForms: Form[] = [];
+const invoices: Array<Record<string, unknown> & { paidPrice: number; basketItems: Array<{ name: string; price: number }> }> = [];
+const refunds: Form[] = [];
+
+beforeAll(() => {
+  vi.stubGlobal("fetch", async (url: unknown, init?: { body?: unknown }) => {
+    const u = String(url);
+    const reply = (body: unknown) => ({ ok: true, status: 200, json: async () => body, text: async () => JSON.stringify(body) });
+    const form = () => Object.fromEntries(new URLSearchParams(String(init?.body ?? ""))) as Form;
+    if (u.includes("get-token")) {
+      paytrForms.push(form());
+      return reply({ status: "success", token: "tkn" });
+    }
+    if (u.includes("/odeme/iade")) {
+      refunds.push(form());
+      return reply({ status: "success" });
+    }
+    if (u.endsWith("/api/internal/invoice")) {
+      invoices.push(JSON.parse(String(init?.body)));
+      return reply({ success: true, invoice_id: `F-${invoices.length}`, invoice_number: `NB${invoices.length}` });
+    }
+    throw new Error(`beklenmeyen dış istek: ${u}`);
+  });
+});
+
+afterAll(async () => {
+  vi.unstubAllGlobals();
+  await prisma.$disconnect();
+  try {
+    rmSync(dbDir, { recursive: true, force: true });
+  } catch {
+    /* Windows dosyayı kısa süre kilitli tutabilir */
+  }
+});
+
+let userId = "";
+let orgId = "";
+
+async function start(body: Record<string, unknown>) {
+  let status = 0;
+  let json: Record<string, unknown> = {};
+  const res = {
+    status(code: number) {
+      status = code;
+      return this;
+    },
+    json(value: Record<string, unknown>) {
+      json = value;
+      return this;
+    },
+  };
+  await initializePaymentsController(
+    {
+      authUser: { id: userId, plan: "FREE", role: "USER" },
+      body: { currency: "TRY", billingCycle: "MONTHLY", ...body },
+      headers: {},
+      ip: "81.2.3.4",
+      socket: {},
+    } as never,
+    res as never,
+  );
+  expect(status).toBe(200);
+  const conversationId = String(json.conversationId);
+  const checkout = await prisma.paymentCheckout.findUniqueOrThrow({ where: { conversationId } });
+  return { checkout, form: paytrForms.at(-1)! };
+}
+
+/** PayTR'nin gönderdiği imzalı bildirim. */
+function notification(form: Form, over: Partial<{ status: string; amount: string; hash: string }> = {}) {
+  const status = over.status ?? "success";
+  const amount = over.amount ?? form.payment_amount!;
+  const hash =
+    over.hash ?? createHmac("sha256", "test-key").update(`${form.merchant_oid}test-salt${status}${amount}`).digest("base64");
+  return { merchant_oid: form.merchant_oid, status, total_amount: amount, payment_amount: amount, hash, test_mode: "1", currency: "TL" };
+}
+
+/** Fatura servisine istek ödeme yanıtından sonra gidebilir; gelene kadar beklenir. */
+async function invoiceCount(n: number) {
+  await vi.waitFor(() => expect(invoices.length).toBe(n), { timeout: 5000 });
+}
+
+const team = () => prisma.team.findUniqueOrThrow({ where: { ownerId: userId }, include: { seatGrants: true } });
+const org = () => prisma.organization.findUniqueOrThrow({ where: { id: orgId } });
+const kurus = (try_: number) => String(Math.round(try_ * 100));
+
+describe("ödeme → plan/koltuk → fatura → iade", () => {
+  let monthSeatConversation = "";
+
+  beforeAll(async () => {
+    const organization = await prisma.organization.create({ data: { name: "pay", slug: `pay-${Date.now()}`, plan: "FREE" } });
+    orgId = organization.id;
+    const user = await prisma.user.create({
+      data: {
+        email: "musteri@example.test",
+        passwordHash: "x",
+        firstName: "Deneme",
+        lastName: "Müşteri",
+        organizationId: orgId,
+        isVerified: true,
+        preferredLanguage: "tr",
+        phone: "0532 111 22 33",
+        billingAddressLine: "Örnek Mahallesi Deneme Sokak No 5",
+        billingDistrict: "Kadıköy",
+        city: "İstanbul",
+        billingCountryCode: "TR",
+        distanceSalesConsentedAt: new Date(),
+        withdrawalWaivedAt: new Date(),
+        guardianDeclaredAt: new Date(),
+      },
+    });
+    userId = user.id;
+  });
+
+  it("yıllık Business: ekrandaki tutar PayTR'ye gider, plan açılır, fatura aynı tutarla kesilir", async () => {
+    const { checkout, form } = await start({ planId: "BUSINESS", billingCycle: "YEARLY" });
+    expect(form.payment_amount).toBe(kurus(Number(checkout.priceTry)));
+    expect(Buffer.from(form.user_basket!, "base64").toString("utf8")).toContain("1 yıl");
+    expect(form.user_phone).toBe("05321112233");
+    expect(checkout.billingCycle).toBe("YEARLY");
+    // Bildirim gelmeden hiçbir hak açılmaz.
+    expect((await org()).plan).toBe("FREE");
+
+    expect((await processPaytrNotification(notification(form))).kind).toBe("ok");
+    const o = await org();
+    expect(o.plan).toBe("BUSINESS");
+    expect(Math.round((o.subscriptionExpiry!.getTime() - Date.now()) / DAY)).toBe(365);
+    expect((await team()).extraSeats).toBe(0);
+
+    await invoiceCount(1);
+    expect(invoices[0]!.paidPrice).toBe(Number(checkout.priceTry));
+    expect(invoices[0]!.basketItems[0]!.name).toBe("Business Abonelik (1 Yıllık)");
+    expect(String(invoices[0]!.paymentId)).toBe(`paytr:${form.merchant_oid}`);
+    const record = await prisma.invoice.findUniqueOrThrow({ where: { checkoutId: checkout.id } });
+    expect(Number(record.grossAmount)).toBe(Number(checkout.priceTry));
+    expect(Number(record.netAmount) + Number(record.kdvAmount)).toBeCloseTo(Number(checkout.priceTry), 2);
+  });
+
+  it("yanlış imza ve yanlış tutar hak açmaz", async () => {
+    const { checkout, form } = await start({ planId: "BUSINESS", seatsOnly: true, extraSeats: 1, seatTerm: "MONTH" });
+    expect((await processPaytrNotification(notification(form, { hash: "sahte" }))).kind).toBe("reject");
+    await processPaytrNotification(notification(form, { amount: "100" }));
+    expect((await team()).seatGrants).toHaveLength(0);
+    expect((await prisma.paymentCheckout.findUniqueOrThrow({ where: { id: checkout.id } })).status).toBe("pending");
+  });
+
+  it("yıllık müşteri 1 aylık koltuk alır: tek aylık fiyat, kendi bitiş tarihi, çift bildirimde tek koltuk", async () => {
+    const before = invoices.length;
+    const { checkout, form } = await start({ planId: "BUSINESS", seatsOnly: true, extraSeats: 1, seatTerm: "MONTH" });
+    monthSeatConversation = checkout.conversationId;
+    expect(Number(checkout.priceTry)).toBeCloseTo(299, 1);
+    expect(checkout).toMatchObject({ seatTerm: "MONTH", subscriptionDays: 30 });
+
+    await processPaytrNotification(notification(form));
+    await processPaytrNotification(notification(form));
+    const t = await team();
+    expect(t.extraSeats).toBe(0);
+    expect(t.seatGrants).toHaveLength(1);
+    expect(Math.round((t.seatGrants[0]!.endsAt.getTime() - Date.now()) / DAY)).toBe(30);
+    // Koltuk alımı paketin süresini uzatmaz.
+    expect(Math.round(((await org()).subscriptionExpiry!.getTime() - Date.now()) / DAY)).toBe(365);
+
+    await invoiceCount(before + 1);
+    expect(invoices.at(-1)!.paidPrice).toBe(Number(checkout.priceTry));
+    expect(invoices.at(-1)!.basketItems[0]!.name).toBe("1 Ek Koltuk (1 Aylık)");
+    // E-posta koltuğu anlatır; "planınız 30 gün sonra bitiyor" izlenimi vermez.
+    await vi.waitFor(() => expect(subjects().some((x) => x.includes("1 ek koltuk ekibinize eklendi"))).toBe(true));
+    const mail = mails().find((m) => m.subject.includes("ek koltuk"))!;
+    expect(mail.text).toContain("Ek koltuk bitişi");
+    expect(mail.text).toContain("bitiş tarihi değişmedi");
+    expect(mail.text).not.toContain("Erişim bitişi");
+  });
+
+  it("yıllık müşteri koltuğu paket sonuna kadar alır: %17 yıllık indirim uygulanır", async () => {
+    const before = invoices.length;
+    const { checkout, form } = await start({ planId: "BUSINESS", seatsOnly: true, extraSeats: 2, seatTerm: "PERIOD" });
+    // 2 koltuk × 299 ₺ × 12 ay × 0,83 ≈ 5.956 ₺ (indirimsiz olsaydı 7.176 ₺ üstü çıkardı)
+    expect(Number(checkout.priceTry)).toBeCloseTo(2 * 299 * 12 * 0.83, -1);
+    await processPaytrNotification(notification(form));
+    expect((await team()).extraSeats).toBe(2);
+    await invoiceCount(before + 1);
+    expect(invoices.at(-1)!.basketItems[0]!.name).toBe("2 Ek Koltuk (1 Yıllık)");
+  });
+
+  it("1 aylık koltuğun iadesi PayTR'ye tam tutarla gider ve yalnız o koltuğu geri alır", async () => {
+    const checkout = await prisma.paymentCheckout.findUniqueOrThrow({ where: { conversationId: monthSeatConversation } });
+    await executeAdminRefund(monthSeatConversation, "deneme", true);
+    expect(refunds.at(-1)!.return_amount).toBe(checkout.priceTry);
+    const t = await team();
+    expect(t.seatGrants).toHaveLength(0);
+    expect(t.extraSeats).toBe(2);
+    expect((await org()).plan).toBe("BUSINESS");
+  });
+
+  it("süre aşımlı yönetici iadesi de kesilmiş faturayı 'iptal gerekiyor' olarak işaretler", async () => {
+    const checkout = await prisma.paymentCheckout.findFirstOrThrow({
+      where: { userId, seatsOnly: true, seatTerm: "PERIOD", status: "completed" },
+    });
+    await prisma.paymentCheckout.update({
+      where: { id: checkout.id },
+      data: { completedAt: new Date(Date.now() - 20 * DAY) },
+    });
+    await expect(executeAdminRefund(checkout.conversationId, "deneme", false)).rejects.toMatchObject({ statusCode: 422 });
+    await executeAdminRefund(checkout.conversationId, "deneme", true);
+    expect((await team()).extraSeats).toBe(0);
+    await vi.waitFor(async () => {
+      const invoice = await prisma.invoice.findUniqueOrThrow({ where: { checkoutId: checkout.id } });
+      expect(invoice.returnStatus).toBe("cancel_needed");
+    });
+  });
+
+  it("ertelenmiş fatura: vadesinde doğru bilgiyle kesilir; vadeden önce iade edilene hiç kesilmez", async () => {
+    process.env.INVOICE_DELAY_HOURS = "156";
+    try {
+      const before = invoices.length;
+      const kept = await start({ planId: "BUSINESS", seatsOnly: true, extraSeats: 3, seatTerm: "MONTH" });
+      await processPaytrNotification(notification(kept.form));
+      const returned = await start({ planId: "BUSINESS", seatsOnly: true, extraSeats: 1, seatTerm: "MONTH" });
+      await processPaytrNotification(notification(returned.form));
+      const status = async (id: string) => (await prisma.paymentCheckout.findUniqueOrThrow({ where: { id } })).invoiceStatus;
+      await vi.waitFor(async () => {
+        expect(await status(kept.checkout.id)).toBe("scheduled");
+        expect(await status(returned.checkout.id)).toBe("scheduled");
+      });
+      await executeAdminRefund(returned.checkout.conversationId, "deneme", true);
+      expect(invoices.length).toBe(before);
+
+      await processDueInvoices(triggerInvoiceGeneration as never, new Date(Date.now() + 157 * 60 * 60 * 1000));
+      expect(invoices.length).toBe(before + 1);
+      expect(invoices.at(-1)!.paidPrice).toBe(Number(kept.checkout.priceTry));
+      expect(invoices.at(-1)!.basketItems[0]!.name).toBe("3 Ek Koltuk (1 Aylık)");
+      expect(String(invoices.at(-1)!.paymentId)).toBe(`paytr:${kept.form.merchant_oid}`);
+      expect(await status(returned.checkout.id)).toBe("skipped_refunded");
+    } finally {
+      process.env.INVOICE_DELAY_HOURS = "0";
+    }
+  });
+
+  it("ek koltuklu aylık yenileme: koltuk sayısı satın alınana eşitlenir, süre kalan günlerin üstüne eklenir", async () => {
+    const before = invoices.length;
+    // Dönem bitmek üzere (erken yenileme).
+    await prisma.organization.update({ where: { id: orgId }, data: { subscriptionExpiry: new Date(Date.now() + 5 * DAY) } });
+    const { checkout, form } = await start({ planId: "BUSINESS", extraSeats: 1 });
+    await processPaytrNotification(notification(form));
+    expect((await team()).extraSeats).toBe(1);
+    const expiry = (await org()).subscriptionExpiry!;
+    expect(Math.round((expiry.getTime() - Date.now()) / DAY)).toBe(35);
+    await invoiceCount(before + 1);
+    expect(invoices.at(-1)!.basketItems[0]!.name).toBe("Business Abonelik + 1 Ek Koltuk (1 Aylık)");
+    expect(invoices.at(-1)!.paidPrice).toBe(Number(checkout.priceTry));
+    const shown = expiry.toLocaleDateString("tr-TR", { dateStyle: "long", timeZone: "Europe/Istanbul" });
+    const en = expiry.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "Europe/Istanbul" });
+    await vi.waitFor(() => {
+      const last = mails().at(-1)!;
+      expect(last.text.includes(shown) || last.text.includes(en)).toBe(true);
+    });
+  });
+});

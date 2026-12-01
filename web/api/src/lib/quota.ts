@@ -7,6 +7,7 @@ import { PLAN_LIMITS, MAX_SERVER_BATCH, businessMonthlyOps } from "./plan-catalo
 import { ownerGrantsBusiness } from "./team-entitlement.js";
 import { recordTeamActivity } from "./team-activity.js";
 import { getSavedLimits, type SavedLimits } from "./packages-config.service.js";
+import { totalExtraSeats } from "./team-entitlement.js";
 
 export interface QuotaCheckResult {
   allowed: boolean;
@@ -86,9 +87,9 @@ async function extraSeatsForOrg(
 ): Promise<number> {
   const team = await db.team.findFirst({
     where: { owner: { organizationId: orgId } },
-    select: { extraSeats: true },
+    select: { extraSeats: true, seatGrants: true },
   });
-  return team?.extraSeats ?? 0;
+  return team ? totalExtraSeats(team) : 0;
 }
 
 /**

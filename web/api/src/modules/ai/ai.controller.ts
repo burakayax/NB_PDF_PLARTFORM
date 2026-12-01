@@ -33,7 +33,7 @@ import {
 import { generateQuiz, quizCreditCost, parseQuizTypes, QUIZ_LIMITS, type QuizLevel } from "./quiz.service.js";
 import { isContractReviewOpen } from "./contract-review.controller.js";
 import { closedAiTools, closedAiToolNotes } from "./ai-tool-switch.js";
-import { getAiQuota, reserveAiQuota, refundAiQuota, grantAiCredits, TOPUP_PACKS, topupPackById } from "./ai.quota.js";
+import { getAiQuota, reserveAiQuota, refundAiQuota, grantAiCredits, TOPUP_PACKS, topupPackById, type AiReceipt } from "./ai.quota.js";
 
 /** Soru üretiminde gönderilen ham metin üst sınırı (service ayrıca ilk bölümü kullanır). */
 const MAX_TEXT = 200_000;
@@ -59,7 +59,7 @@ function getLang(req: Request): "tr" | "en" {
  * Rezervasyon başarılıysa çağıran, yapay zekâ isteği hata verdiğinde
  * `releaseQuota` ile hakkı iade etmekle yükümlüdür.
  */
-async function reserveQuota(req: Request, res: Response, op: string, units = 1): Promise<boolean> {
+async function reserveQuota(req: Request, res: Response, op: string, units = 1): Promise<AiReceipt | null> {
   const u = req.authUser;
   if (!u) {
     throw new HttpError(401, "Oturum gerekli.");
@@ -73,16 +73,16 @@ async function reserveQuota(req: Request, res: Response, op: string, units = 1):
         "Aylık AI hakkın ve kredin bitti. Aylık hak ay başında yenilenir; dilersen ek kredi alabilirsin.",
       quota,
     });
-    return true;
+    return null;
   }
-  return false;
+  return reserved;
 }
 
 /** İstek başarısız olursa rezerve edilen hakkı iade eder. */
-async function releaseQuota(req: Request, units = 1): Promise<void> {
+async function releaseQuota(req: Request, units = 1, receipt?: AiReceipt): Promise<void> {
   const u = req.authUser;
   if (!u) return;
-  await refundAiQuota(u.id, u.plan, u.role, units);
+  await refundAiQuota(u.id, u.plan, u.role, units, receipt);
 }
 
 /**
@@ -98,7 +98,8 @@ async function runWithQuota<T>(
   /** İşlem sonunda geri verilecek hak (ör. önbellekten yanıtlanan uzun belge sorusu). */
   refundAfter?: (usage: AiUsage) => number,
 ): Promise<{ ok: true; value: T } | { ok: false }> {
-  if (await reserveQuota(req, res, op, units)) {
+  const receipt = await reserveQuota(req, res, op, units);
+  if (!receipt) {
     return { ok: false };
   }
   const logId = await openAiLedger(req, op, units);
@@ -110,12 +111,12 @@ async function runWithQuota<T>(
     await closeAiLedger(logId, "DONE", false, value, usage);
     const back = usage && refundAfter ? Math.min(units - 1, refundAfter(usage)) : 0;
     if (back > 0) {
-      await releaseQuota(req, back);
+      await releaseQuota(req, back, receipt);
       if (logId) await prisma.aiRequestLog.update({ where: { id: logId }, data: { units: units - back } }).catch(() => {});
     }
     return { ok: true, value };
   } catch (error) {
-    await releaseQuota(req, units);
+    await releaseQuota(req, units, receipt);
     await closeAiLedger(logId, "FAILED", true, undefined, usage);
     throw error;
   }

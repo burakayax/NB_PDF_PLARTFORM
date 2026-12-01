@@ -18,9 +18,23 @@ import { logger } from "./file-log.js";
 
 type OrgPlanState = Pick<Organization, "plan" | "subscriptionExpiry" | "overrideExpiresAt" | "basePlan">;
 
+type SeatGrantRow = { seats: number; endsAt: Date };
+/** `seatGrants` bilerek zorunlu: sorguya eklenmesi unutulursa derleme hatası verir. */
+type TeamSeats = { extraSeats: number; seatGrants: ReadonlyArray<SeatGrantRow> };
+
+/** Süresi dolmamış süreli (ör. 1 aylık) koltukların toplamı. */
+export function activeGrantedSeats(grants: ReadonlyArray<SeatGrantRow>, now: number = Date.now()): number {
+  return grants.reduce((sum, g) => (g.endsAt.getTime() > now ? sum + g.seats : sum), 0);
+}
+
+/** Toplam ek koltuk: paket dönemiyle bitenler + süresi dolmamış süreli koltuklar. */
+export function totalExtraSeats(team: TeamSeats, now: number = Date.now()): number {
+  return team.extraSeats + activeGrantedSeats(team.seatGrants, now);
+}
+
 /** Üyeler için ayrılan koltuk sayısı (ekip sahibi toplamın içindedir). */
-export function memberSeatCapacity(team: { maxSeats: number; extraSeats: number }): number {
-  return Math.max(0, team.maxSeats + team.extraSeats - 1);
+export function memberSeatCapacity(team: TeamSeats & { maxSeats: number }): number {
+  return Math.max(0, team.maxSeats + totalExtraSeats(team) - 1);
 }
 
 /** Org'un ŞU AN geçerli planı: süresi geçmiş abonelik ya da geçici plan hesaba katılır. */
@@ -54,6 +68,7 @@ export async function syncTeamEntitlement(ownerId: string): Promise<TeamSyncResu
     where: { ownerId },
     include: {
       owner: { include: { organization: true } },
+      seatGrants: true,
       members: {
         where: { inviteStatus: "ACCEPTED", userId: { not: null } },
         orderBy: [{ joinedAt: "asc" }, { id: "asc" }],
@@ -81,7 +96,7 @@ export async function syncTeamEntitlement(ownerId: string): Promise<TeamSyncResu
     });
   }
 
-  const capacity = entitled ? memberSeatCapacity({ maxSeats: team.maxSeats, extraSeats }) : 0;
+  const capacity = entitled ? memberSeatCapacity({ maxSeats: team.maxSeats, extraSeats, seatGrants: team.seatGrants }) : 0;
   const seatedUserIds: string[] = [];
   const releasedUserIds: string[] = [];
 

@@ -45,6 +45,7 @@ export type RefundedCheckout = {
   organizationId: string | null;
   plan: string;
   seatsOnly: boolean;
+  seatTerm?: string | null;
   extraSeats: number;
   subscriptionDays: number;
   cvPassHours: number | null;
@@ -69,6 +70,11 @@ export async function applyRefundToAccount(
   now: number = Date.now(),
 ): Promise<{ downgraded: boolean }> {
   if (checkout.seatsOnly) {
+    if (checkout.seatTerm === "MONTH") {
+      // Süreli koltuk kendi kaydıyla silinir; paket koltuklarına dokunulmaz.
+      await tx.teamSeatGrant.deleteMany({ where: { checkoutConversationId: checkout.conversationId } });
+      return { downgraded: false };
+    }
     const team = await tx.team.findUnique({ where: { ownerId: checkout.userId } });
     if (team) {
       await tx.team.update({

@@ -3,6 +3,7 @@
  * Do not add new features here. See `.cursor/plans/stripe-phase-1-systemmap_*.plan.md`.
  */
 import { invoicePaymentId, subscriptionInvoiceName } from "./invoice-labels.js";
+import { SEAT_MONTH_DAYS } from "../../lib/seat-pricing.js";
 import { randomUUID } from "node:crypto";
 import { logger } from "../../lib/file-log.js";
 import type { User } from "@prisma/client";
@@ -484,6 +485,8 @@ export async function createPaymentCheckoutSession(params: {
   extraSeats?: number;
   /** True: mevcut Business sahibi sadece koltuk genişletiyor — plan aboneliği değişmiyor */
   seatsOnly?: boolean;
+  /** Yalnız koltuk alımında süre: "MONTH" ya da "PERIOD". */
+  seatTerm?: "MONTH" | "PERIOD" | null;
   /** Top-up: ek AI kredisi satın alması. Doluysa callback planı aktive etmez, kredi ekler. */
   topupCredits?: number;
   /** CV Geçişi satın alması (saat). Doluysa callback planı aktive etmez, User.cvPassUntil uzatılır. */
@@ -560,7 +563,7 @@ export async function createPaymentCheckoutSession(params: {
     if (params.basketItemName) return params.basketItemName;
     if (params.seatsOnly && (params.extraSeats ?? 0) > 0) {
       const seats = params.extraSeats!;
-      const period = params.billing === "annual" ? "1 yıl" : "1 ay";
+      const period = subscriptionDays === 30 ? "1 ay" : subscriptionDays >= 365 ? "1 yıl" : `${subscriptionDays} gün`;
       return `PDF PLATFORM ${seats} Ekstra Koltuk (${period})`;
     }
     return params.plan === "BUSINESS"
@@ -590,6 +593,8 @@ export async function createPaymentCheckoutSession(params: {
       originalNetAmount: params.originalNetAmount ?? null,
       extraSeats: params.extraSeats ?? 0,
       seatsOnly: params.seatsOnly ?? false,
+      seatTerm: params.seatTerm ?? null,
+      billingCycle: isAnnualPlan ? "YEARLY" : "MONTHLY",
       bonusAiCredits: params.topupCredits ?? null,
       cvPassHours: params.cvPassHours ?? null,
       // Ödeme anındaki onay kopyası: sonradan kullanıcı kaydı değişse de bu işlemin kanıtı kalır.
@@ -603,7 +608,7 @@ export async function createPaymentCheckoutSession(params: {
   // PayTR seçiliyse ödeme oturumunu PayTR başlatır; iyzico kodu aşağıda yedek olarak durur.
   if (isPaytrSelected()) {
     try {
-      const gsm = venue.gsmNumber.replace(/D/g, "");
+      const gsm = venue.gsmNumber.replace(/\D/g, "");
       const session = await startPaytrSession({
         conversationId,
         grossPrice,
@@ -1267,6 +1272,35 @@ export async function fulfillPaidCheckout(
         }
       }
 
+      // Business: ekip ve satın alınan koltuk, ödeme kaydıyla AYNI işlemde yazılır. Biri yazılamazsa
+      // ödeme "tamamlandı" sayılmaz ve sağlayıcı bildirimi yeniden gönderir (para alınıp koltuk kaybolmaz).
+      if (current.plan === "BUSINESS" && current.bonusAiCredits == null && current.cvPassHours == null) {
+        const owner = await tx.user.findUnique({
+          where: { id: current.userId },
+          select: { firstName: true, lastName: true, email: true },
+        });
+        const ownerName =
+          [owner?.firstName, owner?.lastName].filter(Boolean).join(" ") || owner?.email?.split("@")[0] || "Business";
+        const team = await createTeamForOwner(current.userId, ownerName, tx);
+        if (!current.seatsOnly) {
+          // Paket alımı/yenilemesi: ek koltuk sayısı SATIN ALINANA eşitlenir. Ek koltuksuz yenilemede
+          // eskiler biter (eskiden bir kez ödenen koltuk sonsuza kadar kalıyordu).
+          await tx.team.update({ where: { id: team.id }, data: { extraSeats: current.extraSeats ?? 0 } });
+        } else if (current.seatTerm === "MONTH") {
+          // 1 aylık koltuk: kendi bitiş tarihiyle tutulur, süre dolunca kendiliğinden düşer.
+          await tx.teamSeatGrant.create({
+            data: {
+              teamId: team.id,
+              seats: current.extraSeats,
+              endsAt: new Date(Date.now() + SEAT_MONTH_DAYS * 24 * 60 * 60 * 1000),
+              checkoutConversationId: current.conversationId,
+            },
+          });
+        } else {
+          await tx.team.update({ where: { id: team.id }, data: { extraSeats: { increment: current.extraSeats } } });
+        }
+      }
+
       await tx.paymentCheckout.update({
         where: { conversationId },
         data: {
@@ -1295,34 +1329,10 @@ export async function fulfillPaidCheckout(
       }
     });
 
-    // Business: ekip yoksa açılır, koltuk sayısı SATIN ALINANA eşitlenir. Paket yenilemesi ek koltuksuz
-    // yapılırsa eski ek koltuklar biter (eskiden bir kez ödenen koltuk sonsuza kadar kalıyordu).
-    // Kredi paketi / CV Geçişi plan değiştirmez.
+    // Yenileme askıdaki üyeleri geri getirir; başka pakete geçiş üyeleri bırakır.
+    // Hata ödemeyi bozmaz (kendi içinde yakalanır; saatlik tur ve ekip ekranı yeniden dener).
     if (appliedNow && pending.bonusAiCredits == null && pending.cvPassHours == null) {
-      try {
-        if (pending.plan === "BUSINESS") {
-          const owner = await prisma.user.findUnique({
-            where: { id: pending.userId },
-            select: { firstName: true, lastName: true, email: true },
-          });
-          const ownerName =
-            [owner?.firstName, owner?.lastName].filter(Boolean).join(" ") ||
-            owner?.email?.split("@")[0] ||
-            "Business";
-          const team = await createTeamForOwner(pending.userId, ownerName);
-          await prisma.team.update({
-            where: { id: team.id },
-            data: {
-              extraSeats: pending.seatsOnly ? { increment: pending.extraSeats ?? 0 } : (pending.extraSeats ?? 0),
-            },
-          });
-        }
-        // Yenileme askıdaki üyeleri geri getirir; başka pakete geçiş üyeleri bırakır.
-        await syncTeamSafely(pending.userId);
-      } catch (teamErr) {
-        // Non-fatal: payment succeeded; team creation failure is recoverable.
-        logger.error("payment",`${PC_LOG} team auto-create failed (non-fatal)`, teamErr instanceof Error ? teamErr.message : teamErr);
-      }
+      await syncTeamSafely(pending.userId);
     }
   } catch (dbErr) {
     // Payment was verified by iyzico but our DB write failed. Throw so the
@@ -1348,13 +1358,16 @@ export async function fulfillPaidCheckout(
       if (buyer?.email) {
         const { createPaymentSuccessEmailTemplate } = await import("../subscription/subscription.email.js");
         const lang = buyer.preferredLanguage === "tr" ? "tr" : "en";
-        const expiryDate = new Date(Date.now() + (pending.subscriptionDays ?? 30) * 86400000);
         const tpl = createPaymentSuccessEmailTemplate({
           planName: pending.plan,
           amount: pending.priceTry,
           currency: pending.paymentCurrency ?? "TRY",
-          periodEnd: expiryDate.toLocaleDateString(lang === "tr" ? "tr-TR" : "en-US", { dateStyle: "long" }),
+          // Paket alımında "expiry" erken yenilemede kalan günleri de içerir; yalnız koltukta koltuğun bitişidir.
+          periodEnd: expiry.toLocaleDateString(lang === "tr" ? "tr-TR" : "en-US", { dateStyle: "long", timeZone: "Europe/Istanbul" }),
           lang,
+          ...(pending.seatsOnly
+            ? { seatPurchase: { seats: pending.extraSeats, term: pending.seatTerm === "MONTH" ? "MONTH" as const : "PERIOD" as const } }
+            : {}),
         });
         const { sendMail } = await import("../../lib/mailer.js");
         await sendMail({ to: buyer.email, ...tpl });
@@ -1754,6 +1767,8 @@ export async function processRefund(
   reason: string,
   /** Doğrulamalar geçtikten SONRA, veritabanı değişmeden ÖNCE çağrılır (ör. PayTR'ye iade). Başarısızsa hiçbir şey değişmez. */
   providerRefund?: (checkout: { conversationId: string; iyzicoPaymentId: string | null; priceTry: string }) => Promise<{ ok: boolean; error?: string }>,
+  /** Yalnız yönetici: 7 günlük süre aşılmış olsa da iade et (diğer bütün adımlar aynıdır). */
+  opts?: { ignoreWindow?: boolean },
 ): Promise<RefundResult> {
   const checkout = await prisma.paymentCheckout.findUnique({
     where: { conversationId },
@@ -1778,7 +1793,7 @@ export async function processRefund(
   const completedAt = checkout.completedAt ?? checkout.createdAt;
   const windowMs = REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000;
   const ageMs = Date.now() - completedAt.getTime();
-  if (ageMs > windowMs) {
+  if (ageMs > windowMs && !opts?.ignoreWindow) {
     const ageDays = Math.floor(ageMs / (24 * 60 * 60 * 1000));
     logger.warn("payment",`${REFUND_LOG} refund window expired`, { conversationId, ageDays, windowDays: REFUND_WINDOW_DAYS });
     return { ok: false, reason: "window_expired" };

@@ -123,7 +123,7 @@ export const AI_MONTHLY_CREDITS: Record<CataloguePlanId, number> = {
   STARTER: 5,
   PLUS: 15,
   PRO: 40,
-  /** EKİP HAVUZU (kişi başı DEĞİL); ek koltukla BUSINESS_TEAM.extraSeatAiCredits kadar büyür. */
+  /** EKİP HAVUZU (kişi başı DEĞİL). SABİTTİR: ek koltuk yapay zekâ hakkı eklemez. */
   BUSINESS: 200,
 };
 
@@ -167,7 +167,7 @@ export const MAX_SERVER_BATCH = 50;
  *
  *  - Sunucu işlemi: ayda 5.000 (5 koltuk dahil) + ek koltuk başına 1.000
  *  - Dosya boyutu: 1.000 MB (≈1 GB), toplu işlem: 50 dosya (PLAN_LIMITS.BUSINESS); toplu işlemde HER DOSYA hak sayılır
- *  - Yapay zekâ: ayda 200 (EKİP HAVUZU) + ek koltuk başına 20. Kişi başı verildiğinde 6 kişilik ekip
+ *  - Yapay zekâ: ayda SABİT 200 (EKİP HAVUZU; ek koltukla artmaz). Kişi başı verildiğinde 6 kişilik ekip
  *    haklarını bitirirse Business zarar yazıyordu (2026-12-01 denetimi).
  *  - İmza isteği: ayda 300 + ek koltuk başına 60
  *  - Koltuk: 5 dahil, en fazla 50 (45 ek); fazlası özel teklif
@@ -178,8 +178,6 @@ export const BUSINESS_TEAM = {
   includedSeats: 5,
   maxTotalSeats: 50,
   maxExtraSeats: 45,
-  /** Ek koltuk başına ekip havuzuna eklenen aylık yapay zekâ hakkı. */
-  extraSeatAiCredits: 20,
   /** Ek koltuk başına eklenen aylık sunucu işlemi. */
   extraSeatMonthlyOps: 1000,
   /** Ekip havuzu: ayda imza isteği (5 koltuk için). */
@@ -192,12 +190,6 @@ export const BUSINESS_TEAM = {
 export function businessMonthlyOps(extraSeats: number, base: number = PLAN_LIMITS.BUSINESS.monthlyOperationLimit): number {
   const extra = Math.min(BUSINESS_TEAM.maxExtraSeats, Math.max(0, Math.trunc(extraSeats) || 0));
   return base + extra * BUSINESS_TEAM.extraSeatMonthlyOps;
-}
-
-/** Business ekibinin aylık yapay zekâ havuzu (ek koltuk sayısına göre). */
-export function businessMonthlyAiCredits(extraSeats: number, base: number = AI_MONTHLY_CREDITS.BUSINESS): number {
-  const extra = Math.min(BUSINESS_TEAM.maxExtraSeats, Math.max(0, Math.trunc(extraSeats) || 0));
-  return base + extra * BUSINESS_TEAM.extraSeatAiCredits;
 }
 
 /** Business ekibinin aylık imza isteği havuzu (ek koltuk sayısına göre). */

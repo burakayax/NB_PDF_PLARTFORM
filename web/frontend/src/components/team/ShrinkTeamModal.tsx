@@ -3,6 +3,8 @@ import { X } from "lucide-react";
 import { getSaasApiBase } from "../../api/saasBase";
 
 type Props = {
+  /** Süresi dolmamış 1 aylık koltuk sayısı (buradan azaltılamaz). */
+  grantedSeats?: number;
   open: boolean;
   onClose: () => void;
   currentExtraSeats: number;
@@ -18,12 +20,13 @@ export function ShrinkTeamModal({
   activeMembers,
   accessToken,
   onSuccess,
+  grantedSeats = 0,
 }: Props) {
   const basePeople = 5;
-  const currentTotal = basePeople + currentExtraSeats;
+  const currentTotal = basePeople + currentExtraSeats + grantedSeats;
   // minimum: aktif üye sayısından fazla olmalı
   // 5 kişiye ekip sahibi de dahildir.
-  const minExtraSeats = Math.max(0, activeMembers + 1 - basePeople);
+  const minExtraSeats = Math.max(0, activeMembers + 1 - basePeople - grantedSeats);
   // maksimum azaltma: currentExtraSeats - minExtraSeats
   const maxRemovable = currentExtraSeats - minExtraSeats;
 
@@ -33,7 +36,7 @@ export function ShrinkTeamModal({
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
   const newExtraSeats = currentExtraSeats - removeSeats;
-  const newTotal = basePeople + newExtraSeats;
+  const newTotal = basePeople + newExtraSeats + grantedSeats;
 
   async function handleConfirm() {
     setLoading(true);

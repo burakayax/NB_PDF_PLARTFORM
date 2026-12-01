@@ -11,6 +11,8 @@ import { prisma } from "./prisma.js";
 import { effectiveOrgPlan } from "./team-entitlement.js";
 
 export const SEAT_MIN_BILLED_DAYS = 7;
+/** "1 aylık" koltuğun süresi. */
+export const SEAT_MONTH_DAYS = 30;
 export const SEAT_YEARLY_DISCOUNT = 0.83;
 /** Bundan uzun dönem (ör. panelden verilen süresiz paket) için koltuk kendiliğinden satılmaz. */
 const MAX_SELF_SERVICE_PERIOD_DAYS = 366;
@@ -29,11 +31,28 @@ export function seatProration(periodEndsAt: Date, yearly: boolean, now: number =
   const remainingDays = Math.ceil((periodEndsAt.getTime() - now) / DAY_MS);
   if (remainingDays <= 0 || remainingDays > MAX_SELF_SERVICE_PERIOD_DAYS) return null;
   const billedDays = Math.max(SEAT_MIN_BILLED_DAYS, remainingDays);
-  const factor = (billedDays / 30) * (yearly ? SEAT_YEARLY_DISCOUNT : 1);
+  // Yıllıkta tam yıl, yenilemedeki koltuk fiyatıyla aynı çıkar (12 ay × 0,83).
+  const factor = yearly ? (billedDays / 365) * 12 * SEAT_YEARLY_DISCOUNT : billedDays / 30;
   return { remainingDays, billedDays, yearly, factor, periodEndsAt: periodEndsAt.toISOString() };
 }
 
-/** Ekip sahibi için şu anki koltuk teklifi; geçerli bir Business dönemi yoksa null. */
+/**
+ * 1 AYLIK koltuk: bugünden 30 gün, aylık birim fiyat (yıllık indirimsiz). Yalnız paketin bitişine
+ * 30 günden fazla varsa satılır; daha az kaldıysa kullanılamayacak güne ücret alınmaz,
+ * "paket bitimine kadar" seçeneği zaten daha kısadır.
+ */
+export function monthSeatQuote(period: SeatQuote | null, now: number = Date.now()): SeatQuote | null {
+  if (!period || period.remainingDays <= SEAT_MONTH_DAYS) return null;
+  return {
+    remainingDays: period.remainingDays,
+    billedDays: SEAT_MONTH_DAYS,
+    yearly: false,
+    factor: 1,
+    periodEndsAt: new Date(now + SEAT_MONTH_DAYS * DAY_MS).toISOString(),
+  };
+}
+
+/** Ekip sahibi için "paket bitimine kadar" koltuk teklifi; geçerli bir Business dönemi yoksa null. */
 export async function getSeatQuote(ownerId: string): Promise<SeatQuote | null> {
   const owner = await prisma.user.findUnique({ where: { id: ownerId }, include: { organization: true } });
   const org = owner?.organization;
@@ -50,7 +69,8 @@ export async function getSeatQuote(ownerId: string): Promise<SeatQuote | null> {
       cvPassHours: null,
     },
     orderBy: { completedAt: "desc" },
-    select: { billingCycle: true },
+    // Eski kayıtlarda ödeme döngüsü alanı yazılmıyordu; satın alınan gün sayısı esas alınır.
+    select: { subscriptionDays: true },
   });
-  return seatProration(endsAt, lastPlan?.billingCycle === "YEARLY");
+  return seatProration(endsAt, (lastPlan?.subscriptionDays ?? 0) >= 360);
 }
