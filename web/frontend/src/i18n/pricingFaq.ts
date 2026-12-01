@@ -5,7 +5,7 @@ export type PricingFaqItem = { question: string; answer: string };
 export const PRICING_FAQ_TR: PricingFaqItem[] = [
   {
     question: "7 günlük para iade garantisi nasıl çalışır?",
-    answer: "İlk ödemenizden itibaren 7 gün içinde, herhangi bir neden göstermeksizin tam iade talep edebilirsiniz. İade talebinizi destek ekibimize iletmeniz yeterli — işlem 3–5 iş günü içinde tamamlanır. 7 günü geçtikten sonra iptal ederseniz mevcut abonelik döneminizin sonuna kadar tüm özelliklere erişiminiz kesintisiz devam eder; paranız boşa gitmez. Paket bu süre içinde iade edilirse sonradan aldığınız ek koltukların ücreti de iade edilir; sonradan alınan koltuk tek başına iade edilmez. Yapay zekâ kredi paketi hemen yüklendiği için iade edilmez (bizden kaynaklanan hatalar hariç).",
+    answer: "İlk ödemenizden itibaren 7 gün içinde, herhangi bir neden göstermeksizin tam iade talep edebilirsiniz. İade talebinizi destek ekibimize iletmeniz yeterli — işlem 3–5 iş günü içinde tamamlanır. 7 günü geçtikten sonra iptal ederseniz mevcut abonelik döneminizin sonuna kadar tüm özelliklere erişiminiz kesintisiz devam eder; paranız boşa gitmez. Paket bu süre içinde iade edilirse sonradan aldığınız ek koltukların ücreti de iade edilir; sonradan alınan koltuk tek başına iade edilmez. Yapay zekâ kredi paketi hemen yüklendiği için iade edilmez (bizden kaynaklanan hatalar hariç). Pro ve Business paketlerinde, paket ödemesinden sonraki ilk 7 gün aylık yapay zekâ hakkının bir kısmı açıktır (Pro: 10, Business: 40); kalanı 8. gün açılır. Dilerseniz tamamını hemen açabilirsiniz; bu durumda o ödeme için 7 günlük iade garantisinden vazgeçmiş olursunuz.",
   },
   {
     question: "Aboneliğim kendiliğinden yenilenir mi?",
@@ -36,7 +36,7 @@ export const PRICING_FAQ_TR: PricingFaqItem[] = [
 export const PRICING_FAQ_EN: PricingFaqItem[] = [
   {
     question: "How does the 7-day money-back guarantee work?",
-    answer: "Within 7 days of your first payment, you can request a full refund for any reason. Just contact our support team — refunds are processed within 3–5 business days. If you cancel after 7 days, you keep full access until your current billing period ends, so your money never goes to waste. If the plan is refunded in this window, extra seats you bought later are refunded too; a later seat is not refunded on its own. AI credit packs are added immediately and are not refundable (except for errors on our side).",
+    answer: "Within 7 days of your first payment, you can request a full refund for any reason. Just contact our support team — refunds are processed within 3–5 business days. If you cancel after 7 days, you keep full access until your current billing period ends, so your money never goes to waste. If the plan is refunded in this window, extra seats you bought later are refunded too; a later seat is not refunded on its own. AI credit packs are added immediately and are not refundable (except for errors on our side). On Pro and Business, only part of the monthly AI allowance is open during the first 7 days after a plan payment (Pro: 10, Business: 40); the rest opens on day 8. You may open all of it immediately, in which case you give up the 7-day refund guarantee for that payment.",
   },
   {
     question: "Does my subscription renew automatically?",

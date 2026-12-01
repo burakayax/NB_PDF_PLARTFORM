@@ -387,7 +387,7 @@ const credits = useMemo(() => (scan?.units ?? (text ? estimateContractCredits(te
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-black tracking-tight text-white">{tr ? "Sözleşme Denetçisi" : "Contract Auditor"}</h1>
             <span title={tr ? "Hızlı tarama aylık hakkınızdan (bitince krediden), detaylı denetim yalnızca satın alınan krediden düşer" : "Quick scan uses your monthly allowance (then credits); the detailed audit uses purchased credits only"} className="rounded-full border border-fuchsia-400/35 bg-fuchsia-500/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-fuchsia-300">{tr ? "Hak · Kredi" : "Allowance · Credits"}</span>
-            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} /> : null}
+            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} accessToken={accessToken} onUnlocked={setQuota} /> : null}
           </div>
           <p className="mt-1 text-sm text-slate-400">
             {tr

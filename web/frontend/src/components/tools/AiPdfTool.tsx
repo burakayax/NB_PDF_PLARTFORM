@@ -785,7 +785,7 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
             <span className="rounded-full border border-fuchsia-400/35 bg-fuchsia-500/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-fuchsia-300">
               Pro
             </span>
-            {quota ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} /> : null}
+            {quota ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} accessToken={accessToken} onUnlocked={setQuota} /> : null}
           </div>
           <p className="mt-1 text-sm text-slate-400">{subtitle}</p>
         </div>

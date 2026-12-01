@@ -9,6 +9,7 @@ import {
   reserveAiQuota,
   refundAiQuota,
   reservePurchasedCredits,
+  aiHoldMessage,
   refundPurchasedCredits, type AiReceipt } from "./ai.quota.js";
 import { contractAuditCredits, quickScanCredits } from "../../lib/plan-catalogue.js";
 import {
@@ -328,7 +329,9 @@ export async function startContractReviewController(req: Request, res: Response)
     res.status(429).json({
       error: "quota_exceeded",
       message:
-        mode === "quick"
+        mode === "quick" && quota.hold
+          ? aiHoldMessage(quota.hold, units)
+          : mode === "quick"
           ? `Hızlı tarama ${units} hak harcar (önce aylık hakkınızdan, bitince krediden). Aylık hakkınız ve krediniz yetmiyor; ek kredi paketi alabilirsiniz.`
           : `Detaylı denetim ${units} KREDİ harcar (belge uzunluğuna göre) ve aylık hakkınızdan düşmez, yalnız satın alınan kredi kullanılır. Krediniz yetmiyor; ek kredi paketi alabilirsiniz.`,
       quota,

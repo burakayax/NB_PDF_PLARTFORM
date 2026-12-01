@@ -3,6 +3,7 @@ import { env } from "../../config/env.js";
 import { TOPUP_PACKS as TOPUP_PACKS_LIST } from "../../lib/plan-catalogue.js";
 import { recordTeamActivity } from "../../lib/team-activity.js";
 import { getSavedLimits } from "../../lib/packages-config.service.js";
+import { findAiRefundHold, type AiRefundHold } from "./ai-refund-hold.js";
 
 /** Geçerli ay anahtarı, ör. "2026-07" (UTC). */
 export function currentYearMonth(d = new Date()): string {
@@ -42,6 +43,17 @@ export async function resolveAiLimit(plan: string | undefined, role: string | un
   return typeof saved === "number" ? saved : base;
 }
 
+/** İlk 7 gün sınırı yüzünden yetmeyen istekte gösterilen açıklama. */
+export function aiHoldMessage(hold: { lockedUnits: number; unlocksAt: string }, units = 1): string {
+  const date = new Date(hold.unlocksAt).toLocaleDateString("tr-TR", {
+    day: "numeric",
+    month: "long",
+    timeZone: "Europe/Istanbul",
+  });
+  const need = units > 1 ? `Bu işlem ${units} hak istiyor ve ` : "";
+  return `${need}${need ? "ilk" : "İlk"} 7 gün açık olan yapay zekâ hakkı yetmiyor. Kilitli ${hold.lockedUnits} hak ${date} tarihinde açılır. Beklemek istemiyorsanız “Tamamını şimdi aç” seçeneğini kullanabilir (paket sahibi ya da yönetici) ya da ek kredi alabilirsiniz.`;
+}
+
 /** Aylık hakkın hangi sayaçtan düşeceği ve sınırı. */
 export type AiAccount = {
   /** Aylık sayacın tutulduğu kullanıcı (Business ekibinde: ekip SAHİBİ). */
@@ -52,9 +64,20 @@ export type AiAccount = {
    */
   wallets: string[];
   plan: string | undefined;
+  /** Şu an harcanabilecek aylık sınır (ilk 7 gün sınırı varsa daha düşük). */
   limit: number | null;
+  /** Paketin tam aylık hakkı. */
+  fullLimit: number | null;
+  hold: AiRefundHold | null;
   teamMember: boolean;
 };
+
+async function withRefundHold(account: Omit<AiAccount, "fullLimit" | "hold">): Promise<AiAccount> {
+  const { usageUserId, plan, limit } = account;
+  const hold =
+    limit === null || limit <= 0 || !plan ? null : await findAiRefundHold(usageUserId, plan, limit, currentYearMonth());
+  return { ...account, fullLimit: limit, limit: hold ? hold.monthLimit : limit, hold };
+}
 
 /**
  * BUSINESS YAPAY ZEKÂ HAKKI EKİP HAVUZUDUR: sahibi ve tüm üyeler ekip sahibinin sayacından harcar.
@@ -64,13 +87,14 @@ export type AiAccount = {
  * taşıyabilir, ekipten çıkarılan üye bu sürede havuzdan harcayamamalı.
  */
 export async function resolveAiAccount(userId: string, plan?: string, role?: string): Promise<AiAccount> {
-  const personal = async (p: string | undefined): Promise<AiAccount> => ({
-    usageUserId: userId,
-    wallets: [userId],
-    plan: p,
-    limit: await resolveAiLimit(p, role),
-    teamMember: false,
-  });
+  const personal = async (p: string | undefined): Promise<AiAccount> =>
+    withRefundHold({
+      usageUserId: userId,
+      wallets: [userId],
+      plan: p,
+      limit: await resolveAiLimit(p, role),
+      teamMember: false,
+    });
   if (role === "ADMIN" || plan !== "BUSINESS") return personal(plan);
   const user = await prisma.user.findUnique({
     where: { id: userId },
@@ -79,13 +103,13 @@ export async function resolveAiAccount(userId: string, plan?: string, role?: str
   if (user && user.plan !== "BUSINESS") return personal(user.plan);
   const teamMember = Boolean(user?.isTeamMember && user.teamOwnerId);
   const ownerId = teamMember ? user!.teamOwnerId! : userId;
-  return {
+  return withRefundHold({
     usageUserId: ownerId,
     wallets: teamMember ? [ownerId, userId] : [userId],
     plan: "BUSINESS",
     limit: await resolveAiLimit("BUSINESS", role),
     teamMember,
-  };
+  });
 }
 
 /** Kullanıcının harcayabileceği satın alınmış kredi (ekip havuzu dahil). */
@@ -144,6 +168,8 @@ export type AiQuota = {
   resetAt: string;
   /** Bu ay araç bazında istek sayıları: { summarize: 5, chat: 3, ... } */
   byOp: Record<string, number>;
+  /** İlk 7 gün sınırı sürüyorsa: açılacağı an ve şu an kilitli duran hak. */
+  hold: { openUnits: number; lockedUnits: number; unlocksAt: string } | null;
 };
 
 /** Json alanını güvenle Record<string, number>'a çevirir. */
@@ -163,7 +189,7 @@ export async function getAiQuota(
   plan?: string,
   role?: string,
 ): Promise<AiQuota> {
-  const { usageUserId, wallets, limit } = await resolveAiAccount(userId, plan, role);
+  const { usageUserId, wallets, limit, fullLimit, hold } = await resolveAiAccount(userId, plan, role);
   const yearMonth = currentYearMonth();
   const [row, balances] = await Promise.all([
     prisma.aiUsage.findUnique({ where: { userId_yearMonth: { userId: usageUserId, yearMonth } } }),
@@ -172,9 +198,14 @@ export async function getAiQuota(
   const used = row?.count ?? 0;
   const bonus = balances.reduce((sum, w) => sum + w.balance, 0);
   const monthlyRemaining = limit === null ? null : Math.max(0, limit - used);
+  const lockedUnits = hold && fullLimit !== null ? Math.max(0, fullLimit - used - (monthlyRemaining ?? 0)) : 0;
   return {
     used,
-    limit,
+    limit: fullLimit,
+    hold:
+      hold && lockedUnits > 0
+        ? { openUnits: hold.openUnits, lockedUnits, unlocksAt: hold.unlocksAt.toISOString() }
+        : null,
     // Aylık kalan bittiğinde bonus kredi devreye girer → toplam kalan gösterilir.
     remaining: limit === null ? null : (monthlyRemaining ?? 0) + bonus,
     monthlyRemaining,

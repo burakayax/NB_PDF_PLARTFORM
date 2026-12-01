@@ -1020,6 +1020,12 @@ export async function adminIssueRefundController(
     const { prisma } = await import("../../lib/prisma.js");
     const co = await prisma.paymentCheckout.findUnique({ where: { conversationId } });
     // Kural kurumsal alıcıdan iade faturası istenmeden ÖNCE uygulanır.
+    if (co && co.status === "completed" && co.aiFullAccessAt && !forceOverrideWindow) {
+      throw new HttpError(
+        422,
+        "Müşteri yapay zekâ hakkının tamamını açtı ve 7 günlük iade garantisinden vazgeçti. Yine de iade etmek istiyorsanız zorlayarak iade edin.",
+      );
+    }
     if (co && co.status === "completed" && co.bonusAiCredits != null && !forceOverrideWindow) {
       throw new HttpError(
         422,

@@ -1762,6 +1762,8 @@ export type AdminPaymentRow = {
   user: { id: string; email: string; name: string };
   refundable: boolean;
   withinRefundWindow: boolean;
+  /** Müşteri yapay zekâ hakkının tamamını açıp 7 günlük iade garantisinden vazgeçtiyse o an. */
+  aiFullAccessAt?: string | null;
 };
 
 export type AdminPaymentsPage = {

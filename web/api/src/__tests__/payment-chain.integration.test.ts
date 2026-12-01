@@ -46,6 +46,10 @@ const { initializePaymentsController } = await import("../modules/payment/paymen
 const { createTopupCheckoutController, createCvPassCheckoutController } = await import("../modules/payment/payment.controller.js");
 const CONSENT = { termsAccepted: true, noRefundAccepted: true, documentVersion: "2026-12-01" };
 const { cancelSubscriptionController } = await import("../modules/subscription/subscription.controller.js");
+const { getAiQuota, reserveAiQuota, currentYearMonth } = await import("../modules/ai/ai.quota.js");
+const { AI_HOLD_DAYS } = await import("../modules/ai/ai-refund-hold.js");
+const { unlockAiHoldController } = await import("../modules/ai/ai.controller.js");
+const { REFUND_WINDOW_DAYS } = await import("../modules/payment/payment.service.js");
 const { TOPUP_PACKS } = await import("../lib/plan-catalogue.js");
 const { processPaytrNotification } = await import("../modules/payment/paytr/paytr.notify.js");
 const { executeAdminRefund } = await import("../modules/payment/admin-refund.service.js");
@@ -609,6 +613,95 @@ describe("ödeme → plan/koltuk → fatura → iade", () => {
       }
       expect((await row(bought.conversationId)).status).toBe("completed");
       expect((await owner()).bonusAiCredits).toBe(pack().credits);
+    });
+
+    describe("ilk 7 gün yapay zekâ sınırı", () => {
+      const quota = () => getAiQuota(userId, "BUSINESS", "USER");
+      const spend = (units: number) => reserveAiQuota(userId, "BUSINESS", "USER", "summarize", units);
+
+      async function freshPackage(usedBefore = 0) {
+        await runningBusiness(0, 0);
+        await prisma.organization.update({ where: { id: orgId }, data: { plan: "FREE", subscriptionExpiry: null } });
+        await prisma.paymentCheckout.updateMany({ where: { userId, status: "completed" }, data: { status: "refunded", refundedAt: new Date() } });
+        await prisma.user.update({ where: { id: userId }, data: { bonusAiCredits: 0 } });
+        await prisma.aiUsage.deleteMany({ where: { userId } });
+        if (usedBefore > 0) await prisma.aiUsage.create({ data: { userId, yearMonth: currentYearMonth(), count: usedBefore } });
+        const s = await start({ planId: "BUSINESS" });
+        await processPaytrNotification(notification(s.form));
+        return row(s.checkout.conversationId);
+      }
+
+      it("sınır süresi iade süresiyle aynıdır", () => {
+        expect(AI_HOLD_DAYS).toBe(REFUND_WINDOW_DAYS);
+      });
+
+      it("ilk 7 gün 200 hakkın 40'ı açıktır, 8. gün tamamı açılır; satın alınan kredi her zaman kullanılır", async () => {
+        const plan = await freshPackage();
+        expect(await quota()).toMatchObject({ limit: 200, monthlyRemaining: 40, hold: { openUnits: 40, lockedUnits: 160 } });
+        expect(await spend(40)).toBeTruthy();
+        expect(await spend(1)).toBe(false);
+        await prisma.user.update({ where: { id: userId }, data: { bonusAiCredits: 2 } });
+        expect(await spend(1)).toBeTruthy();
+
+        await prisma.paymentCheckout.update({ where: { id: plan.id }, data: { completedAt: new Date(Date.now() - 7 * DAY - 60_000) } });
+        expect(await quota()).toMatchObject({ monthlyRemaining: 160, hold: null });
+        expect(await spend(100)).toBeTruthy();
+      });
+
+      it("yenilemede ödemeden önce harcanan hak, açık 40'ı yemez", async () => {
+        await freshPackage(150);
+        expect(await quota()).toMatchObject({ used: 150, monthlyRemaining: 40, hold: { lockedUnits: 10 } });
+      });
+
+      it("süre iki aya yayılınca açık hak ikiye katlanmaz", async () => {
+        const plan = await freshPackage();
+        const earlier = new Date();
+        earlier.setUTCDate(0);
+        const previousMonth = currentYearMonth(earlier);
+        await prisma.paymentCheckout.update({ where: { id: plan.id }, data: { aiUsedBefore: 5, aiUsedBeforeMonth: previousMonth } });
+        await prisma.aiUsage.create({ data: { userId, yearMonth: previousMonth, count: 35 } });
+        expect(await quota()).toMatchObject({ monthlyRemaining: 10 });
+      });
+
+      it("kuraldan önceki ödemede sınır uygulanmaz", async () => {
+        const plan = await freshPackage();
+        await prisma.paymentCheckout.update({ where: { id: plan.id }, data: { aiUsedBefore: null, aiUsedBeforeMonth: null } });
+        expect(await quota()).toMatchObject({ monthlyRemaining: 200, hold: null });
+      });
+
+      it("onaysız açılmaz; açılınca iade garantisi biter: iptal para göndermez, yönetici ancak zorlayarak iade eder", async () => {
+        const plan = await freshPackage();
+        await expect(unlockAiHoldController(request(userId, {}), response().res)).rejects.toMatchObject({ statusCode: 400 });
+        expect((await quota()).monthlyRemaining).toBe(40);
+
+        await unlockAiHoldController(request(userId, { accept: true }), response().res);
+        expect(await quota()).toMatchObject({ monthlyRemaining: 200, hold: null });
+        const marked = await row(plan.conversationId);
+        expect(marked.aiFullAccessAt).toBeInstanceOf(Date);
+        expect(marked.aiFullAccessByUserId).toBe(userId);
+
+        const before = refunds.length;
+        await expect(executeAdminRefund(plan.conversationId, "deneme", false)).rejects.toMatchObject({ statusCode: 422 });
+        const reply = response();
+        await cancelSubscriptionController(request(userId, {}), reply.res);
+        expect(reply.json().action).not.toBe("refunded");
+        expect(refunds.length).toBe(before);
+        expect((await row(plan.conversationId)).status).toBe("completed");
+        expect((await owner()).plan).toBe("BUSINESS");
+
+        await executeAdminRefund(plan.conversationId, "yönetici takdiri", true);
+        expect((await row(plan.conversationId)).status).toBe("refunded");
+        expect(refunds.length).toBe(before + 1);
+      });
+
+      it("koltuk ve kredi ödemeleri yeni sınır başlatmaz", async () => {
+        const plan = await freshPackage();
+        await prisma.paymentCheckout.update({ where: { id: plan.id }, data: { completedAt: new Date(Date.now() - 10 * DAY) } });
+        const seat = await start({ planId: "BUSINESS", seatsOnly: true, extraSeats: 1, seatTerm: "PERIOD" });
+        await processPaytrNotification(notification(seat.form));
+        await buyPack();
+        expect((await quota()).hold).toBeNull();
+      });
     });
   });
 });

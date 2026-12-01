@@ -367,12 +367,12 @@ async function sessionResult(
       const lastCheckout = await prisma.paymentCheckout.findFirst({
         where: { userId: refundAccountId(user) ?? "", status: "completed", ...PLAN_CHECKOUT_WHERE },
         orderBy: { completedAt: "desc" },
-        select: { completedAt: true, createdAt: true },
+        select: { completedAt: true, createdAt: true, aiFullAccessAt: true },
       });
       if (lastCheckout) {
         const completedAt = lastCheckout.completedAt ?? lastCheckout.createdAt;
         const ageMs = Date.now() - completedAt.getTime();
-        publicUser.refundEligible = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000;
+        publicUser.refundEligible = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000 && !lastCheckout.aiFullAccessAt;
       } else {
         publicUser.refundEligible = false;
       }
@@ -1104,12 +1104,12 @@ export async function getUserById(userId: string) {
     const lastCheckout = await prisma.paymentCheckout.findFirst({
       where: { userId: refundAccountId(user) ?? "", status: "completed", ...PLAN_CHECKOUT_WHERE },
       orderBy: { completedAt: "desc" },
-      select: { completedAt: true, createdAt: true },
+      select: { completedAt: true, createdAt: true, aiFullAccessAt: true },
     });
     if (lastCheckout) {
       const completedAt = lastCheckout.completedAt ?? lastCheckout.createdAt;
       const ageMs = Date.now() - completedAt.getTime();
-      publicUser.refundEligible = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000;
+      publicUser.refundEligible = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000 && !lastCheckout.aiFullAccessAt;
     } else {
       publicUser.refundEligible = false;
     }

@@ -2,6 +2,8 @@
  * YEDEK sağlayıcı — `PAYMENTS_PROVIDER=iyzico` ile seçilir (varsayılan paytr).
  * Do not add new features here. See `.cursor/plans/stripe-phase-1-systemmap_*.plan.md`.
  */
+import { currentYearMonth } from "../ai/ai.quota.js";
+import { isAddOnCheckout } from "./subscription-period.js";
 import { invoicePaymentId, subscriptionInvoiceName } from "./invoice-labels.js";
 import { SEAT_MONTH_DAYS } from "../../lib/seat-pricing.js";
 import { randomUUID } from "node:crypto";
@@ -1348,9 +1350,21 @@ export async function fulfillPaidCheckout(
         }
       }
 
+      // İlk 7 gün yapay zekâ sınırı: ödeme anındaki aylık sayaç saklanır (yalnız paket ödemesi).
+      let aiSnapshot: { aiUsedBefore: number; aiUsedBeforeMonth: string } | null = null;
+      if (!isAddOnCheckout(current)) {
+        const yearMonth = currentYearMonth();
+        const usage = await tx.aiUsage.findUnique({
+          where: { userId_yearMonth: { userId: current.userId, yearMonth } },
+          select: { count: true },
+        });
+        aiSnapshot = { aiUsedBefore: usage?.count ?? 0, aiUsedBeforeMonth: yearMonth };
+      }
+
       await tx.paymentCheckout.update({
         where: { conversationId },
         data: {
+          ...(aiSnapshot ?? {}),
           status: "completed",
           completedAt: new Date(),
           cardCountry: result.cardCountry ?? null,
@@ -1799,7 +1813,7 @@ export const REFUND_WINDOW_DAYS = 7;
 
 export type RefundResult =
   | { ok: true; conversationId: string; userId: string; planBefore: string; downgraded: boolean }
-  | { ok: false; reason: "not_found" | "already_refunded" | "window_expired" | "not_completed" | "credit_pack_final" }
+  | { ok: false; reason: "not_found" | "already_refunded" | "window_expired" | "not_completed" | "ai_unlocked" | "credit_pack_final" }
   | { ok: false; reason: "provider_failed"; detail: string };
 
 /**
@@ -1853,6 +1867,13 @@ export async function processRefund(
   }
 
   const planBefore = checkout.plan;
+
+  // Yapay zekâ hakkının tamamını açan müşteri 7 günlük iade garantisinden vazgeçmiştir; yalnız yönetici
+  // zorlaması ya da paranın zaten iade edildiğini bildiren sağlayıcı bildirimi iade kaydedebilir.
+  if (checkout.aiFullAccessAt && !opts?.ignoreWindow && !opts?.allowUsedCredits) {
+    logger.warn("payment", `${REFUND_LOG} yapay zekâ hakkı tamamen açılmış, garanti sona erdi`, { conversationId });
+    return { ok: false, reason: "ai_unlocked" };
+  }
 
   if (checkout.bonusAiCredits != null && opts?.allowUsedCredits !== true) {
     logger.warn("payment", `${REFUND_LOG} kredi paketi iade edilmez`, { conversationId });

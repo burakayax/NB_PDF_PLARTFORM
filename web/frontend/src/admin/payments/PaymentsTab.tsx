@@ -709,7 +709,8 @@ function RefundDialog({
 
   const outsideWindow = !row.withinRefundWindow;
   const creditPack = row.kind === "topup";
-  const needsForce = outsideWindow || creditPack;
+  const aiUnlocked = Boolean(row.aiFullAccessAt);
+  const needsForce = outsideWindow || creditPack || aiUnlocked;
   const canSubmit = reason.trim().length > 0 && (!needsForce || force) && !busy;
 
   const submit = async () => {
@@ -744,7 +745,9 @@ function RefundDialog({
           <label className="mt-3 flex items-start gap-2 rounded-lg border border-amber-400/30 bg-amber-500/10 p-3 text-[12px] text-amber-100">
             <input type="checkbox" className="mt-0.5" checked={force} onChange={(e) => setForce(e.target.checked)} />
             <span>
-              {creditPack
+              {aiUnlocked && !creditPack
+                ? "Müşteri yapay zekâ hakkının tamamını açıp 7 günlük iade garantisinden vazgeçti. Yine de iade ediyorum."
+                : creditPack
                 ? "Kredi paketi iade edilmez. Bizden kaynaklanan bir hata (ör. çift çekim) olduğu için iade ediyorum."
                 : `Ödeme ${windowDays} günlük iade süresini aşmış. Süreyi bilerek aşarak iade etmek istiyorum.`}
             </span>

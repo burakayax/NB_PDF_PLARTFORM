@@ -33,7 +33,10 @@ import {
 import { generateQuiz, quizCreditCost, parseQuizTypes, QUIZ_LIMITS, type QuizLevel } from "./quiz.service.js";
 import { isContractReviewOpen } from "./contract-review.controller.js";
 import { closedAiTools, closedAiToolNotes } from "./ai-tool-switch.js";
-import { getAiQuota, reserveAiQuota, refundAiQuota, grantAiCredits, TOPUP_PACKS, topupPackById, type AiReceipt } from "./ai.quota.js";
+import { getAiQuota, reserveAiQuota, refundAiQuota, grantAiCredits, resolveAiAccount, aiHoldMessage, TOPUP_PACKS, topupPackById, type AiReceipt } from "./ai.quota.js";
+import { waiveRefundForFullAiAccess } from "./ai-refund-hold.js";
+import { resolvePurchaser } from "../../lib/purchaser.js";
+import { logger } from "../../lib/file-log.js";
 
 /** Soru üretiminde gönderilen ham metin üst sınırı (service ayrıca ilk bölümü kullanır). */
 const MAX_TEXT = 200_000;
@@ -69,8 +72,9 @@ async function reserveQuota(req: Request, res: Response, op: string, units = 1):
     const quota = await getAiQuota(u.id, u.plan, u.role);
     res.status(429).json({
       error: "quota_exceeded",
-      message:
-        "Aylık AI hakkın ve kredin bitti. Aylık hak ay başında yenilenir; dilersen ek kredi alabilirsin.",
+      message: quota.hold
+        ? aiHoldMessage(quota.hold, units)
+        : "Aylık AI hakkın ve kredin bitti. Aylık hak ay başında yenilenir; dilersen ek kredi alabilirsin.",
       quota,
     });
     return null;
@@ -190,6 +194,33 @@ export async function topupGrantController(req: Request, res: Response): Promise
 /** GET /api/ai/tool-status (herkese açık) → { notes: { [aracId]: not } } — kapalı araçlar için admin notları ("Çok Yakında" ekranı). */
 export async function toolStatusController(_req: Request, res: Response): Promise<void> {
   res.json({ notes: await closedAiToolNotes(undefined) });
+}
+
+/**
+ * POST /api/ai/refund-hold/unlock { accept: true } → { quota }
+ * İlk 7 gün sınırını kaldırır; karşılığında o paket ödemesinin 7 günlük iade garantisi sona erer.
+ * Yalnız paket sahibi ya da yöneticisi (para kararı).
+ */
+export async function unlockAiHoldController(req: Request, res: Response): Promise<void> {
+  const u = req.authUser;
+  if (!u) {
+    throw new HttpError(401, "Oturum gerekli.");
+  }
+  if (req.body?.accept !== true) {
+    throw new HttpError(400, "7 günlük iade garantisinden vazgeçtiğinizi onaylamanız gerekir.");
+  }
+  const purchaser = await resolvePurchaser(u.id);
+  const payer = await prisma.user.findUnique({ where: { id: purchaser.payerId }, select: { plan: true } });
+  const account = await resolveAiAccount(purchaser.payerId, payer?.plan, undefined);
+  if (!account.hold) {
+    throw new HttpError(409, "Hesabınızda ilk 7 gün sınırı bulunmuyor.");
+  }
+  await waiveRefundForFullAiAccess(account.usageUserId, purchaser.actorId);
+  logger.info("ai", "ilk 7 gün sınırı kaldırıldı, iade garantisinden vazgeçildi", {
+    userId: account.usageUserId,
+    actorId: purchaser.actorId,
+  });
+  res.json({ quota: await getAiQuota(u.id, u.plan, u.role) });
 }
 
 /** GET /api/ai/quota → { quota } */

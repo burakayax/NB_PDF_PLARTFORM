@@ -247,7 +247,7 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-black tracking-tight text-white">{tr ? "AI Toplu İşlem" : "AI Batch"}</h1>
             <span className="rounded-full border border-fuchsia-400/35 bg-fuchsia-500/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-fuchsia-300">Pro</span>
-            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} /> : null}
+            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} accessToken={accessToken} onUnlocked={setQuota} /> : null}
           </div>
           <p className="mt-1 text-sm text-slate-400">
             {tr ? "Bir klasör dolusu PDF'i tek seferde işle: her belgeyi özetle, verisini çıkar ya da çevir; sonuçları tek CSV/PDF olarak indir." : "Process a whole folder of PDFs at once: summarize, extract data or translate each; export results as one CSV/PDF."}

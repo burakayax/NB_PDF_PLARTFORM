@@ -111,7 +111,9 @@ export async function cancelSubscriptionController(request: Request, response: R
 
   const completedAt = lastCheckout.completedAt ?? lastCheckout.createdAt;
   const ageMs = Date.now() - completedAt.getTime();
-  const withinWindow = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000;
+  // Yapay zekâ hakkının tamamını açan müşteride iade yok: iptal, süre sonuna kadar kullanımdır.
+  // Bu karar para sağlayıcıya GÖNDERİLMEDEN verilmelidir.
+  const withinWindow = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000 && !lastCheckout.aiFullAccessAt;
 
   if (withinWindow) {
     // Kötüye kullanım koruması

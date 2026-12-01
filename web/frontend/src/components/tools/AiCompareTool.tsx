@@ -144,7 +144,7 @@ export function AiCompareTool({ language, accessToken, onLogin, onUpgrade, comin
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-black tracking-tight text-white">{tr ? "PDF Karşılaştır" : "Compare PDFs"}</h1>
             <span className="rounded-full border border-fuchsia-400/35 bg-fuchsia-500/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-fuchsia-300">Pro</span>
-            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} /> : null}
+            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} accessToken={accessToken} onUnlocked={setQuota} /> : null}
           </div>
           <p className="mt-1 text-sm text-slate-400">{tr ? "İki belgeyi (ör. sözleşmenin iki sürümü) yükleyin; yapay zekâ eklenen, çıkarılan ve değişen maddeleri çıkarsın." : "Upload two documents (e.g. two versions of a contract); AI extracts added, removed and changed clauses."}</p>
         </div>
