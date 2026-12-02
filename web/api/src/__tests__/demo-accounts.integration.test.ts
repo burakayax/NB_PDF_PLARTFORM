@@ -964,6 +964,27 @@ describe("yönetici listesi: kaydı kaldırma ve biten kayıt sınırı", () => 
     expect((await accountOf(d.id)).listHiddenAt).toBeNull();
   });
 
+  it("silinen demonun e-postası 1 yıl sonra anonimleşir; süre dolmadan dokunulmaz; ikinci çalıştırma bir şey yapmaz", async () => {
+    const d = await makeDemo();
+    await demo.deleteDemo(d.id, actor);
+    const day = 86_400_000;
+    expect(await lifecycle.anonymizeDeletedDemoRecords(new Date(Date.now() + 300 * day))).toBe(0);
+    expect((await accountOf(d.id)).emailSnapshot).toBe(d.account.emailSnapshot);
+    expect(await lifecycle.anonymizeDeletedDemoRecords(new Date(Date.now() + 366 * day))).toBeGreaterThanOrEqual(1);
+    const after = await accountOf(d.id);
+    expect(after.emailSnapshot).toMatch(/@anonim\.invalid$/);
+    expect(after.emailSnapshot).not.toContain(d.account.emailSnapshot.split("@")[0]!);
+    expect(after.nameSnapshot).toBeNull();
+    expect(await lifecycle.anonymizeDeletedDemoRecords(new Date(Date.now() + 400 * day))).toBe(0);
+  });
+
+  it("bitiş tarihi 1 yıldan uzağa alınamaz", async () => {
+    const d = await makeDemo();
+    await expect(
+      demo.applyDemoAction(d.id, { action: "set-end", endsAt: new Date(Date.now() + 500 * 86_400_000) }, actor),
+    ).rejects.toMatchObject({ statusCode: 400 });
+  });
+
   it("yönetici dökümü: kayıt bilgisi ve sayaçlar gelir, şifre yoktur; kaldırılmış kayıt da indirilebilir", async () => {
     const d = await makeDemo();
     await demo.applyDemoAction(d.id, { action: "end" }, actor);
