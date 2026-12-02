@@ -180,6 +180,47 @@ function ReplyBox({
 
 const CARD = "rounded-2xl border border-white/[0.08] bg-white/[0.02]";
 
+/** "Yeni" yorum: son 7 gün. */
+const NEW_DAYS = 7;
+
+type StatusFilter = "all" | "new" | "awaiting" | "replied" | "noaddress";
+type SortKey = "newest" | "oldest" | "lowest";
+
+const STATUS_LABELS: Record<StatusFilter, string> = {
+  all: "Tümü",
+  new: "Yeni (7 gün)",
+  awaiting: "Cevap bekleyen",
+  replied: "Yanıtlanan",
+  noaddress: "Adres yok",
+};
+
+function isNew(c: Complaint, now: number): boolean {
+  return now - new Date(c.createdAt).getTime() <= NEW_DAYS * 86_400_000;
+}
+
+function matchesStatus(c: Complaint, status: StatusFilter, now: number): boolean {
+  switch (status) {
+    case "new":
+      return isNew(c, now);
+    case "awaiting":
+      return c.canReply && !c.repliedAt;
+    case "replied":
+      return Boolean(c.repliedAt);
+    case "noaddress":
+      return !c.canReply;
+    default:
+      return true;
+  }
+}
+
+function chipClass(active: boolean): string {
+  return `rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+    active
+      ? "border-cyan-400/60 bg-cyan-500/15 text-cyan-100"
+      : "border-white/[0.12] text-slate-300 hover:bg-white/[0.05]"
+  }`;
+}
+
 function formatDate(iso: string | null): string {
   if (!iso) return "—";
   try {
@@ -238,12 +279,17 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
   const [data, setData] = useState<Payload | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [status, setStatus] = useState<StatusFilter>("all");
+  const [stars, setStars] = useState<number | null>(null);
+  const [toolFilter, setToolFilter] = useState("");
+  const [sort, setSort] = useState<SortKey>("newest");
+  const [query, setQuery] = useState("");
 
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await saasFetch("/api/admin/tool-ratings?limit=100", {
+      const res = await saasFetch("/api/admin/tool-ratings?limit=200", {
         headers: { authorization: `Bearer ${accessToken}` },
       });
       if (!res.ok) throw new Error(await res.text());
@@ -280,6 +326,41 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
   }
 
   const empty = !data || data.tools.length === 0;
+
+  // Süzgeçler yüklü listede (en yeni 200 yorum) çalışır; sayılar da buna göre.
+  const now = Date.now();
+  const allComments = data?.comments ?? [];
+  const statusCounts: Record<StatusFilter, number> = {
+    all: allComments.length,
+    new: allComments.filter((c) => matchesStatus(c, "new", now)).length,
+    awaiting: allComments.filter((c) => matchesStatus(c, "awaiting", now)).length,
+    replied: allComments.filter((c) => matchesStatus(c, "replied", now)).length,
+    noaddress: allComments.filter((c) => matchesStatus(c, "noaddress", now)).length,
+  };
+  const commentTools = Array.from(new Set(allComments.map((c) => c.toolSlug))).sort((a, b) =>
+    toolName(a).localeCompare(toolName(b), "tr"),
+  );
+  const q = query.trim().toLocaleLowerCase("tr");
+  const visible = allComments
+    .filter(
+      (c) =>
+        matchesStatus(c, status, now) &&
+        (stars === null || c.value === stars) &&
+        (toolFilter === "" || c.toolSlug === toolFilter) &&
+        (q === "" || c.comment.toLocaleLowerCase("tr").includes(q)),
+    )
+    .sort((a, b) => {
+      if (sort === "lowest") return a.value - b.value || b.createdAt.localeCompare(a.createdAt);
+      const diff = a.createdAt.localeCompare(b.createdAt);
+      return sort === "oldest" ? diff : -diff;
+    });
+  const filtersActive = status !== "all" || stars !== null || toolFilter !== "" || q !== "";
+  const resetFilters = () => {
+    setStatus("all");
+    setStars(null);
+    setToolFilter("");
+    setQuery("");
+  };
 
   return (
     <div className="space-y-6 p-6">
@@ -384,12 +465,92 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
                 Her puanda yazılan yorumlar, en yeniden eskiye. E-posta bırakanlara buradan elle yanıt verebilirsiniz.
               </p>
             </div>
-            {data && data.comments.length > 0 ? (
+            {allComments.length > 0 ? (
+              <div className="space-y-2.5 border-b border-white/[0.06] px-5 py-3">
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Durum süzgeci">
+                  {(Object.keys(STATUS_LABELS) as StatusFilter[]).map((k) => (
+                    <button key={k} type="button" onClick={() => setStatus(k)} className={chipClass(status === k)}>
+                      {STATUS_LABELS[k]} · {statusCounts[k]}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Yıldız süzgeci">
+                  <button type="button" onClick={() => setStars(null)} className={chipClass(stars === null)}>
+                    Tüm yıldızlar
+                  </button>
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => setStars(stars === n ? null : n)}
+                      className={chipClass(stars === n)}
+                    >
+                      {n} ★ · {allComments.filter((c) => c.value === n).length}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    value={toolFilter}
+                    onChange={(e) => setToolFilter(e.target.value)}
+                    aria-label="Araç süzgeci"
+                    className="max-w-[200px] rounded-lg border border-white/[0.15] bg-black/30 px-2 py-1.5 text-[12px] text-slate-100 [color-scheme:dark]"
+                  >
+                    <option value="" className="bg-slate-900">Tüm araçlar</option>
+                    {commentTools.map((s) => (
+                      <option key={s} value={s} className="bg-slate-900">{toolName(s)}</option>
+                    ))}
+                  </select>
+                  <select
+                    value={sort}
+                    onChange={(e) => setSort(e.target.value as SortKey)}
+                    aria-label="Sıralama"
+                    className="rounded-lg border border-white/[0.15] bg-black/30 px-2 py-1.5 text-[12px] text-slate-100 [color-scheme:dark]"
+                  >
+                    <option value="newest" className="bg-slate-900">En yeni</option>
+                    <option value="oldest" className="bg-slate-900">En eski</option>
+                    <option value="lowest" className="bg-slate-900">En düşük puan</option>
+                  </select>
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Yorumda ara…"
+                    aria-label="Yorumda ara"
+                    className="min-w-[140px] flex-1 rounded-lg border border-white/[0.15] bg-black/30 px-3 py-1.5 text-[12px] text-slate-100 outline-none placeholder:text-slate-500 focus:border-cyan-400/60"
+                  />
+                  {filtersActive ? (
+                    <button type="button" onClick={resetFilters} className="text-[12px] text-cyan-300 underline">
+                      Süzgeçleri temizle
+                    </button>
+                  ) : null}
+                </div>
+                <p className="text-[11px] text-slate-400">
+                  {visible.length} yorum gösteriliyor
+                  {allComments.length >= 200 ? " (en yeni 200 yorum içinde)" : ""}.
+                </p>
+              </div>
+            ) : null}
+            {allComments.length > 0 && visible.length === 0 ? (
+              <div className="px-5 py-10 text-center">
+                <p className="text-[13px] text-slate-300">Bu süzgece uyan yorum yok.</p>
+                <button type="button" onClick={resetFilters} className="mt-2 text-[12px] text-cyan-300 underline">
+                  Süzgeçleri temizle
+                </button>
+              </div>
+            ) : allComments.length > 0 ? (
               <div className="max-h-[560px] divide-y divide-white/[0.05] overflow-y-auto">
-                {data.comments.map((c) => (
+                {visible.map((c) => (
                   <div key={c.id} className="px-5 py-3.5">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="truncate text-[12px] font-semibold text-slate-300">{toolName(c.toolSlug)}</span>
+                      <span className="flex min-w-0 items-center gap-2">
+                        <span className="truncate text-[12px] font-semibold text-slate-300">{toolName(c.toolSlug)}</span>
+                        {isNew(c, now) ? (
+                          <span className="shrink-0 rounded-full bg-cyan-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-200">
+                            yeni
+                          </span>
+                        ) : null}
+                      </span>
                       <span className="flex shrink-0 items-center gap-2">
                         <Stars value={c.value} size={12} />
                         <span className="text-[11px] text-slate-400">{formatDate(c.createdAt)}</span>
