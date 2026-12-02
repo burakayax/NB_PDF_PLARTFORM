@@ -954,6 +954,16 @@ describe("yönetici listesi: kaydı kaldırma ve biten kayıt sınırı", () => 
     expect((await accountOf(old.id)).listHiddenAt).not.toBeNull();
   });
 
+  it("listeden kaldırılmış kayıt süre uzatılıp yeniden açılırsa ana listeye döner (süren demo gizli kalmaz)", async () => {
+    const d = await makeDemo();
+    await demo.applyDemoAction(d.id, { action: "end" }, actor);
+    await demo.hideDemoRecord(d.id, actor);
+    expect(await visibleIds()).not.toContain(d.id);
+    await demo.applyDemoAction(d.id, { action: "extend", hours: 48 }, actor);
+    expect(await visibleIds()).toContain(d.id);
+    expect((await accountOf(d.id)).listHiddenAt).toBeNull();
+  });
+
   it("yönetici dökümü: kayıt bilgisi ve sayaçlar gelir, şifre yoktur; kaldırılmış kayıt da indirilebilir", async () => {
     const d = await makeDemo();
     await demo.applyDemoAction(d.id, { action: "end" }, actor);

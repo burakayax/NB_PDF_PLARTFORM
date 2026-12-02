@@ -530,6 +530,8 @@ export async function applyDemoAction(id: string, input: DemoAction, actor: Admi
   if (isDemoFinished(demoStatus(updated, now))) {
     await releaseFinishedDemo(updated, now);
   } else {
+    // Yeniden açıldı: listeden kaldırılmış kayıt da ana listeye döner (süren demo gizli kalmasın).
+    if (updated.listHiddenAt) updated = await prisma.demoAccount.update({ where: { id }, data: { listHiddenAt: null } });
     // Yeniden açıldı: ücretsiz hesap tekrar demo olur; yeni bitişte bilgi ekranı yine gösterilir.
     if (updated.releasedAt) {
       updated = await prisma.demoAccount.update({ where: { id }, data: { releasedAt: null, noticeSeenAt: null } });
