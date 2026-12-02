@@ -16,11 +16,13 @@ import {
 } from "../lib/demoAccess";
 import {
   buildToolRows,
+  canRemoveFromList,
   configForPlan,
   DEMO_PRESETS,
   emptyForm,
   filterDemos,
   firstFormProblem,
+  rowTone,
   setRowsOpen,
   toDraftInput,
   type ListQuery,
@@ -149,6 +151,7 @@ const meta: DemoMeta = {
   aiTools: [],
   defaults: { FREE: baseConfig, STARTER: baseConfig, PLUS: baseConfig, PRO: baseConfig, BUSINESS: baseConfig },
   paymentsEnabledSitewide: true,
+  finishedKeep: 50,
   aiDisabledSitewide: false,
   aiConfigured: true,
 };
@@ -222,14 +225,14 @@ describe("yönetim formu", () => {
       row({ id: "c", endingSoon: true, endsAt: "2026-12-02T00:00:00Z", email: "c@example.test", company: null }),
       row({ id: "d", status: "DELETED", email: "d@example.test", company: null }),
     ];
-    const q: ListQuery = { status: "all", search: "", plan: "", onlyMailFailed: false, marketing: "", sort: "newest" };
+    const q: ListQuery = { status: "all", search: "", plan: "", marketing: "", sort: "newest" };
     const ids = (patch: Partial<ListQuery>) => filterDemos(rows, { ...q, ...patch }).map((r) => r.id);
     expect(ids({})).toEqual(["a", "b", "c"]); // silinenler "Tümü"nde görünmez
     expect(ids({ status: "deleted" })).toEqual(["d"]);
     expect(ids({ status: "finished" })).toEqual(["b"]);
     expect(ids({ status: "ending" })).toEqual(["c"]);
     expect(ids({ plan: "BUSINESS" })).toEqual(["b"]);
-    expect(ids({ onlyMailFailed: true })).toEqual(["b"]);
+    expect(ids({ status: "mailFailed" })).toEqual(["b"]);
     expect(ids({ marketing: "granted" })).toEqual([]);
     rows[0] = row({ id: "a", marketing: { permission: "granted", iys: "pending" } });
     rows[2] = row({ id: "c", endingSoon: true, endsAt: "2026-12-02T00:00:00Z", email: "c@example.test", company: null, marketing: { permission: "granted", iys: "uploaded" } });
@@ -237,5 +240,30 @@ describe("yönetim formu", () => {
     expect(ids({ marketing: "iys" })).toEqual(["a"]);
     expect(ids({ search: "inşaat" })).toEqual(["a"]);
     expect(ids({ sort: "ending" })[0]).toBe("c");
+  });
+});
+
+describe("demo listesi: renkler, silme simgesi, e-posta süzgeci", () => {
+  const H = 3_600_000;
+  const now = Date.parse("2026-12-02T12:00:00Z");
+  const at = (hours: number) => new Date(now + hours * H).toISOString();
+
+  it("süre rengi: bitmiş kırmızı, 24 saatten az turuncu, 48 saatten az sarı, uzun süre renksiz", () => {
+    const base = { status: "ACTIVE" as const, endingSoon: false };
+    expect(rowTone({ ...base, status: "EXPIRED", endsAt: at(-5) }, now)).toBe("ended");
+    expect(rowTone({ ...base, status: "ENDED", endsAt: null }, now)).toBe("ended");
+    expect(rowTone({ ...base, endsAt: at(-1) }, now)).toBe("ended"); // süre doldu, sunucu henüz işaretlemedi
+    expect(rowTone({ ...base, endsAt: at(10) }, now)).toBe("urgent");
+    expect(rowTone({ ...base, endsAt: at(40) }, now)).toBe("soon");
+    expect(rowTone({ ...base, endsAt: at(24 * 6) }, now)).toBeNull();
+    expect(rowTone({ ...base, status: "AWAITING_LOGIN", endsAt: null }, now)).toBeNull();
+    expect(rowTone({ ...base, status: "DELETED", endsAt: at(5) }, now)).toBeNull();
+  });
+
+  it("silme simgesi yalnız biten ya da silinen kayıtta çıkar", () => {
+    for (const status of ["EXPIRED", "ENDED", "DELETED"] as const) expect(canRemoveFromList({ status })).toBe(true);
+    for (const status of ["ACTIVE", "AWAITING_LOGIN", "SCHEDULED", "SUSPENDED", "CONVERTED"] as const) {
+      expect(canRemoveFromList({ status })).toBe(false);
+    }
   });
 });

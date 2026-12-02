@@ -229,7 +229,7 @@ export function firstFormProblem(form: DemoForm, now: number = Date.now()): { se
   return null;
 }
 
-export type StatusFilter = "all" | "active" | "ending" | "waiting" | "finished" | "suspended" | "converted" | "deleted";
+export type StatusFilter = "all" | "active" | "ending" | "waiting" | "finished" | "mailFailed" | "suspended" | "converted" | "deleted";
 
 export const STATUS_FILTERS: Array<{ key: StatusFilter; label: string }> = [
   { key: "all", label: "Tümü" },
@@ -237,12 +237,13 @@ export const STATUS_FILTERS: Array<{ key: StatusFilter; label: string }> = [
   { key: "ending", label: "Yakında bitiyor" },
   { key: "waiting", label: "Başlamayı bekliyor" },
   { key: "finished", label: "Süresi bitti" },
+  { key: "mailFailed", label: "E-posta gitmedi" },
   { key: "suspended", label: "Durduruldu" },
   { key: "converted", label: "Müşteri oldu" },
   { key: "deleted", label: "Silindi" },
 ];
 
-export function matchesStatus(row: Pick<DemoRow, "status" | "endingSoon">, filter: StatusFilter): boolean {
+export function matchesStatus(row: Pick<DemoRow, "status" | "endingSoon" | "emailStatus">, filter: StatusFilter): boolean {
   switch (filter) {
     case "all":
       return row.status !== "DELETED";
@@ -254,6 +255,8 @@ export function matchesStatus(row: Pick<DemoRow, "status" | "endingSoon">, filte
       return row.status === "AWAITING_LOGIN" || row.status === "SCHEDULED";
     case "finished":
       return row.status === "EXPIRED" || row.status === "ENDED";
+    case "mailFailed":
+      return row.emailStatus === "FAILED" && row.status !== "DELETED";
     case "suspended":
       return row.status === "SUSPENDED";
     case "converted":
@@ -267,7 +270,6 @@ export type ListQuery = {
   status: StatusFilter;
   search: string;
   plan: DemoPlanName | "";
-  onlyMailFailed: boolean;
   marketing: MarketingFilter;
   sort: "newest" | "ending";
 };
@@ -278,7 +280,6 @@ export function filterDemos(rows: DemoRow[], q: ListQuery): DemoRow[] {
     (r) =>
       matchesStatus(r, q.status) &&
       (!q.plan || r.plan === q.plan) &&
-      (!q.onlyMailFailed || r.emailStatus === "FAILED") &&
       matchesMarketing(r, q.marketing) &&
       (!needle || [r.email, r.name, r.company].some((v) => v?.toLocaleLowerCase("tr").includes(needle))),
   );
@@ -294,11 +295,51 @@ export const STATUS_BADGE: Record<DemoListStatus, { label: string; className: st
   AWAITING_LOGIN: { label: "İlk giriş bekleniyor", className: "border-sky-400/35 bg-sky-500/12 text-sky-200" },
   SCHEDULED: { label: "Tarihi bekliyor", className: "border-sky-400/35 bg-sky-500/12 text-sky-200" },
   SUSPENDED: { label: "Durduruldu", className: "border-amber-400/40 bg-amber-500/12 text-amber-200" },
-  EXPIRED: { label: "Süresi doldu", className: "border-slate-500/45 bg-slate-500/12 text-slate-300" },
-  ENDED: { label: "Sonlandırıldı", className: "border-slate-500/45 bg-slate-500/12 text-slate-300" },
+  EXPIRED: { label: "Süresi doldu", className: "border-rose-400/45 bg-rose-500/15 text-rose-200" },
+  ENDED: { label: "Sonlandırıldı", className: "border-rose-400/45 bg-rose-500/15 text-rose-200" },
   CONVERTED: { label: "Müşteri oldu", className: "border-violet-400/40 bg-violet-500/15 text-violet-200" },
   DELETED: { label: "Silindi", className: "border-slate-700 bg-slate-800/60 text-slate-400" },
 };
+
+/** Listedeki kaydın süre rengi: bitmiş (kırmızı), 24 saatten az kalan (turuncu), 48 saatten az kalan (sarı). */
+export type RowTone = "ended" | "urgent" | "soon";
+export const URGENT_MS = 24 * 3_600_000;
+export const SOON_MS = 48 * 3_600_000;
+
+export function rowTone(row: Pick<DemoRow, "status" | "endsAt" | "endingSoon">, now: number = Date.now()): RowTone | null {
+  if (row.status === "EXPIRED" || row.status === "ENDED") return "ended";
+  if (row.status !== "ACTIVE" || !row.endsAt) return null;
+  const left = new Date(row.endsAt).getTime() - now;
+  if (left <= 0) return "ended";
+  if (left <= URGENT_MS) return "urgent";
+  if (row.endingSoon || left <= SOON_MS) return "soon";
+  return null;
+}
+
+export const TONE_STYLE: Record<RowTone, { card: string; badge: string; label: string; text: string }> = {
+  ended: {
+    card: "border-rose-500/35 bg-rose-500/[0.06] hover:border-rose-400/55 hover:bg-rose-500/10",
+    badge: "border-rose-400/45 bg-rose-500/15 text-rose-200",
+    label: "Süresi bitti",
+    text: "text-rose-200",
+  },
+  urgent: {
+    card: "border-orange-500/45 bg-orange-500/[0.08] hover:border-orange-400/65 hover:bg-orange-500/[0.12]",
+    badge: "border-orange-400/50 bg-orange-500/15 text-orange-200",
+    label: "24 saatten az kaldı",
+    text: "text-orange-200",
+  },
+  soon: {
+    card: "border-amber-400/40 bg-amber-500/[0.06] hover:border-amber-300/60 hover:bg-amber-500/10",
+    badge: "border-amber-400/40 bg-amber-500/12 text-amber-200",
+    label: "Yakında bitiyor",
+    text: "text-amber-200",
+  },
+};
+
+/** Yalnız bitmiş ya da silinmiş kayıt listeden kaldırılabilir. */
+export const canRemoveFromList = (row: Pick<DemoRow, "status">): boolean =>
+  row.status === "EXPIRED" || row.status === "ENDED" || row.status === "DELETED";
 
 export const adminDate = (value: string | null): string =>
   value

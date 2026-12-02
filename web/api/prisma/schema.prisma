@@ -1396,6 +1396,7 @@ model DemoAccount {
   reminderSentFor    DateTime? @map("reminder_sent_for") // hatırlatmanın gönderildiği bitiş anı
   reminderSentAt     DateTime? @map("reminder_sent_at")
   trialGrantedAt     DateTime? @map("trial_granted_at") // ücretsize dönüşte hediye yapay zekâ hakkı (bir kez)
+  listHiddenAt       DateTime? @map("list_hidden_at") // yönetici listesinden kaldırıldı (kayıt ve demo geçmişi silinmez)
   mustChangePassword Boolean   @default(false) @map("must_change_password")
   emailStatus        String    @default("NOT_SENT") @map("email_status") // NOT_SENT | SENT | FAILED
   emailSentAt        DateTime? @map("email_sent_at")
