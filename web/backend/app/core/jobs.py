@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import threading
 import time
 import uuid
@@ -19,6 +20,23 @@ _lock = threading.Lock()
 
 def _now() -> float:
     return time.time()
+
+
+def _orphan_seconds() -> float:
+    """Ekran kopup durum sorgusu kesilen işin sunucuda kaç sn sonra bırakılacağı."""
+    try:
+        return max(30.0, float(os.environ.get("NB_JOB_ORPHAN_SECONDS", "180")))
+    except ValueError:
+        return 180.0
+
+
+def _mark_orphan(job: dict) -> None:
+    """Kilit altında çağrılır. Kimse durumu sormuyorsa işi iptale çevirir (sahipsiz iş
+    dakikalarca tek işlemciyi tutmasın). Tamamlanmış işe dokunmaz."""
+    if job.get("cancelled") or job.get("status") not in ("queued", "running"):
+        return
+    if _now() - float(job.get("last_seen") or job.get("started_at") or 0) > _orphan_seconds():
+        job["cancelled"] = True
 
 
 _BUSY_MESSAGE = "Sunucu şu an çok yoğun, işlem başlatılamadı. Lütfen birkaç dakika sonra tekrar deneyin."
@@ -45,6 +63,7 @@ def _reserve_memory(
 
     def cancelled() -> bool:
         with _lock:
+            _mark_orphan(job)
             return bool(job.get("cancelled"))
 
     try:
@@ -118,6 +137,7 @@ def create_merge_job(
         "output_path": output_path,
         "output_name": output_name,
         "cancelled": False,
+        "last_seen": _now(),
     }
     with _lock:
         _jobs[job_id] = job
@@ -145,6 +165,7 @@ def create_merge_job(
 
             def progress_cb(current: int, total: int, where_text: str):
                 with _lock:
+                    _mark_orphan(job)
                     if job.get("cancelled"):
                         return False
                     job["current"] = current
@@ -251,6 +272,7 @@ def create_conversion_job(
         "output_path": None,
         "output_name": "",
         "cancelled": False,
+        "last_seen": _now(),
         "saas_gating": saas_gating,
     }
     with _lock:
@@ -275,6 +297,7 @@ def create_conversion_job(
 
             def progress_cb(current: int, total: int, where_text: str):
                 with _lock:
+                    _mark_orphan(job)
                     if job.get("cancelled"):
                         return False
                     job["current"] = current
@@ -346,6 +369,7 @@ def get_job(job_id: str, owner_id: str | None = None) -> dict:
         if not job:
             raise HTTPException(status_code=404, detail="İşlem bulunamadı.")
         _assert_owner(job, owner_id)
+        job["last_seen"] = _now()
         return job
 
 
