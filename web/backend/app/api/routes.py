@@ -253,6 +253,7 @@ def health_deps():
 def capabilities():
     import shutil
     base = operation_capabilities()
+    base["page_limits"] = page_limits()
     base["tool_availability"] = {
         "wkhtmltopdf": bool(shutil.which("wkhtmltopdf")),
         "tesseract":   bool(shutil.which("tesseract")),

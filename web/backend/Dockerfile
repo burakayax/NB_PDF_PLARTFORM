@@ -52,6 +52,11 @@ RUN mkdir -p /usr/share/tessdata-best \
     && curl -fsSL -o /usr/share/tessdata-best/eng.traineddata \
       https://github.com/tesseract-ocr/tessdata_best/raw/main/eng.traineddata
 ENV TESSDATA_PREFIX=/usr/share/tessdata-best
+# glibc: iş parçacığı başına bellek bölgesi sayısını sınırla (büyük işten sonra RSS yüksek kalmasın).
+ENV MALLOC_ARENA_MAX=2
+# Tesseract (OpenMP) tek vCPU'lu sunucuda ana makinenin çekirdeklerini görüp iş parçacığı çakışması yapar ve OCR'ı
+# katlayarak yavaşlatır; 1 iş parçacığı = tahmin edilebilir hız (canlıda taranmış sayfa ~10-18 sn).
+ENV OMP_THREAD_LIMIT=1
 
 # Güvenlik (eMudhra ara sertifika ihlali, 2026-10): sistem sertifika deposunu
 # imaj derlenirken güncelle. Bu satır değişince Docker önbelleği geçersiz olur.

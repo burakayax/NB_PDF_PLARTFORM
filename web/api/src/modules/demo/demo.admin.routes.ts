@@ -5,12 +5,15 @@ import { asyncHandler } from "../../lib/async-handler.js";
 import { HttpError } from "../../lib/http-error.js";
 import { requireAdmin } from "../../middleware/admin.middleware.js";
 import { DEMO_PLANS } from "./demo.config.js";
+import { setFinishedKeep, trimFinishedDemoRecords } from "./demo.retention.js";
 import {
   applyDemoAction,
   convertDemoByAdmin,
   createDemo,
   createDemoSchema,
   deleteDemo,
+  exportDemoRecord,
+  restoreDemoRecord,
   demoActionSchema,
   demoMeta,
   getDemoDetail,
@@ -18,6 +21,7 @@ import {
   previewDemoEmail,
   previewDemoSchema,
   resetDemoPassword,
+  hideDemoRecord,
   resetPasswordSchema,
   updateDemo,
   updateDemoSchema,
@@ -42,14 +46,23 @@ const idOf = (request: Request) => String(request.params.id);
 
 demoAdminRouter.get(
   "/",
-  asyncHandler(async (_request, response) => {
-    response.json({ items: await listDemos() });
+  asyncHandler(async (request, response) => {
+    response.json({ items: await listDemos(new Date(), { hidden: request.query.hidden === "1" }) });
   }),
 );
 demoAdminRouter.get(
   "/meta",
   asyncHandler(async (_request, response) => {
     response.json(await demoMeta());
+  }),
+);
+demoAdminRouter.put(
+  "/settings",
+  asyncHandler(async (request, response) => {
+    const { finishedKeep } = parse(z.object({ finishedKeep: z.number().int().min(1).max(100000) }), request.body);
+    const keep = await setFinishedKeep(finishedKeep);
+    await trimFinishedDemoRecords();
+    response.json({ finishedKeep: keep });
   }),
 );
 demoAdminRouter.post(
@@ -93,6 +106,26 @@ demoAdminRouter.post(
   asyncHandler(async (request, response) => {
     const { plan } = parse(z.object({ plan: z.enum(DEMO_PLANS) }), request.body);
     response.json(await convertDemoByAdmin(idOf(request), plan, actorOf(request)));
+  }),
+);
+demoAdminRouter.post(
+  "/:id/hide-record",
+  asyncHandler(async (request, response) => {
+    response.json(await hideDemoRecord(idOf(request), actorOf(request)));
+  }),
+);
+demoAdminRouter.post(
+  "/:id/restore-record",
+  asyncHandler(async (request, response) => {
+    response.json(await restoreDemoRecord(idOf(request), actorOf(request)));
+  }),
+);
+demoAdminRouter.get(
+  "/:id/export",
+  asyncHandler(async (request, response) => {
+    const data = await exportDemoRecord(idOf(request), actorOf(request));
+    response.setHeader("Content-Disposition", `attachment; filename="demo-kaydi-${idOf(request).slice(0, 8)}.json"`);
+    response.json(data);
   }),
 );
 demoAdminRouter.delete(

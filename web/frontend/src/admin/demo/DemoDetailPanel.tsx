@@ -98,6 +98,16 @@ export function DemoDetailPanel({
     };
   }, [accessToken, id, accept]);
 
+  // Açıkken durum bilgisi kendiliğinden yenilenir (ör. "ilk giriş bekleniyor" → kullanıcı girince güncellenir).
+  // Yalnız gösterilen bilgi güncellenir; yöneticinin yazdığı taslağa dokunulmaz.
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      demoAdminApi.detail(accessToken, id).then(setDetail).catch(() => undefined);
+    }, 20_000);
+    return () => window.clearInterval(timer);
+  }, [accessToken, id]);
+
   async function run(work: () => Promise<void>) {
     setBusy(true);
     setError("");
@@ -110,7 +120,9 @@ export function DemoDetailPanel({
       setBusy(false);
     }
   }
-  const act = (input: DemoAction) => run(async () => accept(await demoAdminApi.action(accessToken, id, input)));
+  /** Sonucu olan işlemde önce "emin misiniz" penceresi açılır; yanlış tıklama işlem yaptırmaz. */
+  const askThenAct = (title: string, message: string, input: DemoAction) =>
+    setConfirm({ title, message, run: async () => accept(await demoAdminApi.action(accessToken, id, input)) });
 
   const editable = !!detail && detail.status !== "CONVERTED" && detail.status !== "DELETED";
   const finished = detail?.status === "EXPIRED" || detail?.status === "ENDED";
@@ -197,20 +209,20 @@ export function DemoDetailPanel({
                 <AdminSection title="Süre işlemleri" description={finished ? "Uzatırsanız demo hemen yeniden açılır; süre şu andan itibaren eklenir." : undefined}>
                   <div className="flex flex-wrap items-center gap-2">
                     {[1, 3, 7].map((d) => (
-                      <button key={d} type="button" disabled={busy} className={button} onClick={() => void act({ action: "extend", hours: d * 24 })}>+{d} gün</button>
+                      <button key={d} type="button" disabled={busy} className={button} onClick={() => askThenAct(`Süre ${d} gün uzatılsın mı?`, finished ? "Demo hemen yeniden açılır; süre şu andan itibaren eklenir." : "Bitiş tarihi ileri alınır.", { action: "extend", hours: d * 24 })}>+{d} gün</button>
                     ))}
                     <input type="number" min={1} max={365} aria-label="Eklenecek gün" className={`${adminInputClass} !w-24`} value={extendDays} onChange={(e) => setExtendDays(Number(e.target.value))} />
-                    <button type="button" disabled={busy || extendDays < 1} className={button} onClick={() => void act({ action: "extend", hours: Math.round(extendDays) * 24 })}>Gün ekle</button>
+                    <button type="button" disabled={busy || extendDays < 1} className={button} onClick={() => askThenAct(`Süre ${Math.round(extendDays)} gün uzatılsın mı?`, finished ? "Demo hemen yeniden açılır; süre şu andan itibaren eklenir." : "Bitiş tarihi ileri alınır.", { action: "extend", hours: Math.round(extendDays) * 24 })}>Gün ekle</button>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <input type="datetime-local" aria-label="Yeni bitiş tarihi" className={`${adminInputClass} !w-auto [color-scheme:dark]`} value={endAt} onChange={(e) => setEndAt(e.target.value)} />
-                    <button type="button" disabled={busy || !endAt} className={button} onClick={() => void act({ action: "set-end", endsAt: localToIso(endAt)! })}>Bitiş tarihini değiştir</button>
+                    <button type="button" disabled={busy || !endAt} className={button} onClick={() => askThenAct("Bitiş tarihi değiştirilsin mi?", `Yeni bitiş: ${adminDate(localToIso(endAt))}. Tarih yakınsa ya da geçmişteyse demo hemen kapanabilir.`, { action: "set-end", endsAt: localToIso(endAt)! })}>Bitiş tarihini değiştir</button>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {detail.status === "SUSPENDED" ? (
-                      <button type="button" disabled={busy} className={primary} onClick={() => void act({ action: "resume" })}>Devam ettir</button>
+                      <button type="button" disabled={busy} className={primary} onClick={() => askThenAct("Demo devam ettirilsin mi?", "Kullanıcı demo araçlarını yeniden kullanabilir; durdurulan süre kadar bitiş tarihi ileri alınır.", { action: "resume" })}>Devam ettir</button>
                     ) : !finished ? (
-                      <button type="button" disabled={busy} className={button} onClick={() => void act({ action: "suspend" })}>Geçici olarak durdur</button>
+                      <button type="button" disabled={busy} className={button} onClick={() => askThenAct("Demo geçici olarak durdurulsun mu?", "Kullanıcı durdurulduğu sürece demo araçlarını kullanamaz. \u201cDevam ettir\u201d ile yeniden açabilirsiniz.", { action: "suspend" })}>Geçici olarak durdur</button>
                     ) : null}
                     {detail.status !== "ENDED" ? (
                       <button type="button" disabled={busy} className={danger} onClick={() => setConfirm({ title: "Demo şimdi bitirilsin mi?", message: "Demo hakları hemen kapanır ve hesap ücretsiz hesaba döner. İsterseniz sonra süreyi uzatıp demoyu yeniden açabilirsiniz.", danger: true, run: async () => accept(await demoAdminApi.action(accessToken, id, { action: "end" })) })}>
@@ -220,6 +232,10 @@ export function DemoDetailPanel({
                   </div>
                 </AdminSection>
               ) : null}
+
+              <AdminSection title="Kayıt dökümü (JSON)" description="Bu demonun süre, durum, sınırlar, kullanım ve işlem geçmişini dosya olarak indirir. Şifre içermez; listeden kaldırılmış ya da silinmiş kayıtlar için de çalışır.">
+                <button type="button" className={button} disabled={busy} onClick={() => void run(() => demoAdminApi.downloadRecord(accessToken, id))}>JSON olarak indir</button>
+              </AdminSection>
 
               <AdminSection title="Kullanım">
                 <Meter label="İşlem" used={detail.usage.ops} total={detail.usage.opsTotal} />
@@ -249,7 +265,7 @@ export function DemoDetailPanel({
               <EndSection meta={meta} plan={draft.plan} config={draft.config} onChange={(config) => setDraft({ ...draft, config })} />
               <div className="sticky -bottom-5 -mx-5 flex justify-end gap-2 border-t border-slate-800 bg-slate-900 px-5 py-3">
                 <button type="button" className={button} disabled={busy} onClick={() => setDraft(detail)}>Değişiklikleri geri al</button>
-                <button type="button" className={primary} disabled={busy} onClick={() => void run(async () => accept(await demoAdminApi.update(accessToken, id, { plan: draft.plan, config: draft.config })))}>
+                <button type="button" className={primary} disabled={busy} onClick={() => setConfirm({ title: "Ayarlar kaydedilsin mi?", message: "Yeni paket ve sınırlar kullanıcıda hemen geçerli olur; ekranı en geç 1 dakika içinde yenilenir.", run: async () => accept(await demoAdminApi.update(accessToken, id, { plan: draft.plan, config: draft.config })) })}>
                   Ayarları kaydet
                 </button>
               </div>

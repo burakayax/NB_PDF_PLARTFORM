@@ -113,8 +113,12 @@ async def _app_lifespan(app: FastAPI):
     from app.core.service_health import heartbeat_loop
 
     heartbeat_task = asyncio.create_task(heartbeat_loop())
+    from app.core.mem_release import idle_release_loop
+
+    release_task = asyncio.create_task(idle_release_loop())
     yield
     heartbeat_task.cancel()
+    release_task.cancel()
     shutdown_pdf_thread_pool(wait=True, cancel_futures=False)
 
 
