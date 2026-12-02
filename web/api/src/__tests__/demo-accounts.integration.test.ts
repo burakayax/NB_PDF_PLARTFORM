@@ -922,4 +922,48 @@ describe("yönetici listesi: kaydı kaldırma ve biten kayıt sınırı", () => 
     expect(await retention.setFinishedKeep(80)).toBe(80);
     expect(await retention.getFinishedKeep()).toBe(80);
   });
+
+  it("kaldırılan kayıtlar ayrı listede görünür; geri alınınca ana listeye döner, süren kayıt etkilenmez", async () => {
+    const d = await makeDemo();
+    await demo.applyDemoAction(d.id, { action: "end" }, actor);
+    await demo.hideDemoRecord(d.id, actor);
+    expect(await visibleIds()).not.toContain(d.id);
+    const hidden = (await demo.listDemos(new Date(), { hidden: true })).map((r) => r.id);
+    expect(hidden).toContain(d.id);
+
+    await demo.restoreDemoRecord(d.id, actor);
+    expect(await visibleIds()).toContain(d.id);
+    expect((await demo.listDemos(new Date(), { hidden: true })).map((r) => r.id)).not.toContain(d.id);
+  });
+
+  it("liste doluysa en eski kayıt geri alınamaz ve nedeni söylenir", async () => {
+    const old = await makeDemo();
+    const fresh = await makeDemo();
+    const base = Date.now();
+    await prisma.demoAccount.update({ where: { id: old.id }, data: { endedAt: new Date(base - 5 * 3_600_000) } });
+    await prisma.demoAccount.update({ where: { id: fresh.id }, data: { endedAt: new Date(base - 1 * 3_600_000) } });
+    await demo.hideDemoRecord(old.id, actor);
+    await retention.setFinishedKeep(5);
+    const others = [] as string[];
+    for (let i = 0; i < 5; i++) {
+      const x = await makeDemo();
+      await prisma.demoAccount.update({ where: { id: x.id }, data: { endedAt: new Date(base - i * 60_000) } });
+      others.push(x.id);
+    }
+    await expect(demo.restoreDemoRecord(old.id, actor)).rejects.toMatchObject({ statusCode: 409 });
+    expect((await accountOf(old.id)).listHiddenAt).not.toBeNull();
+  });
+
+  it("yönetici dökümü: kayıt bilgisi ve sayaçlar gelir, şifre yoktur; kaldırılmış kayıt da indirilebilir", async () => {
+    const d = await makeDemo();
+    await demo.applyDemoAction(d.id, { action: "end" }, actor);
+    await demo.hideDemoRecord(d.id, actor);
+    const out = await demo.exportDemoRecord(d.id);
+    expect(out.kind).toBe("DEMO_RECORD");
+    expect(out.email).toBe(d.account.emailSnapshot);
+    expect(out.status).toBe("ENDED");
+    expect(out.endedAt).not.toBeNull();
+    expect(JSON.stringify(out).toLowerCase()).not.toMatch(/hash|secret|token/);
+    await expect(demo.exportDemoRecord("yok-boyle-id")).rejects.toMatchObject({ statusCode: 404 });
+  });
 });

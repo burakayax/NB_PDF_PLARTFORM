@@ -234,6 +234,10 @@ export function DemoDetailPanel({
                 </AdminSection>
               ) : null}
 
+              <AdminSection title="Kayıt dökümü (JSON)" description="Bu demonun süre, durum, sınırlar, kullanım ve işlem geçmişini dosya olarak indirir. Şifre içermez; listeden kaldırılmış ya da silinmiş kayıtlar için de çalışır.">
+                <button type="button" className={button} disabled={busy} onClick={() => void run(() => demoAdminApi.downloadRecord(accessToken, id))}>JSON olarak indir</button>
+              </AdminSection>
+
               <AdminSection title="Kullanım">
                 <Meter label="İşlem" used={detail.usage.ops} total={detail.usage.opsTotal} />
                 {detail.config.ai.enabled ? <Meter label="Yapay zekâ hakkı" used={detail.usage.ai} total={detail.config.ai.totalCredits} /> : null}

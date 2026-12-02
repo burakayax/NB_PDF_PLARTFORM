@@ -7,6 +7,7 @@ const api = vi.hoisted(() => ({
   list: vi.fn(),
   meta: vi.fn(),
   hideRecord: vi.fn(),
+  restoreRecord: vi.fn(),
   setFinishedKeep: vi.fn(),
   detail: vi.fn(),
 }));
@@ -89,6 +90,24 @@ describe("demo listesi ekranı", () => {
     await waitFor(() => expect(api.hideRecord).toHaveBeenCalledWith("t", "a"));
     await waitFor(() => expect(screen.queryByText("bitti@example.test")).toBeNull());
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("\"Kaldırılanlar\" sekmesi kaldırılmış kayıtları gösterir; geri alma simgesi kaydı ana listeye döndürür", async () => {
+    api.restoreRecord.mockResolvedValue({ ok: true });
+    api.list.mockImplementation(async (_t: string, hidden?: boolean) =>
+      hidden ? [row({ id: "h", email: "kalkan@example.test", status: "EXPIRED", endsAt: iso(-100) })] : [row({ id: "a", email: "gorunen@example.test" })],
+    );
+    render(<DemoAccountsTab accessToken="t" />);
+    await screen.findByText("gorunen@example.test");
+    expect(screen.queryByText("kalkan@example.test")).toBeNull();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Kaldırılanlar" }));
+    await screen.findByText("kalkan@example.test");
+    expect(screen.queryByText("gorunen@example.test")).toBeNull();
+    expect(screen.queryByLabelText(/listeden kaldır$/i)).toBeNull(); // bu görünümde silme simgesi yok
+
+    fireEvent.click(screen.getByLabelText(/listeye geri al/i));
+    await waitFor(() => expect(api.restoreRecord).toHaveBeenCalledWith("t", "h"));
   });
 
   it("e-postası gönderilemeyenler üstteki süzgeçte ayrı sekme olarak durur", async () => {

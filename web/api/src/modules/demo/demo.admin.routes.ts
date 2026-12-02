@@ -12,6 +12,8 @@ import {
   createDemo,
   createDemoSchema,
   deleteDemo,
+  exportDemoRecord,
+  restoreDemoRecord,
   demoActionSchema,
   demoMeta,
   getDemoDetail,
@@ -44,8 +46,8 @@ const idOf = (request: Request) => String(request.params.id);
 
 demoAdminRouter.get(
   "/",
-  asyncHandler(async (_request, response) => {
-    response.json({ items: await listDemos() });
+  asyncHandler(async (request, response) => {
+    response.json({ items: await listDemos(new Date(), { hidden: request.query.hidden === "1" }) });
   }),
 );
 demoAdminRouter.get(
@@ -110,6 +112,20 @@ demoAdminRouter.post(
   "/:id/hide-record",
   asyncHandler(async (request, response) => {
     response.json(await hideDemoRecord(idOf(request), actorOf(request)));
+  }),
+);
+demoAdminRouter.post(
+  "/:id/restore-record",
+  asyncHandler(async (request, response) => {
+    response.json(await restoreDemoRecord(idOf(request), actorOf(request)));
+  }),
+);
+demoAdminRouter.get(
+  "/:id/export",
+  asyncHandler(async (request, response) => {
+    const data = await exportDemoRecord(idOf(request));
+    response.setHeader("Content-Disposition", `attachment; filename="demo-kaydi-${idOf(request).slice(0, 8)}.json"`);
+    response.json(data);
   }),
 );
 demoAdminRouter.delete(

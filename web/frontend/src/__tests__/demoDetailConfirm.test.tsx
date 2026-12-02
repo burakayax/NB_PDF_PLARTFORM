@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { DemoConfig, DemoDetail, DemoMeta } from "../api/demoAdmin";
 
-const api = vi.hoisted(() => ({ detail: vi.fn(), action: vi.fn() }));
+const api = vi.hoisted(() => ({ detail: vi.fn(), action: vi.fn(), downloadRecord: vi.fn() }));
 vi.mock("../api/demoAdmin", () => ({ demoAdminApi: api }));
 
 const { DemoDetailPanel } = await import("../admin/demo/DemoDetailPanel");
@@ -46,6 +46,14 @@ afterEach(() => {
 const dialogOf = (title: string) => screen.getByText(title).closest('[role="dialog"]') as HTMLElement;
 
 describe("demo detay penceresi: sonucu olan işlemler önce onay ister", () => {
+  it("kayıt dökümü (JSON) düğmesi dosyayı indirtir", async () => {
+    api.downloadRecord.mockResolvedValue(undefined);
+    render(<DemoDetailPanel accessToken="t" meta={meta} id="a" onClose={() => undefined} onChanged={() => undefined} onClone={() => undefined} />);
+    await screen.findByText("Kayıt dökümü (JSON)");
+    fireEvent.click(screen.getByRole("button", { name: "JSON olarak indir" }));
+    await waitFor(() => expect(api.downloadRecord).toHaveBeenCalledWith("t", "a"));
+  });
+
   it("+3 gün tek tıklamayla uygulanmaz; onay penceresi açılır, vazgeçince işlem yapılmaz, onaylayınca yapılır", async () => {
     render(<DemoDetailPanel accessToken="t" meta={meta} id="a" onClose={() => undefined} onChanged={() => undefined} onClone={() => undefined} />);
     await screen.findByText("Süre işlemleri");

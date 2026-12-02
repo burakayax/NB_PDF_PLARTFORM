@@ -1,6 +1,6 @@
 /** Yönetim paneli → Demo hesapları: süzülebilir liste. */
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Plus, RefreshCw, Trash2 } from "lucide-react";
+import { Plus, RefreshCw, Trash2, Undo2 } from "lucide-react";
 import { demoAdminApi, type DemoDetail, type DemoMeta, type DemoRow } from "../../api/demoAdmin";
 import type { DemoPlanName } from "../../api/demo";
 import { adminInputClass, ConfirmModal } from "../mosaic/adminPrimitives";
@@ -62,21 +62,28 @@ export function DemoAccountsTab({ accessToken }: { accessToken: string }) {
   const [keepEdit, setKeepEdit] = useState<string | null>(null);
   const [keepNote, setKeepNote] = useState("");
   const [refreshedAt, setRefreshedAt] = useState<number | null>(null);
+  const [showHidden, setShowHidden] = useState(false);
+  const [hiddenRows, setHiddenRows] = useState<DemoRow[] | null>(null);
 
   /** `quiet`: arka plan yenilemesi; hata olursa eldeki liste kalır, ekranda hata yanıp sönmez. */
   const load = useCallback(
     async (quiet = false) => {
       try {
-        const [list, info] = await Promise.all([demoAdminApi.list(accessToken), demoAdminApi.meta(accessToken)]);
+        const [list, info, hidden] = await Promise.all([
+          demoAdminApi.list(accessToken),
+          demoAdminApi.meta(accessToken),
+          showHidden ? demoAdminApi.list(accessToken, true) : Promise.resolve(null),
+        ]);
         setRows(list);
         setMeta(info);
+        if (hidden) setHiddenRows(hidden);
         setRefreshedAt(Date.now());
         setError("");
       } catch (e) {
         if (!quiet) setError(e instanceof Error ? e.message : "Demo hesapları alınamadı.");
       }
     },
-    [accessToken],
+    [accessToken, showHidden],
   );
 
   useEffect(() => {
@@ -110,6 +117,19 @@ export function DemoAccountsTab({ accessToken }: { accessToken: string }) {
     }
   }
 
+  async function restoreRecord(id: string) {
+    setBusyId(id);
+    try {
+      await demoAdminApi.restoreRecord(accessToken, id);
+      setError("");
+      await load(true);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Kayıt listeye geri alınamadı.");
+    } finally {
+      setBusyId(null);
+    }
+  }
+
   async function saveKeep() {
     setKeepNote("");
     const n = Number(keepEdit ?? meta?.finishedKeep);
@@ -127,7 +147,8 @@ export function DemoAccountsTab({ accessToken }: { accessToken: string }) {
     }
   }
 
-  const visible = useMemo(() => filterDemos(rows ?? [], query), [rows, query]);
+  const source = showHidden ? hiddenRows : rows;
+  const visible = useMemo(() => filterDemos(source ?? [], showHidden ? { ...query, status: "all" } : query), [source, query, showHidden]);
   const patch = (next: Partial<ListQuery>) => setQuery((q) => ({ ...q, ...next }));
   const filtered = query.status !== "all" || query.search || query.plan || query.marketing;
   const iysWaiting = (rows ?? []).filter((r) => r.marketing.iys === "pending").length;
@@ -163,7 +184,11 @@ export function DemoAccountsTab({ accessToken }: { accessToken: string }) {
             </button>
           );
         })}
+        <button type="button" role="tab" aria-selected={showHidden} onClick={() => { if (!showHidden) setHiddenRows(null); setShowHidden((v) => !v); }} className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold ${showHidden ? "border-cyan-400/60 bg-cyan-500/20 text-white" : "border-dashed border-slate-700 text-slate-300 hover:bg-slate-800"}`}>
+          Kaldırılanlar
+        </button>
       </div>
+      {showHidden ? <p className="text-xs text-slate-400">Listeden kaldırılan kayıtlar. Kayda tıklayıp dökümünü (JSON) indirebilir ya da geri alma simgesiyle ana listeye döndürebilirsiniz.</p> : null}
 
       <div className="flex flex-wrap items-center gap-2">
         <input className={`${adminInputClass} sm:max-w-xs`} placeholder="Ad, e-posta ya da şirket ara…" aria-label="Demo ara" value={query.search} onChange={(e) => patch({ search: e.target.value })} />
@@ -190,14 +215,14 @@ export function DemoAccountsTab({ accessToken }: { accessToken: string }) {
         </div>
       ) : null}
 
-      {rows === null ? (
+      {source === null ? (
         error ? null : <p className="text-sm text-slate-400">Yükleniyor…</p>
       ) : visible.length === 0 ? (
         <EmptyState
-          title={rows.length === 0 ? "Henüz demo hesabı yok" : "Bu süzgece uyan hesap yok"}
-          description={rows.length === 0 ? "İlk demo hesabını oluşturduğunuzda burada listelenir." : undefined}
-          ctaLabel={rows.length === 0 && meta ? "Yeni demo hesabı" : undefined}
-          onCta={rows.length === 0 && meta ? () => setCreating(emptyForm(meta)) : undefined}
+          title={showHidden ? "Listeden kaldırılmış kayıt yok" : source.length === 0 ? "Henüz demo hesabı yok" : "Bu süzgece uyan hesap yok"}
+          description={!showHidden && source.length === 0 ? "İlk demo hesabını oluşturduğunuzda burada listelenir." : undefined}
+          ctaLabel={!showHidden && source.length === 0 && meta ? "Yeni demo hesabı" : undefined}
+          onCta={!showHidden && source.length === 0 && meta ? () => setCreating(emptyForm(meta)) : undefined}
         />
       ) : (
         <>
@@ -211,10 +236,11 @@ export function DemoAccountsTab({ accessToken }: { accessToken: string }) {
             const badge = STATUS_BADGE[row.status];
             const tone = rowTone(row);
             const toneStyle = tone ? TONE_STYLE[tone] : null;
-            const removable = canRemoveFromList(row);
+            const removable = !showHidden && canRemoveFromList(row);
+            const restorable = showHidden;
             return (
               <li key={row.id} className="relative">
-                <button type="button" onClick={() => setOpenId(row.id)} className={`grid w-full gap-x-4 gap-y-2 rounded-2xl border px-4 py-3 text-left transition md:grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)_minmax(0,1.6fr)_minmax(0,1.2fr)] md:items-center ${removable ? "pr-14 md:pr-16" : ""} ${toneStyle ? toneStyle.card : "border-slate-800 bg-slate-900/50 hover:border-slate-600 hover:bg-slate-900"}`} data-tone={tone ?? "none"}>
+                <button type="button" onClick={() => setOpenId(row.id)} className={`grid w-full gap-x-4 gap-y-2 rounded-2xl border px-4 py-3 text-left transition md:grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)_minmax(0,1.6fr)_minmax(0,1.2fr)] md:items-center ${removable || restorable ? "pr-14 md:pr-16" : ""} ${toneStyle ? toneStyle.card : "border-slate-800 bg-slate-900/50 hover:border-slate-600 hover:bg-slate-900"}`} data-tone={tone ?? "none"}>
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold text-white">{row.name || row.email}</span>
                     <span className="block truncate text-xs text-slate-400">{row.email}{row.company ? ` · ${row.company}` : ""}</span>
@@ -245,6 +271,18 @@ export function DemoAccountsTab({ accessToken }: { accessToken: string }) {
                     className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg border border-slate-600/70 p-2 text-slate-300 hover:border-rose-400/60 hover:bg-rose-500/15 hover:text-rose-200"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden />
+                  </button>
+                ) : null}
+                {restorable ? (
+                  <button
+                    type="button"
+                    aria-label={`${row.email} kaydını listeye geri al`}
+                    title="Ana listeye geri al"
+                    disabled={busyId === row.id}
+                    onClick={() => void restoreRecord(row.id)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg border border-slate-600/70 p-2 text-slate-300 hover:border-cyan-400/60 hover:bg-cyan-500/15 hover:text-cyan-200 disabled:opacity-60"
+                  >
+                    <Undo2 className="h-4 w-4" aria-hidden />
                   </button>
                 ) : null}
               </li>

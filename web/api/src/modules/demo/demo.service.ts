@@ -346,13 +346,13 @@ function summarize(a: DemoAccount, counters: Record<string, number>, marketing: 
   };
 }
 
-export async function listDemos(now: Date = new Date()) {
+export async function listDemos(now: Date = new Date(), opts: { hidden?: boolean } = {}) {
   // Yeni biten kayıt en eskisinin yerini alsın: liste açılırken de uygulanır (hata listeyi bozmaz).
   await trimFinishedDemoRecords(now).catch((e: unknown) =>
     logger.error("demo", `biten demo kayıtları düzenlenemedi: ${e instanceof Error ? e.message : String(e)}`),
   );
   const rows = await prisma.demoAccount.findMany({
-    where: { listHiddenAt: null },
+    where: opts.hidden ? { listHiddenAt: { not: null } } : { listHiddenAt: null },
     orderBy: { createdAt: "desc" },
     include: { counters: true },
   });
@@ -594,4 +594,71 @@ export async function hideDemoRecord(id: string, actor: AdminActor, now: Date = 
   await prisma.demoAccount.updateMany({ where: { id, listHiddenAt: null }, data: { listHiddenAt: now } });
   await logAdminAudit(actor, "user.update", a.userId ?? a.id, `Demo kaydı listeden kaldırıldı: ${a.emailSnapshot}`, { demoId: a.id });
   return { ok: true };
+}
+
+/** Listeden kaldırılmış kaydı yeniden listeye alır. Sınır doluysa en eski kayıt yine kalkacağından bu durumda geri alınmaz. */
+export async function restoreDemoRecord(id: string, actor: AdminActor, now: Date = new Date()) {
+  const a = await mustFind(id);
+  if (!a.listHiddenAt) return { ok: true };
+  await prisma.demoAccount.update({ where: { id }, data: { listHiddenAt: null } });
+  await trimFinishedDemoRecords(now).catch(() => undefined);
+  const after = await prisma.demoAccount.findUnique({ where: { id }, select: { listHiddenAt: true } });
+  if (after?.listHiddenAt) {
+    throw new HttpError(409, "Liste dolu: bu kayıt en eski kayıt olduğu için yeniden kalktı. Önce “Biten kayıt sınırı” sayısını artırın.");
+  }
+  await logAdminAudit(actor, "user.update", a.userId ?? a.id, `Demo kaydı listeye geri alındı: ${a.emailSnapshot}`, { demoId: a.id });
+  return { ok: true };
+}
+
+/**
+ * Yönetici için tek demo kaydının dökümü (JSON): süre/durum, sınırlar, kullanım sayaçları ve işlem geçmişi.
+ * Şifre ya da gizli anahtar içermez. Silinmiş hesapta kullanıcı geçmişi yoktur; yalnız kayıt bilgisi döner.
+ */
+export async function exportDemoRecord(id: string, now: Date = new Date()) {
+  const a = await mustFind(id);
+  const counters = await readCounters(a.id);
+  const userId = a.userId;
+  const [operations, downloads, aiRequests] = userId
+    ? await Promise.all([
+        prisma.operationLog.findMany({
+          where: { userId },
+          orderBy: { createdAt: "desc" },
+          select: { toolType: true, fileCount: true, status: true, createdAt: true },
+        }),
+        prisma.downloadLog.findMany({ where: { userId }, orderBy: { createdAt: "desc" }, select: { toolId: true, status: true, createdAt: true, isDemo: true } }),
+        prisma.aiRequestLog.findMany({ where: { userId }, orderBy: { createdAt: "desc" }, select: { op: true, units: true, status: true, createdAt: true } }),
+      ])
+    : [[], [], []];
+  const status = listStatus(a, now);
+  return {
+    exportedAt: now.toISOString(),
+    kind: "DEMO_RECORD",
+    status,
+    email: a.emailSnapshot,
+    name: a.nameSnapshot,
+    company: a.company,
+    grantedPlanForDemo: a.plan,
+    startMode: a.startMode,
+    createdAt: a.createdAt,
+    createdByEmail: a.createdByEmail,
+    startsAt: a.startsAt,
+    endsAt: a.endsAt,
+    firstLoginAt: a.firstLoginAt,
+    lastLoginAt: a.lastLoginAt,
+    suspendedAt: a.suspendedAt,
+    endedAt: a.endedAt,
+    releasedAt: a.releasedAt,
+    convertedAt: a.convertedAt,
+    convertedPlan: a.convertedPlan,
+    purgedAt: a.purgedAt,
+    consentAcceptedAt: a.consentAcceptedAt,
+    cookieChoice: a.cookieChoice,
+    invitationEmail: { status: a.emailStatus, sentAt: a.emailSentAt, error: a.emailError },
+    listHiddenAt: a.listHiddenAt,
+    config: readDemoConfig(a.config),
+    counters,
+    operations,
+    downloads,
+    aiRequests,
+  };
 }

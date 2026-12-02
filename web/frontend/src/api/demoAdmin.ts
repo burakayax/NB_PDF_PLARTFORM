@@ -158,7 +158,8 @@ const json = (method: string, body?: unknown): RequestInit => ({
 });
 
 export const demoAdminApi = {
-  list: async (token: string) => (await read<{ items: DemoRow[] }>(await adminRequest(token, "/demo"))).items,
+  list: async (token: string, hidden = false) =>
+    (await read<{ items: DemoRow[] }>(await adminRequest(token, hidden ? "/demo?hidden=1" : "/demo"))).items,
   meta: async (token: string) => read<DemoMeta>(await adminRequest(token, "/demo/meta")),
   detail: async (token: string, id: string) => read<DemoDetail>(await adminRequest(token, `/demo/${id}`)),
   create: async (token: string, input: DemoCreateInput) =>
@@ -173,6 +174,22 @@ export const demoAdminApi = {
     read<DemoDetail>(await adminRequest(token, `/demo/${id}/convert`, json("POST", { plan }))),
   /** Biten ya da silinen kaydı yönetici listesinden kaldırır (satır ve demo geçmişi silinmez). */
   hideRecord: async (token: string, id: string) => read<{ ok: true }>(await adminRequest(token, `/demo/${id}/hide-record`, json("POST"))),
+  /** Listeden kaldırılmış kaydı yeniden listeye alır. */
+  restoreRecord: async (token: string, id: string) => read<{ ok: true }>(await adminRequest(token, `/demo/${id}/restore-record`, json("POST"))),
+  /** Tek demo kaydının dökümünü (JSON) tarayıcıya indirtir. */
+  downloadRecord: async (token: string, id: string) => {
+    const response = await adminRequest(token, `/demo/${id}/export`);
+    if (!response.ok) await read<unknown>(response);
+    const blob = new Blob([await response.text()], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `demo-kaydi-${id.slice(0, 8)}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  },
   setFinishedKeep: async (token: string, finishedKeep: number) =>
     read<{ finishedKeep: number }>(await adminRequest(token, "/demo/settings", json("PUT", { finishedKeep }))),
   remove: async (token: string, id: string) => read<{ ok: true }>(await adminRequest(token, `/demo/${id}`, json("DELETE"))),
