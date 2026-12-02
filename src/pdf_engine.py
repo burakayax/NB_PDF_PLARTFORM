@@ -152,6 +152,20 @@ def _apply_output_pdf_password(output_path: str, output_password: Optional[str])
 
 
 def classify_pdf_password_requirement(pdf_path: str) -> Tuple[bool, Dict[str, Any]]:
+    """Dosyayı belleğe tümüyle ALMADAN (eskiden 248 MB'lık dosya +248 MB bellek tutuyordu)
+    açık bir dosya tutamacı üzerinden sınıflandırır."""
+    try:
+        fh = open(pdf_path, "rb")
+    except OSError:
+        fh = None
+    try:
+        return _classify_pdf_password_requirement(pdf_path, fh)
+    finally:
+        if fh is not None:
+            fh.close()
+
+
+def _classify_pdf_password_requirement(pdf_path: str, fh) -> Tuple[bool, Dict[str, Any]]:
     """
     (requires_non_empty_password, diagnostics)
 
@@ -188,11 +202,10 @@ def classify_pdf_password_requirement(pdf_path: str) -> Tuple[bool, Dict[str, An
 
     reader: Optional[PyPDF2.PdfReader] = None
     try:
-        # reader `with` bloğundan SONRA (is_encrypted/decrypt) kullanılıyor →
-        # dosyayı kapatmadan önce belleğe al (pypdf tembel okur; kapalı dosya hatası).
-        with open(pdf_path, "rb") as fh:
-            _pdf_bytes = fh.read()
-        reader = PyPDF2.PdfReader(io.BytesIO(_pdf_bytes), strict=False)
+        # pypdf tembel okur: tutamaç, işlev dönene kadar açık kalır (dış sarmalayıcı kapatır).
+        if fh is None:
+            raise OSError("dosya açılamadı")
+        reader = PyPDF2.PdfReader(fh, strict=False)
     except _PdfReadError as e:
         diagnostics["engines"]["pypdf"] = {
             "open_ok": False,
