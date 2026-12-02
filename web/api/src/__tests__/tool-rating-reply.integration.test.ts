@@ -73,4 +73,29 @@ describe("araç puanı geri dönüşü", () => {
     expect(after.repliedAt).not.toBeNull();
     expect(after.replyText).toBe("Düzelttik, tekrar deneyin.");
   });
+  it("200 yorum dolunca en eski yorum silinir, yıldızı kalır; panelden silme de yıldızı korur", async () => {
+    await prisma.toolRating.deleteMany({});
+    const base = Date.now() - 1_000_000;
+    await prisma.toolRating.createMany({
+      data: Array.from({ length: svc.MAX_STORED_COMMENTS }, (_, i) => ({
+        toolSlug: "limit-tool", value: 3, voterHash: `L${i}`, comment: `yorum ${i}`,
+        createdAt: new Date(base + i * 1000),
+      })),
+    });
+    expect(await svc.commentCount()).toBe(200);
+
+    await svc.recordRating({ toolSlug: "limit-tool", value: 2, voterHash: "yeni", comment: "en yeni yorum" });
+    expect(await svc.commentCount()).toBe(200);
+    const oldest = await prisma.toolRating.findUnique({ where: { toolSlug_voterHash: { toolSlug: "limit-tool", voterHash: "L0" } } });
+    expect(oldest?.comment).toBeNull();
+    expect(oldest?.value).toBe(3); // yıldız silinmedi
+    expect(await prisma.toolRating.count({ where: { toolSlug: "limit-tool" } })).toBe(201);
+
+    const target = await prisma.toolRating.findUnique({ where: { toolSlug_voterHash: { toolSlug: "limit-tool", voterHash: "yeni" } } });
+    expect(await svc.clearComment(target!.id)).toBe(true);
+    expect(await svc.clearComment(target!.id)).toBe(false);
+    const after = await prisma.toolRating.findUnique({ where: { id: target!.id } });
+    expect(after?.comment).toBeNull();
+    expect(after?.value).toBe(2);
+  });
 });

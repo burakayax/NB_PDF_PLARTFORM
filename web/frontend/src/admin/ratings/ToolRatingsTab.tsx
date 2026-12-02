@@ -54,10 +54,57 @@ type Payload = {
   minRatingsToPublish: number;
   commentAskedBelow: number;
   bestRating: number;
-  totals: { ratings: number; toolsRated: number; average: number; publishable: number };
+  totals: { ratings: number; comments: number; maxComments: number; toolsRated: number; average: number; publishable: number };
   tools: ToolRow[];
   comments: Complaint[];
 };
+
+/** Yorumu sil: yalnız yazı gider, yıldız ve puan sayısı kalır. İki adımlı. */
+function DeleteComment({ id, accessToken, onDone }: { id: string; accessToken: string; onDone: () => void }) {
+  const [confirm, setConfirm] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const run = async () => {
+    setBusy(true);
+    setErr(null);
+    try {
+      const res = await saasFetch(`/api/admin/tool-ratings/${encodeURIComponent(id)}/comment`, {
+        method: "DELETE",
+        headers: { authorization: `Bearer ${accessToken}` },
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => null))?.message ?? "Silinemedi.");
+      onDone();
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Silinemedi.");
+      setBusy(false);
+    }
+  };
+  return (
+    <span className="inline-flex flex-wrap items-center gap-2 text-[11px]">
+      {!confirm ? (
+        <button type="button" onClick={() => setConfirm(true)} className="text-slate-400 underline hover:text-rose-300">
+          Yorumu sil
+        </button>
+      ) : (
+        <>
+          <span className="text-amber-300">Yorum silinecek, yıldız kalacak. Emin misiniz?</span>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => void run()}
+            className="rounded-lg bg-rose-600 px-2.5 py-1 font-semibold text-white disabled:opacity-50"
+          >
+            {busy ? "Siliniyor…" : "Evet, sil"}
+          </button>
+          <button type="button" onClick={() => setConfirm(false)} className="text-slate-300 hover:text-white">
+            Vazgeç
+          </button>
+        </>
+      )}
+      {err ? <span className="text-rose-300">{err}</span> : null}
+    </span>
+  );
+}
 
 /** Yoruma elle yanıt: metin yazılır, iki adımda (Gönder → Evet, gönder) tek kişiye gider. */
 function ReplyBox({
@@ -384,9 +431,10 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
       </div>
 
       {/* Özet */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {[
           { label: "Toplam puan", value: data?.totals.ratings ?? 0 },
+          { label: "Saklanan yorum", value: `${data?.totals.comments ?? 0} / ${data?.totals.maxComments ?? 200}` },
           { label: "Puanlanan araç", value: data?.totals.toolsRated ?? 0 },
           { label: "Genel ortalama", value: data?.totals.average ?? 0, stars: true },
           { label: "Yıldız yayınlanan", value: data?.totals.publishable ?? 0 },
@@ -526,8 +574,9 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
                   ) : null}
                 </div>
                 <p className="text-[11px] text-slate-400">
-                  {visible.length} yorum gösteriliyor
-                  {allComments.length >= 200 ? " (en yeni 200 yorum içinde)" : ""}.
+                  {visible.length} yorum gösteriliyor · toplam {data?.totals.ratings ?? 0} puan,{" "}
+                  {data?.totals.comments ?? 0} yorum. Yorum sayısı {data?.totals.maxComments ?? 200}'e ulaşınca en eski
+                  yorum silinir; yıldızı kalır.
                 </p>
               </div>
             ) : null}
@@ -558,6 +607,9 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
                     </div>
                     <p className="mt-1.5 text-[13px] leading-relaxed text-slate-200">{c.comment}</p>
                     <ReplyBox comment={c} accessToken={accessToken} onSent={() => void load()} />
+                    <div className="mt-2">
+                      <DeleteComment id={c.id} accessToken={accessToken} onDone={() => void load()} />
+                    </div>
                   </div>
                 ))}
               </div>

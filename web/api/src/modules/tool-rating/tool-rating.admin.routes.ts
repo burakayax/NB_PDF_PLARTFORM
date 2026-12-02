@@ -20,6 +20,9 @@ import {
   COMMENT_ASKED_BELOW,
   MIN_RATINGS_TO_PUBLISH,
   adminBreakdown,
+  clearComment,
+  commentCount,
+  MAX_STORED_COMMENTS,
   markReplied,
   ratingForReply,
   recentComplaints,
@@ -36,7 +39,11 @@ toolRatingAdminRouter.get(
   asyncHandler(async (request, response) => {
     const rawLimit = Number(request.query.limit);
     const limit = Number.isFinite(rawLimit) ? rawLimit : 50;
-    const [tools, comments] = await Promise.all([adminBreakdown(), recentComplaints(limit)]);
+    const [tools, comments, storedComments] = await Promise.all([
+      adminBreakdown(),
+      recentComplaints(limit),
+      commentCount(),
+    ]);
 
     const totalRatings = tools.reduce((sum, t) => sum + t.ratingCount, 0);
     const weighted = tools.reduce((sum, t) => sum + t.ratingValue * t.ratingCount, 0);
@@ -48,6 +55,8 @@ toolRatingAdminRouter.get(
       bestRating: BEST_RATING,
       totals: {
         ratings: totalRatings,
+        comments: storedComments,
+        maxComments: MAX_STORED_COMMENTS,
         toolsRated: tools.length,
         average: totalRatings > 0 ? Math.round((weighted / totalRatings) * 10) / 10 : 0,
         publishable: tools.filter((t) => t.publishable).length,
@@ -55,6 +64,24 @@ toolRatingAdminRouter.get(
       tools,
       comments,
     });
+  }),
+);
+
+/** Tek yorumu sil: yalnız yazı (ve yanıt adresi) gider, yıldız ve puan sayısı DEĞİŞMEZ. */
+toolRatingAdminRouter.delete(
+  "/:id/comment",
+  asyncHandler(async (request, response) => {
+    const id = String(request.params.id ?? "");
+    const ok = await clearComment(id);
+    if (!ok) throw new HttpError(404, "Yorum bulunamadı.");
+    await prisma.adminAuditLog.create({
+      data: {
+        userEmail: request.authUser?.email ?? "admin",
+        action: "TOOL_RATING_COMMENT_DELETE",
+        summary: "Araç puanı yorumu panelden silindi (yıldız korundu).",
+      },
+    });
+    response.json({ ok: true });
   }),
 );
 

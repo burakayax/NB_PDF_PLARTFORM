@@ -83,8 +83,53 @@ export async function recordRating(params: {
     create: { toolSlug: params.toolSlug, value, voterHash: params.voterHash, comment, userId, contactEmail },
     // Aynı puan yorumsuz yeniden gönderilirse (ör. yıldıza tekrar basmak) eski yorum ve
     // geri dönüş bilgisi SİLİNMEZ; yalnız yeni yorum gelirse güncellenir.
-    update: comment ? { value, comment, userId, contactEmail } : { value },
+    // Yeni yorum "yeni" sayılır: tarih yenilenir ki en eski yorum temizliğinde hemen silinmesin.
+    update: comment ? { value, comment, userId, contactEmail, createdAt: new Date() } : { value },
   });
+  if (comment) await pruneOldComments();
+}
+
+/** Saklanan yorum üst sınırı (Patron kararı): dolunca en eski yorum silinir, yenisi gelir. */
+export const MAX_STORED_COMMENTS = 200;
+
+const CLEARED_COMMENT = {
+  comment: null,
+  userId: null,
+  contactEmail: null,
+  repliedAt: null,
+  replyText: null,
+} as const;
+
+/**
+ * En yeni MAX_STORED_COMMENTS yorumdan eskilerinin YALNIZ yorumunu (ve geri dönüş bilgisini) siler.
+ * Yıldız (puan) satırı kalır: ortalama ve puan sayısı değişmez.
+ */
+export async function pruneOldComments(): Promise<number> {
+  const stale = await prisma.toolRating.findMany({
+    where: { comment: { not: null } },
+    orderBy: { createdAt: "desc" },
+    skip: MAX_STORED_COMMENTS,
+    select: { id: true },
+  });
+  if (stale.length === 0) return 0;
+  const res = await prisma.toolRating.updateMany({
+    where: { id: { in: stale.map((r) => r.id) } },
+    data: CLEARED_COMMENT,
+  });
+  return res.count;
+}
+
+/** Yöneticinin panelden tek yorumu silmesi: yorum gider, yıldız kalır. */
+export async function clearComment(id: string): Promise<boolean> {
+  const res = await prisma.toolRating.updateMany({
+    where: { id, comment: { not: null } },
+    data: CLEARED_COMMENT,
+  });
+  return res.count > 0;
+}
+
+export async function commentCount(): Promise<number> {
+  return prisma.toolRating.count({ where: { comment: { not: null } } });
 }
 
 /** Son düşük puanlar ve açıklamaları — hangi aracın nerede tökezlediğini gösterir. */
