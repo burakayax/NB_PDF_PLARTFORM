@@ -259,16 +259,16 @@ def _add_ocr_line(slide: Any, l: Dict[str, Any], text: str, size: float, k_img: 
         r._r.get_or_add_rPr().set("spc", str(int(round(spacing * 100))))
 
 
-def _dominant_size(pdf: Any) -> Tuple[float, float]:
-    """En çok sayfanın boyutu (yuvarlanmış) slayt boyutu olur; ilk sayfa değil."""
-    from collections import Counter
-
-    c: Counter = Counter()
+def _deck_size(pdf: Any) -> Tuple[float, float, float]:
+    """Slayt boyutu = tüm sayfaları KAPSAYAN en küçük boyut (en geniş × en yüksek). PowerPoint slayt başına
+    boyut desteklemez; böylece hiçbir sayfa küçültülmez, her sayfa gerçek ölçüsünde ortalanır. PowerPoint'in
+    üst sınırı (≈4032 pt) aşılırsa tüm sayfalar aynı oranda küçülür. Dönüş: (genişlik, yükseklik, ölçek)."""
+    mw = mh = 1.0
     for pg in pdf.pages:
         w, h = page_visual_size(pg)
-        c[(round(w), round(h))] += 1
-    (w, h), _ = c.most_common(1)[0]
-    return float(w), float(h)
+        mw, mh = max(mw, w), max(mh, h)
+    sc = min(1.0, 4000.0 / mw, 4000.0 / mh)
+    return mw * sc, mh * sc, sc
 
 
 def pdf_to_pptx_editable(
@@ -289,7 +289,7 @@ def pdf_to_pptx_editable(
         n = len(pdf.pages)
         if n == 0:
             return False
-        W0, H0 = _dominant_size(pdf)
+        W0, H0, deck_k = _deck_size(pdf)
         prs = Presentation()
         prs.slide_width = Emu(int(W0 * _EMU_PT))
         prs.slide_height = Emu(int(H0 * _EMU_PT))
@@ -299,15 +299,15 @@ def pdf_to_pptx_editable(
             blank = prs.slide_layouts[0]
 
         try:
-            ocr_left = int(os.environ.get("NB_PPT_OCR_MAX_PAGES", "30"))
+            ocr_left = int(os.environ.get("NB_PPT_OCR_MAX_PAGES", "400"))
         except ValueError:
-            ocr_left = 30
+            ocr_left = 400
         for pi, page in enumerate(pdf.pages):
             if progress_callback:
                 if progress_callback(pi + 1, n, f"Sayfa {pi + 1}/{n} düzenlenebilir slayta aktarılıyor") is False:
                     raise RuntimeError("İptal edildi.")
             W, H = page_visual_size(page)
-            k = min(W0 / W, H0 / H)  # sayfa tek slayt boyutuna sığdırılır (en-boy oranı korunur)
+            k = deck_k  # her sayfa gerçek ölçüsünde (yalnız PowerPoint üst sınırı aşılırsa ortak oranla küçülür)
             ox, oy = (W0 - W * k) / 2, (H0 - H * k) / 2
             sc = _ct.scan_page(pdf, page)
             glyphs = [g for g in sc.glyphs if g.mode != 3 and g.font is not None and abs(g.slope) <= 1.0]
