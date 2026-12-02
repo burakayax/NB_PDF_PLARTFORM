@@ -587,6 +587,9 @@ function App() {
     clearSession,
     refreshSession,
   } = useAuthSession();
+  // Uzun arka plan işlerinde (15 dk'yı aşabilir) en güncel erişim anahtarı için; render kapanışlarındaki eski değer 401 veriyordu.
+  const accessTokenLiveRef = useRef<string | null>(accessToken ?? null);
+  accessTokenLiveRef.current = accessToken ?? null;
 
   // Oturum (e-posta, Google, geri yükleme) kurulunca dil kuralı: elle seçim > tarayıcı dili > hesap.
   // Hesaptaki kayıt (çoğu hesapta varsayılan "en") sayfa dilini ezmez; aksine hesap bu dile eşitlenir.
@@ -5313,6 +5316,7 @@ function App() {
               );
               const done = await waitForToolJob(started.job_id, accessToken, {
                 signal: toolSignal,
+                getAccessToken: () => accessTokenLiveRef.current,
                 onProgress: (st) => setToolJobProgress(st),
               });
               setToolJobProgress(null);

@@ -1406,6 +1406,9 @@ export async function waitForToolJob(
     signal?: AbortSignal;
     onProgress?: (status: MergeJobStatus) => void;
     intervalMs?: number;
+    /** Her sorguda GÜNCEL erişim anahtarı: uzun işte (15 dk'yı aşan) anahtar sessizce yenilenir; başlangıçtaki
+     *  eski anahtarla sormaya devam etmek 401 verip işi "koptu" gösteriyordu (canlı, 2026-12-02). */
+    getAccessToken?: () => string | null | undefined;
   },
 ): Promise<MergeJobStatus> {
   const interval = options?.intervalMs ?? 1500;
@@ -1413,7 +1416,9 @@ export async function waitForToolJob(
     if (options?.signal?.aborted) {
       throw new DOMException("Aborted", "AbortError");
     }
-    const status = await fetchMergeJob(jobId, accessToken, { signal: options?.signal });
+    const status = await fetchMergeJob(jobId, options?.getAccessToken?.() ?? accessToken, {
+      signal: options?.signal,
+    });
     options?.onProgress?.(status);
     if (status.status === "completed") {
       return status;
