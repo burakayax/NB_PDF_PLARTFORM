@@ -27,6 +27,7 @@ type InspectableItem = {
   pageLimits?: Record<string, number> | null;
   /** Sunucunun bu dosyayı kalıcı olarak reddetme gerekçesi (boyut, sayfa sayısı, tür). */
   serverError?: string | null;
+  inspectFailed?: boolean;
 };
 
 export type InspectUploadsOptions = {
@@ -130,6 +131,7 @@ export async function inspectUploadItems<T extends InspectableItem>(
         mergePasswordVerified: false,
         corrupt: false,
         serverError: rejectionReason(err),
+        inspectFailed: rejectionReason(err) === null,
       };
     }
   }),

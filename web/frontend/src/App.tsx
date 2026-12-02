@@ -285,6 +285,7 @@ import {
   ToolSuccessBar,
   type ToolProgressSuccessState,
 } from "./components/workspace/ToolSuccessBar";
+import { SlowInspectHint } from "./components/workspace/SlowInspectHint";
 import { inspectUploadItems } from "./lib/uploadInspection";
 import { uploadLimitMessage, planFileLimitMB, sizeLimitMessage, totalSizeLimitMessage, setFileLimitMB, GUEST_FILE_LIMIT_MB } from "./lib/uploadLimits";
 import { TotalSizeWarning } from "./components/common/TotalSizeWarning";
@@ -503,6 +504,8 @@ type UploadItem = {
   sizeError: string | null;
   /** Sunucunun dosyayı reddetme gerekçesi; yalnız sunucu yolunda engeller. */
   serverError?: string | null;
+  /** Ön kontrol sonuç vermedi (ağ/zaman aşımı); dosya "Hazır" gösterilmez. */
+  inspectFailed?: boolean;
 };
 
 type Feature = WorkspaceFeatureUi;
@@ -1245,6 +1248,8 @@ function App() {
   /** Post-download "Dosyan indirildi — Paylaş?" bar; holds the already-downloaded bytes. */
   /** Arka plan işinin GERÇEK ilerlemesi (sayfa sayacı). Tahmini çubuğun yerine geçer. */
   const [toolJobProgress, setToolJobProgress] = useState<MergeJobStatus | null>(null);
+  /** Dosya sunucuya yüklenirken yüzde (0-100); yükleme bitince null. */
+  const [toolUploadPct, setToolUploadPct] = useState<number | null>(null);
   const [mergeShareReady, setMergeShareReady] = useState<{
     blob: Blob;
     filename: string;
@@ -3872,14 +3877,16 @@ function App() {
   }, [wordWarnFile, wordWarnEncrypted]);
 
   const genericToolFileMb = toolRunFileBytes / (1024 * 1024);
-  const genericToolRemainingSec = Math.max(
+  const genericToolRemainingSecEstimated = Math.max(
     0,
     genericToolEstimateSec - genericToolElapsedSec,
   );
   // Arka planda çalışan araçlarda sunucu GERÇEK sayfa ilerlemesini bildirir;
   // o varsa süre tahminine dayalı çubuk kullanılmaz. Tahmini çubuk, işlem
   // tahminden uzun sürdüğünde %99'da donup "takıldı" izlenimi veriyordu.
-  const genericToolPercent = toolJobProgress
+  const genericToolPercent = toolUploadPct !== null
+    ? Math.min(99, Math.max(1, toolUploadPct))
+    : toolJobProgress
     ? Math.min(99, Math.max(2, toolJobProgress.percent))
     : Math.min(
         99,
@@ -3890,8 +3897,20 @@ function App() {
           ),
         ),
       );
+  // Kalan süre: yüklemede bilinmez (gizlenir); iş ilerlemesi varsa GERÇEK hıza göre,
+  // yoksa tahmine göre. Tahmin dolduysa yanlış süre göstermek yerine gizlenir.
+  const genericToolRemainingSec =
+    toolUploadPct !== null
+      ? 0
+      : toolJobProgress && toolJobProgress.percent >= 5
+        ? Math.round(
+            (genericToolElapsedSec * (100 - toolJobProgress.percent)) /
+              toolJobProgress.percent,
+          )
+        : genericToolRemainingSecEstimated;
   const genericProgressIndeterminate =
     !toolJobProgress &&
+    toolUploadPct === null &&
     genericToolProgressActive &&
     (premiumProcessingLane
       ? genericToolElapsedSec < 4 || genericToolPercent < 5
@@ -4005,7 +4024,7 @@ function App() {
     if (pct <= 0) {
       return W.compressResultNoGain;
     }
-    return `${W.compressResultGain(formatFileSize(from), formatFileSize(to), pct)} ${W.compressSignatureNote}`;
+    return `${W.compressResultGain(formatFileSize(from), formatFileSize(to), pct)}. ${W.compressSignatureNote}`;
   }, [resultReady, W]);
   // Çok dosyalı araçlarda plan sınırı dosyaların TOPLAMI içindir.
   const totalSizeError =
@@ -5312,14 +5331,20 @@ function App() {
                     language === "tr"
                       ? "İşlem başlatılamadı."
                       : "Could not start the operation.",
+                  onUploadProgress: (loaded, total) =>
+                    setToolUploadPct(
+                      total > 0 ? Math.round((loaded / total) * 100) : null,
+                    ),
                 },
               );
+              setToolUploadPct(null);
               const done = await waitForToolJob(started.job_id, accessToken, {
                 signal: toolSignal,
                 getAccessToken: () => accessTokenLiveRef.current,
                 onProgress: (st) => setToolJobProgress(st),
               });
-              setToolJobProgress(null);
+              // toolJobProgress burada SIFIRLANMAZ: sonuç indirilirken çubuk geri
+              // sarıp sahte yüzde göstermesin; işlem bitince aşağıda temizlenir.
               return {
                 result_id: done.result_id ?? "",
                 filename: done.filename ?? "",
@@ -5448,6 +5473,8 @@ function App() {
         window.clearTimeout(toolStalemateWatchdogId);
         toolStalemateWatchdogId = undefined;
       }
+      setToolJobProgress(null);
+      setToolUploadPct(null);
       if (selectedFeature.id !== "merge") {
         setSubmitting(false);
         setToolRunStartedAt(null);
@@ -9553,6 +9580,9 @@ function App() {
                                                   {W.inspecting}
                                                 </span>
                                               ) : null}
+                                              {item.inspecting ? (
+                                                <SlowInspectHint text={W.inspectingSlowHint} />
+                                              ) : null}
                                               {!item.inspecting &&
                                               rowError(item) ? (
                                                 <span
@@ -9596,6 +9626,15 @@ function App() {
                                               {!item.inspecting &&
                                               !item.corrupt &&
                                               !item.encrypted &&
+                                              item.inspectFailed ? (
+                                                <span className="warning-text">
+                                                  {W.inspectFailedBadge}
+                                                </span>
+                                              ) : null}
+                                              {!item.inspecting &&
+                                              !item.corrupt &&
+                                              !item.encrypted &&
+                                              !item.inspectFailed &&
                                               !rowError(item) &&
                                               !uploadLimitMessage(
                                                 item,
@@ -9885,6 +9924,7 @@ function App() {
               indeterminate={genericProgressIndeterminate}
               elapsedSec={genericToolElapsedSec}
               remainingSec={genericToolRemainingSec}
+              uploading={toolUploadPct !== null}
               fileMb={genericToolFileMb}
               premiumLane={premiumProcessingLane}
               showCancel={showToolCancelButton}
