@@ -120,7 +120,6 @@ export function DemoDetailPanel({
       setBusy(false);
     }
   }
-  const act = (input: DemoAction) => run(async () => accept(await demoAdminApi.action(accessToken, id, input)));
   /** Sonucu olan işlemde önce "emin misiniz" penceresi açılır; yanlış tıklama işlem yaptırmaz. */
   const askThenAct = (title: string, message: string, input: DemoAction) =>
     setConfirm({ title, message, run: async () => accept(await demoAdminApi.action(accessToken, id, input)) });
@@ -221,7 +220,7 @@ export function DemoDetailPanel({
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {detail.status === "SUSPENDED" ? (
-                      <button type="button" disabled={busy} className={primary} onClick={() => void act({ action: "resume" })}>Devam ettir</button>
+                      <button type="button" disabled={busy} className={primary} onClick={() => askThenAct("Demo devam ettirilsin mi?", "Kullanıcı demo araçlarını yeniden kullanabilir; durdurulan süre kadar bitiş tarihi ileri alınır.", { action: "resume" })}>Devam ettir</button>
                     ) : !finished ? (
                       <button type="button" disabled={busy} className={button} onClick={() => askThenAct("Demo geçici olarak durdurulsun mu?", "Kullanıcı durdurulduğu sürece demo araçlarını kullanamaz. \u201cDevam ettir\u201d ile yeniden açabilirsiniz.", { action: "suspend" })}>Geçici olarak durdur</button>
                     ) : null}
@@ -266,7 +265,7 @@ export function DemoDetailPanel({
               <EndSection meta={meta} plan={draft.plan} config={draft.config} onChange={(config) => setDraft({ ...draft, config })} />
               <div className="sticky -bottom-5 -mx-5 flex justify-end gap-2 border-t border-slate-800 bg-slate-900 px-5 py-3">
                 <button type="button" className={button} disabled={busy} onClick={() => setDraft(detail)}>Değişiklikleri geri al</button>
-                <button type="button" className={primary} disabled={busy} onClick={() => void run(async () => accept(await demoAdminApi.update(accessToken, id, { plan: draft.plan, config: draft.config })))}>
+                <button type="button" className={primary} disabled={busy} onClick={() => setConfirm({ title: "Ayarlar kaydedilsin mi?", message: "Yeni paket ve sınırlar kullanıcıda hemen geçerli olur; ekranı en geç 1 dakika içinde yenilenir.", run: async () => accept(await demoAdminApi.update(accessToken, id, { plan: draft.plan, config: draft.config })) })}>
                   Ayarları kaydet
                 </button>
               </div>

@@ -958,12 +958,13 @@ describe("yönetici listesi: kaydı kaldırma ve biten kayıt sınırı", () => 
     const d = await makeDemo();
     await demo.applyDemoAction(d.id, { action: "end" }, actor);
     await demo.hideDemoRecord(d.id, actor);
-    const out = await demo.exportDemoRecord(d.id);
+    const out = await demo.exportDemoRecord(d.id, actor);
+    expect(await prisma.adminAuditLog.count({ where: { action: "demo.export" } })).toBeGreaterThan(0);
     expect(out.kind).toBe("DEMO_RECORD");
     expect(out.email).toBe(d.account.emailSnapshot);
     expect(out.status).toBe("ENDED");
     expect(out.endedAt).not.toBeNull();
     expect(JSON.stringify(out).toLowerCase()).not.toMatch(/hash|secret|token/);
-    await expect(demo.exportDemoRecord("yok-boyle-id")).rejects.toMatchObject({ statusCode: 404 });
+    await expect(demo.exportDemoRecord("yok-boyle-id", actor)).rejects.toMatchObject({ statusCode: 404 });
   });
 });

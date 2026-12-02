@@ -614,8 +614,10 @@ export async function restoreDemoRecord(id: string, actor: AdminActor, now: Date
  * Yönetici için tek demo kaydının dökümü (JSON): süre/durum, sınırlar, kullanım sayaçları ve işlem geçmişi.
  * Şifre ya da gizli anahtar içermez. Silinmiş hesapta kullanıcı geçmişi yoktur; yalnız kayıt bilgisi döner.
  */
-export async function exportDemoRecord(id: string, now: Date = new Date()) {
+export async function exportDemoRecord(id: string, actor: AdminActor, now: Date = new Date()) {
   const a = await mustFind(id);
+  // Kişisel veri içeren döküm: kim, ne zaman indirdi denetim günlüğüne yazılır.
+  await logAdminAudit(actor, "demo.export", a.userId ?? a.id, `Demo kaydı dökümü indirildi: ${a.emailSnapshot}`, { demoId: a.id });
   const counters = await readCounters(a.id);
   const userId = a.userId;
   const [operations, downloads, aiRequests] = userId

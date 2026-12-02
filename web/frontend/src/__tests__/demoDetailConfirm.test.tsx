@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { DemoConfig, DemoDetail, DemoMeta } from "../api/demoAdmin";
 
-const api = vi.hoisted(() => ({ detail: vi.fn(), action: vi.fn(), downloadRecord: vi.fn() }));
+const api = vi.hoisted(() => ({ detail: vi.fn(), action: vi.fn(), downloadRecord: vi.fn(), update: vi.fn() }));
 vi.mock("../api/demoAdmin", () => ({ demoAdminApi: api }));
 
 const { DemoDetailPanel } = await import("../admin/demo/DemoDetailPanel");
@@ -46,6 +46,17 @@ afterEach(() => {
 const dialogOf = (title: string) => screen.getByText(title).closest('[role="dialog"]') as HTMLElement;
 
 describe("demo detay penceresi: sonucu olan işlemler önce onay ister", () => {
+  it("\"Devam ettir\" ve \"Ayarları kaydet\" önce onay ister", async () => {
+    api.detail.mockResolvedValue({ ...detail, status: "SUSPENDED", suspendedAt: new Date().toISOString() });
+    api.update.mockResolvedValue(detail);
+    render(<DemoDetailPanel accessToken="t" meta={meta} id="a" onClose={() => undefined} onChanged={() => undefined} onClone={() => undefined} />);
+    await screen.findByText("Süre işlemleri");
+    fireEvent.click(screen.getByRole("button", { name: "Devam ettir" }));
+    expect(api.action).not.toHaveBeenCalled();
+    fireEvent.click(within(dialogOf("Demo devam ettirilsin mi?")).getByRole("button", { name: "Onayla" }));
+    await waitFor(() => expect(api.action).toHaveBeenCalledWith("t", "a", { action: "resume" }));
+  });
+
   it("kayıt dökümü (JSON) düğmesi dosyayı indirtir", async () => {
     api.downloadRecord.mockResolvedValue(undefined);
     render(<DemoDetailPanel accessToken="t" meta={meta} id="a" onClose={() => undefined} onChanged={() => undefined} onClone={() => undefined} />);

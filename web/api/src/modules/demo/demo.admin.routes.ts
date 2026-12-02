@@ -123,7 +123,7 @@ demoAdminRouter.post(
 demoAdminRouter.get(
   "/:id/export",
   asyncHandler(async (request, response) => {
-    const data = await exportDemoRecord(idOf(request));
+    const data = await exportDemoRecord(idOf(request), actorOf(request));
     response.setHeader("Content-Disposition", `attachment; filename="demo-kaydi-${idOf(request).slice(0, 8)}.json"`);
     response.json(data);
   }),
