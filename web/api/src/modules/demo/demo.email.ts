@@ -158,7 +158,7 @@ export function renderDemoEmail(i: DemoEmailInput): { subject: string; html: str
       { label: "E-posta", valueHtml: esc(i.email) },
       {
         label: "Şifre",
-        valueHtml: `<span style="display:inline-block;font-family:${MONO};font-size:18px;font-weight:700;background:#ffffff;border:1px dashed ${C.brand};border-radius:6px;padding:3px 10px;color:${C.brandDark};">${esc(i.password)}</span>`,
+        valueHtml: `<span style="display:inline-block;font-family:${MONO};font-size:14px;font-weight:600;letter-spacing:0.3px;background:#ffffff;border:1px dashed ${C.brand};border-radius:5px;padding:2px 7px;user-select:all;-webkit-user-select:all;color:${C.brandDark};">${esc(i.password)}</span>`,
       },
     ],
     C.brandSoft,
