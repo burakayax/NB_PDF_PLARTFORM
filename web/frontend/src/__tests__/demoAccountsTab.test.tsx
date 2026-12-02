@@ -67,21 +67,28 @@ describe("demo listesi ekranı", () => {
     expect(within(li("silindi@example.test")).getByLabelText(/listeden kaldır/i)).toBeTruthy();
   });
 
-  it("silme simgesi önce onay sorar; onaylayınca kayıt kaldırılır ve liste yenilenir; vazgeçince bir şey olmaz", async () => {
+  it("silme simgesi önce \"emin misiniz\" penceresi açar; vazgeçince bir şey olmaz, onaylayınca kayıt kaldırılır ve liste yenilenir", async () => {
     api.list.mockResolvedValueOnce([row({ id: "a", email: "bitti@example.test", status: "EXPIRED", endsAt: iso(-3) })]);
     api.list.mockResolvedValue([]);
     render(<DemoAccountsTab accessToken="t" />);
     await screen.findByTestId("demo-list");
+    expect(screen.queryByRole("dialog")).toBeNull();
 
     fireEvent.click(within(li("bitti@example.test")).getByLabelText(/listeden kaldır/i));
-    fireEvent.click(screen.getByRole("button", { name: "Vazgeç" }));
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByText("Kayıt listeden kaldırılsın mı?")).toBeTruthy();
+    expect(dialog.textContent).toContain("bitti@example.test");
+    expect(dialog.textContent).toContain("silinmez");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Vazgeç" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
     expect(api.hideRecord).not.toHaveBeenCalled();
 
     fireEvent.click(within(li("bitti@example.test")).getByLabelText(/listeden kaldır/i));
-    expect(screen.getByText(/Listeden kaldırılsın mı/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Kaldır" }));
+    expect(api.hideRecord).not.toHaveBeenCalled(); // tek tıklama işlem yaptırmaz
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Listeden kaldır" }));
     await waitFor(() => expect(api.hideRecord).toHaveBeenCalledWith("t", "a"));
     await waitFor(() => expect(screen.queryByText("bitti@example.test")).toBeNull());
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("e-postası gönderilemeyenler üstteki süzgeçte ayrı sekme olarak durur", async () => {

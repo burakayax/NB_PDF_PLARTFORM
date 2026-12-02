@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Plus, RefreshCw, Trash2 } from "lucide-react";
 import { demoAdminApi, type DemoDetail, type DemoMeta, type DemoRow } from "../../api/demoAdmin";
 import type { DemoPlanName } from "../../api/demo";
-import { adminInputClass } from "../mosaic/adminPrimitives";
+import { adminInputClass, ConfirmModal } from "../mosaic/adminPrimitives";
 import { EmptyState } from "../mosaic/EmptyState";
 import { DemoCreatePanel } from "./DemoCreatePanel";
 import { DemoDetailPanel } from "./DemoDetailPanel";
@@ -237,23 +237,15 @@ export function DemoAccountsTab({ accessToken }: { accessToken: string }) {
                   </span>
                 </button>
                 {removable ? (
-                  removing === row.id ? (
-                    <span className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1.5 rounded-xl border border-slate-600 bg-slate-950/95 px-2 py-1.5 text-xs text-slate-200 shadow-lg">
-                      Listeden kaldırılsın mı?
-                      <button type="button" disabled={busyId === row.id} onClick={() => void removeRecord(row.id)} className="rounded-lg bg-rose-600 px-2.5 py-1 font-bold text-white hover:bg-rose-500 disabled:opacity-60">Kaldır</button>
-                      <button type="button" onClick={() => setRemoving(null)} className="rounded-lg border border-slate-600 px-2.5 py-1 font-semibold hover:bg-slate-800">Vazgeç</button>
-                    </span>
-                  ) : (
-                    <button
-                      type="button"
-                      aria-label={`${row.email} kaydını listeden kaldır`}
-                      title="Listeden kaldır (hesap ve demo geçmişi silinmez)"
-                      onClick={() => setRemoving(row.id)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg border border-slate-600/70 p-2 text-slate-300 hover:border-rose-400/60 hover:bg-rose-500/15 hover:text-rose-200"
-                    >
-                      <Trash2 className="h-4 w-4" aria-hidden />
-                    </button>
-                  )
+                  <button
+                    type="button"
+                    aria-label={`${row.email} kaydını listeden kaldır`}
+                    title="Listeden kaldır (hesap ve demo geçmişi silinmez)"
+                    onClick={() => setRemoving(row.id)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg border border-slate-600/70 p-2 text-slate-300 hover:border-rose-400/60 hover:bg-rose-500/15 hover:text-rose-200"
+                  >
+                    <Trash2 className="h-4 w-4" aria-hidden />
+                  </button>
                 ) : null}
               </li>
             );
@@ -271,6 +263,19 @@ export function DemoAccountsTab({ accessToken }: { accessToken: string }) {
           {keepNote ? <span role="status" className={keepNote.startsWith("Kaydedildi") ? "text-emerald-300" : "text-amber-300"}>{keepNote}</span> : null}
         </div>
       ) : null}
+
+      <ConfirmModal
+        open={removing !== null}
+        title="Kayıt listeden kaldırılsın mı?"
+        message={`${rows?.find((r) => r.id === removing)?.email ?? "Bu kayıt"} yönetici listesinden kalkar. Hesap, demo geçmişi ve kullanıcının indirdiği veri dosyasındaki demo bilgisi silinmez; yalnız bu listede görünmez.`}
+        confirmLabel="Listeden kaldır"
+        variant="danger"
+        busy={busyId !== null}
+        onClose={() => setRemoving(null)}
+        onConfirm={async () => {
+          if (removing) await removeRecord(removing);
+        }}
+      />
 
       {creating && meta ? <DemoCreatePanel accessToken={accessToken} meta={meta} initialForm={creating} onClose={() => setCreating(null)} onCreated={() => void load()} /> : null}
       {openId && meta ? (

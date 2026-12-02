@@ -121,6 +121,9 @@ export function DemoDetailPanel({
     }
   }
   const act = (input: DemoAction) => run(async () => accept(await demoAdminApi.action(accessToken, id, input)));
+  /** Sonucu olan işlemde önce "emin misiniz" penceresi açılır; yanlış tıklama işlem yaptırmaz. */
+  const askThenAct = (title: string, message: string, input: DemoAction) =>
+    setConfirm({ title, message, run: async () => accept(await demoAdminApi.action(accessToken, id, input)) });
 
   const editable = !!detail && detail.status !== "CONVERTED" && detail.status !== "DELETED";
   const finished = detail?.status === "EXPIRED" || detail?.status === "ENDED";
@@ -207,20 +210,20 @@ export function DemoDetailPanel({
                 <AdminSection title="Süre işlemleri" description={finished ? "Uzatırsanız demo hemen yeniden açılır; süre şu andan itibaren eklenir." : undefined}>
                   <div className="flex flex-wrap items-center gap-2">
                     {[1, 3, 7].map((d) => (
-                      <button key={d} type="button" disabled={busy} className={button} onClick={() => void act({ action: "extend", hours: d * 24 })}>+{d} gün</button>
+                      <button key={d} type="button" disabled={busy} className={button} onClick={() => askThenAct(`Süre ${d} gün uzatılsın mı?`, finished ? "Demo hemen yeniden açılır; süre şu andan itibaren eklenir." : "Bitiş tarihi ileri alınır.", { action: "extend", hours: d * 24 })}>+{d} gün</button>
                     ))}
                     <input type="number" min={1} max={365} aria-label="Eklenecek gün" className={`${adminInputClass} !w-24`} value={extendDays} onChange={(e) => setExtendDays(Number(e.target.value))} />
-                    <button type="button" disabled={busy || extendDays < 1} className={button} onClick={() => void act({ action: "extend", hours: Math.round(extendDays) * 24 })}>Gün ekle</button>
+                    <button type="button" disabled={busy || extendDays < 1} className={button} onClick={() => askThenAct(`Süre ${Math.round(extendDays)} gün uzatılsın mı?`, finished ? "Demo hemen yeniden açılır; süre şu andan itibaren eklenir." : "Bitiş tarihi ileri alınır.", { action: "extend", hours: Math.round(extendDays) * 24 })}>Gün ekle</button>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <input type="datetime-local" aria-label="Yeni bitiş tarihi" className={`${adminInputClass} !w-auto [color-scheme:dark]`} value={endAt} onChange={(e) => setEndAt(e.target.value)} />
-                    <button type="button" disabled={busy || !endAt} className={button} onClick={() => void act({ action: "set-end", endsAt: localToIso(endAt)! })}>Bitiş tarihini değiştir</button>
+                    <button type="button" disabled={busy || !endAt} className={button} onClick={() => askThenAct("Bitiş tarihi değiştirilsin mi?", `Yeni bitiş: ${adminDate(localToIso(endAt))}. Tarih yakınsa ya da geçmişteyse demo hemen kapanabilir.`, { action: "set-end", endsAt: localToIso(endAt)! })}>Bitiş tarihini değiştir</button>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {detail.status === "SUSPENDED" ? (
                       <button type="button" disabled={busy} className={primary} onClick={() => void act({ action: "resume" })}>Devam ettir</button>
                     ) : !finished ? (
-                      <button type="button" disabled={busy} className={button} onClick={() => void act({ action: "suspend" })}>Geçici olarak durdur</button>
+                      <button type="button" disabled={busy} className={button} onClick={() => askThenAct("Demo geçici olarak durdurulsun mu?", "Kullanıcı durdurulduğu sürece demo araçlarını kullanamaz. \u201cDevam ettir\u201d ile yeniden açabilirsiniz.", { action: "suspend" })}>Geçici olarak durdur</button>
                     ) : null}
                     {detail.status !== "ENDED" ? (
                       <button type="button" disabled={busy} className={danger} onClick={() => setConfirm({ title: "Demo şimdi bitirilsin mi?", message: "Demo hakları hemen kapanır ve hesap ücretsiz hesaba döner. İsterseniz sonra süreyi uzatıp demoyu yeniden açabilirsiniz.", danger: true, run: async () => accept(await demoAdminApi.action(accessToken, id, { action: "end" })) })}>
