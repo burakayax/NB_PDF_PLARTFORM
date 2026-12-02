@@ -271,6 +271,8 @@ def _deck_size(pdf: Any) -> Tuple[float, float, float]:
     return mw * sc, mh * sc, sc
 
 
+# NOT: Taranmış sayfa OCR'ı varsayılan KAPALI (2026-12-02, Patron): canlıda sayfa başına 10-18 sn; kısmi (ilk N sayfa) OCR
+# kullanıcıya tutarsız görünür. Açmak için NB_PPT_OCR_MAX_PAGES=<sayfa> (tümünü kapsayacak değer).
 def pdf_to_pptx_editable(
     pdf_path: str,
     pptx_path: str,
@@ -299,9 +301,9 @@ def pdf_to_pptx_editable(
             blank = prs.slide_layouts[0]
 
         try:
-            ocr_left = int(os.environ.get("NB_PPT_OCR_MAX_PAGES", "40"))
+            ocr_left = int(os.environ.get("NB_PPT_OCR_MAX_PAGES", "0"))
         except ValueError:
-            ocr_left = 40
+            ocr_left = 0
         for pi, page in enumerate(pdf.pages):
             if progress_callback:
                 if progress_callback(pi + 1, n, f"Sayfa {pi + 1}/{n} düzenlenebilir slayta aktarılıyor") is False:
