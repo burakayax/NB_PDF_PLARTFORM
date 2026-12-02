@@ -39,7 +39,12 @@ type ToolRow = {
 };
 
 type Complaint = {
+  id: string;
   toolSlug: string;
+  canReply: boolean;
+  replyTo: string | null;
+  repliedAt: string | null;
+  replyText: string | null;
   value: number;
   comment: string;
   createdAt: string;
@@ -53,6 +58,125 @@ type Payload = {
   tools: ToolRow[];
   comments: Complaint[];
 };
+
+/** Yoruma elle yanıt: metin yazılır, iki adımda (Gönder → Evet, gönder) tek kişiye gider. */
+function ReplyBox({
+  comment,
+  accessToken,
+  onSent,
+}: {
+  comment: Complaint;
+  accessToken: string;
+  onSent: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const [confirm, setConfirm] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  if (!comment.canReply) {
+    return <p className="mt-1.5 text-[11px] text-slate-500">Yanıt adresi bırakılmamış.</p>;
+  }
+
+  const send = async () => {
+    setBusy(true);
+    setErr(null);
+    try {
+      const res = await saasFetch(`/api/admin/tool-ratings/${encodeURIComponent(comment.id)}/reply`, {
+        method: "POST",
+        headers: { authorization: `Bearer ${accessToken}`, "content-type": "application/json" },
+        body: JSON.stringify({ message: text }),
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => null))?.message ?? "Gönderilemedi.");
+      setOpen(false);
+      setConfirm(false);
+      setText("");
+      onSent();
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Gönderilemedi.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="mt-2">
+      <div className="flex flex-wrap items-center gap-2 text-[11px]">
+        <span className="text-slate-400">Yanıt adresi: <span className="text-slate-200">{comment.replyTo}</span></span>
+        {comment.repliedAt ? (
+          <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-300">
+            Yanıtlandı · {formatDate(comment.repliedAt)}
+          </span>
+        ) : null}
+        {!open ? (
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="rounded-lg border border-cyan-400/40 px-2.5 py-1 font-semibold text-cyan-200 hover:bg-cyan-500/10"
+          >
+            {comment.repliedAt ? "Tekrar yanıtla" : "Yanıtla"}
+          </button>
+        ) : null}
+      </div>
+      {comment.replyText ? (
+        <p className="mt-1.5 whitespace-pre-wrap rounded-lg bg-white/[0.04] px-3 py-2 text-[12px] text-slate-300">
+          {comment.replyText}
+        </p>
+      ) : null}
+      {open ? (
+        <div className="mt-2 space-y-2">
+          <textarea
+            value={text}
+            onChange={(e) => {
+              setText(e.target.value);
+              setConfirm(false);
+            }}
+            rows={5}
+            maxLength={3000}
+            placeholder="Örn: Merhaba, yazdığınız eksiği düzelttik. Tekrar denemenizi rica ederiz."
+            className="w-full rounded-lg border border-white/[0.15] bg-black/30 px-3 py-2 text-[13px] text-slate-100 outline-none placeholder:text-slate-500 focus:border-cyan-400/60"
+          />
+          {err ? <p className="text-[12px] text-rose-300">{err}</p> : null}
+          <div className="flex flex-wrap items-center gap-2">
+            {!confirm ? (
+              <button
+                type="button"
+                disabled={text.trim().length < 5 || busy}
+                onClick={() => setConfirm(true)}
+                className="rounded-lg bg-gradient-to-r from-cyan-600 to-blue-600 px-3 py-1.5 text-[12px] font-semibold text-white disabled:opacity-40"
+              >
+                Gönder
+              </button>
+            ) : (
+              <>
+                <span className="text-[12px] text-amber-300">{comment.replyTo} adresine gidecek. Emin misiniz?</span>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => void send()}
+                  className="rounded-lg bg-emerald-600 px-3 py-1.5 text-[12px] font-semibold text-white disabled:opacity-50"
+                >
+                  {busy ? "Gönderiliyor…" : "Evet, gönder"}
+                </button>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                setConfirm(false);
+              }}
+              className="rounded-lg px-3 py-1.5 text-[12px] text-slate-300 hover:text-white"
+            >
+              Vazgeç
+            </button>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 const CARD = "rounded-2xl border border-white/[0.08] bg-white/[0.02]";
 
@@ -257,13 +381,13 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
                 <MessageSquareWarning className="h-4 w-4 text-amber-400" /> Ne ters gitti?
               </p>
               <p className="text-[11px] text-slate-400">
-                {data?.commentAskedBelow ?? 4} yıldızın altında yazılan açıklamalar, en yeniden eskiye.
+                Her puanda yazılan yorumlar, en yeniden eskiye. E-posta bırakanlara buradan elle yanıt verebilirsiniz.
               </p>
             </div>
             {data && data.comments.length > 0 ? (
               <div className="max-h-[560px] divide-y divide-white/[0.05] overflow-y-auto">
-                {data.comments.map((c, i) => (
-                  <div key={`${c.toolSlug}-${c.createdAt}-${i}`} className="px-5 py-3.5">
+                {data.comments.map((c) => (
+                  <div key={c.id} className="px-5 py-3.5">
                     <div className="flex items-center justify-between gap-3">
                       <span className="truncate text-[12px] font-semibold text-slate-300">{toolName(c.toolSlug)}</span>
                       <span className="flex shrink-0 items-center gap-2">
@@ -272,6 +396,7 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
                       </span>
                     </div>
                     <p className="mt-1.5 text-[13px] leading-relaxed text-slate-200">{c.comment}</p>
+                    <ReplyBox comment={c} accessToken={accessToken} onSent={() => void load()} />
                   </div>
                 ))}
               </div>

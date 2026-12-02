@@ -263,8 +263,17 @@ async function purgeExpiredConsentLogs(): Promise<void> {
 async function purgeOldRatingComments(): Promise<void> {
   const cutoff = daysAgo(RATING_COMMENT_RETENTION_DAYS);
   const result = await prisma.toolRating.updateMany({
-    where: { createdAt: { lt: cutoff }, comment: { not: null } },
-    data: { comment: null },
+    where: {
+      createdAt: { lt: cutoff },
+      OR: [
+        { comment: { not: null } },
+        { contactEmail: { not: null } },
+        { userId: { not: null } },
+        { replyText: { not: null } },
+      ],
+    },
+    // Açıklamayla birlikte geri dönüş için tutulan kimlik/e-posta ve yanıt metni de silinir.
+    data: { comment: null, contactEmail: null, userId: null, replyText: null },
   });
 
   if (result.count > 0) {

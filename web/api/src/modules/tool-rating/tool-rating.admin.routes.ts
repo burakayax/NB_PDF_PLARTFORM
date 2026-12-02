@@ -7,14 +7,21 @@
  */
 
 import { Router } from "express";
+import { z } from "zod";
 
 import { asyncHandler } from "../../lib/async-handler.js";
+import { escapeHtml } from "../../lib/email-html.js";
+import { HttpError } from "../../lib/http-error.js";
+import { sendMail } from "../../lib/mailer.js";
+import { prisma } from "../../lib/prisma.js";
 import { requireAdmin } from "../../middleware/admin.middleware.js";
 import {
   BEST_RATING,
   COMMENT_ASKED_BELOW,
   MIN_RATINGS_TO_PUBLISH,
   adminBreakdown,
+  markReplied,
+  ratingForReply,
   recentComplaints,
 } from "./tool-rating.service.js";
 
@@ -48,5 +55,57 @@ toolRatingAdminRouter.get(
       tools,
       comments,
     });
+  }),
+);
+
+const replySchema = z.object({
+  message: z.string().trim().min(5).max(3000),
+});
+
+/**
+ * Yoruma ELLE yanıt: yönetici metni yazar, "Gönder" der, e-posta tek kişiye gider.
+ *
+ * Toplu/otomatik gönderim YOK (Patron kararı). Bu e-posta pazarlama değil, kişinin kendi
+ * bıraktığı geri bildirime cevaptır; yalnız o yorumu bırakırken verdiği adrese (veya
+ * "haber verin" dediği üye hesabına) gider. Aynı yoruma ikinci yanıt da gönderilebilir.
+ */
+toolRatingAdminRouter.post(
+  "/:id/reply",
+  asyncHandler(async (request, response) => {
+    const parsed = replySchema.safeParse(request.body);
+    if (!parsed.success) throw new HttpError(400, "Yanıt en az 5 karakter olmalı.");
+    const id = String(request.params.id ?? "");
+    const target = await ratingForReply(id);
+    if (!target) throw new HttpError(404, "Bu yorum için yanıt adresi yok.");
+
+    const message = parsed.data.message;
+    const subject = "Geri bildiriminiz hakkında — PDF PLATFORM";
+    const text = [
+      message,
+      "",
+      "—",
+      "Bu e-posta, PDF PLATFORM'da bir araç için bıraktığınız geri bildirime yanıt olarak,",
+      "yalnızca sizin verdiğiniz izinle gönderildi. Başka bir amaçla kullanılmaz.",
+    ].join("\n");
+    const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:15px;line-height:1.6;color:#0f172a">
+<div style="white-space:pre-wrap">${escapeHtml(message)}</div>
+<hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0" />
+<p style="font-size:12px;color:#64748b;margin:0">Bu e-posta, PDF PLATFORM'da bir araç için bıraktığınız geri bildirime yanıt olarak, yalnızca sizin verdiğiniz izinle gönderildi. Başka bir amaçla kullanılmaz.</p>
+</div>`;
+
+    try {
+      await sendMail({ to: target.replyTo, subject, html, text });
+    } catch {
+      throw new HttpError(503, "E-posta gönderilemedi. Daha sonra tekrar deneyin.");
+    }
+    await markReplied(id, message);
+    await prisma.adminAuditLog.create({
+      data: {
+        userEmail: request.authUser?.email ?? "admin",
+        action: "TOOL_RATING_REPLY",
+        summary: `Araç puanı yorumuna yanıt gönderildi (${target.toolSlug}).`,
+      },
+    });
+    response.json({ ok: true });
   }),
 );

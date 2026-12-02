@@ -36,8 +36,9 @@ export const MIN_RATINGS_TO_PUBLISH = 10;
 /** Düşük puanda istenen açıklamanın üst sınırı. */
 const MAX_COMMENT = 300;
 
-/** Açıklama yalnızca bu puanın altında sorulur (teşhis değeri orada). */
-export const COMMENT_ASKED_BELOW = 4;
+/** Açıklama bu puanın altında sorulur. 6 = HER puanda sorulur (Patron kararı, 2026-12-02:
+ *  eksik ve öneri yüksek puan verenden de gelir). Sunucu da bu sınırla aynı davranır. */
+export const COMMENT_ASKED_BELOW = 6;
 
 export type RatingSummary = {
   toolSlug: string;
@@ -64,31 +65,92 @@ export async function recordRating(params: {
   value: number;
   voterHash: string;
   comment?: string | null;
+  /** Geri dönüş: giriş yapmış üyenin kimliği (yalnız "haber verin" dediyse). */
+  userId?: string | null;
+  /** Geri dönüş: kişinin kendi yazdığı e-posta (isteğe bağlı). */
+  contactEmail?: string | null;
 }): Promise<void> {
   const value = Math.round(params.value);
   if (value < WORST_RATING || value > BEST_RATING) {
     throw new Error("RATING_OUT_OF_RANGE");
   }
-  // Açıklama yalnızca düşük puanda anlamlı; yüksek puanla gelen metin yok sayılır.
   const comment = value < COMMENT_ASKED_BELOW ? (params.comment ?? null) : null;
+  // Geri dönüş bilgisi yalnızca yorum varsa anlamlı: yorumsuz puana yanıt verilemez.
+  const userId = comment ? (params.userId ?? null) : null;
+  const contactEmail = comment ? (params.contactEmail ?? null) : null;
   await prisma.toolRating.upsert({
     where: { toolSlug_voterHash: { toolSlug: params.toolSlug, voterHash: params.voterHash } },
-    create: { toolSlug: params.toolSlug, value, voterHash: params.voterHash, comment },
-    update: { value, comment },
+    create: { toolSlug: params.toolSlug, value, voterHash: params.voterHash, comment, userId, contactEmail },
+    // Aynı puan yorumsuz yeniden gönderilirse (ör. yıldıza tekrar basmak) eski yorum ve
+    // geri dönüş bilgisi SİLİNMEZ; yalnız yeni yorum gelirse güncellenir.
+    update: comment ? { value, comment, userId, contactEmail } : { value },
   });
 }
 
 /** Son düşük puanlar ve açıklamaları — hangi aracın nerede tökezlediğini gösterir. */
-export async function recentComplaints(limit = 50): Promise<
-  Array<{ toolSlug: string; value: number; comment: string; createdAt: Date }>
-> {
+export type RatingComment = {
+  id: string;
+  toolSlug: string;
+  value: number;
+  comment: string;
+  createdAt: Date;
+  /** Yanıt gönderilebilir mi (e-posta yazılmış ya da üye hesabı bağlı). */
+  canReply: boolean;
+  /** Yanıtın gideceği adres (yalnız yönetici görür). */
+  replyTo: string | null;
+  repliedAt: Date | null;
+  replyText: string | null;
+};
+
+/** Yanıtın gideceği adres: önce kişinin kendi yazdığı, yoksa bağlı üyenin hesap e-postası. */
+async function replyAddressFor(row: { contactEmail: string | null; userId: string | null }): Promise<string | null> {
+  if (row.contactEmail) return row.contactEmail;
+  if (!row.userId) return null;
+  const user = await prisma.user.findUnique({ where: { id: row.userId }, select: { email: true } });
+  return user?.email ?? null;
+}
+
+export async function recentComplaints(limit = 50): Promise<RatingComment[]> {
   const rows = await prisma.toolRating.findMany({
-    where: { value: { lt: COMMENT_ASKED_BELOW }, comment: { not: null } },
+    where: { comment: { not: null } },
     orderBy: { createdAt: "desc" },
     take: Math.min(Math.max(limit, 1), 200),
-    select: { toolSlug: true, value: true, comment: true, createdAt: true },
+    select: {
+      id: true, toolSlug: true, value: true, comment: true, createdAt: true,
+      contactEmail: true, userId: true, repliedAt: true, replyText: true,
+    },
   });
-  return rows.map((r) => ({ ...r, comment: r.comment ?? "" }));
+  return Promise.all(
+    rows.map(async (r) => {
+      const replyTo = await replyAddressFor(r);
+      return {
+        id: r.id,
+        toolSlug: r.toolSlug,
+        value: r.value,
+        comment: r.comment ?? "",
+        createdAt: r.createdAt,
+        canReply: replyTo !== null,
+        replyTo,
+        repliedAt: r.repliedAt,
+        replyText: r.replyText,
+      };
+    }),
+  );
+}
+
+/** Yanıt gönderilecek kaydı ve adresi döner; adres yoksa null. */
+export async function ratingForReply(id: string): Promise<{ toolSlug: string; comment: string; replyTo: string } | null> {
+  const row = await prisma.toolRating.findUnique({
+    where: { id },
+    select: { toolSlug: true, comment: true, contactEmail: true, userId: true },
+  });
+  if (!row || !row.comment) return null;
+  const replyTo = await replyAddressFor(row);
+  return replyTo ? { toolSlug: row.toolSlug, comment: row.comment, replyTo } : null;
+}
+
+export async function markReplied(id: string, text: string): Promise<void> {
+  await prisma.toolRating.update({ where: { id }, data: { repliedAt: new Date(), replyText: text.slice(0, 4000) } });
 }
 
 /** Tek bir aracın özeti. */
