@@ -21,6 +21,7 @@ import {
 import type { DemoConsentInput, DemoView } from "../../api/demo";
 import type { Language } from "../../i18n/landing";
 import { demoTimeLeft, formatDemoDate } from "../../lib/demoAccess";
+import { setDemoLocked } from "../../lib/demoLock";
 import { localizedPlanDisplayName } from "../../i18n/plans";
 
 const CTA =
@@ -555,21 +556,77 @@ export function DemoPasswordScreen({
   );
 }
 
-/** Demoda kapalı araç açılmak istendiğinde aracın yerine gösterilir. */
+/**
+ * Demoda kapalı araç: aracın NORMAL ekranı (dosya yükleme alanı dahil) soluk ve dokunulmaz görünür,
+ * üstüne kilit kartı biner. Kart kapatılamaz ve boş bir yere tıklamak onu kaldırmaz.
+ * Üç kat engel: (1) ekran "inert" (tıklanmaz, odaklanmaz), (2) üstte tıklamayı yutan perde,
+ * (3) sürükle-bırak, yapıştırma, tuş ve dosya seçimi yakalama aşamasında durdurulur.
+ * Asıl güvenlik sunucudadır; cihazda çalışan araçlarda bu kat ekran tarafıdır.
+ */
+export function DemoLockFrame({ locked, overlay, children }: { locked: boolean; overlay: ReactNode; children: ReactNode }) {
+  useEffect(() => {
+    setDemoLocked(locked);
+    return () => setDemoLocked(false);
+  }, [locked]);
+  if (!locked) return <>{children}</>;
+  const stop = (e: { preventDefault: () => void; stopPropagation: () => void }) => {
+    e.preventDefault();
+    e.stopPropagation();
+  };
+  return (
+    <div data-testid="demo-lock-frame" className="relative min-h-[28rem]">
+      <div
+        inert
+        aria-hidden="true"
+        className="pointer-events-none select-none opacity-40 saturate-50"
+        onDropCapture={stop}
+        onDragOverCapture={stop}
+        onPasteCapture={stop}
+        onKeyDownCapture={stop}
+        onChangeCapture={stop}
+        onInputCapture={stop}
+      >
+        {children}
+      </div>
+      <div
+        data-testid="demo-lock-shield"
+        className="absolute inset-0 z-20 cursor-not-allowed"
+        onClick={stop}
+        onDropCapture={stop}
+        onDragOver={stop}
+        onDrop={stop}
+        onContextMenu={stop}
+      />
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex justify-center px-3 pt-8 sm:pt-14">
+        <div className="pointer-events-auto w-full max-w-xl">{overlay}</div>
+      </div>
+    </div>
+  );
+}
+
+/** Demoda kapalı araç açılmak istendiğinde (ekranı olmayan araçlarda) gösterilen kart. */
 export function DemoToolLocked({
   demo,
   language,
   toolName,
   onUpgrade,
+  overlay = false,
 }: {
   demo: DemoView;
   language: Language;
   toolName: string;
   onUpgrade: () => void;
+  /** Aracın üstüne binen kart: kenar boşluğu olmaz, arkadaki ekran okunur kalsın diye daha opaktır. */
+  overlay?: boolean;
 }) {
   const tr = language === "tr";
   return (
-    <section data-testid="demo-tool-locked" className="mx-auto my-6 w-full max-w-xl rounded-3xl border border-white/10 bg-slate-900/80 p-6 text-center shadow-xl sm:p-8">
+    <section
+      data-testid="demo-tool-locked"
+      role={overlay ? "alertdialog" : undefined}
+      aria-label={overlay ? toolName : undefined}
+      className={`mx-auto w-full max-w-xl rounded-3xl border border-white/10 p-6 text-center shadow-2xl sm:p-8 ${overlay ? "bg-slate-900/95 ring-1 ring-amber-400/20 backdrop-blur" : "my-6 bg-slate-900/80"}`}
+    >
       <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/35 bg-amber-500/12 text-amber-300">
         <Lock className="h-7 w-7" aria-hidden />
       </div>

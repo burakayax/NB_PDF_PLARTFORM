@@ -1,3 +1,4 @@
+import { isDemoLocked } from "../../lib/demoLock";
 import { EDITOR_SERVER_MAX_MB, useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useId, Fragment, useEffect, useRef, useState, useCallback, useMemo, type ReactNode } from "react";
 import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
@@ -1448,6 +1449,7 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
     // Başka yerden kopyalama yapılınca eski uygulama-içi kopya geçersiz olur.
     const onCopy = () => { clipRef.current = null; };
     const onPaste = (e: ClipboardEvent) => {
+      if (isDemoLocked()) return; // demoda kapalı araç: yapıştırma da kapalı
       if (isEditing()) return; // metin kutusunda normal yapıştırma
       const img = [...(e.clipboardData?.files ?? [])].find((f) => f.type.startsWith("image/"));
       if (img) { e.preventDefault(); addImageFile(img); return; } // ekran görüntüsü / kopyalanan resim

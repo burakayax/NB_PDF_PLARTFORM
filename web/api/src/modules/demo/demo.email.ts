@@ -137,6 +137,8 @@ function box(title: string, text: string, bg: string, border: string, ink: strin
 export function renderDemoEmail(i: DemoEmailInput): { subject: string; html: string; text: string } {
   const url = siteUrl();
   const period = periodFor(i);
+  // E-posta adresi giriş kutusunu doldurur; şifre ASLA bağlantıya konmaz.
+  const loginUrl = `${url}/login?email=${encodeURIComponent(i.email)}`;
   const steps = stepsFor(i);
   const contact = demoContactAddress();
   const greeting = `Merhaba ${i.fullName.trim() || ""}`.trim() + ",";
@@ -158,7 +160,7 @@ export function renderDemoEmail(i: DemoEmailInput): { subject: string; html: str
       { label: "E-posta", valueHtml: esc(i.email) },
       {
         label: "Şifre",
-        valueHtml: `<span style="display:inline-block;font-family:${MONO};font-size:18px;font-weight:700;background:#ffffff;border:1px dashed ${C.brand};border-radius:6px;padding:3px 10px;color:${C.brandDark};">${esc(i.password)}</span>`,
+        valueHtml: `<span style="display:inline-block;font-family:${MONO};font-size:14px;font-weight:600;letter-spacing:0.3px;background:#ffffff;border:1px dashed ${C.brand};border-radius:5px;padding:2px 7px;user-select:all;-webkit-user-select:all;color:${C.brandDark};">${esc(i.password)}</span>`,
       },
     ],
     C.brandSoft,
@@ -202,7 +204,7 @@ ${credentials}
 ${h2("Nasıl başlarsınız?")}
 <table ${TABLE} width="100%" style="width:100%;">${stepRows}</table>
 <table ${TABLE} align="center" style="margin:22px auto 8px;"><tr><td align="center" bgcolor="${C.cta}" style="background-color:${C.cta};border-radius:10px;">
-<a href="${url}/login" target="_blank" style="display:inline-block;padding:14px 30px;font-family:${FONT};font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:10px;">Demo Hesabıma Giriş Yap</a>
+<a href="${loginUrl}" target="_blank" style="display:inline-block;padding:14px 30px;font-family:${FONT};font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:10px;">Demo Hesabıma Giriş Yap</a>
 </td></tr></table>
 ${p("veya tarayıcınıza pdfplatform.app yazın", `text-align:center;font-size:13px;color:${C.muted};`)}
 ${h2("Demo bilgileriniz")}
@@ -238,7 +240,7 @@ export function renderDemoInviteText(i: DemoEmailInput): string {
     "Nasıl başlarsınız?",
     ...stepsFor(i).map((parts, n) => `${n + 1}. ${parts.map((x) => x.text).join("")}`),
     "",
-    `Giriş sayfası: ${siteUrl()}/login`,
+    `Giriş sayfası: ${siteUrl()}/login?email=${encodeURIComponent(i.email)}`,
     "",
     "Demo bilgileriniz",
     ...period.rows.map((r) => `${r.label}: ${r.value}`),
