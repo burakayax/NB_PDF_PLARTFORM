@@ -98,6 +98,16 @@ export function DemoDetailPanel({
     };
   }, [accessToken, id, accept]);
 
+  // Açıkken durum bilgisi kendiliğinden yenilenir (ör. "ilk giriş bekleniyor" → kullanıcı girince güncellenir).
+  // Yalnız gösterilen bilgi güncellenir; yöneticinin yazdığı taslağa dokunulmaz.
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      demoAdminApi.detail(accessToken, id).then(setDetail).catch(() => undefined);
+    }, 20_000);
+    return () => window.clearInterval(timer);
+  }, [accessToken, id]);
+
   async function run(work: () => Promise<void>) {
     setBusy(true);
     setError("");

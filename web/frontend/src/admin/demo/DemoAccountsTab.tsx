@@ -1,6 +1,6 @@
 /** Yönetim paneli → Demo hesapları: süzülebilir liste. */
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Plus, RefreshCw } from "lucide-react";
+import { Plus, RefreshCw, Trash2 } from "lucide-react";
 import { demoAdminApi, type DemoDetail, type DemoMeta, type DemoRow } from "../../api/demoAdmin";
 import type { DemoPlanName } from "../../api/demo";
 import { adminInputClass } from "../mosaic/adminPrimitives";
@@ -9,18 +9,23 @@ import { DemoCreatePanel } from "./DemoCreatePanel";
 import { DemoDetailPanel } from "./DemoDetailPanel";
 import {
   adminDate,
+  canRemoveFromList,
   emptyForm,
   filterDemos,
   matchesStatus,
   PLAN_LABELS,
+  rowTone,
   STATUS_BADGE,
   STATUS_FILTERS,
+  TONE_STYLE,
   type DemoForm,
   type ListQuery,
 } from "./demoAdminModel";
 import { optionClass, selectClass } from "./DemoSettingsSections";
 
-const INITIAL_QUERY: ListQuery = { status: "all", search: "", plan: "", onlyMailFailed: false, marketing: "", sort: "newest" };
+const INITIAL_QUERY: ListQuery = { status: "all", search: "", plan: "", marketing: "", sort: "newest" };
+/** Sayfada durulduğu sürece liste bu aralıkla kendiliğinden yenilenir (yenile düğmesine basmak gerekmez). */
+const REFRESH_MS = 20_000;
 
 function cloneForm(meta: DemoMeta, source: DemoDetail): DemoForm {
   const base = emptyForm(meta);
@@ -52,32 +57,90 @@ export function DemoAccountsTab({ accessToken }: { accessToken: string }) {
   const [error, setError] = useState("");
   const [creating, setCreating] = useState<DemoForm | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
+  const [removing, setRemoving] = useState<string | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [keepEdit, setKeepEdit] = useState<string | null>(null);
+  const [keepNote, setKeepNote] = useState("");
+  const [refreshedAt, setRefreshedAt] = useState<number | null>(null);
 
-  const load = useCallback(async () => {
-    try {
-      const [list, info] = await Promise.all([demoAdminApi.list(accessToken), demoAdminApi.meta(accessToken)]);
-      setRows(list);
-      setMeta(info);
-      setError("");
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Demo hesapları alınamadı.");
-    }
-  }, [accessToken]);
+  /** `quiet`: arka plan yenilemesi; hata olursa eldeki liste kalır, ekranda hata yanıp sönmez. */
+  const load = useCallback(
+    async (quiet = false) => {
+      try {
+        const [list, info] = await Promise.all([demoAdminApi.list(accessToken), demoAdminApi.meta(accessToken)]);
+        setRows(list);
+        setMeta(info);
+        setRefreshedAt(Date.now());
+        setError("");
+      } catch (e) {
+        if (!quiet) setError(e instanceof Error ? e.message : "Demo hesapları alınamadı.");
+      }
+    },
+    [accessToken],
+  );
 
   useEffect(() => {
     const first = window.setTimeout(() => void load(), 0);
     return () => window.clearTimeout(first);
   }, [load]);
 
+  // Sayfada durulurken kendiliğinden yenile; sekme arka plandayken bekler, öne gelince hemen yeniler.
+  useEffect(() => {
+    const tick = () => {
+      if (document.visibilityState === "visible") void load(true);
+    };
+    const timer = window.setInterval(tick, REFRESH_MS);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, [load]);
+
+  async function removeRecord(id: string) {
+    setBusyId(id);
+    try {
+      await demoAdminApi.hideRecord(accessToken, id);
+      setRemoving(null);
+      await load(true);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Kayıt listeden kaldırılamadı.");
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function saveKeep() {
+    setKeepNote("");
+    const n = Number(keepEdit ?? meta?.finishedKeep);
+    if (!Number.isInteger(n) || n < 5 || n > 1000) {
+      setKeepNote("5 ile 1000 arasında bir sayı yazın.");
+      return;
+    }
+    try {
+      const saved = await demoAdminApi.setFinishedKeep(accessToken, n);
+      setKeepEdit(null);
+      setKeepNote(`Kaydedildi (${saved.finishedKeep}).`);
+      await load(true);
+    } catch (e) {
+      setKeepNote(e instanceof Error ? e.message : "Kaydedilemedi.");
+    }
+  }
+
   const visible = useMemo(() => filterDemos(rows ?? [], query), [rows, query]);
   const patch = (next: Partial<ListQuery>) => setQuery((q) => ({ ...q, ...next }));
-  const filtered = query.status !== "all" || query.search || query.plan || query.onlyMailFailed || query.marketing;
+  const filtered = query.status !== "all" || query.search || query.plan || query.marketing;
   const iysWaiting = (rows ?? []).filter((r) => r.marketing.iys === "pending").length;
 
   return (
     <div className="max-w-6xl space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-slate-400">Müşterilerinize süreli, sınırlarını sizin belirlediğiniz hesaplar açın.</p>
+        <div>
+          <p className="text-sm text-slate-400">Müşterilerinize süreli, sınırlarını sizin belirlediğiniz hesaplar açın.</p>
+          <p className="mt-0.5 text-xs text-slate-500" data-testid="demo-refreshed">
+            Liste kendiliğinden yenilenir{refreshedAt ? ` · son güncelleme ${new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date(refreshedAt))}` : ""}.
+          </p>
+        </div>
         <div className="flex gap-2">
           <button type="button" onClick={() => void load()} aria-label="Listeyi yenile" className="rounded-xl border border-slate-600/60 p-2.5 text-slate-300 hover:bg-slate-800">
             <RefreshCw className="h-4 w-4" />
@@ -117,10 +180,6 @@ export function DemoAccountsTab({ accessToken }: { accessToken: string }) {
           <option value="granted" className={optionClass}>Ticari ileti izni verenler</option>
           <option value="iys" className={optionClass}>İYS'ye yüklenecekler</option>
         </select>
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-300">
-          <input type="checkbox" className="h-4 w-4 accent-cyan-500" checked={query.onlyMailFailed} onChange={(e) => patch({ onlyMailFailed: e.target.checked })} />
-          E-postası gönderilemeyenler
-        </label>
         {filtered ? <button type="button" className="text-sm font-semibold text-cyan-300 hover:text-cyan-200" onClick={() => setQuery(INITIAL_QUERY)}>Süzgeci temizle</button> : null}
       </div>
 
@@ -141,26 +200,35 @@ export function DemoAccountsTab({ accessToken }: { accessToken: string }) {
           onCta={rows.length === 0 && meta ? () => setCreating(emptyForm(meta)) : undefined}
         />
       ) : (
+        <>
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400" data-testid="demo-legend">
+          <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-rose-400" aria-hidden /> Süresi bitti</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-orange-400" aria-hidden /> 24 saatten az kaldı</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-amber-300" aria-hidden /> 48 saatten az kaldı</span>
+        </p>
         <ul className="space-y-2" data-testid="demo-list">
           {visible.map((row) => {
             const badge = STATUS_BADGE[row.status];
+            const tone = rowTone(row);
+            const toneStyle = tone ? TONE_STYLE[tone] : null;
+            const removable = canRemoveFromList(row);
             return (
-              <li key={row.id}>
-                <button type="button" onClick={() => setOpenId(row.id)} className="grid w-full gap-x-4 gap-y-2 rounded-2xl border border-slate-800 bg-slate-900/50 px-4 py-3 text-left transition hover:border-slate-600 hover:bg-slate-900 md:grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)_minmax(0,1.6fr)_minmax(0,1.2fr)] md:items-center">
+              <li key={row.id} className="relative">
+                <button type="button" onClick={() => setOpenId(row.id)} className={`grid w-full gap-x-4 gap-y-2 rounded-2xl border px-4 py-3 text-left transition md:grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)_minmax(0,1.6fr)_minmax(0,1.2fr)] md:items-center ${removable ? "pr-14 md:pr-16" : ""} ${toneStyle ? toneStyle.card : "border-slate-800 bg-slate-900/50 hover:border-slate-600 hover:bg-slate-900"}`} data-tone={tone ?? "none"}>
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold text-white">{row.name || row.email}</span>
                     <span className="block truncate text-xs text-slate-400">{row.email}{row.company ? ` · ${row.company}` : ""}</span>
                   </span>
                   <span className="flex flex-wrap items-center gap-1.5">
                     <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${badge.className}`}>{badge.label}</span>
-                    {row.endingSoon ? <span className="rounded-full border border-amber-400/40 bg-amber-500/12 px-2.5 py-0.5 text-[11px] font-bold text-amber-200">Yakında bitiyor</span> : null}
+                    {tone === "urgent" || tone === "soon" ? <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${TONE_STYLE[tone].badge}`}>{TONE_STYLE[tone].label}</span> : null}
                     {row.releasedAt && row.status !== "CONVERTED" ? <span className="rounded-full border border-slate-500/45 bg-slate-500/12 px-2.5 py-0.5 text-[11px] font-bold text-slate-200">Ücretsiz hesapta</span> : null}
                     {row.marketing.permission === "granted" ? <span className="rounded-full border border-emerald-400/35 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">İleti izni var</span> : null}
                     {row.marketing.iys === "pending" ? <span className="rounded-full border border-amber-400/40 bg-amber-500/12 px-2.5 py-0.5 text-[11px] font-bold text-amber-200">İYS bekliyor</span> : null}
                     {row.emailStatus === "FAILED" ? <span className="rounded-full border border-red-500/40 bg-red-500/10 px-2.5 py-0.5 text-[11px] font-bold text-red-200">E-posta gitmedi</span> : null}
                   </span>
                   <span className="text-xs text-slate-300">
-                    <span className="block">{PLAN_LABELS[row.plan]} · {periodText(row)}</span>
+                    <span className={`block ${toneStyle ? toneStyle.text : ""}`}>{PLAN_LABELS[row.plan]} · {periodText(row)}</span>
                     <span className="block text-slate-400">Son giriş: {row.lastLoginAt ? adminDate(row.lastLoginAt) : "hiç"}</span>
                   </span>
                   <span className="text-xs text-slate-300 md:text-right">
@@ -168,11 +236,41 @@ export function DemoAccountsTab({ accessToken }: { accessToken: string }) {
                     <span className="block text-slate-400">Yapay zekâ {row.usage.ai} / {row.usage.aiTotal}</span>
                   </span>
                 </button>
+                {removable ? (
+                  removing === row.id ? (
+                    <span className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1.5 rounded-xl border border-slate-600 bg-slate-950/95 px-2 py-1.5 text-xs text-slate-200 shadow-lg">
+                      Listeden kaldırılsın mı?
+                      <button type="button" disabled={busyId === row.id} onClick={() => void removeRecord(row.id)} className="rounded-lg bg-rose-600 px-2.5 py-1 font-bold text-white hover:bg-rose-500 disabled:opacity-60">Kaldır</button>
+                      <button type="button" onClick={() => setRemoving(null)} className="rounded-lg border border-slate-600 px-2.5 py-1 font-semibold hover:bg-slate-800">Vazgeç</button>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-label={`${row.email} kaydını listeden kaldır`}
+                      title="Listeden kaldır (hesap ve demo geçmişi silinmez)"
+                      onClick={() => setRemoving(row.id)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg border border-slate-600/70 p-2 text-slate-300 hover:border-rose-400/60 hover:bg-rose-500/15 hover:text-rose-200"
+                    >
+                      <Trash2 className="h-4 w-4" aria-hidden />
+                    </button>
+                  )
+                ) : null}
               </li>
             );
           })}
         </ul>
+        </>
       )}
+
+      {meta ? (
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2 text-xs text-slate-400" data-testid="demo-keep">
+          <label htmlFor="demo-keep-input">Biten kayıtlardan en yeni</label>
+          <input id="demo-keep-input" type="number" min={5} max={1000} inputMode="numeric" className={`${adminInputClass} !w-20 !py-1`} value={keepEdit ?? String(meta.finishedKeep)} onChange={(e) => setKeepEdit(e.target.value)} />
+          <span>tanesi listede tutulur; yenisi bitince en eskisi listeden kalkar. Hesaplar ve demo geçmişi silinmez.</span>
+          <button type="button" className="rounded-lg border border-slate-600 px-2.5 py-1 font-semibold text-slate-200 hover:bg-slate-800" onClick={() => void saveKeep()}>Kaydet</button>
+          {keepNote ? <span role="status" className={keepNote.startsWith("Kaydedildi") ? "text-emerald-300" : "text-amber-300"}>{keepNote}</span> : null}
+        </div>
+      ) : null}
 
       {creating && meta ? <DemoCreatePanel accessToken={accessToken} meta={meta} initialForm={creating} onClose={() => setCreating(null)} onCreated={() => void load()} /> : null}
       {openId && meta ? (

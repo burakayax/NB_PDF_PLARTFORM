@@ -25,6 +25,7 @@ import { renderDemoEmail, renderDemoInviteText, type DemoEmailInput } from "./de
 import { isClosedForEveryone } from "./demo.guard.js";
 import { convertDemoOnPurchase } from "./demo.lifecycle.js";
 import { releaseFinishedDemo, syncDemoPlan } from "./demo.release.js";
+import { canHideRecord, getFinishedKeep, trimFinishedDemoRecords } from "./demo.retention.js";
 import { demoStatus, isDemoFinished, type DemoStatus } from "./demo.state.js";
 
 const HOUR_MS = 3_600_000;
@@ -346,7 +347,15 @@ function summarize(a: DemoAccount, counters: Record<string, number>, marketing: 
 }
 
 export async function listDemos(now: Date = new Date()) {
-  const rows = await prisma.demoAccount.findMany({ orderBy: { createdAt: "desc" }, include: { counters: true } });
+  // Yeni biten kayıt en eskisinin yerini alsın: liste açılırken de uygulanır (hata listeyi bozmaz).
+  await trimFinishedDemoRecords(now).catch((e: unknown) =>
+    logger.error("demo", `biten demo kayıtları düzenlenemedi: ${e instanceof Error ? e.message : String(e)}`),
+  );
+  const rows = await prisma.demoAccount.findMany({
+    where: { listHiddenAt: null },
+    orderBy: { createdAt: "desc" },
+    include: { counters: true },
+  });
   const marketing = await marketingByEmail(rows.map((r) => r.emailSnapshot));
   return rows.map(({ counters, ...a }) =>
     summarize(a, Object.fromEntries(counters.map((c) => [c.key, c.count])), marketing.get(a.emailSnapshot) ?? NO_MARKETING, now),
@@ -376,6 +385,7 @@ export async function demoMeta() {
     aiConfigured: isAiConfigured(),
     defaults,
     paymentsEnabledSitewide: await arePaymentsEnabled(),
+    finishedKeep: await getFinishedKeep(),
   };
 }
 
@@ -568,5 +578,20 @@ export async function deleteDemo(id: string, actor: AdminActor) {
   const a = await mustBeEditable(id);
   await deleteUserForAdmin(a.userId, actor, false);
   await prisma.demoAccount.update({ where: { id }, data: { purgedAt: new Date(), nameSnapshot: null, company: null, note: null } });
+  await trimFinishedDemoRecords().catch(() => undefined);
+  return { ok: true };
+}
+
+/**
+ * Biten ya da silinen kaydı yönetici listesinden kaldırır. Satır silinmez: hesap ve demo geçmişi
+ * (veri dışa aktarma, itiraz) yerinde kalır. Süren, bekleyen ve müşteri olan kayıt kaldırılamaz.
+ */
+export async function hideDemoRecord(id: string, actor: AdminActor, now: Date = new Date()) {
+  const a = await mustFind(id);
+  if (!canHideRecord(a, now)) {
+    throw new HttpError(409, "Yalnız süresi biten ya da silinen kayıt listeden kaldırılabilir.");
+  }
+  await prisma.demoAccount.updateMany({ where: { id, listHiddenAt: null }, data: { listHiddenAt: now } });
+  await logAdminAudit(actor, "user.update", a.userId ?? a.id, `Demo kaydı listeden kaldırıldı: ${a.emailSnapshot}`, { demoId: a.id });
   return { ok: true };
 }

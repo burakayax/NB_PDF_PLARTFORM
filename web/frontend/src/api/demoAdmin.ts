@@ -46,6 +46,8 @@ export type DemoMeta = {
   aiConfigured: boolean;
   defaults: Record<DemoPlanName, DemoConfig>;
   paymentsEnabledSitewide: boolean;
+  /** Listede tutulacak en çok biten kayıt sayısı; yenisi bitince en eskisi listeden kalkar. */
+  finishedKeep: number;
 };
 
 export type DemoRow = {
@@ -169,6 +171,10 @@ export const demoAdminApi = {
     read<DemoCredentials>(await adminRequest(token, `/demo/${id}/password`, json("POST", input))),
   convert: async (token: string, id: string, plan: DemoPlanName) =>
     read<DemoDetail>(await adminRequest(token, `/demo/${id}/convert`, json("POST", { plan }))),
+  /** Biten ya da silinen kaydı yönetici listesinden kaldırır (satır ve demo geçmişi silinmez). */
+  hideRecord: async (token: string, id: string) => read<{ ok: true }>(await adminRequest(token, `/demo/${id}/hide-record`, json("POST"))),
+  setFinishedKeep: async (token: string, finishedKeep: number) =>
+    read<{ finishedKeep: number }>(await adminRequest(token, "/demo/settings", json("PUT", { finishedKeep }))),
   remove: async (token: string, id: string) => read<{ ok: true }>(await adminRequest(token, `/demo/${id}`, json("DELETE"))),
   /** Önizleme bir kayıt işlemi değildir: panel "Kaydedildi" bildirimi göstermesin diye doğrudan istenir. */
   previewEmail: async (token: string, input: DemoDraftInput) =>

@@ -859,3 +859,67 @@ describe("bitiş hatırlatması", () => {
     for (const d of [off, paused, ended]) expect(mailsTo(d.email)).toHaveLength(0);
   });
 });
+
+const retention = await import("../modules/demo/demo.retention.js");
+
+describe("yönetici listesi: kaydı kaldırma ve biten kayıt sınırı", () => {
+  const visibleIds = async () => (await demo.listDemos()).map((r) => r.id);
+
+  it("süren kayıt kaldırılamaz; biten kayıt kaldırılınca listeden çıkar ama satırı ve geçmişi kalır", async () => {
+    const running = await makeDemo();
+    await expect(demo.hideDemoRecord(running.id, actor)).rejects.toMatchObject({ statusCode: 409 });
+    expect(await visibleIds()).toContain(running.id);
+
+    const done = await makeDemo();
+    await demo.applyDemoAction(done.id, { action: "end" }, actor);
+    expect(await visibleIds()).toContain(done.id);
+    await demo.hideDemoRecord(done.id, actor);
+    expect(await visibleIds()).not.toContain(done.id);
+    const row = await accountOf(done.id);
+    expect(row.listHiddenAt).not.toBeNull();
+    expect(row.emailSnapshot).toBe(done.account.emailSnapshot); // satır silinmedi
+  });
+
+  it("silinen kayıt da kaldırılabilir", async () => {
+    const d = await makeDemo();
+    await demo.deleteDemo(d.id, actor);
+    await demo.hideDemoRecord(d.id, actor);
+    expect(await visibleIds()).not.toContain(d.id);
+  });
+
+  it("bitmiş kayıtların en yeni N tanesi kalır, yeni biten en eskinin yerini alır; süren kayıt hiç gizlenmez", async () => {
+    const running = await makeDemo();
+    const a = await makeDemo();
+    const b = await makeDemo();
+    const c = await makeDemo();
+    const hour = 3_600_000;
+    const base = Date.now();
+    for (const [d, n] of [[a, 1], [b, 2], [c, 3]] as const) {
+      await prisma.demoAccount.update({ where: { id: d.id }, data: { endedAt: new Date(base + n * hour) } });
+    }
+    await retention.trimFinishedDemoRecords(new Date(), 2);
+    const ids = await visibleIds();
+    expect(ids).toContain(running.id);
+    expect(ids).toContain(c.id);
+    expect(ids).toContain(b.id);
+    expect(ids).not.toContain(a.id); // en eski bitmiş kayıt listeden kalktı
+
+    // Yeni bir kayıt daha bitince en eskisi (b) onun yerini alır.
+    const d4 = await makeDemo();
+    await prisma.demoAccount.update({ where: { id: d4.id }, data: { endedAt: new Date(base + 4 * hour) } });
+    await retention.trimFinishedDemoRecords(new Date(), 2);
+    const after = await visibleIds();
+    expect(after).toContain(d4.id);
+    expect(after).toContain(c.id);
+    expect(after).not.toContain(b.id);
+    expect(after).toContain(running.id);
+  });
+
+  it("sınır ayarı güvenli aralığa çekilir ve kaydedilir", async () => {
+    expect(await retention.getFinishedKeep()).toBe(50);
+    expect(await retention.setFinishedKeep(2)).toBe(5);
+    expect(await retention.setFinishedKeep(999999)).toBe(1000);
+    expect(await retention.setFinishedKeep(80)).toBe(80);
+    expect(await retention.getFinishedKeep()).toBe(80);
+  });
+});

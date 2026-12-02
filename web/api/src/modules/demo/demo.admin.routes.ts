@@ -5,6 +5,7 @@ import { asyncHandler } from "../../lib/async-handler.js";
 import { HttpError } from "../../lib/http-error.js";
 import { requireAdmin } from "../../middleware/admin.middleware.js";
 import { DEMO_PLANS } from "./demo.config.js";
+import { setFinishedKeep, trimFinishedDemoRecords } from "./demo.retention.js";
 import {
   applyDemoAction,
   convertDemoByAdmin,
@@ -18,6 +19,7 @@ import {
   previewDemoEmail,
   previewDemoSchema,
   resetDemoPassword,
+  hideDemoRecord,
   resetPasswordSchema,
   updateDemo,
   updateDemoSchema,
@@ -50,6 +52,15 @@ demoAdminRouter.get(
   "/meta",
   asyncHandler(async (_request, response) => {
     response.json(await demoMeta());
+  }),
+);
+demoAdminRouter.put(
+  "/settings",
+  asyncHandler(async (request, response) => {
+    const { finishedKeep } = parse(z.object({ finishedKeep: z.number().int().min(1).max(100000) }), request.body);
+    const keep = await setFinishedKeep(finishedKeep);
+    await trimFinishedDemoRecords();
+    response.json({ finishedKeep: keep });
   }),
 );
 demoAdminRouter.post(
@@ -93,6 +104,12 @@ demoAdminRouter.post(
   asyncHandler(async (request, response) => {
     const { plan } = parse(z.object({ plan: z.enum(DEMO_PLANS) }), request.body);
     response.json(await convertDemoByAdmin(idOf(request), plan, actorOf(request)));
+  }),
+);
+demoAdminRouter.post(
+  "/:id/hide-record",
+  asyncHandler(async (request, response) => {
+    response.json(await hideDemoRecord(idOf(request), actorOf(request)));
   }),
 );
 demoAdminRouter.delete(
