@@ -333,6 +333,8 @@ def create_conversion_job(
             # Çıktı sonuç deposuna kopyalandığı için geçici klasör her durumda
             # temizlenebilir; disk dolmasın.
             cleanup_path(Path(str(workdir)))
+            from app.core.mem_release import release_memory
+            release_memory()
 
     threading.Thread(target=worker, daemon=True).start()
     return job_id

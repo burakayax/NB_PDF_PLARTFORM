@@ -52,6 +52,8 @@ RUN mkdir -p /usr/share/tessdata-best \
     && curl -fsSL -o /usr/share/tessdata-best/eng.traineddata \
       https://github.com/tesseract-ocr/tessdata_best/raw/main/eng.traineddata
 ENV TESSDATA_PREFIX=/usr/share/tessdata-best
+# glibc: iş parçacığı başına bellek bölgesi sayısını sınırla (büyük işten sonra RSS yüksek kalmasın).
+ENV MALLOC_ARENA_MAX=2
 
 # Güvenlik (eMudhra ara sertifika ihlali, 2026-10): sistem sertifika deposunu
 # imaj derlenirken güncelle. Bu satır değişince Docker önbelleği geçersiz olur.
