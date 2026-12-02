@@ -2755,6 +2755,7 @@ function App() {
         "oauth_error",
         "email_verified",
         "token",
+        "email",
       ] as const) {
         const v = sp.get(key);
         if (v !== null) {
