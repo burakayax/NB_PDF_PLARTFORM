@@ -33,6 +33,13 @@ export const BEST_RATING = 5;
  */
 export const MIN_RATINGS_TO_PUBLISH = 10;
 
+/**
+ * Puanlar HERKESE AÇIK mı? Patron kararı (2026-12-02): HAYIR. Site olgunlaşana kadar ortalama
+ * ne ziyaretçiye ne Google'a gösterilir; puanlar toplanır, yalnız yönetim panelinde görünür.
+ * Geri açmak için ortamda PUBLIC_TOOL_RATINGS=1 verilir (ön yüzde de ratingsPublic.mjs).
+ */
+export const PUBLIC_RATINGS_ENABLED = process.env.PUBLIC_TOOL_RATINGS === "1";
+
 /** Düşük puanda istenen açıklamanın üst sınırı. */
 const MAX_COMMENT = 300;
 
@@ -198,8 +205,9 @@ export async function markReplied(id: string, text: string): Promise<void> {
   await prisma.toolRating.update({ where: { id }, data: { repliedAt: new Date(), replyText: text.slice(0, 4000) } });
 }
 
-/** Tek bir aracın özeti. */
+/** Tek bir aracın özeti. Puanlar herkese açık değilse boş özet döner (sayı sızmaz). */
 export async function summaryFor(toolSlug: string): Promise<RatingSummary> {
+  if (!PUBLIC_RATINGS_ENABLED) return { toolSlug, ratingValue: 0, ratingCount: 0, publishable: false };
   const agg = await prisma.toolRating.aggregate({
     where: { toolSlug },
     _avg: { value: true },
@@ -219,6 +227,7 @@ export async function summaryFor(toolSlug: string): Promise<RatingSummary> {
  * Yalnızca eşiği geçenler döner; geçmeyeni yayınlamak yanlış olur.
  */
 export async function publishableSummaries(): Promise<RatingSummary[]> {
+  if (!PUBLIC_RATINGS_ENABLED) return [];
   const rows = await prisma.toolRating.groupBy({
     by: ["toolSlug"],
     _avg: { value: true },

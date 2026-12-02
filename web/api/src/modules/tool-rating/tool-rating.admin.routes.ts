@@ -19,6 +19,7 @@ import {
   BEST_RATING,
   COMMENT_ASKED_BELOW,
   MIN_RATINGS_TO_PUBLISH,
+  PUBLIC_RATINGS_ENABLED,
   adminBreakdown,
   clearComment,
   commentCount,
@@ -51,6 +52,8 @@ toolRatingAdminRouter.get(
     response.json({
       /** Eşik ve ölçek — panel bunları sabit yazmasın, kaynağı burası. */
       minRatingsToPublish: MIN_RATINGS_TO_PUBLISH,
+      /** Puanlar ziyaretçiye/Google'a açık mı (şu an hayır). */
+      publicRatings: PUBLIC_RATINGS_ENABLED,
       commentAskedBelow: COMMENT_ASKED_BELOW,
       bestRating: BEST_RATING,
       totals: {

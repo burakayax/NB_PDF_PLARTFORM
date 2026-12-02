@@ -51,6 +51,7 @@ type Complaint = {
 };
 
 type Payload = {
+  publicRatings?: boolean;
   minRatingsToPublish: number;
   commentAskedBelow: number;
   bestRating: number;
@@ -416,10 +417,13 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
           <h2 className="text-xl font-black tracking-tight text-white">Araç puanları</h2>
           <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-slate-300">
             Kullanıcılar işlem biter bitmez puan veriyor. 4 yıldızın altında «ne olmadı?» sorusu
-            açılıyor; yazdıkları aşağıda. Bir araç{" "}
-            <b className="text-slate-300">{data?.minRatingsToPublish ?? 10} puana</b> ulaşana kadar
-            arama sonuçlarında yıldız gösterilmez.
+            açılıyor; yazdıkları aşağıda.
           </p>
+          {data?.publicRatings ? null : (
+            <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-amber-300">
+              Puanlar herkese kapalı: ortalama ve oy sayısı ne ziyaretçiye ne Google'a gösterilir. Yalnız burada görünür.
+            </p>
+          )}
         </div>
         <button
           type="button"
@@ -431,13 +435,12 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
       </div>
 
       {/* Özet */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { label: "Toplam puan", value: data?.totals.ratings ?? 0 },
           { label: "Saklanan yorum", value: `${data?.totals.comments ?? 0} / ${data?.totals.maxComments ?? 200}` },
           { label: "Puanlanan araç", value: data?.totals.toolsRated ?? 0 },
           { label: "Genel ortalama", value: data?.totals.average ?? 0, stars: true },
-          { label: "Yıldız yayınlanan", value: data?.totals.publishable ?? 0 },
         ].map((k) => (
           <div key={k.label} className={`${CARD} p-4`}>
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{k.label}</p>
@@ -476,7 +479,7 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="truncate text-[13px] font-semibold text-slate-100">{toolName(t.toolSlug)}</span>
                         <span className="truncate font-mono text-[11px] text-slate-400">{t.toolSlug}</span>
-                        {t.publishable ? (
+                        {!data?.publicRatings ? null : t.publishable ? (
                           <span className="rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
                             yıldız yayında
                           </span>

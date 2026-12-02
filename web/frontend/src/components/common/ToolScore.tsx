@@ -3,6 +3,7 @@ import { Star } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { buildSaasApiUrl } from "../../api/saasHttp";
 import { myRatingFor, rememberVote } from "../../lib/toolRatingMemory";
+import { PUBLIC_RATINGS_ENABLED } from "../../seo/ratingsPublic.mjs";
 import { COMMENT_ASKED_BELOW } from "./ToolRating";
 import { FeedbackContactFields, ratingRequestHeaders, useFeedbackContact } from "./FeedbackContact";
 
@@ -218,7 +219,7 @@ export function ToolScore({
   const hasVotes = summary.ratingCount > 0;
   // Yıldızlar: kendi oyu varsa onu gösterir (kullanıcı kendi kararını görmeli),
   // yoksa ortalamayı.
-  const shown = hover || mine || (hasVotes ? Math.round(summary.ratingValue) : 0);
+  const shown = hover || mine || (PUBLIC_RATINGS_ENABLED && hasVotes ? Math.round(summary.ratingValue) : 0);
   const average = summary.ratingValue.toLocaleString(language === "tr" ? "tr-TR" : "en-US", {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
@@ -249,7 +250,7 @@ export function ToolScore({
         ))}
       </div>
 
-      {hasVotes ? (
+      {!PUBLIC_RATINGS_ENABLED ? null : hasVotes ? (
         <span className="text-[13px] text-slate-300">
           <span className="font-semibold text-slate-200">{average}</span>{" "}
           <span className="text-slate-400">·</span>{" "}

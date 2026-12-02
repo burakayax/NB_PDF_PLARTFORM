@@ -98,4 +98,12 @@ describe("araç puanı geri dönüşü", () => {
     expect(after?.comment).toBeNull();
     expect(after?.value).toBe(2);
   });
+  it("puanlar herkese kapalı: açık uçlar ortalama/sayı vermez, yönetici görür", async () => {
+    expect(svc.PUBLIC_RATINGS_ENABLED).toBe(false);
+    const open = await svc.summaryFor("limit-tool");
+    expect(open).toMatchObject({ ratingValue: 0, ratingCount: 0, publishable: false });
+    expect(await svc.publishableSummaries()).toEqual([]);
+    const admin = await svc.adminBreakdown();
+    expect(admin.find((t) => t.toolSlug === "limit-tool")?.ratingCount).toBeGreaterThan(0);
+  });
 });
