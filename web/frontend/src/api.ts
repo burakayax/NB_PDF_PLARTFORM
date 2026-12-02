@@ -1195,6 +1195,20 @@ export async function fetchCapabilities() {
   return response.json();
 }
 
+let pageLimitsCache: Record<string, number> | null = null;
+
+/** Araç başına sayfa sınırları (cihazda kontrol edilen büyük dosyalarda uyarı için). */
+export async function fetchPageLimits(): Promise<Record<string, number> | null> {
+  if (pageLimitsCache) return pageLimitsCache;
+  try {
+    const caps = (await fetchCapabilities()) as { page_limits?: Record<string, number> };
+    pageLimitsCache = caps.page_limits ?? null;
+  } catch {
+    pageLimitsCache = null;
+  }
+  return pageLimitsCache;
+}
+
 export async function inspectPdf(
   file: File,
   password?: string,

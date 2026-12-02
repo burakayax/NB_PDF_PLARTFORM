@@ -7,7 +7,8 @@
  * kullanıcıya gösterilecek uyarıları verilen `showToast` ile bildirir. Böylece
  * hem tek başına test edilebilir hem de o dosya kısalır.
  */
-import { inspectPdf } from "../api";
+import { fetchPageLimits, inspectPdf } from "../api";
+import { inspectPdfLocally } from "./localPdfInspect";
 import { PDF_INSPECT_TIMEOUT_MS, withPdfInspectTimeout } from "./appNavigation";
 import { friendlyOperationFailedMessage } from "./userFacingErrors";
 import { ws } from "../i18n/workspace";
@@ -41,12 +42,31 @@ function rejectionReason(err: unknown): string | null {
   return err instanceof Error ? err.message.trim() || null : null;
 }
 
+/** Bu boyutun üstünde dosya sunucuya yalnızca kontrol için yüklenmez, cihazda okunur.
+ *  Küçük dosyada sunucu kontrolü hızlı; ayrıca sıkıştırma beklentisi için görsel oranını verir. */
+export const LOCAL_INSPECT_MIN_BYTES = 30 * 1024 * 1024;
+
 export async function inspectUploadItems<T extends InspectableItem>(
   items: T[],
   { accessToken, language, showToast }: InspectUploadsOptions,
 ): Promise<T[]> {
   return await Promise.all(
   items.map(async (item) => {
+    if (item.file.size >= LOCAL_INSPECT_MIN_BYTES) {
+      const local = await inspectPdfLocally(item.file);
+      if (local) {
+        return {
+          ...item,
+          encrypted: local.encrypted,
+          inspecting: false,
+          pageCount: local.page_count,
+          imageRatio: null,
+          mergePasswordVerified: false,
+          corrupt: false,
+          pageLimits: await fetchPageLimits(),
+        };
+      }
+    }
     try {
       const result = await withPdfInspectTimeout(
         inspectPdf(item.file, undefined, accessToken),
