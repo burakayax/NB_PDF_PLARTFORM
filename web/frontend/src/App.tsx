@@ -113,6 +113,7 @@ import {
   DemoNavChip,
   DemoPasswordScreen,
   DemoStatusScreen,
+  DemoLockFrame,
   DemoToolLocked,
 } from "./components/demo/DemoScreens";
 import { TOOLS as DEMO_TOOL_CATALOG } from "./lib/toolCatalog";
@@ -1448,6 +1449,8 @@ function App() {
   const currentPdfIsEncrypted = Boolean(primaryUpload?.encrypted);
   const shouldInspectCurrentFeature =
     pdfInspectionFeatures.includes(selectedFeatureId);
+  /** Demoda kapalı araç açık: ekranı kilit çerçevesi örter; plan kilidi katmanı ayrıca çıkmaz. */
+  const demoLockShown = Boolean(demo && blockedDemoTool(demo, contentPanel, aiModal, selectedFeatureId));
   const selectedFeatureAllowed = useMemo(
     () =>
       user?.role === "ADMIN" ||
@@ -2752,6 +2755,7 @@ function App() {
         "oauth_error",
         "email_verified",
         "token",
+        "email",
       ] as const) {
         const v = sp.get(key);
         if (v !== null) {
@@ -7419,21 +7423,24 @@ function App() {
             <DemoNavChip demo={demo} language={language} placement="bar" onUpgrade={() => setUpgradeModalOpen(true)} />
           ) : null}
           <div className={`mx-auto w-full max-w-5xl px-2 py-2 sm:px-4 sm:py-3 md:px-8 md:py-4 lg:max-w-6xl ${toolsCollapsed && !narrowShell ? "xl:max-w-[1760px]" : contentPanel === "cv" ? "xl:max-w-[1500px] 2xl:max-w-[1700px]" : "xl:max-w-7xl"}`}>
-            {(() => {
-              // Demoda kapalı araç: hangi yoldan açılırsa açılsın aracın yerine kilit ekranı gelir.
-              const lockedTool = blockedDemoTool(demo, contentPanel, aiModal, selectedFeatureId);
-              if (!demo || !lockedTool) return null;
-              const entry = DEMO_TOOL_CATALOG.find((t) => t.id === lockedTool);
-              return (
-                <DemoToolLocked
-                  demo={demo}
-                  language={language}
-                  toolName={entry?.[language].name ?? lockedTool}
-                  onUpgrade={() => setUpgradeModalOpen(true)}
-                />
-              );
-            })()}
-            {blockedDemoTool(demo, contentPanel, aiModal, selectedFeatureId) || demoGateScreen ? null : (<>
+            {demoGateScreen ? null : (<DemoLockFrame
+              locked={Boolean(demo && blockedDemoTool(demo, contentPanel, aiModal, selectedFeatureId))}
+              overlay={(() => {
+                // Demoda kapalı araç: ekranı soluk görünür, üstüne kilit kartı biner (ekranı olmayan araçta tek başına kalır).
+                const lockedTool = blockedDemoTool(demo, contentPanel, aiModal, selectedFeatureId);
+                if (!demo || !lockedTool) return null;
+                const entry = DEMO_TOOL_CATALOG.find((t) => t.id === lockedTool);
+                return (
+                  <DemoToolLocked
+                    overlay
+                    demo={demo}
+                    language={language}
+                    toolName={entry?.[language].name ?? lockedTool}
+                    onUpgrade={() => setUpgradeModalOpen(true)}
+                  />
+                );
+              })()}
+            >
             {isAuthenticated &&
             contentPanel !== "tool" &&
             contentPanel !== "ai" &&
@@ -7900,7 +7907,7 @@ function App() {
                   <div className="relative min-h-[180px] md:min-h-[220px] xl:min-h-[260px]">
                     <div
                       className={
-                        !selectedFeatureAllowed
+                        !selectedFeatureAllowed && !demoLockShown
                           ? "pointer-events-none blur-[3px] transition-[filter] duration-200"
                           : undefined
                       }
@@ -9777,7 +9784,7 @@ function App() {
                         </button>
                       </form>
                     </div>
-                    {!selectedFeatureAllowed ? (
+                    {!selectedFeatureAllowed && !demoLockShown ? (
                       <div className="absolute inset-0 z-20 flex flex-col items-center bg-nb-bg/70 px-5 text-center backdrop-blur-sm">
                         {/* Alan uzun olduğundan dikey ortalama mesajı ekranın dışına itiyordu; kaydırırken görünür kalsın diye üste yapışık. */}
                         <div className="sticky top-24 mt-12 flex flex-col items-center sm:mt-20">
@@ -9823,7 +9830,7 @@ function App() {
                 </section>
               </>
             ) : null}
-            </>)}
+            </DemoLockFrame>)}
           </div>
           {TOOLSuccessBarActive && toolProgressSuccess ? (
             <ToolSuccessBar

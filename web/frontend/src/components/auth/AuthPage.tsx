@@ -333,6 +333,14 @@ export function AuthPage({
       url.searchParams.delete("email_verified");
       changed = true;
     }
+    // Demo davet e-postasındaki bağlantı: yalnız e-posta kutusunu doldurur (şifre bağlantıda taşınmaz).
+    const prefill = url.searchParams.get("email");
+    if (prefill !== null) {
+      const value = prefill.trim();
+      if (value.length <= 254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value)) setEmail(value);
+      url.searchParams.delete("email");
+      changed = true;
+    }
     if (changed) {
       const qs = url.searchParams.toString();
       window.history.replaceState(

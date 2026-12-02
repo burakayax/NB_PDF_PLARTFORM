@@ -314,3 +314,33 @@ def test_analiz_cizgiyi_shape_olarak_verir_ve_silince_komsu_kalir():
                               text=False, paths=True)
     kalan = ef.vector_lines(pdf, pdf.pages[0], [])
     assert len(kalan) == 2
+
+
+def _aralikli_sayilar_pdf() -> bytes:
+    """Grafik eksen etiketi gibi: aynı satırda, aralarında geniş boşluk olan tek haneli sayılar."""
+    import pikepdf
+
+    pdf = pikepdf.new()
+    pdf.add_blank_page(page_size=(300, 200))
+    font = pdf.make_indirect(pikepdf.Dictionary(Type=pikepdf.Name.Font, Subtype=pikepdf.Name.Type1, BaseFont=pikepdf.Name.Helvetica))
+    pdf.pages[0].Resources = pikepdf.Dictionary(Font=pikepdf.Dictionary(F1=font))
+    parts = ["BT /F1 10 Tf"]
+    for i in range(1, 7):
+        parts.append(f"1 0 0 1 {40 + (i - 1) * 28} 100 Tm ({i}) Tj")
+    parts += ["1 0 0 1 40 60 Tm (Normal bir cumle) Tj ET"]
+    pdf.pages[0].Contents = pdf.make_stream("\n".join(parts).encode())
+    buf = io.BytesIO()
+    pdf.save(buf)
+    return buf.getvalue()
+
+
+def test_analiz_aralikli_sayilari_tek_metne_birlestirmez_ama_cumleyi_bozmaz():
+    import pikepdf
+    from app.core.edit_analyze import analyze_pdf
+
+    pdf = pikepdf.Pdf.open(io.BytesIO(_aralikli_sayilar_pdf()))
+    texts = [e["text"] for e in analyze_pdf(pdf)["pages"][0]["elements"] if e["type"] == "text"]
+    # Her sayı kendi öğesi: biri değişince diğerlerinin yeri/aralığı bozulmaz.
+    assert [t for t in texts if t in {"1", "2", "3", "4", "5", "6"}] == ["1", "2", "3", "4", "5", "6"]
+    # Sıradan cümle tek parça kalır.
+    assert "Normal bir cumle" in texts

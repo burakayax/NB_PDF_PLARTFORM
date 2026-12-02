@@ -525,6 +525,47 @@ describe("veri gizleme izni", () => {
   });
 });
 
+describe("kullanıcının veri dışa aktarması (JSON)", () => {
+  async function exportOf(userId: string) {
+    const { exportMyDataController } = await import("../modules/auth/auth.controller.js");
+    let body: any;
+    const headers: Record<string, string> = {};
+    await exportMyDataController(
+      { authUser: { id: userId } } as never,
+      { setHeader: (k: string, v: string) => { headers[k] = v; }, json: (b: unknown) => { body = b; } } as never,
+    );
+    return body;
+  }
+
+  it("demo hesabı açıkça demo diye işaretlenir ve ücretli abonelik izlenimi vermez", async () => {
+    const d = await makeDemo({ plan: "BUSINESS" });
+    const out = await exportOf(d.userId);
+    expect(out.accountType).toBe("DEMO");
+    expect(out.demoAccount.status).toBe("ACTIVE");
+    expect(out.demoAccount.grantedPlanForDemo).toBe("BUSINESS");
+    expect(out.demoAccount.note).toMatch(/not a paid subscription/);
+    expect(out.demoAccount.noteTr).toMatch(/ücretli bir abonelik değildir/);
+    expect(out.demoAccount.endsAt).toBeTruthy();
+  });
+
+  it("süre bitince ücretsiz hesaba dönüş, satın alınca satın alma kaydı görünür; sıradan hesapta demo bölümü yoktur", async () => {
+    const ended = await makeDemo();
+    await demo.applyDemoAction(ended.id, { action: "end" }, actor);
+    const out = await exportOf(ended.userId);
+    expect(out.demoAccount.status).toBe("ENDED_NOW_FREE_ACCOUNT");
+    expect(out.demoAccount.becameFreeAccountAt).toBeTruthy();
+
+    const bought = await makeDemo();
+    await demo.convertDemoByAdmin(bought.id, "PRO", actor);
+    expect((await exportOf(bought.userId)).demoAccount.status).toBe("PURCHASED");
+
+    const plain = await prisma.user.create({ data: { email: `duz${Date.now()}@example.test`, passwordHash: "x", plan: "FREE", name: "Duz" } as never });
+    const plainOut = await exportOf(plain.id);
+    expect(plainOut.accountType).toBe("STANDARD");
+    expect(plainOut.demoAccount).toBeUndefined();
+  });
+});
+
 describe("güvenlik ayarları", () => {
   it("şifre değiştirme, hesap silme, imza, API anahtarı ve ekip daveti ayara göre kapalı", async () => {
     const d = await makeDemo({}, (c) => {

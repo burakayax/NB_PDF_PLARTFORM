@@ -456,7 +456,7 @@ def gotenberg_convert_to_pdf(src_path: str, pdf_path: str) -> bool:
         return False
 
 
-def _libreoffice_convert_to_pdf(src_path: str, pdf_path: str) -> bool:
+def _libreoffice_convert_to_pdf(src_path: str, pdf_path: str, number_locale: Optional[str] = None) -> bool:
     """LibreOffice (soffice --headless) ile ofis belgesini PDF'e çevirir.
     Sunucu (Linux) tarafında Word/PowerPoint/Excel → PDF dönüşümlerinin ortak yolu.
     Önce Gotenberg denenir (bkz. gotenberg_convert_to_pdf); yalnız kurulu/erişilebilir
@@ -476,6 +476,10 @@ def _libreoffice_convert_to_pdf(src_path: str, pdf_path: str) -> bool:
     # İzole kullanıcı profili: eşzamanlı dönüşümlerde profil kilidi ("soffice already
     # running") ve konteynerde ilk-çalıştırma sorunlarını önler. Her çağrı ayrı profil.
     profile_dir = tempfile.mkdtemp(prefix="lo_profile_")
+    if number_locale:
+        from src.office_locale import write_locale_profile
+
+        write_locale_profile(profile_dir, number_locale)
     # İzole ÇIKTI dizini: LibreOffice çıktıyı kaynak basename'iyle üretir
     # (ör. in.xlsx → in.pdf). Doğrudan hedef dizine yazarsak aynı isimli mevcut bir
     # dosyayı (ör. kaynak in.pdf) ezebilir. Ayrı dizine üretip sonra taşırız.
@@ -2868,7 +2872,7 @@ def _excel_to_pdf_reportlab(xlsx_path: str, pdf_path: str) -> None:
 
 
 # --- 6. EXCEL -> PDF ---
-def excel_to_pdf(xlsx_path: str, pdf_path: str, progress_callback=None) -> bool:
+def excel_to_pdf(xlsx_path: str, pdf_path: str, progress_callback=None, number_locale: Optional[str] = None) -> bool:
     """
     Excel'i PDF yapar.
     Windows: Excel COM (Office). Diğer / yedek: openpyxl + reportlab (ilk sayfa, tablo görünümü).
@@ -2902,7 +2906,7 @@ def excel_to_pdf(xlsx_path: str, pdf_path: str, progress_callback=None) -> bool:
     else:
         # Linux sunucu: yüksek-sadakat için LibreOffice; yoksa reportlab yedeği.
         try:
-            _libreoffice_convert_to_pdf(xlsx_path, pdf_path)
+            _libreoffice_convert_to_pdf(xlsx_path, pdf_path, number_locale=number_locale)
         except Exception:
             try:
                 _excel_to_pdf_reportlab(xlsx_path, pdf_path)
