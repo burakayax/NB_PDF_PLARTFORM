@@ -299,9 +299,9 @@ def pdf_to_pptx_editable(
             blank = prs.slide_layouts[0]
 
         try:
-            ocr_left = int(os.environ.get("NB_PPT_OCR_MAX_PAGES", "400"))
+            ocr_left = int(os.environ.get("NB_PPT_OCR_MAX_PAGES", "40"))
         except ValueError:
-            ocr_left = 400
+            ocr_left = 40
         for pi, page in enumerate(pdf.pages):
             if progress_callback:
                 if progress_callback(pi + 1, n, f"Sayfa {pi + 1}/{n} düzenlenebilir slayta aktarılıyor") is False:
