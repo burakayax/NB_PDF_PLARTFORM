@@ -18,7 +18,7 @@ from __future__ import annotations
 import io
 import os
 import re
-from typing import Any, Callable, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from PIL import Image
 
@@ -191,6 +191,86 @@ def _split_cells(blocks: List[List[List[List[Any]]]]) -> List[List[List[List[Any
     return out
 
 
+def _one_page_bytes(page: Any) -> bytes:
+    one = _pc.new_pdf()
+    one.pages.append(page)
+    return _pc.pdf_to_bytes(one)
+
+
+def _is_scanned_page(sc: Any, W: float, H: float) -> bool:
+    """Sayfanın büyük kısmını kaplayan tek resim varsa taranmış sayfadır (varsa altbilgi gibi gerçek yazı
+    resmin üstünde durur)."""
+    for im in sc.images:
+        a = (im.rect[2] - im.rect[0]) * (im.rect[3] - im.rect[1])
+        if a > 0.85 * W * H:
+            return True
+    return False
+
+
+def _ocr_lines(img: Image.Image) -> Tuple[Any, List[Dict[str, Any]]]:
+    """Görüntüde yazı satırlarını bulur (Word hibrit hattıyla aynı OCR)."""
+    import numpy as np
+    from src import pdf_designed_scan as ds
+
+    arr = np.asarray(img).copy()
+    lay = ds.analyze_page(img) or {"zones": [{"x0": 0, "x1": img.width, "role": "main", "bands": [],
+                                              "bg": ds._dominant(arr.reshape(-1, 3))[0]}]}
+    lines: List[Dict[str, Any]] = []
+    for z in lay["zones"]:
+        photos = ds._find_photos(arr, z["bg"], z["x0"], z["x1"])
+        for it in ds._build_items(arr, z, photos):
+            if it["kind"] == "text":
+                for l in it["lines"]:
+                    mid = (l["top"] + l["bottom"]) / 2
+                    bd = next((b for b in z["bands"] if b["y0"] - 4 <= mid <= b["y1"] + 4), None)
+                    l["zbg"] = bd["color"] if bd else z["bg"]
+                lines.extend(it["lines"])
+    return arr, lines
+
+
+def _add_ocr_line(slide: Any, l: Dict[str, Any], text: str, size: float, k_img: float, ox: float, oy: float,
+                  k: float, Emu: Any, Pt: Any, RGBColor: Any, MSO_AUTO_SIZE: Any, MSO_ANCHOR: Any) -> None:
+    """OCR satırı → orijinal yerinde düzenlenebilir metin kutusu (punto/harf aralığı genişliği tutturur)."""
+    from src.pdf_hybrid_scan import _natural_width, _runs
+
+    kk = k_img * k  # görüntü pikseli → slayt punto
+    target = (l["right"] - l["left"]) * kk
+    runs = _runs(l, text)
+    nchar = max(1, sum(len(t) for t, _ in runs))
+    spacing = max(-0.5, min(0.8, (target - _natural_width(runs, size)) / nchar))
+    top = l["top"] * kk - 0.2 * size
+    shape = slide.shapes.add_textbox(
+        Emu(int((ox + l["left"] * kk) * _EMU_PT)), Emu(int((oy + max(0.0, top)) * _EMU_PT)),
+        Emu(int((target * 1.35 + 40) * _EMU_PT)), Emu(int(size * 1.4 * _EMU_PT)))
+    tf = shape.text_frame
+    tf.word_wrap = False
+    tf.auto_size = MSO_AUTO_SIZE.NONE
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    tf.vertical_anchor = MSO_ANCHOR.TOP
+    par = tf.paragraphs[0]
+    par.space_before = par.space_after = Pt(0)
+    for t, bold in runs:
+        r = par.add_run()
+        r.text = t
+        r.font.name = "Arial"
+        r.font.size = Pt(size)
+        r.font.bold = bool(bold) or None
+        r.font.color.rgb = RGBColor(*[int(c) for c in l["color"]])
+        r._r.get_or_add_rPr().set("spc", str(int(round(spacing * 100))))
+
+
+def _dominant_size(pdf: Any) -> Tuple[float, float]:
+    """En çok sayfanın boyutu (yuvarlanmış) slayt boyutu olur; ilk sayfa değil."""
+    from collections import Counter
+
+    c: Counter = Counter()
+    for pg in pdf.pages:
+        w, h = page_visual_size(pg)
+        c[(round(w), round(h))] += 1
+    (w, h), _ = c.most_common(1)[0]
+    return float(w), float(h)
+
+
 def pdf_to_pptx_editable(
     pdf_path: str,
     pptx_path: str,
@@ -209,7 +289,7 @@ def pdf_to_pptx_editable(
         n = len(pdf.pages)
         if n == 0:
             return False
-        W0, H0 = page_visual_size(pdf.pages[0])
+        W0, H0 = _dominant_size(pdf)
         prs = Presentation()
         prs.slide_width = Emu(int(W0 * _EMU_PT))
         prs.slide_height = Emu(int(H0 * _EMU_PT))
@@ -218,6 +298,10 @@ def pdf_to_pptx_editable(
         except (IndexError, KeyError):
             blank = prs.slide_layouts[0]
 
+        try:
+            ocr_left = int(os.environ.get("NB_PPT_OCR_MAX_PAGES", "30"))
+        except ValueError:
+            ocr_left = 30
         for pi, page in enumerate(pdf.pages):
             if progress_callback:
                 if progress_callback(pi + 1, n, f"Sayfa {pi + 1}/{n} düzenlenebilir slayta aktarılıyor") is False:
@@ -230,6 +314,34 @@ def pdf_to_pptx_editable(
             blocks = _lay.build_blocks(glyphs)
             blocks = [b for b in blocks if any(g.ch.strip() for ln in b for sp in ln for g in sp)]
 
+            if ocr_left > 0 and _is_scanned_page(sc, W, H):
+                try:
+                    ocr_left -= 1
+                    with PdfiumReader(_one_page_bytes(page)) as rd:
+                        img = rd.render(0, dpi=max(200.0, dpi)).convert("RGB")
+                    arr, lines = _ocr_lines(img)
+                    if lines:
+                        from src.pdf_hybrid_scan import _erase_text, _fit_sizes
+
+                        slide = prs.slides.add_slide(blank)
+
+                        k_img = W / float(img.width)
+                        texts = [l["text"] for l in lines]
+                        clean = Image.fromarray(_erase_text(arr, lines))
+                        data, ext = _png_or_jpeg(clean)
+                        slide.shapes.add_picture(io.BytesIO(data), Emu(int(ox * _EMU_PT)), Emu(int(oy * _EMU_PT)),
+                                                 width=Emu(int(W * k * _EMU_PT)), height=Emu(int(H * k * _EMU_PT)))
+                        for l, t, sz in zip(lines, texts, _fit_sizes(lines, texts, k_img * k)):
+                            try:
+                                _add_ocr_line(slide, l, t, sz, k_img, ox, oy, k, Emu, Pt, RGBColor,
+                                              MSO_AUTO_SIZE, MSO_ANCHOR)
+                            except Exception:
+                                continue
+                        continue
+                    # satır bulunamadı: aşağıdaki düz resim yoluna düşülür
+                except Exception:
+                    if len(prs.slides) > pi:  # slayt yarım eklendiyse tekrar eklenmesin
+                        raise
             bg = _text_free_render(page, W, H, dpi) if blocks else None
             if bg is None:
                 try:
