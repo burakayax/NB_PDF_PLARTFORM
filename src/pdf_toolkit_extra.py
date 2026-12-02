@@ -2159,6 +2159,18 @@ def pdf_to_pptx(
     # birkaç sayfayı birden açmak 512 MB'lık sunucuda süreci öldürüyor ve TÜM
     # servisi düşürüyordu. Uzun belgelerde çözünürlük de otomatik düşer.
     guvenli_dpi = _guvenli_raster_dpi(n, int(dpi))
+    # Düzenlenebilir sunum: yazı gerçek metin kutusu, şekil/resim arka planda. NB_PPT_EDITABLE=0 ile kapatılır;
+    # herhangi bir hata olursa aşağıdaki eski (resim + görünmez metin) yola düşülür.
+    if os.environ.get("NB_PPT_EDITABLE", "1").strip() != "0":
+        try:
+            from src.pdf_to_pptx_editable import pdf_to_pptx_editable
+
+            if pdf_to_pptx_editable(pdf_path, pptx_path, password=pwd or None,
+                                    progress_callback=progress_callback, dpi=float(guvenli_dpi)):
+                return True
+        except Exception as exc:
+            if "iptal" in str(exc).lower():
+                raise
     # PDF'in gerçek sayfa boyutunu al (ilk sayfa referans)
     # pdfplumber sayfa boyutunu pt cinsinden verir; 1 pt = 12700 EMU
     PT_TO_EMU = 12700
