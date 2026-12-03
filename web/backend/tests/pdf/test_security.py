@@ -155,7 +155,7 @@ class TestRateLimiter:
             assert key == "1.2.3.4"
 
     def test_rate_limit_key_func_trusted_proxy(self):
-        """TRUST_PROXY=1 iken X-Forwarded-For ilk adresi kullanılmalıdır."""
+        """TRUST_PROXY=1 iken istemcinin yazamayacağı (sağdaki) XFF girdisi kullanılmalıdır."""
         with patch.dict(os.environ, {"TRUST_PROXY": "1"}):
             if "web.backend.app.limiter" in sys.modules:
                 del sys.modules["web.backend.app.limiter"]
@@ -165,4 +165,4 @@ class TestRateLimiter:
             request.headers = {"x-forwarded-for": "203.0.113.5, 10.0.0.1"}
 
             key = limiter_mod.rate_limit_key_func(request)
-            assert key == "203.0.113.5"
+            assert key == "10.0.0.1"

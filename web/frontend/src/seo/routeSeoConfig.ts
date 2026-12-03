@@ -161,6 +161,23 @@ export function resolveRouteSeo(context: SeoRouteContext): SeoRouteConfig {
     };
   }
 
+  // Alt dizindeki yasal sayfalar: kuralı olmadığı için JS sonrası canonical ana sayfayı gösteriyor,
+  // Google bunları ana sayfanın kopyası sayıyordu.
+  const yasalAlt = /^(?:\/en)?\/(legal\/[a-z-]+)\/?$/.exec(pathname)?.[1];
+  const yasalSeo = yasalAlt ? (LEGAL_SEO as Record<string, Record<Language, { title: string; description: string }>>)[yasalAlt] : undefined;
+  if (yasalSeo) {
+    return {
+      title: yasalSeo[context.language].title,
+      description: yasalSeo[context.language].description,
+      canonicalPath: `/${yasalAlt}`,
+      index: true,
+      follow: true,
+      ogImage: "/og-image.png",
+      ogLocale: locale,
+      ogLocaleAlternate: localeAlt,
+    };
+  }
+
   // /pricing, uygulamada "landing" görünümüyle (fiyat bölümüne kaydırılarak) açılır.
   // Landing dalı yola bakmadan önce yakalarsa, sayfa açıldıktan sonra canonical "/"
   // olur ve Google /pricing'i ana sayfanın kopyası sayar (tarayıcıda ölçüldü).

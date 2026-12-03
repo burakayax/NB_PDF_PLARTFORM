@@ -210,6 +210,83 @@ def transfer_outline(
         pass
 
 
+# ── form alanları ───────────────────────────────────────────────────────────
+# Sayfa kopyalamak form kutularını (Widget) getirir ama belge düzeyindeki /AcroForm listesini
+# GETİRMEZ; liste olmayınca tarayıcı ve Acrobat doldurulmuş değerleri hiç göstermez. Birleştirme,
+# bölme, silme ve sıralama çıktısında form bu yüzden yeniden kurulur.
+def collect_form_defaults(dest: pikepdf.Pdf, src: pikepdf.Pdf, defaults: Dict[str, Any]) -> None:
+    """Kaynağın form varsayılanlarını (/DR yazı tipleri, /DA, /NeedAppearances) hedefe taşır.
+    Kaynak kapanmadan çağrılmalı."""
+    try:
+        form = src.Root.get("/AcroForm")
+        if form is None:
+            return
+        if "/DA" in form:
+            defaults.setdefault("/DA", pikepdf.String(bytes(form["/DA"])))
+        if bool(form.get("/NeedAppearances", False)):
+            defaults["/NeedAppearances"] = True
+        dr = form.get("/DR")
+        if dr is None:
+            return
+        if not dr.is_indirect:
+            dr = src.make_indirect(dr)
+        kopya = dest.copy_foreign(dr)
+        hedef = defaults.get("/DR")
+        if hedef is None:
+            defaults["/DR"] = kopya
+            return
+        for kategori in kopya.keys():
+            if kategori not in hedef:
+                hedef[kategori] = kopya[kategori]
+            elif isinstance(hedef[kategori], pikepdf.Dictionary):
+                for ad in kopya[kategori].keys():
+                    if ad not in hedef[kategori]:
+                        hedef[kategori][ad] = kopya[kategori][ad]
+    except Exception:
+        pass
+
+
+def rebuild_acroform(pdf: pikepdf.Pdf, defaults: Optional[Dict[str, Any]] = None) -> int:
+    """Sayfalardaki form kutularından /AcroForm listesini kurar. Aynı adlı AYRI alanlar
+    (ör. aynı formun iki doldurulmuş kopyası) yeniden adlandırılır; yoksa görüntüleyici
+    değerleri birbirine eşitler. Dönen: alan sayısı."""
+    try:
+        alanlar: List[Any] = []
+        gorulen = set()
+        adlar = set()
+        for page in pdf.pages:
+            for annot in page.obj.get("/Annots", []):
+                if str(annot.get("/Subtype", "")) != "/Widget":
+                    continue
+                kok = annot
+                for _ in range(32):
+                    ust = kok.get("/Parent")
+                    if ust is None:
+                        break
+                    kok = ust
+                if not kok.is_indirect or kok.objgen in gorulen:
+                    continue
+                gorulen.add(kok.objgen)
+                if "/T" in kok:
+                    ad = str(kok["/T"])
+                    yeni, k = ad, 2
+                    while yeni in adlar:
+                        yeni, k = f"{ad}_{k}", k + 1
+                    if yeni != ad:
+                        kok["/T"] = pikepdf.String(yeni)
+                    adlar.add(yeni)
+                alanlar.append(kok)
+        if not alanlar:
+            return 0
+        form = pikepdf.Dictionary(Fields=pikepdf.Array(alanlar))
+        for anahtar, deger in (defaults or {}).items():
+            form[anahtar] = deger
+        pdf.Root["/AcroForm"] = pdf.make_indirect(form)
+        return len(alanlar)
+    except Exception:
+        return 0
+
+
 # ── sayfa kopyalama / seçme ─────────────────────────────────────────────────
 def append_pages(dest: pikepdf.Pdf, src: pikepdf.Pdf, indices: Iterable[int]) -> None:
     """Kaynaktan belirtilen (0 tabanlı) sayfaları, verilen sırayla hedefin sonuna ekler."""
@@ -235,6 +312,9 @@ def write_selected_pages(
     out = new_pdf()
     try:
         append_pages(out, src, keep_indices)
+        defaults: Dict[str, Any] = {}
+        collect_form_defaults(out, src, defaults)
+        rebuild_acroform(out, defaults)
         if carry_outline:
             transfer_outline(src, out, list(keep_indices))
         if carry_docinfo:
@@ -271,11 +351,14 @@ def merge_pdfs_pikepdf(
     passwords = passwords or {}
     out = new_pdf()
     srcs: List[pikepdf.Pdf] = []
+    defaults: Dict[str, Any] = {}
     try:
         for p in paths:
             s = open_pdf(p, passwords.get(p), suppress_warnings=True)
             srcs.append(s)
             out.pages.extend(s.pages)
+            collect_form_defaults(out, s, defaults)
+        rebuild_acroform(out, defaults)
         total = len(out.pages)
         save_pdf(out, out_path)
         return total

@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-import ipaddress
 import json
 import logging
 import os as _os
 import re
-import socket
 import urllib.parse
 from pathlib import Path
 from typing import Annotated, Any
@@ -61,126 +59,83 @@ from app.core.pdf_security import (
     log_suspicious_pdf,
 )
 from src import pdf_toolkit_extra as ptx
+from starlette.concurrency import run_in_threadpool
+from app.core import ssrf
+from app.core.client_ip import client_ip as _client_ip
 
 logger = logging.getLogger(__name__)
 
 engine = operations.get_engine()
 
-_PRIVATE_NETS = [
-    ipaddress.ip_network("0.0.0.0/8"),
-    ipaddress.ip_network("10.0.0.0/8"),
-    ipaddress.ip_network("100.64.0.0/10"),
-    ipaddress.ip_network("127.0.0.0/8"),
-    ipaddress.ip_network("169.254.0.0/16"),  # AWS metadata + link-local
-    ipaddress.ip_network("172.16.0.0/12"),
-    ipaddress.ip_network("192.168.0.0/16"),
-    ipaddress.ip_network("198.18.0.0/15"),
-    ipaddress.ip_network("::1/128"),
-    ipaddress.ip_network("fc00::/7"),
-    ipaddress.ip_network("fe80::/10"),
-]
-
-
-def _check_ip_not_private(addr: ipaddress.IPv4Address | ipaddress.IPv6Address) -> None:
-    """Raises HTTPException(400) if ip_address belongs to a private/reserved network."""
-    for net in _PRIVATE_NETS:
-        if addr in net:
-            raise HTTPException(status_code=400, detail="İzin verilmeyen hedef: dahili/özel ağ adresi.")
-
-
 def _resolve_ssrf_safe(url: str) -> tuple[str, urllib.parse.ParseResult]:
-    """DNS'i bir kez çözümler, IP'yi doğrular ve (çözülmüş_ip, parsed_url) döndürür.
+    """DNS'i bir kez çözer, adresi doğrular ve (çözülmüş_ip, parsed_url) döndürür.
 
-    DNS rebinding (TOCTOU) saldırısını engeller:
-    - Hostname yalnızca BİR KEZ çözümlenir.
-    - Dönen IP doğrulanır.
-    - Çağıran, asıl HTTP isteğini bu IP üzerinden yapar; hostname tekrar çözümlenmez.
-    """
+    Çağıran asıl isteği bu IP'ye yapar; ad tekrar çözülmez (DNS rebinding kapalı)."""
     parsed = urllib.parse.urlparse(url)
     if parsed.scheme not in ("http", "https"):
         raise HTTPException(status_code=400, detail="Yalnızca HTTP ve HTTPS URL'leri desteklenmektedir.")
-    hostname = parsed.hostname
-    if not hostname:
+    if not parsed.hostname:
         raise HTTPException(status_code=400, detail="Geçersiz URL: sunucu adresi bulunamadı.")
-
-    # IP literal mi? — doğrudan doğrula, DNS'e gerek yok.
-    try:
-        addr = ipaddress.ip_address(hostname)
-        _check_ip_not_private(addr)
-        return str(addr), parsed
-    except ValueError:
-        pass  # hostname, literal IP değil — DNS ile çözümle
-
-    # DNS'i bir kez çözümle ve tüm dönen IP'leri doğrula.
-    try:
-        infos = socket.getaddrinfo(hostname, None)
-    except OSError:
-        raise HTTPException(status_code=400, detail="URL'deki sunucu adı çözümlenemedi.")
-
-    if not infos:
-        raise HTTPException(status_code=400, detail="URL'deki sunucu adı çözümlenemedi.")
-
-    for info in infos:
-        ip_str = info[4][0]
-        try:
-            addr = ipaddress.ip_address(ip_str)
-        except ValueError:
-            continue
-        _check_ip_not_private(addr)
-
-    # Tüm IP'ler doğrulandı; ilk çözümlenen IP'yi döndür.
-    resolved_ip = infos[0][4][0]
-    return resolved_ip, parsed
+    ip = ssrf.resolve_public(parsed.hostname)
+    if ip is None:
+        raise HTTPException(status_code=400, detail="İzin verilmeyen ya da çözümlenemeyen hedef adres.")
+    return ip, parsed
 
 
 def _ssrf_safe_request_guard(request_url: str) -> bool:
-    """HTML→PDF tarayıcı render'ı sırasında yapılan HER alt istek (görsel/CSS/
-    font) için True/False döner. _resolve_ssrf_safe ile aynı özel-ağ listesini
-    kullanır; tek fark HTTPException fırlatmak yerine sessizce reddetmesi
-    (Playwright route handler'ı sadece izin/red bekliyor)."""
+    """Tarayıcının her isteği için izin/red. Asıl bağlantı kapısı ``ssrf.GuardProxy``'dir."""
     try:
         parsed = urllib.parse.urlparse(request_url)
-    except Exception:
-        return False
-    if parsed.scheme not in ("http", "https"):
-        return parsed.scheme in ("data", "blob")
-    hostname = parsed.hostname
-    if not hostname:
-        return False
-    try:
-        addr = ipaddress.ip_address(hostname)
-        _check_ip_not_private(addr)
-        return True
+        if parsed.scheme not in ("http", "https"):
+            return parsed.scheme in ("data", "blob")
+        return ssrf.resolve_public(parsed.hostname or "") is not None
     except ValueError:
-        pass
-    except HTTPException:
         return False
-    try:
-        infos = socket.getaddrinfo(hostname, None)
-    except OSError:
-        return False
-    if not infos:
-        return False
-    for info in infos:
+
+
+def _offline_request_guard(request_url: str) -> bool:
+    """Ham HTML: uzak kaynak yüklenmez, yalnız belgenin içine gömülü olanlar."""
+    return request_url.startswith(("data:", "blob:", "about:"))
+
+
+def _fetch_public_page(url: str) -> tuple[str, str]:
+    """Sayfayı doğrulanmış IP'den indirir; her yönlendirme yeniden doğrulanır. (html, son_adres)"""
+    import httpx as _httpx
+
+    for _ in range(6):
+        ip, parsed = _resolve_ssrf_safe(url)
+        port = parsed.port or (443 if parsed.scheme == "https" else 80)
+        ip_part = f"[{ip}]" if ":" in ip else ip
+        path_qs = (parsed.path or "/") + (f"?{parsed.query}" if parsed.query else "")
+        host = parsed.hostname or ""
+        # Bağlantı IP'ye, kimlik adrese göre: SNI ve sertifika denetimi gerçek alan adıyla yapılır.
+        headers = {
+            "Host": parsed.netloc.rsplit("@", 1)[-1],
+            "User-Agent": "Mozilla/5.0 (compatible; PDFPlatformBot/1.0; +https://pdfplatform.app)",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "tr,en;q=0.8",
+        }
         try:
-            addr = ipaddress.ip_address(info[4][0])
-        except ValueError:
-            continue
-        try:
-            _check_ip_not_private(addr)
-        except HTTPException:
-            return False
-    return True
+            with _httpx.Client(verify=True, timeout=30.0, follow_redirects=False, trust_env=False) as client:
+                resp = client.send(
+                    client.build_request(
+                        "GET",
+                        f"{parsed.scheme}://{ip_part}:{port}{path_qs}",
+                        headers=headers,
+                        extensions={"sni_hostname": host},
+                    )
+                )
+            if resp.is_redirect and resp.headers.get("location"):
+                url = urllib.parse.urljoin(url, resp.headers["location"])
+                continue
+            resp.raise_for_status()
+        except _httpx.HTTPError as exc:
+            raise HTTPException(status_code=400, detail="URL içeriği alınamadı.") from exc
+        return resp.text, url
+    raise HTTPException(status_code=400, detail="URL çok fazla yönlendirme yapıyor.")
+
 
 router = APIRouter(prefix="/api", tags=["nb-pdf-TOOLS-extras"])
-
-
-def _client_ip(request: Request) -> str:
-    """Mümkünse gerçek istemci IP'sini döndürür."""
-    fwd = request.headers.get("x-forwarded-for")
-    if fwd:
-        return fwd.split(",")[0].strip()
-    return request.client.host if request.client else "<bilinmiyor>"
 
 
 def _after_save_validate(
@@ -1754,51 +1709,10 @@ async def tool_html_to_pdf(
     if not _url_valid:
         source_url = ""
 
-    # SSRF / DNS-rebinding önlemi:
-    # Hostname'i yalnızca BİR KEZ çözümle, IP'yi doğrula, ardından
-    # asıl HTTP isteğini doğrudan bu IP'ye yap (ikinci DNS çözümlemesi olmaz).
+    # Adres bizim tarafımızda doğrulanır; yönlendirmeler de her adımda yeniden denetlenir.
     pre_fetched_html: str | None = None
-    pre_fetched_base_url: str | None = None
     if _url_valid:
-        import httpx as _httpx
-        resolved_ip, parsed_url = _resolve_ssrf_safe(_url_stripped)
-        port = parsed_url.port or (443 if parsed_url.scheme == "https" else 80)
-        path_qs = (parsed_url.path or "/") + (f"?{parsed_url.query}" if parsed_url.query else "")
-        direct_url = f"{parsed_url.scheme}://{resolved_ip}:{port}{path_qs}"
-        # BAĞLANTI IP'YE, KİMLİK ADRESE GÖRE.
-        #
-        # NEDEN: İç ağa sızmayı (SSRF) önlemek için bağlantı, doğrulanmış IP'ye
-        # kurulur. Ancak TLS el sıkışmasında sunucuya "hangi site için geldim"
-        # bilgisi (SNI) gönderilmezse günümüzdeki neredeyse tüm sunucular
-        # bağlantıyı reddeder — ölçümde her adres SSLV3_ALERT_HANDSHAKE_FAILURE
-        # veriyordu, yani araç hiç çalışmıyordu. `sni_hostname` uzantısı bunu
-        # düzeltir: bağlantı yine IP'ye gider, el sıkışma ve sertifika denetimi
-        # gerçek alan adı üzerinden yapılır. Böylece sertifika doğrulaması da
-        # (verify=True) yeniden açılabildi.
-        _host = parsed_url.hostname or ""
-        # Kimliksiz istekleri reddeden siteler var (ölçüm: Wikipedia kimliksiz
-        # istekte 403, kimlikle 200). Kendimizi açıkça tanıtıyoruz.
-        _basliklar = {
-            "Host": _host,
-            "User-Agent": "Mozilla/5.0 (compatible; PDFPlatformBot/1.0; +https://pdfplatform.app)",
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Accept-Language": "tr,en;q=0.8",
-        }
-        try:
-            with _httpx.Client(verify=True, timeout=30.0, follow_redirects=False) as _istemci:
-                resp = _istemci.send(
-                    _istemci.build_request(
-                        "GET",
-                        direct_url,
-                        headers=_basliklar,
-                        extensions={"sni_hostname": _host},
-                    )
-                )
-            resp.raise_for_status()
-        except _httpx.HTTPError as exc:
-            raise HTTPException(status_code=400, detail=f"URL içeriği alınamadı: {exc}") from exc
-        pre_fetched_html = resp.text
-        pre_fetched_base_url = _url_stripped  # xhtml2pdf için göreli URL çözümlemesi
+        pre_fetched_html, _url_stripped = await run_in_threadpool(_fetch_public_page, _url_stripped)
 
     decision = await entitlement_check(token, "html-to-pdf")
     workdir = create_workdir()
@@ -1806,20 +1720,20 @@ async def tool_html_to_pdf(
         user_id = await saas_current_user_id(token)
         out_p = workdir / "web.pdf"
         _html_content = pre_fetched_html or html or "<html><body><p>Boş</p></body></html>"
-        _base_url = pre_fetched_base_url
 
         def _run():
-            # Birincil motor: gerçek Chromium (Playwright) — sayfayı olduğu
-            # gibi (CSS/görsel/webfont) render eder. Alt istekler dahi SSRF
-            # filtresinden geçer. Yalnız URL girişinde denenir (ham HTML
-            # metninde base_url/relatif kaynak çözümü daha kırılgan).
-            rendered = False
-            if _url_valid:
+            # Birincil motor: gerçek Chromium. Tüm ağ trafiği koruyucu vekilden geçer; ham HTML'de
+            # hiçbir uzak kaynak yüklenmez. Yedek motor da uzak kaynak çekmez.
+            with ssrf.GuardProxy(allow=bool(_url_valid)) as proxy_url:
                 rendered = ptx.render_url_via_browser(
-                    _url_stripped, str(out_p), request_guard=_ssrf_safe_request_guard
+                    _url_stripped if _url_valid else "",
+                    str(out_p),
+                    request_guard=_ssrf_safe_request_guard if _url_valid else _offline_request_guard,
+                    proxy_server=proxy_url,
+                    html=None if _url_valid else _html_content,
                 )
             if not rendered:
-                ptx.html_to_pdf_file(_html_content, str(out_p), base_url=_base_url)
+                ptx.html_to_pdf_file(_html_content, str(out_p), allow_remote=False)
             _maybe_watermark_pdf(out_p, bool(decision.get("watermarkEnabled", False)))
             return _pack_pdf_result_file(out_p, "web.pdf", user_id, "html-to-pdf")
 

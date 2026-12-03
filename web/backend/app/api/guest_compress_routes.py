@@ -17,7 +17,6 @@ döndürmeye karşı — TOPLAM günlük üst sınır (``GUEST_COMPRESS_GLOBAL_D
 from __future__ import annotations
 
 import logging
-import os
 import secrets
 from pathlib import Path
 from typing import Annotated
@@ -26,6 +25,7 @@ from fastapi import APIRouter, BackgroundTasks, File, Form, HTTPException, Query
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.concurrency import run_in_threadpool
 
+from app.core.client_ip import client_ip as _client_ip
 from app.core import guest_daily_limit as gdl
 from app.core.jobs import create_conversion_job, get_job_status
 from app.core.operations import (
@@ -47,50 +47,11 @@ engine = get_engine()
 
 
 
-def _int_env(name: str, default: int) -> int:
-    try:
-        return int(os.getenv(name, str(default)))
-    except ValueError:
-        return default
-
-
 async def _config() -> gdl.GuestConfig:
     """Panelden ayarlanan değerler (30 sn önbellekli; köprü yoksa ortam değişkeni/varsayılan).
 
     Ağ çağrısı içerdiğinden iş parçacığında çalıştırılır (olay döngüsünü bloklamaz)."""
     return await run_in_threadpool(gdl.get_config)
-
-
-def _client_ip(request: Request) -> str:
-    """Ziyaretçinin IP'si — İSTEMCİNİN TAKLİT EDEMEYECEĞİ biçimde.
-
-    ``X-Forwarded-For``'un ilk değeri istemci tarafından yazılabilir (her istekte başka bir değer
-    göndererek günlük hak aşılabilir). Güvenilir olan, SAĞDAN sayılan girdidir: her güvenilir ara
-    sunucu bağlandığı IP'yi listenin sonuna ekler. ``GUEST_TRUSTED_PROXY_HOPS`` (varsayılan 1) kaç
-    güvenilir ara sunucu olduğunu söyler: yalnız Render önünde 1, Cloudflare + Render ise 2.
-
-    ``CF-Connecting-IP`` (Cloudflare'in yazdığı GERÇEK ziyaretçi IP'si): ``GUEST_TRUST_CF_HEADER=1`` ise
-    her zaman, ``0`` ise hiçbir zaman; tanımsızsa YALNIZ istek gerçekten Cloudflare'den geçmişse
-    (``Cdn-Loop: cloudflare``) kullanılır. Render, servisleri Cloudflare arkasında yayınlar ve Cloudflare
-    bu başlığı istemcinin yazdığı değerin ÜSTÜNE kendi değeriyle yazar.
-
-    NEDEN ÖNCELİKLİ: XFF'nin sağ girdisi çoğu zaman Cloudflare'in KENAR sunucusunun adresidir; aynı
-    ziyaretçi her istekte farklı kenardan gelebildiği için farklı kişi sayılıp günlük hak yeniden
-    doğuyordu (canlıda ölçüldü: aynı ziyaretçide sayaç 1 iken sonra 0 göründü).
-    """
-    trust = os.getenv("GUEST_TRUST_CF_HEADER", "").strip().lower()
-    cf = (request.headers.get("cf-connecting-ip") or "").strip()
-    if cf and trust not in ("0", "false", "no"):
-        via_cloudflare = "cloudflare" in (request.headers.get("cdn-loop") or "").lower()
-        if trust in ("1", "true", "yes") or via_cloudflare:
-            return cf
-    fwd = request.headers.get("x-forwarded-for")
-    if fwd:
-        parts = [p.strip() for p in fwd.split(",") if p.strip()]
-        if parts:
-            hops = max(1, _int_env("GUEST_TRUSTED_PROXY_HOPS", 1))
-            return parts[max(0, len(parts) - hops)]
-    return request.client.host if request.client else "<bilinmiyor>"
 
 
 async def _allowance(key: str, cfg: gdl.GuestConfig) -> dict:

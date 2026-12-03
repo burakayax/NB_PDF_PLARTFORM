@@ -25,7 +25,7 @@ import { assignLayouts, hash, renderCover } from "./lib/cover-engine.mjs";
 import { heroFor } from "./lib/heroes.mjs";
 import { splitTitle } from "./lib/blog-cover.mjs";
 
-const DESIGN_VERSION = 3;
+const DESIGN_VERSION = 4;
 const W = 1200;
 const H = 675;
 

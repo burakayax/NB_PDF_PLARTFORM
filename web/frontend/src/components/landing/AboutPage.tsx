@@ -135,7 +135,7 @@ export function AboutPage({ language, onClose }: { language: Language; onClose: 
           "@type": "Organization",
           name: "PDF Platform",
           url: "https://pdfplatform.app",
-          logo: "https://pdfplatform.app/logo.png",
+          logo: "https://pdfplatform.app/icons/icon-512.png",
           description: t.orgDescription,
         })}
       </script>

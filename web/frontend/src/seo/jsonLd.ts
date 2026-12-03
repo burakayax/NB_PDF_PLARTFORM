@@ -58,9 +58,9 @@ function buildOrganization(input: SchemaInput): JsonLdNode {
     url: origin(input.canonicalUrl),
     logo: {
       "@type": "ImageObject",
-      url: `${origin(input.canonicalUrl)}/logo.png`,
-      width: 192,
-      height: 192,
+      url: `${origin(input.canonicalUrl)}/icons/icon-512.png`,
+      width: 512,
+      height: 512,
     },
     description:
       input.language === "tr"

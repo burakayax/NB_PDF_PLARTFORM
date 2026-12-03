@@ -7,13 +7,13 @@ import os
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 
+from app.core.client_ip import client_ip
+
 
 def rate_limit_key_func(request):
-    """TRUST_PROXY=1 iken X-Forwarded-For ilk adresi; aksi halde doğrudan istemci."""
+    """TRUST_PROXY=1 iken taklit edilemeyen istemci IP'si (ortak yardımcı); aksi halde doğrudan istemci."""
     if os.getenv("TRUST_PROXY", "").strip().lower() in ("1", "true", "yes"):
-        forwarded = request.headers.get("x-forwarded-for")
-        if forwarded:
-            return forwarded.split(",")[0].strip()
+        return client_ip(request)
     return get_remote_address(request)
 
 

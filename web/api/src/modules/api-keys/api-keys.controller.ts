@@ -1,19 +1,14 @@
 import type { Request, Response } from "express";
 import { HttpError } from "../../lib/http-error.js";
-import { createApiKey, listApiKeys, revokeApiKey } from "./api-keys.service.js";
+import { API_ACCESS_MESSAGE, createApiKey, listApiKeys, loadApiUser, revokeApiKey } from "./api-keys.service.js";
 
 /** POST /api/api-keys — yeni anahtar üret (ham anahtar yalnız burada döner). */
 export async function createApiKeyController(req: Request, res: Response): Promise<void> {
   const userId = req.authUser?.id;
   if (!userId) throw new HttpError(401, "Oturum gerekli.");
   // API erişimi yalnız Pro/Business (+admin). Free/Starter/Plus anahtar üretemez.
-  const plan = req.authUser?.plan;
-  const isAdmin = req.authUser?.role === "ADMIN";
-  if (!isAdmin && plan !== "PRO" && plan !== "BUSINESS") {
-    throw new HttpError(
-      403,
-      "API erişimi Pro ve İşletme planlarına özeldir. Anahtar oluşturmak için planınızı yükseltin.",
-    );
+  if (!(await loadApiUser(userId))?.apiAccess) {
+    throw new HttpError(403, `${API_ACCESS_MESSAGE} Anahtar oluşturmak için planınızı yükseltin.`);
   }
   const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
   try {

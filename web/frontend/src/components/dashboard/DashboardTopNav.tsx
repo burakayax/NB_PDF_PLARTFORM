@@ -212,10 +212,7 @@ export function DashboardTopNav({
   const { cms } = useSettings();
   const dashboardLogoSrc = useMemo(() => {
     const assets = cms?.assets as { logoUrl?: string } | undefined;
-    return (
-      resolveCmsAssetUrl(assets?.logoUrl, getSaasApiBase()) ??
-      "/navbar-logo.webp"
-    );
+    return resolveCmsAssetUrl(assets?.logoUrl, getSaasApiBase()) ?? null;
   }, [cms]);
   const showCreditsCenter =
     !isTeamMember &&
@@ -336,11 +333,19 @@ export function DashboardTopNav({
           className="h-9 w-9 object-contain lg:hidden"
         />
         {/* Masaüstü: tam uzun logo (CMS'ten override edilebilir) */}
-        <img
-          src={dashboardLogoSrc}
-          alt="PDF Platform"
-          className="hidden h-12 w-auto object-contain lg:block"
-        />
+        {dashboardLogoSrc ? (
+          <img
+            src={dashboardLogoSrc}
+            alt="PDF Platform"
+            className="hidden h-12 w-auto object-contain lg:block"
+          />
+        ) : (
+          // Yazı görsel değil metin: koyu ve açık temada da okunur.
+          <span className="hidden items-center gap-2.5 lg:flex" aria-hidden="true">
+            <img src="/emblem.png" alt="" className="h-11 w-11 object-contain" />
+            <span className="whitespace-nowrap text-lg font-extrabold tracking-tight text-nb-heading">PDF Platform</span>
+          </span>
+        )}
       </button>
 
       {demoChip}

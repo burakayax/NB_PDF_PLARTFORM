@@ -12,6 +12,7 @@
  * Logo her zaman sol üstte. Yazı vektör yoluna çevrilir (font gerekmez).
  */
 
+import { brandLogoFor } from "./brand-logo.mjs";
 import { join } from "node:path";
 
 import sharp from "sharp";
@@ -406,13 +407,11 @@ export function coverSvg({ layout, title, tag = "", hero, heroOpts, accent, w, h
   return { svg, logo: { width: g.logoW, left: g.reel ? 64 : g.m, top: g.logoY } };
 }
 
-const logoCache = new Map();
 export async function renderCover({ publicDir, format = "png", quality = 88, ...spec }) {
   const { svg, logo } = coverSvg(spec);
-  if (!logoCache.has(logo.width)) {
-    logoCache.set(logo.width, await sharp(join(publicDir, "logo.png")).resize({ width: logo.width }).png().toBuffer());
-  }
-  const base = sharp(Buffer.from(svg)).composite([{ input: logoCache.get(logo.width), left: logo.left, top: logo.top }]);
+  const plain = await sharp(Buffer.from(svg)).png().toBuffer();
+  const mark = await brandLogoFor(plain, { publicDir, width: logo.width, left: logo.left, top: logo.top });
+  const base = sharp(plain).composite([{ input: mark, left: logo.left, top: logo.top }]);
   return format === "jpeg"
     ? base.jpeg({ quality, mozjpeg: true }).toBuffer()
     : base.png({ compressionLevel: 9, palette: true, quality: 82, effort: 6 }).toBuffer();
