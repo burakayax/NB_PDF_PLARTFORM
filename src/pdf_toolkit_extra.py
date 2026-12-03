@@ -517,6 +517,8 @@ def resize_pdf_pages(
     src = _open_pdf(input_path, password=password)
     out = _pc.new_pdf()
     try:
+        # Yeni sayfaya yalnız içerik taşınır; doldurulmuş form ve notlar önce içeriğe işlenmezse kaybolur.
+        _aciklamalari_sayfaya_isle(src)
         n = len(src.pages)
         for pno in range(n):
             kw, kh = _pc.page_visual_size(src.pages[pno])
@@ -561,7 +563,7 @@ def flip_pdf(
     """Sayfaları ayna gibi çevirir: horizontal (soldan sağa), vertical (baş aşağı).
 
     Görünen yöne göre uygulanır (döndürülmüş sayfalarda da "yatay" ekrandaki yataydır).
-    Not: Etkileşimli form alanı/not gibi açıklamalar çevrilmez, yalnızca sayfa içeriği çevrilir.
+    Form değerleri ve notlar içerikle birlikte çevrilir (sayfaya işlenir, artık düzenlenemez).
     """
     import pikepdf
 
@@ -578,6 +580,9 @@ def flip_pdf(
         son = toplam if int(to_page) <= 0 else min(toplam, int(to_page))
         if ilk > son:
             raise Exception("Sayfa aralığı geçersiz.")
+        # Form kutuları ve notlar içerikle birlikte çevrilsin diye önce sayfaya işlenir.
+        if any("/Annots" in pdf.pages[i].obj for i in range(ilk - 1, son)):
+            _aciklamalari_sayfaya_isle(pdf)
         for i in range(ilk - 1, son):
             page = pdf.pages[i]
             kutu = [float(x) for x in (page.get("/CropBox") or page.MediaBox)]
@@ -635,6 +640,10 @@ def alternate_mix_pdfs(
                 if k < len(idx):
                     out.pages.append(d.pages[idx[k]])
         toplam = len(out.pages)
+        defaults: dict = {}
+        for d in docs:
+            _pc.collect_form_defaults(out, d, defaults)
+        _pc.rebuild_acroform(out, defaults)
         _pc.save_pdf(out, output_path)
         return {"sayfa": toplam, "belge": len(docs)}
     finally:
@@ -1539,6 +1548,25 @@ def _form_gorunumlerini_hazirla(pdf) -> None:
         del acro["/NeedAppearances"]
 
 
+def _aciklamalari_sayfaya_isle(pdf) -> None:
+    """Form değerlerini ve görünür açıklamaları sayfa içeriğine işler; form kutuları kalkar."""
+    import pikepdf
+
+    _form_gorunumlerini_hazirla(pdf)
+    # ÖNCE görünümler sayfaya işlenir; açıklama nesneleri ancak bundan sonra kalkar.
+    pdf.flatten_annotations("all")
+    # Geriye kalan form kutuları boş / gizlidir (görünümü olmayan imza alanı vb.).
+    for page in pdf.pages:
+        if "/Annots" in page.obj:
+            kalan = [a for a in page.obj["/Annots"] if str(a.get("/Subtype", "")) != "/Widget"]
+            if kalan:
+                page.obj["/Annots"] = pikepdf.Array(kalan)
+            else:
+                del page.obj["/Annots"]
+    if "/AcroForm" in pdf.Root:
+        del pdf.Root["/AcroForm"]
+
+
 def flatten_pdf(input_path: str, output_path: str, password: Optional[str] = None) -> bool:
     """Form alanlarını ve görünür açıklamaları sayfa içeriğine işler (düzleştirir).
 
@@ -1554,19 +1582,7 @@ def flatten_pdf(input_path: str, output_path: str, password: Optional[str] = Non
         # pikepdf password varsayılanı "" (parolasız); None geçmek bazı sürümlerde
         # TypeError verir. Her zaman string geçiyoruz.
         with pikepdf.open(input_path, password=op) as pdf:
-            _form_gorunumlerini_hazirla(pdf)
-            # ÖNCE görünümler sayfaya işlenir; açıklama nesneleri ancak bundan sonra kalkar.
-            pdf.flatten_annotations("all")
-            # Geriye kalan form kutuları boş / gizlidir (görünümü olmayan imza alanı vb.).
-            for page in pdf.pages:
-                if "/Annots" in page.obj:
-                    kalan = [a for a in page.obj["/Annots"] if str(a.get("/Subtype", "")) != "/Widget"]
-                    if kalan:
-                        page.obj["/Annots"] = pikepdf.Array(kalan)
-                    else:
-                        del page.obj["/Annots"]
-            if "/AcroForm" in pdf.Root:
-                del pdf.Root["/AcroForm"]
+            _aciklamalari_sayfaya_isle(pdf)
             pdf.save(output_path, compress_streams=True)
     except pikepdf.PasswordError:
         raise Exception("PDF şifreli; düzleştirmek için doğru parolayı girin.")

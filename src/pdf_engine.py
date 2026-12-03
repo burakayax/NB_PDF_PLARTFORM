@@ -1418,6 +1418,14 @@ def pdf_to_word(
         if is_pdf_encrypted(pdf_path) and not password:
             raise Exception(f"PDF’ten Word’e dönüşüm için şifre gerekli: {os.path.basename(pdf_path)}")
 
+        # Yan / ters görünen sayfalar düz okunmazsa Word'de her harf ayrı satıra düşer.
+        from src.pdfcore.orientation import upright_copy
+
+        with tempfile.TemporaryDirectory() as yon_dir:
+            duz = upright_copy(pdf_path, yon_dir, password)
+            if duz != pdf_path:
+                return pdf_to_word(duz, docx_path, progress_callback, None, reduced_quality=reduced_quality)
+
         # TARANMIŞ (görüntü) PDF ise: pdf2docx sayfayı DÜZENLENEMEZ FOTOĞRAF olarak gömerdi.
         # Bunun yerine OCR ile GERÇEK düzenlenebilir metin çıkar (EasyOCR kuruluysa o, yoksa
         # Tesseract — starter planda Tesseract). Dijital PDF'ler aşağıdaki normal zincire düşer.
@@ -2106,9 +2114,12 @@ def _merge_pdfs_pikepdf(
         finally:
             doc.close()
 
+    from src.pdfcore import pages as _pc
+
     merged = pikepdf.Pdf.new()
     total = max(1, total_pages + 1)
     current_page = 0
+    form_defaults: Dict[str, Any] = {}
 
     try:
         for pdf in pdf_list:
@@ -2133,12 +2144,14 @@ def _merge_pdfs_pikepdf(
                         )
                         if res is False:
                             raise Exception("İşlem iptal edildi.")
+                _pc.collect_form_defaults(merged, src, form_defaults)
             finally:
                 src.close()
                 gc.collect()
 
         if progress_callback:
             progress_callback(total, total, "PDF yazılıyor...")
+        _pc.rebuild_acroform(merged, form_defaults)
         merged.save(
             output_path,
             compress_streams=True,
@@ -2448,6 +2461,14 @@ def _excel_hucre_degeri(ham: str):
         return metin, False
 
     aday = temiz.replace(" ", "")
+    # KOD, SAYI DEĞİL: "00123" (stok/müşteri kodu, telefon) sayıya çevrilirse baştaki sıfırlar
+    # silinir; 15 haneden uzun diziler (kart/hesap no) Excel'de son hanelerini kaybeder.
+    rakamlar = aday.lstrip("+-")
+    if re.match(r"^0\d", rakamlar) or (rakamlar.isdigit() and len(rakamlar) > 15):
+        return metin, False
+    # Yalnız nokta ve üçlü gruplar: Türkçe binlik ayracı ("1.250" = bin iki yüz elli, 1,25 değil).
+    if re.match(r"^[1-9]\d{0,2}(\.\d{3})+$", rakamlar):
+        aday = aday.replace(".", "")
     son_nokta = aday.rfind(".")
     son_virgul = aday.rfind(",")
     if son_virgul > son_nokta:
@@ -2473,6 +2494,10 @@ def _excel_hucre_degeri(ham: str):
     if not ondalikli and sayi == int(sayi) and abs(sayi) < 1e15:
         return int(sayi), True
     return sayi, True
+
+
+class _OkunacakMetinYok(Exception):
+    """PDF'te aktarılacak metin yok; iletisi kullanıcıya olduğu gibi gösterilir."""
 
 
 def _pdf_tables_to_excel(pdf_path: str, xlsx_path: str, progress_callback=None, password: Optional[str] = None) -> bool:
@@ -2669,10 +2694,15 @@ def _pdf_tables_to_excel(pdf_path: str, xlsx_path: str, progress_callback=None, 
             tws.freeze_panes = "A2"
 
         if current_row == 1 and not text_pages:
-            ws.cell(row=1, column=1, value="İçerik bulunamadı.")
+            # Boş dosya teslim edip hak düşürmek yerine sebebi söyle.
+            raise _OkunacakMetinYok(
+                "Bu PDF'te okunacak metin yok (taranmış sayfa olabilir). Excel'e aktarılacak veri bulunamadı."
+            )
 
         wb.save(xlsx_path)
         return True
+    except _OkunacakMetinYok:
+        raise
     except Exception as e:
         raise Exception(f"PDF tablo -> Excel Hatası: {e}") from e
 
@@ -2699,9 +2729,19 @@ def pdf_text_to_excel(
     preserve_tables=True ise önce tablo yapısını korumaya çalışır.
     Aksi halde sayfa/satır bazlı metin aktarımı yapar.
     """
+    # Yan / ters görünen sayfalar düz okunmazsa hücreler tersten yazılır.
+    from src.pdfcore.orientation import upright_copy
+
+    with tempfile.TemporaryDirectory() as yon_dir:
+        duz = upright_copy(pdf_path, yon_dir, password)
+        if duz != pdf_path:
+            return pdf_text_to_excel(duz, xlsx_path, progress_callback, preserve_tables, None)
+
     if preserve_tables:
         try:
             return _pdf_tables_to_excel(pdf_path, xlsx_path, progress_callback=progress_callback, password=password)
+        except _OkunacakMetinYok:
+            raise
         except Exception as e:
             raise Exception(f"PDF -> Excel (tablo koruma) Hatası: {e}") from e
 
