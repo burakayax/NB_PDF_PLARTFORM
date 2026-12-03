@@ -41,6 +41,7 @@ import { localizedPath } from "../src/seo/enSlugs.mjs";
 import { AUDIENCE_TAGS, audiencePath } from "../src/content/audienceTags.mjs";
 import { BRAND_SOCIAL_LINKS } from "../src/seo/brandSocialLinks.mjs";
 import { relatedBlogPosts } from "../src/seo/relatedPosts.mjs";
+import { PUBLIC_RATINGS_ENABLED } from "../src/seo/ratingsPublic.mjs";
 import { RATING_BEST, RATING_WORST, TOOL_RATINGS } from "../src/seo/toolRatings.mjs";
 import { writeRssFeeds, rssDiscoveryLink } from "./generate-rss.mjs";
 import { writeBlogCovers } from "./generate-covers.mjs";
@@ -508,7 +509,7 @@ function renderStructuredData(baseUrl, routePath, meta, lang) {
       // Yıldızlar — YALNIZCA eşiği geçmiş gerçek oylar. Uydurma ortalama yok:
       // kayıt yoksa alan hiç eklenmez. Uygulama tarafı (src/seo/jsonLd.ts) aynı
       // dosyayı okur; ikisi ayrışırsa sayfa açılınca yıldızlar kaybolurdu.
-      ...(meta.slug && TOOL_RATINGS[meta.slug]
+      ...(PUBLIC_RATINGS_ENABLED && meta.slug && TOOL_RATINGS[meta.slug]
         ? {
             aggregateRating: {
               "@type": "AggregateRating",
@@ -726,7 +727,7 @@ function renderVisibleBody(baseUrl, meta, lang) {
 
   // Yayınlanmış (≥10 gerçek oy) araç puanı: JSON-LD'deki aggregateRating'in sayfada GÖRÜNÜR karşılığı.
   // Google yalnızca ziyaretçiye görünen puanın işaretlenmesine izin veriyor. Puan yoksa hiçbir şey basılmaz.
-  if (meta.kind === "tool" && meta.slug && TOOL_RATINGS[meta.slug]) {
+  if (PUBLIC_RATINGS_ENABLED && meta.kind === "tool" && meta.slug && TOOL_RATINGS[meta.slug]) {
     const r = TOOL_RATINGS[meta.slug];
     const sayi = String(r.ratingValue).replace(".", lang === "tr" ? "," : ".");
     parts.push(

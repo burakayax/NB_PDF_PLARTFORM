@@ -1,5 +1,6 @@
 export type JsonLdNode = Record<string, unknown>;
 
+import { PUBLIC_RATINGS_ENABLED } from "./ratingsPublic.mjs";
 import { RATING_BEST, RATING_WORST, TOOL_RATINGS } from "./toolRatings.mjs";
 
 type SchemaInput = {
@@ -87,7 +88,7 @@ function buildOrganization(input: SchemaInput): JsonLdNode {
  * yalnızca statik tarafta olsaydı sayfa açılınca kaybolurdu.
  */
 function buildAggregateRating(toolSlug: string | undefined): JsonLdNode | null {
-  if (!toolSlug) return null;
+  if (!PUBLIC_RATINGS_ENABLED || !toolSlug) return null;
   const r = TOOL_RATINGS[toolSlug];
   if (!r) return null;
   return {

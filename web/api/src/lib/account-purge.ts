@@ -21,6 +21,11 @@ export async function purgeUserDataBeforeDelete(userId: string): Promise<{ scans
   await releaseTeamBeforeOwnerDeletion(userId);
   // Demo hesabında yasal kayıtlar hesapla birlikte silinmeden önce ayrı arşive alınır.
   await archiveDemoRecordsBeforeDelete(userId);
+  // Araç puanı yorumuna bağlanan kimlik ve e-posta: hesap silinince koparılır (puan ve yorum kalır).
+  await prisma.toolRating.updateMany({
+    where: { userId },
+    data: { userId: null, contactEmail: null },
+  });
   const [scans, memberships] = await Promise.all([
     prisma.scannedDocument.deleteMany({ where: { userId } }),
     prisma.teamMember.deleteMany({ where: { userId } }),

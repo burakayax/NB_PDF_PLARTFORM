@@ -86,6 +86,47 @@ export async function releaseFinishedDemos(now: Date = new Date()): Promise<numb
   return n;
 }
 
+/**
+ * SİLİNMİŞ DEMO KAYDINDA KİŞİSEL VERİ SAKLAMA SÜRESİ (KVKK md. 4 "amaçla sınırlı saklama", md. 7).
+ * Yönetici demoyu silince ad, şirket ve not hemen silinir; e-posta adresi itiraz/ispat için 1 yıl
+ * kalır (silinen demo arşiviyle aynı süre, `DEMO_ARCHIVE_RETENTION_DAYS`). Süre dolunca e-posta ve
+ * kalan kişisel alanlar anonimleştirilir; tarihler ve sayaçlar (kişisel veri değil) kalır.
+ * Görev günlük çalışır; Yönetmelik'in periyodik imha için koyduğu 6 ay üst sınırının çok altında.
+ */
+export const DELETED_DEMO_PERSONAL_DATA_DAYS = 365;
+export const ANONYMIZED_EMAIL_SUFFIX = "@anonim.invalid";
+
+export async function anonymizeDeletedDemoRecords(now: Date = new Date()): Promise<number> {
+  const cutoff = new Date(now.getTime() - DELETED_DEMO_PERSONAL_DATA_DAYS * 86_400_000);
+  const rows = await prisma.demoAccount.findMany({
+    where: { purgedAt: { lte: cutoff }, NOT: { emailSnapshot: { endsWith: ANONYMIZED_EMAIL_SUFFIX } } },
+    select: { id: true },
+  });
+  for (const row of rows) {
+    await prisma.demoAccount.update({
+      where: { id: row.id },
+      data: {
+        emailSnapshot: `silindi-${row.id.slice(0, 8)}${ANONYMIZED_EMAIL_SUFFIX}`,
+        nameSnapshot: null,
+        company: null,
+        note: null,
+        cookieChoice: null,
+        emailError: null,
+      },
+    });
+  }
+  if (rows.length > 0) {
+    await prisma.adminAuditLog.create({
+      data: {
+        userEmail: "system@retention",
+        action: "RETENTION_ANONYMIZE_DEMO_RECORDS",
+        summary: `${rows.length} silinmiş demo kaydı anonimleştirildi (silinmeden ${DELETED_DEMO_PERSONAL_DATA_DAYS} gün sonra).`,
+      },
+    });
+  }
+  return rows.length;
+}
+
 /** Demonun fiilen bittiği an; henüz bitmediyse null. */
 export function demoFinishedAt(
   a: Pick<DemoAccount, "convertedAt" | "endedAt" | "suspendedAt" | "startsAt" | "endsAt" | "firstLoginDeadline">,

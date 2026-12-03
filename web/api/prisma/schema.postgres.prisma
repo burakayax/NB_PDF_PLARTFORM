@@ -1148,6 +1148,13 @@ model ToolRating {
   /// IP + tarayıcı imzasının karması. Ham IP SAKLANMAZ.
   voterHash String   @map("voter_hash")
   createdAt DateTime @default(now()) @map("created_at")
+  /// Geri dönüş için: yorumu bırakan GİRİŞLİ üyenin kimliği (yalnız "haber verin" dediyse).
+  userId       String?   @map("user_id")
+  /// Geri dönüş için: kişinin kendi yazdığı e-posta (isteğe bağlı; yalnız bu geri bildirime yanıt için kullanılır).
+  contactEmail String?   @map("contact_email")
+  /// Yöneticinin yanıtı gönderildiği an ve metni (denetim için).
+  repliedAt    DateTime? @map("replied_at")
+  replyText    String?   @map("reply_text")
 
   @@unique([toolSlug, voterHash])
   @@index([toolSlug])

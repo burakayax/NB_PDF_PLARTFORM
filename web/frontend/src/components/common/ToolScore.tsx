@@ -3,7 +3,9 @@ import { Star } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { buildSaasApiUrl } from "../../api/saasHttp";
 import { myRatingFor, rememberVote } from "../../lib/toolRatingMemory";
+import { PUBLIC_RATINGS_ENABLED } from "../../seo/ratingsPublic.mjs";
 import { COMMENT_ASKED_BELOW } from "./ToolRating";
+import { FeedbackContactFields, ratingRequestHeaders, useFeedbackContact } from "./FeedbackContact";
 
 /**
  * Araç sayfasındaki KALICI puan satırı — ortalama + yıldızlar + oy sayısı.
@@ -38,10 +40,11 @@ const L = {
     change: "Puanını değiştir",
     star: (n: number) => `${n} yıldız ver`,
     saving: "Kaydediliyor…",
-    placeholder: "Ne olmadı? (isteğe bağlı)",
+    placeholder: "Eksik ya da öneriniz var mı? (isteğe bağlı)",
     send: "Gönder",
     skip: "Geç",
     thanksLow: "Teşekkürler — bakacağız.",
+    thanksReply: "Teşekkürler — düzelince size haber vereceğiz.",
   },
   en: {
     none: "Be the first to rate this tool",
@@ -51,10 +54,11 @@ const L = {
     change: "Change your rating",
     star: (n: number) => `Rate ${n} stars`,
     saving: "Saving…",
-    placeholder: "What didn't work? (optional)",
+    placeholder: "Anything missing, or a suggestion? (optional)",
     send: "Send",
     skip: "Skip",
     thanksLow: "Thanks — we'll look into it.",
+    thanksReply: "Thanks — we'll let you know once it's fixed.",
   },
 } as const;
 
@@ -107,6 +111,8 @@ export function ToolScore({
   const [commentFor, setCommentFor] = useState<number | null>(null);
   const [comment, setComment] = useState("");
   const [commentSent, setCommentSent] = useState(false);
+  const contact = useFeedbackContact();
+  const [replyPromised, setReplyPromised] = useState(false);
 
   const load = useCallback(
     async (target: string, signal?: AbortSignal) => {
@@ -141,7 +147,7 @@ export function ToolScore({
     try {
       const res = await fetch(buildSaasApiUrl(`/api/tool-rating/${encodeURIComponent(slug)}`), {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: ratingRequestHeaders(),
         body: JSON.stringify({ value }),
       });
       if (!res.ok) throw new Error(String(res.status));
@@ -186,10 +192,11 @@ export function ToolScore({
     try {
       const res = await fetch(buildSaasApiUrl(`/api/tool-rating/${encodeURIComponent(slug)}`), {
         method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ value, comment: text }),
+        headers: ratingRequestHeaders(),
+        body: JSON.stringify({ value, comment: text, ...contact.extra() }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      setReplyPromised(contact.wantsReply());
       setCommentSent(true);
     } catch {
       // Açıklama gidemediyse oy yine de kayıtlı; kullanıcıyı uğraştırmaya değmez.
@@ -212,7 +219,7 @@ export function ToolScore({
   const hasVotes = summary.ratingCount > 0;
   // Yıldızlar: kendi oyu varsa onu gösterir (kullanıcı kendi kararını görmeli),
   // yoksa ortalamayı.
-  const shown = hover || mine || (hasVotes ? Math.round(summary.ratingValue) : 0);
+  const shown = hover || mine || (PUBLIC_RATINGS_ENABLED && hasVotes ? Math.round(summary.ratingValue) : 0);
   const average = summary.ratingValue.toLocaleString(language === "tr" ? "tr-TR" : "en-US", {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
@@ -243,7 +250,7 @@ export function ToolScore({
         ))}
       </div>
 
-      {hasVotes ? (
+      {!PUBLIC_RATINGS_ENABLED ? null : hasVotes ? (
         <span className="text-[13px] text-slate-300">
           <span className="font-semibold text-slate-200">{average}</span>{" "}
           <span className="text-slate-400">·</span>{" "}
@@ -263,7 +270,8 @@ export function ToolScore({
       {/* Düşük puan verildiyse sebebini sor. `w-full` sayesinde esnek satırda
           kendi satırına iner ve satırın hizasını (ör. ortalı) korur. */}
       {commentFor !== null ? (
-        <div className="flex w-full flex-col gap-2 pt-1 sm:flex-row sm:items-center">
+        <div className="flex w-full flex-col gap-2 pt-1">
+         <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center">
           <input
             type="text"
             value={comment}
@@ -294,11 +302,15 @@ export function ToolScore({
               {t.skip}
             </button>
           </div>
+         </div>
+         {comment.trim() ? <FeedbackContactFields language={language} state={contact} /> : null}
         </div>
       ) : null}
 
       {commentSent ? (
-        <span className="w-full pt-0.5 text-[12px] text-slate-300">{t.thanksLow}</span>
+        <span className="w-full pt-0.5 text-[12px] text-slate-300">
+          {replyPromised ? t.thanksReply : t.thanksLow}
+        </span>
       ) : null}
     </div>
   );
