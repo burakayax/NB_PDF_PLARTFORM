@@ -1792,6 +1792,8 @@ def render_url_via_browser(
     output_path: str,
     request_guard: Optional[Callable[[str], bool]] = None,
     timeout_ms: int = 45000,
+    proxy_server: Optional[str] = None,
+    html: Optional[str] = None,
 ) -> bool:
     """Gerçek Chromium (Playwright) ile URL'yi olduğu gibi PDF'e basar.
 
@@ -1801,9 +1803,9 @@ def render_url_via_browser(
     (flexbox/grid, webfont) düzgün işleyemediği için stilsiz, bozuk karakterli
     çıktı veriyordu; bu fonksiyon birincil motor olarak onların yerini alır.
 
-    request_guard verilirse, sayfanın yaptığı HER alt istek (görsel/CSS/font)
-    bu callback'ten geçer — SSRF/DNS-rebinding koruması ana belgeyle sınırlı
-    kalmaz, tüm kaynaklara uygulanır. Playwright kurulu değilse veya render
+    request_guard her istekte çağrılır (önbellek yok). proxy_server verilirse tarayıcının TÜM
+    trafiği (yönlendirmeler ve sonradan gezinme dahil, localhost da) o vekilden geçer.
+    html verilirse adres yerine bu metin, JavaScript kapalı olarak basılır. Playwright kurulu değilse veya render
     başarısız olursa False döner (çağıran yedek motora düşer).
     """
     try:
@@ -1812,40 +1814,31 @@ def render_url_via_browser(
         return False
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
+            launch_args: dict = {
+                "args": [
+                    "--no-sandbox",
+                    "--disable-dev-shm-usage",
+                    "--disable-quic",
+                    "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
+                ]
+            }
+            if proxy_server:
+                launch_args["proxy"] = {"server": proxy_server, "bypass": "<-loopback>"}
+            browser = p.chromium.launch(**launch_args)
             try:
                 context = browser.new_context(
                     user_agent="Mozilla/5.0 (compatible; PDFPlatformBot/1.0; +https://pdfplatform.app)",
+                    service_workers="block",
+                    java_script_enabled=html is None,
                 )
                 page = context.new_page()
                 if request_guard is not None:
-                    # Host başına önbellek: aynı alan adına (ör. Wikipedia'da
-                    # tek sayfa ~40 alt istek yapıyor, çoğu aynı CDN host'una)
-                    # her seferinde DNS sorgusu yapmak hem yavaş hem de
-                    # Playwright'ın eşzamanlı istek dağıtıcısında ara sıra
-                    # yarış durumuna (route.request erişiminde TypeError)
-                    # yol açıp ana belge isteğini iptal ettirebiliyordu —
-                    # kullanıcıya boş sayfa olarak yansıyordu.
-                    _guard_cache: Dict[str, bool] = {}
-
                     # DİKKAT: Playwright, handler'ın parametre SAYISINA bakıp
                     # 2+ parametreli fonksiyonları (route, request) ikilisiyle
-                    # çağırıyor. request_guard/_guard_cache'i "varsayılan
-                    # parametre" hilesiyle bağlamak handler'ı 2 parametreliymiş
-                    # gibi gösteriyor; Playwright ikinci argümana GERÇEK
-                    # request nesnesini basıp closure'ı bozuyordu (ana belge
-                    # isteği sessizce iptal oluyor, kullanıcı boş PDF görüyordu).
-                    # Bu yüzden TEK parametreli, dış değişkenlere closure ile
-                    # erişen bir fonksiyon kullanılmalı.
+                    # çağırıyor; bu yüzden handler TEK parametreli olmalı.
                     def _route(route):
                         try:
-                            req_url = route.request.url
-                            host = urlsplit(req_url).netloc
-                            if host in _guard_cache:
-                                allowed = _guard_cache[host]
-                            else:
-                                allowed = bool(request_guard(req_url))
-                                _guard_cache[host] = allowed
+                            allowed = bool(request_guard(route.request.url))
                         except Exception:
                             allowed = False
                         try:
@@ -1857,7 +1850,10 @@ def render_url_via_browser(
                             pass
                     page.route("**/*", _route)
                 try:
-                    page.goto(url, wait_until="networkidle", timeout=timeout_ms)
+                    if html is not None:
+                        page.set_content(html, wait_until="load", timeout=timeout_ms)
+                    else:
+                        page.goto(url, wait_until="networkidle", timeout=timeout_ms)
                 except _PwError:
                     # Ağ hiç durulmadı (ör. sürekli analytics isteği) — sayfa
                     # yine de DOM'a yüklenmiş olabilir, elimizdekiyle devam et.
@@ -1876,7 +1872,67 @@ def render_url_via_browser(
     return os.path.isfile(output_path) and os.path.getsize(output_path) > 32
 
 
-def html_to_pdf_file(html: str, output_path: str, base_url: Optional[str] = None) -> bool:
+def _uzak_kaynaklari_sok(html_text: str) -> str:
+    """Gömülü olmayan her kaynağı (görsel, stil, çerçeve, @import, url()) HTML'den çıkarır."""
+    from html import escape
+    from html.parser import HTMLParser
+
+    atilan = {"script", "iframe", "frame", "frameset", "object", "embed", "applet", "link", "base", "meta"}
+    adresli = {"src", "srcset", "background", "poster", "data", "href", "xlink:href", "lowsrc", "dynsrc",
+               "action", "formaction", "archive", "codebase", "code", "profile", "manifest"}
+
+    def css_guvenli(css: str) -> bool:
+        d = css.lower()
+        return not any(k in d for k in ("url", "@import", "\\", "image-set", "expression"))
+
+    class _Suzgec(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__(convert_charrefs=True)
+            self.out: list[str] = []
+            self.raw: Optional[str] = None  # içinde olunan script/style
+            self.css: list[str] = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag in ("script", "style"):
+                self.raw, self.css = tag, []
+                return
+            if tag in atilan:
+                return
+            parts = [tag]
+            for name, value in attrs:
+                value = value or ""
+                if name.startswith("on") or (name == "style" and not css_guvenli(value)):
+                    continue
+                if name in adresli and not (tag == "a" and name == "href"):
+                    if not value.strip().lower().startswith(("data:", "#")):
+                        continue
+                parts.append(f'{name}="{escape(value)}"')
+            self.out.append("<" + " ".join(parts) + ">")
+
+        def handle_endtag(self, tag):
+            if tag == self.raw:
+                css = "".join(self.css)
+                if tag == "style" and css_guvenli(css):
+                    self.out.append(f"<style>{css}</style>")
+                self.raw = None
+            elif tag not in atilan:
+                self.out.append(f"</{tag}>")
+
+        def handle_data(self, data):
+            if self.raw:
+                self.css.append(data)
+            else:
+                self.out.append(escape(data, quote=False))
+
+    f = _Suzgec()
+    f.feed(html_text or "")
+    f.close()
+    return '<meta charset="utf-8">' + "".join(f.out)
+
+
+def html_to_pdf_file(
+    html: str, output_path: str, base_url: Optional[str] = None, allow_remote: bool = True
+) -> bool:
     """Önce wkhtmltopdf (daha uyumlu), sonra xhtml2pdf dener.
 
     Bu, render_url_via_browser (Playwright) kullanılamadığında ya da ham HTML
@@ -1884,6 +1940,17 @@ def html_to_pdf_file(html: str, output_path: str, base_url: Optional[str] = None
     wkhtmltopdf sistemde yoksa xhtml2pdf ile devam eder (sınırlı CSS desteği).
     Her ikisi de başarısız olursa kullanıcı dostu bir hata mesajı fırlatır.
     """
+    ek_bayraklar: list[str] = []
+    if not allow_remote:
+        # Web sunucusu: kullanıcı HTML'i iç ağa istek attıramasın. Kaynaklar sökülür; kaçan olursa
+        # wkhtmltopdf kapalı bir vekile yönlendirildiği için dışarı çıkamaz.
+        html = _uzak_kaynaklari_sok(html)
+        base_url = None
+        ek_bayraklar = [
+            "--proxy", "http://127.0.0.1:9",
+            "--load-error-handling", "ignore",
+            "--load-media-error-handling", "ignore",
+        ]
     wk = shutil.which("wkhtmltopdf")
     if wk:
         # NOT: pdfkit (Python sarmalayıcısı) CVE-2025-26240 nedeniyle kaldırıldı;
@@ -1903,6 +1970,7 @@ def html_to_pdf_file(html: str, output_path: str, base_url: Optional[str] = None
                     "--disable-javascript",
                     "--disable-local-file-access",
                     "--disable-smart-shrinking",
+                    *ek_bayraklar,
                     "-",  # HTML'i stdin'den oku
                     output_path,
                 ],
@@ -1951,6 +2019,7 @@ def html_to_pdf_file(html: str, output_path: str, base_url: Optional[str] = None
                 dest=out,
                 encoding="utf-8",
                 path_base=base_url or None,
+                link_callback=None if allow_remote else (lambda uri, _rel: uri if uri.startswith("data:") else ""),
             )
         return not status.err and os.path.isfile(output_path) and os.path.getsize(output_path) > 32
 

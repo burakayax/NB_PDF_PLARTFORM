@@ -11,22 +11,12 @@ from typing import Annotated
 
 from fastapi import Depends, Header, HTTPException, Request, status
 
+from app.core.client_ip import client_ip
+
 
 def get_request_client_ip(request: Request) -> str:
-    """
-    Prefer the left-most X-Forwarded-For hop when present (use only behind a trusted reverse proxy).
-
-    Spoofing risk: if this app is exposed directly to clients, configure your edge to strip
-    untrusted X-Forwarded-For or stop reading it.
-    """
-    xff = request.headers.get("x-forwarded-for") or request.headers.get("X-Forwarded-For")
-    if xff:
-        part = xff.split(",")[0].strip()
-        if part:
-            return part
-    if request.client and request.client.host:
-        return request.client.host
-    return "unknown"
+    """Ortak, istemcinin taklit edemeyeceği IP yardımcısı."""
+    return client_ip(request)
 
 
 def optional_nb_device_id(
