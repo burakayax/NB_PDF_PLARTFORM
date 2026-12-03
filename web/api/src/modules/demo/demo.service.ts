@@ -216,7 +216,8 @@ export async function createDemo(input: CreateDemoInput, actor: AdminActor) {
   const password = resolvePassword(input.password);
   const fullName = `${input.firstName} ${input.lastName}`.trim();
 
-  const user = await prisma.user.create({
+  const user = await prisma.user
+    .create({
     data: {
       email,
       firstName: input.firstName,
@@ -232,7 +233,14 @@ export async function createDemo(input: CreateDemoInput, actor: AdminActor) {
       preferredLanguage: "tr",
       marketingConsent: false,
     },
-  });
+  })
+    .catch((e: unknown) => {
+      // İki yönetici aynı anda aynı adrese demo açarsa ikincisi anlaşılır bir cevap alır.
+      if (typeof e === "object" && e !== null && (e as { code?: string }).code === "P2002") {
+        throw new HttpError(409, "Bu e-posta ile zaten bir hesap var. Demo yalnız yeni adrese açılır.");
+      }
+      throw e;
+    });
   let account: DemoAccount;
   try {
     await createOrganizationForUser(user.id, fullName || email, input.plan);
@@ -505,6 +513,10 @@ export async function applyDemoAction(id: string, input: DemoAction, actor: Admi
   } else if (input.action === "set-end") {
     if (input.endsAt <= now) throw new HttpError(400, "Bitiş tarihi gelecekte olmalı.");
     if (a.startsAt && input.endsAt <= a.startsAt) throw new HttpError(400, "Bitiş tarihi başlangıçtan sonra olmalı.");
+    // Yeni demo açarken uygulanan "en fazla 1 yıl" sınırı burada da geçerli.
+    if (input.endsAt.getTime() - (a.startsAt ?? now).getTime() > MAX_DURATION_HOURS * HOUR_MS) {
+      throw new HttpError(400, "Demo en fazla 1 yıl olabilir.");
+    }
     summary = "Demo bitiş tarihi değiştirildi";
     data = { endsAt: input.endsAt, endedAt: null, ...(a.startsAt ? {} : { startsAt: now }) };
   } else if (input.action === "suspend") {
@@ -530,6 +542,8 @@ export async function applyDemoAction(id: string, input: DemoAction, actor: Admi
   if (isDemoFinished(demoStatus(updated, now))) {
     await releaseFinishedDemo(updated, now);
   } else {
+    // Yeniden açıldı: listeden kaldırılmış kayıt da ana listeye döner (süren demo gizli kalmasın).
+    if (updated.listHiddenAt) updated = await prisma.demoAccount.update({ where: { id }, data: { listHiddenAt: null } });
     // Yeniden açıldı: ücretsiz hesap tekrar demo olur; yeni bitişte bilgi ekranı yine gösterilir.
     if (updated.releasedAt) {
       updated = await prisma.demoAccount.update({ where: { id }, data: { releasedAt: null, noticeSeenAt: null } });
