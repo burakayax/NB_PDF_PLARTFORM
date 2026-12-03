@@ -46,16 +46,43 @@ def test_page_operations_keep_filled_fields(tmp_path, islem):
     assert _fields(out)[0] == ("ad", "Ayse Yilmaz")
 
 
-@pytest.mark.parametrize("islem", ["boyutlandir", "cevir"])
-def test_resize_and_flip_bake_field_values_into_page(tmp_path, islem):
+def test_flip_bakes_field_values_into_page(tmp_path):
     f = _form(tmp_path / "f.pdf")
     out = str(tmp_path / "o.pdf")
-    if islem == "boyutlandir":
-        ptx.resize_pdf_pages(f, out, size="a5")
-    else:
-        ptx.flip_pdf(f, out)
+    ptx.flip_pdf(f, out)
     with PdfiumReader(out) as r:
         assert "Ayse Yilmaz" in r.text(0)
+
+
+def test_resize_keeps_form_links_and_bookmarks(tmp_path):
+    src = str(tmp_path / "s.pdf")
+    c = canvas.Canvas(src, pagesize=(600, 800))
+    c.bookmarkPage("bir")
+    c.addOutlineEntry("Bolum", "bir")
+    c.drawString(60, 740, "web baglantisi")
+    c.linkURL("https://example.com", (60, 736, 200, 752))
+    c.acroForm.textfield(name="ad", x=140, y=600, width=200, height=20, value="Ayse Yilmaz")
+    c.showPage()
+    c.drawString(60, 740, "ikinci")
+    c.save()
+    with pikepdf.open(src, allow_overwriting_input=True) as pdf:
+        with pdf.open_outline() as outline:
+            outline.root[0].destination = pikepdf.Array([pdf.pages[0].obj, pikepdf.Name.XYZ, 60, 740, 0])
+        pdf.save(src)
+
+    out = str(tmp_path / "o.pdf")
+    ptx.resize_pdf_pages(src, out, size="custom", custom_w_mm=105.8333, custom_h_mm=141.1111)  # 300×400 pt
+
+    assert _fields(out) == [("ad", "Ayse Yilmaz")]
+    with pikepdf.open(out) as pdf:
+        annots = {str(a["/Subtype"]): [round(float(v)) for v in a["/Rect"]] for a in pdf.pages[0].obj["/Annots"]}
+        assert annots == {"/Link": [30, 368, 100, 376], "/Widget": [70, 300, 170, 310]}
+        assert [round(float(v)) for v in pdf.pages[0].obj["/MediaBox"]] == [0, 0, 300, 400]
+        with pdf.open_outline() as outline:
+            hedef = outline.root[0].destination
+        assert [round(float(v)) for v in list(hedef)[2:4]] == [30, 370]
+    with PdfiumReader(out) as r:
+        assert "web baglantisi" in r.text(0)
 
 
 def _lines(path, rotate):

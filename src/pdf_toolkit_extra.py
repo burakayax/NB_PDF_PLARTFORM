@@ -482,6 +482,98 @@ _SAYFA_BOYUTLARI_MM = {
 }
 
 
+def _sayfayi_olcekle(pdf, page, w: float, h: float, sx: float, sy: float, tasinan: set) -> tuple:
+    """Sayfanın görünür alanını (sx, sy) ile ölçekleyip w×h kâğıda ortalar; açıklamaları da taşır."""
+    import re
+
+    import pikepdf
+
+    x0, y0, x1, y1 = _pc.page_box(page)
+    e = (w - (x1 - x0) * sx) / 2.0 - sx * x0
+    f = (h - (y1 - y0) * sy) / 2.0 - sy * y0
+
+    def nokta(dizi) -> "pikepdf.Array":
+        return pikepdf.Array([round(float(v) * (sx if k % 2 == 0 else sy) + (e if k % 2 == 0 else f), 4)
+                              for k, v in enumerate(dizi)])
+
+    # Eski içerik tek bir form nesnesine alınır: içeride dengesiz q/Q olsa bile ölçek bozulmaz,
+    # kırpma kutusu dışındaki (gizli) içerik de kenar boşluğu açılınca görünmez.
+    kaynaklar = _pc._inherited(page, "/Resources", pikepdf.Dictionary())
+    page.contents_coalesce()
+    icerik = page.obj.get("/Contents")
+    form = pdf.make_stream(icerik.read_bytes() if icerik is not None else b"")
+    form["/Type"] = pikepdf.Name.XObject
+    form["/Subtype"] = pikepdf.Name.Form
+    form["/BBox"] = pikepdf.Array([x0, y0, x1, y1])
+    form["/Resources"] = kaynaklar
+    if "/Group" in page.obj:  # saydamlık grubu korunmazsa karışım renkleri değişir
+        form["/Group"] = page.obj["/Group"]
+    page.obj["/Resources"] = pikepdf.Dictionary(XObject=pikepdf.Dictionary(NbPg=form))
+    cizim = f"q {sx:.8f} 0 0 {sy:.8f} {e:.6f} {f:.6f} cm /NbPg Do Q\n"
+    page.obj["/Contents"] = pdf.make_stream(cizim.encode("ascii"))
+
+    for annot in page.obj.get("/Annots", []):
+        if annot.is_indirect:
+            if annot.objgen in tasinan:
+                continue
+            tasinan.add(annot.objgen)
+        for anahtar in ("/Rect", "/QuadPoints", "/L", "/Vertices", "/CL"):
+            if anahtar in annot:
+                annot[anahtar] = nokta(annot[anahtar])
+        if "/InkList" in annot:
+            annot["/InkList"] = pikepdf.Array([nokta(yol) for yol in annot["/InkList"]])
+        # Alan düzenlenince görüntüleyici yazıyı yeniden çizer; punto da kutuyla küçülsün.
+        for sahip in (annot, annot.get("/Parent")):
+            if sahip is None or "/DA" not in sahip:
+                continue
+            if sahip.is_indirect and sahip is not annot:
+                if sahip.objgen in tasinan:
+                    continue
+                tasinan.add(sahip.objgen)
+            da = bytes(sahip["/DA"]).decode("latin-1")
+            sahip["/DA"] = pikepdf.String(
+                re.sub(r"([\d.]+)(\s+Tf)", lambda m: f"{float(m.group(1)) * min(sx, sy):.2f}{m.group(2)}", da)
+            )
+
+    kutu = pikepdf.Array([0, 0, round(w, 4), round(h, 4)])
+    page.obj["/MediaBox"] = kutu
+    for anahtar in ("/CropBox", "/TrimBox", "/BleedBox", "/ArtBox"):
+        page.obj[anahtar] = kutu
+        del page.obj[anahtar]
+    return sx, sy, e, f
+
+
+def _hedefleri_olcekle(pdf, matrisler: dict) -> None:
+    """Yer imi ve iç bağlantılardaki konumları (ör. [sayfa /XYZ x y z]) yeni ölçeğe taşır."""
+    import pikepdf
+
+    # Her tür için dizideki x (0) / y (1) konumları.
+    eksenler = {"/XYZ": (0, 1), "/FitH": (1,), "/FitBH": (1,), "/FitV": (0,), "/FitBV": (0,), "/FitR": (0, 1, 0, 1)}
+
+    def gez(o) -> None:
+        if isinstance(o, pikepdf.Array):
+            if len(o) > 2 and isinstance(o[0], pikepdf.Dictionary) and isinstance(o[1], pikepdf.Name):
+                m = matrisler.get(o[0].objgen)
+                if m:
+                    for i, eksen in enumerate(eksenler.get(str(o[1]), ()), start=2):
+                        if i < len(o) and o[i] is not None:
+                            olcek, kayma = (m[0], m[2]) if eksen == 0 else (m[1], m[3])
+                            o[i] = round(float(o[i]) * olcek + kayma, 4)
+                    return
+            degerler = list(o)
+        elif isinstance(o, (pikepdf.Dictionary, pikepdf.Stream)):
+            degerler = [o[k] for k in o.keys()]
+        else:
+            return
+        for v in degerler:
+            # Dolaylı nesneler dıştaki döngüde bir kez gezilir.
+            if isinstance(v, (pikepdf.Array, pikepdf.Dictionary)) and not v.is_indirect:
+                gez(v)
+
+    for nesne in pdf.objects:
+        gez(nesne)
+
+
 def resize_pdf_pages(
     input_path: str,
     output_path: str,
@@ -493,7 +585,7 @@ def resize_pdf_pages(
     margin_mm: float = 0.0,
     password: Optional[str] = None,
 ) -> dict:
-    """Her sayfayı hedef kâğıt boyutuna getirir (vektör içerik korunur, görüntülenemez hale gelmez).
+    """Her sayfayı hedef kâğıt boyutuna getirir (vektör içerik, form, bağlantı ve yer imleri korunur).
 
     size: a3|a4|a5|a6|letter|legal|custom (custom_w_mm × custom_h_mm).
     orientation: auto (her sayfanın yönü korunur) | portrait | landscape.
@@ -514,42 +606,38 @@ def resize_pdf_pages(
         fit = "fit"
     marj = max(0.0, min(100.0, float(margin_mm))) * _MM
 
-    src = _open_pdf(input_path, password=password)
-    out = _pc.new_pdf()
+    # Sayfalar YENİDEN YARATILMAZ, yerinde ölçeklenir: doldurulabilir form, bağlantılar, notlar ve
+    # yer imleri belgede kalır. İçerik matrisle taşınır, açıklama kutuları aynı matrisle güncellenir.
+    pdf = _open_pdf(input_path, password=password)
     try:
-        # Yeni sayfaya yalnız içerik taşınır; doldurulmuş form ve notlar önce içeriğe işlenmezse kaybolur.
-        _aciklamalari_sayfaya_isle(src)
-        n = len(src.pages)
-        for pno in range(n):
-            kw, kh = _pc.page_visual_size(src.pages[pno])
+        n = len(pdf.pages)
+        tasinan: set = set()
+        matrisler: dict = {}
+        for page in pdf.pages:
+            kw, kh = _pc.page_visual_size(page)
             w, h = w_mm * _MM, h_mm * _MM
             yatay = kw > kh
             if orientation == "landscape" or (orientation == "auto" and yatay):
                 w, h = max(w, h), min(w, h)
             else:
                 w, h = min(w, h), max(w, h)
-            out.add_blank_page(page_size=(w, h))
-            yeni = out.pages[len(out.pages) - 1]
-            hedef = (marj, marj, w - marj, h - marj)
-            hw, hh = hedef[2] - hedef[0], hedef[3] - hedef[1]
+            hw, hh = w - 2 * marj, h - 2 * marj
             if hw <= 0 or hh <= 0:
                 raise Exception("Boşluk sayfadan büyük.")
-            if fit == "stretch":
-                _pc.place_page(out, yeni, src, pno, hedef, keep_proportion=False)
-            elif fit == "fill":
-                oran = max(hw / kw, hh / kh)
-                gw, gh = kw * oran, kh * oran
-                dx = hedef[0] + (hw - gw) / 2
-                dy = hedef[1] + (hh - gh) / 2
-                # Taşan kısım sayfa sınırının dışında kaldığı için görünmez (kenar boşluğu 0 iken kesilir).
-                _pc.place_page(out, yeni, src, pno, (dx, dy, dx + gw, dy + gh), keep_proportion=True)
-            else:
-                _pc.place_page(out, yeni, src, pno, hedef, keep_proportion=True)
-        _pc.save_pdf(out, output_path)
+            sx, sy = hw / kw, hh / kh  # görünen eksenlerde
+            if fit == "fill":
+                sx = sy = max(sx, sy)
+            elif fit != "stretch":
+                sx = sy = min(sx, sy)
+            # /Rotate korunur; hesap sayfanın kendi (döndürülmemiş) koordinatlarında yapılır.
+            if _pc.page_rotation(page) in (90, 270):
+                w, h, sx, sy = h, w, sy, sx
+            matrisler[page.obj.objgen] = _sayfayi_olcekle(pdf, page, w, h, sx, sy, tasinan)
+        _hedefleri_olcekle(pdf, matrisler)
+        _pc.save_pdf(pdf, output_path)
         return {"sayfa": n, "genislik_mm": round(w_mm, 1), "yukseklik_mm": round(h_mm, 1)}
     finally:
-        out.close()
-        src.close()
+        pdf.close()
 
 
 def flip_pdf(
