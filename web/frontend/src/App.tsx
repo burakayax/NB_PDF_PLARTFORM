@@ -2794,6 +2794,15 @@ function App() {
     }
   }, [view, contentPanel, isAuthenticated, isRestoring, language, selectedFeatureId]);
 
+  // Oturumu olmayan biri /admin açınca ekran sonsuza dek "Oturum bilgileri yükleniyor…"da kalıyordu.
+  useEffect(() => {
+    if (view !== "admin" || isRestoring || isAuthenticated) {
+      return;
+    }
+    window.history.replaceState({}, "", "/nbadmin");
+    setView("admin_login");
+  }, [view, isRestoring, isAuthenticated]);
+
   useEffect(() => {
     if (view !== "admin" || isRestoring || !isAuthenticated) {
       return;
