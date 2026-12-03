@@ -1,8 +1,9 @@
 import type { Request, Response, NextFunction } from "express";
 import { randomUUID } from "node:crypto";
-import { prisma } from "../../lib/prisma.js";
+import { HttpError } from "../../lib/http-error.js";
 import { isAiConfigured, isAiEnabledByFlag } from "../ai/ai.service.js";
-import { resolveApiKeyUser } from "../api-keys/api-keys.service.js";
+import { API_ACCESS_MESSAGE, loadApiUser, resolveApiKeyUser } from "../api-keys/api-keys.service.js";
+import { assertDemoMay } from "../demo/demo.guard.js";
 import { problem } from "./v1.errors.js";
 
 export type ApiUser = { id: string; plan: string; role: string };
@@ -30,12 +31,22 @@ export async function apiKeyAuth(req: Request, res: Response, next: NextFunction
     problem(res, 503, "ai_unavailable", "AI servisi şu an kullanılamıyor.");
     return;
   }
-  const user = await prisma.user.findUnique({
-    where: { id: resolved.userId },
-    select: { id: true, plan: true, role: true },
-  });
+  // Demo hesabının kapıları (anahtar kapalı / süresi bitmiş) önce: biten demo burada ücretsize döner,
+  // paket ondan sonra okunur.
+  try {
+    await assertDemoMay(resolved.userId, "canApiKeys");
+  } catch (e) {
+    if (!(e instanceof HttpError)) throw e;
+    problem(res, 403, "forbidden", e.message);
+    return;
+  }
+  const user = await loadApiUser(resolved.userId);
   if (!user) {
     problem(res, 401, "invalid_api_key", "Anahtar sahibi bulunamadı.");
+    return;
+  }
+  if (!user.apiAccess) {
+    problem(res, 403, "forbidden", API_ACCESS_MESSAGE);
     return;
   }
   (res.locals as { apiUser?: ApiUser }).apiUser = { id: user.id, plan: user.plan, role: user.role };

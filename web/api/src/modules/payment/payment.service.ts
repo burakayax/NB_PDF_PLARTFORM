@@ -1998,34 +1998,3 @@ async function triggerCreditNote(
   const { markInvoiceCancelNeeded } = await import("./return-invoice.service.js");
   await markInvoiceCancelNeeded(invoice, reason);
 }
-
-/**
- * iyzico'dan gelen iade webhook bildirimi.
- * iyzico, iade onayı geldiğinde conversationId + paymentId içeren POST gönderir.
- */
-export async function processIyzicoRefundWebhook(body: Record<string, unknown>): Promise<void> {
-  const conversationId =
-    (typeof body.conversationId === "string" ? body.conversationId : null) ??
-    (typeof body.paymentConversationId === "string" ? body.paymentConversationId : null) ??
-    (typeof body.refundConversationId === "string" ? body.refundConversationId : null);
-
-  const paymentId = typeof body.paymentId === "string" ? body.paymentId : null;
-
-  logger.info("payment",`${REFUND_LOG} webhook received`, { conversationId, paymentId, bodyKeys: Object.keys(body) });
-
-  if (!conversationId) {
-    // conversationId yoksa paymentId ile arama yap
-    if (paymentId) {
-      logger.warn("payment",`${REFUND_LOG} no conversationId in webhook; paymentId lookup not implemented — manual review needed`, { paymentId });
-    } else {
-      logger.warn("payment",`${REFUND_LOG} webhook missing conversationId and paymentId — ignoring`);
-    }
-    return;
-  }
-
-  // Sağlayıcı parayı zaten iade etmiş: kredi kullanılmış olsa da kayıt işlenir.
-  const result = await processRefund(conversationId, "iyzico_refund_webhook", undefined, { allowUsedCredits: true });
-  if (!result.ok) {
-    logger.warn("payment",`${REFUND_LOG} webhook refund skipped`, { conversationId, reason: result.reason });
-  }
-}
