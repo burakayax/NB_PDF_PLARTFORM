@@ -18,6 +18,7 @@
 import { createHash } from "node:crypto";
 
 import { prisma } from "../../lib/prisma.js";
+import { notifyAdminOfRating } from "./tool-rating.notify.js";
 
 /** Ölçeğin sınırları — Google'ın varsayılanlarıyla aynı (worst 1, best 5). */
 export const WORST_RATING = 1;
@@ -85,6 +86,11 @@ export async function recordRating(params: {
   // Geri dönüş bilgisi yalnızca yorum varsa anlamlı: yorumsuz puana yanıt verilemez.
   const userId = comment ? (params.userId ?? null) : null;
   const contactEmail = comment ? (params.contactEmail ?? null) : null;
+  // Bildirim yalnız yeni bir şey varsa gider: ilk oy, değişen yıldız ya da yeni yorum.
+  const before = await prisma.toolRating.findUnique({
+    where: { toolSlug_voterHash: { toolSlug: params.toolSlug, voterHash: params.voterHash } },
+    select: { value: true, comment: true },
+  });
   await prisma.toolRating.upsert({
     where: { toolSlug_voterHash: { toolSlug: params.toolSlug, voterHash: params.voterHash } },
     create: { toolSlug: params.toolSlug, value, voterHash: params.voterHash, comment, userId, contactEmail },
@@ -93,6 +99,9 @@ export async function recordRating(params: {
     // Yeni yorum "yeni" sayılır: tarih yenilenir ki en eski yorum temizliğinde hemen silinmesin.
     update: comment ? { value, comment, userId, contactEmail, createdAt: new Date() } : { value },
   });
+  if (!before || before.value !== value || (comment && comment !== before.comment)) {
+    void notifyAdminOfRating({ toolSlug: params.toolSlug, value, comment });
+  }
   if (comment) await pruneOldComments();
 }
 
