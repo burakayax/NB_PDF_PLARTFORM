@@ -1508,7 +1508,7 @@ function Features({ language }: { language: Language }) {
             ✦ {copy.features.kicker}
           </span>
           <h2
-            className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white max-w-3xl mx-auto"
+            className="nb-title-accent text-3xl sm:text-4xl md:text-5xl font-extrabold text-white max-w-3xl mx-auto"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
             {copy.features.title}
@@ -1652,7 +1652,7 @@ function HowItWorks({ language }: { language: Language }) {
             ✦ {tr ? "Nasıl Çalışır?" : "How It Works"}
           </span>
           <h2
-            className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white"
+            className="nb-title-accent text-3xl sm:text-4xl md:text-5xl font-extrabold text-white"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
             {tr ? "3 Adımda Tamamla" : "As Simple as 1-2-3"}
@@ -1813,7 +1813,7 @@ function Testimonials({ language }: { language: Language }) {
             ★ {tr ? "Kullanıcı Yorumları" : "Testimonials"}
           </span>
           <h2
-            className="text-3xl sm:text-4xl font-extrabold text-white"
+            className="nb-title-accent text-3xl sm:text-4xl font-extrabold text-white"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
             {tr
@@ -1954,7 +1954,7 @@ function Faq({ language }: { language: Language }) {
             ? {tr ? "Sık Sorulan Sorular" : "FAQ"}
           </span>
           <h2
-            className="text-3xl sm:text-4xl font-extrabold text-white"
+            className="nb-title-accent text-3xl sm:text-4xl font-extrabold text-white"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
             {tr ? "Merak Ettikleriniz" : "Common Questions"}
@@ -2059,7 +2059,7 @@ function FinalCta({
           transition={{ duration: 0.55 }}
         >
           <h2
-            className="text-4xl sm:text-5xl font-black text-white mb-4"
+            className="nb-title-accent text-4xl sm:text-5xl font-black text-white mb-4"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
             {copy.finalCta.title}

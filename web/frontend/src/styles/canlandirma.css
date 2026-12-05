@@ -1,0 +1,183 @@
+/* TASARIM CANLANDIRMA: renk gecisi + hareket.
+   Kurallar: ana sayfanin ana basligina (h1) DOKUNULMAZ (mobil LCP), her hareket
+   "hareketi azalt" tercihinde kapanir (hepsi asagidaki media sorgusunun icinde).
+   Geri almak: main.tsx'teki import satirini sil. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1) Bolum basliklarinin altinda akan renk cizgisi */
+  .nb-title-accent::after {
+    animation: nb-hue-slide 5s linear infinite;
+  }
+
+  /* 2) Arac kartlari */
+  .nb-tool-card::after {
+    transition: transform 0.35s ease, opacity 0.25s ease;
+  }
+
+  /* 3) Birakma alani: dosya ustundeyken renk akisi + ziplayan simge */
+  .nb-dropzone.nb-dropzone[data-over="true"] {
+    animation: nb-hue-slide 2.4s linear infinite;
+  }
+  .nb-dropzone[data-over="true"] .nb-dropzone__icon {
+    animation: nb-drop-bounce 0.8s ease-in-out infinite;
+  }
+
+  /* 4) Islem surerken ana dugme: akan renkler + altinda hareketli cizgi */
+  button.bg-gradient-to-r:has(> .animate-spin),
+  .primary-action:has(.animate-spin) {
+    animation: nb-hue-slide 1.8s linear infinite;
+  }
+  button.bg-gradient-to-r:has(> .animate-spin)::after,
+  .primary-action:has(.animate-spin)::after {
+    animation: nb-busy-bar 1.2s ease-in-out infinite;
+  }
+
+  /* Ana dugmelerde uzerine gelince hafif isik gecisi */
+  .primary-action:not(:disabled):hover {
+    animation: nb-soft-shine 1.6s ease-in-out infinite;
+  }
+
+  /* 5) Sonuc ekrani: mordan yesile gecis, tik cizimi, halka, sirayla gelen dugmeler */
+  .nb-result-panel {
+    animation: nb-result-in 1.1s ease-out backwards;
+  }
+  .nb-result-tick {
+    animation: nb-tick-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s backwards;
+  }
+  .nb-result-tick svg path {
+    stroke-dasharray: 24;
+    animation: nb-tick-draw 0.55s ease-out 0.45s backwards;
+  }
+  .nb-result-tick::before,
+  .nb-result-tick::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    border: 2px solid #34d399;
+    opacity: 0;
+    pointer-events: none;
+    animation: nb-tick-ring 1.1s ease-out 0.55s;
+  }
+  .nb-result-tick::after {
+    border-color: #22d3ee;
+    animation-delay: 0.85s;
+  }
+  .nb-result-actions > * {
+    animation: nb-rise-in 0.45s ease-out 0.5s backwards;
+  }
+  .nb-result-actions > *:nth-child(2) { animation-delay: 0.6s; }
+  .nb-result-actions > *:nth-child(3) { animation-delay: 0.7s; }
+  .nb-result-actions > *:nth-child(n + 4) { animation-delay: 0.8s; }
+}
+
+/* ── Duran gorunum ───────────────────────────────────────────────────────── */
+.nb-title-accent::after {
+  content: "";
+  display: block;
+  width: 88px;
+  height: 4px;
+  margin: 16px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22d3ee, #6366f1, #d946ef, #22d3ee);
+  background-size: 200% 100%;
+}
+
+.nb-tool-card::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: -1px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22d3ee, #6366f1, #d946ef);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.nb-tool-card:hover::after,
+.nb-tool-card:focus-visible::after,
+.nb-tool-card:active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.nb-dropzone.nb-dropzone[data-over="true"] {
+  background-image: linear-gradient(90deg, rgba(34, 211, 238, 0.22), rgba(99, 102, 241, 0.2), rgba(217, 70, 239, 0.2), rgba(34, 211, 238, 0.22));
+  background-size: 200% 100%;
+}
+
+button.bg-gradient-to-r:has(> .animate-spin),
+.primary-action:has(.animate-spin) {
+  background-image: linear-gradient(90deg, #2563eb, #7c3aed, #0e7490, #2563eb);
+  background-size: 200% 100%;
+  color: #fff;
+  opacity: 1;
+  filter: none;
+  overflow: hidden;
+}
+button.bg-gradient-to-r:has(> .animate-spin):not(.sticky):not(.fixed):not(.absolute),
+.primary-action:has(.animate-spin):not([data-tour="process"]) {
+  position: relative;
+}
+button.bg-gradient-to-r:has(> .animate-spin)::after,
+.primary-action:has(.animate-spin)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 35%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+.nb-result-tick {
+  position: relative;
+}
+
+@keyframes nb-hue-slide {
+  from { background-position: 0% 0; }
+  to { background-position: 200% 0; }
+}
+@keyframes nb-drop-bounce {
+  0%, 100% { transform: translateY(0) scale(1.05); }
+  50% { transform: translateY(8px) scale(1.12); }
+}
+@keyframes nb-busy-bar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(290%); }
+}
+@keyframes nb-soft-shine {
+  0%, 100% { filter: brightness(1.04) hue-rotate(0deg); }
+  50% { filter: brightness(1.12) hue-rotate(18deg); }
+}
+/* "to" yok: gecis, temanin kendi yesil kenarligina ve golgesine oturur. */
+@keyframes nb-result-in {
+  from {
+    border-color: #6366f1;
+    box-shadow: 0 0 60px -6px rgba(99, 102, 241, 0.75);
+    transform: translateY(14px) scale(0.97);
+  }
+  45% {
+    border-color: #22d3ee;
+    box-shadow: 0 0 56px -8px rgba(34, 211, 238, 0.7);
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes nb-tick-pop {
+  from { transform: scale(0.3); opacity: 0; }
+}
+@keyframes nb-tick-draw {
+  from { stroke-dashoffset: 24; }
+}
+@keyframes nb-tick-ring {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.1); }
+}
+@keyframes nb-rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
