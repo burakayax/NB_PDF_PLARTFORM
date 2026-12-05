@@ -8,7 +8,7 @@
  *
  * Yer imi taşınamazsa işlem ASLA bozulmaz: her hata yutulur, çıktı yer imsiz kalır.
  */
-import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFRef, PDFString } from "pdf-lib";
+import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, type PDFObject, PDFRef, PDFString } from "pdf-lib";
 
 type OutlineNode = {
   title: PDFString | PDFHexString;
@@ -26,13 +26,48 @@ function hedefSayfa(src: PDFDocument, item: PDFDict, sayfaIdx: Map<string, numbe
     const action = item.lookup(PDFName.of("A"));
     if (action instanceof PDFDict) dest = action.lookup(PDFName.of("D"));
   }
+  if (dest instanceof PDFName || dest instanceof PDFString || dest instanceof PDFHexString) {
+    dest = adliHedef(src, dest);
+  }
   if (dest instanceof PDFArray) {
     const ilk = dest.get(0);
     if (ilk instanceof PDFRef) return sayfaIdx.get(ilk.toString()) ?? null;
   }
-  // Adlandırılmış hedefler (metin) çözülmez: o yer imi sayfasız sayılır.
-  void src;
   return null;
+}
+
+/** Adlandırılmış hedefi (Word, LibreOffice, LaTeX çıktıları) çözer: katalogdaki /Dests ya da /Names ağacı. */
+function adliHedef(src: PDFDocument, ad: PDFName | PDFString | PDFHexString): PDFObject | undefined {
+  const metin = ad.decodeText();
+  const ac = (v: PDFObject | undefined) => (v instanceof PDFDict ? v.lookup(PDFName.of("D")) : v);
+
+  const eski = src.catalog.lookup(PDFName.of("Dests"));
+  if (eski instanceof PDFDict) {
+    const v = eski.lookup(PDFName.of(metin));
+    if (v) return ac(v);
+  }
+
+  const adlar = src.catalog.lookup(PDFName.of("Names"));
+  if (!(adlar instanceof PDFDict)) return undefined;
+  const kuyruk: Array<PDFObject | undefined> = [adlar.lookup(PDFName.of("Dests"))];
+  for (let adim = 0; kuyruk.length > 0 && adim < MAKS_DUGUM; adim++) {
+    const dugum = kuyruk.pop();
+    if (!(dugum instanceof PDFDict)) continue;
+    const ciftler = dugum.lookup(PDFName.of("Names"));
+    if (ciftler instanceof PDFArray) {
+      for (let i = 0; i + 1 < ciftler.size(); i += 2) {
+        const anahtar = ciftler.lookup(i);
+        if ((anahtar instanceof PDFString || anahtar instanceof PDFHexString) && anahtar.decodeText() === metin) {
+          return ac(ciftler.lookup(i + 1));
+        }
+      }
+    }
+    const altlar = dugum.lookup(PDFName.of("Kids"));
+    if (altlar instanceof PDFArray) {
+      for (let i = 0; i < altlar.size(); i++) kuyruk.push(altlar.lookup(i));
+    }
+  }
+  return undefined;
 }
 
 function seviyeyiOku(
@@ -113,22 +148,48 @@ function seviyeyiYaz(
  * kaynaktaki (0 tabanlı) sayfa numarası. Çıktının sayfaları bu işlemden ÖNCE eklenmiş olmalı.
  */
 export function yerImleriniAktar(src: PDFDocument, out: PDFDocument, kaynakSayfalar: number[]): void {
+  agaciYaz(out, kalanAgac(src, kaynakSayfalar));
+}
+
+/**
+ * Birleştirme: her kaynağın yer imleri, o dosyanın çıktıdaki ilk sayfasından başlayacak şekilde art arda
+ * yazılır. Sayfalar bu işlemden ÖNCE eklenmiş olmalı.
+ */
+export function birlesikYerImleriniAktar(kaynaklar: PDFDocument[], out: PDFDocument): void {
+  const hepsi: KalanDugum[] = [];
+  let baslangic = 0;
+  for (const src of kaynaklar) {
+    const sayfalar = src.getPageIndices();
+    hepsi.push(...kalanAgac(src, sayfalar, baslangic));
+    baslangic += sayfalar.length;
+  }
+  agaciYaz(out, hepsi);
+}
+
+function kalanAgac(src: PDFDocument, kaynakSayfalar: number[], kaydirma = 0): KalanDugum[] {
   try {
     const kok = src.catalog.lookup(PDFName.of("Outlines"));
-    if (!(kok instanceof PDFDict)) return;
+    if (!(kok instanceof PDFDict)) return [];
 
     const sayfaIdx = new Map<string, number>();
     src.getPages().forEach((p, i) => sayfaIdx.set(p.ref.toString(), i));
 
     const agac = seviyeyiOku(src, kok.get(PDFName.of("First")), sayfaIdx, 0, { kalan: MAKS_DUGUM });
-    if (agac.length === 0) return;
+    if (agac.length === 0) return [];
 
     // Aynı kaynak sayfa birden çok kez varsa ilk görünümüne bağlanır.
     const eskiyeniye = new Map<number, number>();
     kaynakSayfalar.forEach((eski, yeni) => {
-      if (!eskiyeniye.has(eski)) eskiyeniye.set(eski, yeni);
+      if (!eskiyeniye.has(eski)) eskiyeniye.set(eski, yeni + kaydirma);
     });
-    const kalan = suz(agac, eskiyeniye);
+    return suz(agac, eskiyeniye);
+  } catch {
+    return [];
+  }
+}
+
+function agaciYaz(out: PDFDocument, kalan: KalanDugum[]): void {
+  try {
     if (kalan.length === 0) return;
 
     const cikisSayfalari = out.getPages().map((p) => p.ref);

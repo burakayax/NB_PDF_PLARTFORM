@@ -157,6 +157,22 @@ def get_toc(pdf: pikepdf.Pdf) -> List[Tuple[int, str, int]]:
     return out
 
 
+def fill_headings(toc: Sequence[Sequence[Any]]) -> List[Tuple[int, str, int]]:
+    """Sayfası olmayan başlık (yalnız grup adı) ilk alt öğesinin sayfasını alır; altı da boşsa atılır."""
+    out: List[Tuple[int, str, int]] = []
+    for i, (level, title, page_no) in enumerate(toc):
+        if page_no < 1:
+            for child_level, _t, child_page in toc[i + 1:]:
+                if child_level <= level:
+                    break
+                if child_page >= 1:
+                    page_no = child_page
+                    break
+        if page_no >= 1:
+            out.append((level, title, page_no))
+    return out
+
+
 def set_toc(pdf: pikepdf.Pdf, toc: Sequence[Sequence[Any]]) -> None:
     """[[düzey, başlık, sayfa_1_tabanlı], ...] yer imlerini yazar (mevcut olanların yerine).
     Düzey atlamaları (1 → 3) düzeltilir."""
@@ -195,9 +211,7 @@ def transfer_outline(
             old_to_new.setdefault(old, new)
         new_toc: List[List[Any]] = []
         prev = 0
-        for lvl, title, page_no in get_toc(src):
-            if page_no < 1:
-                continue
+        for lvl, title, page_no in fill_headings(get_toc(src)):
             new = old_to_new.get(page_no - 1)
             if new is None:
                 continue
@@ -352,13 +366,17 @@ def merge_pdfs_pikepdf(
     out = new_pdf()
     srcs: List[pikepdf.Pdf] = []
     defaults: Dict[str, Any] = {}
+    toc: List[Tuple[int, str, int]] = []
     try:
         for p in paths:
             s = open_pdf(p, passwords.get(p), suppress_warnings=True)
             srcs.append(s)
+            offset = len(out.pages)
             out.pages.extend(s.pages)
+            toc.extend((lvl, title, page_no + offset) for lvl, title, page_no in fill_headings(get_toc(s)))
             collect_form_defaults(out, s, defaults)
         rebuild_acroform(out, defaults)
+        set_toc(out, toc)
         total = len(out.pages)
         save_pdf(out, out_path)
         return total

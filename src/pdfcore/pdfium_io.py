@@ -303,6 +303,20 @@ class PdfiumReader:
             finally:
                 page.close()
 
+    def image_coverage(self, index: int) -> float:
+        """Sayfadaki en büyük görselin kapladığı alanın sayfaya oranı (0–1)."""
+        with _LOCK:
+            page = self._page(index)
+            try:
+                w, h = page.get_size()
+                en_buyuk = 0.0
+                for o in page.get_objects(filter=(pdfium_c.FPDF_PAGEOBJ_IMAGE,)):
+                    x0, y0, x1, y1 = o.get_bounds()
+                    en_buyuk = max(en_buyuk, abs((x1 - x0) * (y1 - y0)))
+                return min(1.0, en_buyuk / max(1.0, w * h))
+            finally:
+                page.close()
+
     def has_images(self, index: int) -> bool:
         with _LOCK:
             page = self._page(index)
