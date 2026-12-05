@@ -9944,7 +9944,7 @@ function App() {
 
         {/* Sol araç menüsü açıkken alt bölüm de içerik kadar içeriden başlar; yoksa solu menünün altında kalır. */}
         <div className={`mt-auto flex w-full shrink-0 flex-col transition-[padding] duration-200 ease-out ${narrowShell || toolsCollapsed ? "" : "lg:pl-72"}`}>
-          <WorkspaceFooter language={language} onOpenLegal={openLegalPage} onContact={openContactModal} />
+          <WorkspaceFooter language={language} onOpenLegal={openLegalPage} onContact={openContactModal} columnClass={`mx-auto w-full max-w-5xl px-2 sm:px-4 md:px-8 lg:max-w-6xl ${toolsCollapsed && !narrowShell ? "xl:max-w-[1760px]" : contentPanel === "cv" ? "xl:max-w-[1500px] 2xl:max-w-[1700px]" : "xl:max-w-7xl"}`} />
         </div>
         </div>
 

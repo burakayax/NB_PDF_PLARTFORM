@@ -9,7 +9,9 @@ import { SocialIcon, socialLabelFromUrl, socialPlatformFromUrl } from "./socialI
 
 /**
  * Sitenin ortak alt bilgisi. İki boy vardır:
- *  - SiteFooter (ana sayfa, araç sayfaları, blog): marka, üç kısa bağlantı satırı, tek alt şerit.
+ *  - SiteFooter (ana sayfa, araç sayfaları, blog): solda zeminli marka paneli, yanında üç sütun, altta şerit.
+ *    Panel, sütunlar ve şerit AYNI kapsayıcıyı kullanır: logonun sol kenarı telif satırıyla aynı hizada,
+ *    son sütunun sağ kenarı şeridin sağ kenarıyla aynı hizadadır.
  *  - SiteFooter `workspace` (giriş yapmış üye): yalnız yasal bağlantılar, iletişim ve satıcı bilgisi.
  * Her bağlantı gerçek bir <a href> (arama motorları görür). `on…` verilirse tıklamada sayfa yenilenmeden
  * uygulama içi işlem çalışır. Bağlantılar dile göre çevrilir (`localizedPath`): İngilizce sayfalar
@@ -26,6 +28,8 @@ export type SiteFooterProps = {
   onOpenKvkk?: () => void;
   /** Giriş yapmış kullanıcının çalışma alanı: küçük alt bilgi, KVKK İngilizcede de listelenir. */
   workspace?: boolean;
+  /** Çalışma alanında sayfa içeriğinin sütun sınıfları: alt bilgi kartlarla aynı hizada durur. */
+  columnClass?: string;
 };
 
 /**
@@ -58,20 +62,21 @@ function FooterAnchor({ link, className }: { link: FooterLink; className: string
   );
 }
 
-/** Solda küçük başlık, yanında tek sıra (sığmazsa alta geçen) bağlantılar. Telefonda başlık üstte. */
-function FooterRow({ title, links, more }: { title: string; links: FooterLink[]; more?: FooterLink }) {
+/** Başlığı çizgili bağlantı sütunu. */
+function FooterColumn({ title, links, more, className = "" }: { title: string; links: FooterLink[]; more?: FooterLink; className?: string }) {
+  const item = "!min-h-[36px] !text-[14px] md:!min-h-0";
   return (
-    <div className="border-t border-white/[0.08] py-3 md:grid md:grid-cols-[7.5rem_1fr] md:items-baseline md:gap-4">
-      <p className="mb-1 !text-[11px] font-bold uppercase tracking-[0.14em] text-cyan-300 md:mb-0">{title}</p>
-      <ul className="flex flex-wrap items-center gap-x-5 md:gap-y-1.5">
+    <div className={className}>
+      <p className="mb-3 border-b-2 border-white/[0.1] pb-3 !text-[15px] font-bold text-white md:mb-4">{title}</p>
+      <ul className="flex flex-col items-start md:gap-2.5">
         {links.map((link) => (
           <li key={link.href}>
-            <FooterAnchor link={link} className="!min-h-[36px] !text-[14px] text-slate-200 md:!min-h-0 md:!text-[13.5px]" />
+            <FooterAnchor link={link} className={`${item} text-slate-300`} />
           </li>
         ))}
         {more ? (
           <li>
-            <FooterAnchor link={more} className="!min-h-[36px] !text-[14px] font-semibold text-cyan-300 md:!min-h-0 md:!text-[13.5px]" />
+            <FooterAnchor link={more} className={`${item} font-semibold text-cyan-300`} />
           </li>
         ) : null}
       </ul>
@@ -88,6 +93,7 @@ export function SiteFooter({
   onOpenPrivacy,
   onOpenKvkk,
   workspace = false,
+  columnClass = "mx-auto w-full max-w-5xl px-2 sm:px-4 md:px-8 lg:max-w-6xl xl:max-w-7xl",
 }: SiteFooterProps) {
   const tr = language === "tr";
   const copy = landingTranslations[language];
@@ -109,8 +115,8 @@ export function SiteFooter({
   const contact: FooterLink = { label: tr ? "İletişim" : "Contact", href: yol("/contact"), action: onContact };
   const company: FooterLink[] = [
     { label: tr ? "Fiyatlandırma" : "Pricing", href: yol("/pricing") },
-    { label: "Blog", href: yol("/blog") },
     { label: tr ? "Geliştirici API" : "Developer API", href: yol("/pdf-api") },
+    { label: "Blog", href: yol("/blog") },
     { label: tr ? "Hakkımızda" : "About", href: yol("/about"), action: onOpenAbout },
     contact,
   ];
@@ -141,24 +147,29 @@ export function SiteFooter({
     </>
   );
 
+  /* Telif satırı, altında noktalarla ayrılmış satıcı satırı, yanında PayTR: iki boyda da aynı. */
+  const identity = (
+    <p className="min-w-0 !text-[12px] leading-relaxed text-slate-400">
+      <span className="block font-medium text-slate-200">{copyright}</span>
+      <span data-seller>{seller}</span>
+    </p>
+  );
+
   if (workspace) {
     return (
       <footer className="relative w-full border-t border-white/[0.08] bg-white/[0.02] text-left">
-        {/* lg:pr-14: sağ alttaki yüzen düğme metni kapatmasın. */}
-        <div className="mx-auto w-full max-w-6xl px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 sm:px-6 lg:pr-14">
-          <ul className="flex flex-wrap items-center gap-x-4">
+        <div className={`${columnClass} pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2`}>
+          <ul className="flex flex-wrap items-center gap-x-5 border-b border-white/[0.08] pb-2">
             {[...legal, contact].map((link) => (
               <li key={link.href}>
-                <FooterAnchor link={link} className="!min-h-[28px] !text-[12px] text-slate-300 md:!min-h-[22px]" />
+                <FooterAnchor link={link} className="!min-h-[28px] !text-[12.5px] text-slate-300 md:!min-h-[22px]" />
               </li>
             ))}
-            <li className="ml-auto flex items-center">
-              <PaytrBadge height={13} tr={tr} />
-            </li>
           </ul>
-          <p className="mt-1 !text-[11px] leading-relaxed text-slate-400">
-            {copyright} {seller}
-          </p>
+          <div className="flex flex-col items-start gap-2 pt-2 md:flex-row md:items-center md:justify-between md:gap-4">
+            {identity}
+            <PaytrBadge height={15} tr={tr} />
+          </div>
         </div>
       </footer>
     );
@@ -166,21 +177,25 @@ export function SiteFooter({
 
   const brand = (
     <>
-      <img src="/emblem.png" alt="" aria-hidden="true" className="h-8 w-8 object-contain" />
+      <img src="/emblem.png" alt="" aria-hidden="true" className="h-11 w-11 object-contain lg:h-[52px] lg:w-[52px]" />
       <span
-        className="ml-2.5 text-base font-extrabold tracking-tight text-white"
+        className="ml-3.5 text-[23px] font-extrabold tracking-tight text-[#fff] lg:text-[28px]"
         style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
       >
         PDF PLATFORM
       </span>
     </>
   );
+  const container = "mx-auto w-full max-w-6xl px-5 sm:px-8";
+  /* Marka zemini kapsayıcıdan taşıp ekranın kenarına uzanır (footer taşanı kırpar). Açık temada da lacivert.
+     Renk rgb() ile yazılı: theme-light.css sınıf adında "bg-[#1" geçen kutuları açık renge çevirir. */
+  const panel =
+    "relative before:absolute before:inset-y-0 before:-left-[100vw] before:-right-[100vw] before:-z-10 before:bg-[rgb(19,33,63)] before:content-[''] lg:before:right-0 [[data-theme=light]_&]:before:bg-[rgb(15,31,61)]";
 
   return (
-    <footer className="relative w-full border-t border-white/[0.08] text-left">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent" />
-      <div className="mx-auto w-full max-w-6xl px-5 pb-2 pt-6 sm:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
+    <footer className="relative isolate w-full overflow-hidden border-t border-white/[0.08] text-left">
+      <div className={`${container} grid lg:grid-cols-[22rem_minmax(0,1fr)]`}>
+        <div className={`${panel} py-9 lg:py-14 lg:pr-10`}>
           {onUseWebApp ? (
             <button type="button" onClick={onUseWebApp} aria-label={copy.navbar.productLabel} className="inline-flex items-center !px-0">
               {brand}
@@ -190,8 +205,11 @@ export function SiteFooter({
               {brand}
             </CrawlableLink>
           )}
+          <p className="mt-5 max-w-md !text-[15px] leading-relaxed text-[#cbd5e1] lg:mt-6 lg:!text-[17px]">
+            {copy.footer.description}
+          </p>
           {socialLinks.length > 0 ? (
-            <nav aria-label={tr ? "Sosyal medya" : "Social media"} className="flex flex-wrap items-center gap-1.5">
+            <nav aria-label={tr ? "Sosyal medya" : "Social media"} className="mt-6 flex flex-wrap items-center gap-1.5 lg:mt-7">
               {socialLinks.map((url) => {
                 const label = socialLabelFromUrl(url);
                 return (
@@ -202,7 +220,7 @@ export function SiteFooter({
                     rel="me noopener noreferrer"
                     aria-label={label}
                     title={label}
-                    className="flex h-11 w-10 items-center justify-center rounded-lg !px-0 text-slate-400 transition-colors hover:bg-cyan-400/10 hover:text-white md:h-8 md:w-8"
+                    className="flex h-11 w-10 items-center justify-center rounded-lg border border-[#ffffff2e] !px-0 text-[#cbd5e1] transition-colors hover:border-[#22d3ee80] hover:text-[#fff] md:h-9 md:w-9"
                   >
                     <SocialIcon platform={socialPlatformFromUrl(url)} className="h-4 w-4" />
                   </a>
@@ -212,18 +230,17 @@ export function SiteFooter({
           ) : null}
         </div>
 
-        <FooterRow title={tr ? "Araçlar" : "Tools"} links={popular} more={allTools} />
-        <FooterRow title={tr ? "Şirket" : "Company"} links={company} />
-        <FooterRow title={tr ? "Yasal" : "Legal"} links={legal} />
+        <div className="grid grid-cols-2 content-start gap-x-6 gap-y-8 py-9 sm:grid-cols-3 sm:gap-x-8 lg:py-14 lg:pl-12">
+          <FooterColumn title={tr ? "Araçlar" : "Tools"} links={popular} more={allTools} />
+          <FooterColumn title={tr ? "Şirket" : "Company"} links={company} />
+          <FooterColumn title={tr ? "Yasal" : "Legal"} links={legal} className="col-span-2 sm:col-span-1" />
+        </div>
       </div>
 
-      {/* Tek alt şerit: telif, satıcı bilgisi, ödeme logosu, tema. */}
+      {/* Alt şerit. lg..xl arası alttaki boşluk: sağ alttaki "yukarı çık" düğmesi logoları kapatmasın. */}
       <div className="border-t border-white/[0.08] bg-white/[0.04]">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:px-8 md:flex-row md:items-center md:justify-between md:gap-8 lg:pr-16 xl:pr-8">
-          <p className="!text-[12px] leading-relaxed text-slate-400">
-            <span className="block text-slate-300">{copyright}</span>
-            {seller}
-          </p>
+        <div className={`${container} flex flex-col items-start gap-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 lg:flex-row lg:items-center lg:justify-between lg:gap-5 lg:max-xl:pb-20`}>
+          {identity}
           <div className="flex shrink-0 items-center gap-4">
             <PaytrBadge height={18} tr={tr} />
             <ThemeToggle tr={tr} className="justify-center !px-0 max-md:!h-11 max-md:!w-11" />
