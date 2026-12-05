@@ -103,6 +103,22 @@ export function useCookieConsent() {
     setIsReady(true);
   }, []);
 
+  // Kararı başka bir kullanıcı (ör. ortak çerez kutusu) verince bu kopya da güncellensin;
+  // ölçüm ancak kayıtlı onaya göre açılır.
+  useEffect(() => {
+    const sync = () => {
+      const stored = readStored();
+      setDecided(stored.decided);
+      setPrefs(stored.prefs);
+    };
+    window.addEventListener(COOKIE_CONSENT_CHANGED_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(COOKIE_CONSENT_CHANGED_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
   /** Tümünü kabul et (analytics + errorMonitoring + marketing dahil) */
   function acceptAll() {
     const p: CookieConsentPreferences = {

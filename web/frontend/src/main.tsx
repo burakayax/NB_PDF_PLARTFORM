@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { BackToTopButton } from "./components/common/BackToTopButton";
+import { CookieConsentGate } from "./components/common/CookieConsentGate";
 import { PwaPrompts } from "./components/common/PwaPrompts";
 import { GlobalErrorBoundary } from "./components/common/GlobalErrorBoundary";
 import { SettingsProvider } from "./contexts/SettingsContext";
@@ -171,6 +172,7 @@ if (googleKayitSayfasi) {
               <App />
               <BackToTopButton />
               <PwaPrompts />
+              <CookieConsentGate />
             </SettingsProvider>
           </BrowserRouter>
         </GlobalErrorBoundary>

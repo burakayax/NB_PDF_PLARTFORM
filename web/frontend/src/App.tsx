@@ -43,7 +43,6 @@ import {
 import { AUTH_ACCESS_TOKEN_STORAGE_KEY, type AuthUser } from "./api/auth";
 import { submitContactForm } from "./api/contact";
 import { ApiKeysPanel } from "./components/dashboard/ApiKeysPanel";
-import { CookieNotice } from "./components/common/CookieNotice";
 import { AppToast, AUTO_DISMISS_MS } from "./components/common/AppToast";
 import { SESSION_CLOSED_NOTICE_KEY } from "./api/auth";
 import { ShareResultDialog } from "./components/common/ShareResultDialog";
@@ -615,12 +614,8 @@ function App() {
   }, [isAuthenticated, user, accessToken, language, setLanguageAuto, updatePreferredLanguage]);
 
   const {
-    hasConsent,
     isReady: isCookieConsentReady,
     prefs: cookiePrefs,
-    acceptConsent,
-    acceptAll: acceptAllCookies,
-    acceptNecessaryOnly,
     savePreferences: saveCookiePreferences,
   } = useCookieConsent();
   const { cms, site, TOOLSPublic, flags, runtimeHydrated } = useSettings();
@@ -1481,13 +1476,7 @@ function App() {
       selectedFeatureId,
     ],
   );
-  const shouldShowCookieNotice =
-    !GA_TEST_BYPASS_COOKIE_CONSENT && isCookieConsentReady && !hasConsent;
   const trackedView = getTrackedViewName(view);
-  const trackedPath =
-    view === "web"
-      ? workspacePathForFeature(selectedFeatureId)
-      : getTrackedPath(view);
   const workspaceBanner = useMemo(() => getCmsWorkspaceBanner(cms), [cms]);
   const serverAnalyticsEnabled = site.analyticsEnabled !== false;
 
@@ -1540,7 +1529,6 @@ function App() {
     enabled: gaEnabled,
     serverAnalyticsEnabled,
     view: trackedView,
-    path: trackedPath,
     language,
     accessToken,
   });
@@ -6241,28 +6229,12 @@ function App() {
       return (
         <>
           <MaintenancePage />
-          <CookieNotice
-            language={language}
-            visible={shouldShowCookieNotice}
-            onAcceptAll={acceptAllCookies}
-            onAcceptNecessaryOnly={acceptNecessaryOnly}
-            onSavePreferences={saveCookiePreferences}
-            onOpenPrivacy={() => openLegalPage("privacy")}
-          />
         </>
       );
     }
     return (
       <>
         <RuntimeBootstrapSplash />
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
       </>
     );
   }
@@ -6333,14 +6305,6 @@ function App() {
               </p>
             </div>
           </div>
-          <CookieNotice
-            language={language}
-            visible={shouldShowCookieNotice}
-            onAcceptAll={acceptAllCookies}
-            onAcceptNecessaryOnly={acceptNecessaryOnly}
-            onSavePreferences={saveCookiePreferences}
-            onOpenPrivacy={() => openLegalPage("privacy")}
-          />
         </>
       );
     }
@@ -6354,14 +6318,6 @@ function App() {
           selectedFeatureId={selectedFeatureId}
         />
         <MaintenancePage />
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
       </>
     );
   }
@@ -6657,14 +6613,6 @@ function App() {
               closeLabel={language === "tr" ? "Kapat" : "Close"}
             />
           ) : null}
-          <CookieNotice
-            language={language}
-            visible={shouldShowCookieNotice}
-            onAcceptAll={acceptAllCookies}
-            onAcceptNecessaryOnly={acceptNecessaryOnly}
-            onSavePreferences={saveCookiePreferences}
-            onOpenPrivacy={() => openLegalPage("privacy")}
-          />
           {contactModalEl}
         </>
       </CheckoutCurrencyProvider>
@@ -6737,14 +6685,6 @@ function App() {
             closeLabel={language === "tr" ? "Kapat" : "Close"}
           />
         ) : null}
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
       </>
     );
   }
@@ -6796,14 +6736,6 @@ function App() {
             closeLabel={language === "tr" ? "Kapat" : "Close"}
           />
         ) : null}
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
       </>
     );
   }
@@ -6833,14 +6765,6 @@ function App() {
             onBack={closeLegalPage}
           />
         </Suspense>
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
       </>
     );
   }
@@ -6867,14 +6791,6 @@ function App() {
             </p>
           </div>
         </div>
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
       </>
     );
   }
@@ -6892,14 +6808,6 @@ function App() {
             </p>
           </div>
         </div>
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
       </>
     );
   }
@@ -6933,14 +6841,6 @@ function App() {
             closeLabel={language === "tr" ? "Kapat" : "Close"}
           />
         ) : null}
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
         <Suspense fallback={<PageSkeleton />}>
           <AdminTwoFactorGate
             accessToken={accessToken}
@@ -9950,14 +9850,6 @@ function App() {
 
         {contactModalEl}
 
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
         {scanTransferModal}
       </div>
     </CheckoutCurrencyProvider>
