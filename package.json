@@ -25,8 +25,6 @@
   "dependencies": {
     "all": "^0.0.0",
     "axios": "^1.16.1",
-    "framer-motion": "^12.38.0",
-    "postinstall": "^0.11.2",
-    "predev": "^1.0.12"
+    "framer-motion": "^12.38.0"
   }
 }
