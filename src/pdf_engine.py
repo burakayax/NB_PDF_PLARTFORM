@@ -679,11 +679,26 @@ def ocr_image_text(img: "Image.Image", lang: str = "tur+eng") -> str:
 
 def ocr_page_text(reader, index: int, lang: str = "tur+eng", dpi: int = 200) -> str:
     """PdfiumReader'ın `index`. sayfasını dpi ile görüntüleyip OCR'layarak DÜZ METİN döndürür.
-    Taranmış/görüntü sayfalar için. Hata olursa boş string."""
+    Taranmış/görüntü sayfalar için. Yan/ters, eğik ve gölgeli taramalar önce düzeltilir. Hata olursa boş string."""
     try:
-        return ocr_image_text(reader.render(index, dpi=dpi), lang=lang)
+        from src.pdfcore.ocr_prep import prepare_for_ocr
+
+        return ocr_image_text(prepare_for_ocr(reader.render(index, dpi=dpi, grayscale=True)), lang=lang)
     except Exception:
         return ""
+
+
+def page_text_with_ocr(reader, index: int) -> str:
+    """Sayfanın yazı katmanı; katman yoksa ya da sayfa bir taramanın üstüne eklenmiş birkaç satırdan
+    (tarayıcı uygulaması damgası, sayfa numarası) ibaretse OCR sonucu."""
+    metin = reader.text(index).strip()
+    if metin and not (len("".join(metin.split())) < 200 and reader.image_coverage(index) >= 0.5):
+        return metin
+    ocr = ocr_page_text(reader, index).strip()
+    # Katman varsa OCR yalnız belirgin biçimde daha fazlasını okuyorsa tercih edilir.
+    if metin and len(ocr) < 2 * len(metin) + 40:
+        return metin
+    return ocr
 
 
 def _preprocess_ocr_image(img: "Image.Image") -> "Image.Image":

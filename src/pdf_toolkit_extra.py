@@ -25,7 +25,7 @@ from src.pdf_engine import (
     ensure_pdf_openable,
     is_pdf_encrypted,
     get_num_pages,
-    ocr_page_text,
+    page_text_with_ocr,
     gotenberg_convert_to_pdf,
 )
 
@@ -1303,10 +1303,7 @@ def pdf_to_text(input_path: str, output_path: str, password: Optional[str] = Non
     with PdfiumReader(input_path, password) as okuyucu:
         lines: list[str] = []
         for i in range(len(okuyucu)):
-            text = okuyucu.text(i).strip()
-            if not text:
-                # Metin katmanı yok (taranmış/görüntü sayfa) → Tesseract OCR ile metni tanı.
-                text = ocr_page_text(okuyucu, i).strip()
+            text = page_text_with_ocr(okuyucu, i)
             if text:
                 lines.append(f"--- Sayfa {i + 1} ---")
                 lines.append(text)

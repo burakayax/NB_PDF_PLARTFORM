@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import pathlib
 
 import docx
@@ -278,3 +279,36 @@ def test_borderless_wrapped_cell_and_page_frame(tmp_path):
     got = _excel_satirlari(tmp_path, ciz)
     assert got[1] == [1001, "Uzun aciklama birinci satir ve devami", 12.5]
     assert len(got) == 4
+
+
+def _ocr_hazir() -> bool:
+    try:
+        import pytesseract
+
+        return {"tur", "eng", "osd"} <= set(pytesseract.get_languages(config=""))
+    except Exception:
+        return False
+
+
+@pytest.mark.skipif(not _ocr_hazir(), reason="Tesseract (tur, eng, osd) kurulu değil")
+def test_scanned_text_reads_upside_down_page_with_app_stamp(tmp_path):
+    """Ters taranmış sayfa + tarayıcı uygulaması damgası: damga var diye OCR atlanmamalı."""
+    from PIL import Image, ImageDraw, ImageFont
+    from reportlab.lib.utils import ImageReader
+
+    img = Image.new("L", (1654, 2339), 255)
+    ciz = ImageDraw.Draw(img)
+    font = ImageFont.load_default(size=42)
+    for i in range(12):
+        ciz.text((150, 200 + i * 90), f"Invoice line {i + 1}: payment received for the annual contract", font=font, fill=0)
+    tampon = io.BytesIO()
+    img.rotate(180).save(tampon, "PNG")
+    tampon.seek(0)
+    src, out = tmp_path / "tarama.pdf", tmp_path / "metin.txt"
+    c = canvas.Canvas(str(src), pagesize=(595, 842))
+    c.drawImage(ImageReader(tampon), 0, 0, 595, 842)
+    c.drawString(40, 20, "Scanned with app")
+    c.save()
+
+    ptx.pdf_to_text(str(src), str(out))
+    assert out.read_text(encoding="utf-8").count("payment received") >= 11
