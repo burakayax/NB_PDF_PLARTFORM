@@ -5,6 +5,7 @@ from __future__ import annotations
 import pathlib
 
 import docx
+import openpyxl
 import pikepdf
 import pytest
 from reportlab.pdfgen import canvas
@@ -224,3 +225,56 @@ def test_merge_keeps_bookmarks_of_every_file(tmp_path):
     engine.merge_pdfs([a, b], str(out))
     with pikepdf.open(out) as pdf:
         assert _pc.get_toc(pdf) == [(1, "A", 1), (2, "A1", 3), (1, "B", 5)]
+
+
+def _excel_satirlari(tmp_path, ciz):
+    src, out = tmp_path / "t.pdf", tmp_path / "t.xlsx"
+    c = canvas.Canvas(str(src))
+    ciz(c)
+    c.save()
+    engine.pdf_text_to_excel(str(src), str(out), preserve_tables=True)
+    ws = openpyxl.load_workbook(out).worksheets[0]
+    return [[("" if v is None else v) for v in r] for r in ws.iter_rows(values_only=True)]
+
+
+def test_borderless_statement_with_title_keeps_four_columns(tmp_path):
+    """Çizgisiz ekstre: üstte künye, solda başlık / sağa yaslı tutar, çok kelimeli açıklama."""
+
+    def ciz(c):
+        c.drawString(40, 800, "ORNEK BANKASI HESAP EKSTRESI")
+        satirlar = [("Tarih", "Aciklama", "Tutar", "Bakiye")] + [
+            (f"0{i}.03.2026", ["Kira", "Elektrik faturasi odemesi", "Maas"][i % 3], f"1.{i}00,50", f"9.{i}00,00")
+            for i in range(1, 9)]
+        for n, (a, b, t, k) in enumerate(satirlar):
+            y = 760 - n * 16
+            c.drawString(40, y, a)
+            c.drawString(130, y, b)
+            c.drawRightString(440, y, t)
+            c.drawRightString(545, y, k)
+
+    got = _excel_satirlari(tmp_path, ciz)
+    assert got[0][0] == "ORNEK BANKASI HESAP EKSTRESI"
+    assert ["Tarih", "Aciklama", "Tutar", "Bakiye"] in got
+    assert ["02.03.2026", "Maas", 1200.5, 9200] in got
+    assert ["01.03.2026", "Elektrik faturasi odemesi", 1100.5, 9100] in got
+
+
+def test_borderless_wrapped_cell_and_page_frame(tmp_path):
+    """Alt satıra taşan açıklama tek hücrede kalır; sayfa çerçevesi içeriği yutmaz."""
+
+    def ciz(c):
+        c.rect(20, 20, 555, 800)
+        for x, h in ((40, "Kod"), (120, "Aciklama"), (500, "Fiyat")):
+            c.drawString(x, 760, h)
+        y = 736
+        for kod, satirlar, fiyat in (("1001", ["Uzun aciklama birinci satir", "ve devami"], "12,50"),
+                                     ("1002", ["Kisa"], "7,00"), ("1003", ["Son kalem"], "1,00")):
+            c.drawString(40, y, kod)
+            c.drawString(500, y, fiyat)
+            for i, parca in enumerate(satirlar):
+                c.drawString(120, y - i * 12, parca)
+            y -= 20 + 12 * (len(satirlar) - 1)
+
+    got = _excel_satirlari(tmp_path, ciz)
+    assert got[1] == [1001, "Uzun aciklama birinci satir ve devami", 12.5]
+    assert len(got) == 4
