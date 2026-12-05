@@ -312,3 +312,23 @@ def test_scanned_text_reads_upside_down_page_with_app_stamp(tmp_path):
 
     ptx.pdf_to_text(str(src), str(out))
     assert out.read_text(encoding="utf-8").count("payment received") >= 11
+
+
+@pytest.mark.parametrize("aci", [90, 180, 270])
+def test_ppt_turns_sideways_page_upright_and_keeps_text_editable(tmp_path, aci):
+    from pptx import Presentation
+
+    src, out = tmp_path / "yan.pdf", tmp_path / "yan.pptx"
+    c = canvas.Canvas(str(src), pagesize=(595, 842))
+    c.drawString(50, 780, "UST BASLIK quarterly report")
+    c.drawString(50, 750, "sales grew by five percent")
+    c.save()
+    with pikepdf.open(src, allow_overwriting_input=True) as pdf:
+        pdf.pages[0].Rotate = aci
+        pdf.save(src)
+
+    ptx.pdf_to_pptx(str(src), str(out))
+    sunum = Presentation(str(out))
+    yazi = " ".join(s.text_frame.text for s in sunum.slides[0].shapes if s.has_text_frame)
+    assert "quarterly report" in yazi
+    assert sunum.slide_height > sunum.slide_width

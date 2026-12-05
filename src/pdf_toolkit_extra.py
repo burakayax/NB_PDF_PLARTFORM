@@ -2211,6 +2211,15 @@ def pdf_to_pptx(
     from pptx.util import Emu
     import pdfplumber
 
+    from src.pdfcore.orientation import upright_copy
+
+    # Yan / ters görünen sayfalar slaytta da yan kalır ve yazıları düzenlenemez (resme gömülür):
+    # önce metin yönüne göre düzeltilmiş kopya çıkarılır (PDF→Word/Excel ile aynı).
+    with tempfile.TemporaryDirectory() as yon_dir:
+        duz = upright_copy(pdf_path, yon_dir, password)
+        if duz != pdf_path:
+            return pdf_to_pptx(duz, pptx_path, None, dpi=dpi, progress_callback=progress_callback)
+
     pwd = (password or "").strip()
     ensure_pdf_openable(pdf_path, password=password)
     n = get_num_pages(pdf_path, password=password)
