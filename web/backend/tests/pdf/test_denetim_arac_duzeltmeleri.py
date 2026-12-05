@@ -129,3 +129,51 @@ def test_pdf_to_excel_without_text_raises_clear_message(tmp_path):
     c.save()
     with pytest.raises(Exception, match="okunacak metin yok"):
         engine.pdf_text_to_excel(src, str(tmp_path / "o.xlsx"), preserve_tables=True)
+
+
+def _renkli_piksel_orani(yol) -> float:
+    import pypdfium2 as pdfium
+
+    belge = pdfium.PdfDocument(str(yol))
+    try:
+        im = belge[0].render(scale=1.0).to_pil().convert("RGB")
+    finally:
+        belge.close()
+    renkli = sum(1 for r, g, b in im.getdata() if max(r, g, b) - min(r, g, b) > 6)
+    return renkli / (im.width * im.height)
+
+
+def test_grayscale_removes_every_colour_source(tmp_path):
+    """Satır içi görsel (eskiden çökme), spot renk, desen, renk geçişi, açıklama ve ağ geçişi."""
+    import struct
+
+    pdf = pikepdf.new()
+    sayfa = pdf.add_blank_page(page_size=(300, 300))
+    spot = pikepdf.Array([pikepdf.Name.Separation, pikepdf.Name("/Spot"), pikepdf.Name.DeviceCMYK,
+                          pikepdf.Dictionary(FunctionType=2, Domain=[0, 1], C0=[0, 0, 0, 0], C1=[0, 0.8, 1, 0], N=1)])
+    desen = pdf.make_stream(b"1 0 0 rg 0 0 5 5 re f")
+    desen.Type, desen.PatternType, desen.PaintType, desen.TilingType = pikepdf.Name.Pattern, 1, 1, 1
+    desen.BBox, desen.XStep, desen.YStep, desen.Resources = [0, 0, 10, 10], 10, 10, pikepdf.Dictionary()
+    gecis = pikepdf.Dictionary(ShadingType=2, ColorSpace=pikepdf.Name.DeviceRGB, Coords=[0, 0, 300, 0],
+                               Function=pikepdf.Dictionary(FunctionType=2, Domain=[0, 1], C0=[1, 0, 0], C1=[0, 0, 1], N=1))
+    kose = lambda x, y, c: struct.pack(">BHH", 0, x, y) + bytes(c)
+    ag = pdf.make_stream(kose(0, 0, (255, 0, 0)) + kose(65535, 0, (0, 255, 0)) + kose(0, 65535, (0, 0, 255)))
+    ag.ShadingType, ag.ColorSpace = 4, pikepdf.Name.DeviceRGB
+    ag.BitsPerCoordinate, ag.BitsPerComponent, ag.BitsPerFlag = 16, 8, 8
+    ag.Decode = [200, 290, 200, 290, 0, 1, 0, 1, 0, 1]
+    sayfa.obj.Resources = pikepdf.Dictionary(
+        ColorSpace=pikepdf.Dictionary(Sp=spot), Pattern=pikepdf.Dictionary(P=pdf.make_indirect(desen)),
+        Shading=pikepdf.Dictionary(S=gecis, M=ag))
+    sayfa.obj.Contents = pdf.make_stream(
+        b"/Sp cs 1 scn 10 10 60 60 re f /Pattern cs /P scn 80 10 60 60 re f "
+        b"q 10 100 80 80 re W n /S sh Q q 200 200 90 90 re W n /M sh Q "
+        b"q 60 0 0 60 100 100 cm BI /W 2 /H 1 /CS /RGB /BPC 8 ID \xff\x00\x00\x00\x00\xff EI Q")
+    sayfa.obj.Annots = pikepdf.Array([pdf.make_indirect(pikepdf.Dictionary(
+        Type=pikepdf.Name.Annot, Subtype=pikepdf.Name.Square, Rect=[200, 10, 280, 80], C=[1, 0, 0], IC=[0, 0, 1]))])
+    src, out = tmp_path / "renkli.pdf", tmp_path / "gri.pdf"
+    pdf.save(src)
+
+    assert _renkli_piksel_orani(src) > 0.1
+    sonuc = ptx.grayscale_pdf(str(src), str(out))
+    assert sonuc["gorsel"] == 1
+    assert _renkli_piksel_orani(out) == 0

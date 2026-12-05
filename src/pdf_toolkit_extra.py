@@ -335,141 +335,22 @@ def add_watermark_image(
 # (Rakip karşılaştırması, 8 Ekim 2026: Sejda'da olup bizde olmayan araçlar)
 # ═══════════════════════════════════════════════════════════════════════════
 
-_GRI_RENK_OPERATORLERI = {"rg", "RG", "k", "K", "sc", "SC", "scn", "SCN"}
-
-
-def _luma(r: float, g: float, b: float) -> float:
-    return max(0.0, min(1.0, 0.299 * r + 0.587 * g + 0.114 * b))
-
-
-def _cmyk_gri(c: float, m: float, y: float, k: float) -> float:
-    return max(0.0, min(1.0, 1.0 - min(1.0, 0.299 * c + 0.587 * m + 0.114 * y + k)))
-
-
-def _icerik_akisini_griye_cevir(pdf, nesne, pikepdf) -> bool:
-    """Bir sayfa/form içerik akışındaki renk komutlarını gri komutlarına çevirir.
-
-    rg/RG (RGB) ve k/K (CMYK) → g/G; sc/scn/SC/SCN yalnızca 3 ya da 4 SAYI işlenenliyse
-    (DeviceRGB/CMYK) çevrilir. Desen/gölgeleme/ICC tabanlı renk uzayları (işlenen
-    sayısı farklı ya da ad içeren) olduğu gibi bırakılır. Değişiklik olduysa True döner.
-    """
-    try:
-        komutlar = pikepdf.parse_content_stream(nesne)
-    except Exception:
-        return False
-    yeni = []
-    degisti = False
-    for ops, op in komutlar:
-        o = str(op)
-        if o in _GRI_RENK_OPERATORLERI:
-            try:
-                sayilar = [float(x) for x in ops]
-            except (TypeError, ValueError):
-                sayilar = None
-            if sayilar is not None and len(sayilar) == 3:
-                g = _luma(*sayilar)
-            elif sayilar is not None and len(sayilar) == 4:
-                g = _cmyk_gri(*sayilar)
-            else:
-                g = None
-            if g is not None:
-                yeni_op = "G" if o in ("RG", "K", "SC", "SCN") else "g"
-                yeni.append(pikepdf.ContentStreamInstruction([round(g, 4)], pikepdf.Operator(yeni_op)))
-                degisti = True
-                continue
-        yeni.append(pikepdf.ContentStreamInstruction(ops, op))
-    if degisti:
-        nesne.write(pikepdf.unparse_content_stream(yeni))
-    return degisti
-
-
-def _gorseli_griye_cevir(xobj, pikepdf, io, Image, kalite: int = 85) -> bool:
-    """Görsel XObject'i 8 bit gri JPEG'e çevirir. Maske/ardıl yapılar bozulmasın diye yalnızca
-    düz renkli (RGB/CMYK/gri-olmayan) görsellerde çalışır. Başarısızsa False (görsel olduğu gibi kalır)."""
-    try:
-        cs = xobj.get("/ColorSpace")
-        ad = str(cs) if cs is not None and not isinstance(cs, pikepdf.Array) else (str(cs[0]) if cs is not None else "")
-        if ad in ("/DeviceGray", "/CalGray") or xobj.get("/ImageMask", False):
-            return False
-        pdfimg = pikepdf.PdfImage(xobj)
-        im = pdfimg.as_pil_image()
-        if im.mode in ("1", "L"):
-            return False
-        gri = im.convert("L")
-        buf = io.BytesIO()
-        gri.save(buf, format="JPEG", quality=kalite, optimize=True)
-        veri = buf.getvalue()
-        xobj.write(veri, filter=pikepdf.Name.DCTDecode)
-        xobj.ColorSpace = pikepdf.Name.DeviceGray
-        xobj.BitsPerComponent = 8
-        for anahtar in ("/Decode", "/DecodeParms", "/Intent"):
-            if anahtar in xobj:
-                del xobj[anahtar]
-        return True
-    except Exception:
-        return False
-
-
 def grayscale_pdf(input_path: str, output_path: str, password: Optional[str] = None) -> dict:
     """PDF'in tüm renklerini gri tonlamaya çevirir (metin ve vektörler seçilebilir kalır).
 
-    Görseller 8 bit gri JPEG olur, renk komutları (RGB/CMYK) gri komutlarına çevrilir.
-    Döner: {"gorsel": n, "icerik": m} (çevrilen görsel ve içerik akışı sayısı).
-    SINIRLAMA: Desen, gölgeleme ve ICC/Separation renk uzaylarındaki renkler değişmeyebilir.
+    Ayrıntı: ``src/pdfcore/grayscale.py``. Döner: {"gorsel": n, "icerik": m}.
     """
-    import io
+    from src.pdfcore.grayscale import convert_to_grayscale
 
     import pikepdf
-    from PIL import Image
 
-    op = (password or "").strip()
+    pdf = _open_pdf(input_path, password=password)
     try:
-        pdf = pikepdf.open(input_path, password=op) if op else pikepdf.open(input_path)
-    except pikepdf.PasswordError:
-        raise Exception("PDF şifreli; doğru parolayı girin.")
-    gorsel = icerik = 0
-    try:
-        gorulen: set = set()
-
-        def nesne_isle(obj) -> None:
-            nonlocal gorsel, icerik
-            try:
-                anahtar = obj.objgen
-            except Exception:
-                anahtar = None
-            if anahtar and anahtar != (0, 0):
-                if anahtar in gorulen:
-                    return
-                gorulen.add(anahtar)
-            res = obj.get("/Resources") if hasattr(obj, "get") else None
-            if res is not None:
-                xobjs = res.get("/XObject")
-                if xobjs is not None:
-                    for ad in list(xobjs.keys()):
-                        x = xobjs[ad]
-                        alt = str(x.get("/Subtype", ""))
-                        if alt == "/Image":
-                            k = x.objgen
-                            if k not in gorulen:
-                                gorulen.add(k)
-                                if _gorseli_griye_cevir(x, pikepdf, io, Image):
-                                    gorsel += 1
-                        elif alt == "/Form":
-                            if _icerik_akisini_griye_cevir(pdf, x, pikepdf):
-                                icerik += 1
-                            nesne_isle(x)
-
-        for page in pdf.pages:
-            for ic in (page.Contents if isinstance(page.get("/Contents"), pikepdf.Array) else [page.get("/Contents")]):
-                if ic is None:
-                    continue
-                if _icerik_akisini_griye_cevir(pdf, ic, pikepdf):
-                    icerik += 1
-            nesne_isle(page.obj)
+        sonuc = convert_to_grayscale(pdf)
         pdf.save(output_path, compress_streams=True, object_stream_mode=pikepdf.ObjectStreamMode.generate)
     finally:
         pdf.close()
-    return {"gorsel": gorsel, "icerik": icerik}
+    return sonuc
 
 
 _SAYFA_BOYUTLARI_MM = {
