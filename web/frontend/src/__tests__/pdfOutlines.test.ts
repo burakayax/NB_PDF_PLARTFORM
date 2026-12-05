@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFRef, PDFString } from "pdf-lib";
 import { unzipSync } from "fflate";
-import { deletePages, reorderPages, splitEveryNToZip, rotatePdf } from "../lib/clientPdf";
+import { deletePages, mergePdfs, reorderPages, splitEveryNToZip, rotatePdf } from "../lib/clientPdf";
 
 /** 4 sayfalı, 2 seviyeli yer imli PDF: A(s1) > A1(s2), B(s3), C(s4). */
 async function yerimliPdf(): Promise<Uint8Array> {
@@ -97,5 +97,31 @@ describe("yer imlerinin korunması", () => {
     doc.addPage([300, 400]);
     const out = await reorderPages(await doc.save(), [1, 0]);
     expect(await yerImleri(out)).toEqual([]);
+  });
+});
+
+describe("birleştirmede yer imleri", () => {
+  /** Word/LibreOffice/LaTeX gibi: yer imi sayfaya değil ADA işaret eder (ad ağacında). */
+  async function adliHedefliPdf(): Promise<Uint8Array> {
+    const doc = await PDFDocument.create();
+    for (let i = 0; i < 2; i++) doc.addPage([300, 400]);
+    const ctx = doc.context;
+    const kok = ctx.nextRef();
+    const d = ctx.nextRef();
+    ctx.assign(d, ctx.obj({ Title: PDFString.of("Adli"), Parent: kok, Dest: PDFString.of("bolum2") }));
+    ctx.assign(kok, ctx.obj({ Type: "Outlines", First: d, Last: d, Count: 1 }));
+    doc.catalog.set(PDFName.of("Outlines"), kok);
+    const yaprak = ctx.obj({ Names: [PDFString.of("bolum2"), [doc.getPages()[1]!.ref, PDFName.of("Fit")]] });
+    doc.catalog.set(PDFName.of("Names"), ctx.obj({ Dests: ctx.obj({ Kids: [ctx.register(yaprak)] }) }));
+    return doc.save();
+  }
+
+  it("her dosyanın yer imleri kendi sayfalarına bağlanır (adlandırılmış hedef dâhil)", async () => {
+    const out = await mergePdfs([await yerimliPdf(), await adliHedefliPdf(), await yerimliPdf()]);
+    const m = await yerImleri(out);
+    expect(m.map((x) => [x.baslik, x.sayfa])).toEqual([
+      ["A", 0], ["B", 2], ["C", 3], ["Adli", 5], ["A", 6], ["B", 8], ["C", 9],
+    ]);
+    expect(m[4]!.alt.map((x) => [x.baslik, x.sayfa])).toEqual([["A1", 7]]);
   });
 });

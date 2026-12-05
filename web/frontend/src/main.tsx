@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { BackToTopButton } from "./components/common/BackToTopButton";
+import { CookieConsentGate } from "./components/common/CookieConsentGate";
 import { PwaPrompts } from "./components/common/PwaPrompts";
 import { GlobalErrorBoundary } from "./components/common/GlobalErrorBoundary";
 import { SettingsProvider } from "./contexts/SettingsContext";
@@ -34,6 +35,7 @@ try {
 }
 import "./styles/readability.css";
 import "./styles/theme-light.css";
+import "./styles/canlandirma.css";
 
 // Eski e-postalardaki doğrulama bağlantısı SPA'nın kendi alanına (/api/auth/verify-email) düşüyordu
 // ve ana sayfaya atıyordu. API adresi biliniyorsa isteği API'ye ilet; API doğrular ve
@@ -171,6 +173,7 @@ if (googleKayitSayfasi) {
               <App />
               <BackToTopButton />
               <PwaPrompts />
+              <CookieConsentGate />
             </SettingsProvider>
           </BrowserRouter>
         </GlobalErrorBoundary>

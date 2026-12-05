@@ -6,7 +6,10 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+const mails: { subject: string; text: string; html: string }[] = [];
+vi.mock("../lib/mailer.js", () => ({ sendMail: async (m: { subject: string; text: string; html: string }) => { mails.push(m); } }));
 
 const apiRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const dbDir = mkdtempSync(join(tmpdir(), "nbpdf-rating-"));
@@ -105,5 +108,21 @@ describe("araç puanı geri dönüşü", () => {
     expect(await svc.publishableSummaries()).toEqual([]);
     const admin = await svc.adminBreakdown();
     expect(admin.find((t) => t.toolSlug === "limit-tool")?.ratingCount).toBeGreaterThan(0);
+  });
+});
+
+describe("yöneticiye puan bildirimi", () => {
+  it("ilk oyda ve yeni yorumda gider, aynı oy tekrarında gitmez; yorum kaçışlanır", async () => {
+    mails.length = 0;
+    const vote = { toolSlug: "bildirim-araci", value: 4, voterHash: "n1" };
+    await svc.recordRating(vote);
+    await svc.recordRating(vote);
+    expect(mails).toHaveLength(1);
+    expect(mails[0].subject).toBe("Yeni puan: 4/5 — bildirim-araci");
+    await svc.recordRating({ ...vote, comment: "<b>güzel</b>", contactEmail: "gizli@example.test" });
+    expect(mails).toHaveLength(2);
+    expect(mails[1].subject.startsWith("Yeni yorum")).toBe(true);
+    expect(mails[1].html).toContain("&lt;b&gt;güzel");
+    expect(mails[1].text).not.toContain("gizli@example.test");
   });
 });

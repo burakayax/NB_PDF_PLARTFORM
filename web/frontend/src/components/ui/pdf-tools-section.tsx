@@ -224,7 +224,7 @@ export default function PdfToolsSection({
             {tr ? `${usableCount} PDF ARACI` : `${usableCount} PDF TOOLS`}
           </span>
           <h2
-            className="mt-5 text-4xl font-extrabold tracking-tight text-white md:text-5xl"
+            className="nb-title-accent mt-5 text-4xl font-extrabold tracking-tight text-white md:text-5xl"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
             {tr ? "Her İhtiyaç İçin Doğru Araç" : "The Right Tool for Every Need"}
@@ -350,7 +350,7 @@ export default function PdfToolsSection({
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.2 }}
                         transition={{ duration: 0.35, delay: Math.min(i * 0.03, 0.2) }}
-                        className={`${collapsible && !isOpen && i >= MOBILE_PREVIEW ? "hidden lg:flex" : "flex"} group relative h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.055] ${hue.ring} ${hue.glow}`}
+                        className={`${collapsible && !isOpen && i >= MOBILE_PREVIEW ? "hidden lg:flex" : "flex"} nb-tool-card group relative h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.055] ${hue.ring} ${hue.glow}`}
                       >
                         <div className="flex items-start gap-3">
                           <span

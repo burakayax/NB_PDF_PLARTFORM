@@ -648,7 +648,7 @@ export function PdfMergeTocTool({
       </div>
 
       {secili.length > 0 && createPortal(
-        <div className="fixed bottom-4 left-1/2 z-30 flex w-[min(52rem,calc(100vw-2rem))] -translate-x-1/2 flex-wrap items-center gap-2 rounded-2xl border border-indigo-400/50 bg-slate-900/95 px-4 py-3 shadow-2xl backdrop-blur">
+        <div className="nb-above-cookie fixed bottom-4 left-1/2 z-30 flex w-[min(52rem,calc(100vw-2rem))] -translate-x-1/2 flex-wrap items-center gap-2 rounded-2xl border border-indigo-400/50 bg-slate-900/95 px-4 py-3 shadow-2xl backdrop-blur">
           <span className="text-[13px] font-bold text-white">{secili.length} {t.selected}</span>
           <span className="text-[12px] text-slate-400">{t.assignTo}</span>
           <select className={`${secim} !w-auto min-w-[9rem]`} style={{ colorScheme: "dark" }} value={secGrup === null ? "" : `g${secGrup}`} aria-label={t.pickGroup}

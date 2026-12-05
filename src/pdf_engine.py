@@ -679,11 +679,26 @@ def ocr_image_text(img: "Image.Image", lang: str = "tur+eng") -> str:
 
 def ocr_page_text(reader, index: int, lang: str = "tur+eng", dpi: int = 200) -> str:
     """PdfiumReader'ın `index`. sayfasını dpi ile görüntüleyip OCR'layarak DÜZ METİN döndürür.
-    Taranmış/görüntü sayfalar için. Hata olursa boş string."""
+    Taranmış/görüntü sayfalar için. Yan/ters, eğik ve gölgeli taramalar önce düzeltilir. Hata olursa boş string."""
     try:
-        return ocr_image_text(reader.render(index, dpi=dpi), lang=lang)
+        from src.pdfcore.ocr_prep import prepare_for_ocr
+
+        return ocr_image_text(prepare_for_ocr(reader.render(index, dpi=dpi, grayscale=True)), lang=lang)
     except Exception:
         return ""
+
+
+def page_text_with_ocr(reader, index: int) -> str:
+    """Sayfanın yazı katmanı; katman yoksa ya da sayfa bir taramanın üstüne eklenmiş birkaç satırdan
+    (tarayıcı uygulaması damgası, sayfa numarası) ibaretse OCR sonucu."""
+    metin = reader.text(index).strip()
+    if metin and not (len("".join(metin.split())) < 200 and reader.image_coverage(index) >= 0.5):
+        return metin
+    ocr = ocr_page_text(reader, index).strip()
+    # Katman varsa OCR yalnız belirgin biçimde daha fazlasını okuyorsa tercih edilir.
+    if metin and len(ocr) < 2 * len(metin) + 40:
+        return metin
+    return ocr
 
 
 def _preprocess_ocr_image(img: "Image.Image") -> "Image.Image":
@@ -2120,6 +2135,7 @@ def _merge_pdfs_pikepdf(
     total = max(1, total_pages + 1)
     current_page = 0
     form_defaults: Dict[str, Any] = {}
+    toc: list = []  # her dosyanın yer imleri, birleşik sayfa numarasıyla
 
     try:
         for pdf in pdf_list:
@@ -2132,6 +2148,9 @@ def _merge_pdfs_pikepdf(
                 base_name = os.path.basename(pdf)
                 n = len(src.pages)
                 pages = src.pages
+                offset = len(merged.pages)
+                toc.extend((lvl, title, page_no + offset)
+                           for lvl, title, page_no in _pc.fill_headings(_pc.get_toc(src)))
                 for start in range(0, n, page_chunk):
                     end = min(start + page_chunk, n)
                     merged.pages.extend(pages[start:end])
@@ -2152,6 +2171,7 @@ def _merge_pdfs_pikepdf(
         if progress_callback:
             progress_callback(total, total, "PDF yazılıyor...")
         _pc.rebuild_acroform(merged, form_defaults)
+        _pc.set_toc(merged, toc)
         merged.save(
             output_path,
             compress_streams=True,
@@ -2305,131 +2325,6 @@ def _sanitize_sheet_title(title: str) -> str:
     return (cleaned or "Sayfa")[:31]
 
 
-def _extract_table_by_word_gaps(page) -> list[list[list[str]]]:
-    """
-    PDF'de görsel çizgi olmadığında kelimeler arası boşlukları kullanarak
-    satır ve sütunları tespit eder. Döndürür: list[tablo] → list[satır] → list[hücre_metni]
-    """
-    words = page.extract_words(x_tolerance=2, y_tolerance=3, keep_blank_chars=False)
-    if not words:
-        return []
-
-    # 1. Satırları y-koordinatına göre grupla
-    rows_by_y: dict[float, list] = {}
-    for w in words:
-        mid_y = (w["top"] + w["bottom"]) / 2
-        # Yakın y değerlerini aynı satıra ata
-        matched = None
-        for key in rows_by_y:
-            if abs(key - mid_y) < 4:
-                matched = key
-                break
-        if matched is None:
-            rows_by_y[mid_y] = []
-            matched = mid_y
-        rows_by_y[matched].append(w)
-
-    sorted_rows = [rows_by_y[k] for k in sorted(rows_by_y.keys())]
-    for r in sorted_rows:
-        r.sort(key=lambda w: w["x0"])
-
-    # 2. Tüm satırlardaki gap pozisyonlarını topla.
-    # Her satırda "büyük gap" olan x bölgeleri gerçek sütun sınırlarını verir.
-    # Histogram: her x bölgesinde kaç satırda gap var → çok satırda tekrarlayan = gerçek sınır.
-    if not sorted_rows:
-        return []
-
-    # Tüm gapleri topla (pozisyon + büyüklük)
-    all_row_gaps: list[tuple[float, float]] = []  # (gap_midpoint_x, gap_size)
-    for row in sorted_rows:
-        for i in range(1, len(row)):
-            gap = row[i]["x0"] - row[i - 1]["x1"]
-            if gap > 0:
-                mid_x = (row[i - 1]["x1"] + row[i]["x0"]) / 2
-                all_row_gaps.append((mid_x, gap))
-
-    if not all_row_gaps:
-        return []
-
-    # Tüm gap büyüklüklerinden eşik belirle (başlık satırı ağırlıklı)
-    header_row = sorted_rows[0]
-    header_gap_sizes: list[float] = []
-    for i in range(1, len(header_row)):
-        g = header_row[i]["x0"] - header_row[i - 1]["x1"]
-        if g > 0:
-            header_gap_sizes.append(g)
-
-    unique_hg = sorted(set(round(g, 1) for g in header_gap_sizes))
-    col_gap_threshold = unique_hg[-1] if unique_hg else 4.0
-    best_ratio = 0.0
-    for idx in range(1, len(unique_hg)):
-        if unique_hg[idx - 1] > 0:
-            ratio = unique_hg[idx] / unique_hg[idx - 1]
-            if ratio > best_ratio:
-                best_ratio = ratio
-                col_gap_threshold = (unique_hg[idx - 1] + unique_hg[idx]) / 2
-    col_gap_threshold = max(col_gap_threshold, 2.0)
-
-    # 3. Sütun sınırlarını başlık satırının SÜTUN GRUBU sağ kenarlarından belirle.
-    # Header kelimeleri aynı threshold ile gruplara ayrılır; her grubun son kelimesinin
-    # x1'i (+ küçük padding) sınır olarak kullanılır. Bu sayede data x0 değerleri
-    # midpoint yanılgısı olmadan doğru sütuna atanır.
-    header_row = sorted_rows[0]
-    col_boundaries: set[float] = set()
-    group_x1 = header_row[0]["x1"]
-    for i in range(1, len(header_row)):
-        gap = header_row[i]["x0"] - header_row[i - 1]["x1"]
-        if gap >= col_gap_threshold:
-            # Bu noktada yeni sütun başlıyor; sınır = önceki grubun son x1 + 1pt buffer
-            col_boundaries.add(round(group_x1 + 1.0, 2))
-        group_x1 = header_row[i]["x1"]
-
-    # Çok yakın sınırları birleştir
-    sorted_bounds = sorted(col_boundaries)
-    merged_bounds: list[float] = []
-    for b in sorted_bounds:
-        if not merged_bounds or b - merged_bounds[-1] > 5:
-            merged_bounds.append(b)
-
-    # 4. Her satırı sütunlara ata.
-    # Kelimeyi x0'ına göre ata; ancak önceki kelimeyle arası küçükse (< col_gap_threshold)
-    # sütun sınırını geçse bile aynı sütunda tut — verinin sütun başlığından taşmasını önler.
-    def col_for_x(x: float) -> int:
-        col = 0
-        for idx, bound in enumerate(merged_bounds):
-            if x >= bound:
-                col = idx + 1
-        return col
-
-    num_cols = len(merged_bounds) + 1
-    table: list[list[str]] = []
-    for row in sorted_rows:
-        cells = [""] * num_cols
-        current_col = 0
-        prev_x1 = -9999.0
-        for w in row:
-            gap_from_prev = w["x0"] - prev_x1
-            new_col = current_col
-
-            if gap_from_prev >= col_gap_threshold:
-                # Büyük boşluk: x0'a göre sütun seç
-                new_col = col_for_x(w["x0"])
-            else:
-                # Küçük boşluk: önceki x1 ile bu x0 arasında sınır geçiliyorsa sütun değiştir
-                for bound in merged_bounds:
-                    if prev_x1 < bound <= w["x0"]:
-                        new_col = col_for_x(w["x0"])
-                        break
-
-            current_col = new_col
-            cells[current_col] = (cells[current_col] + " " + w["text"]).strip()
-            prev_x1 = w["x1"]
-        if any(cells):
-            table.append(cells)
-
-    return [table] if table else []
-
-
 def _excel_hucre_degeri(ham: str):
     """Hücre metnini uygunsa SAYIYA çevirir; değilse metni olduğu gibi döndürür.
 
@@ -2519,6 +2414,8 @@ def _pdf_tables_to_excel(pdf_path: str, xlsx_path: str, progress_callback=None, 
         import pdfplumber
         from openpyxl import Workbook
         from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+
+        from src.pdfcore.borderless import extract_borderless_tables
         from openpyxl.utils import get_column_letter
     except ImportError as e:
         raise Exception(
@@ -2548,7 +2445,12 @@ def _pdf_tables_to_excel(pdf_path: str, xlsx_path: str, progress_callback=None, 
                 if progress_callback:
                     progress_callback(i, max(1, total_pages), f"Tablo aranıyor: Sayfa {i}/{total_pages}")
 
-                found_tables = page.find_tables(table_settings=TABLE_SETTINGS)
+                # Tek hücrelik çerçeve (sayfa kenarlığı, kutu içindeki not) tablo değildir; sayılırsa
+                # sayfanın geri kalanı kaybolur.
+                found_tables = [
+                    t for t in page.find_tables(table_settings=TABLE_SETTINGS)
+                    if len(t.rows) > 1 and max(len(r.cells) for r in t.rows) > 1
+                ]
                 cleaned_tables: list[list[list[str]]] = []
 
                 if found_tables:
@@ -2574,14 +2476,19 @@ def _pdf_tables_to_excel(pdf_path: str, xlsx_path: str, progress_callback=None, 
                             cleaned_tables.append(table_rows)
                 else:
                     # Çizgi yok: kelimeler arası boşluk analizi ile sütunları tespit et
-                    cleaned_tables = _extract_table_by_word_gaps(page)
+                    cleaned_tables = extract_borderless_tables(page)
 
                 if cleaned_tables:
                     for table_rows in cleaned_tables:
                         cols = max(len(r) for r in table_rows)
                         # Aynı sütun sayısına sahip bir tablo hemen önce geldiyse
                         # bu, önceki tablonun DEVAMIDIR (sayfa kırılması).
-                        if collected and headers and cols == max(len(r) for r in collected[-1]):
+                        # Sayfa altı notu araya girse de başlığı yinelenen tablo kaldığı yerden sürer.
+                        if (len(collected) > 1 and cols > 1 and headers[-2] is not None
+                                and max(len(r) for r in collected[-1]) == 1
+                                and _rows_match(table_rows[0], headers[-2])):
+                            collected[-2].extend(table_rows[1:])
+                        elif collected and headers and cols == max(len(r) for r in collected[-1]):
                             head = headers[-1]
                             body = table_rows
                             # Sayfa başında tekrarlanan başlık satırını atla.

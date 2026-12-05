@@ -378,7 +378,7 @@ export function isPublicApiPath(method: string, path: string): boolean {
   if (p === "/internal/agent/mail" && method === "POST") return true;
   if (p.startsWith("/auth/")) {
     if (p === "/auth/register" && method === "POST") return true;
-    if (p === "/auth/login" && method === "POST") return true;
+    if ((p === "/auth/login" || p === "/auth/nbadmin") && method === "POST") return true;
     if (p === "/auth/refresh" && method === "POST") return true;
     if (p === "/auth/logout" && method === "POST") return true;
     if (p === "/auth/google" && method === "GET") return true;

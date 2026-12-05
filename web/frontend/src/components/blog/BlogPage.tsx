@@ -7,6 +7,8 @@ import { localizedPath } from "../../seo/enSlugs.mjs";
 import { relatedBlogPosts } from "../../seo/relatedPosts.mjs";
 import type { BlogBlock, BlogPost, BlogPostCopy } from "../../blog/blogContent.mjs";
 import { SiteFooter } from "../common/SiteFooter";
+import { FREE_OPS } from "../../lib/allowance";
+import { trackFunnelEvent } from "../../lib/analytics";
 
 type Accent = { grad: string; soft: string; text: string; ring: string; chip: string };
 const ACCENTS: Record<string, Accent> = {
@@ -261,6 +263,24 @@ export function BlogPostPage({ slug, language, onLogin, onRegister, isAuthentica
           </div>
           <span className={`inline-flex shrink-0 items-center gap-2 rounded-2xl bg-gradient-to-r ${a.grad} px-6 py-3 text-sm font-bold text-white shadow-lg`}>{tr ? "Aracı Aç" : "Open Tool"}<ArrowRight className="h-4 w-4" /></span>
         </a>
+
+        {/* Ücretsiz hesap satırı — hak sayıları plan kataloğundan gelir, elle yazılmaz. */}
+        {!isAuthenticated && (
+          <div className="mt-3 flex flex-col items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] px-5 py-4 text-center sm:flex-row sm:justify-between sm:text-left">
+            <p className="text-[14px] leading-relaxed text-slate-300">
+              {tr
+                ? `Sıkıştırma ve Word–PDF dönüştürme de lazım mı? Ücretsiz hesapla günde ${FREE_OPS.daily} işlem (ayda ${FREE_OPS.monthly}), kart gerekmez.`
+                : `Need compression or Word–PDF conversion too? A free account gives you ${FREE_OPS.daily} operations a day (${FREE_OPS.monthly} a month), no card needed.`}
+            </p>
+            <button
+              type="button"
+              onClick={() => { trackFunnelEvent("sign_up_cta_click", { source: "blog_end" }); onRegister(); }}
+              className="min-h-[44px] shrink-0 whitespace-nowrap rounded-xl border border-white/15 bg-white/10 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-white/15"
+            >
+              {tr ? "Üye Ol" : "Sign up"}
+            </button>
+          </div>
+        )}
 
         {/* İlgili yazılar */}
         {related.length > 0 && (

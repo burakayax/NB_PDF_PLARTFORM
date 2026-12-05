@@ -3120,21 +3120,29 @@ export const BLOG_POSTS = [
     {
       slug: "pdf-uzerine-yazma-isaretleme",
       date: "2026-07-10",
-      updated: "2026-07-10",
+      updated: "2026-12-05",
       readMinutes: 5,
       tags: { tr: ["İşaretleme", "Vurgu", "Not"], en: ["Markup", "Highlight", "Notes"] },
       accent: "amber",
       tool: "/tools/pdf-yorumla",
     },
     {
-      title: "PDF Üzerine Yazma ve İşaretleme: Vurgu, Not ve Çizim",
+      title: "PDF Üzerine Nasıl Yazı Yazılır? Not, Vurgu, Çizim",
       description:
-        "PDF üzerine nasıl yazılır ve işaretlenir? Fosforlu vurgu, serbest çizim, kutu, ok ve metin notu ekleyin. Her şey cihazınızda işlenir — üyeliksiz.",
+        "PDF üzerine yazı yazmak için dosyayı açın, Metin aracını seçip sayfaya dokunun, yazın ve indirin. Vurgu, çizim ve ok da var. Üyeliksiz, cihazda.",
       excerpt:
         "Bir belgeyi incelerken önemli yerleri işaretlemek, kenara not düşmek veya bir yeri kutuya almak istersiniz. PDF İşaretle aracıyla fosforlu vurgu, çizim, kutu, ok ve metin notunu — yazıyı silmeden, cihazınızdan çıkmadan — nasıl ekleyeceğinizi gösteriyoruz.",
       blocks: [
         { t: "lead", x: "Bir sözleşmeyi, ödevi ya da raporu incelerken kalem elinizde olsun istersiniz: önemli cümleyi fosforlu boyayın, kenara not düşün, bir maddeyi kutuya alın, bir yeri okla gösterin. PDF İşaretle bunu tarayıcıda, dosyanız cihazınızdan çıkmadan yapmanızı sağlar." },
 
+        { t: "h2", x: "PDF üzerine nasıl yazı yazılır?" },
+        { t: "ul", items: [
+          "PDF İşaretle aracında dosyanızı açın.",
+          "Araç çubuğundan «Metin»i seçin ve yazının geleceği yere dokunun.",
+          "Araç çubuğunda açılan kutuya yazınızı yazın; «Seç» aracıyla yerini ve boyutunu ayarlayın.",
+          "«Uygula ve İndir» ile yazılı PDF'i alın.",
+        ] },
+        { t: "p", x: "Bu yöntem belgenin üzerine yeni yazı ekler. Belgede zaten duran bir kelimeyi değiştirmek istiyorsanız PDF Düzenle aracı gerekir." },
         { t: "h2", x: "Hangi işaretleme araçları var?" },
         { t: "ul", items: ["Fosforlu: metnin üzerini yarı saydam boyar; alttaki yazı okunur kalır.", "Kalem: serbest çizim; düz çizgi modu da var.", "Kutu ve Ok: bir bölgeyi çerçeveleyin veya işaret edin.", "Metin: kenara veya belge üzerine not yazın."] },
 
@@ -5807,20 +5815,29 @@ export const BLOG_POSTS = [
     {
       slug: "telefonda-pdf-duzenleme-uygulamasiz",
       date: "2026-07-23",
-      updated: "2026-07-23",
+      updated: "2026-12-05",
       readMinutes: 4,
       tags: { tr: ["Nasıl Yapılır", "Mobil"], en: ["How-to", "Mobile"] },
       accent: "sky",
       tool: "/tools/pdf-yorumla",
     },
     {
-      title: "Telefonda PDF Düzenleme: Uygulama Yüklemeden",
+      title: "Telefonda PDF Güncelleme ve Düzenleme: Uygulamasız",
       description:
-        "Telefonda uygulama kurmadan PDF düzenle: metin/not ekle, imzala, işaretle. Tarayıcıda çalışır — Android ve iPhone'da, dosyan cihazından çıkmadan.",
+        "Telefonda PDF güncelleme nasıl yapılır? Uygulama kurmadan yazıyı değiştir, metin ekle, imzala. Android ve iPhone'da tarayıcıdan adım adım.",
       excerpt:
         "Telefona uygulama kurmadan PDF'e metin ekle, imzala, işaretle — hepsi tarayıcıda. Android ve iPhone'da nasıl yapılır.",
       blocks: [
         { t: "lead", x: "Yolda bir belgeyi imzalaman ya da bir forma not eklemen gerekti ama telefonuna PDF uygulaması kurmak istemiyorsun. Gerek de yok — bunların çoğunu telefon tarayıcında, kurulum olmadan yapabilirsin." },
+        { t: "h2", x: "Telefonda PDF güncelleme nasıl yapılır?" },
+        { t: "p", x: "PDF güncellemek çoğunlukla belgede bir şeyi değiştirmek demektir. Hangi aracı açacağın, neyi değiştireceğine bağlı:" },
+        { t: "ul", items: [
+          "Yanlış yazılmış tarih, isim ya da tutarı değiştirmek → PDF Düzenle",
+          "Boş alana bilgi yazmak ya da not eklemek → PDF İşaretle",
+          "İmza eklemek → PDF İmzala",
+          "Sayfa silmek, sıralamak ya da yeni dosya eklemek → Sayfa Sil, Sayfa Sırala, Birleştir",
+        ] },
+        { t: "p", x: "Sonunda güncel hâli yeni bir dosya olarak indirirsin; elindeki asıl dosya değişmez. Aradığın PDF okuyucu uygulamasını güncellemekse bunu App Store ya da Google Play'den yaparsın." },
         { t: "h2", x: "Telefonda uygulamasız neler yapabilirsin?" },
         { t: "ul", items: [
           "Üzerine metin/not ekleme ve boşlukları doldurma → İşaretle aracı",
