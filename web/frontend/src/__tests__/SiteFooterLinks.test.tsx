@@ -50,8 +50,8 @@ describe("site altbilgisi — dile duyarlı bağlantılar", () => {
 
   it("yasal sayfalar da İngilizce sürüme bağlanır", () => {
     render(<SiteFooter language="en" />);
-    expect(screen.getByRole("link", { name: /^terms$/i }).getAttribute("href")).toBe("/en/terms");
-    expect(screen.getByRole("link", { name: /^privacy$/i }).getAttribute("href")).toBe(
+    expect(screen.getByRole("link", { name: /^terms of service$/i }).getAttribute("href")).toBe("/en/terms");
+    expect(screen.getByRole("link", { name: /^privacy policy$/i }).getAttribute("href")).toBe(
       "/en/privacy",
     );
   });
