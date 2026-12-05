@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Check, CloudOff, Download, ExternalLink, FileCheck2, FileText, MonitorSmartphone, Share2, ShieldCheck, X } from "lucide-react";
 import { ToolRating } from "./ToolRating";
 import type { Language } from "../../i18n/landing";
@@ -161,6 +161,7 @@ export function ToolResultPanel({
   extraActions,
 }: ToolResultPanelProps) {
   const t = L[language] ?? L.tr;
+  const reduceMotion = useReducedMotion();
   const isPdf = /\.pdf$/i.test(filename.trim());
 
   /**
@@ -308,8 +309,8 @@ export function ToolResultPanel({
   const btnOpen = `${btnGhost} border-sky-400/40 bg-sky-500/10 text-sky-100 hover:bg-sky-500/20`;
 
   return (
-    <div ref={panelRef} className="overflow-hidden rounded-3xl border-2 border-emerald-400/60 shadow-[0_0_40px_-12px_rgba(16,185,129,0.55)] bg-gradient-to-b from-emerald-500/[0.08] to-transparent p-5 text-center sm:p-8">
-      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/30">
+    <div ref={panelRef} className="nb-result-panel overflow-hidden rounded-3xl border-2 border-emerald-400/60 shadow-[0_0_40px_-12px_rgba(16,185,129,0.55)] bg-gradient-to-b from-emerald-500/[0.08] to-transparent p-5 text-center sm:p-8">
+      <div className="nb-result-tick mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/30">
         <Check className="h-8 w-8" />
       </div>
       <p className="mt-4 flex items-center justify-center gap-2.5 text-2xl font-extrabold tracking-tight text-white">
@@ -329,7 +330,7 @@ export function ToolResultPanel({
       {processedOnDevice && (
         <motion.div
           className="mt-3 flex flex-wrap items-center justify-center gap-2"
-          animate={{ opacity: [1, 0.55, 1] }}
+          animate={reduceMotion ? undefined : { opacity: [1, 0.55, 1] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         >
           {[MonitorSmartphone, CloudOff, ShieldCheck].map((Icon, i) => (
@@ -340,7 +341,7 @@ export function ToolResultPanel({
           ))}
         </motion.div>
       )}
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+      <div className="nb-result-actions mt-6 flex flex-wrap items-center justify-center gap-3">
         {!hideFileActions && (
           <>
         <button
