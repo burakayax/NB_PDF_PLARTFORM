@@ -1,0 +1,17 @@
+/* Çerez kutusu açıkken altında yer ayrılır: sayfa sonu ve sabit/yapışkan işlem düğmeleri kapanmaz.
+   --nb-cookie-h değerini CookieNotice ölçüp yazar. */
+html.nb-cookie-open body {
+  padding-bottom: var(--nb-cookie-h);
+}
+html.nb-cookie-open .app-shell {
+  height: calc(100dvh - var(--nb-cookie-h));
+}
+html.nb-cookie-open .nb-above-cookie {
+  bottom: calc(var(--nb-cookie-h) + 12px);
+}
+@media (max-width: 767px) {
+  /* .app-shell içindekiler zaten kısalan alanın dibine yapışır. */
+  html.nb-cookie-open .primary-action[data-tour="process"]:not(.app-shell *) {
+    bottom: calc(var(--nb-cookie-h) + 10px);
+  }
+}
