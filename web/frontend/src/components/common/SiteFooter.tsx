@@ -1,5 +1,3 @@
-import { useId, useState, type ReactNode } from "react";
-import { ChevronDown, Lock, ShieldCheck, Zap } from "lucide-react";
 import { landingTranslations, type Language } from "../../i18n/landing";
 import { useSettings } from "../../hooks/useSettings";
 import { TOOLS } from "../../lib/toolCatalog";
@@ -10,7 +8,9 @@ import { PaytrBadge } from "./PaytrBadge";
 import { SocialIcon, socialLabelFromUrl, socialPlatformFromUrl } from "./socialIcons";
 
 /**
- * Sitenin TEK alt bilgisi: ana sayfa, araç sayfaları, blog ve çalışma alanı aynı tasarımı kullanır.
+ * Sitenin ortak alt bilgisi. İki boy vardır:
+ *  - SiteFooter (ana sayfa, araç sayfaları, blog): marka, üç kısa bağlantı satırı, tek alt şerit.
+ *  - SiteFooter `workspace` (giriş yapmış üye): yalnız yasal bağlantılar, iletişim ve satıcı bilgisi.
  * Her bağlantı gerçek bir <a href> (arama motorları görür). `on…` verilirse tıklamada sayfa yenilenmeden
  * uygulama içi işlem çalışır. Bağlantılar dile göre çevrilir (`localizedPath`): İngilizce sayfalar
  * Türkçe adrese bağlanırsa Google İngilizce sürümü kopya sayıyor.
@@ -24,77 +24,58 @@ export type SiteFooterProps = {
   onOpenTerms?: () => void;
   onOpenPrivacy?: () => void;
   onOpenKvkk?: () => void;
-  /** Giriş yapmış kullanıcının çalışma alanı: güven rozetleri görünür, KVKK İngilizcede de listelenir. */
+  /** Giriş yapmış kullanıcının çalışma alanı: küçük alt bilgi, KVKK İngilizcede de listelenir. */
   workspace?: boolean;
 };
 
-const POPULAR_IDS = [
-  "merge", "split", "compress", "pdf-to-word", "word-to-pdf", "pdf-to-image",
-  "image-to-pdf", "pdf-duzenle", "pdf-imzala", "taranmis-pdf-ocr", "pdf-ozetle", "unlock-pdf",
-];
+/**
+ * En çok işe yarayan altı araç (Search Console'da tıklama getirenler: CV, Word-PDF, UDF; artı en temel iki iş).
+ * Diğer araçlar ana sayfadaki araç listesinden ve site haritasından erişilir.
+ */
+const POPULAR_IDS = ["merge", "compress", "pdf-to-word", "word-to-pdf", "udf-to-pdf", "cv-olustur"];
 
 type FooterLink = { label: string; href: string; action?: () => void };
 
-const linkClass =
-  "!min-h-[40px] w-full !px-0 text-[14px] leading-snug text-slate-300 underline-offset-4 transition-colors hover:text-white hover:underline md:!min-h-0 md:w-auto md:text-[13px] md:text-slate-400";
-
-function FooterLinkItem({ link }: { link: FooterLink }) {
+function FooterAnchor({ link, className }: { link: FooterLink; className: string }) {
   const { action } = link;
   return (
-    <li>
-      <a
-        href={link.href}
-        className={`inline-flex items-center ${linkClass}`}
-        onClick={
-          action
-            ? (e) => {
-                // Yeni sekmede açma (Ctrl/⌘ tıklama) tarayıcıya bırakılır.
-                if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-                e.preventDefault();
-                action();
-              }
-            : undefined
-        }
-      >
-        {link.label}
-      </a>
-    </li>
+    <a
+      href={link.href}
+      className={`inline-flex items-center !px-0 underline-offset-4 transition-colors hover:text-white hover:underline ${className}`}
+      onClick={
+        action
+          ? (e) => {
+              // Yeni sekmede açma (Ctrl/⌘ tıklama) tarayıcıya bırakılır.
+              if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+              e.preventDefault();
+              action();
+            }
+          : undefined
+      }
+    >
+      {link.label}
+    </a>
   );
 }
 
-/** Masaüstünde başlık + açık liste; telefonda akordeon (bağlantılar kapalıyken de sayfada durur). */
-function FooterGroup({ title, links, listClass = "" }: { title: string; links: FooterLink[]; listClass?: string }) {
-  const [open, setOpen] = useState(false);
-  const id = useId();
-  const heading = "!text-[12px] font-bold uppercase tracking-[0.14em] text-slate-300";
+/** Solda küçük başlık, yanında tek sıra (sığmazsa alta geçen) bağlantılar. Telefonda başlık üstte. */
+function FooterRow({ title, links, more }: { title: string; links: FooterLink[]; more?: FooterLink }) {
   return (
-    <div className="border-b border-white/[0.08] md:border-b-0">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((v) => !v)}
-        className={`flex !min-h-[48px] w-full items-center justify-between !px-0 text-left md:hidden ${heading}`}
-      >
-        {title}
-        <ChevronDown aria-hidden="true" className={`h-4 w-4 text-slate-400 transition-transform ${open ? "rotate-180" : ""}`} />
-      </button>
-      <p className={`mb-3 hidden md:block ${heading}`}>{title}</p>
-      <ul id={id} className={`${open ? "grid" : "hidden"} content-start gap-x-6 pb-3 md:grid md:gap-y-2.5 md:pb-0 ${listClass}`}>
+    <div className="border-t border-white/[0.08] py-3 md:grid md:grid-cols-[7.5rem_1fr] md:items-baseline md:gap-4">
+      <p className="mb-1 !text-[11px] font-bold uppercase tracking-[0.14em] text-cyan-300 md:mb-0">{title}</p>
+      <ul className="flex flex-wrap items-center gap-x-5 md:gap-y-1.5">
         {links.map((link) => (
-          <FooterLinkItem key={link.href} link={link} />
+          <li key={link.href}>
+            <FooterAnchor link={link} className="!min-h-[36px] !text-[14px] text-slate-200 md:!min-h-0 md:!text-[13.5px]" />
+          </li>
         ))}
+        {more ? (
+          <li>
+            <FooterAnchor link={more} className="!min-h-[36px] !text-[14px] font-semibold text-cyan-300 md:!min-h-0 md:!text-[13.5px]" />
+          </li>
+        ) : null}
       </ul>
     </div>
-  );
-}
-
-function Badge({ icon, children }: { icon: ReactNode; children: ReactNode }) {
-  return (
-    <li className="inline-flex items-center gap-1.5 text-[12px] text-slate-400">
-      <span aria-hidden="true" className="text-cyan-300">{icon}</span>
-      {children}
-    </li>
   );
 }
 
@@ -114,21 +95,24 @@ export function SiteFooter({
   const { site } = useSettings();
   const socialLinks = site.socialLinks ?? [];
 
-  const product: FooterLink[] = [
-    { label: tr ? "Tüm Araçlar" : "All Tools", href: yol(onUseWebApp ? "/#tools" : "/"), action: onUseWebApp },
-    { label: tr ? "Fiyatlandırma" : "Pricing", href: yol("/pricing") },
-    { label: "Blog", href: yol("/blog") },
-    { label: tr ? "Geliştirici API" : "Developer API", href: yol("/pdf-api") },
-  ];
   const popular: FooterLink[] = POPULAR_IDS.map((id) => TOOLS.find((t) => t.id === id))
     .filter((t): t is (typeof TOOLS)[number] => Boolean(t))
     .map((t) => ({
       label: tr ? t.tr.name : t.en.name,
-      href: yol(`/tools/${t.id === "merge" ? "merge-pdf" : t.id === "split" ? "split-pdf" : t.id}`),
+      href: yol(`/tools/${t.id === "merge" ? "merge-pdf" : t.id}`),
     }));
+  const allTools: FooterLink = {
+    label: tr ? "Tüm Araçlar →" : "All Tools →",
+    href: yol(onUseWebApp ? "/#tools" : "/"),
+    action: onUseWebApp,
+  };
+  const contact: FooterLink = { label: tr ? "İletişim" : "Contact", href: yol("/contact"), action: onContact };
   const company: FooterLink[] = [
+    { label: tr ? "Fiyatlandırma" : "Pricing", href: yol("/pricing") },
+    { label: "Blog", href: yol("/blog") },
+    { label: tr ? "Geliştirici API" : "Developer API", href: yol("/pdf-api") },
     { label: tr ? "Hakkımızda" : "About", href: yol("/about"), action: onOpenAbout },
-    { label: tr ? "İletişim" : "Contact", href: yol("/contact"), action: onContact },
+    contact,
   ];
   const legal: FooterLink[] = [
     { label: copy.footer.termsLabel, href: yol("/terms"), action: onOpenTerms },
@@ -146,108 +130,102 @@ export function SiteFooter({
       : []),
   ];
 
+  const copyright = `© ${new Date().getFullYear()} NB Global Studio. ${tr ? "Tüm hakları saklıdır." : "All rights reserved."}`;
+  const inlineLink = "!min-h-0 !px-0 underline-offset-4 transition-colors hover:text-white hover:underline";
+  /* Satıcı bilgisi tek paragraf: ekran genişliğine göre kendiliğinden satırlanır. */
+  const seller = (
+    <>
+      Burak KAYA · {tr ? "Hızırbey V.D." : "Hızırbey Tax Office"} 5300847203 · Toklu Mah. Gürpınar Sk. No: 2/26
+      Ortahisar/Trabzon · <a href="tel:+905417849889" className={inlineLink}>0541 784 9889</a> ·{" "}
+      <a href="mailto:info@pdfplatform.app" className={inlineLink}>info@pdfplatform.app</a>
+    </>
+  );
+
+  if (workspace) {
+    return (
+      <footer className="relative w-full border-t border-white/[0.08] bg-white/[0.02] text-left">
+        {/* lg:pr-14: sağ alttaki yüzen düğme metni kapatmasın. */}
+        <div className="mx-auto w-full max-w-6xl px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 sm:px-6 lg:pr-14">
+          <ul className="flex flex-wrap items-center gap-x-4">
+            {[...legal, contact].map((link) => (
+              <li key={link.href}>
+                <FooterAnchor link={link} className="!min-h-[28px] !text-[12px] text-slate-300 md:!min-h-[22px]" />
+              </li>
+            ))}
+            <li className="ml-auto flex items-center">
+              <PaytrBadge height={13} tr={tr} />
+            </li>
+          </ul>
+          <p className="mt-1 !text-[11px] leading-relaxed text-slate-400">
+            {copyright} {seller}
+          </p>
+        </div>
+      </footer>
+    );
+  }
+
   const brand = (
     <>
-      <img src="/emblem.png" alt="" aria-hidden="true" className="h-10 w-10 object-contain" />
-      <span className="ml-3 text-left">
-        <span
-          className="block text-lg font-extrabold leading-tight tracking-tight text-white"
-          style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-        >
-          PDF PLATFORM
-        </span>
-        <span className="block text-[12px] text-slate-400">by NB Global Studio</span>
+      <img src="/emblem.png" alt="" aria-hidden="true" className="h-8 w-8 object-contain" />
+      <span
+        className="ml-2.5 text-base font-extrabold tracking-tight text-white"
+        style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+      >
+        PDF PLATFORM
       </span>
     </>
   );
-  const contactLink = "!px-0 text-slate-400 underline-offset-4 transition-colors hover:text-white hover:underline";
 
   return (
-    <footer className="relative w-full border-t border-white/[0.08] bg-white/[0.02] text-left">
+    <footer className="relative w-full border-t border-white/[0.08] text-left">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent" />
-      <div className="mx-auto w-full max-w-6xl px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-10 sm:px-8 md:pt-12">
-        <div className="grid gap-8 lg:grid-cols-[19rem_1fr] lg:gap-10">
-          {/* Marka */}
-          <div>
-            {onUseWebApp ? (
-              <button type="button" onClick={onUseWebApp} aria-label={copy.navbar.productLabel} className="inline-flex items-center !px-0">
-                {brand}
-              </button>
-            ) : (
-              <CrawlableLink href={yol("/")} className="inline-flex items-center !px-0">
-                {brand}
-              </CrawlableLink>
-            )}
-            <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-slate-400">
-              {tr
-                ? "Belgelerinizi birleştirin, dönüştürün, sıkıştırın ve düzenleyin. Tek yerden, hızlı ve güvenle."
-                : "Merge, convert, compress and edit your documents. In one place, fast and secure."}
-            </p>
-            {socialLinks.length > 0 ? (
-              <nav aria-label={tr ? "Sosyal medya" : "Social media"} className="mt-5 flex flex-wrap items-center gap-1.5 sm:gap-2">
-                {socialLinks.map((url) => {
-                  const label = socialLabelFromUrl(url);
-                  return (
-                    <a
-                      key={url}
-                      href={url}
-                      target="_blank"
-                      rel="me noopener noreferrer"
-                      aria-label={label}
-                      title={label}
-                      className="flex h-11 w-10 items-center justify-center rounded-lg border border-white/10 !px-0 text-slate-400 transition-colors hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-white md:h-9 md:w-9"
-                    >
-                      <SocialIcon platform={socialPlatformFromUrl(url)} className="h-4 w-4" />
-                    </a>
-                  );
-                })}
-              </nav>
-            ) : null}
-          </div>
-
-          {/* Bağlantı sütunları */}
-          <div className="border-t border-white/[0.08] md:grid md:grid-cols-[1fr_2.2fr_1fr] md:gap-x-8 md:border-t-0 lg:border-t-0">
-            <div className="md:space-y-8">
-              <FooterGroup title={tr ? "Ürün" : "Product"} links={product} />
-              <FooterGroup title={tr ? "Şirket" : "Company"} links={company} />
-            </div>
-            <FooterGroup title={tr ? "Popüler Araçlar" : "Popular Tools"} links={popular} listClass="grid-cols-2" />
-            <FooterGroup title={tr ? "Yasal" : "Legal"} links={legal} />
-          </div>
+      <div className="mx-auto w-full max-w-6xl px-5 pb-2 pt-6 sm:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
+          {onUseWebApp ? (
+            <button type="button" onClick={onUseWebApp} aria-label={copy.navbar.productLabel} className="inline-flex items-center !px-0">
+              {brand}
+            </button>
+          ) : (
+            <CrawlableLink href={yol("/")} className="inline-flex items-center !px-0">
+              {brand}
+            </CrawlableLink>
+          )}
+          {socialLinks.length > 0 ? (
+            <nav aria-label={tr ? "Sosyal medya" : "Social media"} className="flex flex-wrap items-center gap-1.5">
+              {socialLinks.map((url) => {
+                const label = socialLabelFromUrl(url);
+                return (
+                  <a
+                    key={url}
+                    href={url}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    aria-label={label}
+                    title={label}
+                    className="flex h-11 w-10 items-center justify-center rounded-lg !px-0 text-slate-400 transition-colors hover:bg-cyan-400/10 hover:text-white md:h-8 md:w-8"
+                  >
+                    <SocialIcon platform={socialPlatformFromUrl(url)} className="h-4 w-4" />
+                  </a>
+                );
+              })}
+            </nav>
+          ) : null}
         </div>
 
-        {/* Satıcı bilgisi + ödeme */}
-        <div className="mt-2 flex flex-col gap-5 border-white/[0.08] pt-6 md:mt-10 md:border-t md:flex-row md:items-center md:justify-between">
-          <address className="space-y-1 text-[12px] not-italic leading-relaxed text-slate-400">
-            <p>
-              <span className="font-semibold text-slate-300">Burak KAYA</span> · {tr ? "Hızırbey V.D." : "Hızırbey Tax Office"} 5300847203
-            </p>
-            <p>Toklu Mah. Gürpınar Sk. No: 2/26 Ortahisar/Trabzon</p>
-            <p>
-              <a href="tel:+905417849889" className={contactLink}>0541 784 9889</a>
-              {" · "}
-              <a href="mailto:info@pdfplatform.app" className={contactLink}>info@pdfplatform.app</a>
-            </p>
-          </address>
-          <div className="flex flex-col gap-3 md:items-end">
-            <PaytrBadge height={18} tr={tr} />
-            {workspace ? (
-              <ul className="flex flex-wrap gap-x-4 gap-y-1.5 md:justify-end">
-                <Badge icon={<Lock className="h-3.5 w-3.5" />}>{tr ? "Şifreli bağlantı" : "Encrypted connection"}</Badge>
-                <Badge icon={<ShieldCheck className="h-3.5 w-3.5" />}>{tr ? "Güvenli oturum" : "Secure session"}</Badge>
-                <Badge icon={<Zap className="h-3.5 w-3.5" />}>{tr ? "Hızlı işleme" : "Fast processing"}</Badge>
-              </ul>
-            ) : null}
-          </div>
-        </div>
+        <FooterRow title={tr ? "Araçlar" : "Tools"} links={popular} more={allTools} />
+        <FooterRow title={tr ? "Şirket" : "Company"} links={company} />
+        <FooterRow title={tr ? "Yasal" : "Legal"} links={legal} />
+      </div>
 
-        {/* Alt satır. lg:pr-14: sağ alttaki yüzen düğme metni kapatmasın. */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-5 text-[12px] text-slate-400 lg:pr-14 xl:pr-0">
-          <p>
-            © {new Date().getFullYear()} NB Global Studio. {tr ? "Tüm hakları saklıdır." : "All rights reserved."}
+      {/* Tek alt şerit: telif, satıcı bilgisi, ödeme logosu, tema. */}
+      <div className="border-t border-white/[0.08] bg-white/[0.04]">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:px-8 md:flex-row md:items-center md:justify-between md:gap-8 lg:pr-16 xl:pr-8">
+          <p className="!text-[12px] leading-relaxed text-slate-400">
+            <span className="block text-slate-300">{copyright}</span>
+            {seller}
           </p>
-          <div className="flex items-center gap-3">
-            <p>{tr ? "Verimlilik için ❤️ ile yapıldı" : "Made with ❤️ for productivity"}</p>
+          <div className="flex shrink-0 items-center gap-4">
+            <PaytrBadge height={18} tr={tr} />
             <ThemeToggle tr={tr} className="justify-center !px-0 max-md:!h-11 max-md:!w-11" />
           </div>
         </div>
