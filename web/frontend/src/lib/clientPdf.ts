@@ -13,7 +13,7 @@ import fontkit from "@pdf-lib/fontkit";
 import { zipSync, strToU8 } from "fflate";
 import { PdfEncryptedError } from "./clientPdfCore";
 import { PDF_SAVE_OPTIONS } from "./pdfSaveOptions";
-import { yerImleriniAktar } from "./pdfOutlines";
+import { birlesikYerImleriniAktar, yerImleriniAktar } from "./pdfOutlines";
 import type { SearchablePage, SignatureItem, AnnotationItem } from "./clientPdfCore";
 
 // Geriye-uyum: `./clientPdf`'ten doğrudan import eden çağıranlar (SearchablePdfTool,
@@ -64,11 +64,14 @@ export async function mergePdfs(
 ): Promise<Uint8Array> {
   if (files.length === 0) throw new Error("No files to merge.");
   const out = await PDFDocument.create();
+  const kaynaklar: PDFDocument[] = [];
   for (const bytes of files) {
     const src = await loadPdf(bytes);
     const copied = await out.copyPages(src, src.getPageIndices());
     copied.forEach((p) => out.addPage(p));
+    kaynaklar.push(src);
   }
+  birlesikYerImleriniAktar(kaynaklar, out);
   markaKunyesi(out);
   return out.save(PDF_SAVE_OPTIONS);
 }

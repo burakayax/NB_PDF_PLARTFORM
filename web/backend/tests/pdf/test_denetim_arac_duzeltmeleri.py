@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pathlib
+
 import docx
 import pikepdf
 import pytest
@@ -10,6 +12,7 @@ from reportlab.pdfgen import canvas
 from src import pdf_engine as engine
 from src import pdf_toolkit_extra as ptx
 from src.pdfcore import PdfiumReader
+from src.pdfcore import pages as _pc
 
 
 def _form(path):
@@ -177,3 +180,47 @@ def test_grayscale_removes_every_colour_source(tmp_path):
     sonuc = ptx.grayscale_pdf(str(src), str(out))
     assert sonuc["gorsel"] == 1
     assert _renkli_piksel_orani(out) == 0
+
+
+def _yer_imli(yol, imler, sayfa=6):
+    """imler: [(düzey, başlık, sayfa_1_tabanlı | -1)]; -1 = sayfasız grup başlığı."""
+    pdf = pikepdf.new()
+    for _ in range(sayfa):
+        pdf.add_blank_page(page_size=(200, 200))
+    with pdf.open_outline() as outline:
+        son: dict = {}
+        for duzey, baslik, no in imler:
+            oge = pikepdf.OutlineItem(baslik, no - 1) if no > 0 else pikepdf.OutlineItem(baslik)
+            (outline.root if duzey == 1 else son[duzey - 1].children).append(oge)
+            son[duzey] = oge
+    pdf.save(yol)
+    return str(yol)
+
+
+def _parcalar(sonuc):
+    cikti = []
+    for yol in sonuc["dosyalar"]:
+        with pikepdf.open(yol) as p:
+            cikti.append((pathlib.Path(yol).stem, len(p.pages)))
+    return cikti
+
+
+def test_split_by_outline_descends_below_single_root(tmp_path):
+    src = _yer_imli(tmp_path / "tek.pdf", [(1, "Kitap", 1), (2, "Bir", 1), (2, "Iki", 4)])
+    sonuc = ptx.split_pdf_advanced(src, str(tmp_path / "o"), "outline")
+    assert _parcalar(sonuc) == [("01 Bir", 3), ("02 Iki", 3)]
+
+
+def test_split_by_outline_uses_child_page_for_group_headings(tmp_path):
+    src = _yer_imli(tmp_path / "grup.pdf", [(1, "Kisim A", -1), (2, "A1", 1), (1, "Kisim B", -1), (2, "B1", 5)])
+    sonuc = ptx.split_pdf_advanced(src, str(tmp_path / "o"), "outline")
+    assert _parcalar(sonuc) == [("01 Kisim A", 4), ("02 Kisim B", 2)]
+
+
+def test_merge_keeps_bookmarks_of_every_file(tmp_path):
+    a = _yer_imli(tmp_path / "a.pdf", [(1, "A", 1), (2, "A1", 3)], sayfa=3)
+    b = _yer_imli(tmp_path / "b.pdf", [(1, "B", 2)], sayfa=2)
+    out = tmp_path / "m.pdf"
+    engine.merge_pdfs([a, b], str(out))
+    with pikepdf.open(out) as pdf:
+        assert _pc.get_toc(pdf) == [(1, "A", 1), (2, "A1", 3), (1, "B", 5)]

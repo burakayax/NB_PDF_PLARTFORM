@@ -809,15 +809,24 @@ def split_pdf_advanced(
                 aralıklar.append((a, alt, f"{base_name}_{a + 1}-{alt + 1}"))
                 a = alt + 1
         elif mode == "outline":
-            toc = [t for t in _pc.get_toc(src) if t[0] == 1 and 1 <= t[2] <= n]
-            if not toc:
-                raise Exception("Bu PDF'te üst düzey yer imi (bookmark) bulunamadı.")
-            toc.sort(key=lambda t: t[2])
-            baslangiclar = []
-            for _lvl, baslik, sayfa in toc:
-                if baslangiclar and baslangiclar[-1][1] == sayfa - 1:
-                    continue  # aynı sayfada birden çok yer imi → ilki
-                baslangiclar.append((baslik, sayfa - 1))
+            tum = [t for t in _pc.fill_headings(_pc.get_toc(src)) if t[2] <= n]
+            if not tum:
+                raise Exception("Bu PDF'te yer imi (bookmark) bulunamadı.")
+            # En üst düzey tek parça veriyorsa (ör. tek kök: belge adı, altında bölümler) bir alt düzeye inilir.
+            baslangiclar: list = []
+            for duzey in sorted({t[0] for t in tum}):
+                secilen: dict = {}  # sayfa dizini -> (düzey, başlık); aynı sayfada ilk üst düzey adı
+                for lvl, baslik, sayfa in tum:
+                    if lvl > duzey:
+                        continue
+                    onceki = secilen.get(sayfa - 1)
+                    if onceki is None or (duzey > 1 and lvl > onceki[0]):
+                        secilen[sayfa - 1] = (lvl, baslik)
+                baslangiclar = [(secilen[a][1], a) for a in sorted(secilen)]
+                if len(baslangiclar) > 1 or (baslangiclar and baslangiclar[0][1] > 0):
+                    break
+            if len(baslangiclar) == 1 and baslangiclar[0][1] == 0:
+                raise Exception("Yer imlerinin hepsi ilk sayfayı gösteriyor; bölünecek bir şey yok.")
             if baslangiclar[0][1] > 0:
                 baslangiclar.insert(0, ("Giriş", 0))
             for idx, (baslik, a) in enumerate(baslangiclar):

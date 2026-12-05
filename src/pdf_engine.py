@@ -2120,6 +2120,7 @@ def _merge_pdfs_pikepdf(
     total = max(1, total_pages + 1)
     current_page = 0
     form_defaults: Dict[str, Any] = {}
+    toc: list = []  # her dosyanın yer imleri, birleşik sayfa numarasıyla
 
     try:
         for pdf in pdf_list:
@@ -2132,6 +2133,9 @@ def _merge_pdfs_pikepdf(
                 base_name = os.path.basename(pdf)
                 n = len(src.pages)
                 pages = src.pages
+                offset = len(merged.pages)
+                toc.extend((lvl, title, page_no + offset)
+                           for lvl, title, page_no in _pc.fill_headings(_pc.get_toc(src)))
                 for start in range(0, n, page_chunk):
                     end = min(start + page_chunk, n)
                     merged.pages.extend(pages[start:end])
@@ -2152,6 +2156,7 @@ def _merge_pdfs_pikepdf(
         if progress_callback:
             progress_callback(total, total, "PDF yazılıyor...")
         _pc.rebuild_acroform(merged, form_defaults)
+        _pc.set_toc(merged, toc)
         merged.save(
             output_path,
             compress_streams=True,
