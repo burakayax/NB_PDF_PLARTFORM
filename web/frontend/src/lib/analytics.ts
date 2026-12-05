@@ -156,7 +156,10 @@ export function trackGAEvent(
   if (!id || typeof window.gtag !== "function") {
     return;
   }
-  window.gtag("event", name, params ?? {});
+  // GA4, olaydaki `source` adını "ziyaretçinin geldiği kaynak" sayar ve trafik
+  // raporunu bozar; bu yüzden GA'ya `cta_source` adıyla gider.
+  const { source, ...rest } = params ?? {};
+  window.gtag("event", name, source === undefined ? rest : { ...rest, cta_source: source });
 }
 
 /**
