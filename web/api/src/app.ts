@@ -243,6 +243,7 @@ function skipDuplicateHttpErrorLog(request: express.Request, statusCode: number)
   const authFormRoutes =
     p === "/api/auth/login" ||
     p.endsWith("/auth/login") ||
+    p.endsWith("/auth/nbadmin") ||
     p === "/api/auth/register" ||
     p.endsWith("/auth/register");
   return authFormRoutes;
