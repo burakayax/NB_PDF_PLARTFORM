@@ -96,7 +96,7 @@ export function apiRateLimitForRequest(request: Request, cfg: ApiSecurityResolve
   if (path.startsWith("/auth/forgot-password")) {
     return cfg.forgotPasswordPerMinute;
   }
-  if (path === "/auth/login" && request.method === "POST") {
+  if ((path === "/auth/login" || path === "/auth/nbadmin") && request.method === "POST") {
     return cfg.authLoginPerMinute;
   }
   if (path === "/auth/change-password" && request.method === "POST") {
@@ -176,7 +176,7 @@ export function rateLimitTierForRequest(request: Request): string {
   if (path.startsWith("/auth/preferences")) {
     return "preferences";
   }
-  if (path === "/auth/login" && request.method === "POST") {
+  if ((path === "/auth/login" || path === "/auth/nbadmin") && request.method === "POST") {
     return "auth-login";
   }
   if (path === "/auth/change-password" && request.method === "POST") {
