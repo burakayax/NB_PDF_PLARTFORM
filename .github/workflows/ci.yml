@@ -180,8 +180,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install pytest pytest-cov pytest-asyncio pytest-timeout
           pip install -r requirements.txt
-          # PDF/A için pdftopdfa Dockerfile'daki gibi --no-deps kurulur (bağımlılıkları requirements.txt'te).
-          pip install --no-deps pdftopdfa==0.10.0
 
       - name: Run pytest
         working-directory: web/backend
@@ -252,8 +250,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install pytest pytest-cov pytest-asyncio pytest-timeout
           pip install -r requirements.txt
-          # PDF/A için pdftopdfa Dockerfile'daki gibi --no-deps kurulur (bağımlılıkları requirements.txt'te).
-          pip install --no-deps pdftopdfa==0.10.0
 
       - name: Run pytest
         id: office_pytest
