@@ -107,11 +107,20 @@ export function verifyRefreshToken(token: string) {
 type PasswordResetJwtPayload = {
   sub: string;
   typ: "pwd_reset";
+  /** Parolanın parmak izi: parola değişince aynı jeton ikinci kez kullanılamaz. */
+  pf?: string;
 };
 
-export function signPasswordResetJwt(userId: string) {
-  const payload: PasswordResetJwtPayload = { sub: userId, typ: "pwd_reset" };
+export function signPasswordResetJwt(userId: string, passwordFingerprint?: string) {
+  const payload: PasswordResetJwtPayload = { sub: userId, typ: "pwd_reset", ...(passwordFingerprint ? { pf: passwordFingerprint } : {}) };
   return jwt.sign(payload, env.JWT_ACCESS_SECRET, { expiresIn: "25m" });
+}
+
+export function passwordResetFingerprintOf(token: string): string | undefined {
+  const decoded = jwt.verify(token, env.JWT_ACCESS_SECRET);
+  return typeof decoded === "object" && decoded && typeof (decoded as PasswordResetJwtPayload).pf === "string"
+    ? (decoded as PasswordResetJwtPayload).pf
+    : undefined;
 }
 
 export function verifyPasswordResetJwt(token: string): string {

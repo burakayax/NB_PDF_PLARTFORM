@@ -2,7 +2,7 @@ import { assertDemoMay } from "../demo/demo.guard.js";
 import crypto from "node:crypto";
 import type { Language } from "@prisma/client";
 import { HttpError } from "../../lib/http-error.js";
-import { signPasswordResetJwt, verifyPasswordResetJwt } from "../../lib/jwt.js";
+import { passwordResetFingerprintOf, signPasswordResetJwt, verifyPasswordResetJwt } from "../../lib/jwt.js";
 import { sendMail } from "../../lib/mailer.js";
 import { hashPassword } from "../../lib/password.js";
 import { prisma } from "../../lib/prisma.js";
@@ -74,6 +74,10 @@ export async function requestPasswordResetCode(email: string, preferredLanguage:
   return { message: genericSuccessMessage(preferredLanguage) };
 }
 
+function passwordFingerprint(passwordHash: string): string {
+  return crypto.createHash("sha256").update(passwordHash).digest("hex").slice(0, 24);
+}
+
 export async function verifyPasswordResetCode(email: string, code: string): Promise<{ resetToken: string }> {
   const normalized = normalizeEmailForStorage(email);
   const user = await prisma.user.findUnique({ where: { email: normalized } });
@@ -107,7 +111,7 @@ export async function verifyPasswordResetCode(email: string, code: string): Prom
     data: { consumedAt: new Date() },
   });
 
-  const resetToken = signPasswordResetJwt(user.id);
+  const resetToken = signPasswordResetJwt(user.id, passwordFingerprint(user.passwordHash));
   return { resetToken };
 }
 
@@ -127,6 +131,11 @@ export async function completePasswordResetWithToken(resetToken: string, newPass
   const user = await prisma.user.findUnique({ where: { id: userId } });
   if (!user?.passwordHash || user.authProvider !== "local") {
     throw new HttpError(400, "This account cannot reset password here.");
+  }
+  // Parola bu jetonla zaten değiştirildiyse (ya da başka yoldan değiştiyse) jeton geçersizdir.
+  const fp = passwordResetFingerprintOf(resetToken);
+  if (fp && fp !== passwordFingerprint(user.passwordHash)) {
+    throw new HttpError(401, "Reset session expired. Please start again from Forgot password.");
   }
 
   await assertDemoMay(userId, "canChangePassword");

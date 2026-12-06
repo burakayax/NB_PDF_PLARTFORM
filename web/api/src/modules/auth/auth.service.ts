@@ -1518,12 +1518,16 @@ export async function signInWithGoogle(params: {
 
 export async function verifyEmailToken(rawToken: string) {
   const tokenHash = hashToken(rawToken);
-  const tokenRecord = ensureVerificationTokenUsable(
-    await prisma.emailVerificationToken.findUnique({
-      where: { tokenHash },
-      include: { user: true },
-    }),
-  );
+  const found = await prisma.emailVerificationToken.findUnique({
+    where: { tokenHash },
+    include: { user: true },
+  });
+  // Bağlantı e-posta tarayıcısı (güvenlik taraması) tarafından önceden açılmış olabilir: hesap zaten
+  // doğrulandıysa kullanılmış/süresi dolmuş bağlantı hata sayılmaz.
+  if (found?.user.isVerified) {
+    throw new HttpError(400, "Email address is already verified.");
+  }
+  const tokenRecord = ensureVerificationTokenUsable(found);
 
   if (tokenRecord.user.isVerified) {
     throw new HttpError(400, "Email address is already verified.");
