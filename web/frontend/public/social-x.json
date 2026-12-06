@@ -1045,7 +1045,7 @@
       "tags": [
         "#PDF"
       ],
-      "hook": "CamScanner'a Ücretsiz Alternatif",
+      "hook": "CamScanner Ücretsiz mi?",
       "tips": [
         {
           "title": "Uygulamalarda sık görülenler",
@@ -3063,7 +3063,7 @@
       "tags": [
         "#Fotoğraf"
       ],
-      "hook": "Biyometrik Fotoğraf Ölçüleri ve Kuralları (2026)",
+      "hook": "Biyometrik Fotoğraf Ölçüleri",
       "tips": [
         {
           "title": "Türkiye",
@@ -3381,7 +3381,7 @@
         "#CV",
         "#İşArama"
       ],
-      "hook": "Yazılım Geliştirici CV Örneği",
+      "hook": "Yazılımcı CV Örneği",
       "tips": [
         {
           "title": "Özetle başlayın",
@@ -3701,7 +3701,7 @@
         "#CV",
         "#İşArama"
       ],
-      "hook": "Depo ve Lojistik Çalışanı CV Örneği",
+      "hook": "Lojistik ve Depo Çalışanı CV Örneği",
       "tips": [
         {
           "title": "Özetle başlayın",
@@ -4125,6 +4125,318 @@
       "factCards": [
         "/x-cards/fact/dikey-yatay-karisik-pdf-sayfa-yonu-1.png",
         "/x-cards/fact/dikey-yatay-karisik-pdf-sayfa-yonu-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/jpg-png-webp-avif-heic-farki-hangisi-secilmeli": {
+      "slug": "jpg-png-webp-avif-heic-farki-hangisi-secilmeli",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "JPG, PNG, WebP, AVIF, HEIC",
+      "tips": [
+        {
+          "title": "Emin değilseniz JPG",
+          "text": "Fotoğraflar için en yaygın tür. Telefon, e-posta ve çoğu form açar. Şeffaflık tutmaz"
+        },
+        {
+          "title": "Yazı ve logo için PNG",
+          "text": "Ayrıntıyı bozmaz, şeffaf arka planı korur. Fotoğrafta ise dosya çok büyür"
+        },
+        {
+          "title": "WebP ve AVIF",
+          "text": "Web siteleri için küçük dosya verir. Eski program ve formlar tanımayabilir"
+        },
+        {
+          "title": "iPhone'un HEIC'i",
+          "text": "Dosya küçüktür ama Windows ve birçok form sorun çıkarabilir. Göndermeden önce JPG yapın"
+        },
+        {
+          "title": "Adı değiştirmek yetmez",
+          "text": "foto.png'yi foto.jpg yapmak dönüştürmez. Gerçek dönüştürme görüntüyü yeni türde baştan kaydeder"
+        }
+      ],
+      "card": "/x-cards/tip/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/jpg-png-webp-avif-heic-farki-hangisi-secilmeli-1.png",
+        "/x-cards/fact/jpg-png-webp-avif-heic-farki-hangisi-secilmeli-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/heic-dosyasi-nasil-acilir-jpg-yapma": {
+      "slug": "heic-dosyasi-nasil-acilir-jpg-yapma",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "HEIC Dosyası Nasıl Açılır?",
+      "tips": [
+        {
+          "title": "Dosya türüne bakın",
+          "text": "Uzantı .heic ise sorun hata değil; iPhone'un varsayılan fotoğraf türü bu"
+        },
+        {
+          "title": "Üç adımda JPG",
+          "text": "Dosyayı ekleyin, JPG seçili kalsın, Dönüştür'e basın. Birden çok dosya ZIP olarak iner"
+        },
+        {
+          "title": "Bundan sonrası için",
+          "text": "Ayarlar, Kamera, Formatlar'dan En Uyumlu'yu seçin; yeni fotoğraflar JPG olur"
+        },
+        {
+          "title": "Eski fotoğraflar",
+          "text": "Bu ayar eskileri değiştirmez. Onlar için dönüştürme aracını kullanın"
+        },
+        {
+          "title": "Silmeden önce kontrol",
+          "text": "JPG'lerin açıldığından emin olmadan özgün HEIC dosyalarını silmeyin"
+        }
+      ],
+      "card": "/x-cards/tip/heic-dosyasi-nasil-acilir-jpg-yapma.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/heic-dosyasi-nasil-acilir-jpg-yapma-1.png",
+        "/x-cards/fact/heic-dosyasi-nasil-acilir-jpg-yapma-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru": {
+      "slug": "fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğrafın KB Boyutunu Küçültme (E-posta, WhatsApp, Form)",
+      "tips": [
+        {
+          "title": "KB ile piksel farklı",
+          "text": "KB dosyanın kapladığı yerdir, piksel görüntünün ölçüsüdür. Formun hangisini istediğini okuyun"
+        },
+        {
+          "title": "Kırpmak çözüm değil",
+          "text": "Kırpmak görüntüyü atar ve boyutu pek düşürmez. Kalite ve piksel ölçüsü daha etkilidir"
+        },
+        {
+          "title": "Hedef boyutu yazın",
+          "text": "20 KB'dan 1 MB'a hazır düğmeler var. Araç sınırın altındaki en iyi kaliteyi bulur"
+        },
+        {
+          "title": "Sürpriz yok",
+          "text": "Hangi kalite kullanıldığı yazılır. Hedefe inilemezse bunu açıkça söyler"
+        },
+        {
+          "title": "Hâlâ büyükse",
+          "text": "Önce piksel ölçüsünü küçültün, sonra hedef boyuta getirin. Fotoğraf cihazınızdan çıkmaz"
+        }
+      ],
+      "card": "/x-cards/tip/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru-1.png",
+        "/x-cards/fact/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir": {
+      "slug": "resimden-yazi-cikarma-ocr-nasil-yapilir",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "Resimden Yazı Çıkarma (OCR)",
+      "tips": [
+        {
+          "title": "Resmi ekleyin",
+          "text": "Fotoğraf, ekran görüntüsü ya da belge resmi olabilir. Türkçe ve İngilizce okunur"
+        },
+        {
+          "title": "Yazıyı oku, kopyala",
+          "text": "Çıkan metni kopyalayın ya da TXT olarak indirin. Okuma cihazınızda yapılır"
+        },
+        {
+          "title": "Ekran görüntüsü en temizi",
+          "text": "Ekran yazısı, kamerayla çekilen kâğıttan çok daha net okunur"
+        },
+        {
+          "title": "Kâğıt çekiyorsanız",
+          "text": "Düz tutun, gölge düşürmeyin, dik çekin. Eğik ve bulanık yazıda hata artar"
+        },
+        {
+          "title": "Rakamları kontrol edin",
+          "text": "IBAN, telefon ve tutarları özgün resimle karşılaştırın. El yazısı güvenilir okunmaz"
+        }
+      ],
+      "card": "/x-cards/tip/resimden-yazi-cikarma-ocr-nasil-yapilir.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/resimden-yazi-cikarma-ocr-nasil-yapilir-1.png",
+        "/x-cards/fact/resimden-yazi-cikarma-ocr-nasil-yapilir-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotograflari-birlestirme-yan-yana-alt-alta": {
+      "slug": "fotograflari-birlestirme-yan-yana-alt-alta",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğrafları Yan Yana ve Alt Alta Birleştirme",
+      "tips": [
+        {
+          "title": "Alt alta",
+          "text": "Ekran görüntülerini tek uzun görsele çevirir. Sohbet ve form adımları için uygun"
+        },
+        {
+          "title": "Yan yana",
+          "text": "Önce ve sonra karşılaştırması ya da iki ürünü aynı karede göstermek için"
+        },
+        {
+          "title": "Sırayı siz seçersiniz",
+          "text": "Her görselin yanındaki oklarla yukarı ya da aşağı taşıyın"
+        },
+        {
+          "title": "Yazılı görselde PNG",
+          "text": "Ekran görüntülerinde PNG seçerseniz yazılar net kalır. Fotoğrafta JPG yeter"
+        },
+        {
+          "title": "Paylaşmadan önce bakın",
+          "text": "Ekran görüntülerindeki isim ve numaraları birleştirmeden önce bulanıklaştırın"
+        }
+      ],
+      "card": "/x-cards/tip/fotograflari-birlestirme-yan-yana-alt-alta.png",
+      "factTips": [
+        2,
+        3
+      ],
+      "factCards": [
+        "/x-cards/fact/fotograflari-birlestirme-yan-yana-alt-alta-2.png",
+        "/x-cards/fact/fotograflari-birlestirme-yan-yana-alt-alta-3.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotograftan-konum-bilgisi-silme-exif": {
+      "slug": "fotograftan-konum-bilgisi-silme-exif",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğraftan Konum Bilgisini Silme (EXIF Temizleme)",
+      "tips": [
+        {
+          "title": "Görünmeyen bilgiler",
+          "text": "Fotoğraf; konum, telefon modeli ve çekim saatini taşıyabilir. Buna EXIF denir"
+        },
+        {
+          "title": "Paylaşınca silinir mi?",
+          "text": "Birçok platform siler ama her yerde değil. E-postada dosya olduğu gibi gider"
+        },
+        {
+          "title": "Önce bakın",
+          "text": "Araç silmeden önce fotoğrafta konum olup olmadığını gösterir"
+        },
+        {
+          "title": "Kalite kaybı yok",
+          "text": "JPG ve PNG'de görüntüye dokunulmaz. Yalnızca gönderdiğiniz kopya temizlenir"
+        },
+        {
+          "title": "Kaynakta kapatın",
+          "text": "Kamera ayarlarından konum etiketini kapatabilirsiniz. Menü adı telefona göre değişir"
+        }
+      ],
+      "card": "/x-cards/tip/fotograftan-konum-bilgisi-silme-exif.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/fotograftan-konum-bilgisi-silme-exif-1.png",
+        "/x-cards/fact/fotograftan-konum-bilgisi-silme-exif-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/baski-icin-fotograf-cozunurlugu-dpi": {
+      "slug": "baski-icin-fotograf-cozunurlugu-dpi",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Baskı İçin Fotoğraf Çözünürlüğü",
+      "tips": [
+        {
+          "title": "DPI ile piksel farklı",
+          "text": "DPI'ı değiştirmek fotoğrafı netleştirmez. Net baskıyı yeterli piksel sağlar"
+        },
+        {
+          "title": "10×15 için",
+          "text": "300 DPI'da yaklaşık 1181×1772 piksel gerekir. A4 için yaklaşık 2480×3508"
+        },
+        {
+          "title": "Telefon fotoğrafı yeter mi?",
+          "text": "Çoğu modern telefonun tam boyutlu fotoğrafı A4'e yeter. Küçültülmüş kopyalar yetmeyebilir"
+        },
+        {
+          "title": "Baskıdan önce bakın",
+          "text": "Hangi boyutta net, iyi ya da bulanık çıkacağı tek tabloda görünür"
+        },
+        {
+          "title": "CMYK uyarısı",
+          "text": "Matbaa renkleri ekrandan farklı görünebilir. Hangi renk kipini istediklerini sorun"
+        }
+      ],
+      "card": "/x-cards/tip/baski-icin-fotograf-cozunurlugu-dpi.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/baski-icin-fotograf-cozunurlugu-dpi-1.png",
+        "/x-cards/fact/baski-icin-fotograf-cozunurlugu-dpi-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/kucuk-fotografi-buyutme-bulanik-olmasin": {
+      "slug": "kucuk-fotografi-buyutme-bulanik-olmasin",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Küçük Fotoğrafı Büyütme",
+      "tips": [
+        {
+          "title": "Eksik pikseller",
+          "text": "Büyütürken olmayan pikseller tahminle eklenir. Gerçek ayrıntı geri gelmez"
+        },
+        {
+          "title": "Dürüst bir araç",
+          "text": "2, 3 ya da 4 kat büyütür, kenarları keskin tutar. Yapay zekâ değildir"
+        },
+        {
+          "title": "İşe yaradığı yer",
+          "text": "Formun yalnızca asgari ölçüsü gerekiyorsa ya da küçük bir logo için"
+        },
+        {
+          "title": "Önce aslını bulun",
+          "text": "Mesajlaşma uygulamasından gelen kopya küçültülmüştür. Telefondaki asıl dosya çok daha büyüktür"
+        },
+        {
+          "title": "Büyütmeyi sona bırakın",
+          "text": "Önce kırpma ve düzenleme, en son büyütme. Fotoğraf cihazınızdan çıkmaz"
+        }
+      ],
+      "card": "/x-cards/tip/kucuk-fotografi-buyutme-bulanik-olmasin.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/kucuk-fotografi-buyutme-bulanik-olmasin-1.png",
+        "/x-cards/fact/kucuk-fotografi-buyutme-bulanik-olmasin-2.png"
       ]
     }
   },

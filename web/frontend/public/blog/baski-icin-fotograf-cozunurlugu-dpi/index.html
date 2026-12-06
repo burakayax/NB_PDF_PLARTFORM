@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <!-- Pinterest site doğrulama (claim). Tüm prerender sayfalarda; Pinterest ana sayfayı okur. -->
+    <meta name="p:domain_verify" content="4d2ff89418f6e0e09f7856f276c42ad3" />
+    <script>
+      // Bakım modu ipucu (localStorage, 5dk TTL) varsa prerender içeriğini GÖRSEL gizle.
+      // React mount edip MaintenancePage gösterene kadar "landing bir an görünüp kaybolma"
+      // (flicker) olmasın. İçerik DOM'da kalır (yalnızca visibility:hidden) → SEO/crawler etkilenmez.
+      try {
+        var h = JSON.parse(localStorage.getItem("nb-maintenance-mode-hint") || "null");
+        if (h && h.active === true && typeof h.ts === "number" && Date.now() - h.ts < 300000) {
+          document.documentElement.className += " nb-maint";
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="application-name" content="PDF Platform" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PDF Platform" />
+    <meta name="msapplication-TileColor" content="#0f172a" />
+    <title>Baskı İçin Fotoğraf Çözünürlüğü: 300 DPI Kaç Piksel?</title>
+    <meta name="description" content="Fotoğraf baskıda net çıkar mı? DPI ile pikselin ilişkisi, 10×15, 13×18 ve A4 için gereken piksel sayısı ve baskıdan önce kontrol." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.pdfplatform.app/blog/baski-icin-fotograf-cozunurlugu-dpi" />
+    <!-- Blog beslemesi: okuyucular ve otomasyon araçları bu satırdan bulur. -->
+    <link rel="alternate" type="application/rss+xml" title="PDF Platform Blog" href="https://www.pdfplatform.app/rss.xml" />
+    <!-- Çok dilli: TR (öneksiz) + EN (/en/) karşılıklı hreflang; x-default = TR. -->
+    <link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/baski-icin-fotograf-cozunurlugu-dpi" />
+    <link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/photo-resolution-and-dpi-for-printing" />
+    <link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/baski-icin-fotograf-cozunurlugu-dpi" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PDF Platform" />
+    <meta property="og:title" content="Baskı İçin Fotoğraf Çözünürlüğü: 300 DPI Kaç Piksel?" />
+    <meta property="og:description" content="Fotoğraf baskıda net çıkar mı? DPI ile pikselin ilişkisi, 10×15, 13×18 ve A4 için gereken piksel sayısı ve baskıdan önce kontrol." />
+    <meta property="og:image" content="https://www.pdfplatform.app/covers/baski-icin-fotograf-cozunurlugu-dpi.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Baskı İçin Fotoğraf Çözünürlüğü: 300 DPI Kaç Piksel?" />
+    <meta property="og:url" content="https://www.pdfplatform.app/blog/baski-icin-fotograf-cozunurlugu-dpi" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@nbglobalstudio" />
+    <meta name="twitter:creator" content="@nbglobalstudio" />
+    <meta name="twitter:title" content="Baskı İçin Fotoğraf Çözünürlüğü: 300 DPI Kaç Piksel?" />
+    <meta name="twitter:description" content="Fotoğraf baskıda net çıkar mı? DPI ile pikselin ilişkisi, 10×15, 13×18 ve A4 için gereken piksel sayısı ve baskıdan önce kontrol." />
+    <meta name="twitter:image" content="https://www.pdfplatform.app/covers/baski-icin-fotograf-cozunurlugu-dpi.png" />
+    <meta name="twitter:image:alt" content="Baskı İçin Fotoğraf Çözünürlüğü: 300 DPI Kaç Piksel?" />
+    <!-- Yazı tipleri sitenin kendi sunucusundan gelir (üçüncü tarafa IP gitmez). Yalnızca ilk ekranda görünen Inter önceden yüklenir. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-wght-normal.woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <style>
+      /* Anlık koyu zemin: React yüklenene dek beyaz "flash" olmaz (uygulama bg ile aynı). */
+      html,body{margin:0;background:#0f172a}
+      /* Prerender içeriği YALNIZCA arama motorları / JS'siz botlar için DOM'da durur;
+         kullanıcıya görsel olarak GÖSTERİLMEZ (flash/FOUC önlenir). React hidrasyonunda
+         zaten gerçek arayüzle değiştirilir. SEO KAYBI YOK: metin DOM'da + erişilebilirlik
+         ağacında kalır; Google JS render edince gerçek sayfayı görür (sr-only/clip tekniği). */
+      .seo-prerender{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+    </style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.pdfplatform.app/#website","name":"PDF Platform","url":"https://www.pdfplatform.app","inLanguage":"tr-TR","description":"PDF birleştirme, Word'e çevirme, küçültme, JPG'ye çevirme, düzenleme ve toplam 76 araç. Üyeliksiz ve ücretsiz; birleştirme tarayıcınızda çalışır, kurulum yok.","publisher":{"@id":"https://www.pdfplatform.app/#organization"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://www.pdfplatform.app/#organization","name":"PDF Platform","url":"https://www.pdfplatform.app","logo":{"@type":"ImageObject","url":"https://www.pdfplatform.app/logo.png","width":192,"height":192},"description":"Profesyonel PDF birleştirme, dönüştürme, sıkıştırma ve düzenleme platformu — iş süreçleri için tasarlandı.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","availableLanguage":["Turkish","English"]},"sameAs":["https://www.instagram.com/pdfplatformapp","https://www.facebook.com/pdfplatform","https://x.com/pdfplatformapp","https://www.linkedin.com/company/pdfplatform","https://www.youtube.com/@pdfplatformapp","https://www.tiktok.com/@pdfplatformapp","https://tr.pinterest.com/pdfplatformapp"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PDF Platform","item":"https://www.pdfplatform.app"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.pdfplatform.app/blog"},{"@type":"ListItem","position":3,"name":"Baskı İçin Fotoğraf Çözünürlüğü: 300 DPI Kaç Piksel?","item":"https://www.pdfplatform.app/blog/baski-icin-fotograf-cozunurlugu-dpi"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Baskı İçin Fotoğraf Çözünürlüğü: 300 DPI Kaç Piksel?","description":"Fotoğraf baskıda net çıkar mı? DPI ile pikselin ilişkisi, 10×15, 13×18 ve A4 için gereken piksel sayısı ve baskıdan önce kontrol.","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"tr","mainEntityOfPage":"https://www.pdfplatform.app/blog/baski-icin-fotograf-cozunurlugu-dpi","author":{"@type":"Organization","name":"PDF Platform","@id":"https://www.pdfplatform.app/#organization"},"publisher":{"@id":"https://www.pdfplatform.app/#organization"},"image":"https://www.pdfplatform.app/covers/baski-icin-fotograf-cozunurlugu-dpi.png"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Baskı İçin Fotoğraf Çözünürlüğü: 300 DPI Kaç Piksel?","description":"Fotoğraf baskıda net çıkar mı? DPI ile pikselin ilişkisi, 10×15, 13×18 ve A4 için gereken piksel sayısı ve baskıdan önce kontrol.","inLanguage":"tr","step":[{"@type":"HowToStep","position":1,"name":"Fotoğrafı ekleyin","text":"Basılacak dosyayı «Baskıda Net Çıkar mı?» aracına bırakın."},{"@type":"HowToStep","position":2,"name":"Tabloya bakın","text":"10×15'ten 30×40'a hangi boyutta çok net, iyi, orta ya da bulanık çıkacağı gösterilir; dosyanın piksel ölçüsü, DPI'ı ve renk kipi de yazılır."},{"@type":"HowToStep","position":3,"name":"İsterseniz raporu indirin","text":"Metin dosyası olarak kaydedip baskı servisine ya da kendinize not olarak saklayın."}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"300 DPI ne demek?","acceptedAnswer":{"@type":"Answer","text":"Baskıda her inçe 300 nokta düşeceği anlamına gelir; baskı servisleri net sonuç için genellikle bunu ister. Önemli olan toplam piksel sayısıdır."}},{"@type":"Question","name":"DPI değiştirmek fotoğrafı netleştirir mi?","acceptedAnswer":{"@type":"Answer","text":"Hayır. DPI yalnızca bilgidir; piksel sayısı aynı kalır."}},{"@type":"Question","name":"10×15 baskı için kaç piksel gerekir?","acceptedAnswer":{"@type":"Answer","text":"300 DPI'da yaklaşık 1181×1772 piksel."}},{"@type":"Question","name":"Telefon fotoğrafı A4'e yeter mi?","acceptedAnswer":{"@type":"Answer","text":"Çoğu modern telefonun tam boyutlu fotoğrafı yeter; ancak mesajlaşma uygulamalarından gelen küçültülmüş kopyalar yetmeyebilir."}},{"@type":"Question","name":"Fotoğrafım sunucuya yükleniyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Kontrol tarayıcınızda, cihazınızda yapılır; fotoğraf internete gönderilmez."}}]}</script>
+  </head>
+  <body>
+    <div id="root"><main class="seo-prerender"><h1>Baskı İçin Fotoğraf Çözünürlüğü: 300 DPI Kaç Piksel?</h1><p class="seo-intro">«300 DPI olmalı» uyarısını herkes duyar ama anlamı karışıktır. DPI&#39;ı değiştirmek fotoğrafı netleştirmez; asıl önemli olan piksel sayısıdır.</p><figure class="seo-cover"><img src="/covers/baski-icin-fotograf-cozunurlugu-dpi.png" width="1200" height="630" loading="lazy" decoding="async" alt="Baskı İçin Fotoğraf Çözünürlüğü: 300 DPI Kaç Piksel?" /></figure><article class="seo-article"><p class="seo-lead">Baskıya fotoğraf vereceksiniz ve «300 DPI olmalı» diyorlar. DPI&#39;ı değiştirmenin bir düğmesi var gibi görünür ama asıl iş başka yerde: fotoğrafın yeterince piksel taşıyıp taşımadığı. Bu rehber ikisi arasındaki ilişkiyi ve baskıdan önce neye bakacağınızı anlatıyor.</p><h2>DPI ve piksel: kısa ve net</h2><p>Piksel, görüntüdeki nokta sayısıdır. DPI ise bu noktaların basılı kâğıda inç başına kaç tane sıkıştırılacağını belirten bir bilgi etiketidir. Bir fotoğrafın DPI değerini 72&#39;den 300&#39;e çıkarmak piksel sayısını değiştirmez; yalnızca «bu görüntü şu boyutta basılsın» demektir. Kalite artmaz. Net baskı için gereken, fotoğrafta yeterli piksel olmasıdır.</p><h2>Hangi boyut için kaç piksel?</h2><p>300 DPI&#39;da yaklaşık değerler şöyledir:</p><ul><li>10×15 cm: yaklaşık 1181×1772 piksel.</li><li>13×18 cm: yaklaşık 1535×2126 piksel.</li><li>A4 (21×29,7 cm): yaklaşık 2480×3508 piksel.</li></ul><p>Örneğin 4000×3000 piksellik bir telefon fotoğrafı 300 DPI&#39;da yaklaşık 34×25 cm baskıya yeter. Yani çoğu modern telefon fotoğrafı A4&#39;e rahatça yetişir. Sorun çoğunlukla WhatsApp&#39;tan gelen küçültülmüş fotoğraflarda ve internetten kaydedilen küçük görsellerde çıkar.</p><h2>Net, iyi, orta: bir kılavuz</h2><ul><li>300 DPI ve üstü: çok net kabul edilir.</li><li>200 DPI: iyi.</li><li>150 DPI: orta; yakından bakıldığında yumuşak görünür.</li><li>Daha düşük: bulanık çıkar. Afiş gibi uzaktan bakılan işlerde düşük değerler yeterli olabilir.</li></ul><h2>Baskıdan önce kontrol</h2><ol><li><strong>Fotoğrafı ekleyin:</strong> Basılacak dosyayı «Baskıda Net Çıkar mı?» aracına bırakın.</li><li><strong>Tabloya bakın:</strong> 10×15&#39;ten 30×40&#39;a hangi boyutta çok net, iyi, orta ya da bulanık çıkacağı gösterilir; dosyanın piksel ölçüsü, DPI&#39;ı ve renk kipi de yazılır.</li><li><strong>İsterseniz raporu indirin:</strong> Metin dosyası olarak kaydedip baskı servisine ya da kendinize not olarak saklayın.</li></ol><p><a href="/tools/baski-kontrol"><strong>Baskıda Net Çıkar mı?</strong> — Fotoğrafın piksel sayısına göre hangi boyutta net basılacağını baskıdan önce görün. İşlem cihazınızda yapılır.</a></p><h2>RGB mi CMYK mı?</h2><p>Ekranlar RGB, matbaa mürekkebi CMYK ile çalışır. CMYK dosyalarda renkler ekranda ve birçok programda farklı görünebilir; araç bu durumda uyarır. Baskıdan önce matbaanıza hangi renk kipini istediğini sorun.</p><p>Piksel sayısı yetmiyorsa fotoğrafı yapay olarak büyütmek ayrıntı eklemez. Mümkünse özgün, büyük dosyayı bulun; WhatsApp&#39;tan gelen kopya yerine telefondaki asıl fotoğrafı kullanın.</p></article><nav aria-label="İlgili PDF araçları" class="seo-related-tools"><h2>Bu İşi Yapan PDF Araçları</h2><ul><li><a href="/tools/baski-kontrol">Baskıda Net Çıkar mı?</a></li><li><a href="/tools/baski-boyutu">Baskı Boyutu Hazırla</a></li><li><a href="/tools/dpi-degistir">Baskı Kalitesi (DPI) Ayarla ve Kontrol Et</a></li></ul></nav><nav aria-label="İlgili rehberler" class="seo-related-guides"><h2>İlgili Rehberler</h2><ul><li><a href="/blog/kucuk-fotografi-buyutme-bulanik-olmasin">Küçük Fotoğrafı Büyütme: Ne Yapar, Ne Yapamaz?</a></li><li><a href="/blog/jpg-png-webp-avif-heic-farki-hangisi-secilmeli">JPG, PNG, WebP, AVIF, HEIC: Farkları ve Hangisini Seçmeli</a></li><li><a href="/blog/heic-dosyasi-nasil-acilir-jpg-yapma">HEIC Dosyası Nasıl Açılır? JPG&#39;ye Çevirme Yolları</a></li></ul></nav><section aria-label="Sık sorulan sorular" class="seo-faq"><h2>Sık Sorulan Sorular</h2><div class="seo-faq-item"><h3>300 DPI ne demek?</h3><p>Baskıda her inçe 300 nokta düşeceği anlamına gelir; baskı servisleri net sonuç için genellikle bunu ister. Önemli olan toplam piksel sayısıdır.</p></div><div class="seo-faq-item"><h3>DPI değiştirmek fotoğrafı netleştirir mi?</h3><p>Hayır. DPI yalnızca bilgidir; piksel sayısı aynı kalır.</p></div><div class="seo-faq-item"><h3>10×15 baskı için kaç piksel gerekir?</h3><p>300 DPI&#39;da yaklaşık 1181×1772 piksel.</p></div><div class="seo-faq-item"><h3>Telefon fotoğrafı A4&#39;e yeter mi?</h3><p>Çoğu modern telefonun tam boyutlu fotoğrafı yeter; ancak mesajlaşma uygulamalarından gelen küçültülmüş kopyalar yetmeyebilir.</p></div><div class="seo-faq-item"><h3>Fotoğrafım sunucuya yükleniyor mu?</h3><p>Hayır. Kontrol tarayıcınızda, cihazınızda yapılır; fotoğraf internete gönderilmez.</p></div></section><nav aria-label="Site bölümleri" class="seo-sitenav"><h2>Site Haritası</h2><ul><li><a href="/">Ana Sayfa — Tüm PDF Araçları</a></li><li><a href="/blog">Blog — PDF Rehberleri</a></li><li><a href="/pricing">Fiyatlandırma ve Planlar</a></li><li><a href="/pdf-api">PDF ve Yapay Zekâ API</a></li><li><a href="/pdf-api/docs">API Dokümantasyonu</a></li><li><a href="/about">Hakkımızda</a></li><li><a href="/terms">Hizmet Şartları</a></li><li><a href="/privacy">Gizlilik Politikası</a></li><li><a href="/kvkk">KVKK Aydınlatma Metni</a></li></ul></nav></main></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

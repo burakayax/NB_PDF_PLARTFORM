@@ -10,7 +10,7 @@
     <description>PDF araçları, belge iş akışları ve yapay zekâ destekli belge okuma üzerine rehberler.</description>
     <language>tr-TR</language>
     <copyright>© 2026 PDF Platform</copyright>
-    <lastBuildDate>Tue, 17 Nov 2026 16:07:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 19:12:00 GMT</lastBuildDate>
     <ttl>60</ttl>
     <generator>PDF Platform</generator>
     <atom:link href="https://www.pdfplatform.app/rss.xml" rel="self" type="application/rss+xml" />
@@ -19,6 +19,247 @@
       <title>PDF Platform Blog</title>
       <link>https://www.pdfplatform.app/blog</link>
     </image>
+    <item>
+      <title>Fotoğraftan Konum Bilgisini Silme (EXIF Temizleme)</title>
+      <link>https://www.pdfplatform.app/blog/fotograftan-konum-bilgisi-silme-exif</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/blog/fotograftan-konum-bilgisi-silme-exif</guid>
+      <pubDate>Sun, 06 Dec 2026 19:12:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/remove-location-from-a-photo-exif" />
+      <description><![CDATA[Fotoğrafı göndermeden önce içinde çekildiği yerin koordinatı olup olmadığına bakmak iyi bir alışkanlık. Neye bakacağınızı ve nasıl temizleyeceğinizi anlatıyoruz.]]></description>
+      <content:encoded><![CDATA[<p>Telefonla çektiğiniz fotoğraf yalnızca görüntüyü değil, görünmeyen ek bilgileri de taşıyabilir: nerede çekildiği, hangi telefonla çekildiği, saat ve tarih. Bu bilgilere EXIF denir. Fotoğrafı kime gönderdiğinize göre bu bir sorun olabilir; evinizin ya da işyerinizin konumunu istemeden vermiş olabilirsiniz.</p>
+<h2>Fotoğrafın içinde neler olabilir?</h2>
+<ul><li>Çekim konumu (varsa, enlem ve boylam).</li><li>Cihaz markası ve modeli.</li><li>Çekim tarihi ve saati.</li><li>Objektif, pozlama, diyafram ve ISO gibi kamera ayrıntıları.</li><li>Fotoğrafı düzenlemiş bir yazılım varsa adı.</li></ul>
+<p>Her fotoğrafta hepsi bulunmaz. Konum yalnızca telefonunuzun kamerası konum etiketlemesi açıkken kaydeder. Ekran görüntülerinde genellikle konum olmaz.</p>
+<h2>Paylaşınca otomatik silinir mi?</h2>
+<p>Birçok sosyal platform fotoğrafı yüklerken bu bilgiyi siler, ama her yerde böyle olmayabilir. E-posta, bazı forum ve ilan siteleri ile doğrudan dosya gönderimi çoğu zaman fotoğrafı olduğu gibi iletir. Emin değilseniz göndermeden önce kendiniz silin.</p>
+<h2>Adım adım: önce bakın, sonra silin</h2>
+<ol><li><strong>Fotoğrafı ekleyin</strong> — Paylaşmak istediğiniz fotoğrafı araca bırakın.</li><li><strong>Neler var görün</strong> — Araç silmeden önce fotoğrafın konum, cihaz ve zaman gibi bilgileri taşıyıp taşımadığını gösterir.</li><li><strong>«Bilgileri sil»e basın</strong> — Temiz fotoğraf iner. JPG ve PNG'de görüntüye dokunulmaz, kalite kaybı olmaz.</li></ol>
+<p><strong>Konum ve Kamera Bilgisini Sil</strong> — Fotoğraftaki konum, cihaz ve zaman bilgisini paylaşmadan önce silin. İşlem cihazınızda yapılır. <a href="https://www.pdfplatform.app/tools/exif-temizle">Aracı aç</a></p>
+<h2>Bir daha olmasın: kaynakta kapatın</h2>
+<p>Telefonun kamera ayarlarından konum etiketlemesini kapatabilirsiniz; menünün adı ve yeri telefon modeline göre değişir. iPhone'da fotoğrafı paylaşırken paylaşım ekranındaki «Seçenekler» bölümünde konumu o paylaşım için kapatmak da mümkündür.</p>
+<blockquote><p>Silme işlemi yalnızca gönderdiğiniz kopyayı temizler. Özgün fotoğraf telefonda bilgisiyle birlikte kalır; bu bilgi arama ya da albüm düzenleme için işinize yarayabilir.</p></blockquote>
+<h2>Kendi fotoğrafınızda bakmak için</h2>
+<p>Yalnızca görmek, silmek istemiyorsanız «Konum ve Kamera Bilgisini Gör» aracı bilgileri listeler ve rapor olarak indirmenizi sağlar. Birinden gelen bir fotoğrafın nerede çekildiğini merak ediyorsanız da buradan bakabilirsiniz; ancak bilgi her zaman bulunmaz.</p>]]></content:encoded>
+      <category>Gizlilik</category>
+      <category>EXIF</category>
+      <category>Fotoğraf</category>
+      <enclosure url="https://www.pdfplatform.app/covers/fotograftan-konum-bilgisi-silme-exif.png" type="image/png" length="106034" />
+      <media:content url="https://www.pdfplatform.app/covers/fotograftan-konum-bilgisi-silme-exif.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/covers/square/fotograftan-konum-bilgisi-silme-exif.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/covers/tall/fotograftan-konum-bilgisi-silme-exif.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/covers/fotograftan-konum-bilgisi-silme-exif.png" />
+    </item>
+    <item>
+      <title>Küçük Fotoğrafı Büyütme: Ne Yapar, Ne Yapamaz?</title>
+      <link>https://www.pdfplatform.app/blog/kucuk-fotografi-buyutme-bulanik-olmasin</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/blog/kucuk-fotografi-buyutme-bulanik-olmasin</guid>
+      <pubDate>Sun, 06 Dec 2026 16:08:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/enlarge-a-small-photo-without-expecting-miracles" />
+      <description><![CDATA[Fotoğrafı büyütünce neden bulanıklaşır, hangi büyütme gerçekten işe yarar? Mucize vaat etmeden doğruyu anlatıyoruz.]]></description>
+      <content:encoded><![CDATA[<p>Elinizde küçük bir fotoğraf var ve daha büyük bir ölçü gerekiyor: bir forma yüklemek, bir sunuma koymak ya da basmak için. Fotoğrafı büyüttüğünüzde çoğu zaman bulanıklaşır. Bunun nedenini bilmek, ne beklemeniz gerektiğini de açıklar.</p>
+<h2>Büyütünce neden bulanıklaşır?</h2>
+<p>Fotoğraf pikseller halinde kayıtlıdır. Onu iki kat büyütmek, görüntüde olmayan pikselleri bilgisayarın tahmin ederek eklemesi demektir. Tahmin edilen pikseller gerçek ayrıntı değildir; sonuç daha büyük ama aynı ayrıntı düzeyinde bir görüntüdür. Bu yüzden hiçbir sıradan büyütme küçük bir fotoğrafı netleştiremez.</p>
+<h2>Büyütmenin işe yaradığı durumlar</h2>
+<ul><li>Bir formun yalnızca asgari piksel ölçüsünü aradığı ve ayrıntının önemli olmadığı durumlar.</li><li>Küçük bir logo ya da simgeyi ekranda biraz daha büyük göstermek.</li><li>Kenarları sert bırakarak, yumuşatmadan büyütmek: Lanczos gibi süzgeçler kenarları tarayıcının varsayılan ölçeklemesinden daha keskin tutar.</li></ul>
+<h2>Adım adım</h2>
+<ol><li><strong>Fotoğrafı ekleyin</strong> — Büyütmek istediğiniz görseli araca bırakın.</li><li><strong>Katı seçin</strong> — 2×, 3× ya da 4×. Her kenar 12.000 pikseli aşmayacak şekilde sınırlıdır.</li><li><strong>Büyüt'e basın</strong> — Sonuç yeni ölçüde iner; özgün dosyanız değişmez.</li></ol>
+<p><strong>Görseli Büyüt</strong> — Küçük bir fotoğrafı 2, 3 ya da 4 kat büyütün; kenarlar keskin kalır. Yapay zekâ değildir, olmayan ayrıntıyı eklemez. İşlem cihazınızda yapılır. <a href="https://www.pdfplatform.app/tools/gorsel-buyut">Aracı aç</a></p>
+<h2>Daha iyi sonuç için alternatifler</h2>
+<ul><li>Özgün dosyayı bulun. Mesajlaşma uygulamasından gelen kopya küçültülmüştür; telefondaki ya da gönderenin elindeki asıl fotoğraf çok daha büyüktür.</li><li>Mümkünse yeniden çekin ya da yeniden indirin; daha büyük bir sürümü olabilir.</li><li>Baskı için önce «Baskıda Net Çıkar mı?» aracıyla fotoğrafın hangi boyutta kabul edilebilir çıkacağına bakın.</li><li>Küçültmek yerine ihtiyaç duyduğunuz boyuta göre planlayın: bir forma yüklüyorsanız önce istenen ölçüyü okuyun.</li></ul>
+<blockquote><p>Büyütmeyi son adım olarak yapın. Önce kırpma, döndürme gibi düzenlemeleri bitirin; en son büyütün. Aksi hâlde büyütülmüş görüntüyü tekrar işlemek kaliteyi daha da düşürür.</p></blockquote>]]></content:encoded>
+      <category>Fotoğraf</category>
+      <category>Büyütme</category>
+      <category>Çözünürlük</category>
+      <enclosure url="https://www.pdfplatform.app/covers/kucuk-fotografi-buyutme-bulanik-olmasin.png" type="image/png" length="70242" />
+      <media:content url="https://www.pdfplatform.app/covers/kucuk-fotografi-buyutme-bulanik-olmasin.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/covers/square/kucuk-fotografi-buyutme-bulanik-olmasin.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/covers/tall/kucuk-fotografi-buyutme-bulanik-olmasin.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/covers/kucuk-fotografi-buyutme-bulanik-olmasin.png" />
+    </item>
+    <item>
+      <title>Baskı İçin Fotoğraf Çözünürlüğü: 300 DPI Kaç Piksel?</title>
+      <link>https://www.pdfplatform.app/blog/baski-icin-fotograf-cozunurlugu-dpi</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/blog/baski-icin-fotograf-cozunurlugu-dpi</guid>
+      <pubDate>Sun, 06 Dec 2026 15:17:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/photo-resolution-and-dpi-for-printing" />
+      <description><![CDATA[«300 DPI olmalı» uyarısını herkes duyar ama anlamı karışıktır. DPI'ı değiştirmek fotoğrafı netleştirmez; asıl önemli olan piksel sayısıdır.]]></description>
+      <content:encoded><![CDATA[<p>Baskıya fotoğraf vereceksiniz ve «300 DPI olmalı» diyorlar. DPI'ı değiştirmenin bir düğmesi var gibi görünür ama asıl iş başka yerde: fotoğrafın yeterince piksel taşıyıp taşımadığı. Bu rehber ikisi arasındaki ilişkiyi ve baskıdan önce neye bakacağınızı anlatıyor.</p>
+<h2>DPI ve piksel: kısa ve net</h2>
+<p>Piksel, görüntüdeki nokta sayısıdır. DPI ise bu noktaların basılı kâğıda inç başına kaç tane sıkıştırılacağını belirten bir bilgi etiketidir. Bir fotoğrafın DPI değerini 72'den 300'e çıkarmak piksel sayısını değiştirmez; yalnızca «bu görüntü şu boyutta basılsın» demektir. Kalite artmaz. Net baskı için gereken, fotoğrafta yeterli piksel olmasıdır.</p>
+<h2>Hangi boyut için kaç piksel?</h2>
+<p>300 DPI'da yaklaşık değerler şöyledir:</p>
+<ul><li>10×15 cm: yaklaşık 1181×1772 piksel.</li><li>13×18 cm: yaklaşık 1535×2126 piksel.</li><li>A4 (21×29,7 cm): yaklaşık 2480×3508 piksel.</li></ul>
+<p>Örneğin 4000×3000 piksellik bir telefon fotoğrafı 300 DPI'da yaklaşık 34×25 cm baskıya yeter. Yani çoğu modern telefon fotoğrafı A4'e rahatça yetişir. Sorun çoğunlukla WhatsApp'tan gelen küçültülmüş fotoğraflarda ve internetten kaydedilen küçük görsellerde çıkar.</p>
+<h2>Net, iyi, orta: bir kılavuz</h2>
+<ul><li>300 DPI ve üstü: çok net kabul edilir.</li><li>200 DPI: iyi.</li><li>150 DPI: orta; yakından bakıldığında yumuşak görünür.</li><li>Daha düşük: bulanık çıkar. Afiş gibi uzaktan bakılan işlerde düşük değerler yeterli olabilir.</li></ul>
+<h2>Baskıdan önce kontrol</h2>
+<ol><li><strong>Fotoğrafı ekleyin</strong> — Basılacak dosyayı «Baskıda Net Çıkar mı?» aracına bırakın.</li><li><strong>Tabloya bakın</strong> — 10×15'ten 30×40'a hangi boyutta çok net, iyi, orta ya da bulanık çıkacağı gösterilir; dosyanın piksel ölçüsü, DPI'ı ve renk kipi de yazılır.</li><li><strong>İsterseniz raporu indirin</strong> — Metin dosyası olarak kaydedip baskı servisine ya da kendinize not olarak saklayın.</li></ol>
+<p><strong>Baskıda Net Çıkar mı?</strong> — Fotoğrafın piksel sayısına göre hangi boyutta net basılacağını baskıdan önce görün. İşlem cihazınızda yapılır. <a href="https://www.pdfplatform.app/tools/baski-kontrol">Aracı aç</a></p>
+<h2>RGB mi CMYK mı?</h2>
+<p>Ekranlar RGB, matbaa mürekkebi CMYK ile çalışır. CMYK dosyalarda renkler ekranda ve birçok programda farklı görünebilir; araç bu durumda uyarır. Baskıdan önce matbaanıza hangi renk kipini istediğini sorun.</p>
+<blockquote><p>Piksel sayısı yetmiyorsa fotoğrafı yapay olarak büyütmek ayrıntı eklemez. Mümkünse özgün, büyük dosyayı bulun; WhatsApp'tan gelen kopya yerine telefondaki asıl fotoğrafı kullanın.</p></blockquote>]]></content:encoded>
+      <category>Baskı</category>
+      <category>DPI</category>
+      <category>Fotoğraf</category>
+      <enclosure url="https://www.pdfplatform.app/covers/baski-icin-fotograf-cozunurlugu-dpi.png" type="image/png" length="43660" />
+      <media:content url="https://www.pdfplatform.app/covers/baski-icin-fotograf-cozunurlugu-dpi.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/covers/square/baski-icin-fotograf-cozunurlugu-dpi.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/covers/tall/baski-icin-fotograf-cozunurlugu-dpi.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/covers/baski-icin-fotograf-cozunurlugu-dpi.png" />
+    </item>
+    <item>
+      <title>HEIC Dosyası Nasıl Açılır? JPG&apos;ye Çevirme Yolları</title>
+      <link>https://www.pdfplatform.app/blog/heic-dosyasi-nasil-acilir-jpg-yapma</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/blog/heic-dosyasi-nasil-acilir-jpg-yapma</guid>
+      <pubDate>Sun, 06 Dec 2026 13:12:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/how-to-open-heic-files-and-convert-to-jpg" />
+      <description><![CDATA[iPhone'dan bilgisayara attığınız fotoğraf açılmıyor ya da başvuru formu .heic dosyasını reddediyor. Nedeni ve en kısa çözümü anlatıyoruz.]]></description>
+      <content:encoded><![CDATA[<p>iPhone'da çektiğiniz fotoğrafı bilgisayara aktardınız ama açılmıyor; ya da bir başvuru sayfası «bu dosya türü desteklenmiyor» diyor. Dosyanın uzantısına bakın: büyük ihtimalle .heic. Bu hata değil, iPhone'un varsayılan fotoğraf türü. Aşağıda neden böyle olduğunu ve üç kısa çözümü bulacaksınız.</p>
+<h2>HEIC nedir, neden kullanılıyor?</h2>
+<p>HEIC, Apple'ın iOS 11'den itibaren fotoğraflar için varsayılan yaptığı türdür. Aynı kalitede JPG'ye göre daha küçük dosya üretir; telefonun deposu daha geç dolar. Sorun, bu türün her programda ve her yükleme formunda tanınmamasıdır. Windows'ta açmak için ek bileşen gerekebilir, birçok form da yalnızca JPG ya da PNG kabul eder.</p>
+<h2>Çözüm 1: Programsız, tarayıcıda JPG'ye çevirin</h2>
+<ol><li><strong>Dosyayı ekleyin</strong> — HEIC fotoğrafı araca bırakın. Birkaç fotoğrafı birlikte ekleyebilirsiniz.</li><li><strong>JPG seçili kalsın</strong> — «Neye çevirmek istersin?» menüsünde JPG zaten seçilidir.</li><li><strong>Dönüştür'e basın</strong> — Fotoğraf JPG olarak iner. Birden çok dosya varsa hepsi tek ZIP içinde gelir.</li></ol>
+<p><strong>Uzantı Değiştir</strong> — HEIC dosyasını tarayıcıda açıp JPG olarak kaydeder; fotoğraf cihazınızdan çıkmaz. <a href="https://www.pdfplatform.app/tools/gorsel-cevir">Aracı aç</a></p>
+<h2>Çözüm 2: iPhone'u baştan JPG'ye ayarlayın</h2>
+<p>Bundan sonra çekeceğiniz fotoğraflar JPG olsun istiyorsanız iPhone'da Ayarlar &gt; Kamera &gt; Formatlar bölümüne girin ve «En Uyumlu» seçeneğini işaretleyin. «Yüksek Verimlilik» HEIC demektir. Menü adları iOS sürümüne göre küçük farklar gösterebilir. Bu ayar eski fotoğrafları değiştirmez; yalnızca yenileri etkiler.</p>
+<h2>Çözüm 3: Bilgisayara aktarırken</h2>
+<p>Bazı yöntemlerle aktarım sırasında telefon fotoğrafı kendiliğinden uyumlu türe çevirebilir; bazılarında dosya olduğu gibi gelir. Bilgisayarda hâlâ .heic görüyorsanız yukarıdaki dönüştürme en kısa yoldur.</p>
+<h2>Dönüştürünce nelere dikkat edilir?</h2>
+<ul><li>Çok fotoğraf için tek tek uğraşmayın; hepsini aynı anda ekleyin.</li><li>Dosya adı aynı kalır, yalnızca uzantı değişir; özgün HEIC dosyasını silmeden önce JPG'lerin açıldığını kontrol edin.</li><li>Çıkan JPG'nin boyutu form sınırından büyükse ayrıca küçültmeniz gerekebilir.</li><li>Sınır ve kabul edilen türler kurumdan kuruma değişir; kesin şartı kendi ekranınızdan okuyun.</li></ul>
+<blockquote><p>Fotoğrafın nerede çekildiğini paylaşmak istemiyorsanız göndermeden önce «Konum ve Kamera Bilgisini Gör» aracıyla içinde konum olup olmadığına bakın; varsa «Konum ve Kamera Bilgisini Sil» ile temizleyin.</p></blockquote>]]></content:encoded>
+      <category>HEIC</category>
+      <category>iPhone</category>
+      <category>Fotoğraf</category>
+      <enclosure url="https://www.pdfplatform.app/covers/heic-dosyasi-nasil-acilir-jpg-yapma.png" type="image/png" length="104059" />
+      <media:content url="https://www.pdfplatform.app/covers/heic-dosyasi-nasil-acilir-jpg-yapma.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/covers/square/heic-dosyasi-nasil-acilir-jpg-yapma.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/covers/tall/heic-dosyasi-nasil-acilir-jpg-yapma.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/covers/heic-dosyasi-nasil-acilir-jpg-yapma.png" />
+    </item>
+    <item>
+      <title>Resimden Yazı Çıkarma (OCR): Fotoğraftaki Yazıyı Kopyalama</title>
+      <link>https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir</guid>
+      <pubDate>Sun, 06 Dec 2026 12:49:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/extract-text-from-an-image-ocr" />
+      <description><![CDATA[Ekran görüntüsündeki bir metni yeniden yazmak zorunda değilsiniz. Resmin içindeki yazıyı nasıl okutacağınızı ve sonucun neden bazen hatalı çıktığını anlatıyoruz.]]></description>
+      <content:encoded><![CDATA[<p>Bir ekran görüntüsünde kopyalamak istediğiniz paragraf var, bir belgenin fotoğrafını çektiniz ama içindeki yazıyı Word'e almanız gerekiyor. Elle yazmak yerine OCR (optik karakter tanıma) yazıyı resimden okur ve kopyalanabilir metne çevirir. Bu rehber doğru sonuç için neye dikkat edeceğinizi gösterir.</p>
+<h2>OCR ne yapar, ne yapamaz?</h2>
+<p>OCR, resimdeki harfleri tanıyıp metne çevirir. Net, düz ve yeterince büyük baskı yazıda çok iyi çalışır. Bulanık, eğri, gölgeli ya da çok küçük yazıda hata artar. El yazısı güvenilir okunmaz; bu araç da el yazısı için tasarlanmadı.</p>
+<h2>Adım adım</h2>
+<ol><li><strong>Resmi ekleyin</strong> — Fotoğraf, ekran görüntüsü ya da belge resmini araca bırakın.</li><li><strong>«Yazıyı oku»ya basın</strong> — Türkçe ve İngilizce okunur. İlk kullanımda dil dosyası indiği için birkaç saniye sürebilir.</li><li><strong>Metni alın</strong> — «Yazıyı kopyala» ile panoya alın ya da TXT dosyası olarak indirin.</li></ol>
+<p><strong>Resimden Yazıya Çevir</strong> — Resmin içindeki yazıyı okur, kopyalanabilir metne çevirir. Okuma cihazınızda yapılır; görsel sunucuya gönderilmez. <a href="https://www.pdfplatform.app/tools/resimden-yaziya">Aracı aç</a></p>
+<h2>Daha doğru sonuç için beş ipucu</h2>
+<ul><li>Mümkünse ekran görüntüsü alın; ekran yazısı kameradan çekilen kâğıttan çok daha temiz okunur.</li><li>Kâğıdı çekiyorsanız düz tutun, gölge düşürmeyin ve yazının resmi doldurmasına dikkat edin.</li><li>Resmi dik çekin; yan yatmış ya da eğik yazı hata oranını artırır.</li><li>Yalnızca gereken kısmı alın; sayfanın tamamında küçük kalan bir paragrafı önce kırpmak sonucu iyileştirir.</li><li>Sonucu mutlaka gözden geçirin: ö/o, ı/i, 0/O ve 1/l karışabilir.</li></ul>
+<blockquote><p>IBAN, telefon, TC kimlik numarası, tutar gibi rakamları okuduktan sonra özgün resimle karşılaştırın. Tek hane hatası bile işlemi bozar.</p></blockquote>
+<h2>Gizlilik</h2>
+<p>Resimden Yazıya Çevir aracı okumayı tarayıcınızda yapar; görseliniz internete gönderilmez. Yalnızca ilk kullanımda dil dosyası indirilir.</p>
+<h2>Resim değil, PDF ise?</h2>
+<p>Taranmış bir PDF'in tamamını aranabilir ve seçilebilir hâle getirmek istiyorsanız resim aracı yerine PDF'in OCR aracı daha uygundur; sayfaların tamamını tek seferde işler.</p>]]></content:encoded>
+      <category>OCR</category>
+      <category>Fotoğraf</category>
+      <category>Metin</category>
+      <enclosure url="https://www.pdfplatform.app/covers/resimden-yazi-cikarma-ocr-nasil-yapilir.png" type="image/png" length="44593" />
+      <media:content url="https://www.pdfplatform.app/covers/resimden-yazi-cikarma-ocr-nasil-yapilir.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/covers/square/resimden-yazi-cikarma-ocr-nasil-yapilir.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/covers/tall/resimden-yazi-cikarma-ocr-nasil-yapilir.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/covers/resimden-yazi-cikarma-ocr-nasil-yapilir.png" />
+    </item>
+    <item>
+      <title>Fotoğrafları Yan Yana ve Alt Alta Birleştirme</title>
+      <link>https://www.pdfplatform.app/blog/fotograflari-birlestirme-yan-yana-alt-alta</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/blog/fotograflari-birlestirme-yan-yana-alt-alta</guid>
+      <pubDate>Sun, 06 Dec 2026 12:39:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/combine-photos-side-by-side-or-stacked" />
+      <description><![CDATA[Üç ekran görüntüsünü tek mesajda göndermek ya da iki fotoğrafı yan yana koymak için uygulama gerekmez. Yöntem, seçim ve kolajdan farkı.]]></description>
+      <content:encoded><![CDATA[<p>Üç ayrı ekran görüntüsünü tek seferde göstermek, iki fotoğrafı «önce ve sonra» olarak yan yana koymak ya da bir sohbetin parçalarını tek uzun görselde toplamak çok sık ihtiyaç duyulan işler. Bunun için ayrı bir uygulama kurmanız gerekmez.</p>
+<h2>Hangi yön ne için?</h2>
+<ul><li>Alt alta: Birkaç ekran görüntüsünü uzun tek bir görsele çevirir. Sohbet, makale ya da form adımlarını göstermek için uygundur.</li><li>Yan yana: Önce/sonra karşılaştırması ve iki ürünü aynı karede göstermek için uygundur.</li></ul>
+<h2>Adım adım</h2>
+<ol><li><strong>Fotoğrafları ekleyin</strong> — En az iki görsel gerekir. Hepsini aynı anda bırakabilirsiniz.</li><li><strong>Sırayı ayarlayın</strong> — Her görselin yanındaki oklarla yukarı ya da aşağı taşıyın. Birleşik görsel bu sırayla oluşur.</li><li><strong>Yönü seçin</strong> — «Alt alta» ya da «Yan yana». Boyutlar kendiliğinden eşitlenir.</li><li><strong>Birleştir'e basın</strong> — Sonuç JPG olarak iner. Yazılı ekran görüntülerinde «Boşluk ve dosya türü» bölümünü açıp PNG seçerseniz yazılar net kalır.</li></ol>
+<p><strong>Fotoğrafları Birleştir</strong> — Birden çok fotoğrafı yan yana ya da alt alta tek görselde toplayın. Sırayı siz seçersiniz; işlem cihazınızda yapılır. <a href="https://www.pdfplatform.app/tools/gorsel-birlestir">Aracı aç</a></p>
+<h2>Boşluk ve dosya türü</h2>
+<p>Varsayılan hâliyle görseller bitişik birleşir. İsterseniz aralarına az ya da orta boşluk koyup boşluğun rengini seçebilirsiniz. Fotoğraflarda JPG dosyayı küçük tutar; yazı içeren ekran görüntülerinde PNG kayıpsızdır ve yazılar daha net kalır.</p>
+<h2>Farklı boyutlu fotoğraflar</h2>
+<p>Görseller aynı boyutta değilse araç onları ortak bir ölçüye getirir. Birbirine yakın boyutlarda kalite düşmez; çok farklı boyutlarda en küçüğün ölçüsüne indirmek yerine ortanca ölçü kullanılır, yani çok büyük görseller küçülür, çok küçük olanlar büyür. En iyi sonuç için baştan benzer boyutlu görseller kullanın.</p>
+<h2>Kolaj, PDF ya da birleştirme: hangisi?</h2>
+<ul><li>Birkaç fotoğrafı sade bir şekilde tek görselde istiyorsanız: Fotoğrafları Birleştir.</li><li>Hazır yerleşim, köşe yuvarlatma ya da zemin rengiyle bir kolaj istiyorsanız: Kolaj Yap.</li><li>Sonuç PDF olacaksa: Görselden PDF aracı; fotoğrafları sayfa sayfa tek PDF yapar.</li></ul>
+<blockquote><p>Ekran görüntülerinde kişisel bilgi (isim, numara, hesap) varsa birleştirmeden önce bulanıklaştırın; birleşik görseli paylaştığınızda hepsi birlikte görünür.</p></blockquote>]]></content:encoded>
+      <category>Fotoğraf</category>
+      <category>Birleştirme</category>
+      <category>Ekran Görüntüsü</category>
+      <enclosure url="https://www.pdfplatform.app/covers/fotograflari-birlestirme-yan-yana-alt-alta.png" type="image/png" length="62486" />
+      <media:content url="https://www.pdfplatform.app/covers/fotograflari-birlestirme-yan-yana-alt-alta.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/covers/square/fotograflari-birlestirme-yan-yana-alt-alta.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/covers/tall/fotograflari-birlestirme-yan-yana-alt-alta.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/covers/fotograflari-birlestirme-yan-yana-alt-alta.png" />
+    </item>
+    <item>
+      <title>JPG, PNG, WebP, AVIF, HEIC: Farkları ve Hangisini Seçmeli</title>
+      <link>https://www.pdfplatform.app/blog/jpg-png-webp-avif-heic-farki-hangisi-secilmeli</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/blog/jpg-png-webp-avif-heic-farki-hangisi-secilmeli</guid>
+      <pubDate>Sun, 06 Dec 2026 11:56:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/jpg-png-webp-avif-heic-which-to-choose" />
+      <description><![CDATA[Aynı fotoğraf beş farklı türde kaydedilebilir; hepsi aynı görünür ama dosya boyutu ve nerede açıldığı çok değişir. İşinize hangisinin uyduğunu kısa tabloyla anlatıyoruz.]]></description>
+      <content:encoded><![CDATA[<p>Bir fotoğrafın uzantısına bakın: .jpg, .png, .webp, .avif ya da .heic. Hepsi aynı resmi gösterebilir, ama biri e-postaya sığar, öbürü sığmaz; biri her telefonda açılır, öbürü bir başvuru formunda reddedilir. Aşağıda her türün ne işe yaradığını ve hangi durumda hangisini seçeceğinizi bulacaksınız.</p>
+<h2>Önce tek cümlelik fark: kayıplı mı, kayıpsız mı?</h2>
+<p>JPG, WebP, AVIF ve HEIC fotoğrafı küçültmek için küçük bir miktar ayrıntıyı atar (kayıplı sıkıştırma). Normal kullanımda gözle fark edilmez ama her yeniden kaydetmede biraz daha kayıp birikir. PNG, TIFF ve BMP ayrıntıyı olduğu gibi tutar; bunun bedeli büyük dosyadır.</p>
+<h2>Hangi tür ne için?</h2>
+<ul><li>JPG: Fotoğraflar için en yaygın tür. Hemen her telefon, bilgisayar, e-posta ve form tanır. Şeffaflık tutmaz. Emin değilseniz JPG seçin.</li><li>PNG: Ekran görüntüsü, logo, yazı içeren görsel ve şeffaf arka plan için. Ayrıntıyı bozmaz ama fotoğraflarda JPG'den çok daha büyük dosya çıkar.</li><li>WebP: Web siteleri için tasarlanmış, JPG'den genellikle daha küçük bir tür; şeffaflık da tutabilir. Güncel tarayıcıların çoğunda açılır, ama bazı eski program ve formlar tanımayabilir.</li><li>AVIF: Çoğu durumda en küçük dosyayı veren yeni tür. Web sitesi hızlandırmak isteyenler için ilginç; eski programlarda açılmayabilir.</li><li>HEIC: iPhone'un varsayılan fotoğraf türü. Dosya küçüktür ama Windows'ta ve birçok formda sorun çıkarabilir; paylaşmadan önce JPG'ye çevirmek en güvenlisidir.</li><li>GIF: En çok 256 renk. Basit animasyonlar ve çok sade görseller için.</li><li>TIFF ve BMP: Büyük dosyalar. TIFF baskı ve arşivde, BMP çok eski programlarda karşınıza çıkar.</li><li>ICO: Windows ve web sitesi simgesi için.</li></ul>
+<h2>Karar vermek için üç soru</h2>
+<ol><li><strong>Dosya nereye gidecek?</strong> — Bir kurumun formuna, e-postaya ya da başkasına gidiyorsa JPG ya da PNG seçin; en geniş uyumluluk bu ikisindedir. Kendi web sitenize koyacaksanız WebP ya da AVIF düşünebilirsiniz.</li><li><strong>Şeffaf arka plan gerekiyor mu?</strong> — Evet ise PNG, WebP, AVIF ya da GIF. JPG şeffaflık tutmaz; şeffaf yerler beyaza döner.</li><li><strong>Dosya küçük mü olmalı?</strong> — Fotoğrafsa JPG, WebP ya da AVIF. Ekran görüntüsü ya da logoysa PNG genelde yeterince küçük kalır ve yazılar net çıkar.</li></ol>
+<p><strong>Uzantı Değiştir</strong> — Fotoğrafı JPG, PNG, WebP, AVIF, GIF, BMP, TIFF ya da ICO olarak kaydedin. Birden çok dosya ZIP olarak iner; işlem cihazınızda yapılır. <a href="https://www.pdfplatform.app/tools/gorsel-cevir">Aracı aç</a></p>
+<h2>Dosyanın adını elle değiştirmek işe yaramaz</h2>
+<p>Sık yapılan bir hata: foto.png dosyasının adını foto.jpg yapmak. Dosyanın içi hâlâ PNG'dir; bazı programlar yine açar, bazıları ya da yükleme formları hata verir. Gerçek dönüştürme görüntüyü yeni türde baştan kaydeder.</p>
+<blockquote><p>Kayıplı türler arasında (örneğin JPG'den WebP'ye, sonra tekrar JPG'ye) defalarca dönüştürmeyin. Her seferinde biraz kalite kaybolur. Elinizdeki en iyi kaynaktan, mümkünse özgün dosyadan tek bir dönüştürme yapın.</p></blockquote>
+<h2>Şeffaf yer JPG'ye çevrilince ne olur?</h2>
+<p>JPG şeffaflığı desteklemediği için şeffaf yerler beyaz olur. Logonuzun arkası beyaz değilse ya da logoyu koyu bir zemine koyacaksanız PNG'de kalın.</p>]]></content:encoded>
+      <category>Fotoğraf</category>
+      <category>Dosya Türü</category>
+      <category>JPG</category>
+      <enclosure url="https://www.pdfplatform.app/covers/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png" type="image/png" length="45220" />
+      <media:content url="https://www.pdfplatform.app/covers/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/covers/square/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/covers/tall/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/covers/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png" />
+    </item>
+    <item>
+      <title>Fotoğrafın KB Boyutunu Küçültme (E-posta, WhatsApp, Form)</title>
+      <link>https://www.pdfplatform.app/blog/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/blog/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru</guid>
+      <pubDate>Sun, 06 Dec 2026 09:39:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/reduce-photo-file-size-for-email-and-forms" />
+      <description><![CDATA[Form «dosya çok büyük» diyor. Çözüm fotoğrafı kırpmak değil; kalite ve ölçüyü doğru dengelemek. KB ile piksel arasındaki farkı da açıklıyoruz.]]></description>
+      <content:encoded><![CDATA[<p>Yükleme ekranı «dosya boyutu en fazla 100 KB olmalı» diyor, telefonla çektiğiniz fotoğraf birkaç MB. Çoğu kişi ilk iş olarak fotoğrafı kırpıyor; oysa kırpmak boyutu pek düşürmez, üstelik görüntünün bir kısmını kalıcı olarak atar. Aşağıda doğru yolu bulacaksınız.</p>
+<h2>KB ve piksel aynı şey değil</h2>
+<p>Dosya boyutu (KB, MB) dosyanın diskte kapladığı yerdir. Piksel ölçüsü ise görüntünün genişlik ve yüksekliğidir, örneğin 4000×3000. İkisi ilişkilidir ama aynı değildir: bir form «300×400 piksel» istiyorsa ölçüyü, «en fazla 100 KB» istiyorsa dosya boyutunu kasteder. Bazı formlar ikisini birden ister. Hangisini istediğini okumak işin yarısıdır.</p>
+<h2>Boyutu düşüren iki kaldıraç</h2>
+<ul><li>Kalite: Görüntü ayrıntıyı biraz daha atarak küçülür. Aracın sonuç ekranında kullanılan kalite yüzde olarak yazar; %80 üzeri kayıp gözle fark edilmez, %45 altında yazılar ve ince ayrıntılar bozulmaya başlar.</li><li>Ölçü (piksel): Fotoğrafı daha küçük pikselle kaydetmek dosyayı çok daha fazla küçültür. Telefon fotoğrafı ekranda ya da forma yükleme için bu kadar büyük olmak zorunda değildir.</li></ul>
+<h2>Adım adım: hedef boyuta getirme</h2>
+<ol><li><strong>Fotoğrafı ekleyin</strong> — Küçültmek istediğiniz görseli araca bırakın.</li><li><strong>«Hedef boyuta göre»yi seçin</strong> — Kalite yüzdesiyle uğraşmanıza gerek yok; sınırı kendiniz yazarsınız.</li><li><strong>Hedefi seçin</strong> — 20 KB, 50 KB, 100 KB, 200 KB, 500 KB ve 1 MB için hazır düğmeler var. Başka bir rakam gerekiyorsa KB cinsinden yazabilirsiniz.</li><li><strong>Sonuca bakın</strong> — Araç sınırın altında kalan en yüksek kaliteyi bulur ve hangi kaliteyi kullandığını yazar. Hedefe inilemezse bunu açıkça söyler ve elde ettiği en küçük hâli verir.</li></ol>
+<p><strong>Görsel Sıkıştır</strong> — Hedef boyutu yazın, sınırın altındaki en iyi kaliteyi araç bulsun. Fotoğraf cihazınızdan çıkmaz. <a href="https://www.pdfplatform.app/tools/gorsel-sikistir">Aracı aç</a></p>
+<h2>Hedefe inilemiyorsa</h2>
+<p>Çok büyük bir fotoğrafı 20 KB gibi küçük bir sınıra indirmek, yalnızca kaliteyle mümkün olmayabilir. Önce «Görsel Boyutlandır» aracıyla piksel ölçüsünü küçültün (örneğin uzun kenarı 1000 piksele), sonra boyutu hedefe göre ayarlayın. Çıktının okunaklı kalması her zaman sayıdan önemlidir.</p>
+<h2>E-posta ve WhatsApp için</h2>
+<ul><li>E-posta: Ek sınırı sağlayıcıya göre değişir; birkaç fotoğrafı birlikte gönderecekseniz her birini 500 KB – 1 MB civarına indirmek işleri kolaylaştırır.</li><li>WhatsApp: Fotoğraf olarak gönderdiğinizde uygulama zaten küçültür. Özgün dosyayı bozmadan göndermek istiyorsanız «belge» olarak göndermek mümkündür; alıcı büyük dosyayı almış olur.</li><li>Başvuru formları: Hem ölçü hem KB sınırı olabilir; her ikisini de kendi ekranınızdaki açıklamadan okuyun.</li></ul>
+<blockquote><p>Kırpmayı yalnızca görüntünün istediğiniz kısmını göstermek için kullanın, boyut düşürmek için değil. Boyut sorununun çözümü kalite ve piksel ölçüsüdür.</p></blockquote>]]></content:encoded>
+      <category>Fotoğraf</category>
+      <category>Boyut Küçültme</category>
+      <category>Başvuru</category>
+      <enclosure url="https://www.pdfplatform.app/covers/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru.png" type="image/png" length="66219" />
+      <media:content url="https://www.pdfplatform.app/covers/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/covers/square/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/covers/tall/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/covers/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru.png" />
+    </item>
     <item>
       <title>Dikey Sayfada Küçük Kalan Tablo Nasıl Okunur Hâle Gelir?</title>
       <link>https://www.pdfplatform.app/blog/dikey-sayfada-kucuk-kalan-tablo-yatay-pdf</link>
@@ -263,34 +504,34 @@
       <media:thumbnail url="https://www.pdfplatform.app/covers/satis-danismani-cv-ornegi.png" />
     </item>
     <item>
-      <title>Depo ve Lojistik Çalışanı CV Örneği</title>
+      <title>Lojistik ve Depo Çalışanı CV Örneği</title>
       <link>https://www.pdfplatform.app/blog/depo-lojistik-cv-ornegi</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/blog/depo-lojistik-cv-ornegi</guid>
       <pubDate>Wed, 14 Oct 2026 18:31:00 GMT</pubDate>
       <dc:creator>PDF Platform</dc:creator>
       <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/warehouse-logistics-cv-example" />
-      <description><![CDATA[Depo ve Lojistik Çalışanı CV'sinde görev listesi yerine sonuç yazın. Özet, deneyim maddesi ve beceri örnekleri bu rehberde.]]></description>
-      <content:encoded><![CDATA[<p>Depo ve Lojistik Çalışanı CV'si yazarken en sık yapılan hata, görev tanımını olduğu gibi sıralamaktır. İşveren ne yaptığınızı değil, ne kadar iyi yaptığınızı görmek ister. Bu rehberde depo ve lojistik çalışanı pozisyonu için profil özeti, deneyim maddeleri ve beceri bölümünü nasıl yazacağınızı, kopyalayıp kendinize uyarlayabileceğiniz örneklerle bulacaksınız.</p>
+      <description><![CDATA[Lojistik ve Depo Çalışanı CV'sinde görev listesi yerine sonuç yazın. Özet, deneyim maddesi ve beceri örnekleri bu rehberde.]]></description>
+      <content:encoded><![CDATA[<p>Lojistik ve Depo Çalışanı CV'si yazarken en sık yapılan hata, görev tanımını olduğu gibi sıralamaktır. İşveren ne yaptığınızı değil, ne kadar iyi yaptığınızı görmek ister. Bu rehberde lojistik ve depo çalışanı pozisyonu için profil özeti, deneyim maddeleri ve beceri bölümünü nasıl yazacağınızı, kopyalayıp kendinize uyarlayabileceğiniz örneklerle bulacaksınız.</p>
 <h2>CV'nin sırası ve uzunluğu</h2>
 <p>Üstte ad, unvan ve iletişim bilgileri; hemen altında kısa bir profil özeti; sonra iş deneyimi, eğitim ve beceriler gelir. Deneyiminiz azsa (yeni mezun, staj) eğitim ve projeleri deneyimin önüne alın. Çoğu başvuru için tek sayfa yeterlidir; 10 yılı aşkın deneyimde ikinci sayfa kabul edilebilir.</p>
 <blockquote><p>Başvuru sistemleri (ATS) düz, tek sütunlu ve standart başlıklı (Özet, Deneyim, Eğitim, Beceriler) CV'leri en iyi okur. İşe alımcıya gidecek tasarımlı bir sürüm için ayrı bir şablon seçebilirsiniz.</p></blockquote>
-<h2>Depo ve Lojistik Çalışanı için profil özeti örnekleri</h2>
+<h2>Lojistik ve Depo Çalışanı için profil özeti örnekleri</h2>
 <p>Özet 2-4 cümle olmalı: kaç yıllık deneyiminiz olduğu, güçlü yanlarınız ve hedefiniz. Aşağıdaki taslaklardan birini alıp köşeli [X] yerlerine kendi bilginizi yazın:</p>
 <ul><li>Düzenli ve sorumluluk sahibi bir depo ve lojistik çalışanıyım. Stok doğruluğu, zamanında sevkiyat ve iş güvenliği konusunda titizimdir.</li><li>[X] yıllık deneyimim var; forklift kullanımı ve stok yönetim sistemlerinde yetkinim.</li><li>Fiziksel olarak dayanıklı, planlı ve hızlı çalışırım. Ürünün doğru yerde, doğru zamanda ve hasarsız ulaşmasını kendi sorumluluğum olarak görürüm.</li><li>Mal kabulden sevkiyata kadar depo süreçlerinin her aşamasında görev aldım. Barkod ve el terminali kullanımına hâkimim, ekip çalışmasına yatkınım.</li><li>İş güvenliği kurallarına eksiksiz uyan, vardiyalı çalışmaya hazır ve güvenilir bir depo çalışanıyım.</li></ul>
-<h2>Depo ve Lojistik Çalışanı deneyim maddeleri</h2>
+<h2>Lojistik ve Depo Çalışanı deneyim maddeleri</h2>
 <p>Her madde bir eylemle başlamalı ve mümkünse bir sayı içermelidir: kaç kişi, kaç adet, yüzde kaç, ne kadar sürede. Aşağıdaki örneklerde [X] gördüğünüz yere kendi gerçek rakamınızı yazın; rakamınızı bilmiyorsanız o maddeyi kullanmayın.</p>
 <ul><li>Günde ortalama [X] koli/palet sevkiyatını hazırladım</li><li>Stok sayımlarında doğruluk oranını %[X] seviyesinde tuttum</li><li>Mal kabul ve yerleştirme süreçlerini yürüttüm</li><li>Forklift ve istif ekipmanlarını güvenli biçimde kullandım</li><li>Sevkiyat gecikmelerini %[X] azalttım</li><li>WMS/ERP sistemine giriş ve çıkışları kaydettim</li><li>Sipariş toplama (picking) ve paketleme işlemlerini hatasız yürüttüm</li><li>El terminali ve barkod okuyucu ile ürün girişi ve çıkışını kaydettim</li><li>Hasarlı ve eksik ürünleri tespit edip tutanakla ilgili birime bildirdim</li><li>Depo yerleşim düzenini iyileştirerek ürüne ulaşım süresini kısalttım</li><li>İş güvenliği eğitimlerine katıldım ve kurallara uygun çalıştım</li><li>Araç yükleme-boşaltma işlemlerini plana uygun gerçekleştirdim</li><li>Sevkiyat belgelerini (irsaliye, CMR) eksiksiz hazırladım</li></ul>
 <blockquote><p>Yalnızca gerçekten yaptığınız işleri yazın. Mülakatta bir maddenin ayrıntısını anlatamıyorsanız o madde CV'nizde durmamalı.</p></blockquote>
 <p><strong>Hazır cümlelerle CV'ni kur</strong> — CV Oluştur'da mesleğinizi seçin; bu rehberdeki cümleler, özet taslakları ve beceri önerileri tek tıkla CV'nize eklensin. Ücretsiz, üyelik yeterli. <a href="https://www.pdfplatform.app/tools/cv-olustur">CV oluştur</a></p>
-<h2>Depo ve Lojistik Çalışanı için beceri bölümü</h2>
+<h2>Lojistik ve Depo Çalışanı için beceri bölümü</h2>
 <p>Becerileri ilandaki kelimelerle eşleştirin: ilan "Excel" diyorsa "ofis programları" yerine "Excel" yazın. Aşağıdakiler bu meslekte sık aranan başlıklardır; yalnızca gerçekten bildiklerinizi seçin:</p>
 <ul><li>Stok Yönetimi</li><li>Forklift Kullanımı</li><li>WMS / ERP</li><li>Sevkiyat Planlama</li><li>İş Güvenliği</li><li>Envanter Sayımı</li></ul>
 <h2>Göndermeden önce kontrol listesi</h2>
 <ol><li><strong>Rakamları tamamlayın</strong> — Hiçbir yerde [X] gibi doldurulmamış yer kalmasın.</li><li><strong>Tarihleri kontrol edin</strong> — İş tarihlerinde çakışma ya da açıklanamayan boşluk olmasın; CV Oluştur'un Analiz bölümü bunu sizin yerinize hesaplar.</li><li><strong>İlana uyarlayın</strong> — İlandaki kelimeler CV'nizde (doğruysa) geçsin; ilan eşleştirici hangilerinin eksik olduğunu gösterir.</li><li><strong>PDF alın</strong> — Metin seçilebilir bir PDF ile gönderin; fotoğraf zorunlu değilse ilan istemedikçe eklemek zorunda değilsiniz.</li></ol>]]></content:encoded>
       <category>CV Örneği</category>
-      <category>Depo ve Lojistik Çalışanı</category>
+      <category>Lojistik ve Depo Çalışanı</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/depo-lojistik-cv-ornegi.png" type="image/png" length="72291" />
+      <enclosure url="https://www.pdfplatform.app/covers/depo-lojistik-cv-ornegi.png" type="image/png" length="70770" />
       <media:content url="https://www.pdfplatform.app/covers/depo-lojistik-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/depo-lojistik-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/depo-lojistik-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -399,34 +640,34 @@
       <media:thumbnail url="https://www.pdfplatform.app/covers/muhendis-cv-ornegi.png" />
     </item>
     <item>
-      <title>Yazılım Geliştirici CV Örneği: Özet ve Deneyim Maddeleri</title>
+      <title>Yazılımcı CV Örneği: Özet ve Deneyim Maddeleri</title>
       <link>https://www.pdfplatform.app/blog/yazilim-gelistirici-cv-ornegi</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/blog/yazilim-gelistirici-cv-ornegi</guid>
       <pubDate>Wed, 14 Oct 2026 16:14:00 GMT</pubDate>
       <dc:creator>PDF Platform</dc:creator>
       <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/software-developer-cv-example" />
-      <description><![CDATA[Yazılım Geliştirici CV'sinde görev listesi yerine sonuç yazın. Özet, deneyim maddesi ve beceri örnekleri bu rehberde.]]></description>
-      <content:encoded><![CDATA[<p>Yazılım Geliştirici CV'si yazarken en sık yapılan hata, görev tanımını olduğu gibi sıralamaktır. İşveren ne yaptığınızı değil, ne kadar iyi yaptığınızı görmek ister. Bu rehberde yazılım geliştirici pozisyonu için profil özeti, deneyim maddeleri ve beceri bölümünü nasıl yazacağınızı, kopyalayıp kendinize uyarlayabileceğiniz örneklerle bulacaksınız.</p>
+      <description><![CDATA[Yazılımcı CV'sinde görev listesi yerine sonuç yazın. Özet, deneyim maddesi ve beceri örnekleri bu rehberde.]]></description>
+      <content:encoded><![CDATA[<p>Yazılımcı CV'si yazarken en sık yapılan hata, görev tanımını olduğu gibi sıralamaktır. İşveren ne yaptığınızı değil, ne kadar iyi yaptığınızı görmek ister. Bu rehberde yazılımcı pozisyonu için profil özeti, deneyim maddeleri ve beceri bölümünü nasıl yazacağınızı, kopyalayıp kendinize uyarlayabileceğiniz örneklerle bulacaksınız.</p>
 <h2>CV'nin sırası ve uzunluğu</h2>
 <p>Üstte ad, unvan ve iletişim bilgileri; hemen altında kısa bir profil özeti; sonra iş deneyimi, eğitim ve beceriler gelir. Deneyiminiz azsa (yeni mezun, staj) eğitim ve projeleri deneyimin önüne alın. Çoğu başvuru için tek sayfa yeterlidir; 10 yılı aşkın deneyimde ikinci sayfa kabul edilebilir.</p>
 <blockquote><p>Başvuru sistemleri (ATS) düz, tek sütunlu ve standart başlıklı (Özet, Deneyim, Eğitim, Beceriler) CV'leri en iyi okur. İşe alımcıya gidecek tasarımlı bir sürüm için ayrı bir şablon seçebilirsiniz.</p></blockquote>
-<h2>Yazılım Geliştirici için profil özeti örnekleri</h2>
+<h2>Yazılımcı için profil özeti örnekleri</h2>
 <p>Özet 2-4 cümle olmalı: kaç yıllık deneyiminiz olduğu, güçlü yanlarınız ve hedefiniz. Aşağıdaki taslaklardan birini alıp köşeli [X] yerlerine kendi bilginizi yazın:</p>
 <ul><li>Temiz, test edilebilir kod yazmaya önem veren bir yazılım geliştiricisiyim. Web uygulamalarını uçtan uca geliştirme ve ekip içinde iş birliği konusunda deneyimliyim.</li><li>[X] yıllık deneyimle ölçeklenebilir arka uç servisleri ve kullanıcı dostu arayüzler geliştiriyorum.</li><li>Problemi anlamadan kod yazmam; önce kullanıcı ihtiyacını netleştirir, sonra sade ve sürdürülebilir çözümler üretirim. Kod incelemesi ve bilgi paylaşımı çalışma kültürümün parçasıdır.</li><li>[Teknoloji] ve [Teknoloji] ile ürün geliştirdim. Performans, güvenlik ve okunabilirlik benim için eşit derecede önemlidir; sürekli öğrenmeye açığım.</li><li>Fikirden canlıya alma sürecine kadar sahiplik alabilen bir geliştiriciyim. Çevik ekiplerde çalışmaya, geri bildirim almaya ve vermeye alışkınım.</li></ul>
-<h2>Yazılım Geliştirici deneyim maddeleri</h2>
+<h2>Yazılımcı deneyim maddeleri</h2>
 <p>Her madde bir eylemle başlamalı ve mümkünse bir sayı içermelidir: kaç kişi, kaç adet, yüzde kaç, ne kadar sürede. Aşağıdaki örneklerde [X] gördüğünüz yere kendi gerçek rakamınızı yazın; rakamınızı bilmiyorsanız o maddeyi kullanmayın.</p>
 <ul><li>[Teknoloji] ile geliştirilen uygulamayı [X] kullanıcıya ulaştırdım</li><li>Sayfa yüklenme süresini %[X] azalttım</li><li>Birim ve entegrasyon testleriyle kod kapsamını %[X] seviyesine çıkardım</li><li>CI/CD süreçlerini kurarak dağıtım süresini [X] dakikaya indirdim</li><li>Kod incelemeleri yaparak ekip kod kalitesine katkı sağladım</li><li>REST API'lerini tasarlayıp dokümante ettim</li><li>Yeni özellikleri analiz ekibiyle birlikte planlayıp geliştirdim</li><li>Veritabanı sorgularını optimize ederek yanıt sürelerini %[X] kısalttım</li><li>Üretimdeki hataları izleyip kök nedenini bularak kalıcı çözümler getirdim</li><li>Güvenlik açıklarını tespit edip giderdim</li><li>Eski kod tabanını modernleştirerek bakım maliyetini düşürdüm</li><li>Yeni ekip üyelerine mentorluk yaptım ve teknik dokümantasyon hazırladım</li><li>Çevik (Agile) yöntemlerle iki haftalık sprintlerde çalışarak teslimatları zamanında yaptım</li></ul>
 <blockquote><p>Yalnızca gerçekten yaptığınız işleri yazın. Mülakatta bir maddenin ayrıntısını anlatamıyorsanız o madde CV'nizde durmamalı.</p></blockquote>
 <p><strong>Hazır cümlelerle CV'ni kur</strong> — CV Oluştur'da mesleğinizi seçin; bu rehberdeki cümleler, özet taslakları ve beceri önerileri tek tıkla CV'nize eklensin. Ücretsiz, üyelik yeterli. <a href="https://www.pdfplatform.app/tools/cv-olustur">CV oluştur</a></p>
-<h2>Yazılım Geliştirici için beceri bölümü</h2>
+<h2>Yazılımcı için beceri bölümü</h2>
 <p>Becerileri ilandaki kelimelerle eşleştirin: ilan "Excel" diyorsa "ofis programları" yerine "Excel" yazın. Aşağıdakiler bu meslekte sık aranan başlıklardır; yalnızca gerçekten bildiklerinizi seçin:</p>
 <ul><li>JavaScript / TypeScript</li><li>React</li><li>Node.js</li><li>SQL</li><li>Git</li><li>REST API</li><li>Docker</li><li>Test Yazımı</li></ul>
 <h2>Göndermeden önce kontrol listesi</h2>
 <ol><li><strong>Rakamları tamamlayın</strong> — Hiçbir yerde [X] gibi doldurulmamış yer kalmasın.</li><li><strong>Tarihleri kontrol edin</strong> — İş tarihlerinde çakışma ya da açıklanamayan boşluk olmasın; CV Oluştur'un Analiz bölümü bunu sizin yerinize hesaplar.</li><li><strong>İlana uyarlayın</strong> — İlandaki kelimeler CV'nizde (doğruysa) geçsin; ilan eşleştirici hangilerinin eksik olduğunu gösterir.</li><li><strong>PDF alın</strong> — Metin seçilebilir bir PDF ile gönderin; fotoğraf zorunlu değilse ilan istemedikçe eklemek zorunda değilsiniz.</li></ol>]]></content:encoded>
       <category>CV Örneği</category>
-      <category>Yazılım Geliştirici</category>
+      <category>Yazılımcı</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/yazilim-gelistirici-cv-ornegi.png" type="image/png" length="46823" />
+      <enclosure url="https://www.pdfplatform.app/covers/yazilim-gelistirici-cv-ornegi.png" type="image/png" length="45356" />
       <media:content url="https://www.pdfplatform.app/covers/yazilim-gelistirici-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/yazilim-gelistirici-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/yazilim-gelistirici-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -940,14 +1181,14 @@
       <media:thumbnail url="https://www.pdfplatform.app/covers/ats-uyumlu-cv-nasil-yazilir.png" />
     </item>
     <item>
-      <title>Biyometrik Fotoğraf Ölçüleri ve Kuralları (2026)</title>
+      <title>Biyometrik Fotoğraf Ölçüleri: 50×60 mm, 35×45 mm (2026)</title>
       <link>https://www.pdfplatform.app/blog/biyometrik-fotograf-olculeri-ve-kurallari</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/blog/biyometrik-fotograf-olculeri-ve-kurallari</guid>
       <pubDate>Wed, 07 Oct 2026 09:26:00 GMT</pubDate>
       <dc:creator>PDF Platform</dc:creator>
       <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/biometric-photo-sizes-and-rules" />
       <description><![CDATA[Kimlik, pasaport ve vize fotoğrafı reddedilmesin: ülkelere göre ölçüler, baş oranları, arka plan ve sık yapılan hatalar tek yazıda.]]></description>
-      <content:encoded><![CDATA[<p>Biyometrik fotoğraf, yüz tanıma sistemlerinin de kullanabileceği biçimde, belirli ölçü ve kurallara göre çekilmiş resmî belge fotoğrafıdır. Ölçü, arka plan veya baş oranındaki küçük bir sapma başvurunun reddedilmesine yol açabilir. Aşağıdaki tablo yaygın ölçüleri özetler.</p>
+      <content:encoded><![CDATA[<p>Biyometrik fotoğraf, yüz tanıma sistemlerinin de kullanabileceği biçimde, belirli ölçü ve kurallara göre çekilmiş resmî belge fotoğrafıdır. Ölçü, arka plan veya baş oranındaki küçük bir sapma başvurunun reddedilmesine yol açabilir. Aşağıdaki liste yaygın ölçüleri milimetre (mm) cinsinden özetler.</p>
 <h2>Yaygın ölçüler</h2>
 <ul><li>Türkiye (kimlik kartı, pasaport, ehliyet): 50×60 mm, düz beyaz arka plan; yüz fotoğrafın yaklaşık %70–80'ini kaplar.</li><li>Schengen ve AB ülkeleri: 35×45 mm; baş yüksekliği yaklaşık 32–36 mm; açık, düz arka plan.</li><li>Birleşik Krallık: 35×45 mm; baş yüksekliği yaklaşık 29–34 mm.</li><li>ABD: 2×2 inç (51×51 mm); baş yüksekliği yaklaşık 25–35 mm; beyaz arka plan.</li><li>Kanada: 50×70 mm; baş yüksekliği yaklaşık 31–36 mm.</li><li>Çin (vize): 33×48 mm; beyaz arka plan.</li></ul>
 <blockquote><p>Kurallar ülkeden ülkeye ve zamanla değişir. Yukarıdakiler genel bilgi içindir; başvuru yapacağınız kurumun ya da konsolosluğun güncel şartını mutlaka kontrol edin.</p></blockquote>
@@ -955,12 +1196,13 @@
 <ul><li>Karşıdan, kameraya düz bakış; baş eğik ya da yana dönük olmasın.</li><li>Nötr ifade, ağız kapalı, gözler açık.</li><li>Gölgesiz, düz ve açık renkli arka plan; gözde ve yüzde parlama olmasın.</li><li>Yüzü kapatan şapka, saç ya da aksesuar olmasın; gözlük kuralı ülkeye göre değişir ve çoğu başvuruda gözlüksüz istenir.</li><li>Dijital filtre ve yüz hatlarını değiştiren rötuş kabul edilmez.</li><li>Fotoğraf yakın zamanda çekilmiş olmalı (genellikle son 6 ay).</li></ul>
 <h2>Fotoğrafı hazırlama adımları</h2>
 <ol><li><strong>Düz bir duvar önünde çekin</strong> — Pencere ışığında, kameraya karşıdan ve göz hizasında; telefonu bir yere sabitleyin.</li><li><strong>Ölçüyü seçin</strong> — AI Fotoğraf Stüdyosu'nda “Türkiye biyometrik (50×60)”, “Schengen” ya da “ABD” gibi ön ayarı seçin; baş oranı otomatik ayarlanır.</li><li><strong>Arka planı beyaz yapın</strong> — Yapay zekâ arka planı saç tellerine kadar ayırır; beyaz ya da açık gri uygulayın.</li><li><strong>Uygunluk listesini okuyun</strong> — Baş oranı, ifade ve ışık için uyarılar gösterilir; gerekirse yeniden çekin.</li><li><strong>Boyut sınırı varsa yazın</strong> — e-Devlet gibi portallar KB sınırı koyabilir; en fazla boyutu girin, araç dosyayı sığdırır.</li></ol>
+<p>Aynı fotoğrafı evde çekmek, CV'ye koymak ya da LinkedIn profili için hazırlamak istiyorsanız yazının altındaki ilgili rehberlere bakın: vesikalık fotoğraf evde nasıl çekilir, CV fotoğrafı nasıl olmalı ve LinkedIn profil fotoğrafı ipuçları.</p>
 <p><strong>AI Fotoğraf Stüdyosu</strong> — Biyometrik ölçülere kırpar, arka planı değiştirir ve baskı sayfası hazırlar. Fotoğraf cihazınızdan çıkmaz. <a href="https://www.pdfplatform.app/tools/ai-fotograf-studyosu">Fotoğrafı hazırla</a></p>
 <p>Baskı için 10×15 cm fotoğraf kâğıdına aynı fotoğraftan birçok kopya diziliş seçeneği vardır; yazdırırken “%100 / gerçek boyut” seçip sayfayı küçültmediğinizden emin olun.</p>]]></content:encoded>
       <category>Biyometrik Fotoğraf</category>
       <category>Pasaport</category>
       <category>Vize</category>
-      <enclosure url="https://www.pdfplatform.app/covers/biyometrik-fotograf-olculeri-ve-kurallari.png" type="image/png" length="59753" />
+      <enclosure url="https://www.pdfplatform.app/covers/biyometrik-fotograf-olculeri-ve-kurallari.png" type="image/png" length="62888" />
       <media:content url="https://www.pdfplatform.app/covers/biyometrik-fotograf-olculeri-ve-kurallari.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/biyometrik-fotograf-olculeri-ve-kurallari.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/biyometrik-fotograf-olculeri-ve-kurallari.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1195,6 +1437,10 @@
       <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/uyap-upload-size-error" />
       <description><![CDATA[UYAP'ın en can sıkıcı tarafı, dosyayı neden kabul etmediğini çoğu zaman söylememesi. Ekranda genel bir hata belirir, siz de dilekçeyi tekrar tekrar yüklemeyi denersiniz. Sebep genellikle tek bir şeydir: dosya fazla büyüktür.]]></description>
       <content:encoded><![CDATA[<p>Duruşma günü yaklaşıyor, dilekçeniz hazır, ekleri taradınız ve UYAP dosyayı kabul etmiyor. Hata mesajı da işe yaramıyor — sistem çoğu zaman sorunun boyut olduğunu açıkça söylemez. Bu yazı, hatanın gerçek sebebini nasıl bulacağınızı ve dosyayı nasıl sınırın altına indireceğinizi anlatıyor.</p>
+<h2>«Görüntülemek istediğiniz evrakın boyutu çok büyük» uyarısı ne demek?</h2>
+<p>UYAP'ta bir evrakı açmaya çalışırken şu iletiyi görebilirsiniz: «Görüntülemek istediğiniz evrakın boyutu çok büyük! Lütfen evrakı sisteminize kaydederek görüntüleyiniz.» Bu bir yükleme hatası değil, görüntüleme uyarısıdır: evrak, ekranda önizleme olarak açılamayacak kadar büyük bulunmuştur.</p>
+<p>Mesajın önerdiği yol doğrudur: evrakı bilgisayarınıza kaydedin ve oradan açın. Kaydettiğiniz dosya UDF ise UDF Görüntüleyici ile tarayıcıda açabilir ya da UDF to PDF aracıyla PDF'e çevirip her programda okuyabilirsiniz.</p>
+<blockquote><p>Aynı durum sizin yüklediğiniz dosyalar için de geçerlidir: büyük dosya karşı tarafın açmasını da zorlaştırır. Aşağıdaki adımlarla ekleri küçük tutmak, hem yüklemeyi hem okumayı kolaylaştırır.</p></blockquote>
 <h2>Önce sebebi doğru teşhis edin</h2>
 <p>Yükleme hatasının pratikte üç kaynağı olur ve çözümleri birbirinden tamamen farklıdır:</p>
 <ul><li>Dosya boyutu sınırı aşılmıştır. En sık görülen sebep budur ve genellikle taranmış eklerden kaynaklanır.</li><li>Dosya biçimi kabul edilmiyordur. Portal belirli uzantıları bekler; telefonla çektiğiniz fotoğrafı doğrudan yüklemeye çalışmak sık yapılan bir hatadır.</li><li>Dosya bozuktur ya da şifrelidir. Parola korumalı bir PDF karşı tarafta açılamaz.</li></ul>
@@ -1427,6 +1673,12 @@
 <h2>Önemli: PDF kopyası imzalı asıl değildir</h2>
 <p>Bu ayrımın altını çizmek gerekiyor. UDF dosyasındaki elektronik imza, belgenin o dosyadaki hâline aittir. PDF'ye çevirdiğinizde elinizde belgenin okunabilir bir kopyası olur — imzanın kendisi taşınmaz.</p>
 <p>Yani: okumak, arşivlemek, müvekkile göndermek, avukat arkadaşınıza danışmak için PDF kopya tamamen uygundur. Resmî bir işlemde ibraz edecekseniz imzalı UDF aslını kullanmaya devam edin.</p>
+<h2>Telefonda UDF dosyası açma</h2>
+<p>UDF'yi telefondan açmak için uygulama aramanıza gerek yok: dönüştürme tarayıcıda çalıştığı için Android ve iPhone'da aynı yol işler. Telefonunuzun tarayıcısında UDF aracını açın, «dosya seç» ile UYAP'tan indirdiğiniz .udf dosyasını (genellikle İndirilenler klasöründedir) seçin ve «PDF'e çevir» deyin. Çıkan PDF'i telefonun kendi PDF görüntüleyicisinde okuyabilir, e-posta ya da mesajlaşma uygulamasıyla paylaşabilirsiniz.</p>
+<h2>Birden fazla UDF'yi tek PDF yapmak</h2>
+<p>Aracın kendisi birden fazla UDF'yi ayrı ayrı PDF'ye çevirir (en fazla 20 dosya; birden fazlaysa tek ZIP içinde iner). Hepsini tek bir PDF'te toplamak istiyorsanız iki adım yeterli:</p>
+<ol><li><strong>UDF'leri PDF'ye çevirin</strong> — Dosyaları aynı anda bırakıp çevirin; ZIP'i açıp PDF'leri çıkarın.</li><li><strong>PDF Birleştir ile sıralayıp birleştirin</strong> — PDF'leri PDF Birleştir aracına ekleyin, sırayı belgelerin okunma sırasına göre ayarlayın ve tek dosya olarak indirin.</li></ol>
+<p>Birleştirme de tarayıcınızda çalışır ve dosyanız sunucuya yüklenmez. Hatırlatma: tek PDF'te birleştirdiğiniz belgeler imzalı UDF asıllarının yerini tutmaz; resmî ibraz için asılları kullanın.</p>
 <h2>UDF ile sık karşılaşılan diğer sorunlar</h2>
 <ul><li>Dosya bozuk görünüyor: indirme yarıda kesilmiş olabilir. UYAP'tan yeniden indirin.</li><li>Dosya çok büyük ve yüklenmiyor: sebep genellikle belgeye yapıştırılmış görsellerdir; onları ayrı ek olarak yükleyin.</li><li>Telefonda açılmıyor: UYAP'ın mobil doküman editörü uygulaması var, ama PDF'ye çevirmek her cihazda çalışan daha pratik bir yoldur.</li><li>Karşı taraf açamıyor: ona UDF değil PDF gönderin. Kural olarak sistem dışına çıkan her belge PDF olmalıdır.</li></ul>
 <h2>Kararı Word'de düzenlemek isterseniz</h2>
@@ -2567,6 +2819,11 @@
 <p><strong>Sayfa Numarası Ekle</strong> — PDF'inize konum ve biçim seçerek sayfa numarası ekleyin. <a href="https://www.pdfplatform.app/tools/page-numbers">Aracı aç</a></p>
 <h2>İpucu</h2>
 <blockquote><p>Belgenizde kapak sayfası varsa, numaralandırmayı içerik sayfasından başlatmayı düşünün — kapakta numara görünmemesi daha profesyonel durur.</p></blockquote>
+<h2>Kapağı atlayarak numaralandırma (örnekli)</h2>
+<p>Aracın «Hangi sayfalara» alanına ilk ve son sayfayı, «Numaraya başlama» alanına ilk numarayı yazabilirsiniz. Numara, seçtiğiniz aralığın ilk sayfasında başlama değerinden başlar; aralık dışındaki sayfalara numara eklenmez. Son sayfa boş bırakılırsa belgenin sonuna kadar gider.</p>
+<p>Örnek: 12 sayfalık bir belgede 1. sayfa kapak. Kapak numarasız kalsın istiyorsanız iki yol var:</p>
+<ul><li>İlk sayfa 2, numaraya başlama 1: kapak boş kalır, 2. sayfada «1» yazar, son sayfada «11» yazar. İçerik 1'den başlasın isteyen raporlar için.</li><li>İlk sayfa 2, numaraya başlama 2: kapak boş kalır, numaralar sayfanın PDF'teki sırasıyla aynı olur (2. sayfada «2»). İçindekiler tablosundaki sayfa numaralarının PDF görüntüleyicisindeki sıraya uymasını istiyorsanız bu daha rahattır.</li></ul>
+<blockquote><p>«3 / 10» ve «Sayfa 3 / 10» biçimlerinde ikinci sayı, kapak dahil belgenin toplam sayfa sayısıdır. 12 sayfalık belgede kapağı atlayıp 1'den başlarsanız son sayfada «11 / 12» görünür; bunu istemiyorsanız sade rakamı ya da «Sayfa 3» biçimini seçin.</p></blockquote>
 <h2>Hangi numara biçimini seçmeli?</h2>
 <p>Biçim, belgenin türüne göre değişir. Kural koyan bir standart yok ama okuyucunun beklentisi var: resmî bir evrakta süslü bir numaralandırma dikkat dağıtır, uzun bir raporda ise yalın bir rakam yetersiz kalabilir.</p>
 <ul><li>Sade rakam (1, 2, 3): rapor, sunum çıktısı ve günlük belgelerin çoğu için en güvenli seçim.</li><li>«Sayfa 1» biçimi: okuyucunun belgeyi basılı hâlde takip edeceği durumlarda yön duygusunu güçlendirir.</li><li>«1 / 12» biçimi: sözleşme ve teklif gibi eksiksizliğin kanıtlanması gereken belgelerde tercih edilir; karşı taraf sayfa eksik mi anlar.</li><li>Roma rakamı (i, ii, iii): önsöz, içindekiler ve teşekkür gibi ön bölümlerde kullanılır; asıl metin 1'den yeniden başlar.</li></ul>
@@ -2590,7 +2847,7 @@
       <media:thumbnail url="https://www.pdfplatform.app/covers/pdf-sayfa-numarasi-ekleme.png" />
     </item>
     <item>
-      <title>CamScanner&apos;a Ücretsiz Alternatif: Tarayıcıda Tarama</title>
+      <title>CamScanner Ücretsiz mi? Filigransız Ücretsiz Alternatif</title>
       <link>https://www.pdfplatform.app/blog/camscanner-ucretsiz-gizli-alternatif</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/blog/camscanner-ucretsiz-gizli-alternatif</guid>
       <pubDate>Mon, 13 Jul 2026 20:08:00 GMT</pubDate>
@@ -2598,6 +2855,8 @@
       <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/camscanner-alternative" />
       <description><![CDATA[Belge tarama uygulamaları pratik ama çoğu reklam gösterir, çıktıya filigran koyar ya da dosyanızı buluta yükler. Tarayıcıda çalışan, cihazınızda işleyen ve temel özellikleri ücretsiz olan bir alternatifi tanıtıyoruz.]]></description>
       <content:encoded><![CDATA[<p>CamScanner gibi tarama uygulamaları işi görür; ama birçoğu üyelik ister, ücretsiz sürümde çıktıya filigran koyar, reklam gösterir ve belgelerinizi işlemek için kendi bulutlarına yükler. Hassas belgeler söz konusuysa bu son madde tek başına yeterince rahatsız edici.</p>
+<h2>CamScanner ücretsiz: en çok merak edilenler</h2>
+<p>«CamScanner ücretsiz» diye arayanlar çoğunlukla üç şeyi öğrenmek ister: ücretsiz sürümün sınırları, çıktıda filigran olup olmadığı ve belgelerin nereye gittiği. Tarama uygulamalarının ücretsiz sürümlerinde sınır ya da çıktıda işaret görülebilir, koşullar da zamanla değişir; uygulamanın güncel şartlarını okuyun. Aşağıdaki tarayıcı tabanlı çözümde temel tarama ücretsiz kalır, çıktıya zorunlu filigran konmaz ve her şey cihazınızda işlenir.</p>
 <h2>Tarayıcıda + cihazda ne değişiyor?</h2>
 <p>PDF Platform'un belge tarayıcısı telefon tarayıcınızda açılır — kurulum yok. Daha önemlisi, tüm işlem cihazınızda çalışır: kamera görüntüsü, otomatik kenar bulma, perspektif düzeltme ve PDF oluşturma. Belgeniz herhangi bir sunucuya yüklenmez, çıktıya zorunlu filigran konmaz.</p>
 <h2>Dürüst karşılaştırma</h2>
@@ -2612,7 +2871,7 @@
       <category>Belge Tarama</category>
       <category>Alternatif</category>
       <category>Gizlilik</category>
-      <enclosure url="https://www.pdfplatform.app/covers/camscanner-ucretsiz-gizli-alternatif.png" type="image/png" length="36756" />
+      <enclosure url="https://www.pdfplatform.app/covers/camscanner-ucretsiz-gizli-alternatif.png" type="image/png" length="37366" />
       <media:content url="https://www.pdfplatform.app/covers/camscanner-ucretsiz-gizli-alternatif.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/camscanner-ucretsiz-gizli-alternatif.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/camscanner-ucretsiz-gizli-alternatif.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3182,281 +3441,6 @@
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-baska-dile-cevirme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-baska-dile-cevirme.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/covers/pdf-baska-dile-cevirme.png" />
-    </item>
-    <item>
-      <title>Akademik Makaleleri Hızlı Özetleme (Literatür Taraması İçin)</title>
-      <link>https://www.pdfplatform.app/blog/akademik-makale-ozetleme-literatur</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/blog/akademik-makale-ozetleme-literatur</guid>
-      <pubDate>Fri, 03 Jul 2026 14:28:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/summarize-academic-papers" />
-      <description><![CDATA[Literatür taramasında en çok zaman, ilgisiz makaleleri elemekle kaybedilir. Yapay zekâ ile bir makalenin işinize yarayıp yaramadığını saniyelerde anlayın.]]></description>
-      <content:encoded><![CDATA[<p>Tez, ödev ya da araştırma için literatür taraması yaparken onlarca makaleyi tek tek okumak imkânsıza yakındır. Asıl beceri, hangi makalenin işinize yaradığını hızlıca ayıklamaktır.</p>
-<h2>Bir makalede hızlıca bakılacaklar</h2>
-<ul><li>Araştırma sorusu / hipotez: ne soruyor?</li><li>Yöntem: nasıl bir çalışma (deney, anket, meta-analiz)?</li><li>Bulgular: ne buldu?</li><li>Sonuç ve katkı: alana ne ekliyor, sınırlılıkları neler?</li></ul>
-<h2>Yapay zekâ ile eleme</h2>
-<p>PDF Platform'un AI Özet aracı akademik metni tanır ve araştırma sorusu, yöntem, bulgular ve sonuç ekseninde yapılandırılmış bir özet verir. Bir makalenin taramanıza uygun olup olmadığını okumadan görürsünüz.</p>
-<p><strong>AI Özet</strong> — Makalenin işinize yarayıp yaramadığını saniyelerde görün. <a href="https://www.pdfplatform.app/tools/pdf-ozetle">Aracı aç</a></p>
-<blockquote><p>Çok sayıda makaleniz varsa AI Toplu İşlem ile hepsini birden özetleyip tek bir belgede toplayabilir, taramanızı hızlandırabilirsiniz. İntihal/atıf kurallarına dikkat edin — özet, kaynağı okumak ve doğru atıf yapmak yerine geçmez.</p></blockquote>
-<h2>Taramayı üç aşamalı yapın</h2>
-<p>Deneyimli araştırmacılar bir makaleyi baştan sona okumaya hemen başlamaz. Yaygın yöntem, elemeyi kademelendirmektir: her aşamada daha az makaleye daha çok zaman ayırırsınız.</p>
-<ul><li>Birinci aşama — başlık ve özet: konuyla ilgisi yoksa burada elenir. Yüz makalenin yarısı genelde bu adımda düşer.</li><li>İkinci aşama — yapılandırılmış özet: araştırma sorusu, yöntem ve bulguları görün. Kalanın çoğu burada elenir.</li><li>Üçüncü aşama — tam okuma: yalnızca taramanıza gerçekten girecek makaleleri baştan sona okuyun ve not alın.</li></ul>
-<h2>Yöntem bölümünü neden atlamamalı?</h2>
-<p>Bulgular çarpıcı görünse bile, o bulgunun ne kadar güçlü olduğunu yöntem belirler. Elli kişilik bir anketle binlerce kişilik boylamsal bir çalışmanın aynı ağırlıkta aktarılması, literatür taramasının en sık eleştirilen yanıdır. Özet okurken örneklem büyüklüğü, çalışma tasarımı ve veri toplama biçimine bakmak, sonradan savunmada zorlanmanızı önler.</p>
-<h2>Sınırlılıklar ve çelişen bulgular</h2>
-<p>İyi bir literatür taraması yalnızca birbirini destekleyen çalışmaları sıralamaz; çelişen bulguları da gösterir. Makalenin kendi «sınırlılıklar» bölümü bu açıdan en değerli kısımdır, çünkü yazarın kendi çalışmasına koyduğu sınırı anlatır. Özetlerken bu bölümü ayrıca not almak, tartışma bölümünü yazarken işinizi kolaylaştırır.</p>
-<h2>Notlarınızı kaynağa bağlı tutun</h2>
-<p>Özetten aldığınız bir cümleyi hangi makaleden aldığınızı kaydetmezseniz, tez yazarken kaynağı yeniden aramak zorunda kalırsınız. Pratik bir düzen: her makale için tek satırlık künye, üç-dört maddelik özet ve sayfa numaralı doğrudan alıntılar. Toplu özetleme yaparken çıktıyı tek belgede toplamak bu düzeni kurmayı kolaylaştırır.</p>
-<h2>Yapay zekâ özetinin sınırı</h2>
-<p>Özet, makalenin iddiasını aktarır; o iddianın doğru olup olmadığını değerlendirmez. İstatistiksel bir hatayı, uygunsuz bir kontrol grubunu ya da abartılı bir genellemeyi yakalamak hâlâ okuyan kişinin işidir. Bu yüzden özet, elemeyi hızlandırmak için kullanılır — atıf vereceğiniz makaleyi okumadan atıf vermek akademik olarak savunulabilir değildir.</p>]]></content:encoded>
-      <category>Akademik</category>
-      <category>Özetleme</category>
-      <enclosure url="https://www.pdfplatform.app/covers/akademik-makale-ozetleme-literatur.png" type="image/png" length="63880" />
-      <media:content url="https://www.pdfplatform.app/covers/akademik-makale-ozetleme-literatur.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/covers/square/akademik-makale-ozetleme-literatur.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/covers/tall/akademik-makale-ozetleme-literatur.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/covers/akademik-makale-ozetleme-literatur.png" />
-    </item>
-    <item>
-      <title>JPG/PNG Resimleri Tek PDF&apos;e Dönüştürme (Ücretsiz)</title>
-      <link>https://www.pdfplatform.app/blog/resimleri-pdf-yapma</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/blog/resimleri-pdf-yapma</guid>
-      <pubDate>Fri, 03 Jul 2026 13:08:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/images-to-pdf" />
-      <description><![CDATA[Birden çok fotoğrafı ya da taramayı tek, düzenli bir PDF'te toplamak çok kolay. Üyeliksiz, ücretsiz ve tamamen tarayıcınızda — adım adım.]]></description>
-      <content:encoded><![CDATA[<p>Telefonla çektiğiniz evrak fotoğraflarını ya da taramaları e-posta ekine, başvuruya veya arşive uygun tek bir PDF haline getirmek istediğinizde, işi karmaşıklaştırmaya gerek yok.</p>
-<h2>Neden PDF yapmak daha iyi?</h2>
-<p>Birden çok JPG/PNG göndermek yerine tek PDF göndermek hem daha düzenli hem daha profesyoneldir: sıralı sayfalar, tek dosya, kolay yazdırma. Karşı taraf tek tıkla tümünü açar.</p>
-<h2>Adım adım Görselden PDF'e</h2>
-<ol><li><strong>Görselleri ekleyin</strong> — Görselden PDF'e aracına JPG/PNG dosyalarını sürükleyip bırakın. 80 MB'a kadar.</li><li><strong>Sırayı düzenleyin</strong> — Görsellerin sırasını ayarlayın; her görsel bir sayfa olacak.</li><li><strong>PDF'i indirin</strong> — "PDF'e Çevir" deyin; tek PDF anında hazırlanır.</li></ol>
-<p><strong>Görselden PDF'e</strong> — Fotoğraf ve taramaları tek PDF'te birleştirin — ücretsiz. <a href="https://www.pdfplatform.app/tools/image-to-pdf">Aracı aç</a></p>
-<blockquote><p>Bu araç tamamen tarayıcınızda çalışır — görselleriniz cihazınızdan çıkmaz, internete yüklenmez.</p></blockquote>
-<h2>Göndermeden önce fotoğrafları kontrol edin</h2>
-<p>Görseller PDF'e olduğu gibi girer; araç fotoğrafı düzeltmez. Bu yüzden asıl kalite farkı çevirmede değil, çekimdedir. Başvuru ya da resmî bir dosya hazırlıyorsanız, aşağıdakileri PDF'e çevirmeden önce gözden geçirmek sonradan yeniden göndermekten hızlıdır.</p>
-<ul><li>Belgenin dört kenarı da kadraja girsin; kesik kenar çoğu kurumda ret sebebidir.</li><li>Gölge ve parlama olmasın; ışığı yandan değil, karşıdan alın.</li><li>Fotoğraf dik olsun; eğri çekilmiş belge PDF'te de eğri kalır.</li><li>Yazılar okunaklı olsun; ekranda zorlanıyorsanız karşı taraf da zorlanır.</li></ul>
-<p>Fotoğraflarınız eğri ya da gölgeliyse, doğrudan PDF'e çevirmek yerine Belge Tarayıcı aracını kullanmak daha iyi sonuç verir: kenarları otomatik bulur, perspektifi düzeltir ve çıktı tarayıcıdan geçmiş gibi görünür.</p>
-<h2>Sayfa sırası neden önemli?</h2>
-<p>Telefon galerisi fotoğrafları çekim saatine göre sıralar; belgenin mantıksal sırası ise çoğu zaman başkadır. Özellikle iki yüzlü evrakları çekerken ön ve arka yüzlerin karışması sık görülür. Araçta sıralamayı yaptıktan sonra bir kez baştan sona bakmak, karşı tarafın «sayfalar karışmış» yanıtını önler.</p>
-<h2>Dosya boyutu büyük çıkarsa</h2>
-<p>Yeni telefonların fotoğrafları tek başına 3-5 MB olabilir. On sayfalık bir evrak bu durumda 30-50 MB'a çıkar ve çoğu e-posta servisinin 20-25 MB'lık ek sınırını aşar. Çözüm PDF'i baştan bozmak değil, çevirdikten sonra sıkıştırma aracından geçirmektir; taranmış belgelerde kazanç genellikle büyüktür.</p>
-<h2>PDF'i aranabilir hâle getirmek</h2>
-<p>Görselden üretilen PDF'te yazı aslında resimdir: içinde arama yapamaz, metni kopyalayamazsınız. Belgede arama yapabilmek istiyorsanız PDF'i OCR aracından geçirin; görünmez bir metin katmanı eklenir ve belge Ctrl+F ile aranabilir hâle gelir. Görünüm değişmez.</p>
-<h2>Hangi biçim: JPG mi PNG mi?</h2>
-<p>Fotoğrafla çekilen evraklar için JPG uygundur ve dosya küçük kalır. Ekran görüntüsü, grafik ya da keskin çizgili görsellerde PNG daha net durur çünkü sıkıştırma kayıpsızdır; karşılığında dosya büyür. İkisini aynı PDF'te karıştırmak sorun yaratmaz.</p>]]></content:encoded>
-      <category>Görsel</category>
-      <category>PDF Oluşturma</category>
-      <enclosure url="https://www.pdfplatform.app/covers/resimleri-pdf-yapma.png" type="image/png" length="81552" />
-      <media:content url="https://www.pdfplatform.app/covers/resimleri-pdf-yapma.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/covers/square/resimleri-pdf-yapma.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/covers/tall/resimleri-pdf-yapma.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/covers/resimleri-pdf-yapma.png" />
-    </item>
-    <item>
-      <title>Onlarca Faturayı Muhasebeye Hazırlama (Toplu İşlem)</title>
-      <link>https://www.pdfplatform.app/blog/faturalari-toplu-muhasebeye-hazirlama</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/blog/faturalari-toplu-muhasebeye-hazirlama</guid>
-      <pubDate>Fri, 03 Jul 2026 12:34:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/batch-invoices-for-accounting" />
-      <description><![CDATA[Ay sonu geldi, elinizde onlarca PDF fatura var ve hepsini tek tek muhasebeye girmeniz gerekiyor. Bunu toplu işlemle nasıl dakikalara indireceğinizi anlatıyoruz.]]></description>
-      <content:encoded><![CDATA[<p>Küçük işletmeler ve serbest çalışanlar için ay sonu, PDF faturaları tek tek açıp muhasebe tablosuna girmekle geçer. Toplu işlemle bu iş, her faturayı ayrı ayrı açmadan, tek adımda hallolur.</p>
-<h2>Toplu işlem neyi çözer?</h2>
-<p>Tek fatura işlemek kolaydır; asıl dert onlarca faturayı arka arkaya işlemektir. AI Toplu İşlem, bir klasör dolusu faturayı sırayla işleyip her birinin verisini (fatura no, tarih, satıcı, tutar, KDV) çıkarır ve hepsini tek bir CSV tablosunda — her satır bir fatura olacak şekilde — birleştirir.</p>
-<ol><li><strong>Faturaları toplu yükleyin</strong> — AI Toplu İşlem aracına PDF faturalarınızı ekleyin (en fazla 25 dosya).</li><li><strong>"Veri Çıkar" modunu seçin</strong> — İşlemi başlatın; her fatura için canlı ilerleme görürsünüz.</li><li><strong>Tek CSV indirin</strong> — Tüm faturaların verisi tek tabloda birleşir; Excel'de açıp muhasebeye aktarın.</li></ol>
-<p><strong>AI Toplu İşlem</strong> — Onlarca faturayı tek seferde işleyip tek CSV olarak indirin. <a href="https://www.pdfplatform.app/tools/ai-toplu-islem">Aracı aç</a></p>
-<blockquote><p>Metin faturaların yanında taranmış faturalarınız varsa OCR otomatik devreye girer; yine de sonuçları kritik tutarlar açısından bir kez gözden geçirmeniz önerilir.</p></blockquote>
-<h2>Faturaları işlemeden önce düzenleyin</h2>
-<p>Toplu işlemden iyi sonuç almanın yolu, girdi klasörünü düzenli tutmaktan geçer. Ay içinde gelen faturalar e-posta eklerinden, indirilenler klasöründen ve telefondan çekilmiş fotoğraflardan oluşur; bunları olduğu gibi işlemek, sonucu ayıklamakla geçen bir saat demektir.</p>
-<ul><li>Aynı faturanın birden çok kopyasını ayıklayın; çift kayıt en sık yapılan hatadır.</li><li>Fatura dışındaki belgeleri (irsaliye, teklif, banka dekontu) ayrı klasöre alın.</li><li>Fotoğrafla çekilmiş faturaları önce Belge Tarayıcı'dan geçirin; okunabilirlik belirgin artar.</li><li>Dosya adlarına tarih ekleyin; sonucu kontrol ederken hangi faturanın hangi satır olduğunu bulmayı kolaylaştırır.</li></ul>
-<h2>Çıkan tabloyu kontrol etme yöntemi</h2>
-<p>Onlarca satırı tek tek kontrol etmek toplu işlemin kazandırdığı zamanı geri alır. Bunun yerine tabloyu Excel'de açıp birkaç toplu kontrol yapmak yeterlidir: tutar sütununun toplamını dönem toplamıyla karşılaştırın, KDV sütununu tutarla oranlayın, tarihleri sıralayıp dönem dışına düşen var mı bakın, satıcı adlarını filtreleyip beklemediğiniz bir isim olup olmadığını görün. Aykırı görünen birkaç satırı açıp kaynağına bakmak, hepsini okumaktan çok daha verimlidir.</p>
-<h2>Hangi faturalarda hata olasılığı yüksek?</h2>
-<ul><li>Fotoğrafla çekilmiş, gölgeli ya da eğri faturalar.</li><li>Yabancı dilde ve farklı tarih biçimi kullanan faturalar (ay/gün sırası).</li><li>Çok kalemli faturalar; toplam doğru okunsa da kalem kırılımı eksik kalabilir.</li><li>El yazısı not ya da kaşe eklenmiş belgeler.</li><li>İskonto, avans ve iade içeren faturalar — işaret hataları burada çıkar.</li></ul>
-<h2>Arşivi baştan düzgün kurun</h2>
-<p>Faturalar yalnızca ay sonu için değil, yıllar sonra bir denetim ya da garanti talebinde de gerekir. Ayın faturalarını tek bir PDF'te birleştirip sayfa numarası eklemek ve belgeyi aranabilir hâle getirmek, klasör dolusu ayrı dosyayı aramaktan kurtarır. Aylık tek dosya, yıl sonunda on iki dosya demektir ve bu düzen elle tutulabilir bir düzendir.</p>
-<h2>Muhasebecinize gönderirken</h2>
-<p>Muhasebecinizin beklediği biçim çoğu zaman bellidir: belirli sütun sırası, belirli tarih biçimi, belirli bir dosya adı düzeni. İlk ay bunu bir kez netleştirmek, sonraki her ay birkaç dakikalık iş bırakır. CSV çıktısının sütunlarını bu beklentiye göre bir kez düzenleyip şablon olarak saklamak pratik bir çözümdür.</p>]]></content:encoded>
-      <category>Muhasebe</category>
-      <category>Toplu İşlem</category>
-      <enclosure url="https://www.pdfplatform.app/covers/faturalari-toplu-muhasebeye-hazirlama.png" type="image/png" length="30783" />
-      <media:content url="https://www.pdfplatform.app/covers/faturalari-toplu-muhasebeye-hazirlama.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/covers/square/faturalari-toplu-muhasebeye-hazirlama.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/covers/tall/faturalari-toplu-muhasebeye-hazirlama.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/covers/faturalari-toplu-muhasebeye-hazirlama.png" />
-    </item>
-    <item>
-      <title>PDF Boyutunu Küçültme (Sıkıştırma): E-postaya Sığdırın</title>
-      <link>https://www.pdfplatform.app/blog/pdf-boyutu-kucultme-sikistirma</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/blog/pdf-boyutu-kucultme-sikistirma</guid>
-      <pubDate>Fri, 03 Jul 2026 12:26:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/reduce-pdf-file-size" />
-      <description><![CDATA[E-posta "dosya çok büyük" mü diyor? PDF'ler çoğunlukla içindeki görseller yüzünden şişer. Bu yazıda boyutu nasıl küçülteceğinizi ve neye dikkat edeceğinizi anlatıyoruz.]]></description>
-      <content:encoded><![CDATA[<p>Çoğu e-posta servisi 20-25 MB ek sınırı koyar. Taranmış ya da görsel yoğun bir PDF bu sınırı kolayca aşar. İyi haber: çoğu PDF, gözle görülür kalite kaybı olmadan önemli ölçüde küçültülebilir.</p>
-<h2>PDF neden büyür?</h2>
-<p>Dosya boyutunu en çok görseller belirler: yüksek çözünürlüklü taramalar, fotoğraflar ve gömülü resimler. Metin genelde çok az yer kaplar. Bu yüzden sıkıştırma, asıl olarak görselleri makul bir çözünürlüğe indirerek çalışır.</p>
-<h2>Adım adım sıkıştırma</h2>
-<ol><li><strong>PDF'i araca yükleyin</strong> — PDF Platform'un Sıkıştır aracını açın ve dosyanızı seçin.</li><li><strong>Sıkıştırın</strong> — Araç görselleri ve gereksiz veriyi optimize ederek boyutu düşürür.</li><li><strong>Küçük dosyayı indirin</strong> — Sonucu indirin — artık e-postaya ya da yüklemeye rahatça sığar.</li></ol>
-<p><strong>PDF Sıkıştır</strong> — PDF'inizin boyutunu küçültüp kolayca paylaşın. <a href="https://www.pdfplatform.app/tools/compress">Aracı aç</a></p>
-<blockquote><p>En büyük kazanç taranmış belgelerde olur; salt metin PDF'lerde zaten dosya küçük olduğu için kazanç sınırlıdır.</p></blockquote>
-<h2>Sıkıştırmadan önce: gereksiz sayfa var mı?</h2>
-<p>En hızlı kazanç çoğu zaman sıkıştırmadan değil, silmekten gelir. Taranmış belgelerde boş arka yüzler, iki kez taranmış sayfalar ya da işe yaramayan kapak sayfaları sıradan bir dosyada birkaç megabayt yer kaplar. Sayfa silme aracıyla bunları çıkardıktan sonra sıkıştırmak, tek başına sıkıştırmaktan daha iyi sonuç verir ve kaliteden hiç ödün vermez.</p>
-<h2>Hangi PDF ne kadar küçülür?</h2>
-<p>Beklentiyi baştan doğru kurmak gerekir; her dosya aynı oranda küçülmez.</p>
-<ul><li>Taranmış belgeler: en büyük kazanç burada. Yüksek çözünürlüklü taramalarda dosya çoğu zaman belirgin şekilde küçülür.</li><li>Fotoğraf yoğun sunum ve katalog: kazanç iyidir, ama görsellerin kalitesi kritikse ölçüyü tutturmak gerekir.</li><li>Salt metin belgeler: zaten küçüktür, kazanç sınırlıdır. 400 KB'lık bir sözleşmeyi 100 KB yapmak mümkün değildir.</li><li>Daha önce sıkıştırılmış dosyalar: ikinci kez sıkıştırmak az kazanç sağlar, buna karşılık kaliteyi düşürür.</li></ul>
-<h2>E-postaya sığdırmanın diğer yolları</h2>
-<p>Sıkıştırma yetmediğinde birkaç pratik seçenek kalır. Belgeyi bölme aracıyla mantıklı parçalara ayırıp iki e-postada göndermek çoğu durumda en temiz çözümdür; karşı taraf parçaları sırayla alır. Ekstre ya da rapor gibi belgelerde yalnızca ilgili sayfa aralığını göndermek hem boyutu düşürür hem de gereksiz bilgi paylaşmamış olursunuz.</p>
-<h2>Kalite kaybını nasıl fark edersiniz?</h2>
-<p>Sıkıştırmanın etkisi ekranda değil, baskıda ve yakınlaştırmada görünür. Sonucu indirdikten sonra en küçük puntolu yazının olduğu sayfayı açıp %200 yakınlaştırın: harfler okunaklı kalıyorsa dosya kullanılabilir. Resmî bir kuruma gidecek belgelerde bu kontrolü atlamayın, çünkü okunaksız tarama en sık ret sebeplerinden biridir.</p>
-<h2>Boyutu baştan küçük tutmak</h2>
-<ul><li>Belgeyi tararken 600 DPI yerine 300 DPI seçin; metin belgeleri için fazlası gereksizdir.</li><li>Siyah-beyaz bir evrakı renkli taramayın; gri tonlama çoğu zaman yeterli ve çok daha küçüktür.</li><li>Telefonla çekilen fotoğrafları doğrudan PDF yapmak yerine Belge Tarayıcı'dan geçirin.</li><li>Aynı belgeyi defalarca sıkıştırıp yeniden kaydetmeyin; her tur kaliteyi biraz daha düşürür.</li></ul>]]></content:encoded>
-      <category>Sıkıştırma</category>
-      <category>Boyut</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-boyutu-kucultme-sikistirma.png" type="image/png" length="51048" />
-      <media:content url="https://www.pdfplatform.app/covers/pdf-boyutu-kucultme-sikistirma.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/covers/square/pdf-boyutu-kucultme-sikistirma.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/covers/tall/pdf-boyutu-kucultme-sikistirma.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/covers/pdf-boyutu-kucultme-sikistirma.png" />
-    </item>
-    <item>
-      <title>PDF&apos;i Word&apos;e Dönüştürme: Düzenlenebilir Belgeye Çevirin</title>
-      <link>https://www.pdfplatform.app/blog/pdf-word-donusturme</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/blog/pdf-word-donusturme</guid>
-      <pubDate>Fri, 03 Jul 2026 12:05:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/convert-pdf-to-word" />
-      <description><![CDATA[Bir PDF'i yeniden yazmadan düzenlemek istiyorsanız çözüm onu Word'e çevirmek. Bu yazıda en pratik yöntemi ve biçim kayıplarını en aza indirme ipuçlarını anlatıyoruz.]]></description>
-      <content:encoded><![CDATA[<p>PDF, düzenleme için değil paylaşım için tasarlanmış bir formattır. İçindeki metni değiştirmeniz gerektiğinde en pratik yol, belgeyi düzenlenebilir bir Word dosyasına çevirmektir.</p>
-<h2>Neden doğrudan düzenlemek zor?</h2>
-<p>PDF'te metin, satır ve sütunlar sabit konumlara yerleştirilir; bir kelimeyi değiştirdiğinizde düzen kolayca bozulur. Word'e çevirdiğinizde ise paragraflar, başlıklar ve tablolar yeniden akışkan hale gelir ve normal bir belge gibi düzenlenebilir.</p>
-<h2>Adım adım PDF'ten Word'e</h2>
-<ol><li><strong>PDF'i araca yükleyin</strong> — PDF Platform'un PDF'ten Word'e aracını açın ve belgenizi seçin.</li><li><strong>Dönüştürün</strong> — Araç metni ve düzeni analiz edip düzenlenebilir bir .docx üretir.</li><li><strong>Word dosyasını indirin</strong> — Sonucu indirip Microsoft Word, Google Docs veya benzeri bir programda düzenleyin.</li></ol>
-<p><strong>PDF'i Word'e Çevir</strong> — PDF'inizi düzenlenebilir Word belgesine dönüştürün. <a href="https://www.pdfplatform.app/tools/pdf-to-word">Aracı aç</a></p>
-<blockquote><p>Belgeniz taranmışsa (fotoğraf/görüntü), önce metni tanımak için OCR gerekir — aksi halde Word dosyası düzenlenebilir metin yerine resim içerir.</p></blockquote>
-<h2>Biçim kaybını en aza indirme</h2>
-<p>Karmaşık düzenli belgelerde (çok sütunlu, yoğun tablolu) küçük kaymalar olabilir. En temiz sonuç, metin ağırlıklı belgelerde alınır. Dönüştürme sonrası tabloları ve başlıkları hızlıca gözden geçirmeniz yeterlidir.</p>
-<h2>Hangi belgeler temiz dönüşür?</h2>
-<p>Dönüşüm kalitesi büyük ölçüde belgenin nasıl üretildiğine bağlıdır. Word'de yazılıp PDF'e basılmış bir rapor neredeyse kusursuz geri döner; grafik programında tasarlanmış bir katalog ise beklediğiniz gibi çıkmaz.</p>
-<ul><li>Çok iyi dönüşür: tek sütunlu, metin ağırlıklı raporlar, dilekçeler, sözleşmeler.</li><li>İyi dönüşür: basit tablolu belgeler, numaralı başlık yapısı olan dokümanlar.</li><li>Zorlanır: çok sütunlu dergi düzenleri, iç içe tablolar, metin kutusu bolluğu.</li><li>Dönüşmez: taranmış belgeler — önce OCR gerekir, aksi hâlde Word dosyasına resim gömülür.</li></ul>
-<h2>Dönüşümden sonra ilk kontrol edilecekler</h2>
-<p>Belgeyi Word'de açar açmaz birkaç noktaya bakmak, sonradan fark edilen kaymaların önüne geçer. Özellikle başkasına göndereceğiniz bir belgede bu kontrol kısa sürer ama işe yarar.</p>
-<ul><li>Tablolar: satır ve sütunlar bölünmüş mü, hücreler birleşmiş mi?</li><li>Başlık düzeyleri: otomatik içindekiler kullanacaksanız stil atamaları doğru mu?</li><li>Sayfa sonları: paragraf ortasında kopma var mı?</li><li>Türkçe karakterler: ı, ğ, ş, ç doğru mu geldi?</li><li>Sayfa numaraları: metin olarak gömülmüşse Word'ün kendi numaralandırmasıyla çakışır.</li></ul>
-<h2>Taranmış belgeler için doğru sıra</h2>
-<p>Taranmış bir PDF'te sayfa bir fotoğraftır; doğrudan Word'e çevirdiğinizde düzenlenebilir metin değil, resim elde edersiniz. Doğru sıra şudur: önce OCR ile belgeyi aranabilir hâle getirin, sonra Word'e çevirin. Tarama kalitesi düşükse önce görüntüyü düzeltmek (döndürme, gölge temizleme) tanıma oranını belirgin biçimde yükseltir.</p>
-<h2>Word'e çevirmek yerine ne zaman doğrudan düzenlemeli?</h2>
-<p>Belgede yalnızca bir tarih, bir tutar ya da bir isim değişecekse, Word'e çevirip yeniden PDF üretmek gereğinden fazla iş çıkarır ve her turda biçim biraz bozulur. Böyle durumlarda PDF'in metnini doğrudan düzenlemek daha temiz sonuç verir: belgenin geri kalanı hiç dokunulmadan kalır. Kapsamlı yeniden yazım gerekiyorsa Word'e çevirmek mantıklıdır.</p>
-<h2>Dönüştürdükten sonra yeniden PDF üretmek</h2>
-<p>Düzenlemeyi bitirdiğinizde belgeyi tekrar PDF'e çevirmek çoğu zaman gerekir; resmî gönderimlerde Word dosyası kabul edilmez. Bu turda yazı tipi uyumuna dikkat edin: belgede kurulu olmayan bir yazı tipi kullandıysanız çıktı sizde doğru, karşı tarafta farklı görünebilir. Standart yazı tipleriyle çalışmak bu riski ortadan kaldırır.</p>]]></content:encoded>
-      <category>Dönüştürme</category>
-      <category>Word</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-word-donusturme.png" type="image/png" length="97885" />
-      <media:content url="https://www.pdfplatform.app/covers/pdf-word-donusturme.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/covers/square/pdf-word-donusturme.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/covers/tall/pdf-word-donusturme.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/covers/pdf-word-donusturme.png" />
-    </item>
-    <item>
-      <title>Taranmış PDF&apos;i Düzenlenebilir Metne Çevirme (OCR)</title>
-      <link>https://www.pdfplatform.app/blog/taranmis-pdf-metne-cevirme-ocr</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/blog/taranmis-pdf-metne-cevirme-ocr</guid>
-      <pubDate>Fri, 03 Jul 2026 11:18:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/scanned-pdf-to-text-ocr" />
-      <description><![CDATA[Taranmış bir PDF'te metni seçemiyor, arayamıyor musunuz? Çünkü o yazı aslında bir resim. OCR onu gerçek metne çevirir — işte nasıl.]]></description>
-      <content:encoded><![CDATA[<p>Bir belgeyi tarayıp PDF yaptığınızda, sayfadaki yazı aslında bir fotoğraftır. Bu yüzden metni seçemez, arayamaz ya da kopyalayamazsınız. OCR (Optik Karakter Tanıma) bu resmi gerçek metne çevirir.</p>
-<h2>OCR tam olarak ne yapar?</h2>
-<p>OCR, sayfa görüntüsündeki harf ve kelimeleri tanıyıp düzenlenebilir, aranabilir metne dönüştürür. Böylece taranmış bir sözleşmeyi, tapuyu ya da faturayı; özetleyebilir, içinde arama yapabilir veya başka bir belgeye kopyalayabilirsiniz.</p>
-<h2>Adım adım OCR</h2>
-<ol><li><strong>Taranmış PDF'i yükleyin</strong> — OCR aracına fotoğraf/tarama tabanlı PDF'inizi ekleyin.</li><li><strong>Metne çevirin</strong> — OCR sayfa görüntülerindeki yazıyı cihazınızda gerçek metne dönüştürür (Türkçe + İngilizce).</li><li><strong>Metni kullanın</strong> — Artık metni arayabilir, kopyalayabilir; özetleme ya da çeviri araçlarına verebilirsiniz.</li></ol>
-<p><strong>Taranmış PDF'ten Metne (OCR)</strong> — Taranmış belgedeki yazıyı gerçek metne çevirin. <a href="https://www.pdfplatform.app/tools/taranmis-pdf-ocr">Aracı aç</a></p>
-<blockquote><p>İşlem tamamen cihazınızda yapılır — belgeniz sunucuya yüklenmez. En iyi sonuç net, yüksek çözünürlüklü taramalarda alınır.</p></blockquote>
-<h2>OCR sonucunu ne belirler?</h2>
-<p>OCR'ın başarısı büyük ölçüde girdinin kalitesine bağlıdır. Aynı araç, net bir taramada neredeyse kusursuz çalışırken gölgeli bir telefon fotoğrafında harf karıştırabilir. Sonucu belirleyen başlıca etkenler şunlardır:</p>
-<ul><li>Çözünürlük: 300 DPI civarı taramalar belirgin biçimde daha iyi sonuç verir; 150 DPI altında hata oranı hızla artar.</li><li>Kontrast: soluk mürekkep ya da gri fotokopi, harflerin zeminden ayrılmasını zorlaştırır.</li><li>Eğiklik: birkaç derecelik yamukluk bile satır takibini bozar.</li><li>Yazı tipi: standart matbaa yazıları iyi tanınır; el yazısı ve süslü yazı tipleri güvenilir değildir.</li><li>Sayfa düzeni: çok sütunlu ve tablolu sayfalarda okuma sırası karışabilir.</li></ul>
-<h2>Türkçe belgelerde nelere dikkat etmeli?</h2>
-<p>Türkçe'ye özgü harfler (ı, İ, ğ, ş, ç, ö, ü) OCR'ın en sık hata yaptığı yerdir; özellikle noktasız ı ile i ve büyük İ ile I karışabilir. Bu yüzden kimlik, tapu ya da sözleşme gibi tek harfin önem taşıdığı belgelerde çıktıyı gözle doğrulamak gerekir. Metni sonradan aramak için kullanacaksanız küçük hatalar sorun olmaz; kopyalayıp resmî bir yere yapıştıracaksanız kontrol şarttır.</p>
-<h2>Aranabilir PDF mi, düz metin mi?</h2>
-<p>İki farklı ihtiyaç vardır ve karıştırılır. Belgenin görünümünü koruyup içinde arama yapmak istiyorsanız, sayfanın üzerine görünmez bir metin katmanı eklenir; belge aynı görünür ama Ctrl+F çalışır. Metni başka bir yere taşıyacaksanız düz metin çıktısı işinizi görür, ama sayfa düzeni kaybolur. Çoğu kullanıcı için aranabilir PDF daha kullanışlıdır çünkü belge resmî görünümünü korur.</p>
-<h2>OCR öncesi belgeyi hazırlamak</h2>
-<p>Küçük bir hazırlık, tanıma oranını gözle görülür biçimde yükseltir. Eğri taranmış sayfaları döndürme aracıyla düzeltin, gereksiz boş ya da tekrar eden sayfaları silin, telefonla çekilmiş fotoğrafları önce Belge Tarayıcı'dan geçirin. Tarayıcı kenarları bulup perspektifi düzelttiği için OCR'a çok daha temiz bir sayfa gider.</p>
-<h2>OCR'dan sonra ne yapabilirsiniz?</h2>
-<ul><li>Belgeyi Word'e aktarıp düzenlemek.</li><li>Uzun bir sözleşmeyi yapay zekâ ile özetletmek.</li><li>Faturadaki tutar ve tarihleri tabloya çıkarmak.</li><li>Belgeyi başka bir dile çevirmek.</li><li>Arşivde yıllar sonra tek kelimeyle bulabilmek.</li></ul>]]></content:encoded>
-      <category>OCR</category>
-      <category>Taranmış PDF</category>
-      <enclosure url="https://www.pdfplatform.app/covers/taranmis-pdf-metne-cevirme-ocr.png" type="image/png" length="63800" />
-      <media:content url="https://www.pdfplatform.app/covers/taranmis-pdf-metne-cevirme-ocr.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/covers/square/taranmis-pdf-metne-cevirme-ocr.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/covers/tall/taranmis-pdf-metne-cevirme-ocr.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/covers/taranmis-pdf-metne-cevirme-ocr.png" />
-    </item>
-    <item>
-      <title>Kira Kontratı İmzalamadan Önce Dikkat Edilecek Maddeler</title>
-      <link>https://www.pdfplatform.app/blog/kira-kontrati-dikkat-edilecek-maddeler</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/blog/kira-kontrati-dikkat-edilecek-maddeler</guid>
-      <pubDate>Fri, 03 Jul 2026 11:01:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/lease-agreement-checklist" />
-      <description><![CDATA[Kira kontratını hızlıca imzalamadan önce birkaç madde ileride büyük fark yaratır. Nelere bakmalısınız ve yapay zekâ nasıl yardımcı olur?]]></description>
-      <content:encoded><![CDATA[<p>Kira sözleşmeleri genelde standart görünür, ama depozito iadesi, kira artış oranı ve tahliye şartları gibi maddeler ileride ciddi anlaşmazlıklara yol açabilir. İmzalamadan önce şu noktalara bakın.</p>
-<h2>Kira kontratında kontrol listesi</h2>
-<ul><li>Kira bedeli, ödeme günü ve ödeme şekli.</li><li>Kira artış oranı ve hangi endekse bağlı olduğu.</li><li>Depozito tutarı ve iade koşulları.</li><li>Sözleşme süresi ve yenileme/fesih şartları.</li><li>Aidat, fatura ve tadilat sorumlulukları kimde?</li><li>Tahliye koşulları ve bildirim süreleri.</li><li>Demirbaş listesi ve mevcut hasarların kaydı.</li></ul>
-<h2>Yapay zekâya kontratı sorun</h2>
-<p>Uzun bir sözleşmede aradığınız maddeyi bulmak zaman alır. PDF Platform'un AI Sohbet aracıyla kontratı yükleyip doğrudan soru sorabilirsiniz: "Kira artışı hangi orana bağlı?", "Depozito ne zaman iade ediliyor?". Yapay zekâ yalnızca sözleşmedeki bilgiye dayanarak yanıtlar.</p>
-<p><strong>Sözleşmeye Soru Sor</strong> — Kira kontratını yükleyip merak ettiğiniz maddeyi doğrudan sorun. <a href="https://www.pdfplatform.app/tools/pdf-sohbet">AI Sohbet'i aç</a></p>
-<blockquote><p>Yapay zekâ, sözleşmeyi anlamanıza yardımcı olur; hukuki bağlayıcılık ve anlaşmazlık durumunda bir avukata danışın. Bu araç hukuki danışmanlık yerine geçmez.</p></blockquote>
-<h2>Depozito: en sık anlaşmazlık çıkan madde</h2>
-<p>Kira ilişkisinde tartışmaların büyük kısmı taşınma sırasında değil, çıkarken yaşanır ve neredeyse her zaman depozito etrafında döner. Sözleşmede depozitonun ne zaman, hangi koşulla ve hangi kesintiler yapılarak iade edileceği yazmıyorsa, tarafların hafızasına kalır. Sözleşmeye bakarken şu üç noktanın açıkça yazılı olup olmadığını kontrol edin: iade süresi, kesinti yapılabilecek durumlar, ve normal kullanımdan doğan yıpranmanın kesinti sayılmayacağı.</p>
-<h2>Girişteki durumu kayıt altına alın</h2>
-<p>Depozito tartışmasının çözümü, taşınırken atılan birkaç fotoğrafta saklıdır. Boya, parke, mutfak dolabı, banyo armatürleri ve mevcut çizik ya da lekeleri taşınma günü fotoğraflayın; sayaç değerlerini de not edin. Bu görselleri tek bir PDF hâline getirip iki tarafın da imzaladığı demirbaş listesine eklemek, iki yıl sonra hatırlamaya çalışmaktan çok daha güçlü bir dayanaktır.</p>
-<h2>Kira artışı hangi orana bağlı?</h2>
-<p>Artış maddesi çoğu sözleşmede tek satırdır ama en çok parayı ilgilendiren yerdir. Sabit bir yüzde mi, bir endekse mi bağlı, endeks hangi dönemin verisi? Yürürlükteki mevzuatın öngördüğü üst sınırlar da bu maddeye göre değerlendirilir. Maddede belirsizlik varsa, imzadan önce netleştirmek, bir yıl sonra tartışmaktan çok daha kolaydır.</p>
-<h2>Kim neyi öder?</h2>
-<ul><li>Aidat: yakıt, temizlik, asansör gibi kalemlerin hangisi kiracıya ait?</li><li>Demirbaş niteliğindeki büyük onarımlar genellikle mal sahibinin sorumluluğundadır.</li><li>Kombi, klima ve beyaz eşya bakımının kime ait olduğu açıkça yazılmalı.</li><li>Abonelikler kimin adına açılacak, kapanışta kim devredecek?</li><li>Tadilat ve boya izni: yazılı izin olmadan yapılan değişiklikler çıkışta sorun olur.</li></ul>
-<h2>Süre, yenileme ve çıkış bildirimi</h2>
-<p>Sözleşmenin ne zaman ve nasıl sona ereceği, başlangıcı kadar önemlidir. Bildirim süresini kaçırmak, istemediğiniz bir dönem daha bağlı kalmanıza yol açabilir. Sözleşmeyi imzaladığınız gün, bildirim tarihini takviminize hatırlatıcı olarak eklemek basit ama etkili bir önlemdir.</p>
-<h2>İmzalı nüshayı düzgün saklayın</h2>
-<p>Kira sözleşmesi, kira yardımı başvurusundan vergi beyanına kadar birçok yerde istenir. İmzalı nüshanın fotoğraflarını tek bir PDF'te birleştirip aranabilir hâle getirmek, yıllar sonra tek kelimeyle bulmanızı sağlar. Sözleşmeyi üçüncü bir tarafla paylaşırken kimlik numarası gibi gereksiz bilgileri kalıcı olarak kaldırmak iyi bir alışkanlıktır.</p>]]></content:encoded>
-      <category>Sözleşme</category>
-      <category>Yapay Zekâ</category>
-      <enclosure url="https://www.pdfplatform.app/covers/kira-kontrati-dikkat-edilecek-maddeler.png" type="image/png" length="106419" />
-      <media:content url="https://www.pdfplatform.app/covers/kira-kontrati-dikkat-edilecek-maddeler.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/covers/square/kira-kontrati-dikkat-edilecek-maddeler.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/covers/tall/kira-kontrati-dikkat-edilecek-maddeler.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/covers/kira-kontrati-dikkat-edilecek-maddeler.png" />
-    </item>
-    <item>
-      <title>Yabancı Dildeki Sözleşmeyi Anlamanın Hızlı Yolu</title>
-      <link>https://www.pdfplatform.app/blog/yabanci-dildeki-sozlesmeyi-anlama</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/blog/yabanci-dildeki-sozlesmeyi-anlama</guid>
-      <pubDate>Fri, 03 Jul 2026 10:54:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/understand-a-foreign-language-contract" />
-      <description><![CDATA[Elinize yabancı dilde bir sözleşme geçti ve içeriğini hızlıca anlamanız mı gerekiyor? Çeviri ve özetin birlikte nasıl işe yaradığını anlatıyoruz.]]></description>
-      <content:encoded><![CDATA[<p>İş dünyasında yabancı dilde sözleşme, teklif ya da teknik doküman sıkça karşınıza çıkar. Her satırı sözlükle çevirmek yerine, belgeyi yapıyı bozmadan çevirip ana noktalarını çıkarabilirsiniz.</p>
-<h2>Önce çevir, sonra özetle</h2>
-<p>En verimli yaklaşım iki adımlıdır: (1) belgeyi anadilinize çevirin, (2) uzun ise ana noktalarını özetleyin. PDF Platform'da ikisini de yapabilirsiniz — çeviri yapıyı (başlık, liste, tablo) korur; özet ise taraflar, tarihler ve yükümlülükleri öne çıkarır.</p>
-<ol><li><strong>Belgeyi çevirin</strong> — AI Çeviri aracına PDF'i yükleyin, hedef dili seçin; yapı korunarak çevrilir, PDF olarak indirebilirsiniz.</li><li><strong>Uzun ise özetleyin</strong> — AI Özet ile çevrilmiş belgenin ana noktalarını, taraflarını ve kritik maddelerini çıkarın.</li><li><strong>Takıldığınız yeri sorun</strong> — Belirli bir maddeyi anlamak için AI Sohbet ile doğrudan soru sorun.</li></ol>
-<p><strong>AI Çeviri</strong> — Yabancı dildeki belgeyi yapısını koruyarak çevirin. <a href="https://www.pdfplatform.app/tools/pdf-ceviri">Aracı aç</a></p>
-<blockquote><p>Yapay zekâ çevirisi hızlı anlama içindir; resmî/hukuki geçerlilik gereken belgelerde yeminli tercüman şarttır.</p></blockquote>
-<h2>Sözleşmede önce nereye bakmalı?</h2>
-<p>Yabancı dildeki bir sözleşmeyi baştan sona okumak çoğu zaman gereksizdir; asıl risk birkaç maddede toplanır. Çeviriyi aldıktan sonra önce şu başlıkları arayın — çoğu ticari sözleşmede benzer adlarla geçerler.</p>
-<ul><li>Taraflar ve yetki: kim imzalıyor, imzalayanın yetkisi belgede gösteriliyor mu?</li><li>Süre ve yenileme: sözleşme kendiliğinden uzuyor mu, uzamaması için ne kadar önce bildirim gerekiyor?</li><li>Fesih: hangi durumlarda ve hangi bildirim süresiyle sonlandırılabilir?</li><li>Ödeme: tutar, para birimi, vade ve gecikme faizi.</li><li>Sorumluluk sınırı ve tazminat: zarar hâlinde üst sınır var mı?</li><li>Uygulanacak hukuk ve yetkili mahkeme: uyuşmazlık hangi ülkede, hangi hukuka göre çözülecek?</li><li>Gizlilik ve rekabet yasağı: süresi ve kapsamı.</li></ul>
-<h2>Uygulanacak hukuk maddesi neden kritik?</h2>
-<p>Sözleşmenin en sonundaki, çoğu zaman en kısa maddelerden biri olan «uygulanacak hukuk ve yetkili mahkeme» hükmü, uyuşmazlık çıktığında diğer tüm maddelerden daha belirleyici olabilir. Başka bir ülkenin mahkemesinde hak aramanın maliyeti, sözleşmenin konusu olan işin değerini aşabilir. Çeviriyi okurken bu maddeyi atlamayın; anlamadığınız bir yer varsa doğrudan soru sorarak netleştirin.</p>
-<h2>Çeviride neye dikkat etmeli?</h2>
-<p>Hukuki metinlerde bazı terimler günlük anlamlarından farklıdır ve birebir çeviri yanıltabilir. İngilizce sözleşmelerde «shall» yükümlülük, «may» takdir yetkisi anlatır; «indemnify», «warranty» ve «best efforts» gibi ifadelerin hukuk sistemine bağlı özel anlamları vardır. Çeviri size metnin ne dediğini anlatır, ama hukuki sonucunu değerlendirmek ayrı bir iştir.</p>
-<h2>İki sürüm arasındaki farkı bulmak</h2>
-<p>Müzakere sırasında karşı taraf çoğu zaman sözleşmenin güncellenmiş bir sürümünü gönderir ve «küçük düzeltmeler yaptık» der. Bu durumda tüm belgeyi yeniden okumak yerine iki sürümü karşılaştırmak hem daha hızlı hem daha güvenlidir; eklenen, çıkarılan ve değiştirilen maddeler tek tek görünür. Özellikle tutar, tarih ve sorumluluk maddelerindeki sessiz değişiklikler bu şekilde yakalanır.</p>
-<h2>Ne zaman profesyonel destek şart?</h2>
-<p>Yapay zekâ çevirisi ve özeti, belgeyi anlamak ve doğru soruları sorabilmek içindir. İmza atacağınız, önemli tutar içeren ya da uzun süreli bağlayıcılık doğuran sözleşmelerde bir avukatla çalışmak yerine geçmez. Resmî işlemlerde ise yeminli tercüman çevirisi aranır; kurumlar makine çevirisini kabul etmez.</p>]]></content:encoded>
-      <category>Çeviri</category>
-      <category>Sözleşme</category>
-      <enclosure url="https://www.pdfplatform.app/covers/yabanci-dildeki-sozlesmeyi-anlama.png" type="image/png" length="82768" />
-      <media:content url="https://www.pdfplatform.app/covers/yabanci-dildeki-sozlesmeyi-anlama.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/covers/square/yabanci-dildeki-sozlesmeyi-anlama.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/covers/tall/yabanci-dildeki-sozlesmeyi-anlama.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/covers/yabanci-dildeki-sozlesmeyi-anlama.png" />
     </item>
   </channel>
 </rss>

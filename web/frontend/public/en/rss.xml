@@ -10,7 +10,7 @@
     <description>Guides on PDF tools, document workflows, and AI-assisted document reading.</description>
     <language>en-US</language>
     <copyright>© 2026 PDF Platform</copyright>
-    <lastBuildDate>Tue, 17 Nov 2026 16:07:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 19:12:00 GMT</lastBuildDate>
     <ttl>60</ttl>
     <generator>PDF Platform</generator>
     <atom:link href="https://www.pdfplatform.app/en/rss.xml" rel="self" type="application/rss+xml" />
@@ -19,6 +19,247 @@
       <title>PDF Platform Blog</title>
       <link>https://www.pdfplatform.app/en/blog</link>
     </image>
+    <item>
+      <title>Remove Location Data from a Photo (EXIF Cleaner)</title>
+      <link>https://www.pdfplatform.app/en/blog/remove-location-from-a-photo-exif</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/remove-location-from-a-photo-exif</guid>
+      <pubDate>Sun, 06 Dec 2026 19:12:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/fotograftan-konum-bilgisi-silme-exif" />
+      <description><![CDATA[Checking whether a photo contains the coordinates of where it was taken is a good habit before sending it. Here is what to look for and how to clean it.]]></description>
+      <content:encoded><![CDATA[<p>A photo from your phone carries more than the picture: it can hold invisible extra details such as where it was taken, which phone took it, and the date and time. This is called EXIF data. Depending on who gets the photo, that can matter; you might be giving away the location of your home or workplace without meaning to.</p>
+<h2>What can be inside a photo</h2>
+<ul><li>The shooting location (latitude and longitude), if recorded.</li><li>The device make and model.</li><li>The date and time it was taken.</li><li>Camera details such as lens, exposure, aperture and ISO.</li><li>The name of editing software, if the photo was edited.</li></ul>
+<p>Not every photo has all of it. Your phone records location only when location tagging is on for the camera. Screenshots usually carry no location.</p>
+<h2>Is it removed automatically when you share?</h2>
+<p>Many social platforms strip this data when you upload, but not everywhere. Email, some forums and classified sites, and sending the file directly often pass the photo along as it is. If you are unsure, remove the data yourself before sending.</p>
+<h2>Step by step: look first, then remove</h2>
+<ol><li><strong>Add the photo</strong> — Drop the photo you plan to share into the tool.</li><li><strong>See what is inside</strong> — Before anything is removed, the tool shows whether the photo carries location, device and time information.</li><li><strong>Click «Remove the data»</strong> — The clean photo downloads. For JPG and PNG the picture itself is untouched, so there is no quality loss.</li></ol>
+<p><strong>Remove Location &amp; Camera Info</strong> — Remove location, device and time details before you share a photo. The work happens on your device. <a href="https://www.pdfplatform.app/en/tools/remove-photo-metadata">Open the tool</a></p>
+<h2>Stop it at the source</h2>
+<p>You can turn off location tagging in your phone's camera settings; the menu name and place vary by phone model. On an iPhone you can also switch location off for a single share from the «Options» section of the share sheet.</p>
+<blockquote><p>Removing the data cleans only the copy you send. The original stays on your phone with its details, which can still help when searching or organising albums.</p></blockquote>
+<h2>Just looking at a photo's details</h2>
+<p>If you only want to see the details without removing anything, the location and camera info viewer lists them and lets you download a report. You can also use it to check a photo someone sent you, though the information is not always there.</p>]]></content:encoded>
+      <category>Privacy</category>
+      <category>EXIF</category>
+      <category>Photos</category>
+      <enclosure url="https://www.pdfplatform.app/en/covers/remove-location-from-a-photo-exif.png" type="image/png" length="107266" />
+      <media:content url="https://www.pdfplatform.app/en/covers/remove-location-from-a-photo-exif.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/en/covers/square/remove-location-from-a-photo-exif.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/en/covers/tall/remove-location-from-a-photo-exif.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/en/covers/remove-location-from-a-photo-exif.png" />
+    </item>
+    <item>
+      <title>Enlarging a Small Photo: What It Can and Cannot Do</title>
+      <link>https://www.pdfplatform.app/en/blog/enlarge-a-small-photo-without-expecting-miracles</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/enlarge-a-small-photo-without-expecting-miracles</guid>
+      <pubDate>Sun, 06 Dec 2026 16:08:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/kucuk-fotografi-buyutme-bulanik-olmasin" />
+      <description><![CDATA[Why does a photo go soft when you enlarge it, and when does enlarging actually help? A straight answer without miracle claims.]]></description>
+      <content:encoded><![CDATA[<p>You have a small photo but need a bigger one, for a form, a presentation or a print. When you enlarge it, it usually goes soft. Knowing why tells you what to expect.</p>
+<h2>Why enlarged photos turn soft</h2>
+<p>A photo is stored as pixels. Making it twice as large means the computer has to guess and insert pixels that were never there. Guessed pixels are not real detail; you end up with a larger picture at the same level of detail. That is why no ordinary enlarger can sharpen a small photo.</p>
+<h2>When enlarging is useful</h2>
+<ul><li>When a form only asks for a minimum pixel size and fine detail does not matter.</li><li>To show a small logo or icon somewhat larger on screen.</li><li>To keep edges crisp instead of smearing them: filters such as Lanczos hold edges sharper than a browser's default scaling.</li></ul>
+<h2>Step by step</h2>
+<ol><li><strong>Add the photo</strong> — Drop the picture you want to enlarge into the tool.</li><li><strong>Pick the factor</strong> — 2×, 3× or 4×. No edge may exceed 12,000 pixels.</li><li><strong>Click Enlarge</strong> — The result downloads at the new size; your original file is not changed.</li></ol>
+<p><strong>Enlarge Image</strong> — Enlarge a small photo 2, 3 or 4 times with edges kept sharp. It is not AI and does not add missing detail. The work happens on your device. <a href="https://www.pdfplatform.app/en/tools/enlarge-image">Open the tool</a></p>
+<h2>Better options first</h2>
+<ul><li>Find the original. A copy that came through a messaging app has been shrunk; the real photo on the phone, or in the sender's hands, is much larger.</li><li>If you can, shoot or download it again; a bigger version may exist.</li><li>For printing, first check with the «Will It Print Sharp?» tool what size the photo can acceptably reach.</li><li>Plan for the size you need: if it is for a form, read the required dimensions first.</li></ul>
+<blockquote><p>Enlarge as the last step. Finish cropping, rotating and other edits first and enlarge at the end; working on an already enlarged image lowers quality further.</p></blockquote>]]></content:encoded>
+      <category>Photos</category>
+      <category>Enlarging</category>
+      <category>Resolution</category>
+      <enclosure url="https://www.pdfplatform.app/en/covers/enlarge-a-small-photo-without-expecting-miracles.png" type="image/png" length="66048" />
+      <media:content url="https://www.pdfplatform.app/en/covers/enlarge-a-small-photo-without-expecting-miracles.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/en/covers/square/enlarge-a-small-photo-without-expecting-miracles.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/en/covers/tall/enlarge-a-small-photo-without-expecting-miracles.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/en/covers/enlarge-a-small-photo-without-expecting-miracles.png" />
+    </item>
+    <item>
+      <title>Photo Resolution for Printing: What 300 DPI Means</title>
+      <link>https://www.pdfplatform.app/en/blog/photo-resolution-and-dpi-for-printing</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/photo-resolution-and-dpi-for-printing</guid>
+      <pubDate>Sun, 06 Dec 2026 15:17:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/baski-icin-fotograf-cozunurlugu-dpi" />
+      <description><![CDATA[Everybody hears «it must be 300 DPI», yet few know what it means. Changing DPI does not sharpen a photo; the number of pixels is what counts.]]></description>
+      <content:encoded><![CDATA[<p>You are about to send a photo to a print shop and they say it needs to be 300 DPI. It looks like there should be a button for that, but the real question is elsewhere: does the photo contain enough pixels? This guide explains how the two relate and what to check before printing.</p>
+<h2>DPI and pixels in plain words</h2>
+<p>A pixel is one dot of the picture. DPI is a label saying how many of those dots should be squeezed into each inch of paper. Raising a photo's DPI from 72 to 300 does not change its pixel count; it only says «print this picture at this size». Quality does not improve. What gives a sharp print is having enough pixels in the first place.</p>
+<h2>How many pixels per print size</h2>
+<p>At 300 DPI the approximate numbers are:</p>
+<ul><li>10×15 cm: about 1181×1772 pixels.</li><li>13×18 cm: about 1535×2126 pixels.</li><li>A4 (21×29.7 cm): about 2480×3508 pixels.</li></ul>
+<p>For example, a 4000×3000 pixel phone photo is enough for roughly a 34×25 cm print at 300 DPI. So most modern phone photos easily cover A4. Trouble usually comes from shrunken copies received through messaging apps and small pictures saved from websites.</p>
+<h2>Sharp, good, fair: a rough guide</h2>
+<ul><li>300 DPI and above: considered very sharp.</li><li>200 DPI: good.</li><li>150 DPI: fair; looks slightly soft when viewed up close.</li><li>Lower: will look soft. For big posters viewed from afar, lower values can be fine.</li></ul>
+<h2>Check before you print</h2>
+<ol><li><strong>Add the photo</strong> — Drop the file you want to print into the «Will It Print Sharp?» tool.</li><li><strong>Read the table</strong> — It shows whether the photo prints sharp, good, fair or soft from 10×15 up to 30×40, along with its pixel size, DPI and colour mode.</li><li><strong>Download the report if you like</strong> — Save it as a text file to give to the print shop or keep for yourself.</li></ol>
+<p><strong>Will It Print Sharp?</strong> — See at which sizes a photo will print sharp, based on its pixel count, before you print. The check runs on your device. <a href="https://www.pdfplatform.app/en/tools/print-quality-check">Open the tool</a></p>
+<h2>RGB or CMYK?</h2>
+<p>Screens work in RGB while print ink works in CMYK. In a CMYK file, colours can look different on screen and in many programs; the tool warns you in that case. Ask your print shop which colour mode they want.</p>
+<blockquote><p>If there are not enough pixels, enlarging the photo artificially does not add detail. Find the original large file when you can; use the real photo on your phone instead of a copy that came through a messaging app.</p></blockquote>]]></content:encoded>
+      <category>Printing</category>
+      <category>DPI</category>
+      <category>Photos</category>
+      <enclosure url="https://www.pdfplatform.app/en/covers/photo-resolution-and-dpi-for-printing.png" type="image/png" length="41697" />
+      <media:content url="https://www.pdfplatform.app/en/covers/photo-resolution-and-dpi-for-printing.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/en/covers/square/photo-resolution-and-dpi-for-printing.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/en/covers/tall/photo-resolution-and-dpi-for-printing.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/en/covers/photo-resolution-and-dpi-for-printing.png" />
+    </item>
+    <item>
+      <title>Can&apos;t Open a HEIC File? How to Convert It to JPG</title>
+      <link>https://www.pdfplatform.app/en/blog/how-to-open-heic-files-and-convert-to-jpg</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/how-to-open-heic-files-and-convert-to-jpg</guid>
+      <pubDate>Sun, 06 Dec 2026 13:12:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/heic-dosyasi-nasil-acilir-jpg-yapma" />
+      <description><![CDATA[The photo you moved from your iPhone will not open, or a form refuses the .heic file. Here is why it happens and the quickest ways around it.]]></description>
+      <content:encoded><![CDATA[<p>You moved a photo from your iPhone to a computer and it will not open, or an upload page says the file type is not supported. Check the ending of the file name: it is most likely .heic. This is not a fault; it is simply what iPhones save by default. Below is why, and three short fixes.</p>
+<h2>What HEIC is and why phones use it</h2>
+<p>Apple made HEIC the default photo type starting with iOS 11. At the same quality it gives smaller files than JPG, so the phone's storage lasts longer. The catch is that not every program or upload form recognises it. Windows may need an extra component to open it, and many forms accept only JPG or PNG.</p>
+<h2>Fix 1: Convert to JPG in the browser</h2>
+<ol><li><strong>Add the file</strong> — Drop the HEIC photo into the tool. You can add several photos together.</li><li><strong>Leave JPG selected</strong> — JPG is already chosen in the «What do you want to convert to?» menu.</li><li><strong>Click Convert</strong> — The photo downloads as JPG. With several files, everything arrives in a single ZIP.</li></ol>
+<p><strong>Change Image Format</strong> — Opens the HEIC file in your browser and saves it as JPG; the photo never leaves your device. <a href="https://www.pdfplatform.app/en/tools/convert-image">Open the tool</a></p>
+<h2>Fix 2: Make the iPhone save JPG from now on</h2>
+<p>To have new photos saved as JPG, open Settings &gt; Camera &gt; Formats on the iPhone and choose «Most Compatible». «High Efficiency» means HEIC. Menu wording can differ slightly between iOS versions. The setting does not change photos you already have; it only affects new ones.</p>
+<h2>Fix 3: While copying to a computer</h2>
+<p>Depending on how you transfer, the phone may convert the photo to a compatible type on its own, or it may hand over the file as it is. If you still see .heic on the computer, converting with the tool above is the shortest path.</p>
+<h2>Things to check after converting</h2>
+<ul><li>Add all photos at once instead of converting one by one.</li><li>The file name stays the same and only the ending changes; open the JPGs before you delete the original HEIC files.</li><li>If a JPG is larger than a form allows, you may need to shrink it separately.</li><li>Accepted types and size limits vary by organisation, so follow the rule shown on your own screen.</li></ul>
+<blockquote><p>If you do not want to share where a photo was taken, check it with the location and camera info viewer before sending; if it holds a location, clean it with the location and camera info remover.</p></blockquote>]]></content:encoded>
+      <category>HEIC</category>
+      <category>iPhone</category>
+      <category>Photos</category>
+      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-open-heic-files-and-convert-to-jpg.png" type="image/png" length="102477" />
+      <media:content url="https://www.pdfplatform.app/en/covers/how-to-open-heic-files-and-convert-to-jpg.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/en/covers/square/how-to-open-heic-files-and-convert-to-jpg.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/en/covers/tall/how-to-open-heic-files-and-convert-to-jpg.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/en/covers/how-to-open-heic-files-and-convert-to-jpg.png" />
+    </item>
+    <item>
+      <title>How to Extract Text from an Image (OCR) and Copy It</title>
+      <link>https://www.pdfplatform.app/en/blog/extract-text-from-an-image-ocr</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/extract-text-from-an-image-ocr</guid>
+      <pubDate>Sun, 06 Dec 2026 12:49:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir" />
+      <description><![CDATA[You do not have to retype text from a screenshot. Here is how to read it out of the picture, and why the result is sometimes wrong.]]></description>
+      <content:encoded><![CDATA[<p>Maybe there is a paragraph in a screenshot you want to copy, or you photographed a document and now need the words in a Word file. Instead of typing it all again, OCR (optical character recognition) reads the letters from the picture and gives you text. This guide shows what to watch for to get a clean result.</p>
+<h2>What OCR can and cannot do</h2>
+<p>OCR recognises the letters in a picture and turns them into text. It works very well on sharp, flat, reasonably large printed text. Blurry, tilted, shadowed or tiny text raises the error rate. Handwriting is not read reliably, and this tool is not built for it.</p>
+<h2>Step by step</h2>
+<ol><li><strong>Add the picture</strong> — Drop a photo, screenshot or document picture into the tool.</li><li><strong>Click «Read the text»</strong> — Turkish and English are read. The first use can take a few seconds because the language file is downloaded.</li><li><strong>Take the text</strong> — Use «Copy text» to put it on the clipboard, or download it as a TXT file.</li></ol>
+<p><strong>Image to Text</strong> — Reads the text inside a picture and turns it into text you can copy. Reading happens on your device and the image is not sent to a server. <a href="https://www.pdfplatform.app/en/tools/image-to-text">Open the tool</a></p>
+<h2>Five tips for better accuracy</h2>
+<ul><li>Prefer a screenshot when you can; on-screen text reads far cleaner than paper photographed with a camera.</li><li>When photographing paper, hold it flat, avoid casting a shadow and let the text fill the frame.</li><li>Shoot straight on; sideways or tilted text increases mistakes.</li><li>Keep only what you need. If a paragraph is tiny inside a full page, crop to it first.</li><li>Always proofread: o and ö, ı and i, 0 and O, 1 and l can get mixed up.</li></ul>
+<blockquote><p>After reading IBANs, phone numbers, ID numbers or amounts, compare them with the original picture. A single wrong digit can break a transaction.</p></blockquote>
+<h2>Privacy</h2>
+<p>The Image to Text tool reads inside your browser; your image is not sent over the internet. Only the language file is downloaded the first time you use it.</p>
+<h2>What if it is a PDF, not a picture?</h2>
+<p>If you want a whole scanned PDF to become searchable and selectable, the PDF OCR tool suits better than the picture tool, because it handles every page in one go.</p>]]></content:encoded>
+      <category>OCR</category>
+      <category>Photos</category>
+      <category>Text</category>
+      <enclosure url="https://www.pdfplatform.app/en/covers/extract-text-from-an-image-ocr.png" type="image/png" length="41713" />
+      <media:content url="https://www.pdfplatform.app/en/covers/extract-text-from-an-image-ocr.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/en/covers/square/extract-text-from-an-image-ocr.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/en/covers/tall/extract-text-from-an-image-ocr.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/en/covers/extract-text-from-an-image-ocr.png" />
+    </item>
+    <item>
+      <title>Combine Photos Side by Side or Stacked into One Image</title>
+      <link>https://www.pdfplatform.app/en/blog/combine-photos-side-by-side-or-stacked</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/combine-photos-side-by-side-or-stacked</guid>
+      <pubDate>Sun, 06 Dec 2026 12:39:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/fotograflari-birlestirme-yan-yana-alt-alta" />
+      <description><![CDATA[Sending three screenshots as one image or placing two photos next to each other does not need an app. Here is the method and how it differs from a collage.]]></description>
+      <content:encoded><![CDATA[<p>Showing three screenshots at once, putting two photos side by side as a «before and after», or gathering the pieces of a chat into one tall picture: these are everyday jobs, and none of them needs a separate app.</p>
+<h2>Which direction for what</h2>
+<ul><li>Top to bottom: turns several screenshots into one long picture. Good for showing a chat, an article or the steps of a form.</li><li>Side by side: good for before-and-after comparisons and for showing two products in one frame.</li></ul>
+<h2>Step by step</h2>
+<ol><li><strong>Add the photos</strong> — At least two pictures are needed. You can drop them all in at once.</li><li><strong>Set the order</strong> — Use the arrows next to each picture to move it up or down. The merged image follows that order.</li><li><strong>Choose the direction</strong> — «Top to bottom» or «Side by side». Sizes are matched automatically.</li><li><strong>Click Merge</strong> — The result downloads as JPG. For screenshots with text, open «Spacing and file type» and pick PNG to keep the letters crisp.</li></ol>
+<p><strong>Merge Photos</strong> — Join several photos side by side or top to bottom into one image. You choose the order, and it runs on your device. <a href="https://www.pdfplatform.app/en/tools/merge-images">Open the tool</a></p>
+<h2>Spacing and file type</h2>
+<p>By default the pictures join edge to edge. If you like, add a small or medium gap and choose its colour. JPG keeps photo files small; for screenshots with text, PNG is lossless and the letters stay sharper.</p>
+<h2>Pictures of different sizes</h2>
+<p>When the pictures are not the same size, the tool brings them to a common measurement. With similar sizes quality does not drop. With very different sizes it uses the median size, so very large pictures shrink and very small ones grow. For the best result start with pictures of similar size.</p>
+<h2>Merge, collage or PDF: which one?</h2>
+<ul><li>A plain single picture from a few photos: Merge Photos.</li><li>A collage with ready layouts, rounded corners or a background colour: the collage maker.</li><li>If the result should be a PDF: the image-to-PDF tool turns photos into one PDF, page by page.</li></ul>
+<blockquote><p>If screenshots contain personal details (names, numbers, accounts), blur them before merging. Once combined and shared, everything is visible together.</p></blockquote>]]></content:encoded>
+      <category>Photos</category>
+      <category>Merging</category>
+      <category>Screenshots</category>
+      <enclosure url="https://www.pdfplatform.app/en/covers/combine-photos-side-by-side-or-stacked.png" type="image/png" length="60295" />
+      <media:content url="https://www.pdfplatform.app/en/covers/combine-photos-side-by-side-or-stacked.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/en/covers/square/combine-photos-side-by-side-or-stacked.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/en/covers/tall/combine-photos-side-by-side-or-stacked.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/en/covers/combine-photos-side-by-side-or-stacked.png" />
+    </item>
+    <item>
+      <title>Which Image Format to Use: JPG, PNG, WebP, AVIF or HEIC</title>
+      <link>https://www.pdfplatform.app/en/blog/jpg-png-webp-avif-heic-which-to-choose</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/jpg-png-webp-avif-heic-which-to-choose</guid>
+      <pubDate>Sun, 06 Dec 2026 11:56:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/jpg-png-webp-avif-heic-farki-hangisi-secilmeli" />
+      <description><![CDATA[The same picture can be saved in many file types and still look identical, yet the size and where it opens differ a lot. Here is how to choose without any technical background.]]></description>
+      <content:encoded><![CDATA[<p>Look at a photo's ending: .jpg, .png, .webp, .avif or .heic. They can all show the same picture, but one fits in an email and another does not, one opens on every phone and another is refused by an application form. This guide explains what each type is for and gives you a short way to choose.</p>
+<h2>The one difference that matters: lossy or lossless</h2>
+<p>JPG, WebP, AVIF and HEIC make a photo smaller by throwing away a little detail (lossy compression). Normally you cannot see it, but every re-save loses a bit more. PNG, TIFF and BMP keep every detail exactly; the price is a big file.</p>
+<h2>What each type is good for</h2>
+<ul><li>JPG: the everyday choice for photos. Phones, computers, email and almost every form understand it. No transparency. When in doubt, choose JPG.</li><li>PNG: best for screenshots, logos, images with text and transparent backgrounds. It never blurs detail, but photos saved as PNG are much larger than JPG.</li><li>WebP: made for websites and usually smaller than JPG; it can also keep transparency. Most current browsers open it, while some older programs and forms do not.</li><li>AVIF: a newer type that often gives the smallest file. Interesting for speeding up a website; older software may not open it.</li><li>HEIC: the default photo type on iPhones. The files are small, but Windows and many forms can struggle with them, so converting to JPG before sharing is the safe move.</li><li>GIF: at most 256 colours. Fine for simple animations and very plain graphics.</li><li>TIFF and BMP: large files. TIFF shows up in printing and archives, BMP in very old programs.</li><li>ICO: the format for Windows and website icons.</li></ul>
+<h2>Three questions that settle it</h2>
+<ol><li><strong>Where is the file going?</strong> — To an organisation's form, an email or another person? Pick JPG or PNG; they are accepted most widely. For your own website, WebP or AVIF are worth considering.</li><li><strong>Do you need a transparent background?</strong> — If yes, PNG, WebP, AVIF or GIF. JPG cannot store transparency, so transparent areas become white.</li><li><strong>Does the file need to be small?</strong> — For photos use JPG, WebP or AVIF. For screenshots and logos PNG usually stays small enough and keeps text crisp.</li></ol>
+<p><strong>Change Image Format</strong> — Save a photo as JPG, PNG, WebP, AVIF, GIF, BMP, TIFF or ICO. Several files download as one ZIP, and the work happens on your device. <a href="https://www.pdfplatform.app/en/tools/convert-image">Open the tool</a></p>
+<h2>Renaming the file does not convert it</h2>
+<p>A common mistake is renaming photo.png to photo.jpg. The inside is still PNG. Some programs cope, others and many upload forms fail. A real conversion re-saves the picture in the new type.</p>
+<blockquote><p>Avoid converting back and forth between lossy types, for example JPG to WebP and back to JPG. Quality slips a little each time. Convert once, from the best source you have, ideally the original.</p></blockquote>
+<h2>What happens to transparency in JPG</h2>
+<p>JPG cannot store transparency, so transparent areas turn white. If your logo must sit on a coloured background, keep it as PNG.</p>]]></content:encoded>
+      <category>Photos</category>
+      <category>File Types</category>
+      <category>JPG</category>
+      <enclosure url="https://www.pdfplatform.app/en/covers/jpg-png-webp-avif-heic-which-to-choose.png" type="image/png" length="41032" />
+      <media:content url="https://www.pdfplatform.app/en/covers/jpg-png-webp-avif-heic-which-to-choose.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/en/covers/square/jpg-png-webp-avif-heic-which-to-choose.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/en/covers/tall/jpg-png-webp-avif-heic-which-to-choose.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/en/covers/jpg-png-webp-avif-heic-which-to-choose.png" />
+    </item>
+    <item>
+      <title>Shrink a Photo&apos;s File Size for Email, WhatsApp, Forms</title>
+      <link>https://www.pdfplatform.app/en/blog/reduce-photo-file-size-for-email-and-forms</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/reduce-photo-file-size-for-email-and-forms</guid>
+      <pubDate>Sun, 06 Dec 2026 09:39:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru" />
+      <description><![CDATA[The form says the file is too big. The answer is not cropping; it is balancing quality and pixel size. We also explain the difference between KB and pixels.]]></description>
+      <content:encoded><![CDATA[<p>The upload page says the file must be at most 100 KB, and your phone photo is a few MB. Most people crop the picture first. That barely reduces the size and permanently throws part of the picture away. Here is what works instead.</p>
+<h2>KB and pixels are two different things</h2>
+<p>File size (KB, MB) is the space the file takes on a disk. Pixel size is the picture's width and height, for instance 4000×3000. They are related but not the same. If a form asks for 300×400 pixels it means the dimensions; if it asks for at most 100 KB it means the file size. Some forms ask for both. Reading which one is needed is half the job.</p>
+<h2>Two levers that shrink a file</h2>
+<ul><li>Quality: the picture gets smaller by discarding a little more detail. The tool shows the quality it used as a percentage on the result screen; above 80% the loss is hard to see, below 45% text and fine detail start to break up.</li><li>Pixel size: saving the photo with fewer pixels shrinks the file far more. A phone photo does not need to be that large for a screen or an upload form.</li></ul>
+<h2>Step by step: reach a target size</h2>
+<ol><li><strong>Add the photo</strong> — Drop the picture you want to shrink into the tool.</li><li><strong>Choose «By target size»</strong> — You do not have to play with quality percentages; you just type the limit.</li><li><strong>Pick the target</strong> — There are ready buttons for 20 KB, 50 KB, 100 KB, 200 KB, 500 KB and 1 MB. For another number, type it in KB.</li><li><strong>Check the result</strong> — The tool finds the highest quality that stays under the limit and tells you which one it used. If the target cannot be reached, it says so plainly and gives you the smallest result it managed.</li></ol>
+<p><strong>Compress Image</strong> — Type the target size and the tool finds the best quality under it. The photo stays on your device. <a href="https://www.pdfplatform.app/en/tools/compress-image">Open the tool</a></p>
+<h2>When the target is out of reach</h2>
+<p>Pushing a very large photo down to something like 20 KB may not be possible with quality alone. First reduce the pixel size with the resize tool (for example, the long side to 1000 pixels), then set the target size. A readable result always matters more than the number.</p>
+<h2>Email and WhatsApp</h2>
+<ul><li>Email: attachment limits depend on the provider. If you are sending several photos together, bringing each to roughly 500 KB to 1 MB makes it easier.</li><li>WhatsApp: the app already shrinks pictures sent as photos. If you want to send the file untouched, you can send it as a document, so the recipient gets the full-size file.</li><li>Application forms: they may limit both pixels and KB. Read both rules from the description on your own screen.</li></ul>
+<blockquote><p>Use cropping only to show the part of the picture you want, not to cut file size. Quality and pixel size are what solve a size problem.</p></blockquote>]]></content:encoded>
+      <category>Photos</category>
+      <category>Reduce Size</category>
+      <category>Applications</category>
+      <enclosure url="https://www.pdfplatform.app/en/covers/reduce-photo-file-size-for-email-and-forms.png" type="image/png" length="63203" />
+      <media:content url="https://www.pdfplatform.app/en/covers/reduce-photo-file-size-for-email-and-forms.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/en/covers/square/reduce-photo-file-size-for-email-and-forms.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/en/covers/tall/reduce-photo-file-size-for-email-and-forms.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/en/covers/reduce-photo-file-size-for-email-and-forms.png" />
+    </item>
     <item>
       <title>Wide Table Tiny on a Portrait PDF Page? Make It Readable</title>
       <link>https://www.pdfplatform.app/en/blog/wide-table-tiny-in-portrait-pdf</link>
@@ -940,14 +1181,14 @@
       <media:thumbnail url="https://www.pdfplatform.app/en/covers/ats-friendly-cv.png" />
     </item>
     <item>
-      <title>Biometric Photo Sizes and Rules by Country (2026)</title>
+      <title>Biometric Photo Sizes in mm: 50×60, 35×45, 2×2 in (2026)</title>
       <link>https://www.pdfplatform.app/en/blog/biometric-photo-sizes-and-rules</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/biometric-photo-sizes-and-rules</guid>
       <pubDate>Wed, 07 Oct 2026 09:26:00 GMT</pubDate>
       <dc:creator>PDF Platform</dc:creator>
       <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/biyometrik-fotograf-olculeri-ve-kurallari" />
       <description><![CDATA[Don't get your ID, passport or visa photo rejected: sizes, head proportions, backgrounds and the usual mistakes by country in one post.]]></description>
-      <content:encoded><![CDATA[<p>A biometric photo is an official document photo taken to specific size and rules so that face-recognition systems can use it too. A small deviation in size, background or head proportion can get an application rejected. The list below summarises common sizes.</p>
+      <content:encoded><![CDATA[<p>A biometric photo is an official document photo taken to specific size and rules so that face-recognition systems can use it too. A small deviation in size, background or head proportion can get an application rejected. The list below gives common sizes in millimetres (mm).</p>
 <h2>Common sizes</h2>
 <ul><li>Turkey (ID card, passport, driving licence): 50×60 mm, plain white background; the face covers roughly 70–80% of the photo.</li><li>Schengen and EU countries: 35×45 mm; head height about 32–36 mm; light, plain background.</li><li>United Kingdom: 35×45 mm; head height about 29–34 mm.</li><li>United States: 2×2 in (51×51 mm); head height about 25–35 mm; white background.</li><li>Canada: 50×70 mm; head height about 31–36 mm.</li><li>China (visa): 33×48 mm; white background.</li></ul>
 <blockquote><p>Rules differ by country and change over time. The above is general information; always check the current requirements of the authority or consulate you apply to.</p></blockquote>
@@ -955,12 +1196,13 @@
 <ul><li>Facing the camera straight on; head not tilted or turned.</li><li>Neutral expression, mouth closed, eyes open.</li><li>Shadow-free, plain, light background; no glare on face or eyes.</li><li>No hat, hair or accessories covering the face; the glasses rule varies by country and most applications want none.</li><li>No digital filters or retouching that alters facial features.</li><li>Recent photo (usually within the last 6 months).</li></ul>
 <h2>How to prepare the photo</h2>
 <ol><li><strong>Shoot in front of a plain wall</strong> — In window light, facing the camera at eye level, with the phone fixed in place.</li><li><strong>Choose the size</strong> — In AI Photo Studio pick a preset such as “Turkey biometric (50×60)”, “Schengen” or “US”; the head proportion is set automatically.</li><li><strong>Make the background white</strong> — AI separates the background down to strands of hair; apply white or light grey.</li><li><strong>Read the suitability list</strong> — Warnings for head size, expression and light are shown; retake if needed.</li><li><strong>Set a size limit if required</strong> — Portals may cap file size in KB; enter the maximum and the tool fits the file.</li></ol>
+<p>If you also want to take the photo at home, use it on a CV or prepare it for LinkedIn, see the related guides below: how to take an ID photo at home, what a CV photo should look like and LinkedIn profile photo tips.</p>
 <p><strong>AI Photo Studio</strong> — Crops to biometric sizes, swaps the background and prepares a print sheet. The photo never leaves your device. <a href="https://www.pdfplatform.app/en/tools/ai-photo-studio">Prepare the photo</a></p>
 <p>For printing, you can lay out many copies on 10×15 cm photo paper; choose “100% / actual size” when printing so the sheet isn't scaled down.</p>]]></content:encoded>
       <category>Biometric Photo</category>
       <category>Passport</category>
       <category>Visa</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/biometric-photo-sizes-and-rules.png" type="image/png" length="58824" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/biometric-photo-sizes-and-rules.png" type="image/png" length="65180" />
       <media:content url="https://www.pdfplatform.app/en/covers/biometric-photo-sizes-and-rules.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/biometric-photo-sizes-and-rules.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/biometric-photo-sizes-and-rules.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1393,7 +1635,7 @@
       <media:thumbnail url="https://www.pdfplatform.app/en/covers/prepare-university-enrolment-documents.png" />
     </item>
     <item>
-      <title>What Is a .udf File? Read UYAP Documents as PDF</title>
+      <title>How to Open a .udf File (UYAP) and Convert It to PDF</title>
       <link>https://www.pdfplatform.app/en/blog/how-to-open-udf-files</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/how-to-open-udf-files</guid>
       <pubDate>Tue, 22 Sep 2026 11:35:00 GMT</pubDate>
@@ -1421,7 +1663,7 @@
       <category>UYAP</category>
       <category>UDF</category>
       <category>Official Documents</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-open-udf-files.png" type="image/png" length="38899" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-open-udf-files.png" type="image/png" length="48113" />
       <media:content url="https://www.pdfplatform.app/en/covers/how-to-open-udf-files.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/how-to-open-udf-files.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/how-to-open-udf-files.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2543,7 +2785,7 @@
       <media:thumbnail url="https://www.pdfplatform.app/en/covers/add-page-numbers-to-pdf.png" />
     </item>
     <item>
-      <title>CamScanner Alternative: Free, Watermark-Free, Private</title>
+      <title>CamScanner Free? A Free, Watermark-Free, Private Alternative</title>
       <link>https://www.pdfplatform.app/en/blog/camscanner-alternative</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/camscanner-alternative</guid>
       <pubDate>Mon, 13 Jul 2026 20:08:00 GMT</pubDate>
@@ -2551,6 +2793,8 @@
       <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/camscanner-ucretsiz-gizli-alternatif" />
       <description><![CDATA[Scanner apps are handy, but many show ads, stamp the output or send your pages to their cloud. Here is an honest look at the alternative and its limits.]]></description>
       <content:encoded><![CDATA[<p>Apps such as CamScanner get the job done, but many ask for an account, watermark the free output, show ads and upload your documents to their own cloud for processing. When the pages are sensitive, that last point alone is unsettling.</p>
+<h2>CamScanner free: what people usually want to know</h2>
+<p>People searching for «CamScanner free» usually want three answers: what the free version limits, whether the output carries a watermark, and where the documents go. Free tiers of scanning apps commonly come with limits or a mark on the output, and terms change, so read the app's current conditions. The browser scanner below keeps basic scanning free, adds no forced watermark and processes everything on your device.</p>
 <h2>What browser plus on-device changes</h2>
 <p>The PDF Platform scanner opens in your phone's browser, so there is nothing to install. More importantly, everything runs on your device: the camera image, automatic edge detection, perspective correction and PDF creation. Your document is never uploaded to a server, and no forced watermark is added to the output.</p>
 <h2>A plain comparison</h2>
@@ -2565,7 +2809,7 @@
       <category>Scanning</category>
       <category>Alternative</category>
       <category>Privacy</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/camscanner-alternative.png" type="image/png" length="35949" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/camscanner-alternative.png" type="image/png" length="38133" />
       <media:content url="https://www.pdfplatform.app/en/covers/camscanner-alternative.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/camscanner-alternative.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/camscanner-alternative.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3115,278 +3359,6 @@
       <media:content url="https://www.pdfplatform.app/en/covers/square/translate-pdf-online.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/translate-pdf-online.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/en/covers/translate-pdf-online.png" />
-    </item>
-    <item>
-      <title>Screening Research Papers Faster for Literature Reviews</title>
-      <link>https://www.pdfplatform.app/en/blog/summarize-academic-papers</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/summarize-academic-papers</guid>
-      <pubDate>Fri, 03 Jul 2026 14:28:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/akademik-makale-ozetleme-literatur" />
-      <description><![CDATA[The skill in a literature review is not reading everything. It is deciding quickly what deserves a full read. A staged method plus structured summaries gets you there.]]></description>
-      <content:encoded><![CDATA[<p>For a thesis, assignment or research project, reading dozens of papers in full is nearly impossible. The real skill is screening quickly for the papers that will actually enter your review.</p>
-<h2>Four things to find fast</h2>
-<ul><li>Research question or hypothesis: what does it ask?</li><li>Method: what kind of study is it, such as an experiment, survey or meta-analysis?</li><li>Findings: what did it find?</li><li>Conclusion and contribution: what does it add, and what are its limits?</li></ul>
-<h2>Screening in three stages</h2>
-<p>Experienced researchers do not begin by reading a paper end to end. They screen in stages, spending more time on fewer papers each time.</p>
-<ol><li>Title and abstract. Papers unrelated to your question drop out here, usually about half of a hundred.</li><li>Structured summary. Look at research question, method and findings. Most of the remainder drops out here.</li><li>Full read. Read end to end and take notes only on papers that will genuinely enter your review.</li></ol>
-<h2>Let AI do the middle stage</h2>
-<p>The AI Summarize tool recognizes academic text and gives a structured summary around research question, method, findings and conclusion. You can see whether a paper fits your review without reading it.</p>
-<p><strong>AI Summarize</strong> — See in seconds whether a paper is useful to you. <a href="https://www.pdfplatform.app/en/tools/summarize-pdf">Open the tool</a></p>
-<blockquote><p>With many papers, use AI Batch to summarize them all and gather the results in one document. Mind plagiarism and citation rules: a summary is not a substitute for reading the source and citing it correctly.</p></blockquote>
-<h2>Do not skip the method section</h2>
-<p>However striking a finding looks, the method determines how strong it is. Treating a survey of fifty people and a longitudinal study of thousands as equally weighty is among the most criticized flaws in literature reviews. Check sample size, study design and data collection while reading the summary, and you avoid a hard defence later.</p>
-<h2>Limitations and conflicting findings</h2>
-<p>A good review does not just line up studies that agree. It also shows conflicting findings. A paper's own limitations section is the most valuable part for this, because it states the boundary the authors set around their work. Note it separately while summarizing and your discussion section becomes much easier to write.</p>
-<h2>Tie every note to its source</h2>
-<p>If you do not record which paper a sentence came from, you will hunt for the source again while writing. A practical layout is a one-line citation per paper, three or four summary bullets, and direct quotes with page numbers. Gathering batch output into one document makes this easy to maintain.</p>
-<h2>What a summary cannot do</h2>
-<p>A summary conveys what the paper claims, not whether the claim holds. Catching a statistical error, an unsuitable control group or an overreaching generalization is still the reader's job. Use summaries to speed up screening, but citing a paper you have not read is not academically defensible.</p>]]></content:encoded>
-      <category>Academic</category>
-      <category>Summarize</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/summarize-academic-papers.png" type="image/png" length="68042" />
-      <media:content url="https://www.pdfplatform.app/en/covers/summarize-academic-papers.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/en/covers/square/summarize-academic-papers.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/en/covers/tall/summarize-academic-papers.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/en/covers/summarize-academic-papers.png" />
-    </item>
-    <item>
-      <title>Turn Photos and Scans Into One PDF, Free in Your Browser</title>
-      <link>https://www.pdfplatform.app/en/blog/images-to-pdf</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/images-to-pdf</guid>
-      <pubDate>Fri, 03 Jul 2026 13:08:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/resimleri-pdf-yapma" />
-      <description><![CDATA[Ten loose photos are awkward to send. One ordered PDF is not. Here is how to build it, and how to avoid the problems that make people send it twice.]]></description>
-      <content:encoded><![CDATA[<p>Whether it is photographed paperwork for an application, scanned receipts for expenses or pages for your archive, a single PDF is easier to send, print and keep than a pile of images.</p>
-<h2>Why a PDF beats separate images</h2>
-<p>One file with ordered pages looks more professional than several JPG or PNG attachments, prints more easily, and the recipient opens everything with one click.</p>
-<h2>Three steps</h2>
-<ol><li><strong>Add images</strong> — Drag JPG or PNG files into the Image to PDF tool, up to 80 MB.</li><li><strong>Set the order</strong> — Arrange the images; each becomes a page.</li><li><strong>Download</strong> — Click Convert to PDF and the file is ready immediately.</li></ol>
-<p><strong>Image to PDF</strong> — Combine photos and scans into one PDF for free. <a href="https://www.pdfplatform.app/en/tools/image-to-pdf">Open the tool</a></p>
-<blockquote><p>The tool runs entirely in your browser. Your images stay on your device and are never uploaded.</p></blockquote>
-<h2>Check the photos first</h2>
-<p>Images go into the PDF exactly as they are, because the tool does not repair the photo. Quality is decided when you take the shot, and a quick check is faster than sending the file twice.</p>
-<ul><li>Keep all four edges of the document in frame; a cut-off edge gets files rejected.</li><li>Avoid shadows and glare, and light the page from the front rather than the side.</li><li>Shoot straight on, because a skewed photo stays skewed in the PDF.</li><li>Make sure the text is legible; if you struggle on screen, so will the recipient.</li></ul>
-<p>If your photos are skewed or shadowed, the Document Scanner gives a better result than converting directly. It detects the edges and corrects perspective, so the output looks like it came from a scanner.</p>
-<h2>Mind the page order</h2>
-<p>Your gallery sorts by capture time, which often differs from the document's logical order, and fronts and backs of double-sided paperwork get mixed up most. Review the order once from start to finish before converting.</p>
-<h2>When the file is too large</h2>
-<p>One photo from a recent phone can be 3 to 5 MB, so ten pages reach 30 to 50 MB and exceed the 20 to 25 MB attachment limit of most email services. Do not degrade the shots; run the finished PDF through the compress tool instead, where gains on scanned material are usually substantial.</p>
-<h2>Making the text searchable</h2>
-<p>In a PDF built from images the text is a picture, so you cannot search or copy it. Run the PDF through OCR to add an invisible text layer. Ctrl+F then works and the appearance stays the same.</p>
-<h2>JPG or PNG?</h2>
-<p>JPG suits photographed paperwork and keeps files small. For screenshots, charts and sharp lines, PNG looks cleaner because its compression is lossless, at the cost of size. Mixing both in one PDF is fine.</p>]]></content:encoded>
-      <category>Images</category>
-      <category>Create PDF</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/images-to-pdf.png" type="image/png" length="84196" />
-      <media:content url="https://www.pdfplatform.app/en/covers/images-to-pdf.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/en/covers/square/images-to-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/en/covers/tall/images-to-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/en/covers/images-to-pdf.png" />
-    </item>
-    <item>
-      <title>Month-End Invoice Batch: PDFs Ready for Your Accountant</title>
-      <link>https://www.pdfplatform.app/en/blog/batch-invoices-for-accounting</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/batch-invoices-for-accounting</guid>
-      <pubDate>Fri, 03 Jul 2026 12:34:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/faturalari-toplu-muhasebeye-hazirlama" />
-      <description><![CDATA[The time saving is not only in the extraction. It comes from tidying the folder before and checking the table after. A practical month-end routine.]]></description>
-      <content:encoded><![CDATA[<p>For small businesses and freelancers, month-end often means opening PDF invoices one at a time and keying them into a sheet. Batch processing handles the lot in one pass, and a little preparation makes the result far more reliable.</p>
-<h2>What batch solves</h2>
-<p>One invoice is easy. The pain is dozens in a row. AI Batch works through a folder of invoices in turn, extracts each one's data (invoice number, date, seller, amount, VAT) and merges everything into one CSV with a row per invoice.</p>
-<ol><li><strong>Bulk-upload invoices</strong> — Add your PDF invoices to the AI Batch tool, up to 25 files.</li><li><strong>Choose Extract mode</strong> — Start the run and watch live progress for each invoice.</li><li><strong>Download one CSV</strong> — All invoices merge into one table, ready for Excel or your accounting import.</li></ol>
-<p><strong>AI Batch</strong> — Process dozens of invoices at once and download one CSV. <a href="https://www.pdfplatform.app/en/tools/batch-process-pdf">Open the tool</a></p>
-<blockquote><p>If scanned invoices are mixed in with text ones, OCR starts automatically. Still review critical amounts once.</p></blockquote>
-<h2>Tidy the folder before you start</h2>
-<p>A month's invoices arrive as email attachments, in the downloads folder and as phone photos. Processing them as they are means an hour spent cleaning up the output.</p>
-<ul><li>Remove duplicate copies of the same invoice; double entry is the most common error.</li><li>Move non-invoice documents, such as delivery notes, quotes and bank receipts, to a separate folder.</li><li>Run photographed invoices through the Document Scanner first, because legibility improves noticeably.</li><li>Put dates in file names so you can match a row back to its invoice while checking.</li></ul>
-<h2>Check the table with totals, not row by row</h2>
-<p>Reading dozens of rows one by one gives back the time you saved. Open the table in Excel and run a few aggregate checks instead: compare the amount column total with the period total, check VAT against the amounts, sort the dates and look for anything outside the period, and filter seller names for anyone unexpected. Opening the handful of rows that look odd is far more efficient than reading them all.</p>
-<h2>The invoices most likely to go wrong</h2>
-<ul><li>Photographed invoices that are shadowed or skewed.</li><li>Foreign-language invoices with a different date order, such as month first.</li><li>Multi-line invoices, where the total may read correctly while the line breakdown is incomplete.</li><li>Documents with handwritten notes or stamps added.</li><li>Invoices with discounts, advances or credits, where sign errors show up.</li></ul>
-<h2>Build the archive from the start</h2>
-<p>Invoices are needed not only at month-end but years later, in an audit or a warranty claim. Merge the month's invoices into one PDF, add page numbers and make it searchable, and you avoid hunting through a folder of separate files. One file per month means twelve files a year, an archive a person can actually manage.</p>
-<h2>Agree a format with your accountant</h2>
-<p>Accountants usually expect a particular column order, date format and file naming pattern. Settle that once in the first month and each later month takes minutes. Arrange the CSV columns to match and save that arrangement as a template.</p>]]></content:encoded>
-      <category>Accounting</category>
-      <category>Batch</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/batch-invoices-for-accounting.png" type="image/png" length="31577" />
-      <media:content url="https://www.pdfplatform.app/en/covers/batch-invoices-for-accounting.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/en/covers/square/batch-invoices-for-accounting.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/en/covers/tall/batch-invoices-for-accounting.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/en/covers/batch-invoices-for-accounting.png" />
-    </item>
-    <item>
-      <title>PDF Too Big to Email? Compress It Without Visible Loss</title>
-      <link>https://www.pdfplatform.app/en/blog/reduce-pdf-file-size</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/reduce-pdf-file-size</guid>
-      <pubDate>Fri, 03 Jul 2026 12:26:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/pdf-boyutu-kucultme-sikistirma" />
-      <description><![CDATA[A 'file too large' bounce usually traces back to images inside the PDF. Set realistic expectations, remove what you do not need, then compress.]]></description>
-      <content:encoded><![CDATA[<p>Email services typically cap attachments at 20 to 25 MB, and a scanned or image-heavy PDF passes that easily. Most PDFs can be reduced a lot with no loss you would notice.</p>
-<h2>Where the size comes from</h2>
-<p>Images dominate: high-resolution scans, photos and embedded pictures. Text takes almost no space, so compression mostly works by bringing images down to a sensible resolution.</p>
-<h2>Three steps</h2>
-<ol><li><strong>Upload the PDF</strong> — Open the Compress tool and choose your file.</li><li><strong>Compress</strong> — The tool optimizes images and redundant data to reduce the size.</li><li><strong>Download the result</strong> — The smaller file fits an email or upload comfortably.</li></ol>
-<p><strong>Compress PDF</strong> — Reduce your PDF's size and share it easily. <a href="https://www.pdfplatform.app/en/tools/compress">Open the tool</a></p>
-<blockquote><p>The biggest gains come from scans. Text-only PDFs are already small, so savings there are limited.</p></blockquote>
-<h2>Try deleting before compressing</h2>
-<p>In scanned files, blank reverse sides, pages scanned twice and pointless cover sheets can take several megabytes. Removing them with the delete-pages tool and then compressing beats compression alone, and costs no quality.</p>
-<h2>What to expect by file type</h2>
-<ul><li>Scanned documents: the biggest gains. High-resolution scans usually shrink a lot.</li><li>Image-heavy decks and catalogues: good gains, but watch the setting if image quality matters.</li><li>Text-only documents: already small, so you will not turn a 400 KB contract into 100 KB.</li><li>Files compressed before: a second pass gains little and costs quality.</li></ul>
-<h2>If compression is not enough</h2>
-<p>Split the document into sensible parts and send two emails; the recipient gets the parts in order. For statements or reports, sending only the relevant page range reduces size and avoids sharing information nobody asked for.</p>
-<h2>Checking quality</h2>
-<p>Compression shows in print and at zoom, not at normal screen size. After downloading, open the page with the smallest type and zoom to 200%. If the letters are still legible, the file is usable. Do not skip this for documents going to an institution, because an illegible scan is among the most common reasons for rejection.</p>
-<h2>Keep files small from the start</h2>
-<ul><li>Scan at 300 DPI rather than 600; more is unnecessary for text documents.</li><li>Do not scan black-and-white paperwork in colour; greyscale is usually enough and far smaller.</li><li>Run phone photos through the Document Scanner instead of converting them to PDF directly.</li><li>Do not compress and re-save the same document repeatedly, since each round costs a little more quality.</li></ul>]]></content:encoded>
-      <category>Compress</category>
-      <category>Size</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/reduce-pdf-file-size.png" type="image/png" length="54857" />
-      <media:content url="https://www.pdfplatform.app/en/covers/reduce-pdf-file-size.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/en/covers/square/reduce-pdf-file-size.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/en/covers/tall/reduce-pdf-file-size.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/en/covers/reduce-pdf-file-size.png" />
-    </item>
-    <item>
-      <title>PDF to Word: Edit a PDF Without Retyping It</title>
-      <link>https://www.pdfplatform.app/en/blog/convert-pdf-to-word</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/convert-pdf-to-word</guid>
-      <pubDate>Fri, 03 Jul 2026 12:05:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/pdf-word-donusturme" />
-      <description><![CDATA[Converting to Word is the quickest way to rework a PDF's text. Here is what converts well, what does not, and how to avoid the usual formatting surprises.]]></description>
-      <content:encoded><![CDATA[<p>A PDF is made to be shared, not changed. When the text inside needs real rewriting, converting the file to Word is usually the shortest route.</p>
-<h2>Why direct editing is awkward</h2>
-<p>A PDF places text and columns at fixed positions, so changing one word can break the layout. In Word, paragraphs, headings and tables flow again and behave like any document.</p>
-<h2>Three steps</h2>
-<ol><li><strong>Upload the PDF</strong> — Open the PDF to Word tool and choose your document.</li><li><strong>Convert</strong> — The tool analyzes text and layout and produces an editable .docx.</li><li><strong>Download and edit</strong> — Open it in Microsoft Word, Google Docs or similar.</li></ol>
-<p><strong>Convert PDF to Word</strong> — Turn your PDF into an editable Word document. <a href="https://www.pdfplatform.app/en/tools/pdf-to-word">Open the tool</a></p>
-<blockquote><p>A scanned PDF needs OCR first. Without it the Word file holds a picture of the page instead of text you can edit.</p></blockquote>
-<h2>What converts cleanly</h2>
-<p>Quality depends on how the PDF was made. A report written in Word and saved as PDF comes back almost perfectly, while a catalogue designed in graphics software will not.</p>
-<ul><li>Very well: single-column, text-heavy reports, letters and contracts.</li><li>Well: documents with simple tables and numbered headings.</li><li>Poorly: multi-column magazine layouts, nested tables and heavy text-box use.</li><li>Not at all: scans, which need OCR first or the Word file just contains an image.</li></ul>
-<h2>A short checklist after converting</h2>
-<p>A glance at a few things in Word prevents surprises later, and it matters most on anything going to someone else.</p>
-<ul><li>Tables: are rows and columns split or cells merged unexpectedly?</li><li>Heading levels: are the styles right if you will build an automatic contents page?</li><li>Page breaks: does anything split mid-paragraph?</li><li>Accented characters: did they survive?</li><li>Page numbers: numbers baked in as text will clash with Word's own.</li></ul>
-<h2>The right order for scans</h2>
-<p>In a scanned PDF each page is a photograph, so converting straight to Word gives you an image. Run OCR first to make the text searchable, then convert. If the scan is poor, rotating and removing shadows beforehand noticeably improves recognition.</p>
-<h2>When editing the PDF directly is better</h2>
-<p>If only a date, amount or name changes, a round trip through Word and back to PDF is more work than the job deserves, and each pass nudges the formatting. Editing the PDF text directly leaves the rest untouched. For substantial rewriting, Word is the right call.</p>
-<h2>Going back to PDF</h2>
-<p>Official submissions often do not accept Word files, so you will need a PDF again. Watch fonts on that step: a typeface not installed elsewhere can look right to you and different to the recipient. Standard fonts remove that risk.</p>]]></content:encoded>
-      <category>Convert</category>
-      <category>Word</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/convert-pdf-to-word.png" type="image/png" length="99334" />
-      <media:content url="https://www.pdfplatform.app/en/covers/convert-pdf-to-word.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/en/covers/square/convert-pdf-to-word.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/en/covers/tall/convert-pdf-to-word.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/en/covers/convert-pdf-to-word.png" />
-    </item>
-    <item>
-      <title>OCR Explained: Make a Scanned PDF Searchable</title>
-      <link>https://www.pdfplatform.app/en/blog/scanned-pdf-to-text-ocr</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/scanned-pdf-to-text-ocr</guid>
-      <pubDate>Fri, 03 Jul 2026 11:18:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/taranmis-pdf-metne-cevirme-ocr" />
-      <description><![CDATA[A scanned PDF is a stack of photographs of text. OCR reads those photographs and gives the words back to you. Here is what affects the result.]]></description>
-      <content:encoded><![CDATA[<p>Scan a document into a PDF and the writing on the page is really a picture. That is why you cannot select, search or copy it. OCR, short for optical character recognition, reads the picture and turns it back into real text.</p>
-<h2>What OCR does</h2>
-<p>It recognizes the letters and words in the page image and converts them into editable, searchable text. A scanned contract, deed or invoice can then be searched, copied or summarized.</p>
-<h2>Three steps</h2>
-<ol><li><strong>Upload the scanned PDF</strong> — Add your photo or scan-based PDF to the OCR tool.</li><li><strong>Convert to text</strong> — OCR turns the text in the page images into real text on your device (Turkish and English).</li><li><strong>Use the text</strong> — Search it, copy it, or feed it into the summarize and translate tools.</li></ol>
-<p><strong>Scanned PDF to Text (OCR)</strong> — Turn text in a scanned document into real text. <a href="https://www.pdfplatform.app/en/tools/ocr-pdf">Open the tool</a></p>
-<blockquote><p>Processing happens entirely on your device and the document is not uploaded. Clear, high-resolution scans give the best results.</p></blockquote>
-<h2>What decides accuracy</h2>
-<p>The same engine can be near-perfect on a clean scan and confused by a shadowed phone photo. The main factors are:</p>
-<ul><li>Resolution: scans around 300 DPI do noticeably better, and below 150 DPI the error rate climbs fast.</li><li>Contrast: faded ink or a grey photocopy makes letters hard to separate from the background.</li><li>Skew: even a few degrees of tilt disrupts line tracking.</li><li>Typeface: standard print faces are recognized well, while handwriting and decorative fonts are unreliable.</li><li>Layout: reading order can get scrambled on multi-column pages and tables.</li></ul>
-<h2>Accented and non-English characters</h2>
-<p>Characters outside the basic Latin set are where OCR slips most often. The Turkish dotless i against the dotted one, or capital I with a dot against plain I, is a classic case. Where a single character matters, as in identity papers, deeds or contracts, verify the output by eye. For later searching, small errors are harmless; for copying into something official, checking is essential.</p>
-<h2>Searchable PDF or plain text?</h2>
-<p>These are two different needs. A searchable PDF places an invisible text layer over the page, so the document looks identical but Ctrl+F works. Plain text suits moving the words elsewhere, but the page layout is lost. Most people find the searchable PDF more useful because the document keeps its official look.</p>
-<h2>Prepare the document first</h2>
-<p>A little preparation noticeably improves recognition. Straighten skewed pages with the rotate tool, delete blank or duplicate pages, and run phone photos through the Document Scanner first, because it finds the edges and corrects perspective so OCR receives a much cleaner page.</p>
-<h2>What you can do afterwards</h2>
-<ul><li>Export the document to Word and edit it.</li><li>Have AI summarize a long contract.</li><li>Pull amounts and dates from an invoice into a table.</li><li>Translate the document into another language.</li><li>Find it years later in your archive with a single keyword.</li></ul>]]></content:encoded>
-      <category>OCR</category>
-      <category>Scanned PDF</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/scanned-pdf-to-text-ocr.png" type="image/png" length="65729" />
-      <media:content url="https://www.pdfplatform.app/en/covers/scanned-pdf-to-text-ocr.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/en/covers/square/scanned-pdf-to-text-ocr.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/en/covers/tall/scanned-pdf-to-text-ocr.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/en/covers/scanned-pdf-to-text-ocr.png" />
-    </item>
-    <item>
-      <title>Lease Agreement Checklist: Deposit, Rent, Move-Out Traps</title>
-      <link>https://www.pdfplatform.app/en/blog/lease-agreement-checklist</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/lease-agreement-checklist</guid>
-      <pubDate>Fri, 03 Jul 2026 11:01:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/kira-kontrati-dikkat-edilecek-maddeler" />
-      <description><![CDATA[Most tenancy disputes begin at move-out and revolve around the deposit. A short list of clauses and one set of photos can prevent nearly all of them.]]></description>
-      <content:encoded><![CDATA[<p>A lease can look standard and still hide the clauses that cause the biggest fights: how the deposit is returned, how the rent rises, and how a tenancy ends. Read these points before you sign, not after the first dispute.</p>
-<h2>The short checklist</h2>
-<ul><li>Rent amount, payment day and method.</li><li>Rent increase rate and the index it is tied to.</li><li>Deposit amount and return conditions.</li><li>Term, renewal and termination clauses.</li><li>Who is responsible for dues, bills and repairs.</li><li>Eviction conditions and notice periods.</li><li>An inventory list and a record of existing damage.</li></ul>
-<h2>Deposit: where disputes begin</h2>
-<p>Disagreements rarely happen at move-in. They happen at move-out, almost always about the deposit. If the agreement does not state when, under what conditions and with which deductions it is returned, the outcome depends on what each side remembers. Make sure three things are written: the return period, the situations that allow deductions, and that ordinary wear and tear is not deductible.</p>
-<h2>Record the condition on moving day</h2>
-<p>The answer to a deposit dispute is usually a few photos taken on day one. Photograph paint, flooring, kitchen units, bathroom fittings and any scratches or stains, and note the meter readings. Turn the images into a single PDF and attach it to an inventory list signed by both sides. That is far stronger evidence than memory two years later.</p>
-<h2>What is the rent increase tied to?</h2>
-<p>The increase clause is often one line, yet it governs the most money. Is it a fixed percentage or tied to an index, and which period's figures apply? Statutory caps are also judged against this clause. Clarify any ambiguity before signing, because it is far easier than arguing a year later.</p>
-<h2>Who pays for what?</h2>
-<ul><li>Service charges: which items, such as heating, cleaning and the lift, fall to the tenant?</li><li>Major repairs to fixtures are usually the landlord's responsibility.</li><li>Maintenance of the boiler, air conditioning and appliances should be stated explicitly.</li><li>Whose name are the utility accounts in, and who transfers them at the end?</li><li>Permission to redecorate: changes made without written consent cause problems at move-out.</li></ul>
-<h2>Term, renewal and notice</h2>
-<p>How and when an agreement ends matters as much as how it starts. Missing the notice period can commit you to another term you did not want. On the day you sign, put the notice date in your calendar.</p>
-<h2>Ask the contract questions</h2>
-<p>Finding one clause in a long contract takes time. With AI Chat you can upload the lease and ask directly, for example what the rent increase is tied to or when the deposit is returned. The AI answers based only on the contract.</p>
-<p><strong>Ask Your Contract</strong> — Upload the lease and ask about the clause you care about. <a href="https://www.pdfplatform.app/en/tools/chat-with-pdf">Open AI Chat</a></p>
-<blockquote><p>AI helps you understand the contract. For legal validity and disputes, consult a lawyer; this tool is not a substitute for legal advice.</p></blockquote>
-<h2>Keep the signed copy findable</h2>
-<p>A lease is requested in many places, from housing benefit applications to tax filings. Merge photos of the signed copy into one PDF and make it searchable, so one keyword finds it years later. If you share it with a third party, permanently remove unnecessary details such as identity numbers.</p>]]></content:encoded>
-      <category>Contracts</category>
-      <category>AI</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/lease-agreement-checklist.png" type="image/png" length="101297" />
-      <media:content url="https://www.pdfplatform.app/en/covers/lease-agreement-checklist.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/en/covers/square/lease-agreement-checklist.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/en/covers/tall/lease-agreement-checklist.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/en/covers/lease-agreement-checklist.png" />
-    </item>
-    <item>
-      <title>Understanding a Contract in a Language You Don&apos;t Speak</title>
-      <link>https://www.pdfplatform.app/en/blog/understand-a-foreign-language-contract</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/understand-a-foreign-language-contract</guid>
-      <pubDate>Fri, 03 Jul 2026 10:54:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/yabanci-dildeki-sozlesmeyi-anlama" />
-      <description><![CDATA[You do not need to read every line. Translate, summarize, then spend your attention on the handful of clauses where the risk sits.]]></description>
-      <content:encoded><![CDATA[<p>Contracts, proposals and technical documents often arrive in a language you do not read well. Translating every line with a dictionary is slow. A better routine is to translate the document with its structure intact, summarize it, and then concentrate on the few clauses that matter.</p>
-<h2>Translate, then summarize</h2>
-<p>Do it in two steps: translate the document into your language, and if it is long, summarize the key points. Translation keeps headings, lists and tables, and the summary brings forward parties, dates and obligations.</p>
-<ol><li><strong>Translate the document</strong> — Upload the PDF to AI Translate and pick a target language. It keeps the structure and you can download a PDF.</li><li><strong>Summarize if long</strong> — Use AI Summarize for the key points, parties and critical clauses of the translated document.</li><li><strong>Ask about tricky parts</strong> — Use AI Chat to ask directly about a clause you want to understand.</li></ol>
-<p><strong>AI Translate</strong> — Translate a foreign-language document while preserving structure. <a href="https://www.pdfplatform.app/en/tools/translate-pdf">Open the tool</a></p>
-<blockquote><p>AI translation is for fast comprehension. Documents that need official or legal validity require a sworn translator.</p></blockquote>
-<h2>Where to look first</h2>
-<p>Reading the whole contract is usually unnecessary, because the real risk concentrates in a few clauses. Most commercial contracts use similar headings:</p>
-<ul><li>Parties and authority: who signs, and does the document show their authority?</li><li>Term and renewal: does it renew automatically, and how much notice prevents that?</li><li>Termination: in what circumstances and with how much notice can it end?</li><li>Payment: amount, currency, due dates and late interest.</li><li>Liability cap and indemnity: is there an upper limit on damages?</li><li>Governing law and jurisdiction: where and under which law are disputes resolved?</li><li>Confidentiality and non-compete: duration and scope.</li></ul>
-<h2>Why governing law deserves attention</h2>
-<p>The governing law and jurisdiction clause is near the end and often very short, yet in a dispute it can matter more than everything above it. Pursuing a claim in another country's courts can cost more than the work the contract covers. Do not skip it, and ask directly about anything unclear.</p>
-<h2>Mind the legal vocabulary</h2>
-<p>Some legal terms differ from everyday meaning, and a literal translation can mislead. In English contracts 'shall' expresses obligation while 'may' expresses discretion, and terms such as 'indemnify', 'warranty' and 'best efforts' carry meanings tied to a legal system. A translation tells you what the text says. Judging its legal effect is a separate job.</p>
-<h2>Comparing two versions</h2>
-<p>In negotiation the other side often sends an updated version and says the edits are minor. Rather than rereading everything, compare the two versions: added, removed and changed clauses appear one by one. This is how quiet changes to amounts, dates and liability get caught.</p>
-<h2>When you need a professional</h2>
-<p>AI translation and summaries help you understand a document and ask better questions. They do not replace a lawyer on contracts you will sign, that involve significant sums or that bind you for a long time. Official procedures require a sworn translation, and institutions do not accept machine translation.</p>]]></content:encoded>
-      <category>Translation</category>
-      <category>Contracts</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/understand-a-foreign-language-contract.png" type="image/png" length="79222" />
-      <media:content url="https://www.pdfplatform.app/en/covers/understand-a-foreign-language-contract.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/en/covers/square/understand-a-foreign-language-contract.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/en/covers/tall/understand-a-foreign-language-contract.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/en/covers/understand-a-foreign-language-contract.png" />
     </item>
   </channel>
 </rss>
