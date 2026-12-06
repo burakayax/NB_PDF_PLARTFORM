@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Loader2, RefreshCw } from "lucide-react";
+import { InfoHint, PvBtn } from "../shell/ui";
 
 import { saasFetch } from "../../api/saasHttp";
 import { BosDurum } from "../analytics/AdminAnalytics";
@@ -57,6 +58,15 @@ import {
  * sayılar tarayıcıda hesaplanır; sunucuya yalnız "kaç gün" bilgisi gider.
  */
 
+const SECTIONS: Array<[string, string]> = [
+  ["adimlar", "Yolculuk"],
+  ["kaynaklar", "Kaynaklar"],
+  ["araclar", "Araçlar"],
+  ["satin-alanlar", "Satın alanlar"],
+  ["vazgecenler", "Vazgeçenler ve iptaller"],
+  ["ziyaretciler", "Tek tek ziyaretçiler"],
+];
+
 const DAY_OPTIONS = [
   { value: "7", label: "Son 7 gün" },
   { value: "30", label: "Son 30 gün" },
@@ -73,14 +83,14 @@ function StepsSection({ visits }: { visits: InsightVisit[] }) {
   const rows = useMemo(() => stepRows(visits), [visits]);
   const total = rows[0]?.count ?? 0;
   const columns: Array<Column<(typeof rows)[number]>> = [
-    { header: "Adım", cell: (r) => <span className="font-semibold text-white">{r.label}</span> },
+    { header: "Adım", cell: (r) => <span className="font-semibold text-[var(--pv-yazi)]">{r.label}</span> },
     { header: "Kaç kişi", numeric: true, cell: (r) => r.count.toLocaleString("tr-TR") },
     {
       header: "Ziyaretçilerin yüzde kaçı",
       numeric: true,
       cell: (r) => (total > 0 ? `%${Math.round((r.count / total) * 100)}` : "—"),
     },
-    { header: "Ne demek?", cell: (r) => <span className="text-slate-400">{r.hint}</span> },
+    { header: "Ne demek?", cell: (r) => <span className="text-[var(--pv-soluk)]">{r.hint}</span> },
   ];
   return (
     <Section
@@ -107,7 +117,7 @@ function SourcesSection({ visits, payers }: { visits: InsightVisit[]; payers: In
     [all, kind, q],
   );
   const columns: Array<Column<SourceRow>> = [
-    { header: "Nereden geldi", cell: (r) => <span className="font-semibold text-white">{r.name}</span> },
+    { header: "Nereden geldi", cell: (r) => <span className="font-semibold text-[var(--pv-yazi)]">{r.name}</span> },
     { header: "Türü", cell: (r) => <Pill>{r.kind}</Pill> },
     { header: "Ziyaretçi", numeric: true, cell: (r) => r.visitors.toLocaleString("tr-TR") },
     { header: "Üye oldu", numeric: true, cell: (r) => r.signedUp.toLocaleString("tr-TR") },
@@ -115,7 +125,7 @@ function SourcesSection({ visits, payers }: { visits: InsightVisit[]; payers: In
     {
       header: "Satın aldı",
       numeric: true,
-      cell: (r) => (r.bought > 0 ? <span className="font-bold text-emerald-300">{r.bought}</span> : "0"),
+      cell: (r) => (r.bought > 0 ? <span className="font-bold text-[var(--pv-yesil)]">{r.bought}</span> : "0"),
     },
   ];
   return (
@@ -147,7 +157,7 @@ function ToolsSection({ visits }: { visits: InsightVisit[] }) {
   const all = useMemo(() => toolRows(visits), [visits]);
   const rows = useMemo(() => all.filter((r) => !q.trim() || r.name.toLowerCase().includes(q.trim().toLowerCase())), [all, q]);
   const columns: Array<Column<ToolRow>> = [
-    { header: "Araç", cell: (r) => <span className="font-semibold text-white">{r.name}</span> },
+    { header: "Araç", cell: (r) => <span className="font-semibold text-[var(--pv-yazi)]">{r.name}</span> },
     { header: "Kullandı (sonuç ekranı geldi)", numeric: true, cell: (r) => r.used },
     { header: "Bitirdi (üye ol ekranı çıktı)", numeric: true, cell: (r) => r.finished },
     { header: "Üye olmaya tıkladı", numeric: true, cell: (r) => r.clicked },
@@ -176,8 +186,8 @@ function PagesSection({ visits }: { visits: InsightVisit[] }) {
     [all, q],
   );
   const columns: Array<Column<PageRow>> = [
-    { header: "Sayfa", cell: (r) => <span className="font-semibold text-white">{r.name}</span> },
-    { header: "Adres", cell: (r) => <span className="text-slate-400">{r.path}</span> },
+    { header: "Sayfa", cell: (r) => <span className="font-semibold text-[var(--pv-yazi)]">{r.name}</span> },
+    { header: "Adres", cell: (r) => <span className="text-[var(--pv-soluk)]">{r.path}</span> },
     { header: "Kaç kişi baktı", numeric: true, cell: (r) => r.visitors },
     { header: "Toplam bakış", numeric: true, cell: (r) => r.views },
   ];
@@ -212,7 +222,7 @@ function PayersSection({ payers, audience }: { payers: InsightPayer[]; audience:
     [payers, plan, status, kind, q],
   );
   const columns: Array<Column<InsightPayer>> = [
-    { header: "Kim", cell: (p) => <span className="font-semibold text-white">{p.who}</span> },
+    { header: "Kim", cell: (p) => <span className="font-semibold text-[var(--pv-yazi)]">{p.who}</span> },
     { header: "Ne aldı", cell: (p) => purchaseWhat(p) },
     { header: "Tutar", numeric: true, cell: (p) => formatMoney(p.amount, p.currency) },
     { header: "Ödeme günü", cell: (p) => formatDay(p.paidAt) },
@@ -226,14 +236,14 @@ function PayersSection({ payers, audience }: { payers: InsightPayer[]; audience:
       header: "Ödemeyi ne tetikledi",
       cell: (p) =>
         p.triggerTool ? (
-          <span>{plainToolName(p.triggerTool)} <span className="text-slate-500">(hakkı bitti / fiyata baktı)</span></span>
+          <span>{plainToolName(p.triggerTool)} <span className="text-[var(--pv-soluk)]">(hakkı bitti / fiyata baktı)</span></span>
         ) : (
-          <span className="text-slate-500">Kayıt yok</span>
+          <span className="text-[var(--pv-soluk)]">Kayıt yok</span>
         ),
     },
     {
       header: "En çok kullandığı araçlar",
-      cell: (p) => (p.topTools.length ? p.topTools.map((t) => plainToolName(t)).join(", ") : <span className="text-slate-500">Henüz yok</span>),
+      cell: (p) => (p.topTools.length ? p.topTools.map((t) => plainToolName(t)).join(", ") : <span className="text-[var(--pv-soluk)]">Henüz yok</span>),
     },
     {
       header: "Durum",
@@ -242,7 +252,7 @@ function PayersSection({ payers, audience }: { payers: InsightPayer[]; audience:
           <Pill tone={p.status === "active" ? "good" : p.status === "refunded" ? "bad" : "warn"}>
             {PAYER_STATUS_LABEL[p.status] ?? p.status}
           </Pill>
-          {p.cancelReason ? <p className="text-[11.5px] text-slate-400">{CANCEL_REASON_LABEL[p.cancelReason] ?? p.cancelReason}</p> : null}
+          {p.cancelReason ? <p className="text-[11.5px] text-[var(--pv-soluk)]">{CANCEL_REASON_LABEL[p.cancelReason] ?? p.cancelReason}</p> : null}
         </div>
       ),
     },
@@ -286,7 +296,7 @@ function PayersSection({ payers, audience }: { payers: InsightPayer[]; audience:
       }
     >
       {audience === "guest" ? (
-        <p className="px-5 py-8 text-center text-[13px] text-slate-400">Misafirler satın alamaz; satın alanlar yalnızca üyelerdir. Yukarıdan “Hepsi” ya da “Üye” seçin.</p>
+        <p className="px-5 py-8 text-center text-[13px] text-[var(--pv-soluk)]">Misafirler satın alamaz; satın alanlar yalnızca üyelerdir. Yukarıdan “Hepsi” ya da “Üye” seçin.</p>
       ) : (
         <DataTable columns={columns} rows={rows} rowKey={(p) => p.checkoutId} empty="Bu dönemde satın alan yok ya da süzgece uyan kayıt yok." />
       )}
@@ -379,10 +389,10 @@ function CancellationsSection({ items, audience }: { items: InsightCancellation[
   const rows = useMemo(() => items.filter((c) => reason === "all" || c.reason === reason), [items, reason]);
   const columns: Array<Column<InsightCancellation>> = [
     { header: "Ne zaman", cell: (c) => formatWhen(c.createdAt) },
-    { header: "Kim", cell: (c) => <span className="font-semibold text-white">{c.who}</span> },
+    { header: "Kim", cell: (c) => <span className="font-semibold text-[var(--pv-yazi)]">{c.who}</span> },
     { header: "Planı", cell: (c) => planName(c.plan) },
     { header: "Neden ayrıldı", cell: (c) => CANCEL_REASON_LABEL[c.reason] ?? c.reason },
-    { header: "Yazdığı not", cell: (c) => c.note ?? <span className="text-slate-500">—</span> },
+    { header: "Yazdığı not", cell: (c) => c.note ?? <span className="text-[var(--pv-soluk)]">—</span> },
     {
       header: "Sonuç",
       cell: (c) => <Pill tone={c.action === "refunded" ? "bad" : "warn"}>{CANCEL_ACTION_LABEL[c.action] ?? c.action}</Pill>,
@@ -407,7 +417,7 @@ function CancellationsSection({ items, audience }: { items: InsightCancellation[
               type="button"
               onClick={() => setReason(reason === r ? "all" : r)}
               className={`rounded-full border px-2.5 py-1 text-[11.5px] transition ${
-                reason === r ? "border-cyan-400/50 bg-cyan-500/15 text-cyan-100" : "border-white/[0.1] text-slate-300 hover:bg-white/[0.05]"
+                reason === r ? "border-[var(--pv-ana)] bg-[var(--pv-ana-z)] text-[var(--pv-ana)]" : "border-[var(--pv-cizgi)] text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]"
               }`}
             >
               {CANCEL_REASON_LABEL[r] ?? r}: {n}
@@ -417,7 +427,7 @@ function CancellationsSection({ items, audience }: { items: InsightCancellation[
       }
     >
       {audience === "guest" ? (
-        <p className="px-5 py-8 text-center text-[13px] text-slate-400">Misafirlerin aboneliği olmaz; iptaller yalnızca üyelere aittir.</p>
+        <p className="px-5 py-8 text-center text-[13px] text-[var(--pv-soluk)]">Misafirlerin aboneliği olmaz; iptaller yalnızca üyelere aittir.</p>
       ) : (
         <DataTable columns={columns} rows={rows} rowKey={(c) => c.id} empty="Bu dönemde iptal eden yok." />
       )}
@@ -447,9 +457,9 @@ function VisitorsSection({ visits }: { visits: InsightVisit[] }) {
   );
   const columns: Array<Column<InsightVisit>> = [
     { header: "Ne zaman", cell: (v) => formatWhen(v.firstSeenAt) },
-    { header: "Kim", cell: (v) => <span className={v.isMember ? "font-semibold text-white" : "text-slate-300"}>{who(v)}</span> },
+    { header: "Kim", cell: (v) => <span className={v.isMember ? "font-semibold text-[var(--pv-yazi)]" : "text-[var(--pv-yazi)]"}>{who(v)}</span> },
     { header: "Nereden geldi", cell: (v) => sourceInfo(v).name },
-    { header: "İlk baktığı sayfa", cell: (v) => <span className="text-slate-400">{v.landingPath ?? "—"}</span> },
+    { header: "İlk baktığı sayfa", cell: (v) => <span className="text-[var(--pv-soluk)]">{v.landingPath ?? "—"}</span> },
     { header: "Baktığı sayfa", numeric: true, cell: (v) => v.pageCount },
     {
       header: "En son ulaştığı yer",
@@ -459,7 +469,7 @@ function VisitorsSection({ visits }: { visits: InsightVisit[] }) {
         return <Pill tone={tone}>{STAGE_LABEL[s]}</Pill>;
       },
     },
-    { header: "", cell: (v) => (v.events.length ? <span className="text-cyan-300">{open === v.id ? "Gizle" : "Ayrıntı"}</span> : null) },
+    { header: "", cell: (v) => (v.events.length ? <span className="text-[var(--pv-ana)]">{open === v.id ? "Gizle" : "Ayrıntı"}</span> : null) },
   ];
   return (
     <Section
@@ -495,30 +505,30 @@ function VisitorsSection({ visits }: { visits: InsightVisit[] }) {
         renderExpanded={(v) => (
           <>
             <div className="mb-3">
-              <p className="mb-1 text-[11.5px] font-semibold uppercase tracking-wide text-slate-500">Baktığı sayfalar</p>
+              <p className="mb-1 text-[11.5px] font-semibold uppercase tracking-wide text-[var(--pv-soluk)]">Baktığı sayfalar</p>
               {(v.pages ?? []).length === 0 ? (
-                <p className="text-[12.5px] text-slate-500">Sayfa kaydı yok.</p>
+                <p className="text-[12.5px] text-[var(--pv-soluk)]">Sayfa kaydı yok.</p>
               ) : (
                 <ul className="flex flex-wrap gap-1.5">
                   {(v.pages ?? []).map((pg) => (
-                    <li key={pg.path} className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[12px] text-slate-300" title={pg.path}>
+                    <li key={pg.path} className="rounded-md border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-2 py-0.5 text-[12px] text-[var(--pv-yazi)]" title={pg.path}>
                       {pageLabel(pg.path)}
-                      {pg.views > 1 ? <span className="ml-1 text-slate-500">×{pg.views}</span> : null}
+                      {pg.views > 1 ? <span className="ml-1 text-[var(--pv-soluk)]">×{pg.views}</span> : null}
                     </li>
                   ))}
                 </ul>
               )}
             </div>
           {v.events.length === 0 ? (
-            <p className="text-[12.5px] text-slate-400">Üye ol, fiyat ya da ödeme ekranıyla ilgili bir olay yok.</p>
+            <p className="text-[12.5px] text-[var(--pv-soluk)]">Üye ol, fiyat ya da ödeme ekranıyla ilgili bir olay yok.</p>
           ) : (
-            <ol className="space-y-1.5 border-l border-white/[0.08] pl-3.5">
+            <ol className="space-y-1.5 border-l border-[var(--pv-cizgi)] pl-3.5">
               {v.events.map((ev, i) => {
                 const line = eventToStoryLine(ev);
                 return (
                   <li key={i} className={`rounded-lg border px-2.5 py-1.5 text-[12.5px] ${TONE_CLASSES[line.tone]}`}>
                     {line.text}
-                    <span className="ml-2 text-[10.5px] text-slate-400">{formatWhen(ev.createdAt)}</span>
+                    <span className="ml-2 text-[10.5px] text-[var(--pv-soluk)]">{formatWhen(ev.createdAt)}</span>
                   </li>
                 );
               })}
@@ -536,6 +546,7 @@ function VisitorsSection({ visits }: { visits: InsightVisit[] }) {
 export function UserJourneyTab({ accessToken }: { accessToken: string }) {
   const [days, setDays] = useState("30");
   const [audience, setAudience] = useState<Audience>("all");
+  const [section, setSection] = useState("adimlar");
   const [data, setData] = useState<InsightsPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -564,7 +575,7 @@ export function UserJourneyTab({ accessToken }: { accessToken: string }) {
 
   if (loading && !data && !error) {
     return (
-      <div className="flex items-center justify-center py-24 text-slate-400">
+      <div className="flex items-center justify-center py-24 text-[var(--pv-soluk)]">
         <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Yükleniyor…
       </div>
     );
@@ -572,12 +583,11 @@ export function UserJourneyTab({ accessToken }: { accessToken: string }) {
 
   if (error) {
     return (
-      <div className={`${CARD} mx-6 my-6 p-6 text-center`}>
-        <AlertTriangle className="mx-auto h-6 w-6 text-amber-400" />
-        <p className="mt-2 text-sm text-slate-300">{error}</p>
-        <button type="button" onClick={() => void load()} className="mt-3 text-sm text-cyan-300 underline">
-          Yeniden dene
-        </button>
+      <div className={`${CARD} my-2 p-6 text-center`}>
+        <AlertTriangle className="mx-auto h-6 w-6 text-[var(--pv-kirmizi)]" />
+        <p className="mt-2 text-sm font-semibold text-[var(--pv-kirmizi)]">Veriler alınamadı</p>
+        <p className="mt-1 text-sm text-[var(--pv-soluk)]">{error}</p>
+        <PvBtn onClick={() => void load()} className="mt-3">Yeniden dene</PvBtn>
       </div>
     );
   }
@@ -587,62 +597,38 @@ export function UserJourneyTab({ accessToken }: { accessToken: string }) {
   const periodLabel = DAY_OPTIONS.find((o) => o.value === days)?.label ?? `Son ${days} gün`;
 
   return (
-    <div className="space-y-6 p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h2 className="text-xl font-black tracking-tight text-white">Ziyaretçiler ve Satışlar</h2>
-          <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-slate-300">
-            Siteye kimlerin geldiği, nereden geldiği, nerede vazgeçtiği ve kimlerin satın aldığı. Aşağıdaki her bölümün kendi
-            süzgeçleri var. <strong className="text-slate-100">Misafir</strong> giriş yapmamış ziyaretçi,{" "}
-            <strong className="text-slate-100">Üye</strong> o ziyarette giriş yapmış ya da üye olmuş kişidir.
-          </p>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Segmented
+            value={audience}
+            onChange={setAudience}
+            options={[
+              { value: "all", label: "Hepsi" },
+              { value: "guest", label: "Misafir" },
+              { value: "member", label: "Üye" },
+            ]}
+          />
+          <InfoHint title="Ziyaretçiler ve satışlar">
+            <p>Siteye kimlerin geldiği, nereden geldiği, nerede vazgeçtiği ve kimlerin satın aldığı. Her bölümün kendi süzgeçleri var.</p>
+            <p><b>Misafir</b> giriş yapmamış ziyaretçi, <b>Üye</b> o ziyarette giriş yapmış ya da üye olmuş kişidir.</p>
+          </InfoHint>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <SelectFilter label="Dönem" value={days} onChange={setDays} options={DAY_OPTIONS} />
-          <button
-            type="button"
-            onClick={() => void load()}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] px-3 py-2 text-[13px] text-slate-300 transition hover:bg-white/[0.05]"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} /> Yenile
-          </button>
+          <PvBtn onClick={() => void load()}>
+            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} aria-hidden /> Yenile
+          </PvBtn>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <Segmented
-          value={audience}
-          onChange={setAudience}
-          options={[
-            { value: "all", label: "Hepsi" },
-            { value: "guest", label: "Misafir" },
-            { value: "member", label: "Üye" },
-          ]}
-        />
-        <nav className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-slate-400">
-          {[
-            ["adimlar", "Adım adım"],
-            ["kaynaklar", "Nereden geliyorlar"],
-            ["araclar", "Hangi araç"],
-            ["satin-alanlar", "Satın alanlar"],
-            ["vazgecenler", "Vazgeçenler"],
-            ["iptaller", "İptaller"],
-            ["ziyaretciler", "Tek tek ziyaretçiler"],
-          ].map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="hover:text-cyan-300">
-              {label}
-            </a>
-          ))}
-        </nav>
-      </div>
-
       {data?.truncated ? (
-        <p className="rounded-xl border border-amber-400/25 bg-amber-500/[0.06] px-4 py-2.5 text-[12.5px] text-amber-200">
+        <p className="rounded-xl border border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] px-4 py-3 text-sm font-medium text-[var(--pv-sari)]">
           Bu dönemde çok fazla kayıt var; hız için yalnızca en yeni ziyaretler gösteriliyor. Daha kısa bir dönem seçerseniz hepsi görünür.
         </p>
       ) : null}
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-5">
         <StatCard label="Ziyaretçi" value={visits.length.toLocaleString("tr-TR")} hint={`${periodLabel}: siteye gelen kişi (aynı kişi aynı tarayıcıdan bir kez sayılır).`} />
         <StatCard
           label="Yeni üye"
@@ -664,14 +650,31 @@ export function UserJourneyTab({ accessToken }: { accessToken: string }) {
         <BosDurum metin="Bu dönemde kayıtlı ziyaret yok. Ziyaretçiler çerez/ölçüm iznini verdikçe burada birikir." />
       ) : null}
 
-      <StepsSection visits={visits} />
-      <SourcesSection visits={visits} payers={data?.payers ?? []} />
-      <ToolsSection visits={visits} />
-      <PagesSection visits={visits} />
-      <PayersSection payers={data?.payers ?? []} audience={audience} />
-      <AbandonedSection visits={visits} />
-      <CancellationsSection items={data?.cancellations ?? []} audience={audience} />
-      <VisitorsSection visits={visits} />
+      <div role="tablist" aria-label="Ziyaretçi bölümleri" className="flex flex-wrap gap-x-5 border-b border-[var(--pv-cizgi)]">
+        {SECTIONS.map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={section === id} onClick={() => setSection(id)}
+            className={`-mb-px border-b-2 px-0.5 py-2.5 text-sm font-semibold transition ${section === id ? "border-[var(--pv-ana)] text-[var(--pv-yazi)]" : "border-transparent text-[var(--pv-soluk)] hover:text-[var(--pv-yazi)]"}`}>
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {section === "adimlar" ? <StepsSection visits={visits} /> : null}
+      {section === "kaynaklar" ? <SourcesSection visits={visits} payers={data?.payers ?? []} /> : null}
+      {section === "araclar" ? (
+        <>
+          <ToolsSection visits={visits} />
+          <PagesSection visits={visits} />
+        </>
+      ) : null}
+      {section === "satin-alanlar" ? <PayersSection payers={data?.payers ?? []} audience={audience} /> : null}
+      {section === "vazgecenler" ? (
+        <>
+          <AbandonedSection visits={visits} />
+          <CancellationsSection items={data?.cancellations ?? []} audience={audience} />
+        </>
+      ) : null}
+      {section === "ziyaretciler" ? <VisitorsSection visits={visits} /> : null}
     </div>
   );
 }

@@ -1898,3 +1898,26 @@ export async function refundAdminPayment(
   if (!res.ok) throw new Error(readAdminErrorMessage(await res.text()) || "İade yapılamadı.");
   return (await res.json()) as AdminRefundResult;
 }
+
+/* ───────────── Bugün ekranı özeti (salt okunur) ───────────── */
+
+export type AdminToday = {
+  days: number;
+  visitors: { current: number; previous: number };
+  newUsers: { current: number; previous: number };
+  pending: { invoices: number; socialDrafts: number; unansweredFeedback: number; checkouts: number };
+};
+
+export async function fetchAdminToday(accessToken: string, days: 1 | 7 | 30): Promise<AdminToday> {
+  const res = await adminFetch(accessToken, `/today?days=${days}`);
+  if (!res.ok) throw new Error(readAdminErrorMessage(await res.text()) || "Bugün özeti okunamadı.");
+  return (await res.json()) as AdminToday;
+}
+
+export type AdminMarketingStats = { members: number; consented: number; unsubscribed30d: number; couponUses30d: number; activeCoupons: number };
+
+export async function fetchAdminMarketingStats(accessToken: string): Promise<AdminMarketingStats> {
+  const res = await adminFetch(accessToken, "/marketing-stats");
+  if (!res.ok) throw new Error(readAdminErrorMessage(await res.text()) || "Pazarlama özeti okunamadı.");
+  return (await res.json()) as AdminMarketingStats;
+}

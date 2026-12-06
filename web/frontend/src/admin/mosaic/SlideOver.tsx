@@ -34,24 +34,24 @@ export function SlideOver({ open, title, description, onClose, children, widthCl
     <div className="fixed inset-0 z-[200] flex justify-end" role="dialog" aria-modal="true" aria-labelledby="slideover-title">
       <button
         type="button"
-        className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"
+        className="absolute inset-0 bg-[var(--pv-yuzey)] backdrop-blur-sm transition-opacity"
         aria-label="Kapat"
         onClick={onClose}
       />
       <div
-        className={`relative flex h-full w-full ${widthClassName} flex-col border-l border-slate-700/50 bg-slate-900/98 shadow-2xl shadow-slate-950/50 ring-1 ring-white/[0.06]`}
+        className={`relative flex h-full w-full ${widthClassName} flex-col border-l border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] shadow-2xl shadow-slate-950/50 ring-1 ring-white/[0.06]`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--pv-cizgi)] px-5 py-4">
           <div className="min-w-0">
-            <h2 id="slideover-title" className="text-base font-semibold tracking-tight text-slate-100">
+            <h2 id="slideover-title" className="text-base font-semibold tracking-tight text-[var(--pv-yazi)]">
               {title}
             </h2>
-            {description ? <p className="mt-0.5 text-sm text-slate-400">{description}</p> : null}
+            {description ? <p className="mt-0.5 text-sm text-[var(--pv-soluk)]">{description}</p> : null}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-slate-200"
+            className="rounded-lg p-1.5 text-[var(--pv-soluk)] transition hover:bg-[var(--pv-yuzey2)] hover:text-[var(--pv-yazi)]"
             aria-label="Kapat"
           >
             <X className="h-5 w-5" />

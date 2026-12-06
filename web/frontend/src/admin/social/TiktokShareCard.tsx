@@ -28,7 +28,7 @@ const PRIVACY_LABEL: Record<string, string> = {
 const primaryButton =
   "inline-flex h-10 items-center gap-2 rounded-xl bg-rose-600 px-5 text-sm font-semibold text-white transition hover:bg-rose-500 disabled:opacity-40";
 const fieldClass =
-  "w-full rounded-xl border border-slate-700/60 bg-slate-950/60 px-3.5 py-2.5 text-sm text-slate-100 outline-none focus:border-cyan-500/40";
+  "w-full rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-3.5 py-2.5 text-sm text-[var(--pv-yazi)] outline-none focus:border-[var(--pv-ana)]";
 
 /** Açıklama önerisi: aracın kendi başlığı + özeti + son karedeki yönlendirme. */
 function suggestedCaption(reel: SocialToolReel): string {
@@ -138,7 +138,7 @@ export function TiktokShareCard({ accessToken }: { accessToken: string }) {
 
   if (loadErr) {
     return (
-      <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-200">
+      <div className="rounded-2xl border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] p-4 text-xs text-[var(--pv-kirmizi)]">
         <p className="flex items-start gap-1.5">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>{loadErr}</span>
@@ -152,7 +152,7 @@ export function TiktokShareCard({ accessToken }: { accessToken: string }) {
 
   if (!creator) {
     return (
-      <p className="flex items-center gap-2 text-xs text-slate-400">
+      <p className="flex items-center gap-2 text-xs text-[var(--pv-soluk)]">
         <Loader2 className="h-3.5 w-3.5 animate-spin" /> TikTok hesabı okunuyor…
       </p>
     );
@@ -162,18 +162,18 @@ export function TiktokShareCard({ accessToken }: { accessToken: string }) {
     <section className="space-y-4">
       <header className="flex items-center gap-3">
         {creator.avatarUrl ? (
-          <img src={creator.avatarUrl} alt="" className="h-11 w-11 rounded-full border border-slate-700 object-cover" referrerPolicy="no-referrer" />
+          <img src={creator.avatarUrl} alt="" className="h-11 w-11 rounded-full border border-[var(--pv-cizgi)] object-cover" referrerPolicy="no-referrer" />
         ) : (
-          <div className="h-11 w-11 rounded-full bg-slate-800" />
+          <div className="h-11 w-11 rounded-full bg-[var(--pv-yuzey2)]" />
         )}
         <div className="min-w-0">
-          <p className="text-[11px] text-slate-400">TikTok’a şu hesapla paylaşılacak</p>
-          <p className="truncate text-sm font-semibold text-white">{creator.nickname || "TikTok hesabı"}</p>
+          <p className="text-[11px] text-[var(--pv-soluk)]">TikTok’a şu hesapla paylaşılacak</p>
+          <p className="truncate text-sm font-semibold text-[var(--pv-yazi)]">{creator.nickname || "TikTok hesabı"}</p>
         </div>
       </header>
 
       {reels.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-slate-700/60 px-4 py-5 text-center text-xs text-slate-400">
+        <p className="rounded-xl border border-dashed border-[var(--pv-cizgi)] px-4 py-5 text-center text-xs text-[var(--pv-soluk)]">
           Şu an hazır araç videosu yok. “Araç videoları” sekmesinde video hazır olunca burada seçilebilir.
         </p>
       ) : (
@@ -193,7 +193,7 @@ export function TiktokShareCard({ accessToken }: { accessToken: string }) {
               />
             ) : null}
             <label className="block">
-              <span className="text-[11px] font-medium text-slate-300">Video</span>
+              <span className="text-[11px] font-medium text-[var(--pv-yazi)]">Video</span>
               <select className={`${fieldClass} mt-1`} value={reelId} onChange={(e) => setReelId(e.target.value)}>
                 {reels.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -206,18 +206,18 @@ export function TiktokShareCard({ accessToken }: { accessToken: string }) {
 
           <div className="space-y-3">
             <label className="block">
-              <span className="text-xs font-medium text-slate-300">Açıklama</span>
+              <span className="text-xs font-medium text-[var(--pv-yazi)]">Açıklama</span>
               <textarea
                 className={`${fieldClass} mt-1 min-h-[120px] resize-y`}
                 value={caption}
                 maxLength={2200}
                 onChange={(e) => setCaption(e.target.value)}
               />
-              <span className="mt-0.5 block text-right text-[10px] text-slate-500">{caption.length}/2200</span>
+              <span className="mt-0.5 block text-right text-[10px] text-[var(--pv-soluk)]">{caption.length}/2200</span>
             </label>
 
             <label className="block">
-              <span className="text-xs font-medium text-slate-300">Bu videoyu kimler görebilir? (zorunlu)</span>
+              <span className="text-xs font-medium text-[var(--pv-yazi)]">Bu videoyu kimler görebilir? (zorunlu)</span>
               <select className={`${fieldClass} mt-1`} value={privacy} onChange={(e) => setPrivacy(e.target.value)}>
                 <option value="">Seçin…</option>
                 {creator.privacyOptions.map((o) => {
@@ -231,14 +231,14 @@ export function TiktokShareCard({ accessToken }: { accessToken: string }) {
                 })}
               </select>
               {creator.privacyOptions.length === 1 && creator.privacyOptions[0] === "SELF_ONLY" ? (
-                <span className="mt-0.5 block text-[11px] text-amber-300/90">
+                <span className="mt-0.5 block text-[11px] text-[var(--pv-sari)]">
                   Uygulama TikTok denetiminden geçene kadar yalnızca “Yalnız ben” seçilebilir ve TikTok hesabı paylaşım sırasında GİZLİ (özel hesap) olmalıdır.
                 </span>
               ) : null}
             </label>
 
             <fieldset className="space-y-1.5">
-              <legend className="text-xs font-medium text-slate-300">Etkileşim izinleri</legend>
+              <legend className="text-xs font-medium text-[var(--pv-yazi)]">Etkileşim izinleri</legend>
               {(
                 [
                   { label: "Yorumlara izin ver", value: allowComment, set: setAllowComment, off: creator.commentDisabled },
@@ -246,7 +246,7 @@ export function TiktokShareCard({ accessToken }: { accessToken: string }) {
                   { label: "Stitch’e izin ver", value: allowStitch, set: setAllowStitch, off: creator.stitchDisabled },
                 ] as const
               ).map((t) => (
-                <label key={t.label} className={`flex items-center gap-2 text-xs ${t.off ? "text-slate-600" : "text-slate-300"}`}>
+                <label key={t.label} className={`flex items-center gap-2 text-xs ${t.off ? "text-[var(--pv-soluk)]" : "text-[var(--pv-yazi)]"}`}>
                   <input
                     type="checkbox"
                     checked={t.value && !t.off}
@@ -260,50 +260,50 @@ export function TiktokShareCard({ accessToken }: { accessToken: string }) {
             </fieldset>
 
             <div className="space-y-1.5">
-              <label className="flex items-start gap-2 text-xs text-slate-300">
+              <label className="flex items-start gap-2 text-xs text-[var(--pv-yazi)]">
                 <input type="checkbox" className="mt-0.5" checked={disclosure} onChange={(e) => setDisclosure(e.target.checked)} />
                 <span>
                   İçeriği açıkla
-                  <span className="block text-[11px] text-slate-500">
+                  <span className="block text-[11px] text-[var(--pv-soluk)]">
                     Bu video kendini, bir markayı, ürünü ya da hizmeti tanıtıyor mu? (Varsayılan: kapalı)
                   </span>
                 </span>
               </label>
               {disclosure ? (
                 <div className="ml-6 space-y-1.5">
-                  <label className="flex items-center gap-2 text-xs text-slate-300">
+                  <label className="flex items-center gap-2 text-xs text-[var(--pv-yazi)]">
                     <input type="checkbox" checked={yourBrand} onChange={(e) => setYourBrand(e.target.checked)} />
                     Kendi markan
                   </label>
-                  <label className="flex items-center gap-2 text-xs text-slate-300">
+                  <label className="flex items-center gap-2 text-xs text-[var(--pv-yazi)]">
                     <input type="checkbox" checked={brandedContent} onChange={(e) => setBrandedContent(e.target.checked)} />
                     Markalı içerik
                   </label>
                   {disclosureMissing ? (
-                    <p className="text-[11px] text-amber-300/90">
+                    <p className="text-[11px] text-[var(--pv-sari)]">
                       İçeriğinin kendini mi, üçüncü bir tarafı mı, yoksa ikisini birden mi tanıttığını belirtmelisin.
                     </p>
                   ) : brandedContent ? (
-                    <p className="text-[11px] text-slate-400">Videon “Ücretli ortaklık” olarak etiketlenecek.</p>
+                    <p className="text-[11px] text-[var(--pv-soluk)]">Videon “Ücretli ortaklık” olarak etiketlenecek.</p>
                   ) : yourBrand ? (
-                    <p className="text-[11px] text-slate-400">Videon “Tanıtım içeriği” olarak etiketlenecek.</p>
+                    <p className="text-[11px] text-[var(--pv-soluk)]">Videon “Tanıtım içeriği” olarak etiketlenecek.</p>
                   ) : null}
                 </div>
               ) : null}
             </div>
 
             {tooLong ? (
-              <p className="text-[11px] text-rose-300">
+              <p className="text-[11px] text-[var(--pv-kirmizi)]">
                 Video {Math.round(durationSec ?? 0)} sn; bu hesabın sınırı {creator.maxVideoSeconds} sn. Paylaşım yapılamaz.
               </p>
             ) : null}
 
-            <p className="text-[11px] leading-relaxed text-slate-500">
+            <p className="text-[11px] leading-relaxed text-[var(--pv-soluk)]">
               Paylaşarak TikTok’un{" "}
               {disclosure && brandedContent ? (
                 <>
                   <a
-                    className="text-cyan-300 underline"
+                    className="text-[var(--pv-ana)] underline"
                     href="https://www.tiktok.com/legal/page/global/bc-policy/en"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -314,7 +314,7 @@ export function TiktokShareCard({ accessToken }: { accessToken: string }) {
                 </>
               ) : null}
               <a
-                className="text-cyan-300 underline"
+                className="text-[var(--pv-ana)] underline"
                 href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -329,15 +329,15 @@ export function TiktokShareCard({ accessToken }: { accessToken: string }) {
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 {busy ? "Gönderiliyor…" : "TikTok’ta paylaş"}
               </button>
-              {!privacy ? <span className="text-[11px] text-slate-500">Önce gizlilik düzeyini seç.</span> : null}
+              {!privacy ? <span className="text-[11px] text-[var(--pv-soluk)]">Önce gizlilik düzeyini seç.</span> : null}
             </div>
 
             {result ? (
               <p
                 className={`flex items-start gap-1.5 rounded-lg border px-3 py-2 text-xs leading-relaxed ${
                   result.ok
-                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
-                    : "border-rose-500/30 bg-rose-500/10 text-rose-200"
+                    ? "border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] text-[var(--pv-yesil)]"
+                    : "border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] text-[var(--pv-kirmizi)]"
                 }`}
               >
                 {result.ok ? <Check className="mt-0.5 h-3.5 w-3.5 shrink-0" /> : <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />}

@@ -57,7 +57,7 @@ export function SlideViewer({
   const last = slides.length - 1;
   const go = (delta: number) => onIndex(Math.min(last, Math.max(0, index + delta)));
   const arrow =
-    "absolute top-1/2 flex -translate-y-1/2 items-center justify-center rounded-full bg-slate-950/70 text-white backdrop-blur transition hover:bg-slate-950 disabled:pointer-events-none disabled:opacity-0";
+    "absolute top-1/2 flex -translate-y-1/2 items-center justify-center rounded-full bg-[var(--pv-yuzey)] text-[var(--pv-yazi)] backdrop-blur transition hover:bg-[var(--pv-yuzey)] disabled:pointer-events-none disabled:opacity-0";
   const size = large ? "h-10 w-10" : "h-7 w-7";
 
   return (
@@ -73,7 +73,7 @@ export function SlideViewer({
         type="button"
         onClick={onOpen}
         disabled={!onOpen}
-        className="block w-full overflow-hidden rounded-xl border border-slate-700/60 bg-slate-950"
+        className="block w-full overflow-hidden rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)]"
         style={{ aspectRatio: ratio }}
         title={onOpen ? "Tam önizleme" : undefined}
       >
@@ -93,7 +93,7 @@ export function SlideViewer({
         <ChevronRight className={large ? "h-6 w-6" : "h-4 w-4"} />
       </button>
 
-      <span className="absolute right-2 top-2 rounded-full bg-slate-950/75 px-2 py-0.5 text-[10px] font-semibold tabular-nums text-white">
+      <span className="absolute right-2 top-2 rounded-full bg-[var(--pv-yuzey)] px-2 py-0.5 text-[10px] font-semibold tabular-nums text-[var(--pv-yazi)]">
         {index + 1}/{slides.length}
       </span>
 
@@ -141,7 +141,7 @@ export function PostMediaPreview({
   if (!post.imageUrl) {
     return (
       <div
-        className="flex w-36 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-amber-500/30 bg-amber-500/5 text-amber-300/90"
+        className="flex w-36 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] text-[var(--pv-sari)]"
         style={{ aspectRatio: brand.ratio, maxHeight: 190 }}
       >
         <ImageOff className="h-4 w-4" />
@@ -161,10 +161,10 @@ export function PostMediaPreview({
             muted
             playsInline
             preload="none"
-            className="w-full rounded-xl border border-slate-700/60 bg-slate-950 object-cover transition group-hover:border-slate-500"
+            className="w-full rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] object-cover transition group-hover:border-slate-500"
             style={{ aspectRatio: "9 / 16", maxHeight: 190 }}
           />
-          <span className="absolute left-1.5 top-1.5 rounded-md bg-fuchsia-700 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+          <span className="absolute left-1.5 top-1.5 rounded-md bg-fuchsia-700 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--pv-yazi)]">
             REELS
           </span>
         </>
@@ -173,13 +173,13 @@ export function PostMediaPreview({
           src={post.imageUrl}
           alt=""
           loading="lazy"
-          className="w-full rounded-xl border border-slate-700/60 object-cover transition group-hover:border-slate-500"
+          className="w-full rounded-xl border border-[var(--pv-cizgi)] object-cover transition group-hover:border-slate-500"
           // Dikey kesim (Pinterest) kartı gereksiz uzatmasın: yükseklik sınırlı, oran doğru.
           style={{ aspectRatio: brand.ratio, maxHeight: 190 }}
         />
       )}
-      <span className="absolute inset-0 flex items-center justify-center rounded-xl bg-slate-950/0 opacity-0 transition group-hover:bg-slate-950/40 group-hover:opacity-100">
-        <Maximize2 className="h-5 w-5 text-white" />
+      <span className="absolute inset-0 flex items-center justify-center rounded-xl bg-[var(--pv-yuzey)] opacity-0 transition group-hover:bg-[var(--pv-yuzey)] group-hover:opacity-100">
+        <Maximize2 className="h-5 w-5 text-[var(--pv-yazi)]" />
       </span>
     </button>
   );

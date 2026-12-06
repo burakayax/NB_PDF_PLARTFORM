@@ -9,9 +9,9 @@ import {
 import { BosDurum, Katlanir } from "./analytics/AdminAnalytics";
 
 const STATUS: Record<string, { label: string; cls: string }> = {
-  DONE: { label: "Tamamlandı", cls: "bg-emerald-500/15 text-emerald-300" },
-  RUNNING: { label: "Sürüyor", cls: "bg-sky-500/15 text-sky-300" },
-  FAILED: { label: "Başarısız (iade)", cls: "bg-rose-500/15 text-rose-300" },
+  DONE: { label: "Tamamlandı", cls: "bg-[var(--pv-yesil-z)] text-[var(--pv-yesil)]" },
+  RUNNING: { label: "Sürüyor", cls: "bg-[var(--pv-ana-z)] text-[var(--pv-ana)]" },
+  FAILED: { label: "Başarısız (iade)", cls: "bg-[var(--pv-kirmizi-z)] text-[var(--pv-kirmizi)]" },
 };
 const CHARGE: Record<string, string> = { admin_exempt: "Yönetici (düşüm yok)", credit: "Kredi", monthly_then_credit: "Aylık hak → kredi" };
 const KIND: Record<string, string> = { annotated: "boyalı PDF", report: "rapor PDF" };
@@ -59,9 +59,9 @@ export function ContractReviewAdminSection({ accessToken }: { accessToken: strin
 
   return (
     <Katlanir baslik="Sözleşme Denetçisi kayıtları" aciklama="Onay, düşülen hak/kredi, iade, indirme ve PDF doğrulama (anlaşmazlık için delil)">
-      <div className="mb-4 rounded-xl border border-white/[0.08] bg-black/20 p-4">
-        <p className="text-[12px] font-bold text-slate-200">Kullanıcının elindeki PDF’i doğrula</p>
-        <p className="mt-1 text-[11.5px] leading-relaxed text-slate-400">
+      <div className="mb-4 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-4">
+        <p className="text-[12px] font-bold text-[var(--pv-yazi)]">Kullanıcının elindeki PDF’i doğrula</p>
+        <p className="mt-1 text-[11.5px] leading-relaxed text-[var(--pv-soluk)]">
           Kullanıcı “bu rapor yanlıştı” derse dosyayı buraya yükleyin. Dosyaya gömülü imzalı kayıt bizim ürettiğimiz rapor mu, içeriği
           değiştirilmiş mi ve ne zaman/kim için üretildi sorusu yanıtlanır. Kayıt yoksa dosya bizim çıktımız olarak doğrulanamaz.
         </p>
@@ -70,24 +70,24 @@ export function ContractReviewAdminSection({ accessToken }: { accessToken: strin
           type="button"
           disabled={busy}
           onClick={() => fileRef.current?.click()}
-          className="mt-2 rounded-lg border border-white/[0.1] px-3 py-1.5 text-[12px] font-semibold text-slate-200 transition hover:border-cyan-400/40 hover:text-cyan-200 disabled:opacity-50"
+          className="mt-2 rounded-lg border border-[var(--pv-cizgi)] px-3 py-1.5 text-[12px] font-semibold text-[var(--pv-yazi)] transition hover:border-[var(--pv-ana)] hover:text-[var(--pv-ana)] disabled:opacity-50"
         >
           {busy ? "Doğrulanıyor…" : "PDF seç ve doğrula"}
         </button>
-        {err && <p className="mt-2 text-[12px] text-rose-300">{err}</p>}
+        {err && <p className="mt-2 text-[12px] text-[var(--pv-kirmizi)]">{err}</p>}
         {verify && (
           <div className="mt-3 space-y-2 text-[12px]">
-            <p className={`font-bold ${verify.verified ? "text-emerald-300" : "text-rose-300"}`}>
+            <p className={`font-bold ${verify.verified ? "text-[var(--pv-yesil)]" : "text-[var(--pv-kirmizi)]"}`}>
               {verify.verified ? "DOĞRULANDI — gömülü rapor PDF PLATFORM tarafından üretilmiş ve değiştirilmemiş." : "DOĞRULANAMADI"}
             </p>
-            {verify.reason && <p className="text-slate-300">{verify.reason}</p>}
+            {verify.reason && <p className="text-[var(--pv-yazi)]">{verify.reason}</p>}
             {verify.checks?.map((c) => (
-              <p key={c.name} className={c.ok ? "text-emerald-300" : "text-rose-300"}>
+              <p key={c.name} className={c.ok ? "text-[var(--pv-yesil)]" : "text-[var(--pv-kirmizi)]"}>
                 {c.ok ? "✓" : "✕"} {c.name}
               </p>
             ))}
             {verify.log && (
-              <p className="text-slate-300">
+              <p className="text-[var(--pv-yazi)]">
                 İşlem {verify.log.id} · {verify.log.userEmail} · {verify.log.mode === "quick" ? "hızlı tarama" : "detaylı denetim"} · {verify.log.units} · onay{" "}
                 {ts(verify.log.consentAt)} UTC · durum {verify.log.status}
                 {verify.log.downloads.length > 0 &&
@@ -95,11 +95,11 @@ export function ContractReviewAdminSection({ accessToken }: { accessToken: strin
               </p>
             )}
             {verify.original && (
-              <details className="rounded-lg border border-white/[0.06] p-2">
-                <summary className="cursor-pointer font-semibold text-slate-200">Orijinal rapor (gömülü kayıttan)</summary>
-                <p className="mt-1 text-slate-200">{verify.original.headline}</p>
-                <p className="mt-1 text-slate-400">{verify.original.summary}</p>
-                <ul className="mt-1 list-disc pl-4 text-slate-300">
+              <details className="rounded-lg border border-[var(--pv-cizgi)] p-2">
+                <summary className="cursor-pointer font-semibold text-[var(--pv-yazi)]">Orijinal rapor (gömülü kayıttan)</summary>
+                <p className="mt-1 text-[var(--pv-yazi)]">{verify.original.headline}</p>
+                <p className="mt-1 text-[var(--pv-soluk)]">{verify.original.summary}</p>
+                <ul className="mt-1 list-disc pl-4 text-[var(--pv-yazi)]">
                   {verify.original.findings.map((f, i) => (
                     <li key={i}>
                       [{f.severity}] {f.title} — {f.clause}
@@ -109,7 +109,7 @@ export function ContractReviewAdminSection({ accessToken }: { accessToken: strin
                 </ul>
               </details>
             )}
-            {verify.note && <p className="text-[11px] text-slate-500">{verify.note}</p>}
+            {verify.note && <p className="text-[11px] text-[var(--pv-soluk)]">{verify.note}</p>}
           </div>
         )}
       </div>
@@ -120,12 +120,12 @@ export function ContractReviewAdminSection({ accessToken }: { accessToken: strin
         <BosDurum metin="Henüz Sözleşme Denetçisi kaydı yok." />
       ) : (
         <div className="overflow-x-auto">
-          <p className="mb-2 text-[11px] text-slate-500">
+          <p className="mb-2 text-[11px] text-[var(--pv-soluk)]">
             Son {rows.length} kayıt (toplam {total}).
           </p>
           <table className="w-full text-left text-[12px]">
             <thead>
-              <tr className="border-b border-white/[0.08] text-[11px] uppercase tracking-wide text-slate-400">
+              <tr className="border-b border-[var(--pv-cizgi)] text-[11px] uppercase tracking-wide text-[var(--pv-soluk)]">
                 <th className="py-2 pr-3 font-semibold">Onay zamanı</th>
                 <th className="py-2 pr-3 font-semibold">Kullanıcı</th>
                 <th className="py-2 pr-3 font-semibold">İşlem</th>
@@ -137,20 +137,20 @@ export function ContractReviewAdminSection({ accessToken }: { accessToken: strin
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id} className="border-b border-white/[0.04] align-top hover:bg-white/[0.02]">
-                  <td className="py-2 pr-3 font-mono text-[11px] text-slate-400">{ts(r.consentAt)}</td>
-                  <td className="max-w-[190px] truncate py-2 pr-3 text-slate-300">{r.userEmail}</td>
-                  <td className="py-2 pr-3 text-slate-200">{r.mode === "quick" ? "Hızlı tarama" : "Detaylı denetim"}</td>
-                  <td className="py-2 pr-3 text-slate-300">
-                    {r.units} <span className="text-slate-500">({CHARGE[r.chargeSource] ?? r.chargeSource})</span>
+                <tr key={r.id} className="border-b border-[var(--pv-cizgi)] align-top hover:bg-[var(--pv-yuzey)]">
+                  <td className="py-2 pr-3 font-mono text-[11px] text-[var(--pv-soluk)]">{ts(r.consentAt)}</td>
+                  <td className="max-w-[190px] truncate py-2 pr-3 text-[var(--pv-yazi)]">{r.userEmail}</td>
+                  <td className="py-2 pr-3 text-[var(--pv-yazi)]">{r.mode === "quick" ? "Hızlı tarama" : "Detaylı denetim"}</td>
+                  <td className="py-2 pr-3 text-[var(--pv-yazi)]">
+                    {r.units} <span className="text-[var(--pv-soluk)]">({CHARGE[r.chargeSource] ?? r.chargeSource})</span>
                   </td>
                   <td className="py-2 pr-3">
                     <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${STATUS[r.status]?.cls ?? ""}`}>{STATUS[r.status]?.label ?? r.status}</span>
-                    {r.refundedAt && <p className="mt-0.5 max-w-[200px] text-[10.5px] text-slate-500">{r.failReason}</p>}
+                    {r.refundedAt && <p className="mt-0.5 max-w-[200px] text-[10.5px] text-[var(--pv-soluk)]">{r.failReason}</p>}
                   </td>
-                  <td className="py-2 pr-3 text-slate-300">
+                  <td className="py-2 pr-3 text-[var(--pv-yazi)]">
                     {r.downloads.length === 0 ? (
-                      <span className="text-slate-500">yok</span>
+                      <span className="text-[var(--pv-soluk)]">yok</span>
                     ) : (
                       r.downloads.map((d, i) => (
                         <div key={i}>
@@ -163,7 +163,7 @@ export function ContractReviewAdminSection({ accessToken }: { accessToken: strin
                     <button
                       type="button"
                       onClick={() => void downloadAdminContractReviewProof(accessToken, r.id)}
-                      className="rounded-lg border border-white/[0.1] px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition hover:border-cyan-400/40 hover:text-cyan-200"
+                      className="rounded-lg border border-[var(--pv-cizgi)] px-2.5 py-1 text-[11px] font-semibold text-[var(--pv-yazi)] transition hover:border-[var(--pv-ana)] hover:text-[var(--pv-ana)]"
                     >
                       İndir
                     </button>

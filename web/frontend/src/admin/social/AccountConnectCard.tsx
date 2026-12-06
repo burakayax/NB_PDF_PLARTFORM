@@ -13,7 +13,7 @@ import { BRANDS, PlatformBadge } from "./platformBrand";
  */
 
 const ghostButton =
-  "inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-700/60 bg-slate-900/50 px-3 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white disabled:opacity-40";
+  "inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-3 text-xs font-medium text-[var(--pv-yazi)] transition hover:border-slate-500 hover:text-[var(--pv-yazi)] disabled:opacity-40";
 
 type Props = {
   spec: SocialPlatformSpec;
@@ -53,14 +53,14 @@ export function AccountConnectCard({ spec, account, busy, onSave, onDisconnect, 
   const hasInput = Object.values(draft).some((v) => v.trim());
 
   const state = live
-    ? { label: "Yayında", className: "border-emerald-500/30 bg-emerald-500/10 text-emerald-200" }
+    ? { label: "Yayında", className: "border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] text-[var(--pv-yesil)]" }
     : connected
-      ? { label: "Duraklatıldı", className: "border-amber-500/30 bg-amber-500/10 text-amber-200" }
-      : { label: "Bağlı değil", className: "border-slate-600/50 bg-slate-800/70 text-slate-400" };
+      ? { label: "Duraklatıldı", className: "border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] text-[var(--pv-sari)]" }
+      : { label: "Bağlı değil", className: "border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] text-[var(--pv-soluk)]" };
 
   return (
     <article
-      className="overflow-hidden rounded-2xl border bg-slate-900/40 transition"
+      className="overflow-hidden rounded-2xl border bg-[var(--pv-yuzey)] transition"
       style={{ borderColor: live ? brand.accent : "rgba(51,65,85,0.5)" }}
     >
       <div className="flex flex-wrap items-center gap-3 p-4">
@@ -68,12 +68,12 @@ export function AccountConnectCard({ spec, account, busy, onSave, onDisconnect, 
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h4 className="truncate text-sm font-semibold text-white">{brand.label}</h4>
+            <h4 className="truncate text-sm font-semibold text-[var(--pv-yazi)]">{brand.label}</h4>
             <span className={`rounded-md border px-1.5 py-0.5 text-[10px] font-medium ${state.className}`}>
               {state.label}
             </span>
           </div>
-          <p className="mt-0.5 truncate text-[11px] text-slate-400">
+          <p className="mt-0.5 truncate text-[11px] text-[var(--pv-soluk)]">
             {connected
               ? `${total} anahtar kayıtlı · ${spec.imageRequired ? "görsel zorunlu" : "görsel isteğe bağlı"}`
               : `${filled}/${total} anahtar girildi · ${brand.where}`}
@@ -107,32 +107,32 @@ export function AccountConnectCard({ spec, account, busy, onSave, onDisconnect, 
       </div>
 
       {account?.lastError ? (
-        <p className="mx-4 mb-4 flex items-start gap-1.5 rounded-lg border border-rose-500/25 bg-rose-500/10 px-3 py-2 text-[11px] leading-relaxed text-rose-200">
+        <p className="mx-4 mb-4 flex items-start gap-1.5 rounded-lg border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-3 py-2 text-[11px] leading-relaxed text-[var(--pv-kirmizi)]">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>{account.lastError}</span>
         </p>
       ) : null}
 
       {open ? (
-        <div className="space-y-3 border-t border-slate-700/40 bg-slate-950/30 p-4">
+        <div className="space-y-3 border-t border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-4">
           {spec.fields.filter((f) => !oauth?.hiddenFields?.includes(f.key)).map((field) => {
             const saved = account?.filledFields.includes(field.key) ?? false;
             const show = visible[field.key] ?? false;
             return (
               <label key={field.key} className="block">
-                <span className="flex items-center gap-2 text-xs font-medium text-slate-300">
+                <span className="flex items-center gap-2 text-xs font-medium text-[var(--pv-yazi)]">
                   {field.label}
                   {saved ? (
-                    <span className="inline-flex items-center gap-0.5 rounded bg-emerald-500/10 px-1.5 py-px text-[10px] text-emerald-300">
+                    <span className="inline-flex items-center gap-0.5 rounded bg-[var(--pv-yesil-z)] px-1.5 py-px text-[10px] text-[var(--pv-yesil)]">
                       <Check className="h-2.5 w-2.5" />
                       kayıtlı
                     </span>
                   ) : null}
                 </span>
-                <span className="mt-0.5 block text-[11px] text-slate-400">{field.help}</span>
+                <span className="mt-0.5 block text-[11px] text-[var(--pv-soluk)]">{field.help}</span>
                 <span className="relative mt-1.5 block">
                   <input
-                    className="w-full rounded-xl border border-slate-700/60 bg-slate-950/60 px-3.5 py-2.5 pr-10 font-mono text-xs text-slate-100 outline-none transition placeholder:font-sans placeholder:text-slate-400 focus:border-cyan-500/40 focus:ring-2 focus:ring-cyan-500/15"
+                    className="w-full rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-3.5 py-2.5 pr-10 font-mono text-xs text-[var(--pv-yazi)] outline-none transition placeholder:font-sans placeholder:text-[var(--pv-soluk)] focus:border-[var(--pv-ana)] focus:ring-2 focus:ring-cyan-500/15"
                     type={show ? "text" : "password"}
                     autoComplete="off"
                     spellCheck={false}
@@ -142,7 +142,7 @@ export function AccountConnectCard({ spec, account, busy, onSave, onDisconnect, 
                   />
                   <button
                     type="button"
-                    className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1.5 text-slate-400 transition hover:text-slate-200"
+                    className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1.5 text-[var(--pv-soluk)] transition hover:text-[var(--pv-yazi)]"
                     onClick={() => setVisible((v) => ({ ...v, [field.key]: !show }))}
                     aria-label={show ? "Gizle" : "Göster"}
                   >
@@ -154,16 +154,16 @@ export function AccountConnectCard({ spec, account, busy, onSave, onDisconnect, 
           })}
 
           {oauth ? (
-            <div className="space-y-2 rounded-xl border border-slate-700/50 bg-slate-900/50 p-3 text-[11px] leading-relaxed text-slate-300">
+            <div className="space-y-2 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-3 text-[11px] leading-relaxed text-[var(--pv-yazi)]">
               <p>
-                <strong className="text-slate-100">1.</strong> {oauth.redirectHint} şu adresi aynen yaz:
+                <strong className="text-[var(--pv-yazi)]">1.</strong> {oauth.redirectHint} şu adresi aynen yaz:
               </p>
-              <code className="block break-all rounded-lg bg-slate-950/70 px-2.5 py-2 font-mono text-[11px] text-cyan-200 select-all">
+              <code className="block break-all rounded-lg bg-[var(--pv-yuzey)] px-2.5 py-2 font-mono text-[11px] text-[var(--pv-ana)] select-all">
                 {oauth.redirectUri}
               </code>
               <p>
-                <strong className="text-slate-100">2.</strong> Yukarıya {oauth.requiredLabels} değerlerini yazıp
-                kaydet. <strong className="text-slate-100">3.</strong> Sonra aşağıdaki düğmeyle {oauth.provider} hesabına izin ver
+                <strong className="text-[var(--pv-yazi)]">2.</strong> Yukarıya {oauth.requiredLabels} değerlerini yazıp
+                kaydet. <strong className="text-[var(--pv-yazi)]">3.</strong> Sonra aşağıdaki düğmeyle {oauth.provider} hesabına izin ver
                 (anahtarlar otomatik kaydedilir).
               </p>
               <button
@@ -184,7 +184,7 @@ export function AccountConnectCard({ spec, account, busy, onSave, onDisconnect, 
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <button
               type="button"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-cyan-600 px-4 text-xs font-semibold text-white transition hover:bg-cyan-500 disabled:opacity-40"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--pv-dugme)] px-4 text-xs font-semibold text-white transition hover:bg-[var(--pv-dugme)] disabled:opacity-40"
               disabled={busy || !hasInput}
               onClick={() => {
                 onSave(spec.platform, draft, account?.enabled ?? true);
@@ -216,7 +216,7 @@ export function AccountConnectCard({ spec, account, busy, onSave, onDisconnect, 
                 </button>
                 <button
                   type="button"
-                  className={`${ghostButton} ml-auto text-rose-300 hover:border-rose-500/50 hover:text-rose-200`}
+                  className={`${ghostButton} ml-auto text-[var(--pv-kirmizi)] hover:border-[var(--pv-kirmizi)] hover:text-[var(--pv-kirmizi)]`}
                   disabled={busy}
                   onClick={() => onDisconnect(spec.platform)}
                 >
@@ -231,13 +231,13 @@ export function AccountConnectCard({ spec, account, busy, onSave, onDisconnect, 
             <p
               className={`mt-3 rounded-lg border px-3 py-2 text-xs leading-relaxed ${
                 testResult.ok
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
-                  : "border-rose-500/30 bg-rose-500/10 text-rose-200"
+                  ? "border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] text-[var(--pv-yesil)]"
+                  : "border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] text-[var(--pv-kirmizi)]"
               }`}
             >
               {testResult.message}
               {testResult.ok ? (
-                <span className="mt-1 block text-emerald-300/90">
+                <span className="mt-1 block text-[var(--pv-yesil)]">
                   Bu, anahtarların geçerli olduğunu gösterir. Paylaşım yetkisinin kesin kanıtı
                   gerçek bir gönderidir — bir taslağı “Şimdi paylaş” ile deneyebilirsin.
                 </span>

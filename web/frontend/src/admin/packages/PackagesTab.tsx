@@ -114,11 +114,11 @@ const PLAN_LABEL: Record<PlanKey, string> = {
 
 /** Tailwind sınıfları tam yazılmalı (dinamik birleştirme derlenmez). */
 const ACCENT: Record<PlanKey, { ring: string; chip: string; dot: string; text: string }> = {
-  FREE: { ring: "border-slate-500/25", chip: "bg-slate-500/15 text-slate-200", dot: "bg-slate-400", text: "text-slate-200" },
-  STARTER: { ring: "border-sky-400/25", chip: "bg-sky-500/15 text-sky-200", dot: "bg-sky-400", text: "text-sky-200" },
-  PLUS: { ring: "border-violet-400/25", chip: "bg-violet-500/15 text-violet-200", dot: "bg-violet-400", text: "text-violet-200" },
-  PRO: { ring: "border-cyan-400/35", chip: "bg-cyan-500/15 text-cyan-200", dot: "bg-cyan-400", text: "text-cyan-200" },
-  BUSINESS: { ring: "border-amber-400/30", chip: "bg-amber-500/15 text-amber-200", dot: "bg-amber-400", text: "text-amber-200" },
+  FREE: { ring: "border-slate-500/25", chip: "bg-slate-500/15 text-[var(--pv-yazi)]", dot: "bg-slate-400", text: "text-[var(--pv-yazi)]" },
+  STARTER: { ring: "border-[var(--pv-ana)]", chip: "bg-[var(--pv-ana-z)] text-[var(--pv-ana)]", dot: "bg-sky-400", text: "text-[var(--pv-ana)]" },
+  PLUS: { ring: "border-[var(--pv-ana)]", chip: "bg-[var(--pv-ana-z)] text-[var(--pv-ana)]", dot: "bg-violet-400", text: "text-[var(--pv-ana)]" },
+  PRO: { ring: "border-[var(--pv-ana)]", chip: "bg-[var(--pv-ana-z)] text-[var(--pv-ana)]", dot: "bg-cyan-400", text: "text-[var(--pv-ana)]" },
+  BUSINESS: { ring: "border-[var(--pv-sari-c)]", chip: "bg-[var(--pv-sari-z)] text-[var(--pv-sari)]", dot: "bg-amber-400", text: "text-[var(--pv-sari)]" },
 };
 
 const num = (s: string): number => {
@@ -154,15 +154,15 @@ function groupByCategory(keys: string[]): Array<{ cat: string; label: string; ke
 
 /* ───────────────────────── Küçük yapı taşları ───────────────────────── */
 
-const SURFACE = "rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.035] to-white/[0.01]";
+const SURFACE = "rounded-2xl border border-[var(--pv-cizgi)] bg-gradient-to-b from-white/[0.035] to-white/[0.01]";
 
 function Panel({ title, help, right, children }: { title: string; help?: string; right?: ReactNode; children: ReactNode }) {
   return (
     <section className={SURFACE}>
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.06] px-5 py-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--pv-cizgi)] px-5 py-4">
         <div className="min-w-0">
-          <h3 className="text-[15px] font-black tracking-tight text-white">{title}</h3>
-          {help ? <p className="mt-1 max-w-3xl text-[12.5px] leading-relaxed text-slate-400">{help}</p> : null}
+          <h3 className="text-[15px] font-black tracking-tight text-[var(--pv-yazi)]">{title}</h3>
+          {help ? <p className="mt-1 max-w-3xl text-[12.5px] leading-relaxed text-[var(--pv-soluk)]">{help}</p> : null}
         </div>
         {right}
       </div>
@@ -191,7 +191,7 @@ function GhostButton({ onClick, children, disabled }: { onClick: () => void; chi
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className="rounded-xl border border-white/[0.12] px-3.5 py-2 text-[12.5px] font-semibold text-slate-200 transition hover:bg-white/[0.06] disabled:opacity-40"
+      className="rounded-xl border border-[var(--pv-cizgi)] px-3.5 py-2 text-[12.5px] font-semibold text-[var(--pv-yazi)] transition hover:bg-[var(--pv-yuzey2)] disabled:opacity-40"
     >
       {children}
     </button>
@@ -203,10 +203,10 @@ function SaveBar({ dirty, busy, onSave, onDiscard, label }: { dirty: boolean; bu
   return (
     <div
       className={`sticky bottom-4 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-3 backdrop-blur-md transition ${
-        dirty ? "border-amber-400/30 bg-slate-950/90 shadow-2xl" : "border-white/[0.06] bg-slate-950/60"
+        dirty ? "border-[var(--pv-sari-c)] bg-[var(--pv-yuzey)] shadow-2xl" : "border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)]"
       }`}
     >
-      <p className={`text-[13px] ${dirty ? "font-semibold text-amber-200" : "text-slate-500"}`}>
+      <p className={`text-[13px] ${dirty ? "font-semibold text-[var(--pv-sari)]" : "text-[var(--pv-soluk)]"}`}>
         {dirty ? "Kaydedilmemiş değişiklikleriniz var." : "Tüm değişiklikler kayıtlı."}
       </p>
       <div className="flex items-center gap-2">
@@ -223,14 +223,14 @@ function SaveBar({ dirty, busy, onSave, onDiscard, label }: { dirty: boolean; bu
 
 function Tabs<T extends string>({ value, onChange, items }: { value: T; onChange: (v: T) => void; items: Array<{ id: T; label: string; badge?: string | null }> }) {
   return (
-    <div className="inline-flex flex-wrap gap-1 rounded-2xl border border-white/[0.08] bg-black/25 p-1">
+    <div className="inline-flex flex-wrap gap-1 rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-1">
       {items.map((t) => (
         <button
           key={t.id}
           type="button"
           onClick={() => onChange(t.id)}
           className={`flex items-center gap-2 rounded-xl px-4 py-2 text-[13px] font-bold transition ${
-            value === t.id ? "bg-cyan-500/20 text-cyan-100 shadow-inner" : "text-slate-400 hover:text-slate-200"
+            value === t.id ? "bg-[var(--pv-ana-z)] text-[var(--pv-ana)] shadow-inner" : "text-[var(--pv-soluk)] hover:text-[var(--pv-yazi)]"
           }`}
         >
           {t.label}
@@ -557,9 +557,9 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
 
   if (loadErr) {
     return (
-      <div className="rounded-2xl border border-rose-500/30 bg-rose-500/[0.08] p-6 text-sm text-rose-100">
+      <div className="rounded-2xl border border-[var(--pv-kirmizi)] bg-rose-500/[0.08] p-6 text-sm text-rose-100">
         <p className="font-bold">Paket ve fiyat bilgileri yüklenemedi.</p>
-        <p className="mt-1 text-rose-200/80">{loadErr}</p>
+        <p className="mt-1 text-[var(--pv-kirmizi)]">{loadErr}</p>
         <div className="mt-4">
           <GhostButton onClick={reload}>Tekrar dene</GhostButton>
         </div>
@@ -567,11 +567,11 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
     );
   }
   if (!payload || !planForms || !cat || !limitForms) {
-    return <p className="px-2 py-10 text-center text-sm text-slate-400">Paket ve fiyat bilgileri yükleniyor…</p>;
+    return <p className="px-2 py-10 text-center text-sm text-[var(--pv-soluk)]">Paket ve fiyat bilgileri yükleniyor…</p>;
   }
 
   if (!book) {
-    return <p className="px-2 py-10 text-center text-sm text-slate-400">Fiyatlar yükleniyor…</p>;
+    return <p className="px-2 py-10 text-center text-sm text-[var(--pv-soluk)]">Fiyatlar yükleniyor…</p>;
   }
 
   return (
@@ -579,9 +579,9 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
       {/* Başlık */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300/80">Satış ayarları</p>
-          <h2 className="mt-1 text-2xl font-black tracking-tight text-white">Paket ve fiyat</h2>
-          <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-slate-400">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--pv-ana)]">Satış ayarları</p>
+          <h2 className="mt-1 text-2xl font-black tracking-tight text-[var(--pv-yazi)]">Paket ve fiyat</h2>
+          <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-[var(--pv-soluk)]">
             Müşterinin ne ödediğini, her paketin işlem limitlerini, hangi pakette hangi araçların açık olduğunu ve ana sayfadaki fiyat kartlarında ne yazdığını buradan yönetirsiniz.
           </p>
         </div>
@@ -607,11 +607,11 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
       {tab === "prices" ? (
         <div className="space-y-6">
           {drift.length > 0 && !pricesDirty ? (
-            <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-amber-400/30 bg-amber-500/[0.07] p-4">
+            <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-[var(--pv-sari-c)] bg-amber-500/[0.07] p-4">
               <div className="flex items-start gap-3">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
-                <div className="text-[13px] leading-relaxed text-amber-100/90">
-                  <p className="font-bold text-amber-200">Bazı fiyatlar, kodda tanımlı güncel fiyattan farklı.</p>
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--pv-sari)]" />
+                <div className="text-[13px] leading-relaxed text-[var(--pv-sari)]">
+                  <p className="font-bold text-[var(--pv-sari)]">Bazı fiyatlar, kodda tanımlı güncel fiyattan farklı.</p>
                   <p className="mt-1">
                     Müşteri <strong>burada yazanı</strong> öder. Farklı olanlar: {drift.join(", ")}. Bilerek değiştirdiyseniz sorun yok; eski bir kayıtsa
                     “Güncel fiyatları yükle” ile düzeltip kaydedin.
@@ -646,43 +646,43 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
 
                   {paid && row ? (
                     <>
-                      <p className="mt-4 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Türkiye · aylık (KDV dahil)</p>
+                      <p className="mt-4 text-[11px] font-semibold uppercase tracking-wide text-[var(--pv-soluk)]">Türkiye · aylık (KDV dahil)</p>
                       <PriceInput symbol="₺" value={row.tryGrossMonthly} onChange={(v) => setPrice(paid, "tryGrossMonthly", v)} />
 
                       {yearlySold ? (
                         <>
-                          <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Türkiye · yıllık (KDV dahil)</p>
+                          <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-[var(--pv-soluk)]">Türkiye · yıllık (KDV dahil)</p>
                           <PriceInput symbol="₺" value={row.tryGrossYearly} onChange={(v) => setPrice(paid, "tryGrossYearly", v)} />
                           {Math.round(num(row.tryGrossYearly) * 100) % 1200 !== 0 && (
-                            <p className="mt-1 text-[11.5px] font-semibold text-amber-300">
+                            <p className="mt-1 text-[11.5px] font-semibold text-[var(--pv-sari)]">
                               Dikkat: 12&apos;ye tam bölünmüyor; kartta &quot;ayda&quot; rakamı küsuratlı çıkar. Tam sayı için 12&apos;nin katı girin.
                             </p>
                           )}
                         </>
                       ) : (
-                        <p className="mt-3 text-[12px] text-slate-500">Yıllık satılmıyor (yalnız aylık)</p>
+                        <p className="mt-3 text-[12px] text-[var(--pv-soluk)]">Yıllık satılmıyor (yalnız aylık)</p>
                       )}
 
-                      <p className="mt-4 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Yurt dışı · aylık (USD)</p>
+                      <p className="mt-4 text-[11px] font-semibold uppercase tracking-wide text-[var(--pv-soluk)]">Yurt dışı · aylık (USD)</p>
                       <PriceInput symbol="$" value={row.usdMonthly} onChange={(v) => setPrice(paid, "usdMonthly", v)} />
                       {yearlySold ? (
                         <>
-                          <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Yurt dışı · yıllık (USD)</p>
+                          <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-[var(--pv-soluk)]">Yurt dışı · yıllık (USD)</p>
                           <PriceInput symbol="$" value={row.usdYearly} onChange={(v) => setPrice(paid, "usdYearly", v)} />
                         </>
                       ) : null}
 
-                      <dl className="mt-4 space-y-1.5 border-t border-white/[0.06] pt-3 text-[12px]">
+                      <dl className="mt-4 space-y-1.5 border-t border-[var(--pv-cizgi)] pt-3 text-[12px]">
                         <Row label="Yıllık indirim" value={yearlySold ? `%${disc}` : "—"} />
                         <Row label="Ayda (yıllık öderse)" value={yearlySold ? fmtTry(Math.round((y / 12) * 100) / 100) : "—"} />
                         <Row label="KDV hariç aylık" value={fmtTry(Math.round((m / (1 + vat)) * 100) / 100)} />
                       </dl>
                     </>
                   ) : (
-                    <p className="mt-4 text-[26px] font-black leading-none text-white">₺0</p>
+                    <p className="mt-4 text-[26px] font-black leading-none text-[var(--pv-yazi)]">₺0</p>
                   )}
 
-                  <dl className="mt-3 space-y-1.5 border-t border-white/[0.06] pt-3 text-[12px]">
+                  <dl className="mt-3 space-y-1.5 border-t border-[var(--pv-cizgi)] pt-3 text-[12px]">
                     <Row label="Aylık sunucu işlemi" value={lim.monthlyOperationLimit >= 999999 ? "Sınırsız" : fmtNum(lim.monthlyOperationLimit)} />
                     <Row label="Günlük işlem" value={lim.dailyOperationLimit == null ? "Sınır yok" : fmtNum(lim.dailyOperationLimit)} />
                     <Row label="Dosya boyutu" value={`${fmtNum(lim.fileSizeLimitMB)} MB`} />
@@ -691,9 +691,9 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
                   </dl>
 
                   <div className="mt-auto pt-3">
-                    <p className="text-[11.5px] text-slate-500">
-                      <span className="font-bold text-emerald-300">{st.completed}</span> ödeme tamamlandı
-                      {st.pending > 0 ? <span className="text-amber-300/90"> · {st.pending} beklemede</span> : null}
+                    <p className="text-[11.5px] text-[var(--pv-soluk)]">
+                      <span className="font-bold text-[var(--pv-yesil)]">{st.completed}</span> ödeme tamamlandı
+                      {st.pending > 0 ? <span className="text-[var(--pv-sari)]"> · {st.pending} beklemede</span> : null}
                     </p>
                   </div>
                 </div>
@@ -707,12 +707,12 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
             help="Ek koltuk fiyatı buradan değişir. Havuz sayıları (5 dahil koltuk, işlem ve imza havuzu) kodda tanımlıdır; ekranlar, e-postalar ve ödeme aynı sayıları taşıdığı için birlikte güncellenmeleri gerekir."
           >
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-xl border border-white/[0.08] bg-black/20 p-4">
-                <p className="text-[11.5px] font-semibold text-slate-500">Ek koltuk · TL / ay (KDV dahil)</p>
+              <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-4">
+                <p className="text-[11.5px] font-semibold text-[var(--pv-soluk)]">Ek koltuk · TL / ay (KDV dahil)</p>
                 <PriceInput symbol="₺" value={book.extraSeat.tryGrossMonthly} onChange={(v) => setBook((p) => (p ? { ...p, extraSeat: { ...p.extraSeat, tryGrossMonthly: v } } : p))} />
               </div>
-              <div className="rounded-xl border border-white/[0.08] bg-black/20 p-4">
-                <p className="text-[11.5px] font-semibold text-slate-500">Ek koltuk · USD / ay</p>
+              <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-4">
+                <p className="text-[11.5px] font-semibold text-[var(--pv-soluk)]">Ek koltuk · USD / ay</p>
                 <PriceInput symbol="$" value={book.extraSeat.usdMonthly} onChange={(v) => setBook((p) => (p ? { ...p, extraSeat: { ...p.extraSeat, usdMonthly: v } } : p))} />
               </div>
               <Stat label="Dahil koltuk" value={`${cat.team.includedSeats} kişi`} sub={`En çok ${cat.team.maxTotalSeats} kişi`} />
@@ -720,7 +720,7 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
             </div>
           </Panel>
 
-          <p className="text-[12px] leading-relaxed text-slate-500">
+          <p className="text-[12px] leading-relaxed text-[var(--pv-soluk)]">
             Tüm fiyatlar buradan değişir ve ödeme ekranı, ana sayfa kartları ile fatura aynı tutarı kullanır. Varsayılan değerler koddaki güncel fiyatlardır; hiç kayıt yapmasanız da
             müşteri bunları görür. Türkiye fiyatları KDV dahildir; yurt dışı (USD) fiyatlara KDV, ihracat istisnası kapalıyken ödeme ekranında eklenir.
           </p>
@@ -742,14 +742,14 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
       {/* ═════════════ LİMİTLER ═════════════ */}
       {tab === "limits" ? (
         <div className="space-y-6">
-          <div className="rounded-2xl border border-cyan-400/20 bg-cyan-500/[0.05] px-4 py-3 text-[13px] leading-relaxed text-cyan-100/85">
-            <strong className="text-cyan-200">Bu bölüm gerçek limitleri belirler.</strong> Sunucuda işlenen araçlar (sıkıştırma, Word ↔ PDF, OCR, yapay zekâ…) bu sayılara göre çalışır;
+          <div className="rounded-2xl border border-[var(--pv-ana)] bg-cyan-500/[0.05] px-4 py-3 text-[13px] leading-relaxed text-[var(--pv-ana)]">
+            <strong className="text-[var(--pv-ana)]">Bu bölüm gerçek limitleri belirler.</strong> Sunucuda işlenen araçlar (sıkıştırma, Word ↔ PDF, OCR, yapay zekâ…) bu sayılara göre çalışır;
             cihazda çalışan araçlar (birleştir, böl, döndür…) sunucuya gitmediği için sınırsızdır. Kaydettiğiniz değer yeni işlemlerden itibaren geçerlidir; yalnız değiştirdiğiniz
             paketler sabitlenir, dokunmadıklarınız kodu izlemeye devam eder.
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[12.5px] text-slate-400">Altındaki “Kod: …” notu, kodda tanımlı varsayılandan farklı olduğunu gösterir.</p>
+            <p className="text-[12.5px] text-[var(--pv-soluk)]">Altındaki “Kod: …” notu, kodda tanımlı varsayılandan farklı olduğunu gösterir.</p>
             <GhostButton onClick={loadCodeLimits}>Kod değerlerini yükle</GhostButton>
           </div>
 
@@ -774,8 +774,8 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
                     onChange={(v) => patchLimit(k, { daily: v })}
                     codeNote={(code.dailyOperationLimit === null) !== f.dailyUnlimited || (!f.dailyUnlimited && code.dailyOperationLimit !== Math.round(num(f.daily))) ? `Kod: ${code.dailyOperationLimit === null ? "sınır yok" : fmtNum(code.dailyOperationLimit)}` : null}
                     extra={
-                      <label className="mt-1.5 flex cursor-pointer items-center gap-2 text-[12px] text-slate-300">
-                        <input type="checkbox" checked={f.dailyUnlimited} onChange={(e) => patchLimit(k, { dailyUnlimited: e.target.checked })} className="h-3.5 w-3.5 rounded border-white/25 accent-cyan-500" />
+                      <label className="mt-1.5 flex cursor-pointer items-center gap-2 text-[12px] text-[var(--pv-yazi)]">
+                        <input type="checkbox" checked={f.dailyUnlimited} onChange={(e) => patchLimit(k, { dailyUnlimited: e.target.checked })} className="h-3.5 w-3.5 rounded border-[var(--pv-cizgi)] accent-cyan-500" />
                         Günlük sınır yok
                       </label>
                     }
@@ -812,13 +812,13 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
                     onChange={(v) => patchLimit(k, { ai: v })}
                     codeNote={k !== "FREE" && codeAi !== Math.round(num(f.ai)) ? `Kod: ${codeAi}` : null}
                   />
-                  {err ? <p className="text-[12px] font-semibold text-rose-300">Düzeltin: {err}.</p> : null}
+                  {err ? <p className="text-[12px] font-semibold text-[var(--pv-kirmizi)]">Düzeltin: {err}.</p> : null}
                 </div>
               );
             })}
           </div>
 
-          <p className="text-[12px] leading-relaxed text-slate-500">
+          <p className="text-[12px] leading-relaxed text-[var(--pv-soluk)]">
             Ana sayfadaki kart yazıları, e-postalar ve SEO sayfalarındaki metinlerde geçen sayılar bu ekrandan değişmez; limiti değiştirirseniz “Ana sayfa kartları” sekmesindeki ilgili madde metnini de
             güncelleyin. Kullanıcıya özel günlük hak, kullanıcı detayından verilmeye devam eder ve plan limitinin yerine geçer.
           </p>
@@ -840,8 +840,8 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
       {/* ═════════════ ERİŞİM VE LİMİTLER ═════════════ */}
       {tab === "access" ? (
         <div className="space-y-6">
-          <div className="rounded-2xl border border-cyan-400/20 bg-cyan-500/[0.05] px-4 py-3 text-[13px] leading-relaxed text-cyan-100/85">
-            <strong className="text-cyan-200">Bu bölüm gerçek erişimi belirler.</strong> Kaydettiğinizde kullanıcılar hangi aracı kullanabildiğini hemen bu kurala göre görür.
+          <div className="rounded-2xl border border-[var(--pv-ana)] bg-cyan-500/[0.05] px-4 py-3 text-[13px] leading-relaxed text-[var(--pv-ana)]">
+            <strong className="text-[var(--pv-ana)]">Bu bölüm gerçek erişimi belirler.</strong> Kaydettiğinizde kullanıcılar hangi aracı kullanabildiğini hemen bu kurala göre görür.
             Başlangıç kartındaki “Hangileri?” listesi de buradan otomatik oluşur. Kart yazıları ayrıdır ve “Ana sayfa kartları” sekmesinden yönetilir.
           </div>
 
@@ -850,13 +850,13 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
             help="Satırlar araç, sütunlar paket. İşaretli kutu, o pakette aracın açık olduğu anlamına gelir; kapalı araç uygulamada kilitli görünür. Kategori satırındaki düğmeler o kategorinin tamamını açar/kapatır."
             right={
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--pv-soluk)]" />
                 <input
                   type="search"
                   value={toolQuery}
                   onChange={(e) => setToolQuery(e.target.value)}
                   placeholder="Araç ara…"
-                  className="w-48 rounded-xl border border-white/[0.1] bg-white/[0.04] py-2 pl-9 pr-3 text-[12.5px] text-slate-100 outline-none placeholder:text-slate-500 focus:border-cyan-400/40"
+                  className="w-48 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] py-2 pl-9 pr-3 text-[12.5px] text-[var(--pv-yazi)] outline-none placeholder:text-[var(--pv-soluk)] focus:border-[var(--pv-ana)]"
                 />
               </div>
             }
@@ -866,17 +866,17 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
               {PLAN_KEYS.map((k) => {
                 const on = planForms[k].features.filter((f) => featureKeys.includes(f)).length;
                 return (
-                  <div key={k} className={`rounded-xl border bg-black/20 px-3 py-2.5 ${ACCENT[k].ring}`}>
+                  <div key={k} className={`rounded-xl border bg-[var(--pv-yuzey2)] px-3 py-2.5 ${ACCENT[k].ring}`}>
                     <p className={`text-[11px] font-black uppercase tracking-wide ${ACCENT[k].text}`}>{PLAN_LABEL[k]}</p>
-                    <p className="mt-0.5 text-lg font-black tabular-nums text-white">
+                    <p className="mt-0.5 text-lg font-black tabular-nums text-[var(--pv-yazi)]">
                       {on}
-                      <span className="text-[12px] font-semibold text-slate-500"> / {featureKeys.length} araç</span>
+                      <span className="text-[12px] font-semibold text-[var(--pv-soluk)]"> / {featureKeys.length} araç</span>
                     </p>
                     <div className="mt-1.5 flex gap-2">
-                      <button type="button" onClick={() => setAllFeatures(k, featureKeys, true)} className="text-[10.5px] font-semibold text-cyan-300 hover:underline">
+                      <button type="button" onClick={() => setAllFeatures(k, featureKeys, true)} className="text-[10.5px] font-semibold text-[var(--pv-ana)] hover:underline">
                         hepsini aç
                       </button>
-                      <button type="button" onClick={() => setAllFeatures(k, featureKeys, false)} className="text-[10.5px] font-semibold text-slate-400 hover:underline">
+                      <button type="button" onClick={() => setAllFeatures(k, featureKeys, false)} className="text-[10.5px] font-semibold text-[var(--pv-soluk)] hover:underline">
                         hepsini kapat
                       </button>
                     </div>
@@ -885,11 +885,11 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
               })}
             </div>
 
-            <div className="max-h-[70vh] overflow-auto rounded-xl border border-white/[0.08]">
+            <div className="max-h-[70vh] overflow-auto rounded-xl border border-[var(--pv-cizgi)]">
               <table className="w-full min-w-[680px] text-left text-[12.5px]">
-                <thead className="sticky top-0 z-10 border-b border-white/[0.08] bg-slate-950/95 backdrop-blur">
+                <thead className="sticky top-0 z-10 border-b border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] backdrop-blur">
                   <tr>
-                    <th className="px-3 py-3 font-semibold text-slate-400">Araç</th>
+                    <th className="px-3 py-3 font-semibold text-[var(--pv-soluk)]">Araç</th>
                     {PLAN_KEYS.map((k) => (
                       <th key={k} className="w-24 px-2 py-3 text-center">
                         <span className={`inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wide ${ACCENT[k].text}`}>
@@ -904,8 +904,8 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
                   {groupByCategory(featureKeys.filter((fk) => !toolQuery.trim() || pdfToolLabelTr(fk).toLocaleLowerCase("tr").includes(toolQuery.trim().toLocaleLowerCase("tr")))).map((g) => (
                     <Fragment key={g.cat}>
                       <tr className="bg-cyan-500/[0.06]">
-                        <td className="px-3 py-2 text-[11px] font-black uppercase tracking-wider text-cyan-200">
-                          {g.label} <span className="font-semibold normal-case tracking-normal text-slate-500">· {g.keys.length} araç</span>
+                        <td className="px-3 py-2 text-[11px] font-black uppercase tracking-wider text-[var(--pv-ana)]">
+                          {g.label} <span className="font-semibold normal-case tracking-normal text-[var(--pv-soluk)]">· {g.keys.length} araç</span>
                         </td>
                         {PLAN_KEYS.map((k) => {
                           const on = g.keys.filter((fk) => planForms[k].features.includes(fk)).length;
@@ -917,7 +917,7 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
                                 onClick={() => setAllFeatures(k, g.keys, !all)}
                                 title={all ? "Bu kategoriyi bu pakette kapat" : "Bu kategoriyi bu pakette aç"}
                                 className={`rounded-md px-1.5 py-0.5 text-[10.5px] font-bold tabular-nums transition ${
-                                  all ? "bg-emerald-500/15 text-emerald-300" : on === 0 ? "bg-white/[0.05] text-slate-500" : "bg-amber-500/15 text-amber-200"
+                                  all ? "bg-[var(--pv-yesil-z)] text-[var(--pv-yesil)]" : on === 0 ? "bg-[var(--pv-yuzey2)] text-[var(--pv-soluk)]" : "bg-[var(--pv-sari-z)] text-[var(--pv-sari)]"
                                 } hover:ring-1 hover:ring-white/25`}
                               >
                                 {on}/{g.keys.length}
@@ -927,8 +927,8 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
                         })}
                       </tr>
                       {g.keys.map((fk) => (
-                        <tr key={fk} className="border-b border-white/[0.04] hover:bg-white/[0.03]">
-                          <td className="px-3 py-2 text-slate-200">{pdfToolLabelTr(fk)}</td>
+                        <tr key={fk} className="border-b border-[var(--pv-cizgi)] hover:bg-[var(--pv-yuzey2)]">
+                          <td className="px-3 py-2 text-[var(--pv-yazi)]">{pdfToolLabelTr(fk)}</td>
                           {PLAN_KEYS.map((k) => (
                             <td key={k} className="px-2 py-2 text-center">
                               <input
@@ -936,7 +936,7 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
                                 checked={planForms[k].features.includes(fk)}
                                 onChange={() => toggleFeature(k, fk)}
                                 aria-label={`${pdfToolLabelTr(fk)} — ${PLAN_LABEL[k]}`}
-                                className="h-4 w-4 cursor-pointer rounded border-white/25 accent-cyan-500"
+                                className="h-4 w-4 cursor-pointer rounded border-[var(--pv-cizgi)] accent-cyan-500"
                               />
                             </td>
                           ))}
@@ -956,8 +956,8 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
       {/* ═════════════ ANA SAYFA KARTLARI ═════════════ */}
       {tab === "vitrin" ? (
         <div className="space-y-6">
-          <div className="rounded-2xl border border-amber-400/25 bg-amber-500/[0.06] px-4 py-3 text-[13px] leading-relaxed text-amber-100/90">
-            <strong className="text-amber-200">Bu sekme yalnızca yazıdır.</strong> Fiyat kartlarındaki ad, kısa açıklama ve madde listesini değiştirir; kullanıcının gerçek erişimini ve ödediği tutarı
+          <div className="rounded-2xl border border-[var(--pv-sari-c)] bg-amber-500/[0.06] px-4 py-3 text-[13px] leading-relaxed text-[var(--pv-sari)]">
+            <strong className="text-[var(--pv-sari)]">Bu sekme yalnızca yazıdır.</strong> Fiyat kartlarındaki ad, kısa açıklama ve madde listesini değiştirir; kullanıcının gerçek erişimini ve ödediği tutarı
             değiştirmez. Limit veya araç erişimini değiştirirseniz ilgili kart maddesini burada elle güncelleyin. Başlangıç kartındaki “Hangileri?” araç listesi ise “Araç erişimi” sekmesinden otomatik oluşur.
           </div>
 
@@ -969,7 +969,7 @@ export function PackagesTab({ accessToken }: { accessToken: string; uiMode?: unk
                   type="button"
                   onClick={() => setVitrinPlan(id)}
                   className={`rounded-xl px-4 py-2 text-[13px] font-bold transition ${
-                    vitrinPlan === id ? `${ACCENT[id].chip} ring-1 ring-white/20` : "border border-white/[0.1] text-slate-400 hover:text-slate-200"
+                    vitrinPlan === id ? `${ACCENT[id].chip} ring-1 ring-white/20` : "border border-[var(--pv-cizgi)] text-[var(--pv-soluk)] hover:text-[var(--pv-yazi)]"
                   }`}
                 >
                   {PLAN_LABEL[id]}
@@ -1036,7 +1036,7 @@ function LimitField({
 }) {
   return (
     <div>
-      <p className="text-[11.5px] font-semibold text-slate-400">{label}</p>
+      <p className="text-[11.5px] font-semibold text-[var(--pv-soluk)]">{label}</p>
       <div className="mt-1 flex items-center gap-2">
         <input
           type="number"
@@ -1045,13 +1045,13 @@ function LimitField({
           value={value}
           disabled={disabled}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full rounded-xl border border-white/[0.1] bg-black/30 px-3 py-2 text-[15px] font-bold tabular-nums text-white outline-none focus:border-cyan-400/50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="w-full rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-3 py-2 text-[15px] font-bold tabular-nums text-[var(--pv-yazi)] outline-none focus:border-[var(--pv-ana)] disabled:cursor-not-allowed disabled:opacity-40"
         />
-        <span className="shrink-0 text-[11.5px] text-slate-500">{suffix}</span>
+        <span className="shrink-0 text-[11.5px] text-[var(--pv-soluk)]">{suffix}</span>
       </div>
       {extra}
-      {hint ? <p className="mt-1 text-[11.5px] leading-snug text-slate-500">{hint}</p> : null}
-      {codeNote ? <p className="mt-1 text-[11.5px] font-semibold text-amber-300/90">{codeNote}</p> : null}
+      {hint ? <p className="mt-1 text-[11.5px] leading-snug text-[var(--pv-soluk)]">{hint}</p> : null}
+      {codeNote ? <p className="mt-1 text-[11.5px] font-semibold text-[var(--pv-sari)]">{codeNote}</p> : null}
     </div>
   );
 }
@@ -1059,32 +1059,32 @@ function LimitField({
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
-      <dt className="text-slate-500">{label}</dt>
-      <dd className="text-right font-semibold tabular-nums text-slate-200">{value}</dd>
+      <dt className="text-[var(--pv-soluk)]">{label}</dt>
+      <dd className="text-right font-semibold tabular-nums text-[var(--pv-yazi)]">{value}</dd>
     </div>
   );
 }
 
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-xl border border-white/[0.08] bg-black/20 p-4">
-      <p className="text-[11.5px] font-semibold text-slate-500">{label}</p>
-      <p className="mt-1 text-lg font-black tabular-nums text-white">{value}</p>
-      {sub ? <p className="mt-0.5 text-[11.5px] text-slate-500">{sub}</p> : null}
+    <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-4">
+      <p className="text-[11.5px] font-semibold text-[var(--pv-soluk)]">{label}</p>
+      <p className="mt-1 text-lg font-black tabular-nums text-[var(--pv-yazi)]">{value}</p>
+      {sub ? <p className="mt-0.5 text-[11.5px] text-[var(--pv-soluk)]">{sub}</p> : null}
     </div>
   );
 }
 
 function PriceInput({ value, onChange, symbol }: { value: string; onChange: (v: string) => void; symbol: string }) {
   return (
-    <div className="mt-1 flex items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-black/30 px-3 py-1.5 focus-within:border-cyan-400/70">
-      <span className="text-base font-black text-slate-400">{symbol}</span>
+    <div className="mt-1 flex items-center gap-1.5 rounded-xl border border-[var(--pv-ana)] bg-[var(--pv-yuzey2)] px-3 py-1.5 focus-within:border-[var(--pv-ana)]">
+      <span className="text-base font-black text-[var(--pv-soluk)]">{symbol}</span>
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
         inputMode="decimal"
         aria-label={`Fiyat (${symbol})`}
-        className="w-full min-w-0 bg-transparent text-lg font-black tabular-nums text-white outline-none"
+        className="w-full min-w-0 bg-transparent text-lg font-black tabular-nums text-[var(--pv-yazi)] outline-none"
       />
     </div>
   );

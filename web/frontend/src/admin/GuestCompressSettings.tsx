@@ -93,15 +93,15 @@ export function GuestCompressSettings({ accessToken }: Props) {
       {/* Durum + acil kapatma */}
       <div
         className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 ${
-          state.closed ? "border-rose-500/30 bg-rose-500/[0.08]" : "border-emerald-500/30 bg-emerald-500/[0.08]"
+          state.closed ? "border-[var(--pv-kirmizi)] bg-rose-500/[0.08]" : "border-[var(--pv-yesil)] bg-emerald-500/[0.08]"
         }`}
       >
         <div>
-          <p className="text-sm font-semibold text-white">
+          <p className="text-sm font-semibold text-[var(--pv-yazi)]">
             Misafir kullanımı:{" "}
-            <span className={state.closed ? "text-rose-300" : "text-emerald-300"}>{state.closed ? "KAPALI" : "AÇIK"}</span>
+            <span className={state.closed ? "text-[var(--pv-kirmizi)]" : "text-[var(--pv-yesil)]"}>{state.closed ? "KAPALI" : "AÇIK"}</span>
           </p>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-[var(--pv-soluk)]">
             {state.config.enabled
               ? state.closed
                 ? "Bir sınır 0 olduğu için ziyaretçiler üyelik kapısını görüyor."
@@ -118,7 +118,7 @@ export function GuestCompressSettings({ accessToken }: Props) {
               state.config.enabled ? "Misafir kullanımı KAPATILDI." : "Misafir kullanımı AÇILDI.",
             )
           }
-          className={`rounded-xl px-4 py-2 text-sm font-semibold text-white transition disabled:opacity-50 ${
+          className={`rounded-xl px-4 py-2 text-sm font-semibold text-[var(--pv-yazi)] transition disabled:opacity-50 ${
             state.config.enabled ? "bg-rose-600 hover:bg-rose-500" : "bg-emerald-600 hover:bg-emerald-500"
           }`}
         >
@@ -127,8 +127,8 @@ export function GuestCompressSettings({ accessToken }: Props) {
       </div>
 
       <AdminMutedBox>
-        <strong className="text-slate-200">Acil kapatma ne işe yarar?</strong> Bir suistimal ya da sunucu yükü fark edersen tek tıkla
-        misafir kullanımını durdurur; ziyaretçiler “üye ol” kapısını görür. <strong className="text-slate-200">Üyelerin hakkı ve paket
+        <strong className="text-[var(--pv-yazi)]">Acil kapatma ne işe yarar?</strong> Bir suistimal ya da sunucu yükü fark edersen tek tıkla
+        misafir kullanımını durdurur; ziyaretçiler “üye ol” kapısını görür. <strong className="text-[var(--pv-yazi)]">Üyelerin hakkı ve paket
         sahipleri etkilenmez.</strong> İstediğin an yeniden açabilirsin.
       </AdminMutedBox>
 
@@ -174,7 +174,7 @@ export function GuestCompressSettings({ accessToken }: Props) {
       </div>
 
       {tooGenerous ? (
-        <p className="rounded-xl border border-amber-500/30 bg-amber-500/[0.08] px-4 py-2.5 text-xs text-amber-200">
+        <p className="rounded-xl border border-[var(--pv-sari-c)] bg-amber-500/[0.08] px-4 py-2.5 text-xs text-[var(--pv-sari)]">
           Dikkat: misafir hakkı ({form.dailyLimit}) ücretsiz üye hakkına ({member}) eşit ya da büyük. Üyelik avantajı kalmaz; misafir
           hakkını üye hakkından küçük tut.
         </p>
@@ -190,21 +190,21 @@ export function GuestCompressSettings({ accessToken }: Props) {
           Kaydet
         </button>
         {dirty ? (
-          <button type="button" className="text-xs text-slate-400 underline" onClick={() => setForm(state.config)}>
+          <button type="button" className="text-xs text-[var(--pv-soluk)] underline" onClick={() => setForm(state.config)}>
             Vazgeç
           </button>
         ) : null}
         {msg ? (
-          <span role="status" className={`text-xs ${msg.tone === "ok" ? "text-emerald-300" : "text-rose-300"}`}>
+          <span role="status" className={`text-xs ${msg.tone === "ok" ? "text-[var(--pv-yesil)]" : "text-[var(--pv-kirmizi)]"}`}>
             {msg.text}
           </span>
         ) : null}
       </div>
 
       {/* Bugünkü kullanım */}
-      <div className="rounded-xl border border-slate-700/50 bg-slate-800/40 px-4 py-3">
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Bugün</p>
-        <p className="mt-1 text-sm text-slate-200">
+      <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-4 py-3">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--pv-soluk)]">Bugün</p>
+        <p className="mt-1 text-sm text-[var(--pv-yazi)]">
           <strong>{state.today.operations}</strong> misafir işlemi · <strong>{state.today.visitors}</strong> farklı ziyaretçi
           {cap > 0 ? (
             <>
@@ -214,7 +214,7 @@ export function GuestCompressSettings({ accessToken }: Props) {
           ) : null}
         </p>
         {cap > 0 ? (
-          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--pv-yuzey2)]">
             <div className={`h-full ${pct >= 90 ? "bg-rose-400" : pct >= 60 ? "bg-amber-400" : "bg-emerald-400"}`} style={{ width: `${pct}%` }} />
           </div>
         ) : null}
@@ -222,18 +222,18 @@ export function GuestCompressSettings({ accessToken }: Props) {
 
       {/* Sayaç nerede tutuluyor? */}
       {!state.bridge.secretConfigured ? (
-        <p className="rounded-xl border border-rose-500/30 bg-rose-500/[0.08] px-4 py-3 text-xs leading-relaxed text-rose-200">
+        <p className="rounded-xl border border-[var(--pv-kirmizi)] bg-rose-500/[0.08] px-4 py-3 text-xs leading-relaxed text-[var(--pv-kirmizi)]">
           <strong>Sayaç geçici diskte tutuluyor.</strong> Auth sunucusunda <code>INTERNAL_SERVICE_SECRET</code> tanımlı değil; bu yüzden
           PDF servisi sayacı kendi geçici diskinde tutar ve her yeniden başlatmada sıfırlanır. Düzeltmek için Render’da <em>nb-pdf-api</em> ve{" "}
           <em>nb-auth-api</em> servislerine <strong>aynı</strong> uzun rastgele değeri <code>INTERNAL_SERVICE_SECRET</code> olarak ekle.
           Bu anahtar yalnızca iki sunucu arasında kullanılır.
         </p>
       ) : state.bridge.lastContactAt ? (
-        <p className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] px-4 py-3 text-xs text-emerald-200">
+        <p className="rounded-xl border border-[var(--pv-yesil)] bg-emerald-500/[0.06] px-4 py-3 text-xs text-[var(--pv-yesil)]">
           Sayaç veritabanında tutuluyor (kalıcı). PDF servisi bu sunucuya en son <strong>{when(state.bridge.lastContactAt)}</strong> tarihinde ulaştı.
         </p>
       ) : (
-        <p className="rounded-xl border border-amber-500/30 bg-amber-500/[0.08] px-4 py-3 text-xs text-amber-200">
+        <p className="rounded-xl border border-[var(--pv-sari-c)] bg-amber-500/[0.08] px-4 py-3 text-xs text-[var(--pv-sari)]">
           Ortak anahtar tanımlı, ama PDF servisi bu sunucuya henüz ulaşmadı (sunucu yeni başlamış olabilir). Bir ziyaretçi sıkıştırınca
           burası “kalıcı” olarak güncellenir; güncellenmezse iki sunucudaki anahtarın <strong>aynı</strong> olduğunu kontrol et.
         </p>
