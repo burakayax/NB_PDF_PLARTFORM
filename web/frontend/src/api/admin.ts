@@ -1584,6 +1584,13 @@ export async function excludeSocialPost(
   return r.json() as Promise<{ guid: string; title: string; removedPosts: number; videos: number }>;
 }
 
+/** Araç videosunu doğrudan "bir daha önerme" listesine alır. */
+export async function excludeSocialToolReel(accessToken: string, id: string): Promise<{ removedPosts: number; videos: number }> {
+  const r = await adminFetch(accessToken, `/social/tool-reels/${encodeURIComponent(id)}/exclude`, { method: "POST" });
+  if (!r.ok) throw new Error(await r.text());
+  return r.json() as Promise<{ removedPosts: number; videos: number }>;
+}
+
 export async function fetchSocialExclusions(accessToken: string): Promise<SocialExclusion[]> {
   const r = await adminFetch(accessToken, "/social/exclusions");
   if (!r.ok) throw new Error(await r.text());
