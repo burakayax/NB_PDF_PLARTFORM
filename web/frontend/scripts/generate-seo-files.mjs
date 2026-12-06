@@ -780,11 +780,13 @@ function renderVisibleBody(baseUrl, meta, lang) {
           .map((st) => `<li><strong>${escapeHtml(st.title)}:</strong> ${escapeHtml(st.x)}</li>`)
           .join("")}</ol></section>`,
       );
-      parts.push(
-        `<section class="seo-usecases"><h2>${senaryoBaslik}</h2><ul>${guide.useCases
-          .map((u) => `<li><strong>${escapeHtml(u.title)}:</strong> ${escapeHtml(u.x)}</li>`)
-          .join("")}</ul></section>`,
-      );
+      if (guide.useCases.length) {
+        parts.push(
+          `<section class="seo-usecases"><h2>${senaryoBaslik}</h2><ul>${guide.useCases
+            .map((u) => `<li><strong>${escapeHtml(u.title)}:</strong> ${escapeHtml(u.x)}</li>`)
+            .join("")}</ul></section>`,
+        );
+      }
     }
   }
 

@@ -11,6 +11,7 @@ import { CV_PROFESSION_POSTS } from "./blogContentCv3.mjs";
 import { QR_TOC_POSTS } from "./blogContentQrToc.mjs";
 import { TIFF_POSTS } from "./blogContentTiff.mjs";
 import { YATAY_POSTS } from "./blogContentYatay.mjs";
+import { FOTO_POSTS } from "./blogContentFoto.mjs";
 
 export const BLOG_BASE = "/blog";
 
@@ -24,6 +25,7 @@ export const BLOG_POSTS = [
   ...QR_TOC_POSTS,
   ...TIFF_POSTS,
   ...YATAY_POSTS,
+  ...FOTO_POSTS,
   post(
     {
       slug: "sozlesme-imzalamadan-once-kontrol-listesi",

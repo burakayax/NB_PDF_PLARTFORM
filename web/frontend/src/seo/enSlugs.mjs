@@ -1,7 +1,9 @@
+import { PHOTO_TOOL_EN_SLUGS } from "./photoTools.mjs";
 import { CV_PROFESSION_EN_SLUGS } from "../blog/blogContentCv3.mjs";
 import { QR_TOC_EN_SLUGS } from "../blog/blogContentQrToc.mjs";
 import { TIFF_EN_SLUGS } from "../blog/blogContentTiff.mjs";
 import { YATAY_EN_SLUGS } from "../blog/blogContentYatay.mjs";
+import { FOTO_EN_SLUGS } from "../blog/blogContentFoto.mjs";
 // ─────────────────────────────────────────────────────────────────────────────
 //  İNGİLİZCE URL SLUG'LARI — TEK GERÇEK KAYNAK
 // ─────────────────────────────────────────────────────────────────────────────
@@ -49,6 +51,8 @@ export const EN_TOOL_SLUGS = {
   "sayfa-duzeni": "pdf-page-layout",
   "imza-iste": "request-signature",
 };
+Object.assign(EN_TOOL_SLUGS, PHOTO_TOOL_EN_SLUGS);
+
 
 /** TR blog slug'ı → EN blog slug'ı. */
 export const EN_BLOG_SLUGS = {
@@ -56,6 +60,7 @@ export const EN_BLOG_SLUGS = {
   ...QR_TOC_EN_SLUGS,
   ...TIFF_EN_SLUGS,
   ...YATAY_EN_SLUGS,
+  ...FOTO_EN_SLUGS,
   "cv-nasil-hazirlanir": "how-to-write-a-cv",
   "ats-uyumlu-cv-nasil-yazilir": "ats-friendly-cv",
   "cv-is-ilanina-gore-nasil-uyarlanir": "tailor-cv-to-job-ad",

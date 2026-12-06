@@ -306,3 +306,15 @@ Kodda değişiklik yapıp tekrar yayına almak çok basit:
 
 > Sıradaki rehber: **02-TEST-ETME.md** (Yayına almadan önce kendi
 > bilgisayarında test etme).
+
+---
+
+## Foto araçları yayına çıkınca: arama motoru işleri (Search Console)
+
+Foto araçları (35 araç sayfası, TR+EN) ve 8 yeni blog yazısı (TR+EN) hazır; canlıya çıkmadan Search Console'a gönderim yapılamaz.
+Canlıya çıktıktan sonra sırayla:
+
+1. `docs/rehber/foto-indeksleme-adresleri.txt` içindeki **A bölümünü** Search Console'da "URL Denetimi > Dizine eklenmesini iste" ile gönderin (günlük kota küçük; kalanlar B bölümünde, günde ~10 adres).
+2. Search Console > Site Haritaları > `sitemap.xml` yeniden gönderilir; adres sayısı **458** görünmelidir.
+3. Bing için: `node web/frontend/scripts/indexnow-gonder.mjs --uygula` (tüm sitemap'i bildirir).
+4. 2-3 hafta sonra Search Console > Sayfalar'dan yeni adreslerin "Dizine eklendi" durumuna bakın. Eski adlar (ör. "Görsel Çevir") sitede kalmadı; adresler (slug) değişmedi, bu yüzden yönlendirme gerekmedi.

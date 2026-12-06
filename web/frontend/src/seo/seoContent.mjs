@@ -1,4 +1,5 @@
 import { CV_PROFESSION_SLUGS } from "../blog/blogContentCv3.mjs";
+import { PHOTO_TOOL_SEO_RAW, PHOTO_TOOL_SLUGS, PHOTO_TOOL_RELATED } from "./photoTools.mjs";
 import { TOOL_GUIDE, getToolGuide as _getToolGuide } from "./toolGuides.mjs";
 export const getToolGuide = _getToolGuide;
 /**
@@ -137,6 +138,9 @@ export const AI_COMING_SOON_SLUGS = [
  * türetiliyor, kendiliğinden doğru kalıyor.
  */
 export const ARAC_SAYISI = TOOL_SLUGS.length;
+
+// Fotoğraf araçları (seo/photoTools.mjs) site haritasına ve SEO sayfalarına eklenir; "PDF aracı sayısı" sabiti yukarıda kaldı.
+TOOL_SLUGS.push(...PHOTO_TOOL_SLUGS);
 
 
 /**
@@ -3000,6 +3004,14 @@ export const RELATED_TOOLS = {
 
 /** Blog yazısı slug → o işi yapan araçlar (yazı içi CTA + araç→rehber ters harita). */
 export const BLOG_RELATED_TOOLS = {
+  "jpg-png-webp-avif-heic-farki-hangisi-secilmeli": ["gorsel-cevir", "gorsel-sikistir", "gorsel-boyutlandir"],
+  "heic-dosyasi-nasil-acilir-jpg-yapma": ["gorsel-cevir", "exif-temizle", "gorsel-sikistir"],
+  "fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru": ["gorsel-sikistir", "gorsel-boyutlandir", "gorsel-cevir"],
+  "resimden-yazi-cikarma-ocr-nasil-yapilir": ["resimden-yaziya", "taranmis-pdf-ocr", "gorsel-kirp"],
+  "fotograflari-birlestirme-yan-yana-alt-alta": ["gorsel-birlestir", "kolaj-yap", "image-to-pdf"],
+  "fotograftan-konum-bilgisi-silme-exif": ["exif-temizle", "exif-goruntule", "gorsel-bulaniklastir"],
+  "baski-icin-fotograf-cozunurlugu-dpi": ["baski-kontrol", "baski-boyutu", "dpi-degistir"],
+  "kucuk-fotografi-buyutme-bulanik-olmasin": ["gorsel-buyut", "baski-kontrol", "gorsel-boyutlandir"],
   "pdf-yatay-yapma-dikey-pdf-yatay-sayfa": ["pdf-yatay-yap", "rotate-pdf", "resize-pdf"],
   "dikey-sayfada-kucuk-kalan-tablo-yatay-pdf": ["pdf-yatay-yap", "aranabilir-pdf", "compress"],
   "dikey-yatay-karisik-pdf-sayfa-yonu": ["pdf-yatay-yap", "rotate-pdf", "merge-pdf"],
@@ -3083,6 +3095,19 @@ export const BLOG_RELATED_TOOLS = {
   "europass-tarzi-cv-nasil-hazirlanir": ["cv-olustur", "ai-fotograf-studyosu", "compress"],
   "cv-on-yazi-nasil-yazilir": ["cv-olustur", "pdf-duzenle", "compress"],
 };
+
+/** Fotoğraf araçlarının SEO içeriği ve ilgili araçları kayıt dosyasından eklenir. */
+for (const [slug, v] of Object.entries(PHOTO_TOOL_SEO_RAW)) {
+  TOOL_SEO[slug] = {
+    tr: { ...v.tr, title: markaEkle(v.tr.title) },
+    en: { ...v.en, title: markaEkle(v.en.title) },
+  };
+}
+Object.assign(RELATED_TOOLS, PHOTO_TOOL_RELATED);
+// Mevcut görsel araçlarından yeni araçlara iç bağlantı.
+for (const s of ["gorsel-sikistir", "gorsel-boyutlandir"]) {
+  RELATED_TOOLS[s] = [...new Set([...(RELATED_TOOLS[s] || []), "gorsel-cevir", "gorsel-kirp"])];
+}
 
 /** Araç kısa etiketi — SEO title'ın "—" öncesi (ör. "PDF Birleştir"). */
 export function toolShortLabel(slug, language = "tr") {

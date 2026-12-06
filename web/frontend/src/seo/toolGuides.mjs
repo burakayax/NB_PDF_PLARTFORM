@@ -10,6 +10,7 @@
  *  - Statik prerender (generate-seo-files.mjs) ve React araç sayfası aynı kaynağı okur.
  */
 import { TOOL_GUIDE_EXTRA } from "./toolGuidesExtra.mjs";
+import { PHOTO_TOOL_STEPS } from "./photoTools.mjs";
 
 const TOOL_GUIDE_CORE = {
   "merge-pdf": {
@@ -390,7 +391,22 @@ const TOOL_GUIDE_CORE = {
 };
 
 /** Tüm rehberler: ilk 10 araç (bu dosya) + içeriği kısa kalan araçlar (toolGuidesExtra.mjs). */
-export const TOOL_GUIDE = { ...TOOL_GUIDE_CORE, ...TOOL_GUIDE_EXTRA };
+/**
+ * Fotoğraf araçlarının adımları (photoTools.mjs, tek kaynak) rehber olarak da kullanılır:
+ * "nasıl yapılır" bölümü ve HowTo şeması. Kullanım senaryosu uydurulmaz; useCases boş kalır
+ * ve sayfalar boş bölüm basmaz.
+ */
+const PHOTO_GUIDE = Object.fromEntries(
+  Object.entries(PHOTO_TOOL_STEPS).map(([slug, st]) => [
+    slug,
+    {
+      tr: { steps: st.tr.map(({ title, detail }) => ({ title, x: detail })), useCases: [], faq: [] },
+      en: { steps: st.en.map(({ title, detail }) => ({ title, x: detail })), useCases: [], faq: [] },
+    },
+  ]),
+);
+
+export const TOOL_GUIDE = { ...PHOTO_GUIDE, ...TOOL_GUIDE_CORE, ...TOOL_GUIDE_EXTRA };
 
 /** Araç slug'ı + dil için rehber içeriği (yoksa null). */
 export function getToolGuide(slug, lang) {
