@@ -1,0 +1,55 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* İŞARETLER: ödev notundaki diyez ve yıldızlar, başlık ve liste olarak sayfaya dönüşür. */
+.sirali{position:absolute;left:160px;width:760px;height:96px;display:flex;align-items:center;white-space:nowrap;color:#0b1220}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const SATIR = [["# Proje Raporu", "<span style='font-size:62px;font-weight:900'>Proje Raporu</span>"], ["## 1. Amaç", "<span style='font-size:46px;font-weight:900;color:#6d28d9'>1. Amaç</span>"], ["**Su tüketimini** ölçmek", "<span style='font-size:38px;font-weight:600'><b>Su tüketimini</b> ölçmek</span>"], ["- Sensör kurulumu", "<span style='font-size:38px;font-weight:600'>• Sensör kurulumu</span>"], ["- Haftalık kayıt", "<span style='font-size:38px;font-weight:600'>• Haftalık kayıt</span>"], ["> Veriler örnektir.", "<span style='font-size:34px;color:#64748b;border-left:10px solid #c4b5fd;padding-left:24px'>Veriler örnektir.</span>"]];
+const HAM = `<div class="kagit k" style="left:110px;top:630px;width:860px;height:760px"></div>` + SATIR.map((s, i) => `<div class="sirali" style="top:${690 + i * 108}px;font:700 40px monospace">${s[0]}</div>`).join("");
+const TEMIZ = `<div class="kagit k" style="left:110px;top:630px;width:860px;height:760px"></div>` + SATIR.map((s, i) => `<div class="sirali" style="top:${690 + i * 108}px">${s[1]}</div>`).join("");
+KIT.kur({
+  ad: "Markdown'dan PDF'e",
+  renk: {"zemin":"#faf5ff","yazi":"#1e1030","vurgu":"#7c3aed","kotu":"#be123c","leke":"rgba(124,58,237,.15)","vzemin":"radial-gradient(circle at 50% 55%,#4c1d95,#1c0b3a)","vyazi":"#ffffff","vvurgu":"#8b5cf6"},
+  html: `
+  
+  ${SAH(0.3, 6.4, "alt", HAM)}
+  ${SAH(6.5, 9.4, "sag", MESAJ("ÖĞRETMEN · ÖRNEK MESAJ", "#ede9fe", "Bu diyezler, yıldızlar ne? Bozuk mu geldi?"))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Okuyan anlamıyor</span></div>
+  ${SAH(9.5, 12.8, "sag", DERT("🧽", "İşaretleri elle sil", "Başlıklar da düz yazıya döner."))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Düzen gider</span></div>
+  ${SAH(12.9, 16.0, "sag", DERT("📋", "Word'e kopyala", "Her başlığı yeniden biçimle."))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ Baştan düzen</span></div>
+  <div id="is" class="k" style="inset:0">${`<div class="kagit k" style="left:110px;top:630px;width:860px;height:760px"></div>${SATIR.map((s, i) => `<div class="sirali" id="s${i}" style="top:${690 + i * 108}px"></div>`).join("")}`}</div>
+  ${SAH(30.1, 99, "alt", DOSYA("PDF", "#dc2626", "Proje_Raporu.pdf", "başlıklar ve listeler düzenli", 880))}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ Teslime hazır</span></div>`,
+  metin: [[0,3.2,"Notlarını<br><em>Markdown</em> yazdın."],[3.2,6.4,"Karşındaki<br><b>işaretleri görüyor.</b>"],[6.4,9.4,"“Dosyayı<br>göndersem?”"],[9.4,12.8,"“İşaretleri<br>silsem?”"],[12.8,16,"“Word'de<br>baştan dizsem?”"],[16,18.7,"Markdown'ı<br><em>PDF'e çevir.</em>"],[18.7,25,"Her işaret<br><em>yerini bulur.</em>"],[25,30,"Başlık başlık,<br><em>liste liste.</em>"],[30,35,"Okunacak<br><em>bir sayfa.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90,1540],["sag",1630],[300,1725]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"İşaretleri değil,<br><em>sayfayı gönder.</em>","rozet":"Notların cihazından çıkmaz.<br>Sadece sende kalır.","not":"Başlık, liste, alıntı ve kod desteklenir; tablolar düz satır olarak gelir."},
+  vitrin: {"bicim":"piramit","ust":"Markdown sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Ödev hazırlayan arkadaşına gönder","araclar":["PDF'ten Markdown'a","TXT'den PDF'e","RTF'den PDF'e","ODT'den PDF'e","Word'den PDF'e","EPUB'tan PDF'e","HTML'den PDF'e","PDF Birleştir","Sayfa Numarası","PDF Sıkıştır","PDF Yorumla","PDF Özetle"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.5, "tik"], [20.4, "tik"], [21.2, "tik"], [22.1, "tik"], [22.9, "tik"], [23.8, "tik"], [25.0, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    for (let i = 0; i < 6; i++) {
+      const el = u.$("s" + i), a = 19.2 + i * 0.85, p = u.gec(t, a, a + 0.7), yeni = p >= 0.5;
+      if (el.dataset.y !== String(yeni)) { el.innerHTML = yeni ? SATIR[i][1] : `<span style="font:700 40px monospace">${SATIR[i][0]}</span>`; el.dataset.y = String(yeni); }
+      el.style.transform = `rotateX(${yeni ? -90 + 180 * (p - 0.5) : 180 * p}deg) translateX(${22 * Math.sin(Math.PI * p)}px)`;
+    }
+  },
+});
+</script>

@@ -10,6 +10,7 @@
  * sunucu örneği aynı anda çalışsa bile veritabanı ikinciyi reddeder.
  */
 
+import { canonicalLink } from "./social-link.js";
 import { chooseBoard } from "./pinterest-board.js";
 import { PIN_BOARD_KEYS, type PinBoardKey } from "./pinterest-boards.config.js";
 import { env } from "../../config/env.js";
@@ -24,12 +25,14 @@ import { logger } from "../../lib/file-log.js";
 import { fetchPairedFeedItems } from "./rss.service.js";
 import { TOPIC_COOLDOWN, topicOf } from "./feed-topic.js";
 import { keywordsFor } from "./keywords.service.js";
-import { writePostBodies } from "./copy.service.js";
-import { facebookKindFor } from "./facebook-kind.js";
+import { closingQuestionOf, writePostBodies } from "./copy.service.js";
+import type { CopyRequest } from "./copy.service.js";
+import { facebookKindFor, facebookWithLink } from "./facebook-kind.js";
 import {
   MANUAL_MAX_AGE_MS,
   TOOL_REEL_PREFIX,
   cleanupToolVideos,
+  discardToolVideos,
   findCatalogEntry,
   latestVideoFor,
   loadToolReels,
@@ -42,6 +45,8 @@ import {
   variantForPlatform,
 } from "./tool-reels.service.js";
 import type { ToolReel, ToolReelVideoInfo } from "./tool-reels.service.js";
+import { addExclusion, isExcludedItem, loadExcluded } from "./social-exclusions.js";
+import { toolIdFromGuid } from "./platforms/reel-cover.js";
 import { dispatchReelProduction } from "./reel-dispatch.js";
 import { PUBLISHERS, VERIFIERS } from "./platforms/index.js";
 import { parseTags } from "./instagram-tags.js";
@@ -551,15 +556,7 @@ export function calendarDayKey(at: Date, timeZone: string): string {
   }
 }
 
-/** Kampanya etiketi (?utm_…), parça ve sondaki eğik çizgi olmadan adres: kopya karşılaştırması için. */
-export function canonicalLink(url: string): string {
-  try {
-    const u = new URL(url);
-    return `${u.host.replace(/^www\./, "")}${u.pathname.replace(/\/+$/, "")}`.toLowerCase();
-  } catch {
-    return url.split(/[?#]/)[0]?.replace(/\/+$/, "").toLowerCase() ?? url;
-  }
-}
+export { canonicalLink };
 
 /** Görsel seçimi: platformun istediği kesim yoksa elde olana düşülür. */
 /** Pinterest kayıtlarına pano anahtarı + nedeni yazılır (yayın anında kategori/özet bilinmediği için kuyruğa alırken seçilir). */
@@ -584,11 +581,14 @@ function pickImage(item: FeedItem, platform: SocialPlatform): string | null {
  * dönüşüm açıksa, en uzun süredir paylaşılmayan yazı yeniden gündeme getirilir
  * (yeni içerik olmayan günlerde hesap sessiz kalmasın).
  */
-async function pickNextItem(
+export async function pickNextItem(
   items: FeedItem[],
   platform: SocialPlatform,
   recycle: boolean,
 ): Promise<FeedItem | null> {
+  // "Bir daha önerme" listesindeki yazılar hiçbir durumda (geri dönüşüm dahil) seçilmez.
+  const excluded = await loadExcluded();
+  items = items.filter((i) => !isExcludedItem(excluded, i));
   if (items.length === 0) return null;
 
   // Kopya kontrolü yalnız kimliğe (guid) değil ADRESE de bakar: aynı yazı Türkçe ve İngilizce
@@ -640,6 +640,57 @@ async function pickNextItem(
   return pickVaried(items.slice().sort((a, b) => (seenMap.get(a.guid) ?? 0) - (seenMap.get(b.guid) ?? 0))) ?? null;
 }
 
+/**
+ * Facebook hakları tür başına AYRI sayılır: blog gönderisi günde 1 ve 7 günde en fazla 5;
+ * araç videosu (Reels) günde 1, sıklığını "araç videoları" ayarı belirler. Ortak sayılsaydı
+ * önce hazırlanan blog gönderisi günün hakkını doldurur, video Facebook'a hiç gitmezdi.
+ */
+const FB_MAX_PER_WEEK = 5;
+
+function shiftDayKey(dayKey: string, days: number): string {
+  const [y, m, d] = dayKey.slice(0, 10).split("-").map((v) => Number.parseInt(v, 10));
+  return new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + days)).toISOString().slice(0, 10);
+}
+
+/** Facebook'a bugün bu türde yeni gönderi açılamıyorsa NEDENİ, açılabiliyorsa null. */
+export async function facebookQuotaReason(dayKey: string, kind: "post" | "reel"): Promise<string | null> {
+  const reelGuid = { guid: { startsWith: TOOL_REEL_PREFIX } };
+  const keys = Array.from({ length: 7 }, (_, i) => shiftDayKey(dayKey, -i));
+  const rows = await prisma.socialPost.findMany({
+    where: {
+      platform: "FACEBOOK",
+      status: { not: "FAILED" },
+      OR: keys.map((k) => ({ dayKey: { startsWith: k } })),
+      ...(kind === "reel" ? reelGuid : { NOT: reelGuid }),
+    },
+    select: { dayKey: true },
+  });
+  if (rows.some((r) => r.dayKey.startsWith(dayKey.slice(0, 10)))) {
+    return kind === "reel"
+      ? "Facebook: bugün zaten bir video var (günde en fazla 1)"
+      : "Facebook: bugün zaten bir blog gönderisi var (günde en fazla 1)";
+  }
+  if (kind === "post" && rows.length >= FB_MAX_PER_WEEK) {
+    return `Facebook: son 7 günde ${FB_MAX_PER_WEEK} blog gönderisi doldu (haftada en fazla ${FB_MAX_PER_WEEK})`;
+  }
+  return null;
+}
+
+/** Facebook metni için biçim, bağlantı payı ve kullanılmış kapanış soruları. */
+async function facebookCopyOptions(): Promise<Pick<CopyRequest, "fbKind" | "fbWithLink" | "fbUsedQuestions">> {
+  const blogCount = await prisma.socialPost.count({
+    where: { platform: "FACEBOOK", NOT: { guid: { startsWith: TOOL_REEL_PREFIX } } },
+  });
+  const past = await prisma.socialPost.findMany({
+    where: { platform: "FACEBOOK" },
+    orderBy: { createdAt: "desc" },
+    take: 200,
+    select: { body: true },
+  });
+  const used = past.map((r) => closingQuestionOf(r.body)).filter((q): q is string => !!q);
+  return { fbKind: facebookKindFor(blogCount), fbWithLink: facebookWithLink(blogCount), fbUsedQuestions: [...new Set(used)] };
+}
+
 export type QueueResult = {
   queued: { platform: SocialPlatform; title: string; body: string; imageUrl: string | null; manual: boolean }[];
   /** `platform: null` → tüm platformları birden ilgilendiren sebep. */
@@ -678,6 +729,13 @@ async function queueBlogPosts(scheduledAt: Date, hold = false): Promise<QueueRes
     if (PLATFORM_SPECS[platform].videoOnly) continue;
     // X kendi haftalık döngüsünden beslenir (queueXPost): blog hattı bu ağı atlar.
     if (PLATFORM_SPECS[platform].ownQueue) continue;
+    if (platform === "FACEBOOK") {
+      const blocked = await facebookQuotaReason(dayKey, "post");
+      if (blocked) {
+        result.skipped.push({ platform, reason: blocked });
+        continue;
+      }
+    }
     const item = await pickNextItem(items, platform, config.recycleOldPosts);
     if (!item) {
       result.skipped.push({ platform, reason: "Paylaşılacak yeni yazı yok" });
@@ -711,7 +769,7 @@ async function queueBlogPosts(scheduledAt: Date, hold = false): Promise<QueueRes
       bilingual: config.bilingual,
       singleLang: config.singleLang,
       avoidTags: await lastInstagramTags(),
-      fbKind: facebookKindFor(await prisma.socialPost.count({ where: { platform: "FACEBOOK", NOT: { guid: { startsWith: TOOL_REEL_PREFIX } } } })),
+      ...(platforms.includes("FACEBOOK") ? await facebookCopyOptions() : {}),
     });
     // Son 30 Facebook gönderisiyle benzerlik: çok benzerse TASLAK kalır, admin görüp düzeltir.
     const recentFb = platforms.includes("FACEBOOK")
@@ -790,6 +848,7 @@ async function queueXPost(scheduledAt: Date, hold: boolean, result: QueueResult)
     postUrls: items.map((i) => i.link),
     recycle: config.recycleOldPosts,
     siteOrigin: env.FRONTEND_ORIGIN.replace(/\/$/, ""),
+    excluded: (await loadExcluded()).guids,
   });
   if (!pick) {
     result.skipped.push({ platform: "X", reason: "X için uygun içerik bulunamadı" });
@@ -883,6 +942,13 @@ export async function queueToolReel(
     result.skipped.push({ platform: null, reason: "Bu araç için video tanımlı değil" });
     return result;
   }
+  if ((await loadExcluded()).guids.has(toolReelGuid(toolId))) {
+    result.skipped.push({
+      platform: null,
+      reason: `Bu araç "Bir daha önerme" listesinde; önce listeden geri al (${toolId})`,
+    });
+    return result;
+  }
   const usable = video ?? (await latestVideoFor(toolId, MANUAL_MAX_AGE_MS, scheduledAt));
   if (!usable) {
     result.skipped.push({
@@ -922,6 +988,13 @@ export async function queueToolReel(
     ? TOOL_REEL_PLATFORMS.filter((p) => options.platforms?.includes(p))
     : TOOL_REEL_PLATFORMS;
   for (const platform of targets) {
+    if (platform === "FACEBOOK" && !options?.repeat) {
+      const blocked = await facebookQuotaReason(dayKey, "reel");
+      if (blocked) {
+        result.skipped.push({ platform, reason: blocked });
+        continue;
+      }
+    }
     const manual = !accounts.has(platform);
     const direct = options?.directPlatforms?.includes(platform) === true;
     const status = manual ? "MANUAL" : hold && !direct ? "DRAFT" : "QUEUED";
@@ -1150,8 +1223,8 @@ export async function queueDailyPosts(
  * içinde rastgele bir dakika seçilir (başta/sonda 3 dk pay bırakılır).
  */
 export const FACEBOOK_WINDOWS = {
-  post: { from: 12, to: 13 },
-  reel: { from: 20, to: 22 },
+  post: { from: 12, to: 14 },
+  reel: { from: 19, to: 21 },
 } as const;
 
 /** Verilen takvim gününde, saat diliminde `hour:minute` anının gerçek zamanı. */
@@ -1383,6 +1456,51 @@ export async function deletePost(postId: string): Promise<void> {
  * NEDEN: Paylaşım sırası (pickNextItem) PUBLISHED/SKIPPED kayıtlara bakar; gönderi ağda silinse bile kayıt duruyorsa o yazı
  * "paylaşıldı" sayılır ve diğer ağlarda çıkan yazı bu ağda atlanır. Yalnız geçmiş kayıtlar silinir; bekleyenler deletePost ile gider.
  */
+/**
+ * "Bir daha önerme": içeriği kalıcı olarak dışlar. Silmekten farkı: Sil yalnız taslağı kaldırır, sıra o içeriği
+ * yeniden seçebilir; bu ise içeriği listeye yazar, sıra onu bir daha seçmez.
+ *
+ * - Aynı içeriğin (aynı kimlik) HENÜZ YAYINLANMAMIŞ tüm gönderileri silinir (diğer ağlardaki taslaklar dahil).
+ * - Araç videosuysa hazır videolar da kaldırılır; sıra ve sıklık hesabı bozulmaz.
+ * - Yayınlanmış / yayınlanmakta olan gönderiye dokunulmaz. Bu iki durumdaki gönderi için dışlama reddedilir.
+ * Geri alma: `removeExclusion`.
+ */
+export async function excludePostPermanently(
+  postId: string,
+): Promise<{ guid: string; title: string; removedPosts: number; videos: number } | null> {
+  const post = await prisma.socialPost.findUnique({
+    where: { id: postId },
+    select: { guid: true, title: true, linkUrl: true, status: true },
+  });
+  if (!post) return null;
+  if (post.status === "PUBLISHED" || post.status === "PUBLISHING") {
+    throw new Error("Yayınlanmış gönderi listeden çıkarılamaz.");
+  }
+  await addExclusion({ guid: post.guid, title: post.title, linkUrl: post.linkUrl });
+  const removed = await prisma.socialPost.deleteMany({
+    where: { guid: post.guid, status: { in: ["DRAFT", "QUEUED", "MANUAL", "FAILED", "SKIPPED"] } },
+  });
+  let videos = 0;
+  const toolId = toolIdFromGuid(post.guid);
+  if (toolId) videos = (await discardToolVideos(toolId)).videos;
+  await cleanupToolVideosSafely();
+  return { guid: post.guid, title: post.title, removedPosts: removed.count, videos };
+}
+
+/** Bir araç videosunu (kimliğiyle) panelden doğrudan dışlar; bekleyen gönderileri ve videoları kaldırılır. */
+export async function excludeToolReel(toolId: string): Promise<{ removedPosts: number; videos: number } | null> {
+  const entry = findCatalogEntry(toolId);
+  if (!entry) return null;
+  const guid = toolReelGuid(toolId);
+  await addExclusion({ guid, title: entry.tr.title, linkUrl: entry.tr.link });
+  const removed = await prisma.socialPost.deleteMany({
+    where: { guid, status: { in: ["DRAFT", "QUEUED", "MANUAL", "FAILED", "SKIPPED"] } },
+  });
+  const { videos } = await discardToolVideos(toolId);
+  await cleanupToolVideosSafely();
+  return { removedPosts: removed.count, videos };
+}
+
 export async function unsharePost(postId: string): Promise<boolean> {
   const r = await prisma.socialPost.deleteMany({ where: { id: postId, status: { in: ["PUBLISHED", "SKIPPED"] } } });
   await cleanupToolVideosSafely();

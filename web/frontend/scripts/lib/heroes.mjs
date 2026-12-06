@@ -300,7 +300,7 @@ const RULES = [
   [/powerpoint|ppt/, "ppt"],
   [/ozetle|ozetleme|summary|sohbet/, "summary"],
   [/karsilastir|compare/, "compare"],
-  [/hassas-veri|kimlik-numarasi|gizlilik|dosya-yuklemeden|kvkk|ustveri|exif|konum-bilgisi/, "shield"],
+  [/hassas-veri|kimlik-numarasi|gizlilik|dosya-yuklemeden|kvkk|ustveri/, "shield"],
   [/sifre|encrypt|unlock/, "lock"],
   [/imza|isaretleme|yazma|yorum/, "sign"],
   [/filigran|watermark/, "watermark"],
@@ -315,7 +315,7 @@ const RULES = [
   [/form-doldur|duzenleyici|form|flatten|pdf-duzenle/, "form"],
   [/telefonda|mobil/, "phone"],
   [/alternatif/, "vs"],
-  [/gorsel|resim|jpg|kesit|kirpma|image|heic|baski|dpi|buyutme/, "image"],
+  [/gorsel|resim|jpg|kesit|kirpma|image/, "image"],
   [/evrak|universite-kayit|ihale-dosyasi|vize/, "folder"],
   [/en-iyi|nasil-secilir/, "stars"],
 ];

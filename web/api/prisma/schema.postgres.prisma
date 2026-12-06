@@ -1304,3 +1304,16 @@ model CancellationFeedback {
   @@index([userId])
   @@map("cancellation_feedback")
 }
+
+/// "Bir daha önerme" listesi: panelde kalıcı olarak dışlanan yazı / araç videosu.
+/// NEDEN: Bekleyen gönderi silinince kayıt tamamen düşer; paylaşım sırası o içeriği "hiç paylaşılmamış"
+/// sanıp aynısını yeniden seçerdi. guid blog yazısı için adres, araç videosu için "tool-reel:<araç>".
+model SocialExclusion {
+  guid      String   @id
+  kind      String
+  title     String
+  linkUrl   String   @default("") @map("link_url")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("social_exclusions")
+}

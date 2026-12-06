@@ -1,0 +1,101 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* RESİMDEN YAZIYA ÇEVİR: ders notu fotoğrafı elle yeniden yazılıyor; cihaz okur, kopyala-yapıştır. Sıcak kâğıt dünyası. */
+.nt{position:absolute;background:#fffdf7;color:#292524;border-radius:12px;box-shadow:0 26px 60px rgba(68,40,10,.28);padding:34px 38px;font-weight:600;line-height:1.5;overflow:hidden}
+.nt b{display:block;font-size:1.3em;font-weight:800;margin-bottom:6px}
+.defter{position:absolute;left:120px;top:1010px;width:840px;height:380px;background:#fff;border-radius:30px;box-shadow:0 30px 70px rgba(68,40,10,.2);padding:34px 44px;color:#1c1917;font-size:38px;font-weight:600;line-height:1.55;background-image:repeating-linear-gradient(transparent 0 58px,#fed7aa 58px 60px);background-position:0 36px}
+.panel{position:absolute;left:70px;top:620px;width:940px;height:860px;background:#fff;color:#1c1917;border-radius:44px;box-shadow:0 40px 90px rgba(68,40,10,.25),0 2px 6px rgba(68,40,10,.08);padding:40px 44px;overflow:hidden}
+.dsy{display:flex;align-items:center;gap:24px;border-radius:26px;background:#fff7ed;border:3px solid #fed7aa;padding:16px 24px}
+.dsy .ad{font-size:34px;font-weight:800}.dsy .alt{font-size:26px;color:#78716c;margin-top:4px}
+.on-bas{margin-top:26px;border-radius:99px;background:#ea580c;color:#fff;font-size:42px;font-weight:800;text-align:center;padding:28px 0;position:relative;overflow:hidden}
+.ipucu{font-size:25px;color:#78716c;margin-top:18px;font-weight:600}
+.cevap{position:absolute;inset:0;background:#fff;padding:40px 44px}
+.cevap .et{font-size:30px;font-weight:800;color:#57534e}
+.kutu{margin-top:16px;border-radius:26px;border:3px solid #e7e5e4;background:#fafaf9;padding:30px 34px;height:330px;font-size:37px;font-weight:600;line-height:1.5}
+.kop{margin-top:26px;display:inline-flex;align-items:center;gap:16px;border-radius:99px;background:#fff;border:3px solid #ea580c;color:#c2410c;font-size:36px;font-weight:800;padding:22px 44px}
+.sohbet{position:absolute;left:110px;top:640px;width:860px;height:820px;background:#fff;border-radius:44px;box-shadow:0 40px 90px rgba(68,40,10,.25);overflow:hidden;color:#1c1917}
+.sohbet .ust{background:#ea580c;color:#fff;font-size:36px;font-weight:800;padding:28px 36px}
+.bal{position:absolute;right:36px;top:130px;width:620px;border-radius:30px 30px 8px 30px;background:#ffedd5;padding:26px 30px;font-size:34px;font-weight:600;line-height:1.5}
+.gir{position:absolute;left:30px;right:30px;bottom:30px;height:96px;border-radius:99px;background:#f5f5f4;border:3px solid #e7e5e4;padding:0 36px;display:flex;align-items:center;font-size:32px;color:#78716c;font-weight:600}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const NOT = ["Hücre Zarı", "Hücreyi dış ortamdan ayırır.", "Madde geçişini düzenler.", "Seçici geçirgendir."];
+const NOTHTML = (fs) => `<b>${NOT[0]}</b>${NOT.slice(1).join("<br>")}`;
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+KIT.kur({
+  ad: "Resimden Yazıya Çevir",
+  renk: {"zemin":"#fff7ed","yazi":"#1c1917","vurgu":"#ea580c","kotu":"#dc2626","leke":"rgba(251,146,60,.2)","vzemin":"linear-gradient(#7c2d12,#431407)","vyazi":"#ffffff","vvurgu":"#fb923c"},
+  html: `
+  ${SAH(0.3, 3.6, "alt", `<div class="nt" style="left:200px;top:720px;width:680px;font-size:46px;rotate:-3deg">${NOTHTML()}</div>`)}
+  ${SAH(3.6, 7.4, "sag", `<div class="nt" style="left:120px;top:660px;width:380px;font-size:25px;rotate:-2deg;padding:22px 24px">${NOTHTML()}</div><div class="defter" id="def"><span id="dyaz"></span><span id="imlec" style="display:inline-block;width:5px;height:44px;background:#ea580c;vertical-align:middle;margin-left:4px"></span></div>`)}
+  <div class="damga" data-gir="5.4" data-cik="7.4" data-fx="pat" style="top:1560px"><span>✕ Dakikalar gidiyor</span></div>
+  ${SAH(7.4, 11.2, "sag", `<div class="nt" style="left:200px;top:760px;width:680px;font-size:46px;rotate:2deg">${NOTHTML()}<div id="sec" style="position:absolute;left:38px;top:96px;height:60px;width:0;background:rgba(37,99,235,.28);border-radius:8px"></div></div><div class="kart k" style="left:290px;top:1215px;width:500px;height:150px;padding:34px;text-align:center;font-size:34px;font-weight:800;color:#78716c" id="soyle">Yazı seçilemiyor</div>`)}
+  <div class="damga" data-gir="9.2" data-cik="11.2" data-fx="pat" style="top:1560px"><span>✕ Fotoğraftan kopyalanmaz</span></div>
+  <div id="is" class="k" style="inset:0"><div class="panel">
+    <div id="evA">
+      <div class="dsy"><div style="flex:none;width:96px;height:96px;overflow:hidden;border-radius:12px;background:#fffdf7;font-size:11px;line-height:1.3;padding:8px;font-weight:700">${NOTHTML()}</div><div><div class="ad">ders_notu.jpg</div><div class="alt">1 fotoğraf eklendi</div></div></div>
+      <div style="position:relative;margin:26px auto 0;width:700px;height:360px"><div class="nt" style="left:0;top:0;width:700px;height:360px;font-size:44px;rotate:0deg;box-shadow:0 14px 30px rgba(68,40,10,.18)">${NOTHTML()}</div><div id="tara" style="position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(transparent,#ea580c,transparent);box-shadow:0 0 30px #fb923c;opacity:0"></div></div>
+      <div class="ipucu">Türkçe ve İngilizce okunur.</div>
+      <div class="on-bas" id="oku"><span id="okuy">Yazıyı oku</span></div>
+    </div>
+    <div class="cevap" id="cvp"><div class="et">Okunan yazı</div><div class="kutu" id="kt"></div><div class="kop" id="kopya"><span id="kopy">Yazıyı kopyala</span></div></div>
+  </div></div>
+  ${SAH(24.6, 29.8, "sol", `<div class="sohbet"><div class="ust">Sınıf grubu</div><div class="bal" id="bal"></div><div class="gir" id="gir">Mesaj yaz…</div></div>`)}
+  ${SAH(29.8, 33.4, "alt", `<div class="nt" style="left:80px;top:690px;width:340px;font-size:22px;rotate:-6deg;padding:20px">${NOTHTML()}</div><div class="nt" style="left:90px;top:960px;width:340px;font-size:22px;rotate:4deg;padding:20px">${NOTHTML()}</div><div class="nt" style="left:80px;top:1230px;width:340px;font-size:22px;rotate:-3deg;padding:20px">${NOTHTML()}</div><div class="kart k" style="left:520px;top:810px;width:470px;height:520px;padding:36px;font-size:34px;font-weight:700;line-height:1.5"><div style="font-size:28px;font-weight:800;color:#78716c;margin-bottom:14px">Tek metin</div>${NOT.join("<br>")}</div>`)}`,
+  metin: [[0,3.6,"Hoca notu<br><em>fotoğraf attı.</em>"],[3.6,7.4,"Defterine<br><b>yeniden yazıyorsun.</b>"],[7.4,11.2,"“Kopyalasam<br>olmaz mı?”"],[11.2,14.6,"Fotoğraftaki yazıyı<br><em>cihazın okusun.</em>"],[14.6,19.0,"Fotoğrafı ekle,<br><em>yazıyı oku.</em>"],[19.0,24.5,"Fotoğrafın cihazından<br><em>çıkmıyor.</em>"],[24.5,29.8,"Yazı hazır.<br><em>Kopyala, yapıştır.</em>"],[29.8,35,"Birden çok fotoğraf,<br><em>tek metin.</em>"]],
+  cozum: 11.8,
+  haplar: { bas: 19.6, bit: 29.6, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90,1545],["sag",1630],[300,1725]] },
+  sonBas: 33.4,
+  sonBitis: 37.4,
+  son: {"baslik":"Yazıyı<br><em>yeniden yazma.</em>","rozet":"Fotoğrafların cihazından çıkmaz.<br>Sadece sende kalır.","not":"Net ve büyük yazılı fotoğraflarda daha iyi sonuç alırsın."},
+  vitrin: {"bicim":"damla","ust":"Yazıya çevirmek sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Notları elle yazan arkadaşına gönder","araclar":["Uzantı Değiştir","Fotoğrafları Birleştir","Görsel Sıkıştır","Görsel Boyutlandır","Konum ve Kamera Bilgisini Sil","Başvuru Fotoğrafı Hazırla","Aranabilir PDF (OCR)","Taranmış PDF'ten Metne (OCR)","Belge Tarayıcı","Görselden PDF'e","PDF'ten Metne","CV Oluştur"]},
+  sesler: [[0.6, "gecis"], [5.4, "olumsuz"], [9.2, "olumsuz"], [11.2, "gecis"], [12.4, "tik"], [16.8, "tik"], [20.4, "basari"], [23.4, "tik"], [26.6, "basari"], [30.3, "tik"], [30.8, "tik"], [31.3, "tik"]],
+  kontrol: [1.8, 6.4, 9.8, 13.0, 15.6, 18.6, 21.6, 27.4, 31.8],
+  ciz(t, u) {
+    const TAM = NOT.join(" ");
+    // elle yazma: yavaş, bitmek bilmiyor
+    if (u.$("dyaz")) { const n = Math.floor(u.gec(t, 3.9, 7.2) * 40); u.$("dyaz").textContent = TAM.slice(0, n); u.$("imlec").style.opacity = Math.floor(t * 3) % 2 ? 0.2 : 1; }
+    // seçmeye çalışma: seçim başlar, kaybolur
+    if (u.$("sec")) { const p = u.gec(t, 8.0, 8.9); u.$("sec").style.width = `${p * 380 * (1 - u.gec(t, 9.0, 9.4))}px`; u.$("sec").style.opacity = 1 - u.gec(t, 9.0, 9.4); }
+    // çözüm paneli
+    const acik = t >= 10.5 && t < 24.7;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 10.6, 11.7)), cik = u.yum2(u.gec(t, 24.1, 24.7));
+    u.$("is").style.transform = `translate(${-cik * 1150}px, ${(1 - gir) * 1300}px)`;
+    const bas = Math.sin(Math.PI * u.gec(t, 16.8, 17.15));
+    u.$("oku").style.transform = `scale(${1 - 0.05 * bas})`;
+    const tara = u.gec(t, 17.2, 20.2);
+    u.$("okuy").textContent = t >= 17.2 && t < 20.3 ? "Yazı okunuyor…" : "Yazıyı oku";
+    u.$("tara").style.opacity = tara > 0 && tara < 1 ? 1 : 0;
+    u.$("tara").style.top = `${(0.5 - 0.5 * Math.cos(Math.PI * 4 * tara)) * 346}px`;
+    // sonuç: cevap örtüsü açılır, metin yazılır
+    const ac = u.yum(u.gec(t, 20.4, 21.0));
+    u.$("cvp").style.opacity = ac; u.$("cvp").style.transform = `translateY(${(1 - ac) * 80}px)`; u.$("cvp").style.display = t >= 20.4 ? "block" : "none";
+    u.$("kt").innerHTML = TAM.length && NOT.map((s, i) => { const a = 21.2 + i * 0.5; return `<div style="opacity:${u.kis((t - a) / 0.3)};${i === 0 ? "font-weight:800;font-size:1.1em" : ""}">${s}</div>`; }).join("");
+    const kb = Math.sin(Math.PI * u.gec(t, 23.4, 23.75)), kd = t >= 23.45;
+    u.$("kopya").style.transform = `scale(${1 - 0.05 * kb})`;
+    u.$("kopya").style.background = kd ? "#059669" : "#fff"; u.$("kopya").style.color = kd ? "#fff" : "#c2410c"; u.$("kopya").style.borderColor = kd ? "#059669" : "#ea580c";
+    u.$("kopy").textContent = kd ? "✓ Kopyalandı" : "Yazıyı kopyala";
+  },
+});
+// sohbet sahnesi: yapıştırılan metin (ciz dışı, saat bağımlı)
+(() => {
+  const asil = window.render;
+  window.render = (v) => {
+    asil(v);
+    const b = document.getElementById("bal"), g = document.getElementById("gir");
+    if (!b) return;
+    const yap = v >= 25.6;
+    g.textContent = v >= 25.2 && v < 26.4 ? NOT.join(" ") : "Mesaj yaz…";
+    g.style.color = v >= 25.2 ? "#1c1917" : "#78716c";
+    const p = Math.max(0, Math.min(1, (v - 26.4) / 0.5));
+    b.style.opacity = p; b.style.transform = `translateY(${(1 - p) * 60}px) scale(${0.9 + 0.1 * p})`;
+    b.innerHTML = `<b style="font-size:1.1em">${NOT[0]}</b><br>${NOT.slice(1).join("<br>")}`;
+  };
+})();
+</script>

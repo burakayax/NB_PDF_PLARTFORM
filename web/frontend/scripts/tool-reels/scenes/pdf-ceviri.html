@@ -1,0 +1,54 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* YABANCI KATALOG: soldan sağa geçen çizgi, sayfadaki İngilizce yazıları yerinde Türkçeye çevirir. */
+.kt{position:absolute;left:150px;top:620px;width:780px;height:880px;border-radius:16px;background:#fff;color:#0b1220;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.4)}.kt .ic{position:absolute;left:0;top:0;width:780px;height:880px;padding:50px;background:#fff}.kt h5{font-size:48px}.kt .g{height:250px;margin-top:26px;border-radius:14px;background:linear-gradient(135deg,#fce7f3,#fbcfe8);font-size:140px;display:flex;align-items:center;justify-content:center}.kt p{margin-top:30px;font-size:36px;font-weight:700;line-height:1.5}.kt .tb{display:flex;justify-content:space-between;margin-top:20px;border-bottom:3px solid #f1f5f9;padding-bottom:14px;font-size:34px;font-weight:800}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const SAYFA = (v) => `<div class="ic"><h5>${v[0]}</h5><div class="g">🏕️</div><p>${v[1]}</p>${v[2].map((r) => `<div class="tb"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("")}</div>`;
+const EN = ["Family Tent", "Sleeps four. Easy to set up<br>and water resistant.", [["Weight", "6.2 kg"], ["Packed size", "62 cm"], ["Setup", "2 people"]]];
+const TRS = ["Aile Çadırı", "Dört kişiliktir. Kolay kurulur<br>ve suya dayanıklıdır.", [["Ağırlık", "6.2 kg"], ["Katlı boyut", "62 cm"], ["Kurulum", "2 kişi"]]];
+KIT.kur({
+  ad: "PDF Çeviri",
+  renk: {"zemin":"#831843","yazi":"#ffffff","vurgu":"#fbcfe8","kotu":"#fde047","leke":"rgba(251,207,232,.15)","vzemin":"radial-gradient(circle at 50% 55%,#9d174d,#3b0a24)","vyazi":"#ffffff","vvurgu":"#ec4899"},
+  html: `
+  <style>.damga:not(.iyi) span{color:#3b0a12}</style>
+  ${SAH(0.3, 6.4, "alt", `<div class="kt">${SAYFA(EN)}</div>`)}
+  ${SAH(6.5, 9.4, "sag", DERT("📚", "Sözlükle tek tek", "Her satırda üç yeni kelime."))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Sayfalar bitmez</span></div>
+  ${SAH(9.5, 12.8, "sag", MESAJ("KOPYALA YAPIŞTIR", "#fce7f3", "Weight 6.2 kg Packed Sleeps size four 62 Setup cm…"))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Tablo birbirine girdi</span></div>
+  ${SAH(12.9, 16.0, "sag", DERT("🙋", "Bilen birine rica et", "Katalog 18 sayfa."))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ Kime, ne zaman?</span></div>
+  <div id="is" class="k" style="inset:0">${`<div class="kt">${SAYFA(EN)}<div id="yeni" style="position:absolute;inset:0">${SAYFA(TRS)}</div><div id="cizgi" style="position:absolute;top:0;bottom:0;width:10px;background:#ec4899;box-shadow:0 0 34px #ec4899"></div></div><div class="k" id="dil" style="left:0;right:0;top:1550px;display:flex;justify-content:center;gap:22px">${["Türkçe", "Almanca", "Fransızca", "Arapça"].map((b, i) => `<div id="d${i}" style="border-radius:99px;font-size:36px;font-weight:900;padding:18px 32px">${b}</div>`).join("")}</div>`}</div>
+  ${SAH(30.1, 99, "alt", `<div class="kt">${SAYFA(TRS)}</div>`)}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ Artık anlıyorsun</span></div>`,
+  metin: [[0,3.2,"Katalog geldi.<br><em>Ama İngilizce.</em>"],[3.2,6.4,"Karar vermen için<br><b>anlaman gerek.</b>"],[6.4,9.4,"“Sözlükten<br>baksam?”"],[9.4,12.8,"“Parça parça<br>çevirsem?”"],[12.8,16,"“Birinden<br>istesem?”"],[16,21.8,"Hedef dili<br><em>seç.</em>"],[21.8,27.2,"Yazılar<br><em>yerinde çevrilir.</em>"],[27.2,30,"Sayfa düzeni<br><em>korunmaya çalışılır.</em>"],[30,35,"PDF'in bizden silinir.<br><em>Sendeki dosya kalır.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["PDF'in bizden silinir","Sendeki dosya kalır"], yer: [[90,1680],["sag",1740]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"Yabancı PDF'i<br><em>kendi dilinde oku.</em>","rozet":"PDF'in iş bitince bizden silinir.<br>Metni yapay zekâ çevirir.","not":"Yapay zekâ hakkı ya da kredi gerekir; uzunluk sınırı vardır. Çeviriyi ve yerleşimi kontrol et."},
+  vitrin: {"bicim":"takas","ust":"Çevirmek sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Yabancı belge bekleyen birine gönder","araclar":["PDF Özetle","PDF ile Sohbet","Veri Çıkar","Toplu Yapay Zekâ","PDF Karşılaştır","Soru / Test Oluştur","PDF'ten Word'e","PDF'ten Metne","Taranmış PDF'ten Metne (OCR)","Sesli Okuma","PDF Düzenle","PDF Sıkıştır"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [20.1, "tik"], [22.1, "gecis"], [23.8, "tik"], [25.4, "tik"], [27.0, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    for (let i = 0; i < 4; i++) { const e = u.$("d" + i), s = i === 0 && t >= 20.0; e.style.background = s ? "#ec4899" : "#fff"; e.style.color = s ? "#fff" : "#500724"; e.style.transform = `scale(${u.yay(u.gec(t, 18.0 + i * 0.14, 18.9 + i * 0.14)) * (s ? 1.1 : 1)})`; }
+    const p = u.yum2(u.gec(t, 22.0, 27.0));
+    u.$("yeni").style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`;
+    const c = u.$("cizgi"); c.style.left = p * 770 + "px"; c.style.opacity = p > 0 && p < 1 ? 1 : 0;
+  },
+});
+</script>

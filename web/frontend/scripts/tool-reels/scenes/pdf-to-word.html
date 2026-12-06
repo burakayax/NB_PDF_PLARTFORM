@@ -1,0 +1,84 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* DAKTİLO: tek bir tarih için bütün sözleşmeyi baştan yazma; sonra paragraflar canlanıp düzenlenebilir olur. */
+.mad{font-size:30px;line-height:1.55;color:#334155;margin-top:22px}
+.kutuP{border:3px solid transparent;border-radius:14px;padding:6px 12px}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const M = ["<b>Madde 1.</b> İşbu sözleşme taraflar arasında düzenlenmiştir.", "<b>Madde 2.</b> Kira bedeli her ayın ilk haftasında ödenir.", "<b>Madde 3.</b> Teslim tarihi <span class='tar'>1 Mart</span> olarak belirlenmiştir.", "<b>Madde 4.</b> Taraflar bu şartları kabul eder."];
+const BELGE = (ek = "") => `<div style="font-size:40px;font-weight:900;text-align:center">KİRA SÖZLEŞMESİ</div>${M.map((m) => `<div class="mad kutuP ${ek}">${m}</div>`).join("")}<div class="satir" style="width:80%"></div><div class="satir" style="width:62%"></div>`;
+KIT.kur({
+  ad: "PDF'ten Word'e",
+  renk: { zemin: "#eef4ff", vurgu: "#1d4ed8", leke: "rgba(29,78,216,.15)", vzemin: "linear-gradient(#0b2a6f,#133b94)", vyazi: "#ffffff", vvurgu: "#60a5fa" },
+  html: `
+  <div class="kagit k" id="pdfK" data-gir="0.3" data-cik="9.2" data-fx="alt" style="left:170px;top:620px;width:740px;height:880px;padding:56px">${BELGE()}</div>
+  <div class="k" id="imlecYok" data-gir="4.0" data-cik="9.2" data-fx="pat" style="left:560px;top:1120px;font-size:90px">🚫</div>
+  <div class="damga" data-gir="6.6" data-cik="9.2" data-fx="pat" style="top:1380px"><span>✕ Tarihe tıklıyorsun, olmuyor</span></div>
+
+  <div class="kagit k" data-gir="9.3" data-cik="12.8" data-fx="sag" style="left:170px;top:620px;width:740px;height:880px;padding:56px;font-family:monospace">
+    <div style="font-size:34px;font-weight:700">Yeni belge</div><div id="daktilo" style="font-size:34px;line-height:1.7;margin-top:36px"></div></div>
+  <div class="damga" data-gir="11.3" data-cik="12.8" data-fx="pat" style="top:1380px"><span>✕ 6 sayfa baştan yazılır mı?</span></div>
+
+  <div class="kagit k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:170px;top:620px;width:740px;height:880px;padding:56px;overflow:hidden">${BELGE()}
+    <div style="position:absolute;left:96px;top:640px;background:#fff;border:3px solid #0b1220;rotate:-3deg;padding:10px 26px;font-size:40px;font-family:cursive">15 Nisan</div></div>
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1380px"><span>✕ Yama gibi duruyor</span></div>
+
+  <div class="kagit k" id="word" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:150px;top:620px;width:780px;height:880px;overflow:hidden">
+    <div id="serit" style="height:96px;background:#1d4ed8;color:#fff;display:flex;align-items:center;gap:28px;padding:0 36px;font-size:34px;font-weight:900"><span>W</span><span style="font-weight:700;font-size:28px">Kira_Sozlesmesi_Moda_Sokak.docx</span></div>
+    <div style="padding:42px 48px">${BELGE("canli")}</div>
+    <div id="tara" style="position:absolute;left:0;width:100%;height:10px;background:#3b82f6;box-shadow:0 0 40px 14px rgba(59,130,246,.45)"></div>
+  </div>
+
+  <div class="kart k" data-gir="30.1" data-fx="sag" style="left:120px;top:720px;width:840px;height:500px;padding:54px">
+    <div style="font-size:30px;font-weight:700;color:#64748b">Ev sahibi · mesaj</div>
+    <div style="margin-top:34px;background:#f1f5f9;border-radius:30px;padding:34px;font-size:40px;font-weight:700">Yeni tarihli sözleşme geldi mi?</div>
+    <div id="cevap" style="margin-top:28px;margin-left:130px;background:#dcfce7;border-radius:30px;padding:34px;font-size:40px;font-weight:800">Gönderdim 👍</div></div>`,
+  metin: [
+    [0, 3.0, "Tek bir tarih<br><em>değişecek.</em>"],
+    [3.0, 6.4, "Ama elinde<br>sadece <em>PDF</em> var."],
+    [6.4, 9.2, "Yazıya<br><b>dokunamıyorsun.</b>"],
+    [9.2, 12.8, "“Baştan<br>yazsam?”"],
+    [12.8, 16.0, "“Üstüne yazıp<br>fotoğraflasam?”"],
+    [16.0, 18.7, "Belgeyi yeniden<br><em>yazılabilir</em> yap."],
+    [18.7, 21.6, "PDF girer,<br><em>Word çıkar.</em>"],
+    [21.6, 25.2, "Çevirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [25.2, 30.0, "Tarihi değiştir.<br><em>Bitti.</em>"],
+    [30.0, 35, "Beş dakikalık işe<br><em>akşamını verme.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 29.9, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "Word'de açılır"] },
+  sonBas: 33.2,
+  sonBitis: 37.4,
+  son: { baslik: "Baştan yazma.<br><em>Düzenle.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Düzen belgeye göre değişebilir; göndermeden önce bir göz at." },
+  vitrin: { bicim: "donen", ust: "Word sadece bir yön.", alt: "tek sitede, tarayıcında.", cta: "↗ Sözleşmeyle uğraşan birine gönder", araclar: ["PDF Düzenle", "Word'den PDF'e", "PDF'ten Excel'e", "PDF İmzala", "PDF Birleştir", "PDF Sıkıştır", "PDF Karşılaştır", "Dilekçe Şablonları", "PDF Şifrele", "PDF'ten Metne"] },
+  sesler: [[4.0, "tik"], [6.7, "olumsuz"], [11.3, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [23.9, "basari"], [26.3, "tik"], [27.9, "basari"], [31.8, "tik"]],
+  kontrol: [1.8, 7.4, 11.9, 15.1, 20.6, 23.6, 28.8, 32.4, 34.6],
+  ciz(t, u) {
+    const tam = "KİRA SÖZLEŞMESİ\nMadde 1. İşbu sözl";
+    u.$("daktilo").innerText = tam.slice(0, Math.floor(u.gec(t, 9.8, 12.4) * tam.length)) + (Math.floor(t * 3) % 2 ? "▌" : "");
+    u.$("pdfK").style.translate = `${u.sars(t, 4.2, 16) + u.sars(t, 5.4, 16)}px 0`;
+    const p = u.yum2(u.gec(t, 19.8, 23.8));
+    u.$("tara").style.top = 96 + p * 780 + "px";
+    u.$("tara").style.opacity = p > 0 && p < 1 ? 1 : 0;
+    document.querySelectorAll(".canli").forEach((el, i) => {
+      const v = p > (i + 1) / 6;
+      el.style.borderColor = v && t < 29 ? "#93c5fd" : "transparent";
+      el.style.borderStyle = "dashed";
+      el.style.transform = `translateX(${Math.sin(Math.PI * u.gec(p, (i + 1) / 6, (i + 1) / 6 + 0.12)) * 18}px)`;
+    });
+    const tar = document.querySelector("#word .tar");
+    const sil = u.gec(t, 26.0, 26.8), yaz = u.gec(t, 27.0, 27.9);
+    const eski = "1 Mart", yeni = "15 Nisan";
+    tar.textContent = t < 26.8 ? eski.slice(0, Math.ceil(eski.length * (1 - sil))) : yeni.slice(0, Math.round(yeni.length * yaz));
+    tar.style.background = t >= 25.6 ? (t >= 27.9 ? "#bbf7d0" : "#bfdbfe") : "transparent";
+    tar.style.fontWeight = "900";
+    tar.style.borderRight = t >= 25.6 && t < 28.4 && Math.floor(t * 3) % 2 ? "4px solid #1d4ed8" : "4px solid transparent";
+    const c = u.yay(u.gec(t, 31.6, 32.4));
+    u.$("cevap").style.transform = `scale(${c})`;
+  },
+});
+</script>

@@ -1,0 +1,73 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* SU TERAZİSİ: mühendislik zemini; yamuk taramalar kılavuz çizgilerine göre hizaya gelir. */
+.izgara{position:absolute;inset:0;background-image:linear-gradient(rgba(56,189,248,.14) 2px,transparent 2px),linear-gradient(90deg,rgba(56,189,248,.14) 2px,transparent 2px);background-size:90px 90px}
+.tarama{position:absolute;width:560px;height:760px;padding:56px;background:#f5f3ee;color:#1f2937;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const S = (b) => `<div style="font-size:34px;font-weight:900;text-align:center">${b}</div>${Array.from({ length: 13 }, (_, i) => `<div class="satir" style="width:${60 + ((i * 37) % 40)}%;background:#9ca3af"></div>`).join("")}`;
+KIT.kur({
+  ad: "Eğri Taramayı Düzelt",
+  renk: { zemin: "#082235", yazi: "#ffffff", vurgu: "#38bdf8", kotu: "#fb7185", leke: "rgba(56,189,248,.18)", vzemin: "linear-gradient(#e0f2fe,#bae6fd)", vyazi: "#082235", vvurgu: "#0369a1", vadres: "#082235", vadresyazi: "#fff" },
+  html: `<div class="izgara"></div>
+  <div class="tarama k" data-gir="0.3" data-cik="9.3" data-fx="alt" style="left:260px;top:650px;rotate:8deg">${S("KİRA KONTRATI")}</div>
+  <div class="damga" data-gir="6.8" data-cik="9.3" data-fx="pat" style="top:1450px"><span>✕ “Düzgün tarayıp tekrar yollayın”</span></div>
+
+  <div class="tarama k" data-gir="9.4" data-cik="12.8" data-fx="sag" style="left:260px;top:650px;rotate:-7deg">${S("KİRA KONTRATI")}</div>
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1450px"><span>✕ Bu kez öbür tarafa yamuk</span></div>
+
+  <div class="k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px"><div class="tarama" style="left:260px;top:650px;transform:rotate(6deg)"></div><div class="k" id="dondur" style="left:290px;top:690px;width:500px;height:680px;border:6px dashed #38bdf8"></div><div class="dugme" style="left:290px;top:560px;width:500px">↻ 90° döndür</div></div>
+  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1450px"><span>✕ Döndürmek birkaç dereceyi çözmez</span></div>
+
+  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="tarama k duz" style="left:110px;top:640px;scale:.78">${S("Sayfa 1")}</div>
+    <div class="tarama k duz" style="left:420px;top:690px;scale:.78">${S("Sayfa 2")}</div>
+    <div class="tarama k duz" style="left:260px;top:760px">${S("KİRA KONTRATI")}</div>
+    ${[700, 940, 1180, 1420].map((y) => `<div class="k lazer" style="left:60px;width:960px;top:${y}px;height:4px;background:#38bdf8;box-shadow:0 0 18px 4px rgba(56,189,248,.7)"></div>`).join("")}
+    <div class="k" id="aci" style="left:0;right:0;top:575px;text-align:center;font-size:44px;font-weight:900;font-variant-numeric:tabular-nums"></div>
+  </div>
+
+  <div class="tarama k" data-gir="30.1" data-fx="alt" style="left:260px;top:650px">${S("KİRA KONTRATI")}</div>
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1450px"><span>✓ “Bu sefer tertemiz, teşekkürler.”</span></div>`,
+  metin: [
+    [0, 3.2, "Taradın,<br><em>gönderdin.</em>"],
+    [3.2, 6.4, "Ama sayfalar<br>yan yatmış."],
+    [6.4, 9.3, "Geri<br><b>geldi.</b>"],
+    [9.3, 12.8, "“Yeniden<br>tarasam?”"],
+    [12.8, 16.0, "“Döndür tuşuna<br>bassam?”"],
+    [16.0, 18.7, "Yeniden tarama.<br><em>Eğriliği düzelt.</em>"],
+    [18.7, 21.6, "Eğri sayfalar<br><em>bulunur,</em>"],
+    [21.6, 26.8, "Düzeltmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+    [26.8, 30.0, "Ve<br><em>hizaya gelir.</em>"],
+    [30.0, 35, "Aynı tarama.<br><em>Bu kez dümdüz.</em>"],
+  ],
+  cozum: 18.6,
+  haplar: { bas: 21.8, bit: 30.0, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "Yeniden tarama yok"], yer: [["sol", 1540], ["sag", 1580], [330, 1680]] },
+  sonBas: 33.2,
+  sonBitis: 37.4,
+  son: { baslik: "Yamuk taramayı<br><em>baştan yapma.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Yalnızca taranmış sayfalar düzeltilir; yazılı sayfalara dokunulmaz." },
+  vitrin: { bicim: "domino", ust: "Hizalamak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "★ Kaydet, taramadan sonra lazım olur", araclar: ["Belge Tarayıcı", "PDF Döndür", "PDF Kesit Al", "Aranabilir PDF (OCR)", "PDF Sıkıştır", "Sayfa Sırala", "Sayfa Sil", "PDF Boyutlandır", "Siyah-Beyaz Yap", "PDF Birleştir"] },
+  sesler: [[3.4, "tik"], [6.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [22.6, "tik"], [23.8, "tik"], [25.0, "tik"], [26.4, "basari"], [31.7, "basari"]],
+  kontrol: [1.8, 7.6, 11.9, 15.1, 20.6, 23.4, 28.4, 32.6, 34.6],
+  ciz(t, u) {
+    u.$("dondur").style.transform = `rotate(${u.yum2(u.gec(t, 13.5, 14.3)) * 90 + 6}deg)`;
+    const EGRI = [-9, 6.4, 8.2];
+    let gosterilen = 0;
+    document.querySelectorAll(".duz").forEach((el, i) => {
+      const a = 22.0 + i * 1.2;
+      const p = u.yay(u.gec(t, a, a + 1.5));
+      const aci = EGRI[i] * (1 - p);
+      el.style.transform = `rotate(${aci}deg)`;
+      el.style.outline = t >= a + 1.0 ? "8px solid #34d399" : "8px solid transparent";
+      if (i === 2) gosterilen = Math.abs(aci);
+    });
+    u.$("aci").textContent = gosterilen < 0.15 ? "✓ Düz" : "Eğrilik: " + gosterilen.toFixed(1).replace(".", ",") + "°";
+    u.$("aci").style.color = gosterilen < 0.15 ? "#34d399" : "#fff";
+    document.querySelectorAll(".lazer").forEach((el, i) => { el.style.opacity = u.gec(t, 19.6 + i * 0.25, 20.0 + i * 0.25) * (0.55 + 0.35 * Math.sin(t * 4 + i)); el.style.transform = `translateX(${(1 - u.yum(u.gec(t, 19.6 + i * 0.25, 20.5 + i * 0.25))) * (i % 2 ? 1000 : -1000)}px)`; });
+  },
+});
+</script>

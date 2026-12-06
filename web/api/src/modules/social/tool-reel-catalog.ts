@@ -1,8 +1,8 @@
 /**
  * Araç tanıtım videolarının METİN kataloğu.
  *
- * Her satırın bir de ÇEKİM SENARYOSU vardır (frontend `scripts/tool-reels/scenarios/<id>.mjs`);
- * senaryosu olmayan araç buraya eklenmemeli, yoksa videosu hiç üretilemez.
+ * Video yalnız SAHNESİ hazır olan araçlar için üretilir (`tool-reel-scenes.ts`). Diğer satırlar
+ * eski gönderilerin metni ve Pinterest panoları için durur.
  *
  * Başlık/özet ELLE yazılır ve doğrulanmış olmalıdır: gönderi metni bunlardan şablonla kurulur
  * (yapay zekâ kullanılmaz; model özette olmayan iddialar ekleyebiliyordu). Özette "cihazında
@@ -53,13 +53,13 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     tr: {
       title: "PDF Birleştir: birden çok PDF'i tek dosyada topla",
       summary:
-        "Birden çok PDF'i istediğin sıraya dizip tek dosya yap. Dosyaların cihazında işlenir, sunucuya yüklenmez.",
+        "Birden çok PDF'i istediğin sıraya dizip tek dosya yap. Birleştirme cihazında yapılır; çok büyük ya da parolalı dosyada işlem bizim tarafımızda yapılır, iş bitince dosyan bizden silinir.",
       link: "https://www.pdfplatform.app/tools/merge-pdf",
     },
     en: {
       title: "Merge PDF: combine several PDFs into one file",
       summary:
-        "Put several PDFs in the order you want and make a single file. Your files are processed on your device and never uploaded.",
+        "Put several PDFs in the order you want and make a single file. Merging happens on your device; very large or password-protected files are processed on our side and deleted from us when the job is done.",
       link: "https://www.pdfplatform.app/en/tools/merge-pdf",
     },
     keywords: {
@@ -75,13 +75,13 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     tr: {
       title: "CV Oluştur: hazır şablonla dakikalar içinde CV'ni hazırla",
       summary:
-        "30 hazır şablondan seç, bilgilerini gir; CV'n canlı oluşsun. ATS röntgeniyle kontrol et, PDF olarak indir. Bilgilerin yalnızca tarayıcında kalır, sunucuya gönderilmez.",
+        "30 hazır şablondan seç, bilgilerini gir; CV'n canlı oluşsun. CV'nin başvuru sistemlerince okunabildiğini kontrol et, PDF olarak indir. CV'n tarayıcında hazırlanır; yapay zekâ asistanını kullanırsan ilgili metin işlenmek üzere bize gelir.",
       link: "https://www.pdfplatform.app/tools/cv-olustur",
     },
     en: {
       title: "CV Maker: build your CV in minutes with a ready template",
       summary:
-        "Pick from 30 templates, fill in your details and watch your CV build live. Check it with the ATS X-ray and download it as a PDF. Your details stay in your browser and are never uploaded.",
+        "Pick from 30 templates, fill in your details and watch your CV build live. Check that recruiting systems can read it, then download it as a PDF. Your CV is built in your browser; if you use the AI assistant, the related text is sent to us for processing.",
       link: "https://www.pdfplatform.app/en/tools/cv-maker",
     },
     keywords: {
@@ -178,15 +178,15 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
   {
     id: "pdf-to-ppt",
     tr: {
-      title: "PDF → PowerPoint: Sayfaları düzenlenebilir sunum slaytlarına çevirin",
+      title: "PDF → PowerPoint: PDF sayfalarını sunum slaytlarına çevirin",
       summary:
-        "Sayfaları düzenlenebilir sunum slaytlarına çevirin.",
+        "PDF sayfalarını sunum slaytlarına çevirin. Sayfalar slayta görüntü olarak yerleşir.",
       link: "https://www.pdfplatform.app/tools/pdf-to-ppt",
     },
     en: {
-      title: "PDF → PowerPoint: Turn pages into editable presentation slides",
+      title: "PDF → PowerPoint: Turn PDF pages into presentation slides",
       summary:
-        "Turn pages into editable presentation slides.",
+        "Turn PDF pages into presentation slides. Each page is placed on its slide as an image.",
       link: "https://www.pdfplatform.app/en/tools/pdf-to-ppt",
     },
     keywords: {
@@ -474,13 +474,13 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     tr: {
       title: "Görsel → PDF: Fotoğrafları sıralayıp tek bir PDF'te toplayın",
       summary:
-        "Fotoğrafları sıralayıp tek bir PDF'te toplayın. Dosyaların cihazında işlenir, sunucuya yüklenmez.",
+        "Fotoğrafları sıralayıp tek bir PDF'te toplayın. İşlem cihazınızda yapılır; çok büyük ya da parolalı dosyada işlem bizim tarafımızda yapılır, iş bitince dosyanız bizden silinir.",
       link: "https://www.pdfplatform.app/tools/image-to-pdf",
     },
     en: {
       title: "Image → PDF: Order your photos and collect them in one PDF",
       summary:
-        "Order your photos and collect them in one PDF. Your files are processed on your device and never uploaded.",
+        "Order your photos and collect them in one PDF. It runs on your device; very large or password-protected files are processed on our side and deleted from us when the job is done.",
       link: "https://www.pdfplatform.app/en/tools/image-to-pdf",
     },
     keywords: {
@@ -530,6 +530,90 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
       en: ["compress image"],
       tagsTr: ["görsel sıkıştır"],
       tagsEn: ["compress image"],
+    },
+  },
+  {
+    id: "gorsel-cevir",
+    tr: {
+      title: "Uzantı Değiştir: HEIC, PNG, WebP, AVIF ve daha fazlasını JPG ya da başka türe çevir",
+      summary:
+        "Fotoğrafın türünü değiştir: iPhone'dan gelen HEIC'i JPG yap ya da JPG'yi PNG, WebP, AVIF, GIF, BMP, TIFF, ICO olarak kaydet. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/gorsel-cevir",
+    },
+    en: {
+      title: "Change Image Format: turn HEIC, PNG, WebP, AVIF and more into JPG or another type",
+      summary:
+        "Change a photo's file type: turn an iPhone HEIC into JPG, or save a JPG as PNG, WebP, AVIF, GIF, BMP, TIFF or ICO. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/convert-image",
+    },
+    keywords: {
+      tr: ["heic jpg", "uzantı değiştir"],
+      en: ["heic to jpg", "change image format"],
+      tagsTr: ["heic jpg", "uzantı değiştir"],
+      tagsEn: ["heic to jpg", "change image format"],
+    },
+  },
+  {
+    id: "gorsel-birlestir",
+    tr: {
+      title: "Fotoğrafları Birleştir: Birkaç fotoğrafı yan yana ya da alt alta tek görsel yap",
+      summary:
+        "Birkaç fotoğrafı ya da ekran görüntüsünü yan yana veya alt alta tek görselde birleştir. Sırayı sen belirlersin. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/gorsel-birlestir",
+    },
+    en: {
+      title: "Merge Photos: Join photos side by side or top to bottom in one image",
+      summary:
+        "Join several photos or screenshots into one image, side by side or top to bottom. You choose the order. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/merge-images",
+    },
+    keywords: {
+      tr: ["fotoğraf birleştirme", "resim birleştirme"],
+      en: ["merge photos", "combine images"],
+      tagsTr: ["fotoğraf birleştirme", "resim birleştirme"],
+      tagsEn: ["merge photos", "combine images"],
+    },
+  },
+  {
+    id: "resimden-yaziya",
+    tr: {
+      title: "Resimden Yazıya Çevir: Fotoğraftaki ya da ekran görüntüsündeki yazıyı metne dönüştür",
+      summary:
+        "Fotoğraf, ekran görüntüsü ya da belge fotoğrafındaki yazıyı okuyup kopyalanabilir metne çevir. Türkçe ve İngilizce okunur. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/resimden-yaziya",
+    },
+    en: {
+      title: "Image to Text: Turn the text in a photo or screenshot into copyable text",
+      summary:
+        "Read the text in a photo, screenshot or document picture and turn it into text you can copy. Turkish and English are read. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/image-to-text",
+    },
+    keywords: {
+      tr: ["resimden yazı", "fotoğraftan yazıya çevirme"],
+      en: ["image to text", "extract text from image"],
+      tagsTr: ["resimden yazı", "fotoğraftan yazıya çevirme"],
+      tagsEn: ["image to text", "extract text from image"],
+    },
+  },
+  {
+    id: "exif-temizle",
+    tr: {
+      title: "Konum ve Kamera Bilgisini Sil: Paylaşmadan önce fotoğrafın içindeki gizli bilgileri temizle",
+      summary:
+        "Fotoğrafın içindeki konum, cihaz adı ve çekim zamanı gibi gizli bilgileri paylaşmadan önce sil. Önce içinde neler olduğunu görürsün. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/exif-temizle",
+    },
+    en: {
+      title: "Remove Location & Camera Info: Clean hidden data from a photo before you share it",
+      summary:
+        "Remove hidden data such as location, device name and time taken before you share a photo. You see what is inside first. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/remove-photo-metadata",
+    },
+    keywords: {
+      tr: ["fotoğraf konum silme", "exif temizleme"],
+      en: ["remove exif data", "remove photo location"],
+      tagsTr: ["fotoğraf konum silme", "exif temizleme"],
+      tagsEn: ["remove exif data", "remove photo location"],
     },
   },
   {
@@ -677,6 +761,930 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
       en: ["searchable pdf"],
       tagsTr: ["aranabilir pdf"],
       tagsEn: ["searchable pdf"],
+    },
+  },
+  {
+    id: "split",
+    tr: {
+      title: "PDF Böl: İstediğin sayfaları ya da aralıkları ayrı PDF yap",
+      summary:
+        "İstediğin sayfaları ya da aralıkları ayrı PDF yap.",
+      link: "https://www.pdfplatform.app/tools/split-pdf",
+    },
+    en: {
+      title: "Split PDF: Save the pages or ranges you pick as separate PDFs",
+      summary:
+        "Save the pages or ranges you pick as separate PDFs.",
+      link: "https://www.pdfplatform.app/en/tools/split-pdf",
+    },
+    keywords: {
+      tr: ["pdf bölme","pdf sayfa ayırma"],
+      en: ["split pdf","extract pdf pages"],
+      tagsTr: ["pdf bölme","pdf sayfa ayırma"],
+      tagsEn: ["split pdf","extract pdf pages"],
+    },
+  },
+  {
+    id: "rotate-pdf",
+    tr: {
+      title: "PDF Döndür: Yan ya da ters duran sayfaları doğru yöne çevir",
+      summary:
+        "Yan ya da ters duran sayfaları doğru yöne çevir.",
+      link: "https://www.pdfplatform.app/tools/rotate-pdf",
+    },
+    en: {
+      title: "Rotate PDF: Turn sideways or upside-down pages the right way",
+      summary:
+        "Turn sideways or upside-down pages the right way.",
+      link: "https://www.pdfplatform.app/en/tools/rotate-pdf",
+    },
+    keywords: {
+      tr: ["pdf döndürme","pdf sayfa çevirme"],
+      en: ["rotate pdf","rotate pdf pages"],
+      tagsTr: ["pdf döndürme","pdf sayfa çevirme"],
+      tagsEn: ["rotate pdf","rotate pdf pages"],
+    },
+  },
+  {
+    id: "delete-pages",
+    tr: {
+      title: "Sayfa Sil: Gereksiz sayfaları seçip PDF'ten çıkar",
+      summary:
+        "Gereksiz sayfaları seçip PDF'ten çıkar.",
+      link: "https://www.pdfplatform.app/tools/delete-pages",
+    },
+    en: {
+      title: "Delete PDF Pages: Pick the pages you don't need and remove them",
+      summary:
+        "Pick the pages you don't need and remove them.",
+      link: "https://www.pdfplatform.app/en/tools/delete-pages",
+    },
+    keywords: {
+      tr: ["pdf sayfa silme"],
+      en: ["delete pdf pages","remove pages from pdf"],
+      tagsTr: ["pdf sayfa silme"],
+      tagsEn: ["delete pdf pages","remove pages from pdf"],
+    },
+  },
+  {
+    id: "organize-pdf",
+    tr: {
+      title: "Sayfa Sırala: Karışan sayfaları istediğin sıraya diz",
+      summary:
+        "Karışan sayfaları istediğin sıraya diz.",
+      link: "https://www.pdfplatform.app/tools/organize-pdf",
+    },
+    en: {
+      title: "Organize PDF Pages: Put mixed-up pages into the order you want",
+      summary:
+        "Put mixed-up pages into the order you want.",
+      link: "https://www.pdfplatform.app/en/tools/organize-pdf",
+    },
+    keywords: {
+      tr: ["pdf sayfa sıralama"],
+      en: ["reorder pdf pages","organize pdf"],
+      tagsTr: ["pdf sayfa sıralama"],
+      tagsEn: ["reorder pdf pages","organize pdf"],
+    },
+  },
+  {
+    id: "belge-tara",
+    tr: {
+      title: "Belge Tarayıcı: Telefon kamerasıyla belgeyi çek; kenarlar bulunup düzeltilsin, PDF olsun",
+      summary:
+        "Telefon kamerasıyla belgeyi çek; kenarlar bulunup düzeltilsin, PDF olsun.",
+      link: "https://www.pdfplatform.app/tools/belge-tara",
+    },
+    en: {
+      title: "Document Scanner: Photograph a document with your phone; edges are found, straightened and saved as PDF",
+      summary:
+        "Photograph a document with your phone; edges are found, straightened and saved as PDF.",
+      link: "https://www.pdfplatform.app/en/tools/scan-document",
+    },
+    keywords: {
+      tr: ["belge tarama","telefonla tarama"],
+      en: ["scan document to pdf","phone document scanner"],
+      tagsTr: ["belge tarama","telefonla tarama"],
+      tagsEn: ["scan document to pdf","phone document scanner"],
+    },
+  },
+  {
+    id: "pdf-imzala",
+    tr: {
+      title: "PDF İmzala: İmzanı çiz ya da ekle, sayfadaki yerine koy",
+      summary:
+        "İmzanı çiz ya da ekle, sayfadaki yerine koy. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/pdf-imzala",
+    },
+    en: {
+      title: "Sign PDF: Draw or add your signature and place it on the page",
+      summary:
+        "Draw or add your signature and place it on the page. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/sign-pdf",
+    },
+    keywords: {
+      tr: ["pdf imzalama","pdf'e imza ekleme"],
+      en: ["sign pdf","add signature to pdf"],
+      tagsTr: ["pdf imzalama","pdf'e imza ekleme"],
+      tagsEn: ["sign pdf","add signature to pdf"],
+    },
+  },
+  {
+    id: "pdf-yorumla",
+    tr: {
+      title: "PDF Yorumla: Satırı işaretle, not düş, şekil çiz",
+      summary:
+        "Satırı işaretle, not düş, şekil çiz. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/pdf-yorumla",
+    },
+    en: {
+      title: "Annotate PDF: Highlight lines, add notes and draw shapes",
+      summary:
+        "Highlight lines, add notes and draw shapes. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/annotate-pdf",
+    },
+    keywords: {
+      tr: ["pdf not ekleme","pdf işaretleme"],
+      en: ["annotate pdf","highlight pdf"],
+      tagsTr: ["pdf not ekleme","pdf işaretleme"],
+      tagsEn: ["annotate pdf","highlight pdf"],
+    },
+  },
+  {
+    id: "pdf-kesit-al",
+    tr: {
+      title: "PDF Kesit Al: Sayfanın istediğin bölümünü seçip görsel olarak al",
+      summary:
+        "Sayfanın istediğin bölümünü seçip görsel olarak al. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/pdf-kesit-al",
+    },
+    en: {
+      title: "Crop PDF to Image: Select part of a page and save it as an image",
+      summary:
+        "Select part of a page and save it as an image. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/crop-pdf-to-image",
+    },
+    keywords: {
+      tr: ["pdf kesit alma","pdf'ten görsel kırpma"],
+      en: ["crop pdf to image","pdf snapshot"],
+      tagsTr: ["pdf kesit alma","pdf'ten görsel kırpma"],
+      tagsEn: ["crop pdf to image","pdf snapshot"],
+    },
+  },
+  {
+    id: "pdf-qr-ekle",
+    tr: {
+      title: "PDF'ye QR Kod Ekle: Bağlantını QR koda çevirip sayfada istediğin yere yerleştir",
+      summary:
+        "Bağlantını QR koda çevirip sayfada istediğin yere yerleştir. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/pdf-qr-ekle",
+    },
+    en: {
+      title: "Add QR Code to PDF: Turn a link into a QR code and place it on the page",
+      summary:
+        "Turn a link into a QR code and place it on the page. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/add-qr-code-to-pdf",
+    },
+    keywords: {
+      tr: ["pdf qr kod ekleme"],
+      en: ["add qr code to pdf"],
+      tagsTr: ["pdf qr kod ekleme"],
+      tagsEn: ["add qr code to pdf"],
+    },
+  },
+  {
+    id: "pdf-birlestir-icindekiler",
+    tr: {
+      title: "Birleştir + İçindekiler: Birden çok PDF'i birleştir, başına içindekiler sayfası ekle",
+      summary:
+        "Birden çok PDF'i birleştir, başına içindekiler sayfası ekle. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/pdf-birlestir-icindekiler",
+    },
+    en: {
+      title: "Merge PDF with Table of Contents: Merge several PDFs and add a table of contents page",
+      summary:
+        "Merge several PDFs and add a table of contents page. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/merge-pdf-table-of-contents",
+    },
+    keywords: {
+      tr: ["pdf birleştirme içindekiler"],
+      en: ["merge pdf with table of contents"],
+      tagsTr: ["pdf birleştirme içindekiler"],
+      tagsEn: ["merge pdf with table of contents"],
+    },
+  },
+  {
+    id: "sayfa-duzeni",
+    tr: {
+      title: "Sayfa Düzeni: Birden çok sayfayı tek kâğıda diz",
+      summary:
+        "Birden çok sayfayı tek kâğıda diz. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/sayfa-duzeni",
+    },
+    en: {
+      title: "PDF Page Layout: Arrange several pages on one sheet",
+      summary:
+        "Arrange several pages on one sheet. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/pdf-page-layout",
+    },
+    keywords: {
+      tr: ["pdf sayfa düzeni","tek kağıda birden fazla sayfa"],
+      en: ["pdf pages per sheet","n-up pdf"],
+      tagsTr: ["pdf sayfa düzeni","tek kağıda birden fazla sayfa"],
+      tagsEn: ["pdf pages per sheet","n-up pdf"],
+    },
+  },
+  {
+    id: "pdf-to-udf",
+    tr: {
+      title: "PDF'ten UDF'ye: PDF'teki metinden UDF dosyası oluştur",
+      summary:
+        "PDF'teki metinden UDF dosyası oluştur. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/pdf-to-udf",
+    },
+    en: {
+      title: "PDF to UDF: Create a UDF file from the text of a PDF",
+      summary:
+        "Create a UDF file from the text of a PDF. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/pdf-to-udf",
+    },
+    keywords: {
+      tr: ["pdf udf çevirme"],
+      en: ["pdf to udf"],
+      tagsTr: ["pdf udf çevirme"],
+      tagsEn: ["pdf to udf"],
+    },
+  },
+  {
+    id: "word-to-udf",
+    tr: {
+      title: "Word'den UDF'ye: Word belgesinden UDF dosyası oluştur",
+      summary:
+        "Word belgesinden UDF dosyası oluştur. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/word-to-udf",
+    },
+    en: {
+      title: "Word to UDF: Create a UDF file from a Word document",
+      summary:
+        "Create a UDF file from a Word document. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/word-to-udf",
+    },
+    keywords: {
+      tr: ["word udf çevirme"],
+      en: ["word to udf","docx to udf"],
+      tagsTr: ["word udf çevirme"],
+      tagsEn: ["word to udf","docx to udf"],
+    },
+  },
+  {
+    id: "udf-to-word",
+    tr: {
+      title: "UDF'den Word'e: UDF belgesinin metnini Word dosyası olarak al",
+      summary:
+        "UDF belgesinin metnini Word dosyası olarak al. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/udf-to-word",
+    },
+    en: {
+      title: "UDF to Word: Get the text of a UDF document as a Word file",
+      summary:
+        "Get the text of a UDF document as a Word file. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/udf-to-word",
+    },
+    keywords: {
+      tr: ["udf word çevirme"],
+      en: ["udf to word"],
+      tagsTr: ["udf word çevirme"],
+      tagsEn: ["udf to word"],
+    },
+  },
+  {
+    id: "udf-viewer",
+    tr: {
+      title: "UDF Görüntüleyici: UDF dosyasını program kurmadan aç ve oku",
+      summary:
+        "UDF dosyasını program kurmadan aç ve oku. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/udf-viewer",
+    },
+    en: {
+      title: "UDF Viewer: Open and read a UDF file without installing software",
+      summary:
+        "Open and read a UDF file without installing software. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/udf-viewer",
+    },
+    keywords: {
+      tr: ["udf açma","udf görüntüleyici"],
+      en: ["udf viewer","open udf file"],
+      tagsTr: ["udf açma","udf görüntüleyici"],
+      tagsEn: ["udf viewer","open udf file"],
+    },
+  },
+  {
+    id: "image-to-udf",
+    tr: {
+      title: "Görsel ve TIFF'ten UDF'ye: JPG, PNG ve TIFF görsellerinden UDF oluştur",
+      summary:
+        "JPG, PNG ve TIFF görsellerinden UDF oluştur. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/image-to-udf",
+    },
+    en: {
+      title: "Image and TIFF to UDF: Create a UDF from JPG, PNG and TIFF images",
+      summary:
+        "Create a UDF from JPG, PNG and TIFF images. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/image-to-udf",
+    },
+    keywords: {
+      tr: ["jpg udf çevirme","tiff udf çevirme"],
+      en: ["image to udf","tiff to udf"],
+      tagsTr: ["jpg udf çevirme","tiff udf çevirme"],
+      tagsEn: ["image to udf","tiff to udf"],
+    },
+  },
+  {
+    id: "txt-to-pdf",
+    tr: {
+      title: "TXT'den PDF'e: Düz metin dosyasını PDF yap",
+      summary:
+        "Düz metin dosyasını PDF yap. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/txt-to-pdf",
+    },
+    en: {
+      title: "TXT to PDF: Turn a plain text file into a PDF",
+      summary:
+        "Turn a plain text file into a PDF. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/txt-to-pdf",
+    },
+    keywords: {
+      tr: ["txt pdf çevirme"],
+      en: ["txt to pdf"],
+      tagsTr: ["txt pdf çevirme"],
+      tagsEn: ["txt to pdf"],
+    },
+  },
+  {
+    id: "markdown-to-pdf",
+    tr: {
+      title: "Markdown'dan PDF'e: Markdown dosyasını başlık ve listeleriyle PDF yap",
+      summary:
+        "Markdown dosyasını başlık ve listeleriyle PDF yap. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/markdown-to-pdf",
+    },
+    en: {
+      title: "Markdown to PDF: Turn a Markdown file into a PDF with headings and lists",
+      summary:
+        "Turn a Markdown file into a PDF with headings and lists. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/markdown-to-pdf",
+    },
+    keywords: {
+      tr: ["markdown pdf çevirme"],
+      en: ["markdown to pdf","md to pdf"],
+      tagsTr: ["markdown pdf çevirme"],
+      tagsEn: ["markdown to pdf","md to pdf"],
+    },
+  },
+  {
+    id: "rtf-to-pdf",
+    tr: {
+      title: "RTF'den PDF'e: RTF belgesinin metnini PDF yap",
+      summary:
+        "RTF belgesinin metnini PDF yap. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/rtf-to-pdf",
+    },
+    en: {
+      title: "RTF to PDF: Turn the text of an RTF document into a PDF",
+      summary:
+        "Turn the text of an RTF document into a PDF. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/rtf-to-pdf",
+    },
+    keywords: {
+      tr: ["rtf pdf çevirme"],
+      en: ["rtf to pdf"],
+      tagsTr: ["rtf pdf çevirme"],
+      tagsEn: ["rtf to pdf"],
+    },
+  },
+  {
+    id: "odt-to-pdf",
+    tr: {
+      title: "ODT'den PDF'e: ODT belgesinin metnini PDF yap",
+      summary:
+        "ODT belgesinin metnini PDF yap. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/odt-to-pdf",
+    },
+    en: {
+      title: "ODT to PDF: Turn the text of an ODT document into a PDF",
+      summary:
+        "Turn the text of an ODT document into a PDF. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/odt-to-pdf",
+    },
+    keywords: {
+      tr: ["odt pdf çevirme"],
+      en: ["odt to pdf"],
+      tagsTr: ["odt pdf çevirme"],
+      tagsEn: ["odt to pdf"],
+    },
+  },
+  {
+    id: "epub-to-pdf",
+    tr: {
+      title: "EPUB'tan PDF'e: EPUB e-kitabı PDF'e çevir",
+      summary:
+        "EPUB e-kitabı PDF'e çevir. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/epub-to-pdf",
+    },
+    en: {
+      title: "EPUB to PDF: Convert an EPUB e-book to PDF",
+      summary:
+        "Convert an EPUB e-book to PDF. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/epub-to-pdf",
+    },
+    keywords: {
+      tr: ["epub pdf çevirme"],
+      en: ["epub to pdf"],
+      tagsTr: ["epub pdf çevirme"],
+      tagsEn: ["epub to pdf"],
+    },
+  },
+  {
+    id: "pdf-to-epub",
+    tr: {
+      title: "PDF'ten EPUB'a: PDF'teki metni EPUB e-kitap olarak al",
+      summary:
+        "PDF'teki metni EPUB e-kitap olarak al. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/pdf-to-epub",
+    },
+    en: {
+      title: "PDF to EPUB: Get the text of a PDF as an EPUB e-book",
+      summary:
+        "Get the text of a PDF as an EPUB e-book. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/pdf-to-epub",
+    },
+    keywords: {
+      tr: ["pdf epub çevirme"],
+      en: ["pdf to epub"],
+      tagsTr: ["pdf epub çevirme"],
+      tagsEn: ["pdf to epub"],
+    },
+  },
+  {
+    id: "pdf-to-markdown",
+    tr: {
+      title: "PDF'ten Markdown'a: PDF'teki metni Markdown dosyası olarak al",
+      summary:
+        "PDF'teki metni Markdown dosyası olarak al. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/pdf-to-markdown",
+    },
+    en: {
+      title: "PDF to Markdown: Get the text of a PDF as a Markdown file",
+      summary:
+        "Get the text of a PDF as a Markdown file. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/pdf-to-markdown",
+    },
+    keywords: {
+      tr: ["pdf markdown çevirme"],
+      en: ["pdf to markdown"],
+      tagsTr: ["pdf markdown çevirme"],
+      tagsEn: ["pdf to markdown"],
+    },
+  },
+  {
+    id: "e-basvuru-uyumluluk",
+    tr: {
+      title: "E-başvuru Uyumluluk Kontrolü: Yüklemeden önce dosyanın boyutunu ve temel özelliklerini kontrol et",
+      summary:
+        "Yüklemeden önce dosyanın boyutunu ve temel özelliklerini kontrol et. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/e-basvuru-uyumluluk",
+    },
+    en: {
+      title: "E-application File Check: Check your file's size and basic properties before uploading",
+      summary:
+        "Check your file's size and basic properties before uploading. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/e-basvuru-uyumluluk",
+    },
+    keywords: {
+      tr: ["e-başvuru dosya kontrolü"],
+      en: ["check pdf before upload"],
+      tagsTr: ["e-başvuru dosya kontrolü"],
+      tagsEn: ["check pdf before upload"],
+    },
+  },
+  {
+    id: "dilekce-sablonlari",
+    tr: {
+      title: "Dilekçe Şablonları: Şablonu seç, bilgilerini yaz, dilekçeni indir",
+      summary:
+        "Şablonu seç, bilgilerini yaz, dilekçeni indir. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/dilekce-sablonlari",
+    },
+    en: {
+      title: "Petition Templates: Pick a template, fill in your details and download",
+      summary:
+        "Pick a template, fill in your details and download. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/dilekce-sablonlari",
+    },
+    keywords: {
+      tr: ["dilekçe şablonu","dilekçe örneği"],
+      en: ["petition templates turkey"],
+      tagsTr: ["dilekçe şablonu","dilekçe örneği"],
+      tagsEn: ["petition templates turkey"],
+    },
+  },
+  {
+    id: "kimlik-karti-tek-sayfa",
+    tr: {
+      title: "Kimlik Ön–Arka Tek Sayfa: Kimliğin iki yüzünü bir A4 sayfada topla",
+      summary:
+        "Kimliğin iki yüzünü bir A4 sayfada topla. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/kimlik-karti-tek-sayfa",
+    },
+    en: {
+      title: "ID Card Front and Back on One Page: Put both sides of an ID card on one A4 page",
+      summary:
+        "Put both sides of an ID card on one A4 page. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/kimlik-karti-tek-sayfa",
+    },
+    keywords: {
+      tr: ["kimlik ön arka tek sayfa","kimlik fotokopisi pdf"],
+      en: ["id card front and back one page"],
+      tagsTr: ["kimlik ön arka tek sayfa","kimlik fotokopisi pdf"],
+      tagsEn: ["id card front and back one page"],
+    },
+  },
+  {
+    id: "tiff-to-pdf",
+    tr: {
+      title: "TIFF'ten PDF'e: TIFF taramalarını PDF yap",
+      summary:
+        "TIFF taramalarını PDF yap. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/tiff-to-pdf",
+    },
+    en: {
+      title: "TIFF to PDF: Turn TIFF scans into a PDF",
+      summary:
+        "Turn TIFF scans into a PDF. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/tiff-to-pdf",
+    },
+    keywords: {
+      tr: ["tiff pdf çevirme"],
+      en: ["tiff to pdf"],
+      tagsTr: ["tiff pdf çevirme"],
+      tagsEn: ["tiff to pdf"],
+    },
+  },
+  {
+    id: "pdf-ust-alt-bilgi",
+    tr: {
+      title: "Üst / Alt Bilgi Ekle: Sayfalara üst ve alt bilgi, tarih ve numara ekle",
+      summary:
+        "Sayfalara üst ve alt bilgi, tarih ve numara ekle. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/pdf-ust-alt-bilgi",
+    },
+    en: {
+      title: "Add PDF Header and Footer: Add headers, footers, dates and numbers to pages",
+      summary:
+        "Add headers, footers, dates and numbers to pages. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/pdf-ust-alt-bilgi",
+    },
+    keywords: {
+      tr: ["pdf üst bilgi alt bilgi ekleme"],
+      en: ["add header and footer to pdf"],
+      tagsTr: ["pdf üst bilgi alt bilgi ekleme"],
+      tagsEn: ["add header and footer to pdf"],
+    },
+  },
+  {
+    id: "pdf-sesli-oku",
+    tr: {
+      title: "Sesli Okuma: PDF'teki yazıyı sesli dinle",
+      summary:
+        "PDF'teki yazıyı sesli dinle. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/pdf-sesli-oku",
+    },
+    en: {
+      title: "PDF Read Aloud: Listen to the text of a PDF",
+      summary:
+        "Listen to the text of a PDF. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/pdf-sesli-oku",
+    },
+    keywords: {
+      tr: ["pdf sesli okuma","pdf dinleme"],
+      en: ["pdf read aloud","pdf to speech"],
+      tagsTr: ["pdf sesli okuma","pdf dinleme"],
+      tagsEn: ["pdf read aloud","pdf to speech"],
+    },
+  },
+  {
+    id: "ai-fotograf-studyosu",
+    tr: {
+      title: "Fotoğraf Stüdyosu: Fotoğrafını tarayıcıda düzenle",
+      summary:
+        "Fotoğrafını tarayıcıda düzenle. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/ai-fotograf-studyosu",
+    },
+    en: {
+      title: "AI Photo Studio: Edit your photo in the browser",
+      summary:
+        "Edit your photo in the browser. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/ai-photo-studio",
+    },
+    keywords: {
+      tr: ["fotoğraf arka plan silme","yapay zeka fotoğraf düzenleme"],
+      en: ["ai photo editor in browser"],
+      tagsTr: ["fotoğraf arka plan silme","yapay zeka fotoğraf düzenleme"],
+      tagsEn: ["ai photo editor in browser"],
+    },
+  },
+  {
+    id: "watermark",
+    tr: {
+      title: "Filigran Ekle: Sayfalara metin ya da görsel filigran ekle",
+      summary:
+        "Sayfalara metin ya da görsel filigran ekle. Dosyan bize gelir, iş bitince bizden silinir.",
+      link: "https://www.pdfplatform.app/tools/watermark",
+    },
+    en: {
+      title: "Watermark PDF: Add a text or image watermark to pages",
+      summary:
+        "Add a text or image watermark to pages. Your file comes to us and is deleted from our side when the job is done.",
+      link: "https://www.pdfplatform.app/en/tools/watermark",
+    },
+    keywords: {
+      tr: ["pdf filigran ekleme"],
+      en: ["watermark pdf"],
+      tagsTr: ["pdf filigran ekleme"],
+      tagsEn: ["watermark pdf"],
+    },
+  },
+  {
+    id: "page-numbers",
+    tr: {
+      title: "Sayfa Numarası: Biçimini ve yerini seçip sayfalara numara ekle",
+      summary:
+        "Biçimini ve yerini seçip sayfalara numara ekle. Dosyan bize gelir, iş bitince bizden silinir.",
+      link: "https://www.pdfplatform.app/tools/page-numbers",
+    },
+    en: {
+      title: "Add Page Numbers to PDF: Choose a format and position and number your pages",
+      summary:
+        "Choose a format and position and number your pages. Your file comes to us and is deleted from our side when the job is done.",
+      link: "https://www.pdfplatform.app/en/tools/page-numbers",
+    },
+    keywords: {
+      tr: ["pdf sayfa numarası ekleme"],
+      en: ["add page numbers to pdf"],
+      tagsTr: ["pdf sayfa numarası ekleme"],
+      tagsEn: ["add page numbers to pdf"],
+    },
+  },
+  {
+    id: "pdf-yatay-yap",
+    tr: {
+      title: "PDF Yatay Yap: Dikey sayfaları yatay kâğıda yerleştir ya da bölerek çevir",
+      summary:
+        "Dikey sayfaları yatay kâğıda yerleştir ya da bölerek çevir. Dosyan bize gelir, iş bitince bizden silinir.",
+      link: "https://www.pdfplatform.app/tools/pdf-yatay-yap",
+    },
+    en: {
+      title: "Portrait to Landscape PDF: Fit portrait pages onto landscape sheets or split them",
+      summary:
+        "Fit portrait pages onto landscape sheets or split them. Your file comes to us and is deleted from our side when the job is done.",
+      link: "https://www.pdfplatform.app/en/tools/portrait-to-landscape-pdf",
+    },
+    keywords: {
+      tr: ["dikey pdf yatay yapma"],
+      en: ["portrait to landscape pdf"],
+      tagsTr: ["dikey pdf yatay yapma"],
+      tagsEn: ["portrait to landscape pdf"],
+    },
+  },
+  {
+    id: "hassas-veri-gizle",
+    tr: {
+      title: "Hassas Veri Gizle: Hassas bilgileri bulup belgeden kaldır",
+      summary:
+        "Hassas bilgileri bulup belgeden kaldır. Dosyan bize gelir, iş bitince bizden silinir. İsim/adres tespiti seçilirse metin yapay zekâya da gider. Ücretli planda açılır.",
+      link: "https://www.pdfplatform.app/tools/hassas-veri-gizle",
+    },
+    en: {
+      title: "Redact PDF: Find sensitive details and remove them from the document",
+      summary:
+        "Find sensitive details and remove them from the document. Your file comes to us and is deleted from our side when the job is done. With name and address detection, the text also goes to the AI. Paid plan required.",
+      link: "https://www.pdfplatform.app/en/tools/redact-pdf",
+    },
+    keywords: {
+      tr: ["pdf veri gizleme","pdf karartma"],
+      en: ["redact pdf"],
+      tagsTr: ["pdf veri gizleme","pdf karartma"],
+      tagsEn: ["redact pdf"],
+    },
+  },
+  {
+    id: "pdf-duzenle",
+    tr: {
+      title: "PDF Düzenle: PDF'teki yazıyı düzelt; görsel, şekil ve imza ekle",
+      summary:
+        "PDF'teki yazıyı düzelt; görsel, şekil ve imza ekle. Dosyan bize gelir, iş bitince bizden silinir.",
+      link: "https://www.pdfplatform.app/tools/pdf-duzenle",
+    },
+    en: {
+      title: "Edit PDF: Fix text in a PDF and add images, shapes and signatures",
+      summary:
+        "Fix text in a PDF and add images, shapes and signatures. Your file comes to us and is deleted from our side when the job is done.",
+      link: "https://www.pdfplatform.app/en/tools/edit-pdf",
+    },
+    keywords: {
+      tr: ["pdf düzenleme","pdf yazı değiştirme"],
+      en: ["edit pdf","edit pdf text"],
+      tagsTr: ["pdf düzenleme","pdf yazı değiştirme"],
+      tagsEn: ["edit pdf","edit pdf text"],
+    },
+  },
+  {
+    id: "imza-iste",
+    tr: {
+      title: "İmza İste: Belgeni e-postayla imzaya gönder, durumunu takip et",
+      summary:
+        "Belgeni e-postayla imzaya gönder, durumunu takip et. Belge ve imzalı kopya sen silene kadar saklanır.",
+      link: "https://www.pdfplatform.app/tools/imza-iste",
+    },
+    en: {
+      title: "Request a Signature: Email a document for signature and track its status",
+      summary:
+        "Email a document for signature and track its status. The document and signed copy are kept until you delete them.",
+      link: "https://www.pdfplatform.app/en/tools/request-signature",
+    },
+    keywords: {
+      tr: ["imza isteme","uzaktan imza"],
+      en: ["request signature online","send document for signature"],
+      tagsTr: ["imza isteme","uzaktan imza"],
+      tagsEn: ["request signature online","send document for signature"],
+    },
+  },
+  {
+    id: "pdf-ozetle",
+    tr: {
+      title: "PDF Özetle: Uzun PDF'in başlık, ana konular, önemli noktalar ve sonucunu çıkar",
+      summary:
+        "Uzun PDF'in başlık, ana konular, önemli noktalar ve sonucunu çıkar. Yapay zekâ hakkı ya da kredi gerekir.",
+      link: "https://www.pdfplatform.app/tools/pdf-ozetle",
+    },
+    en: {
+      title: "Summarize PDF: Get the title, topics, key points and conclusion of a long PDF",
+      summary:
+        "Get the title, topics, key points and conclusion of a long PDF. Requires AI quota or credits.",
+      link: "https://www.pdfplatform.app/en/tools/summarize-pdf",
+    },
+    keywords: {
+      tr: ["pdf özetleme"],
+      en: ["summarize pdf","ai pdf summary"],
+      tagsTr: ["pdf özetleme"],
+      tagsEn: ["summarize pdf","ai pdf summary"],
+    },
+  },
+  {
+    id: "pdf-sohbet",
+    tr: {
+      title: "PDF ile Sohbet: Belgene soru sor, belgeye dayalı yanıt al",
+      summary:
+        "Belgene soru sor, belgeye dayalı yanıt al. Yapay zekâ hakkı ya da kredi gerekir.",
+      link: "https://www.pdfplatform.app/tools/pdf-sohbet",
+    },
+    en: {
+      title: "Chat with PDF: Ask your document questions and get answers based on it",
+      summary:
+        "Ask your document questions and get answers based on it. Requires AI quota or credits.",
+      link: "https://www.pdfplatform.app/en/tools/chat-with-pdf",
+    },
+    keywords: {
+      tr: ["pdf ile sohbet","pdf'e soru sorma"],
+      en: ["chat with pdf"],
+      tagsTr: ["pdf ile sohbet","pdf'e soru sorma"],
+      tagsEn: ["chat with pdf"],
+    },
+  },
+  {
+    id: "pdf-ceviri",
+    tr: {
+      title: "PDF Çeviri: PDF'i seçtiğin dile çevir; sayfa düzeni korunmaya çalışılır",
+      summary:
+        "PDF'i seçtiğin dile çevir; sayfa düzeni korunmaya çalışılır. Dosyan bize gelir, iş bitince bizden silinir. Yapay zekâ hakkı ya da kredi gerekir.",
+      link: "https://www.pdfplatform.app/tools/pdf-ceviri",
+    },
+    en: {
+      title: "Translate PDF: Translate a PDF while trying to keep its layout",
+      summary:
+        "Translate a PDF while trying to keep its layout. Your file comes to us and is deleted from our side when the job is done. Requires AI quota or credits.",
+      link: "https://www.pdfplatform.app/en/tools/translate-pdf",
+    },
+    keywords: {
+      tr: ["pdf çeviri"],
+      en: ["translate pdf"],
+      tagsTr: ["pdf çeviri"],
+      tagsEn: ["translate pdf"],
+    },
+  },
+  {
+    id: "pdf-sinav-olustur",
+    tr: {
+      title: "Soru / Test Oluştur: Ders notundan soru üret, çöz ya da PDF olarak indir",
+      summary:
+        "Ders notundan soru üret, çöz ya da PDF olarak indir. Yapay zekâ hakkı ya da kredi gerekir.",
+      link: "https://www.pdfplatform.app/tools/pdf-sinav-olustur",
+    },
+    en: {
+      title: "PDF Quiz Generator: Generate questions from notes, solve them or download as PDF",
+      summary:
+        "Generate questions from notes, solve them or download as PDF. Requires AI quota or credits.",
+      link: "https://www.pdfplatform.app/en/tools/pdf-quiz-generator",
+    },
+    keywords: {
+      tr: ["pdf'ten soru oluşturma","yapay zeka test hazırlama"],
+      en: ["pdf quiz generator"],
+      tagsTr: ["pdf'ten soru oluşturma","yapay zeka test hazırlama"],
+      tagsEn: ["pdf quiz generator"],
+    },
+  },
+  {
+    id: "pdf-karsilastir",
+    tr: {
+      title: "PDF Karşılaştır: İki sürüm arasında eklenen, çıkarılan ve değişen yerleri gör",
+      summary:
+        "İki sürüm arasında eklenen, çıkarılan ve değişen yerleri gör. Yapay zekâ hakkı ya da kredi gerekir.",
+      link: "https://www.pdfplatform.app/tools/pdf-karsilastir",
+    },
+    en: {
+      title: "Compare PDFs: See what was added, removed or changed between two versions",
+      summary:
+        "See what was added, removed or changed between two versions. Requires AI quota or credits.",
+      link: "https://www.pdfplatform.app/en/tools/compare-pdf",
+    },
+    keywords: {
+      tr: ["pdf karşılaştırma"],
+      en: ["compare pdf"],
+      tagsTr: ["pdf karşılaştırma"],
+      tagsEn: ["compare pdf"],
+    },
+  },
+  {
+    id: "pdf-veri-cikar",
+    tr: {
+      title: "Veri Çıkar: Fatura ya da tablodaki alanları ayıkla, CSV veya JSON olarak al",
+      summary:
+        "Fatura ya da tablodaki alanları ayıkla, CSV veya JSON olarak al. Yapay zekâ hakkı ya da kredi gerekir.",
+      link: "https://www.pdfplatform.app/tools/pdf-veri-cikar",
+    },
+    en: {
+      title: "Extract Data from PDF: Extract fields from invoices or tables as CSV or JSON",
+      summary:
+        "Extract fields from invoices or tables as CSV or JSON. Requires AI quota or credits.",
+      link: "https://www.pdfplatform.app/en/tools/extract-data-from-pdf",
+    },
+    keywords: {
+      tr: ["pdf'ten veri çıkarma","fatura veri okuma"],
+      en: ["extract data from pdf"],
+      tagsTr: ["pdf'ten veri çıkarma","fatura veri okuma"],
+      tagsEn: ["extract data from pdf"],
+    },
+  },
+  {
+    id: "ai-toplu-islem",
+    tr: {
+      title: "Toplu Yapay Zekâ: Birden çok PDF'i sırayla özetle, verisini çıkar ya da çevir",
+      summary:
+        "Birden çok PDF'i sırayla özetle, verisini çıkar ya da çevir. Yapay zekâ hakkı ya da kredi gerekir.",
+      link: "https://www.pdfplatform.app/tools/ai-toplu-islem",
+    },
+    en: {
+      title: "Batch AI for PDFs: Summarize, extract or translate several PDFs in turn",
+      summary:
+        "Summarize, extract or translate several PDFs in turn. Requires AI quota or credits.",
+      link: "https://www.pdfplatform.app/en/tools/batch-process-pdf",
+    },
+    keywords: {
+      tr: ["toplu pdf özetleme"],
+      en: ["batch process pdf ai"],
+      tagsTr: ["toplu pdf özetleme"],
+      tagsEn: ["batch process pdf ai"],
+    },
+  },
+  {
+    id: "sozlesme-denetci",
+    tr: {
+      title: "Sözleşme Denetçisi: Tarafını seç; riskli maddeler belgede işaretlensin",
+      summary:
+        "Tarafını seç; riskli maddeler belgede işaretlensin. Yapay zekâ hakkı ya da kredi gerekir.",
+      link: "https://www.pdfplatform.app/tools/sozlesme-denetci",
+    },
+    en: {
+      title: "Contract Auditor: Choose your side and see risky clauses marked on the document",
+      summary:
+        "Choose your side and see risky clauses marked on the document. Requires AI quota or credits.",
+      link: "https://www.pdfplatform.app/en/tools/contract-review-ai",
+    },
+    keywords: {
+      tr: ["sözleşme analizi","sözleşme risk kontrolü"],
+      en: ["ai contract review"],
+      tagsTr: ["sözleşme analizi","sözleşme risk kontrolü"],
+      tagsEn: ["ai contract review"],
     },
   },
 ];

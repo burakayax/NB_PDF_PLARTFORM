@@ -1,0 +1,57 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* YAKINLAŞTIR KAYDIR: telefonda sağa sola sürüklenen PDF, ekrana göre akan e-kitaba dönüşür. */
+.tl{position:absolute;left:270px;top:610px;width:540px;height:900px;border-radius:66px;background:#020617;border:9px solid #475569;overflow:hidden}.cam{position:absolute;left:18px;right:18px;top:56px;bottom:30px;border-radius:30px;background:#fff;color:#0b1220;overflow:hidden}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
+const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
+const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
+const PARA = "Bahçedeki toprak bu yıl erken ısındı. Domates fidelerini nisan sonunda dışarı aldık. İlk hafta geceleri üzerlerini örttük. Sulamayı sabah erken yapmak yapraklardaki hastalığı azalttı.";
+const KUCUK = `<div style="width:900px;padding:50px;font-size:24px;line-height:1.7;font-weight:600">${(PARA + " ").repeat(6)}</div>`;
+const KITAP = `<div style="padding:40px 38px"><div style="font-size:44px;font-weight:900">Bahçe Günlüğü</div><div style="margin-top:28px;font-size:36px;line-height:1.65;font-weight:600">${PARA}</div><div style="margin-top:36px;font-size:40px;font-weight:900">Sulama</div><div style="margin-top:18px;font-size:36px;line-height:1.65;font-weight:600">${PARA}</div></div>`;
+const TEL = (ic, id) => `<div class="tl"><div class="cam"><div ${id ? `id="${id}"` : ""} style="position:absolute;left:0;top:0;right:0">${ic}</div></div></div>`;
+KIT.kur({
+  ad: "PDF'ten EPUB'a",
+  renk: {"zemin":"#042f2e","yazi":"#ffffff","vurgu":"#2dd4bf","kotu":"#fb7185","leke":"rgba(45,212,191,.16)","vzemin":"linear-gradient(#042f2e,#021716)","vyazi":"#ffffff","vvurgu":"#0d9488","vadres":"#fff","vadresyazi":"#042f2e"},
+  html: `
+  
+  ${SAH(0.3, 6.4, "alt", TEL(KUCUK))}
+  ${SAH(6.5, 9.4, "sag", TEL('<div style="width:1500px;padding:40px;font-size:54px;line-height:1.7;font-weight:700;margin-left:-260px">' + PARA + '</div>'))}
+  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1570px"><span>✕ Satır ekrana sığmıyor</span></div>
+  ${SAH(9.5, 12.8, "sag", DERT("↔️", "Sağa kaydır, geri dön", "Her satırda bir kez daha."))}
+  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1570px"><span>✕ Parmağın yoruldu</span></div>
+  ${SAH(12.9, 16.0, "sag", DERT("🔄", "Telefonu yan tut", "Yazı yine minicik."))}
+  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1570px"><span>✕ Okuma keyfi kalmadı</span></div>
+  <div id="is" class="k" style="inset:0">${TEL('<div id="pd">' + KUCUK + '</div><div id="ep">' + KITAP + '</div>', "kay") + `<div class="dosya k" id="d" style="left:210px;top:1530px;width:660px;padding:16px 30px"><i style="--r:#0d9488;width:60px;height:72px;font-size:16px">EPUB</i><div><b>Bahce_Gunlugu.epub</b></div></div>`}</div>
+  ${SAH(30.1, 99, "alt", TEL(KITAP))}
+  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1580px"><span>✓ Kaydırman yeterli</span></div>`,
+  metin: [[0,3.2,"Güzel bir yazı,<br><em>ama PDF.</em>"],[3.2,6.4,"Telefonda<br><b>karınca gibi.</b>"],[6.4,9.4,"“Yakınlaştırsam?”"],[9.4,12.8,"“Sürükleye sürükleye<br>okusam?”"],[12.8,16,"“Yan<br>çevirsem?”"],[16,18.7,"PDF'i<br><em>e-kitaba çevir.</em>"],[18.7,23.6,"Yazı ekrana<br><em>göre dizilir.</em>"],[23.6,30,"Tek parmakla<br><em>aşağı.</em>"],[30,35,"Okumaya<br><em>devam.</em>"]],
+  cozum: 17.2,
+  haplar: { bas: 22.4, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[70,1660],["sag",1660],[330,1755]] },
+  sonBas: 33.2,
+  sonBitis: 37.2,
+  son: {"baslik":"Yakınlaştırmadan<br><em>oku.</em>","rozet":"Dosyan cihazından çıkmaz.<br>Sadece sende kalır.","not":"Metin aktarılır; görseller ve sayfa düzeni aktarılmaz. Taranmış PDF'te önce metin tanıma gerekir."},
+  vitrin: {"bicim":"raylar","ust":"E-kitap yapmak sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Telefondan okuyana gönder","araclar":["EPUB'tan PDF'e","Sesli Okuma","PDF'ten Metne","PDF'ten Markdown'a","PDF Özetle","PDF Çeviri","Taranmış PDF'ten Metne (OCR)","PDF ile Sohbet","PDF'ten Word'e","PDF Sıkıştır","PDF Böl","PDF Yorumla"]},
+  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [20.2, "gecis"], [21.8, "basari"], [24.0, "tik"], [26.4, "tik"], [31.7, "basari"]],
+  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
+  ciz(t, u) {
+    const acik = t >= 16.0 && t < 29.8;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 16.2, 17.3));
+    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+    const d = u.yum2(u.gec(t, 20.0, 20.8)), e = u.yum2(u.gec(t, 20.8, 21.6));
+    u.$("pd").style.opacity = 1 - d; u.$("pd").style.transform = `scale(${1 + 0.6 * d})`; u.$("pd").style.transformOrigin = "0 0";
+    u.$("ep").style.position = "absolute"; u.$("ep").style.left = "0"; u.$("ep").style.top = "0"; u.$("ep").style.width = "100%";
+    u.$("ep").style.opacity = e; u.$("ep").style.transform = `translateY(${(1 - e) * 120 - u.yum2(u.gec(t, 23.6, 29.2)) * 460}px)`;
+    const dp = u.yay(u.gec(t, 21.6, 22.6));
+    u.$("d").style.transform = `scale(${dp})`; u.$("d").style.opacity = u.gec(t, 21.6, 21.8);
+  },
+});
+</script>

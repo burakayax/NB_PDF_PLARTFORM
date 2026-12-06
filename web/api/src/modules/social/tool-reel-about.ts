@@ -19,8 +19,8 @@ export const TOOL_REEL_ABOUT: Record<string, ToolReelAbout> = {
     en: "Handy when you have several PDFs — invoices, pages, attachments — and want one file. Drag the files into the order you want and get a single PDF. Ideal for applications and sending supporting documents.",
   },
   "cv-olustur": {
-    tr: "Sıfırdan CV tasarlamakla uğraşma: şablonu seç, bilgilerini gir, CV'n yanında canlı şekillensin. ATS röntgeni, başvuru sistemlerinin CV'ni okuyup okuyamayacağını gösterir. Sonuç PDF olarak iner, iş başvurusuna hazırdır.",
-    en: "Skip designing a CV from scratch: pick a template, enter your details and watch it take shape live. The ATS X-ray shows whether recruiting systems can read your CV. It downloads as a PDF, ready for job applications.",
+    tr: "Sıfırdan CV tasarlamakla uğraşma: şablonu seç, bilgilerini gir, CV'n yanında canlı şekillensin. Yerleşik bir kontrol, başvuru sistemlerinin CV'ni okuyup okuyamayacağını gösterir. Sonuç PDF olarak iner, iş başvurusuna hazırdır.",
+    en: "Skip designing a CV from scratch: pick a template, enter your details and watch it take shape live. A built-in check shows whether recruiting systems can read your CV. It downloads as a PDF, ready for job applications.",
   },
   "grayscale-pdf": {
     tr: "Renkli bir belgeyi siyah-beyaza çevirir. Yazıcıda renkli mürekkep harcamamak, belgeyi sadeleştirmek ya da fotokopi gibi görünmesini istemek için kullanılır. Metin seçilebilir kalır.",
@@ -39,8 +39,8 @@ export const TOOL_REEL_ABOUT: Record<string, ToolReelAbout> = {
     en: "Instead of retyping a table from a PDF into Excel, move it over. The numbers land in cells, so you can add, sort and use formulas. Useful for reports, statements and price lists.",
   },
   "pdf-to-ppt": {
-    tr: "Elinde yalnızca PDF olan bir sunumu yeniden düzenlemek istiyorsan, sayfaları PowerPoint slaytlarına çevir. Slaytlar PowerPoint'te açılır ve değiştirilebilir; sıfırdan hazırlamak zorunda kalmazsın.",
-    en: "If you only have a presentation as a PDF and want to rework it, turn the pages into PowerPoint slides. They open in PowerPoint and can be edited, so you don't have to rebuild the deck.",
+    tr: "Elinde yalnızca PDF olan bir sunumu yeniden düzenlemek istiyorsan, sayfaları PowerPoint slaytlarına çevir. Her sayfa slayta görüntü olarak yerleşir; üstüne ekleme yapabilirsin ama sayfadaki yazılar tek tek değiştirilemez.",
+    en: "If you only have a presentation as a PDF and want to rework it, turn the pages into PowerPoint slides. Each page is placed on its slide as an image: you can add things on top, but the text on the page can't be edited.",
   },
   "word-to-pdf": {
     tr: "Word dosyası açan kişinin bilgisayarına, yazı tiplerine ve sürümüne göre kayabilir. PDF her yerde aynı görünür. Özgeçmiş, dilekçe ya da sözleşme göndermeden önce Word belgeni PDF'e çevir.",
@@ -106,6 +106,22 @@ export const TOOL_REEL_ABOUT: Record<string, ToolReelAbout> = {
     tr: "Fotoğraf başvuru formuna ya da e-postaya yüklenemeyecek kadar büyükse boyutunu küçültür. Kaliteyi kendin ayarlarsın; ölçüyü küçültüp dosyayı hafifletebilirsin.",
     en: "If a photo is too big to upload to a form or attach to an email, this makes it smaller. You set the quality, and you can reduce the dimensions to make the file lighter.",
   },
+  "gorsel-cevir": {
+    tr: "Telefonundan gelen fotoğraf bilgisayarda açılmıyor ya da bir form yalnızca JPG istiyor. Fotoğrafın türünü seçtiğin türe çevirirsin; birden çok dosyayı birlikte çevirebilirsin. Dosyanın adını elle değiştirmek türünü değiştirmez.",
+    en: "A photo from your phone will not open on your computer, or a form asks for JPG only. Convert the photo to the type you pick; you can convert several files together. Renaming a file by hand does not change its type.",
+  },
+  "gorsel-birlestir": {
+    tr: "Bir forma tek görsel yüklemen gerekiyor ama elinde birkaç fotoğraf ya da ekran görüntüsü var. Hepsini alt alta ya da yan yana tek görselde birleştirirsin; sırayı kendin belirlersin.",
+    en: "A form wants one image but you have several photos or screenshots. Join them into one image, top to bottom or side by side, and set the order yourself.",
+  },
+  "resimden-yaziya": {
+    tr: "Bir notun ya da belgenin fotoğrafındaki yazıyı elle yeniden yazmak yerine araç okur, sen kopyalarsın. Net ve yazısı büyük fotoğraflarda sonuç daha iyi olur; okunan metni göndermeden önce gözden geçir.",
+    en: "Instead of retyping the text in a photo of a note or document, the tool reads it and you copy it. Results are better with sharp photos and larger text; review the text before you send it.",
+  },
+  "exif-temizle": {
+    tr: "Telefonla çekilen fotoğraf, çekildiği yerin konumunu, cihaz adını ve zamanı içinde taşıyabilir. Paylaşmadan önce içinde neler olduğunu görür ve bu bilgileri silersin.",
+    en: "A photo taken with a phone can carry the location where it was taken, the device name and the time. Before sharing, see what it holds and remove that data.",
+  },
   "gorsel-boyutlandir": {
     tr: "Bir fotoğrafı Instagram gönderisi, vesikalık ya da vize gibi istenen ölçüye getirir. Hazır ölçülerden seçebilir ya da genişlik ve yüksekliği kendin yazabilirsin.",
     en: "Resizes a photo to the size you need — an Instagram post, an ID photo, a visa photo. Pick a preset or type the width and height yourself.",
@@ -133,5 +149,181 @@ export const TOOL_REEL_ABOUT: Record<string, ToolReelAbout> = {
   "aranabilir-pdf": {
     tr: "Taranmış belgede bir kelimeyi bulmak için sayfaları tek tek gezmen gerekir. Bu araç, belgeyi aranabilir hâle getirir: Ctrl+F ile istediğin kelimeyi bulursun, metni kopyalayabilirsin. Uzun sözleşme, tutanak ve eski arşivler için çok işe yarar.",
     en: "In a scanned document you have to flip through pages to find a word. This tool makes the document searchable: find any word with Ctrl+F and copy the text. A big help with long contracts, minutes and old archives.",
+  },
+  "split": {
+    tr: "Uzun bir belgenin yalnızca birkaç sayfası mı gerekiyor? Sayfaları ya da aralıkları seçersin, ayrı dosya olarak alırsın. Asıl dosyan olduğu gibi kalır.",
+    en: "Only need a few pages of a long document? Pick the pages or ranges and get them as separate files. Your original stays as it is.",
+  },
+  "rotate-pdf": {
+    tr: "Tarama ya da fotoğraftan gelen bazı sayfalar yan mı duruyor? Sayfaları tek tek ya da birlikte döndürüp belgeyi okunur hâle getirebilirsin.",
+    en: "Are some pages from a scan or a photo lying sideways? Rotate them one by one or together so the document reads properly.",
+  },
+  "delete-pages": {
+    tr: "Boş sayfa, yanlış taranmış kâğıt ya da paylaşmak istemediğin bir ek mi var? Sayfaları görerek seçer, belgeden çıkarırsın.",
+    en: "A blank page, a bad scan or an attachment you don't want to share? Pick the pages by sight and remove them from the document.",
+  },
+  "organize-pdf": {
+    tr: "Sayfalar yanlış sırayla mı taranmış? Sayfa küçük resimlerine bakarak sırayı değiştirir, belgeyi yeniden indirirsin.",
+    en: "Were the pages scanned in the wrong order? Rearrange them using the page thumbnails and download the document again.",
+  },
+  "belge-tara": {
+    tr: "Tarayıcın yoksa telefonun yeter. Belgeyi kamerayla çekersin; kenarları bulunur, eğri duruş düzeltilir ve sonuç PDF olur.",
+    en: "No scanner? Your phone is enough. Photograph the page; its edges are found, the angle is corrected and the result becomes a PDF.",
+  },
+  "pdf-imzala": {
+    tr: "İmzalamak için yazdırıp yeniden taramana gerek yok. İmzanı oluşturur, belgede istediğin yere koyup indirirsin. Bu, nitelikli elektronik imza yerine geçmez.",
+    en: "No need to print and rescan just to sign. Create your signature, place it where you want and download. It does not replace a qualified electronic signature.",
+  },
+  "pdf-yorumla": {
+    tr: "Bir belgeye görüşünü yazman mı istendi? Satırları işaretler, not ve şekil ekler, yorumlu kopyayı geri gönderirsin.",
+    en: "Asked to give feedback on a document? Highlight lines, add notes and shapes, and send the annotated copy back.",
+  },
+  "pdf-kesit-al": {
+    tr: "Belgedeki tek bir tablo ya da grafik mi lazım? Alanı çerçeveyle seçer, yalnızca o bölümü görsel dosyası olarak indirirsin.",
+    en: "Need just one table or chart from a document? Frame the area and download only that part as an image file.",
+  },
+  "pdf-qr-ekle": {
+    tr: "Afiş, menü ya da davetiyedeki uzun adresi kimse elle yazmaz. Bağlantıyı QR koda çevirip sayfaya koyarsın; paylaşmadan önce kodu telefonla dene.",
+    en: "Nobody types a long address from a flyer, menu or invitation. Turn the link into a QR code on the page, and test it with a phone before sharing.",
+  },
+  "pdf-birlestir-icindekiler": {
+    tr: "Birkaç belgeyi tek dosya yaptığında okuyan kişi aradığını bulabilsin. Dosyaları sıralar, birleştirir ve başlıkları gösteren bir içindekiler sayfası eklersin.",
+    en: "When you combine several documents, help the reader find things. Order the files, merge them and add a contents page listing the titles.",
+  },
+  "sayfa-duzeni": {
+    tr: "Slaytları ya da ders notlarını bastırırken her sayfaya ayrı kâğıt harcama. Birkaç sayfayı tek yaprağa yerleştirir, sonucu indirirsin.",
+    en: "Printing slides or notes? Don't use a whole sheet for each page. Place several pages on one sheet and download the result.",
+  },
+  "pdf-to-udf": {
+    tr: "Elindeki belge PDF ama UDF mi isteniyor? PDF'teki metinden UDF dosyası oluşturursun. Resmî UYAP hizmeti değildir; göndermeden önce çıktıyı kontrol et.",
+    en: "Your document is a PDF but a UDF is requested? Create a UDF from its text. This is not an official UYAP service, so check the output before sending.",
+  },
+  "word-to-udf": {
+    tr: "Dilekçeni Word'de yazdın ama UDF mi gerekiyor? Belgeyi UDF'ye çevirirsin. Resmî UYAP hizmeti değildir; biçimi göndermeden önce kontrol et.",
+    en: "Wrote your petition in Word but need a UDF? Convert the document to UDF. This is not an official UYAP service, so check the formatting before sending.",
+  },
+  "udf-to-word": {
+    tr: "UDF uzantılı bir belgede değişiklik yapman mı gerekiyor? Metnini Word dosyasına aktarır, düzenlersin. Resmî UYAP hizmeti değildir; biçim farklılık gösterebilir.",
+    en: "Need to edit a .udf document? Move its text into a Word file and edit it there. This is not an official UYAP service and formatting may differ.",
+  },
+  "udf-viewer": {
+    tr: "Telefonuna ya da bilgisayarına UDF dosyası geldi ve açılmıyor mu? Tarayıcıda seçip okuyabilirsin. Resmî UYAP hizmeti değildir; hukuki süreler için avukatına danış.",
+    en: "Received a UDF file that won't open? Pick it in your browser and read it. This is not an official UYAP service; ask a lawyer about legal deadlines.",
+  },
+  "image-to-udf": {
+    tr: "Fotoğrafını çektiğin ya da taradığın evrak UDF olarak mı isteniyor? Görselleri sırayla ekler, tek UDF dosyası alırsın. Resmî UYAP hizmeti değildir.",
+    en: "Is a photographed or scanned document required as UDF? Add the images in order and get a single UDF file. This is not an official UYAP service.",
+  },
+  "txt-to-pdf": {
+    tr: "Not uygulamasından ya da bir programdan aldığın .txt dosyasını herkesin aynı şekilde göreceği bir PDF'e çevirirsin; yazdırması ve paylaşması kolaylaşır.",
+    en: "Turn a .txt file from a notes app or a program into a PDF that looks the same for everyone, so it is easier to print and share.",
+  },
+  "markdown-to-pdf": {
+    tr: "Markdown işaretleri başkasının ekranında karışık görünür. Dosyayı PDF yaptığında başlıklar ve listeler okunur biçimde gelir.",
+    en: "Markdown symbols look messy on someone else's screen. As a PDF, the headings and lists come through in readable form.",
+  },
+  "rtf-to-pdf": {
+    tr: "Eski bir programdan kalma .rtf dosyası mı var? Metnini PDF'e çevirirsin. Görseller ve karmaşık sayfa düzeni aktarılmaz; sonucu kontrol et.",
+    en: "Have an .rtf file from an older program? Convert its text to PDF. Images and complex layout are not carried over, so check the result.",
+  },
+  "odt-to-pdf": {
+    tr: "LibreOffice'te yazdığın .odt dosyası karşı tarafta açılmıyor mu? Metnini, başlıklarını ve listelerini PDF'e çevirirsin; karmaşık düzen aktarılmayabilir.",
+    en: "Can't the other side open your .odt file from LibreOffice? Convert its text, headings and lists to PDF; complex layout may not carry over.",
+  },
+  "epub-to-pdf": {
+    tr: "EPUB açan bir uygulaman yoksa ya da yazdırmak istiyorsan e-kitabı PDF yaparsın. Görseller aktarılmaz; yalnızca kullanma hakkın olan, korumasız dosyalarda kullan.",
+    en: "No EPUB reader, or want to print? Turn the e-book into a PDF. Images are not carried over; use it only on unprotected files you have the right to use.",
+  },
+  "pdf-to-epub": {
+    tr: "Telefonda PDF okurken sürekli yakınlaştırıyorsan metni EPUB'a aktarabilirsin; yazı ekrana göre akar. Karmaşık sayfa düzeni korunmayabilir.",
+    en: "Tired of zooming while reading a PDF on your phone? Move the text to EPUB so it reflows to the screen. Complex layout may not be kept.",
+  },
+  "pdf-to-markdown": {
+    tr: "Bir PDF'in içeriğini not uygulamana ya da dokümantasyonuna taşımak istediğinde metni Markdown olarak alırsın. Tablo ve görseller aktarılmaz.",
+    en: "When you want to move a PDF's content into your notes or documentation, get the text as Markdown. Tables and images are not included.",
+  },
+  "e-basvuru-uyumluluk": {
+    tr: "Başvuru sistemi dosyanı son anda reddetmesin. Yüklemeden önce boyutu ve temel özellikleri gözden geçirirsin. Kurumun güncel kurallarını ayrıca kontrol et.",
+    en: "Don't let an application system reject your file at the last minute. Review its size and basic properties first, and check the institution's current rules too.",
+  },
+  "dilekce-sablonlari": {
+    tr: "Dilekçeye nereden başlayacağını bilmiyor musun? Hazır şablonu seçip bilgilerini yazarsın. Şablonlar genel örnektir, hukuki danışmanlık yerine geçmez.",
+    en: "Not sure how to start a petition? Pick a ready template and fill in your details. Templates are general examples and are not legal advice.",
+  },
+  "kimlik-karti-tek-sayfa": {
+    tr: "Başvuruda kimliğin iki yüzü tek dosyada mı isteniyor? İki fotoğrafı ekler, A4 sayfaya yerleştirirsin; istersen kullanım amacını filigran olarak yazarsın.",
+    en: "Does an application ask for both sides of your ID in one file? Add two photos onto an A4 page, optionally with a watermark stating the purpose.",
+  },
+  "tiff-to-pdf": {
+    tr: "Tarayıcının ya da faks sisteminin verdiği .tif dosyası telefonda açılmayabilir. PDF'e çevirdiğinde çoğu cihazda görüntülenir.",
+    en: "A .tif file from a scanner or fax system may not open on a phone. As a PDF it can be viewed on most devices.",
+  },
+  "pdf-ust-alt-bilgi": {
+    tr: "Basılan rapor dağıldığında hangi sayfanın nereye ait olduğu anlaşılsın. Üst ve alt bilgiye metin, tarih ve numara eklersin; kapağı boş bırakabilirsin.",
+    en: "So pages of a printed report can be put back together, add text, dates and numbers to headers and footers. You can leave the cover blank.",
+  },
+  "pdf-sesli-oku": {
+    tr: "Gözlerin yorulduğunda ya da başka bir işle uğraşırken belgeni dinleyebilirsin. Seçtiğin PDF'in metni tarayıcıda seslendirilir; telaffuz yanlışları olabilir.",
+    en: "Listen to your document when your eyes are tired or your hands are busy. The text is voiced in your browser; pronunciation may contain mistakes.",
+  },
+  "ai-fotograf-studyosu": {
+    tr: "Fotoğrafını başka bir yere yüklemeden düzenlemek istiyorsan yapay zekâ modelleri tarayıcında çalışır. Sonucu indirmeden önce ayrıntıları kontrol et.",
+    en: "If you want to edit a photo without uploading it elsewhere, the AI models run in your browser. Check the details before downloading.",
+  },
+  "watermark": {
+    tr: "Taslağın ya da teklifinin kime ait olduğu belli olsun. Metin ya da görsel filigran ekler, konumunu, açısını ve saydamlığını ayarlarsın. Kopyalanmayı engellemez, caydırır.",
+    en: "Make it clear whose draft or quote it is. Add a text or image watermark and set position, angle and opacity. It deters copying but does not prevent it.",
+  },
+  "page-numbers": {
+    tr: "Toplantıda herkes aynı sayfayı bulabilsin. Numaranın biçimini ve köşesini seçer, istersen başlangıç numarasını ve sayfa aralığını belirlersin.",
+    en: "Help everyone find the same page in a meeting. Pick the number format and corner, and optionally the starting number and page range.",
+  },
+  "pdf-yatay-yap": {
+    tr: "Dikey sayfa sunum ekranında küçücük mü kalıyor? Sayfayı yatay kâğıda sığdırır ya da ikiye bölersin. Yazılar yeniden dizilmez; bölme yerini kontrol et.",
+    en: "Does a portrait page look tiny on a presentation screen? Fit it onto a landscape sheet or split it. Text is not reflowed, so check the split.",
+  },
+  "hassas-veri-gizle": {
+    tr: "Siyah kutu çizmek yazıyı silmez; altındaki metin kopyalanabilir. Bu araç işaretlediğin bilgileri belgeden kaldırır. Paylaşmadan önce sonucu mutlaka kontrol et.",
+    en: "Drawing a black box does not delete text; what is underneath can still be copied. This tool removes the marked details. Always check the result before sharing.",
+  },
+  "pdf-duzenle": {
+    tr: "Tek bir tarih yanlış diye belgeyi baştan hazırlama. Yazıya dokunup değiştirir; görsel, şekil ya da imza eklersin. Yalnızca yetkili olduğun belgelerde kullan.",
+    en: "Don't rebuild a document over one wrong date. Tap the text and change it, and add images, shapes or a signature. Use it only on documents you are allowed to edit.",
+  },
+  "imza-iste": {
+    tr: "İmzalayacak kişi başka şehirde mi? E-postasını yazar, imza yerini seçer ve bağlantı gönderirsin. Hesap gerekir; nitelikli elektronik imza yerine geçmez.",
+    en: "Is the signer in another city? Enter their email, choose where to sign and send the link. An account is required; it does not replace a qualified e-signature.",
+  },
+  "pdf-ozetle": {
+    tr: "Uzun bir raporu okumadan önce neyle karşılaşacağını gör. Yapay zekâ belgeyi bölümlü bir özete çevirir; önemli ayrıntıları belgenin kendisinden kontrol et.",
+    en: "See what a long report contains before reading it. AI turns it into a structured summary; verify important details in the document itself.",
+  },
+  "pdf-sohbet": {
+    tr: "Kılavuzda, sözleşmede ya da raporda aradığını sayfa çevirmeden sorarak bulursun. Yanıtlar belgeye dayanır; kritik bilgileri belgeden doğrula.",
+    en: "Find what you need in a manual, contract or report by asking instead of paging through. Answers are based on the document; verify anything critical.",
+  },
+  "pdf-ceviri": {
+    tr: "Yabancı dilde gelen katalog ya da yazışmayı kendi dilinde okursun. Uzunluk sınırı vardır; çeviriyi ve sayfa yerleşimini kullanmadan önce kontrol et.",
+    en: "Read a foreign catalogue or letter in your own language. There is a length limit; check the translation and the layout before relying on it.",
+  },
+  "pdf-sinav-olustur": {
+    tr: "Notunu tekrar okumak yerine kendini sına. Çoktan seçmeli, doğru-yanlış, boşluk doldurma ve açık uçlu sorular üretilir; cevapları kullanmadan önce kontrol et.",
+    en: "Test yourself instead of rereading notes. Get multiple-choice, true/false, fill-in and open questions, and check the answers before relying on them.",
+  },
+  "pdf-karsilastir": {
+    tr: "Karşı taraf “ufak değişiklik” dediğinde neyin değiştiğini kendin gör. İki PDF'i verirsin, farklar listelenir; önemli maddeleri iki belgeden de doğrula.",
+    en: "When the other side says “small changes”, see for yourself. Provide two PDFs and get a list of differences; verify important clauses in both.",
+  },
+  "pdf-veri-cikar": {
+    tr: "Faturadaki bilgileri elle yazmak yerine alanları ve kalemleri tabloya dökersin. Kaydetmeden önce tutarları belgenin kendisiyle karşılaştır.",
+    en: "Instead of typing invoice details by hand, get the fields and line items as a table. Compare the amounts with the document before saving.",
+  },
+  "ai-toplu-islem": {
+    tr: "Biriken belgeleri tek tek açma. Dosyaları birlikte verirsin, sırayla işlenir ve sonuçlar tek listede toplanır. Her dosya hak harcar; dosya sayısı sınırlıdır.",
+    en: "Don't open a pile of documents one by one. Add them together; they are processed in turn. Each file uses quota and the number of files is limited.",
+  },
+  "sozlesme-denetci": {
+    tr: "İmzadan önce hangi maddelerin seni zorlayabileceğini gör. Bu bir yapay zekâ ön değerlendirmesidir; hukuki danışmanlık değildir, kritik maddeler için avukata danış.",
+    en: "See which clauses could hurt you before signing. This is an AI preliminary review, not legal advice; ask a lawyer about critical clauses.",
   },
 };

@@ -1,0 +1,109 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/*KITCSS*/
+/* FOTOĞRAFLARI BİRLEŞTİR: hasarlı kargo, form tek görsel istiyor; üç fotoğraf sırayla tek görsele iner. Aydınlık stüdyo. */
+.polo{position:absolute;background:#fff;border-radius:22px;padding:16px 16px 44px;box-shadow:0 30px 64px rgba(15,23,42,.24)}
+.form{position:absolute;left:90px;top:690px;width:900px;background:#fff;color:#0b1220;border-radius:40px;box-shadow:0 38px 84px rgba(15,23,42,.18),0 2px 6px rgba(15,23,42,.07);padding:50px}
+.form .et{font-size:28px;font-weight:700;color:#64748b;letter-spacing:.5px}
+.form h3{font-size:48px;font-weight:800;letter-spacing:-1px;margin-top:12px}
+.alan{margin-top:30px;border:4px dashed #cbd5e1;border-radius:30px;padding:26px 30px;display:flex;align-items:center;gap:26px;min-height:150px}
+.alan .ad{font-size:35px;font-weight:800}.alan .alt{font-size:28px;color:#64748b;margin-top:6px}
+.hata{margin-top:28px;border-radius:24px;background:#fef2f2;border:3px solid #fca5a5;color:#b91c1c;padding:26px 30px;font-size:34px;font-weight:700;line-height:1.3}
+.tamam{margin-top:28px;border-radius:24px;background:#ecfdf5;border:3px solid #6ee7b7;color:#047857;padding:26px 30px;font-size:36px;font-weight:800;text-align:center}
+.panel{position:absolute;left:70px;top:620px;width:940px;height:830px;background:#fff;color:#0b1220;border-radius:44px;box-shadow:0 40px 90px rgba(15,23,42,.2),0 2px 6px rgba(15,23,42,.07);padding:40px 44px;overflow:hidden}
+.soru{font-size:31px;font-weight:800;color:#475569;margin:0 0 16px}
+.lst{position:relative;height:372px}
+.sr{position:absolute;left:0;right:0;height:112px;border-radius:26px;background:#f1f5f9;border:3px solid #e2e8f0;display:flex;align-items:center;gap:22px;padding:0 22px}
+.sr .no{width:44px;font-size:32px;font-weight:900;color:#7c3aed;text-align:center}.sr .ad{flex:1;font-size:33px;font-weight:800}
+.ok{width:68px;height:68px;border-radius:20px;background:#fff;border:3px solid #cbd5e1;display:flex;align-items:center;justify-content:center}
+.sec2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cp{border-radius:26px;border:3px solid #e2e8f0;background:#fff;padding:22px 14px 20px;text-align:center}
+.cp b{display:block;font-size:38px;font-weight:900}.cp small{display:block;font-size:24px;color:#64748b;margin-top:6px;font-weight:600}
+.cp.on{background:#7c3aed;border-color:#7c3aed;color:#fff}.cp.on small{color:#ede9fe}
+.git{margin-top:26px;border-radius:99px;background:#7c3aed;color:#fff;font-size:42px;font-weight:800;text-align:center;padding:28px 0}
+.son2{position:absolute;inset:0;background:#fff;border-radius:44px;text-align:center;padding-top:36px}
+</style>
+<body>
+<script>/*KIT*/</script>
+<script>
+// Kargo kutusu çizimi (gerçek fotoğraf değil): bicim = on | yan | yirtik
+const KUTU = (w, h, bicim) => {
+  const dal = bicim === "yirtik" ? `<path d="M104 52l10 8-8 6 12 8-9 7 14 6-4 10h-23z" fill="#7c4a1e"/><path d="M110 60l6 4-5 4" fill="none" stroke="#fde68a" stroke-width="2"/>` : "";
+  const et = bicim === "yan" ? `<rect x="38" y="62" width="34" height="24" rx="3" fill="#fff"/><rect x="43" y="68" width="24" height="3" fill="#94a3b8"/><rect x="43" y="75" width="18" height="3" fill="#94a3b8"/>` : bicim === "on" ? `<rect x="94" y="64" width="26" height="20" rx="3" fill="#fff"/><rect x="98" y="70" width="18" height="3" fill="#94a3b8"/>` : "";
+  const bant = bicim === "yan" ? "" : `<rect x="72" y="34" width="16" height="66" fill="#e9c46a"/>`;
+  return `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" width="${w}" height="${h}" style="display:block;border-radius:${Math.round(w / 14)}px"><rect width="160" height="120" fill="#e2e8f0"/><rect y="96" width="160" height="24" fill="#cbd5e1"/><path d="M26 34h108l-8-14H34z" fill="#c68b59"/><rect x="26" y="34" width="108" height="66" fill="#d4a373"/>${bant}${et}${dal}</svg>`;
+};
+const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
+const FORM = (govde) => `<div class="form"><div class="et">ÖRNEK DESTEK FORMU</div><h3>Hasar fotoğrafı yükle</h3>${govde}</div>`;
+const SATIR = (b, ad, alt) => `<div class="alan"><div style="flex:none">${KUTU(120, 90, b)}</div><div><div class="ad">${ad}</div><div class="alt">${alt}</div></div></div>`;
+const OK_YUKARI = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`;
+const OK_ASAGI = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>`;
+const DOS = [["on", "paket_on.jpg"], ["yirtik", "kutu_yirtik.jpg"], ["yan", "paket_yan.jpg"]];
+const ser = (n) => `<div style="width:380px;margin:0 auto;display:flex;flex-direction:${n};gap:0;border-radius:16px;overflow:hidden">${DOS.map(([b]) => KUTU(n === "column" ? 380 : 127, n === "column" ? 190 : 100, b)).join("")}</div>`;
+KIT.kur({
+  ad: "Fotoğrafları Birleştir",
+  renk: {"zemin":"#f3f5f9","yazi":"#0b1220","vurgu":"#7c3aed","kotu":"#dc2626","leke":"rgba(124,58,237,.14)","vzemin":"linear-gradient(#ffffff,#ede9fe)","vyazi":"#0b1220","vvurgu":"#7c3aed"},
+  html: `
+  ${SAH(0.3, 3.6, "alt", `<div class="polo" style="left:90px;top:700px;width:430px;rotate:-7deg">${KUTU(398, 298, "on")}</div><div class="polo" style="left:560px;top:760px;width:430px;rotate:6deg">${KUTU(398, 298, "yirtik")}</div><div class="polo" style="left:300px;top:1080px;width:430px;rotate:-2deg">${KUTU(398, 298, "yan")}</div>`)}
+  ${SAH(3.6, 7.4, "sag", FORM(SATIR("on", "paket_on.jpg", "1 görsel yüklenebilir") + `<div class="hata">✕ Yalnızca bir görsel yükleyebilirsiniz.</div>`))}
+  <div class="damga" data-gir="5.0" data-cik="7.4" data-fx="pat" style="top:1560px"><span>✕ Üç fotoğraf sığmıyor</span></div>
+  ${SAH(7.4, 11.2, "sag", `<div class="polo" style="left:300px;top:760px;width:430px;rotate:-2deg">${KUTU(398, 298, "on")}</div><div class="polo" style="left:90px;top:1130px;width:300px;rotate:-8deg;opacity:.3;padding:10px 10px 28px">${KUTU(278, 208, "yirtik")}</div><div class="polo" style="left:690px;top:1130px;width:300px;rotate:7deg;opacity:.3;padding:10px 10px 28px">${KUTU(278, 208, "yan")}</div>`)}
+  <div class="damga" data-gir="9.2" data-cik="11.2" data-fx="pat" style="top:1560px"><span>✕ Hasarın tamamı görünmüyor</span></div>
+  <div id="is" class="k" style="inset:0"><div class="panel">
+    <div class="soru">Sıra (oklarla değiştirin)</div>
+    <div class="lst" id="lst">${DOS.map(([b, ad], i) => `<div class="sr" id="s${i}"><span class="no" id="n${i}">${i + 1}</span><div style="flex:none">${KUTU(84, 63, b)}</div><span class="ad">${ad}</span><div class="ok" id="u${i}">${OK_YUKARI}</div><div class="ok">${OK_ASAGI}</div></div>`).join("")}</div>
+    <div class="soru" style="margin-top:22px">Nasıl birleşsin?</div>
+    <div class="sec2" id="sec"><div class="cp"><b>Alt alta</b><small>Ekran görüntüleri için</small></div><div class="cp"><b>Yan yana</b><small>Öncesi / sonrası için</small></div></div>
+    <div class="git" id="git">Birleştir</div>
+    <div class="son2" id="sn"><div style="font-size:40px;font-weight:900;color:#059669">✓ Tek görsel hazır</div><div id="sb" style="margin-top:22px">${ser("column")}</div></div>
+  </div></div>
+  ${SAH(24.6, 29.8, "sol", FORM(`<div class="alan"><div style="flex:none;width:150px;height:112px;overflow:hidden;border-radius:12px">${ser("column").replace("width:380px", "width:150px")}</div><div><div class="ad">Tek görsel</div><div class="alt">3 fotoğraf birleşti</div></div></div><div class="tamam">✓ Görsel yüklendi. Talep gönderildi.</div>`))}
+  ${SAH(29.8, 33.4, "alt", `<div class="kart k" style="left:90px;top:700px;width:400px;height:700px;padding:30px;text-align:center"><div style="font-size:34px;font-weight:800;color:#64748b;margin-bottom:22px">Alt alta</div>${ser("column").replace("width:380px", "width:320px")}</div><div class="kart k" style="left:550px;top:700px;width:440px;height:700px;padding:30px;text-align:center"><div style="font-size:34px;font-weight:800;color:#64748b;margin-bottom:22px">Yan yana</div><div style="width:380px;margin:80px auto 0;display:flex;border-radius:16px;overflow:hidden">${DOS.map(([b]) => KUTU(127, 190, b)).join("")}</div></div>`)}`,
+  metin: [[0,3.6,"Kargo hasarlı geldi.<br><em>Üç fotoğrafın var.</em>"],[3.6,7.4,"Form yalnızca<br><b>bir görsel</b> istiyor."],[7.4,11.2,"“Birini seçsem?”"],[11.2,14.4,"Hepsini<br><em>tek görsel yap.</em>"],[14.4,19.0,"Sırayı<br><em>sen belirle.</em>"],[19.0,24.5,"Fotoğrafların cihazından<br><em>çıkmıyor.</em>"],[24.5,29.8,"Hasarın tamamı<br><em>tek görselde.</em>"],[29.8,35,"Alt alta ya da<br><em>yan yana.</em>"]],
+  cozum: 11.8,
+  haplar: { bas: 19.6, bit: 29.6, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90,1545],["sag",1630],[300,1725]] },
+  sonBas: 33.4,
+  sonBitis: 37.4,
+  son: {"baslik":"Çok fotoğraf,<br><em>tek görsel.</em>","rozet":"Fotoğrafların cihazından çıkmaz.<br>Sadece sende kalır.","not":"Sırayı sen belirlersin; boşluk ve dosya türü isteğe bağlıdır."},
+  vitrin: {"bicim":"saat","ust":"Birleştirmek sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Ekran görüntüsü biriktirene gönder","araclar":["Uzantı Değiştir","Görsel Sıkıştır","Görsel Boyutlandır","Resimden Yazıya Çevir","Konum ve Kamera Bilgisini Sil","Başvuru Fotoğrafı Hazırla","Görseli Büyüt","Görselden PDF'e","PDF Birleştir","Belge Tarayıcı","CV Oluştur","PDF Sıkıştır"]},
+  sesler: [[0.6, "gecis"], [5.0, "olumsuz"], [9.2, "olumsuz"], [11.2, "gecis"], [12.4, "tik"], [15.2, "tik"], [17.0, "tik"], [19.0, "tik"], [20.0, "basari"], [26.6, "basari"], [30.3, "tik"], [31.0, "tik"]],
+  kontrol: [1.8, 5.8, 9.8, 12.9, 16.0, 18.8, 21.6, 27.2, 31.6],
+  ciz(t, u) {
+    const acik = t >= 11.0 && t < 24.7;
+    u.$("is").style.display = acik ? "block" : "none";
+    if (!acik) return;
+    const gir = u.yay(u.gec(t, 11.2, 12.3)), cik = u.yum2(u.gec(t, 24.1, 24.7));
+    u.$("is").style.transform = `translate(${-cik * 1150}px, ${(1 - gir) * 1300}px)`;
+    // satırlar: sırayla gelir; 15.2'de üçüncü fotoğraf yukarı alınır
+    const kay = u.yum2(u.gec(t, 15.4, 16.1));
+    const pos = [0, 1 + kay, 2 - 2 * kay]; // 0: paket_on, 1: kutu_yirtik, 2: paket_yan
+    pos[0] = 0 + kay * 1; pos[1] = 1 + kay * 1; pos[2] = 2 - 2 * kay;
+    const sira = [pos[0], pos[1], pos[2]];
+    [0, 1, 2].forEach((i) => {
+      const p = u.yay(u.gec(t, 12.4 + i * 0.25, 13.2 + i * 0.25));
+      const el = u.$("s" + i);
+      el.style.top = `${sira[i] * 126}px`;
+      el.style.opacity = t >= 12.4 + i * 0.25 ? 1 : 0;
+      el.style.transform = `translateX(${(1 - p) * 700}px)`;
+      u.$("n" + i).textContent = Math.round(sira[i]) + 1;
+    });
+    const tik = Math.sin(Math.PI * u.gec(t, 15.0, 15.5));
+    u.$("u2").style.background = tik > 0.01 ? "#ede9fe" : "#fff"; u.$("u2").style.transform = `scale(${1 + 0.2 * tik})`;
+    // yön seçimi
+    [...u.$("sec").children].forEach((el, i) => {
+      const sec = i === 0 && t >= 17.0;
+      el.classList.toggle("on", sec);
+      el.style.transform = `scale(${u.yay(u.gec(t, 13.9 + i * 0.15, 14.6 + i * 0.15)) * (sec ? 1 + 0.07 * Math.sin(Math.PI * u.gec(t, 17.0, 17.5)) : 1)})`;
+      el.style.opacity = t >= 13.9 + i * 0.15 ? 1 : 0;
+    });
+    const bas = Math.sin(Math.PI * u.gec(t, 19.0, 19.35));
+    u.$("git").style.transform = `scale(${1 - 0.05 * bas})`;
+    // sonuç: tek görsel
+    const sp = u.yay(u.gec(t, 19.7, 20.6));
+    u.$("sn").style.opacity = u.kis((t - 19.6) / 0.2);
+    u.$("sn").style.transform = `translateY(${(1 - sp) * 500}px)`;
+    u.$("sn").style.display = t >= 19.6 ? "block" : "none";
+  },
+});
+</script>

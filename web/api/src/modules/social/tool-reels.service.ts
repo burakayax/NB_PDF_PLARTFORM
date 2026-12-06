@@ -1,5 +1,5 @@
 /**
- * Araç tanıtım videoları (ekran kaydı Reels'leri): katalog, depolama, sıra ve temizlik.
+ * Araç tanıtım videoları (animasyonlu Reels): katalog, depolama, sıra ve temizlik.
  *
  * AKIŞ: Paylaşım zamanı yaklaşınca GitHub'daki iş akışı videoyu üretir ve API'ye yükler
  * (`tool-reel-factory.routes.ts`). Günlük tur o videoyu Instagram + Facebook Reels
@@ -17,7 +17,9 @@ import { prisma } from "../../lib/prisma.js";
 import { TOOL_REEL_CATALOG } from "./tool-reel-catalog.js";
 import type { ToolReelCatalogEntry } from "./tool-reel-catalog.js";
 import { TOOL_REEL_ABOUT } from "./tool-reel-about.js";
+import { REEL_SCENE_TOOL_IDS } from "./tool-reel-scenes.js";
 import type { FeedItem } from "./social.types.js";
+import { loadExcluded } from "./social-exclusions.js";
 
 /** Araç videosu gönderilerinin `guid` öneki: blog yazılarıyla karışmasın. */
 export const TOOL_REEL_PREFIX = "tool-reel:";
@@ -72,6 +74,10 @@ export const toolReelGuid = (toolId: string): string => `${TOOL_REEL_PREFIX}${to
 export const findCatalogEntry = (toolId: string): ToolReelCatalogEntry | undefined =>
   TOOL_REEL_CATALOG.find((t) => t.id === toolId);
 
+/** Video sahnesi hazır olan katalog satırları: sıra, panel ve üretim yalnız bunlarla çalışır. */
+export const producibleTools = (): ToolReelCatalogEntry[] =>
+  TOOL_REEL_CATALOG.filter((t) => REEL_SCENE_TOOL_IDS.includes(t.id));
+
 /** Videonun herkese açık adresi (Instagram/Facebook buradan indirir). */
 export function videoUrlFor(videoId: string): string {
   return `${env.APP_BASE_URL.replace(/\/$/, "")}/api/public/tool-reels/${videoId}.mp4`;
@@ -90,7 +96,7 @@ export async function loadToolReels(): Promise<ToolReel[]> {
     select: { id: true, toolId: true, seconds: true, createdAt: true },
     orderBy: { createdAt: "desc" },
   });
-  return TOOL_REEL_CATALOG.map((entry) => {
+  return producibleTools().map((entry) => {
     const latest = rows.find((r) => r.toolId === entry.id && variantOfId(r.id) === "profile");
     const latestCaption = rows.find((r) => r.toolId === entry.id && variantOfId(r.id) === "caption");
     const latestComment = rows.find((r) => r.toolId === entry.id && variantOfId(r.id) === "comment");
@@ -159,7 +165,7 @@ export async function pickDueToolReel(
   now: Date,
   everyDays: number,
 ): Promise<ToolReelCatalogEntry | null> {
-  if (everyDays <= 0 || TOOL_REEL_CATALOG.length === 0) return null;
+  if (everyDays <= 0 || producibleTools().length === 0) return null;
   const rows = await prisma.socialPost.findMany({
     where: { guid: { startsWith: TOOL_REEL_PREFIX } },
     select: { guid: true, createdAt: true },
@@ -168,7 +174,7 @@ export async function pickDueToolReel(
   // 6 saat pay: tur her gün aynı saatte çalışır, milisaniye farkı bir günü kaçırmasın.
   if (lastAt && now.getTime() - lastAt < everyDays * 24 * 3600_000 - 6 * 3600_000) return null;
 
-  return rotationOrder(rows)[0] ?? null;
+  return rotationOrder(rows, (await loadExcluded()).guids)[0] ?? null;
 }
 
 /**
@@ -178,12 +184,15 @@ export async function pickDueToolReel(
  *    "üretim gerekli mi?", "video üret" ve "gönderi hazırla" adımları aynı aracı seçer.
  *  - Adaylar dışındakiler en eski paylaşılan önce gelecek şekilde arkadan eklenir.
  */
-function rotationOrder(rows: { guid: string; createdAt: Date }[]): ToolReelCatalogEntry[] {
+function rotationOrder(rows: { guid: string; createdAt: Date }[], excluded: Set<string>): ToolReelCatalogEntry[] {
   const lastByGuid = new Map<string, number>();
   for (const r of rows) lastByGuid.set(r.guid, Math.max(lastByGuid.get(r.guid) ?? 0, r.createdAt.getTime()));
   const lastOf = (t: ToolReelCatalogEntry) => lastByGuid.get(toolReelGuid(t.id)) ?? 0;
 
-  const byAge = TOOL_REEL_CATALOG.slice().sort((a, b) => lastOf(a) - lastOf(b) || a.id.localeCompare(b.id));
+  // "Bir daha önerme" listesindeki araçlar sıraya hiç girmez (silinen taslak kayıttan düştüğü için başka türlü geri gelirdi).
+  const byAge = producibleTools()
+    .filter((t) => !excluded.has(toolReelGuid(t.id)))
+    .sort((a, b) => lastOf(a) - lastOf(b) || a.id.localeCompare(b.id));
   const never = byAge.filter((t) => lastOf(t) === 0);
   const candidates = never.length > 0 ? never : byAge.slice(0, Math.max(1, Math.ceil(byAge.length / 2)));
   const rest = byAge.filter((t) => !candidates.includes(t));
@@ -214,7 +223,7 @@ export async function nextToolInRotation(): Promise<ToolReelCatalogEntry | null>
     where: { guid: { startsWith: TOOL_REEL_PREFIX } },
     select: { guid: true, createdAt: true },
   });
-  return rotationOrder(rows)[0] ?? null;
+  return rotationOrder(rows, (await loadExcluded()).guids)[0] ?? null;
 }
 
 /**
@@ -227,7 +236,7 @@ export async function readyToolReelsInRotation(now = new Date()): Promise<ToolRe
     select: { guid: true, createdAt: true },
   });
   const ready: ToolReelCatalogEntry[] = [];
-  for (const entry of rotationOrder(rows)) {
+  for (const entry of rotationOrder(rows, (await loadExcluded()).guids)) {
     if (await latestVideoFor(entry.id, MANUAL_MAX_AGE_MS, now)) ready.push(entry);
   }
   return ready;

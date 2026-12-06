@@ -22,3 +22,13 @@ export function socialLink(platform: string, url: string, kind: LinkKind): strin
   const campaign = platform === "PINTEREST" ? kind : kind === "arac" ? "arac-videosu" : "blog";
   return withUtm(url, socialUtm(platform, campaign), { strict: true });
 }
+
+/** Kampanya etiketi (?utm_…), parça ve sondaki eğik çizgi olmadan adres: kopya karşılaştırması için. */
+export function canonicalLink(url: string): string {
+  try {
+    const u = new URL(url);
+    return `${u.host.replace(/^www\./, "")}${u.pathname.replace(/\/+$/, "")}`.toLowerCase();
+  } catch {
+    return url.split(/[?#]/)[0]?.replace(/\/+$/, "").toLowerCase() ?? url;
+  }
+}
