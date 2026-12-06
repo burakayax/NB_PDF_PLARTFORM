@@ -13,6 +13,8 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { lazyWithRetry } from "./lib/lazyWithRetry";
+import { PhotoToolHost, isPhotoHostSlug } from "./components/tools/photo/photoToolHost";
+import { loadWorkspaceMedia, saveWorkspaceMedia, type WorkspaceMedia } from "./components/dashboard/WorkspaceMediaNav";
 import {
   ModalSkeleton,
   PageSkeleton,
@@ -603,6 +605,42 @@ function App() {
   const [contentPanel, setContentPanel] = useState<ContentPanel>(() =>
     typeof window !== "undefined" ? (accountPanelFromPath(window.location.pathname) ?? "tool") : "tool",
   );
+  // Çalışma alanı türü (PDF / Fotoğraflar / Video) — soldaki araç listesini belirler.
+  const [workspaceMedia, setWorkspaceMedia] = useState<WorkspaceMedia>(() => loadWorkspaceMedia());
+  const [photoSlug, setPhotoSlug] = useState<string>("gorsel-cevir");
+  const openPhotoTool = (slug: string) => {
+    setMergeShareReady(null);
+    setMergeShare(null);
+    const own: Record<string, ContentPanel> = {
+      "gorsel-sikistir": "compress-image",
+      "gorsel-boyutlandir": "resize-image",
+      "basvuru-fotografi": "application-photo",
+      "kimlik-karti-tek-sayfa": "idcard",
+    };
+    if (own[slug]) {
+      setContentPanel(own[slug]);
+    } else {
+      setPhotoSlug(slug);
+      setContentPanel("photo-tool");
+    }
+  };
+  // Fotoğraf aracından başka bir fotoğraf aracına geçince de içerik en üste dönsün.
+  useEffect(() => {
+    dashboardScrollRef.current?.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [photoSlug]);
+  const photoActiveSlug: string | null =
+    contentPanel === "photo-tool" ? photoSlug
+    : contentPanel === "compress-image" ? "gorsel-sikistir"
+    : contentPanel === "resize-image" ? "gorsel-boyutlandir"
+    : contentPanel === "application-photo" ? "basvuru-fotografi"
+    : contentPanel === "idcard" ? "kimlik-karti-tek-sayfa"
+    : null;
+  const changeWorkspaceMedia = (m: WorkspaceMedia) => {
+    setWorkspaceMedia(m);
+    saveWorkspaceMedia(m);
+    if (m === "photo" && !photoActiveSlug) openPhotoTool("gorsel-cevir");
+    if (m === "pdf" && photoActiveSlug) setContentPanel("tool");
+  };
   // Dashboard içerik bölgesi kaydırma kabı (sayfa değil, bu bölge kayar).
   const dashboardScrollRef = useRef<HTMLDivElement>(null);
   // Yasal sayfa / Hakkımızda'ya gitmeden önceki kaydırma konumu (geri dönüşte geri yüklenir).
@@ -5867,6 +5905,14 @@ function App() {
         </GuestSeoToolPage>
       );
     }
+    // Yeni fotoğraf araçları (seo/photoTools.mjs): ortak sayfa kabuğu + slug'a göre bileşen.
+    if (isPhotoHostSlug(seoSlug)) {
+      return (
+        <GuestSeoToolPage slug={seoSlug} language={language} onLogin={goLogin} onRegister={goRegister} isAuthenticated={isAuthenticated} onOpenApp={goToWorkspaceApp} userName={user?.name ?? null} overlay={scanTransferModal}>
+          <PhotoToolHost slug={seoSlug} language={language} fallback={<PageSkeleton />} />
+        </GuestSeoToolPage>
+      );
+    }
     if (seoSlug === "gorsel-sikistir") {
       return (
         <GuestSeoToolPage slug="gorsel-sikistir" language={language} onLogin={goLogin} onRegister={goRegister} isAuthenticated={isAuthenticated} onOpenApp={goToWorkspaceApp} userName={user?.name ?? null} overlay={scanTransferModal}>
@@ -7237,6 +7283,10 @@ function App() {
           isManagerMember={user?.teamMemberRole === "MANAGER"}
           onTeamClick={() => setContentPanel("team" as ContentPanel)}
           onOpenAi={(mode) => { void openAiWithOpenPdf(mode); }}
+          media={workspaceMedia}
+          onMediaChange={changeWorkspaceMedia}
+          onOpenPhoto={openPhotoTool}
+          photoActiveSlug={photoActiveSlug}
           onOpenEditor={() => { void openPanelWithOpenPdf("editor"); }}
           onOpenSign={() => { void openPanelWithOpenPdf("sign"); }}
           onOpenAnnotate={() => { void openPanelWithOpenPdf("annotate"); }}
@@ -7285,6 +7335,10 @@ function App() {
             contentPanel={contentPanel}
             aiMode={aiModal}
             onOpenAi={(mode) => { void openAiWithOpenPdf(mode); }}
+            media={workspaceMedia}
+            onMediaChange={changeWorkspaceMedia}
+            onOpenPhoto={openPhotoTool}
+            photoActiveSlug={photoActiveSlug}
           onOpenEditor={() => { void openPanelWithOpenPdf("editor"); }}
           onOpenSign={() => { void openPanelWithOpenPdf("sign"); }}
           onOpenAnnotate={() => { void openPanelWithOpenPdf("annotate"); }}
@@ -7494,6 +7548,12 @@ function App() {
                 <Suspense fallback={<PageSkeleton />}>
                   <ImageResizeTool language={language} />
                 </Suspense>
+              </WorkspaceToolShell>
+            ) : null}
+
+            {contentPanel === "photo-tool" ? (
+              <WorkspaceToolShell id={photoSlug} language={language} wide>
+                <PhotoToolHost slug={photoSlug} language={language} fallback={<PageSkeleton />} />
               </WorkspaceToolShell>
             ) : null}
 

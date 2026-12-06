@@ -1,3 +1,4 @@
+import { PHOTO_TOOL_META } from "../seo/photoTools.mjs";
 /**
  * ARAÇ BAZINDA DOSYA İŞLEME TABLOSU — gizlilik metnindeki tablonun TEK kaynağı.
  *
@@ -102,6 +103,9 @@ const ROWS = [
   ["ai-toplu-islem", "Toplu Yapay Zekâ", "Batch AI", "ai", "", ""],
   ["sozlesme-denetci", "Sözleşme Denetçisi", "Contract Auditor", "ai", "", ""],
 ];
+
+// Fotoğraf araçlarının hepsi cihazda çalışır (seo/photoTools.mjs).
+for (const m of PHOTO_TOOL_META) ROWS.push([m.slug, m.trName, m.enName, "device", "", ""]);
 
 export const TOOL_PROCESSING = ROWS.map(([id, nameTr, nameEn, where, noteTr, noteEn]) => ({
   id,

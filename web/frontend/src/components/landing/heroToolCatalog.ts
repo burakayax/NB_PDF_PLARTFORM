@@ -38,6 +38,8 @@ import {
 } from "lucide-react";
 // Yalnızca TİP olarak alınır → derlemede silinir, LandingPage runtime'da yüklenmez.
 import type { FreeToolId } from "./LandingPage";
+import { PHOTO_GROUPS, PHOTO_TOOL_META } from "../../seo/photoTools.mjs";
+import { PHOTO_ICONS } from "../../lib/photoToolIcons";
 
 export type HeroItem =
   | { k: "free"; id: FreeToolId }
@@ -45,9 +47,9 @@ export type HeroItem =
   | { k: "page"; slug: string; Icon: LucideIcon; tr: string; en: string }
   | { k: "member"; slug: string; Icon: LucideIcon; tr: string; en: string };
 
-export type HeroCatId = "pages" | "edit" | "convert" | "docs" | "legal" | "photo" | "extra";
+export type HeroCatId = "pages" | "edit" | "convert" | "docs" | "legal" | "extra" | `ph-${string}`;
 
-export const HERO_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem[] }[] = [
+export const PDF_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem[] }[] = [
   {
     id: "pages",
     tr: "Sayfa",
@@ -125,24 +127,33 @@ export const HERO_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem
       { k: "page", slug: "pdf-to-markdown", Icon: FileType2, tr: "PDF'ten Markdown'a", en: "PDF to Markdown" },
     ],
   },
-  // FOTOĞRAF — ana sayfadaki PDF / Fotoğraf / Video geçişinin "Fotoğraf" sekmesi.
-  // PDF sekmesinin kategori çubuğunda GÖRÜNMEZ (bkz. PDF_CATS); Fotoğraf sekmesi
-  // açılınca yalnızca bu liste gösterilir.
-  {
-    id: "photo",
-    tr: "Fotoğraf",
-    en: "Photo",
-    items: [
-      { k: "page", slug: "basvuru-fotografi", Icon: ScanFace, tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker" },
-      { k: "free", id: "gorsel-sikistir" },
-      { k: "page", slug: "gorsel-boyutlandir", Icon: Maximize2, tr: "Görsel Boyutlandır", en: "Resize Image" },
-      { k: "page", slug: "kimlik-karti-tek-sayfa", Icon: Scale, tr: "Kimlik Ön–Arka Tek Sayfa", en: "ID Front+Back on One Page" },
-    ],
-  },
 ];
 
-/** PDF sekmesinde görünen kategoriler (Fotoğraf kendi sekmesinde durur). */
-export const PDF_CATS = HERO_CATS.filter((c) => c.id !== "photo");
+/** FOTOĞRAF — her grup kendi sekmesidir (PDF'teki Düzenle / İşaretle gibi). Kaynak: seo/photoTools.mjs */
+const PHOTO_EXISTING: Record<string, HeroItem> = {
+  "gorsel-sikistir": { k: "free", id: "gorsel-sikistir" },
+  "basvuru-fotografi": { k: "page", slug: "basvuru-fotografi", Icon: ScanFace, tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker" },
+  "gorsel-boyutlandir": { k: "page", slug: "gorsel-boyutlandir", Icon: Maximize2, tr: "Görsel Boyutlandır", en: "Resize Image" },
+  "kimlik-karti-tek-sayfa": { k: "page", slug: "kimlik-karti-tek-sayfa", Icon: Scale, tr: "Kimlik Ön–Arka Tek Sayfa", en: "ID Front+Back on One Page" },
+};
+const PHOTO_META_BY_SLUG = new Map(PHOTO_TOOL_META.map((m) => [m.slug, m]));
+
+export const PHOTO_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem[] }[] = PHOTO_GROUPS.map((g) => ({
+  id: g.id as HeroCatId,
+  tr: g.tr,
+  en: g.en,
+  items: g.items.flatMap((slug): HeroItem[] => {
+    if (PHOTO_EXISTING[slug]) return [PHOTO_EXISTING[slug]];
+    const m = PHOTO_META_BY_SLUG.get(slug);
+    if (!m) return []; // ai-fotograf-studyosu: yapay zekâ satırında durur
+    return [{ k: "page", slug, Icon: PHOTO_ICONS[m.icon] ?? ScanFace, tr: m.trName, en: m.enName }];
+  }),
+}));
+
+export const HERO_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem[] }[] = [...PDF_CATS, ...PHOTO_CATS];
+
+/** Fotoğraf sekmesinin açılışında gösterilen araç. */
+export const PHOTO_DEFAULT_SLUG = "basvuru-fotografi";
 
 /** Üst geçiş: PDF / Fotoğraf / Video. */
 export type HeroMedia = "pdf" | "photo" | "video";
@@ -158,6 +169,12 @@ export function catOfFreeTool(id: FreeToolId): HeroCatId {
 /** Sekme değişince hero'da hangi aracın açılacağı — kategorinin ilk çalışır aracı. */
 export function firstRunnable(cat: HeroCatId): { free?: FreeToolId; editor: boolean; page?: string } {
   const items = HERO_CATS.find((c) => c.id === cat)?.items ?? [];
+  if (cat.startsWith("ph-")) {
+    // Fotoğraf sekmeleri: ilk araç ne ise o açılır (free ya da kendi sayfası).
+    const f = items[0];
+    if (f?.k === "free") return { free: f.id, editor: false };
+    if (f?.k === "page") return { page: f.slug, editor: false };
+  }
   for (const it of items) {
     if (it.k === "editor") return { editor: true };
     if (it.k === "free") return { free: it.id, editor: false };

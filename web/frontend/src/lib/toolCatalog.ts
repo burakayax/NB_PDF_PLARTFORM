@@ -70,9 +70,11 @@ import {
   ListChecks,
   ScanFace,
 } from "lucide-react";
+import { PHOTO_TOOL_META } from "../seo/photoTools.mjs";
+import { PHOTO_ICONS } from "./photoToolIcons";
 
 /** Araç kategorileri — ana sayfadaki listede başlık ve süzgeç olarak kullanılır. */
-export type CategoryId = "ai" | "edit" | "scan" | "convert" | "security" | "legal";
+export type CategoryId = "ai" | "edit" | "scan" | "convert" | "security" | "legal" | "photo";
 
 export type Tool = {
   id: string;
@@ -120,7 +122,7 @@ export const TOOLS: Tool[] = [
     en: { name: "Contract Auditor", desc: "Finds and highlights risky clauses; the detailed audit also checks current law." },
   },
   {
-    id: "ai-fotograf-studyosu", cat: "ai", Icon: UserRound, ai: true,
+    id: "ai-fotograf-studyosu", cat: "photo", Icon: UserRound, ai: true,
     tr: { name: "AI Fotoğraf Stüdyosu", desc: "Vesikalık, biyometrik, CV ve LinkedIn fotoğrafınızı hazırlar; arka planı değiştirir. Fotoğraf cihazınızdan çıkmaz." },
     en: { name: "AI Photo Studio", desc: "Prepares ID, biometric, CV and LinkedIn photos and swaps the background. The photo never leaves your device." },
   },
@@ -202,17 +204,17 @@ export const TOOLS: Tool[] = [
     en: { name: "Compress PDF", desc: "Shrink the file so it fits in an email." },
   },
   {
-    id: "gorsel-sikistir", cat: "edit", Icon: FileImage, free: true,
+    id: "gorsel-sikistir", cat: "photo", Icon: FileImage, free: true,
     tr: { name: "Görsel Sıkıştır", desc: "Fotoğrafları kaliteyi koruyarak küçültün." },
     en: { name: "Compress Image", desc: "Make photos smaller while keeping them sharp." },
   },
   {
-    id: "gorsel-boyutlandir", cat: "edit", Icon: Maximize2, free: true,
+    id: "gorsel-boyutlandir", cat: "photo", Icon: Maximize2, free: true,
     tr: { name: "Görsel Boyutlandır", desc: "Fotoğrafı istediğiniz ölçüye getirin." },
     en: { name: "Resize Image", desc: "Set a photo to exactly the size you need." },
   },
   {
-    id: "basvuru-fotografi", cat: "edit", Icon: ScanFace, free: true,
+    id: "basvuru-fotografi", cat: "photo", Icon: ScanFace, free: true,
     tr: { name: "Başvuru Fotoğrafı Hazırla", desc: "Sınav, vize ve iş başvurusu fotoğrafını kurala göre boyutlandırın, KB sınırına sığdırın." },
     en: { name: "Application Photo Maker", desc: "Resize and compress your exam, visa or job application photo to the rules." },
   },
@@ -252,7 +254,7 @@ export const TOOLS: Tool[] = [
     en: { name: "Read Aloud", desc: "Listen to a PDF or your text in a natural Turkish voice; download it as an audio file." },
   },
   {
-    id: "kimlik-karti-tek-sayfa", cat: "edit", Icon: Scale, free: true,
+    id: "kimlik-karti-tek-sayfa", cat: "photo", Icon: Scale, free: true,
     tr: { name: "Kimlik Ön–Arka Tek Sayfa", desc: "Kimlik, ehliyet veya pasaportun iki yüzünü tek A4 sayfaya gerçek boyutta koyun." },
     en: { name: "ID Front+Back on One Page", desc: "Put both sides of an ID, licence or passport on one A4 page at real size." },
   },
@@ -477,6 +479,15 @@ export const TOOLS: Tool[] = [
   },
 ];
 
+// Fotoğraf araçları seo/photoTools.mjs kaydından üretilir (kategori: photo, üyeliksiz, cihazda).
+for (const m of PHOTO_TOOL_META) {
+  TOOLS.push({
+    id: m.slug, cat: "photo", Icon: PHOTO_ICONS[m.icon] ?? ImageIcon, free: true,
+    tr: { name: m.trName, desc: m.trDesc },
+    en: { name: m.enName, desc: m.enDesc },
+  });
+}
+
 /**
  * ARAÇ RENKLERİ — her aracın kendi rengi var; ikon, renkli bir degrade kutunun
  * içinde durur. Kategori rengi yalnızca başlık ve süzgeç için kullanılır;
@@ -641,3 +652,9 @@ export const TOOL_HUE: Record<string, HueId> = {
   "hassas-veri-gizle": "rose",
   "repair-pdf": "amber",
 };
+
+// Fotoğraf araçlarının rengi, kayıttaki kart renginin ilk tonundan türetilir (eşleşmezse "teal").
+for (const m of PHOTO_TOOL_META) {
+  const tone = /from-([a-z]+)-/.exec(m.grad)?.[1] ?? "teal";
+  TOOL_HUE[m.slug] = (tone in HUES ? tone : "teal") as HueId;
+}

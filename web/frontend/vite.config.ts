@@ -370,6 +370,11 @@ export default defineConfig(({ command, mode, isPreview }) => {
             if (id.includes("node_modules/tesseract.js")) {
               return "tesseract";
             }
+            // HEIC çözücü (heic-to / libheif, LGPL-3.0): LGPL gereği ayrı, değiştirilebilir bir
+            // dosya olarak kalır; ana pakete karışmaz ve yalnız HEIC dosyası eklenince yüklenir.
+            if (id.includes("node_modules/heic-to")) {
+              return "heic-decoder";
+            }
           },
         },
       },

@@ -33,16 +33,17 @@ export function useFavoriteTools() {
   }, []);
 
   const toggleFavorite = useCallback((id: string) => {
-    setFavorites((prev) => {
-      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        /* quota / private mode — yine de UI güncellensin */
-      }
-      window.dispatchEvent(new Event(CHANGED_EVENT));
-      return next;
-    });
+    // Güncel liste depodan okunur ve yan etkiler (yazma + olay) state güncelleyicisinin DIŞINDA yapılır:
+    // güncelleyici içinde yan etki, geliştirme modunda çift çalışıp seçimi geri alabiliyordu.
+    const cur = readFavorites();
+    const next = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      /* quota / private mode — yine de UI güncellensin */
+    }
+    setFavorites(next);
+    window.dispatchEvent(new Event(CHANGED_EVENT));
   }, []);
 
   const isFavorite = useCallback((id: string) => favorites.includes(id), [favorites]);

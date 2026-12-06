@@ -1,4 +1,5 @@
 import type { Language } from "../../i18n/landing";
+import { PHOTO_TOOL_STEPS } from "../../seo/photoTools.mjs";
 
 /**
  * ARAÇ ADIMLARI — "Nasıl çalışır?" kartının metinleri.
@@ -963,6 +964,10 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
     ],
   ),
 };
+
+// Fotoğraf araçlarının adımları seo/photoTools.mjs kaydından gelir.
+for (const [slug, st] of Object.entries(PHOTO_TOOL_STEPS)) TOOL_HOW_TO[slug] = S(st.tr, st.en);
+
 
 /** Aracın adımlarını dile göre verir; kayıt yoksa null. */
 export function howToForTool(slug: string, language: Language): HowToStep[] | null {

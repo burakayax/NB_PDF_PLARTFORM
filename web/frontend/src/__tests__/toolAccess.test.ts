@@ -46,8 +46,9 @@ describe("araç erişim rozeti", () => {
 
   it("yapay zekâ kategorisindeki her araç rozet taşıyor ve Başlangıç+ diyor", () => {
     const aiAraclar = TOOLS.filter((t) => t.cat === "ai");
-    expect(aiAraclar.length).toBe(9);
-    for (const t of aiAraclar) {
+    // AI Fotoğraf Stüdyosu "photo" kategorisine taşındı (8 kaldı); rozeti aşağıda ayrıca denetlenir.
+    expect(aiAraclar.length).toBe(8);
+    for (const t of [...aiAraclar, byId("ai-fotograf-studyosu")]) {
       const b = toolAccessBadge(t, true);
       expect(b.tone, t.id).toBe("ai");
       expect(b.label, t.id).toContain("Başlangıç+");

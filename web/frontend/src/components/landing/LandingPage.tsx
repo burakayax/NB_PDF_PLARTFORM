@@ -33,6 +33,8 @@ import { toolVisual } from "../common/ToolUploadPanel";
 import { TOOLS } from "../../lib/toolCatalog";
 import { fillToolCount, useGuestToolCount, useToolCount } from "../../lib/useToolCount";
 import { ToolPageContext } from "../common/toolPageContext";
+import { PhotoToolHost, isPhotoHostSlug } from "../tools/photo/photoToolHost";
+import { PHOTO_TOOL_META } from "../../seo/photoTools.mjs";
 import {
   ArrowRightLeft,
   Camera,
@@ -132,7 +134,7 @@ const FREE_TOOLS: { id: FreeToolId; tr: string; en: string }[] = [
   { id: "organize-pdf", tr: "Sayfa Sırala", en: "Reorder Pages" },
 ];
 
-import { HERO_CATS, PDF_CATS, catOfFreeTool, firstRunnable, type HeroCatId, type HeroMedia } from "./heroToolCatalog";
+import { HERO_CATS, PDF_CATS, PHOTO_CATS, PHOTO_DEFAULT_SLUG, catOfFreeTool, firstRunnable, type HeroCatId, type HeroMedia } from "./heroToolCatalog";
 import { localizedPath } from "../../seo/enSlugs.mjs";
 import { LandingIcon } from "./LandingIcon";
 import { HeroBackground } from "./HeroBackground";
@@ -918,9 +920,9 @@ function Hero({
    *  pdf-imzala, pdf-yorumla, udf-to-pdf) — seçiliyse aşağıdaki gövde bunu render eder,
    *  artık /tools/<slug>'a yönlendirilmez. "belge-tara" kameralı olduğu için ayrı
    *  (zaten var olan scannerOpen modalını kullanır). */
-  const [pageTool, setPageTool] = useState<string | null>(media === "photo" ? "basvuru-fotografi" : null);
+  const [pageTool, setPageTool] = useState<string | null>(media === "photo" ? PHOTO_DEFAULT_SLUG : null);
   /** Hero ızgarasında açık olan araç kategorisi (AI sekmesi ayrı: aiTool). */
-  const [heroCat, setHeroCat] = useState<HeroCatId>(media === "photo" ? "photo" : "pages");
+  const [heroCat, setHeroCat] = useState<HeroCatId>(media === "photo" ? "ph-apply" : "pages");
   /** Hangi ana sayfa: PDF (/), Fotoğraf (/fotograf), Video (/video). Her biri ayrı sayfa. */
   const heroMedia = media;
   const photoMode = heroMedia !== "pdf";
@@ -934,6 +936,7 @@ function Hero({
     "gorsel-sikistir": "bg-gradient-to-br from-emerald-400 to-teal-600",
     "gorsel-boyutlandir": "bg-gradient-to-br from-violet-400 to-fuchsia-600",
     "kimlik-karti-tek-sayfa": "bg-gradient-to-br from-amber-400 to-orange-600",
+    ...Object.fromEntries(PHOTO_TOOL_META.map((m) => [m.slug, `bg-gradient-to-br ${m.grad}`])),
   };
   // Sayfa türü (PDF/Fotoğraf/Video) değişince araç seçimi o sayfanın başına döner.
   // Efekt yerine render sırasında sıfırlanır: eski seçimle yeni sayfa bir an bile görünmez.
@@ -942,8 +945,8 @@ function Hero({
     setShownMedia(media);
     setAiTool(null);
     setEditorOn(false);
-    setHeroCat(media === "photo" ? "photo" : "pages");
-    setPageTool(media === "photo" ? "basvuru-fotografi" : null);
+    setHeroCat(media === "photo" ? "ph-apply" : "pages");
+    setPageTool(media === "photo" ? PHOTO_DEFAULT_SLUG : null);
     setFreeTool("merge");
   }
   // Ödemeler kapalıyken AI araçları "Yakında" (fiyat kartlarıyla aynı sinyal). ANCAK
@@ -1202,9 +1205,9 @@ function Hero({
                   Her sekme geniş ekranda tek satır; dosya bırakma alanı ekranda
                   kalır. Son sekme yapay zekâ araçlarıdır. Fotoğraf sekmesinde
                   alt kategori yoktur (tek liste). */}
-              {heroMedia === "pdf" && (
+              {heroMedia !== "video" && (
               <div className="inline-flex flex-wrap items-center gap-0.5 rounded-2xl border border-white/10 bg-black/25 p-1">
-                {PDF_CATS.map((c) => {
+                {(heroMedia === "photo" ? PHOTO_CATS : PDF_CATS).map((c) => {
                   const active = !aiTool && heroCat === c.id;
                   return (
                     <button
@@ -1226,6 +1229,7 @@ function Hero({
                     </button>
                   );
                 })}
+                {heroMedia === "pdf" && (
                 <button
                   type="button"
                   onClick={() => {
@@ -1242,6 +1246,7 @@ function Hero({
                   <Sparkles className="h-3.5 w-3.5" />
                   {tr ? "Yapay zekâ" : "AI"}
                 </button>
+                )}
               </div>
               )}
 
@@ -1601,6 +1606,12 @@ function Hero({
               <ToolPageContext.Provider value={{ describesTool: true, showBenefitsAnyway: true }}>
                 <Suspense fallback={<HeroToolSkeleton />}>
                   <ApplicationPhotoTool language={language} />
+                </Suspense>
+              </ToolPageContext.Provider>
+            ) : pageTool && isPhotoHostSlug(pageTool) ? (
+              <ToolPageContext.Provider value={{ describesTool: true, showBenefitsAnyway: true }}>
+                <Suspense fallback={<HeroToolSkeleton />}>
+                  <PhotoToolHost slug={pageTool} language={language} />
                 </Suspense>
               </ToolPageContext.Provider>
             ) : aiTool === "batch" ? (
@@ -2622,7 +2633,7 @@ function Footer({
     "merge", "split", "compress", "pdf-to-word", "word-to-pdf", "pdf-to-image",
     "image-to-pdf", "pdf-duzenle", "pdf-imzala", "taranmis-pdf-ocr", "pdf-ozetle", "unlock-pdf",
   ];
-  const photoIds = ["basvuru-fotografi", "gorsel-sikistir", "gorsel-boyutlandir", "kimlik-karti-tek-sayfa", "cv-olustur"];
+  const photoIds = ["basvuru-fotografi", "gorsel-sikistir", "gorsel-boyutlandir", "gorsel-cevir", "gorsel-kirp", "exif-temizle", "kimlik-karti-tek-sayfa", "cv-olustur"];
   const toLinks = (ids: string[]): FooterLink[] =>
     ids
       .map((id) => TOOLS.find((t) => t.id === id))

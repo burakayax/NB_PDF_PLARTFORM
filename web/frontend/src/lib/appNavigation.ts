@@ -7,6 +7,7 @@
  * bulmayı zorlaştırıyordu.
  */
 import { accountPanelFromPath } from "./accountPaths";
+import { PHOTO_TOOL_SLUGS } from "../seo/photoTools.mjs";
 import type { FeatureKey } from "../api/subscription";
 import { stripLangPrefix } from "../hooks/usePreferredLanguage";
 import { parseWorkspaceToolPath, toolSlugForFeature } from "./toolRoutes";
@@ -163,6 +164,7 @@ export function getInitialViewFromLocation(): AppView {
     rawPath === "/tools/cv-olustur" ||
     rawPath === "/tools/belge-tara" ||
     rawPath === "/tools/aranabilir-pdf" ||
+    PHOTO_TOOL_SLUGS.some((slug) => rawPath === `/tools/${slug}`) ||
     rawPath === "/tools/gorsel-sikistir" ||
     rawPath === "/tools/gorsel-boyutlandir" ||
     rawPath === "/tools/basvuru-fotografi" ||
@@ -309,6 +311,8 @@ export const FULLPAGE_SEO_TOOL_PATHS: ReadonlySet<string> = new Set([
   "/tools/sayfa-duzeni", "/tools/form-doldur", "/tools/ustveri-temizle",
   "/tools/pdf-qr-ekle", "/tools/pdf-birlestir-icindekiler",
   "/tools/imza-iste",
+  // Yeni fotoğraf araçları (seo/photoTools.mjs)
+  ...PHOTO_TOOL_SLUGS.map((slug) => `/tools/${slug}`),
 ]);
 export function isFullPageSeoToolPath(p: string): boolean {
   return FULLPAGE_SEO_TOOL_PATHS.has(p);

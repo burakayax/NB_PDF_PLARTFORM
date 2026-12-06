@@ -1,0 +1,10 @@
+export type PhotoGroup = { id: string; tr: string; en: string; items: string[] };
+export const PHOTO_GROUPS: PhotoGroup[];
+export type PhotoSeoLang = { title: string; description: string; h1: string; intro: string; keywords: string[]; faq: { q: string; a: string }[] };
+export const PHOTO_TOOL_SEO_RAW: Record<string, { tr: PhotoSeoLang; en: PhotoSeoLang }>;
+export const PHOTO_TOOL_SLUGS: string[];
+export const PHOTO_TOOL_EN_SLUGS: Record<string, string>;
+export type PhotoStep = { title: string; detail: string };
+export const PHOTO_TOOL_STEPS: Record<string, { tr: PhotoStep[]; en: PhotoStep[] }>;
+export const PHOTO_TOOL_RELATED: Record<string, string[]>;
+export const PHOTO_TOOL_META: { slug: string; icon: string; grad: string; trName: string; enName: string; trDesc: string; enDesc: string }[];

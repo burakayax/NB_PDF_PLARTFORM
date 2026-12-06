@@ -1,3 +1,5 @@
+import { PHOTO_TOOL_SLUGS } from "../seo/photoTools.mjs";
+
 /**
  * CİHAZDA ÇALIŞAN ARAÇLAR — tek kaynak.
  *
@@ -50,6 +52,8 @@ export const ON_DEVICE_SEO_TOOLS: ReadonlySet<string> = new Set([
   // Fotoğraf ve CV bilgisi tarayıcıdan çıkmaz: modeller cihazda (WASM) çalışır, CV tarayıcıda çizilir.
   "ai-fotograf-studyosu",
   "cv-olustur",
+  // Yeni fotoğraf araçları (seo/photoTools.mjs): hepsi tarayıcıda çalışır.
+  ...PHOTO_TOOL_SLUGS,
 ]);
 
 /** Yapısal araçlar — pdf-lib ile tarayıcıda işlenir, sunucuya dosya gitmez. */

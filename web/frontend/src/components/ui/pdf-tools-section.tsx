@@ -120,6 +120,13 @@ const CATEGORY_META: Record<
     text: "text-amber-300",
     glow: "group-hover:shadow-[0_18px_40px_-20px_rgba(245,158,11,0.55)]",
   },
+  photo: {
+    tr: "Fotoğraf", en: "Photo",
+    ring: "group-hover:border-teal-400/40",
+    tint: "bg-teal-500/10 ring-teal-400/20",
+    text: "text-teal-300",
+    glow: "group-hover:shadow-[0_18px_40px_-20px_rgba(20,184,166,0.55)]",
+  },
   security: {
     tr: "Güvenlik", en: "Security",
     ring: "group-hover:border-emerald-400/40",
@@ -142,6 +149,9 @@ const ROZET_RENK: Record<AccessTone, { text: string; dot: string }> = {
 const TOOL_URL_SLUG: Record<string, string> = { merge: "merge-pdf", split: "split-pdf" };
 
 const CATEGORY_ORDER: CategoryId[] = ["ai", "edit", "scan", "convert", "legal", "security"];
+
+/** Bu sayfa YALNIZ PDF araçlarını listeler; Fotoğraf araçları /fotograf sayfasındadır. */
+const PDF_TOOLS = TOOLS.filter((t) => t.cat !== "photo");
 
 /** Arama için: Türkçe karakterleri sadeleştirip küçük harfe indirger. */
 function norm(s: string): string {
@@ -171,9 +181,9 @@ export default function PdfToolsSection({
   const tr = language === "tr";
   const aiNotOpen = useAiNotOpen();
   /** Kullanılabilir araç sayısı: "Çok yakında" yapay zekâ araçları sayılmaz. */
-  const usableCount = aiNotOpen ? TOOLS.filter((t) => !AI_SOON_TOOL_IDS.has(t.id)).length : TOOLS.length;
+  const usableCount = aiNotOpen ? PDF_TOOLS.filter((t) => !AI_SOON_TOOL_IDS.has(t.id)).length : PDF_TOOLS.length;
   /** Ücretsiz üyelikle açılan araç sayısı — listeden hesaplanır. */
-  const hesapAracSayisi = useMemo(() => accountToneCount(TOOLS), []);
+  const hesapAracSayisi = useMemo(() => accountToneCount(PDF_TOOLS), []);
   const [filter, setFilter] = useState<CategoryId | "all">("all");
   const [query, setQuery] = useState("");
   /** Mobilde kategori başına ilk 6 araç görünür; "Tümünü göster" ile açılan kategoriler. */
@@ -182,7 +192,7 @@ export default function PdfToolsSection({
 
   const visible = useMemo(() => {
     const q = norm(query);
-    return TOOLS.filter((t) => {
+    return PDF_TOOLS.filter((t) => {
       if (filter !== "all" && t.cat !== filter) return false;
       if (!q) return true;
       return norm(`${t[language].name} ${t[language].desc} ${t.id}`).includes(q);
@@ -258,7 +268,7 @@ export default function PdfToolsSection({
                   ? tr ? "Tümü" : "All"
                   : tr ? CATEGORY_META[c].tr : CATEGORY_META[c].en;
               const count =
-                c === "all" ? usableCount : TOOLS.filter((t) => t.cat === c).length;
+                c === "all" ? usableCount : PDF_TOOLS.filter((t) => t.cat === c).length;
               return (
                 <button
                   key={c}

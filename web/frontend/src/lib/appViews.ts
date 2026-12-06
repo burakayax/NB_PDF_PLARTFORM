@@ -56,6 +56,7 @@ export type ContentPanel =
   | "compress-image"
   | "resize-image"
   | "application-photo"
+  | "photo-tool"
   | "udf"
   | "idcard"
   | "tts"

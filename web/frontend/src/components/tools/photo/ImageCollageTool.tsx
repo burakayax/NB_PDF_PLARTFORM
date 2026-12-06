@@ -1,0 +1,144 @@
+import { useEffect, useState } from "react";
+import type { Language } from "../../../i18n/landing";
+import { fileToCanvas, makeCanvas, drawFit, canvasToBlob } from "../../../lib/imageOps";
+import { PhotoToolShell, type ShellCtx } from "./PhotoToolShell";
+import { Chips, ColorField, Slider } from "./fields";
+
+type Cell = [number, number, number, number];
+type Layout = { id: string; tr: string; en: string; cells: Cell[] };
+
+function grid(cols: number, rows: number, n: number): Cell[] {
+  const out: Cell[] = [];
+  for (let i = 0; i < n; i++) out.push([(i % cols) / cols, Math.floor(i / cols) / rows, 1 / cols, 1 / rows]);
+  return out;
+}
+
+/** n görsel için hazır yerleşimler (birim kare içinde x, y, w, h). */
+export function collageLayouts(n: number): Layout[] {
+  const L: Layout[] = [];
+  const g = (id: string, tr: string, en: string, c: number, r: number) => L.push({ id, tr, en, cells: grid(c, r, n) });
+  if (n === 1) L.push({ id: "one", tr: "Tek", en: "Single", cells: [[0, 0, 1, 1]] });
+  if (n === 2) { g("2c", "Yan yana", "Side by side", 2, 1); g("2r", "Alt alta", "Stacked", 1, 2); L.push({ id: "2b", tr: "Büyük + küçük", en: "Big + small", cells: [[0, 0, 0.65, 1], [0.65, 0, 0.35, 1]] }); }
+  if (n === 3) {
+    g("3c", "3 sütun", "3 columns", 3, 1); g("3r", "3 satır", "3 rows", 1, 3);
+    L.push({ id: "3a", tr: "Solda büyük", en: "Big left", cells: [[0, 0, 0.6, 1], [0.6, 0, 0.4, 0.5], [0.6, 0.5, 0.4, 0.5]] });
+    L.push({ id: "3b", tr: "Üstte büyük", en: "Big top", cells: [[0, 0, 1, 0.6], [0, 0.6, 0.5, 0.4], [0.5, 0.6, 0.5, 0.4]] });
+  }
+  if (n === 4) {
+    g("4g", "2×2 ızgara", "2×2 grid", 2, 2); g("4c", "4 sütun", "4 columns", 4, 1);
+    L.push({ id: "4a", tr: "Üstte büyük + 3", en: "Big top + 3", cells: [[0, 0, 1, 0.55], [0, 0.55, 1 / 3, 0.45], [1 / 3, 0.55, 1 / 3, 0.45], [2 / 3, 0.55, 1 / 3, 0.45]] });
+  }
+  if (n === 5) {
+    L.push({ id: "5a", tr: "2 + 3", en: "2 + 3", cells: [[0, 0, 0.5, 0.5], [0.5, 0, 0.5, 0.5], [0, 0.5, 1 / 3, 0.5], [1 / 3, 0.5, 1 / 3, 0.5], [2 / 3, 0.5, 1 / 3, 0.5]] });
+    L.push({ id: "5b", tr: "Solda büyük + 4", en: "Big left + 4", cells: [[0, 0, 0.5, 1], [0.5, 0, 0.25, 0.5], [0.75, 0, 0.25, 0.5], [0.5, 0.5, 0.25, 0.5], [0.75, 0.5, 0.25, 0.5]] });
+  }
+  if (n === 6) { g("6a", "3×2 ızgara", "3×2 grid", 3, 2); g("6b", "2×3 ızgara", "2×3 grid", 2, 3); }
+  if (n >= 7) { const c = Math.ceil(Math.sqrt(n)); g("ng", `${c} sütunlu ızgara`, `${c}-column grid`, c, Math.ceil(n / c)); }
+  return L;
+}
+
+const SHAPES = [
+  { id: "1:1", w: 1, h: 1 },
+  { id: "4:5", w: 4, h: 5 },
+  { id: "9:16", w: 9, h: 16 },
+  { id: "16:9", w: 16, h: 9 },
+  { id: "3:2", w: 3, h: 2 },
+] as const;
+
+function paint(c: HTMLCanvasElement, imgs: HTMLCanvasElement[], cells: Cell[], gap: number, bg: string, radius: number) {
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, c.width, c.height);
+  const g = (Math.min(c.width, c.height) * gap) / 100;
+  cells.forEach((cell, i) => {
+    const im = imgs[i];
+    if (!im) return;
+    const x = cell[0] * c.width + g / 2, y = cell[1] * c.height + g / 2;
+    const w = cell[2] * c.width - g, h = cell[3] * c.height - g;
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, (Math.min(w, h) * radius) / 100);
+    ctx.clip();
+    drawFit(ctx, im, im.width, im.height, x, y, w, h, "cover");
+    ctx.restore();
+  });
+}
+
+type St = { layout: string; shape: (typeof SHAPES)[number]["id"]; gap: number; bg: string; radius: number };
+
+function CollageBody({ ctx, st, upd, tr }: { ctx: ShellCtx; st: St; upd: (p: Partial<St>) => void; tr: boolean }) {
+  const [thumbs, setThumbs] = useState<HTMLCanvasElement[]>([]);
+  const files = ctx.files.slice(0, 9);
+  const n = files.length;
+  const layouts = collageLayouts(n);
+  const active = layouts.find((l) => l.id === st.layout) ?? layouts[0];
+
+  useEffect(() => {
+    let alive = true;
+    void Promise.all(files.map((f) => fileToCanvas(f, 700)))
+      .then((c) => { if (alive) setThumbs(c); })
+      .catch(() => ctx.setError(tr ? "Görseller açılamadı." : "Images could not be opened."));
+    return () => { alive = false; };
+  }, [files.length, ctx.files[0]]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const shape = SHAPES.find((s) => s.id === st.shape)!;
+  const pw = 520, ph = Math.round((520 * shape.h) / shape.w);
+
+  return (
+    <>
+      <div className="field field--full">
+        <span>{ctx.files.length > 9 ? (tr ? "İlk 9 görsel kullanılır" : "The first 9 images are used") : tr ? `${n} görsel` : `${n} images`}</span>
+        <div className="rounded-xl border border-white/[0.08] bg-[#0b0f1a] p-3">
+          <canvas
+            className="mx-auto block max-h-[360px] max-w-full rounded-lg"
+            width={pw}
+            height={ph}
+            ref={(c) => { if (c && active && thumbs.length === n) paint(c, thumbs, active.cells, st.gap, st.bg, st.radius); }}
+          />
+        </div>
+      </div>
+      <Chips label={tr ? "Yerleşim" : "Layout"} value={active?.id ?? ""} onChange={(v) => upd({ layout: v })} options={layouts.map((l) => ({ id: l.id, text: tr ? l.tr : l.en }))} />
+      <Chips label={tr ? "Sayfa oranı" : "Page ratio"} value={st.shape} onChange={(v) => upd({ shape: v })} options={SHAPES.map((x) => ({ id: x.id, text: x.id }))} />
+      <div className="field--full grid gap-4 sm:grid-cols-3">
+        <Slider label={tr ? "Boşluk" : "Gap"} value={st.gap} min={0} max={10} unit="%" onChange={(v) => upd({ gap: v })} />
+        <Slider label={tr ? "Köşe yuvarlaklığı" : "Corner radius"} value={st.radius} min={0} max={40} unit="%" onChange={(v) => upd({ radius: v })} />
+        <ColorField label={tr ? "Zemin rengi" : "Background"} value={st.bg} onChange={(v) => upd({ bg: v })} />
+      </div>
+    </>
+  );
+}
+
+/** KOLAJ YAP — 2–9 fotoğrafı hazır yerleşimlerle tek görselde birleştirin. */
+export function ImageCollageTool({ language }: { language: Language }) {
+  const tr = language === "tr";
+  const [st, setSt] = useState<St>({ layout: "", shape: "1:1", gap: 2, bg: "#ffffff", radius: 0 });
+  const upd = (p: Partial<St>) => setSt((o) => ({ ...o, ...p }));
+  return (
+    <PhotoToolShell
+      toolId="kolaj-yap"
+      language={language}
+      multiple
+      combine
+      hidePreview
+      note={{ tr: "2–9 fotoğraf ekleyin", en: "Add 2–9 photos" }}
+      runLabel={{ tr: "Kolajı oluştur", en: "Create collage" }}
+      busyLabel={{ tr: "Oluşturuluyor…", en: "Creating…" }}
+      run={async (_f, ctx) => {
+        const files = ctx.files.slice(0, 9);
+        if (files.length < 2) throw new Error(tr ? "user:Kolaj için en az 2 fotoğraf ekleyin." : "user:Add at least 2 photos for a collage.");
+        const imgs = await Promise.all(files.map((f) => fileToCanvas(f, 2400)));
+        const layouts = collageLayouts(files.length);
+        const l = layouts.find((x) => x.id === st.layout) ?? layouts[0]!;
+        const shape = SHAPES.find((x) => x.id === st.shape)!;
+        const long = 2400;
+        const W = shape.w >= shape.h ? long : Math.round((long * shape.w) / shape.h);
+        const H = shape.w >= shape.h ? Math.round((long * shape.h) / shape.w) : long;
+        const { c } = makeCanvas(W, H);
+        paint(c, imgs, l.cells, st.gap, st.bg, st.radius);
+        return { blob: await canvasToBlob(c, "image/jpeg", 0.93, st.bg), filename: "kolaj.jpg", note: `${W} × ${H} px` };
+      }}
+    >
+      {(ctx) => <CollageBody ctx={ctx} st={st} upd={upd} tr={tr} />}
+    </PhotoToolShell>
+  );
+}

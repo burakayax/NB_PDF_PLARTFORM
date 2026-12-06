@@ -18,6 +18,7 @@ import { SidebarToolGlyph } from "./sidebarToolLucide";
 import { useFavoriteTools } from "../../hooks/useFavoriteTools";
 import { matchesSearch, normalizeSearch } from "../../lib/toolSearch";
 import { TOOLS as TOOL_CATALOG } from "../../lib/toolCatalog";
+import { MediaSwitch, PhotoToolsNav, VideoSoon, type WorkspaceMedia } from "./WorkspaceMediaNav";
 
 /** Araç satırının sağındaki favori (yıldız) düğmesi. Buton-içinde-buton olmaması için span. */
 export function FavoriteStar({
@@ -247,6 +248,13 @@ type DashboardSidebarProps = {
   collapsed?: boolean;
   /** Masaüstü modda araç çubuğunu gizler/açar. */
   onCollapsedChange?: (collapsed: boolean) => void;
+  /** Çalışma alanı türü: PDF / Fotoğraflar / Video — soldaki araç listesi buna göre değişir. */
+  media?: WorkspaceMedia;
+  onMediaChange?: (m: WorkspaceMedia) => void;
+  /** Fotoğraf aracını aç (slug). */
+  onOpenPhoto?: (slug: string) => void;
+  /** Açık fotoğraf aracının slug'ı (yoksa null). */
+  photoActiveSlug?: string | null;
 };
 
 /**
@@ -299,6 +307,10 @@ export function DashboardSidebar({
   onOverlayOpenChange,
   collapsed = false,
   onCollapsedChange,
+  media = "pdf",
+  onMediaChange,
+  onOpenPhoto,
+  photoActiveSlug = null,
 }: DashboardSidebarProps) {
   const L = ws(language);
   const toolOrder = enabledToolIds?.length
@@ -746,6 +758,11 @@ export function DashboardSidebar({
       }
       aria-hidden={!overlay && collapsed ? true : undefined}
     >
+      {onMediaChange ? (
+        <div className="px-3 pt-3" data-nb-keep-sidebar>
+          <MediaSwitch media={media} onChange={onMediaChange} language={language} />
+        </div>
+      ) : null}
       {/* Araç arama — en üstte sabit; büyük/küçük harf ve aksan fark etmez ("donu" → Dönüştür) */}
       <div className="px-3 pt-3" data-nb-keep-sidebar>
         <div className="relative">
@@ -784,7 +801,12 @@ export function DashboardSidebar({
         className="flex flex-1 flex-col gap-3 overflow-y-auto px-3 py-4"
         aria-label="TOOLS"
       >
-        {searching ? (
+        {media === "photo" ? (
+          <PhotoToolsNav fav={{ isFavorite, toggle: toggleFavorite, Star: FavoriteStar }} language={language} query={query} activeSlug={photoActiveSlug} onOpen={(slug) => onOpenPhoto?.(slug)} onOpenAi={onOpenAi ? () => onOpenAi("photo") : undefined} />
+        ) : media === "video" ? (
+          <VideoSoon language={language} />
+        ) : null}
+        {media !== "pdf" ? null : searching ? (
           searchHits.length > 0 ? (
             <div className="flex flex-col gap-1.5" role="list">
               {searchHits.map((h) => (
@@ -822,7 +844,7 @@ export function DashboardSidebar({
           )
         ) : null}
         {/* ── Ayrı AI kategorisi (Özetle + Sohbet) — kendi modal'ını açar ── */}
-        {onOpenAi && !searching ? (
+        {onOpenAi && !searching && media === "pdf" ? (
           <section>
             <button
               type="button"
@@ -854,7 +876,7 @@ export function DashboardSidebar({
           </section>
         ) : null}
 
-        {searching ? null : sidebarGroups.map((group) => {
+        {searching || media !== "pdf" ? null : sidebarGroups.map((group) => {
           const accent = CATEGORY_ACCENT[group.id];
           const open = openCats.has(group.id);
           const heading =
@@ -1026,6 +1048,10 @@ export function DashboardSidebarMobileLauncher({
   onOpenDocConv,
   contentPanel,
   aiMode,
+  media = "pdf",
+  onMediaChange,
+  onOpenPhoto,
+  photoActiveSlug = null,
 }: DashboardSidebarProps) {
   const L = ws(language);
   const tr = language === "tr";
@@ -1042,6 +1068,8 @@ export function DashboardSidebarMobileLauncher({
   const panelLabel =
     contentPanel === "profile" || contentPanel === "scans" || contentPanel === "api" || contentPanel === "subscription" || contentPanel === "team"
       ? ACCOUNT_PANEL_TITLES[contentPanel][tr ? "tr" : "en"]
+      : contentPanel === "photo-tool"
+      ? tr ? "Fotoğraf aracı" : "Photo tool"
       : contentPanel === "layout"
       ? tr ? "Sayfa Düzeni" : "Page Layout"
       : contentPanel === "formfill"
@@ -1277,6 +1305,11 @@ export function DashboardSidebarMobileLauncher({
             aria-label={tr ? "Araçlar" : "Tools"}
             className="max-h-[78vh] overflow-y-auto overscroll-contain border-b border-white/[0.08] bg-nb-bg-elevated/98 shadow-[0_28px_56px_-12px_rgba(0,0,0,0.65)] backdrop-blur-md"
           >
+            {onMediaChange ? (
+              <div className="px-3 pt-3 sm:px-4">
+                <MediaSwitch media={media} onChange={onMediaChange} language={language} />
+              </div>
+            ) : null}
             {/* Yapışkan arama çubuğu */}
             <div className="sticky top-0 z-10 border-b border-white/[0.06] bg-nb-bg-elevated/95 px-3 py-3 backdrop-blur-md sm:px-4">
               <div className="relative">
@@ -1327,7 +1360,14 @@ export function DashboardSidebarMobileLauncher({
               </div>
             </div>
 
-            <div className="px-3 py-3 sm:px-4">
+            {media === "photo" ? (
+              <div className="px-3 py-3 sm:px-4">
+                <PhotoToolsNav fav={{ isFavorite, toggle: toggleFavorite, Star: FavoriteStar }} language={language} query={query} activeSlug={photoActiveSlug} bigRows onOpen={(slug) => { onOpenPhoto?.(slug); setOpen(false); }} onOpenAi={onOpenAi ? () => { onOpenAi("photo"); setOpen(false); } : undefined} />
+              </div>
+            ) : media === "video" ? (
+              <div className="px-3 py-3 sm:px-4"><VideoSoon language={language} /></div>
+            ) : null}
+            <div className={media === "pdf" ? "px-3 py-3 sm:px-4" : "hidden"}>
               {hasResults ? (
                 <div className="flex flex-col gap-5">
                   {/* AI kategorisi (arama boşken) */}

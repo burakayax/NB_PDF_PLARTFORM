@@ -1,0 +1,40 @@
+import type { Language } from "../../../i18n/landing";
+import { baseName } from "../../../lib/imageEdit";
+import { extractLargestJpeg, RAW_EXT } from "../../../lib/rawPreview";
+import { Warn } from "./fields";
+import { PhotoToolShell } from "./PhotoToolShell";
+
+/**
+ * RAW → JPG — RAW dosyasının içine gömülü tam boy JPEG'i çıkarır (CR2, CR3, NEF, ARW, DNG, ORF, RW2, RAF…).
+ * DÜRÜSTLÜK: RAW'ı "geliştirmez"; kameranın kendi ürettiği JPEG'i alır (pozlama/renk düzeltme imkânı yoktur).
+ */
+export function RawPreviewTool({ language }: { language: Language }) {
+  const tr = language === "tr";
+  return (
+    <PhotoToolShell
+      toolId="raw-cevir"
+      language={language}
+      multiple
+      skipProbe
+      hidePreview
+      filter={(f) => RAW_EXT.test(f.name)}
+      accept=".cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.dng,.orf,.rw2,.raf,.pef,.srw,.3fr,.erf,.mrw"
+      note={{ tr: "CR2, CR3, NEF, ARW, DNG, ORF, RW2, RAF… · 80 MB'a kadar", en: "CR2, CR3, NEF, ARW, DNG, ORF, RW2, RAF… · up to 80 MB" }}
+      runLabel={{ tr: "JPG'ye çevir", en: "Convert to JPG" }}
+      busyLabel={{ tr: "Çıkarılıyor…", en: "Extracting…" }}
+      run={async (file) => {
+        const jpg = extractLargestJpeg(new Uint8Array(await file!.arrayBuffer()));
+        if (!jpg) throw new Error(tr ? "user:Bu dosyada gömülü JPG önizleme bulunamadı. Dosya RAW değil ya da bozuk olabilir." : "user:No embedded JPG preview found in this file. It may not be a RAW file or it may be damaged.");
+        try { const bmp = await createImageBitmap(new Blob([jpg as BlobPart], { type: "image/jpeg" })); bmp.close(); }
+        catch { throw new Error(tr ? "user:Gömülü önizleme açılamadı." : "user:The embedded preview could not be opened."); }
+        return { blob: new Blob([jpg as BlobPart], { type: "image/jpeg" }), filename: `${baseName(file!.name)}.jpg` };
+      }}
+    >
+      {() => (
+        <Warn>{tr
+            ? "Not: Bu araç RAW'ı yeniden işlemez; kameranın dosyaya gömdüğü JPG'yi çıkarır. Pozlama ve renk düzeltmesi için Lightroom gibi bir program gerekir."
+            : "Note: This tool does not develop the RAW; it extracts the JPG your camera embedded. For exposure and colour edits you need software like Lightroom."}</Warn>
+      )}
+    </PhotoToolShell>
+  );
+}
