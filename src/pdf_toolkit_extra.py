@@ -1642,6 +1642,40 @@ def pdf_to_images_zip(
     return zip_path
 
 
+def _gomulu_gorsel_baytlari(nesne) -> tuple[bytes, str]:
+    """Gömülü bir görselin baytlarını ve uzantısını döndürür.
+
+    Saydamlık maskesi (SMask) olan görseller (logo, şeffaf PNG) düz çıkarılınca
+    şeffaflığı kaybeder ve arkası siyah/renkli görünür. Bu durumda ana görsel ile
+    maske birleştirilip şeffaf bir PNG üretilir. Maskesi olmayanlar özgün biçimiyle
+    (JPEG/PNG…) hiç yeniden kodlanmadan çıkarılır.
+    """
+    from pikepdf import PdfImage
+
+    try:
+        maske = nesne.get("/SMask")
+    except Exception:
+        maske = None
+    if maske is not None:
+        try:
+            ana = PdfImage(nesne).as_pil_image()
+            alfa = PdfImage(maske).as_pil_image().convert("L")
+            if alfa.size != ana.size:
+                alfa = alfa.resize(ana.size)
+            if ana.mode not in ("RGB", "RGBA", "L", "LA"):
+                ana = ana.convert("RGB")
+            ana = ana.convert("RGBA")
+            ana.putalpha(alfa)
+            tampon = io.BytesIO()
+            ana.save(tampon, format="PNG")
+            return tampon.getvalue(), ".png"
+        except Exception:
+            pass  # maske çözülemezse düz çıkarmaya düş
+    tampon = io.BytesIO()
+    uzanti = PdfImage(nesne).extract_to(stream=tampon)
+    return tampon.getvalue(), uzanti
+
+
 def extract_images_zip(
     pdf_path: str,
     workdir: str,
@@ -1678,9 +1712,7 @@ def extract_images_zip(
                         continue
                     gorulen.add(kimlik)
                     try:
-                        buf = io.BytesIO()
-                        uzanti = PdfImage(nesne).extract_to(stream=buf)
-                        veri = buf.getvalue()
+                        veri, uzanti = _gomulu_gorsel_baytlari(nesne)
                     except Exception:
                         continue
                     if not veri:

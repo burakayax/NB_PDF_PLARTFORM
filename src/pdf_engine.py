@@ -2752,6 +2752,55 @@ def _excel_to_pdf_win32com(xlsx_path: str, pdf_path: str) -> None:
             pass
 
 
+def _unicode_pdf_fonts() -> Tuple[str, str]:
+    """reportlab için Türkçe harfleri (ş ğ İ ı ₺ …) çizebilen (normal, kalın) yazı tipi adları.
+
+    reportlab'in yerleşik Helvetica'sı Türkçe harfleri kutu (■) olarak çizer. Önce depoda
+    taşınan Liberation Sans, sonra sistem yazı tipleri aranır; hiçbiri yoksa Helvetica'ya düşülür.
+    """
+    try:
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.ttfonts import TTFont
+    except Exception:
+        return "Helvetica", "Helvetica-Bold"
+    if "NBUni" in pdfmetrics.getRegisteredFontNames():
+        return "NBUni", "NBUni-Bold"
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    windir = os.environ.get("WINDIR", r"C:\Windows")
+    pairs = [
+        (os.path.join(root, "web", "backend", "app", "assets", "editfonts", "LiberationSans-Regular.ttf"),
+         os.path.join(root, "web", "backend", "app", "assets", "editfonts", "LiberationSans-Bold.ttf")),
+        ("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
+        ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+        (os.path.join(windir, "Fonts", "arial.ttf"), os.path.join(windir, "Fonts", "arialbd.ttf")),
+    ]
+    for reg, bold in pairs:
+        if os.path.isfile(reg) and os.path.isfile(bold):
+            try:
+                pdfmetrics.registerFont(TTFont("NBUni", reg))
+                pdfmetrics.registerFont(TTFont("NBUni-Bold", bold))
+                return "NBUni", "NBUni-Bold"
+            except Exception:
+                continue
+    return "Helvetica", "Helvetica-Bold"
+
+
+def _excel_cell_text(c: Any) -> str:
+    """Hücre değerini okunur metne çevirir (tarih gg.aa.yyyy; tam sayı gibi float'ta '.0' yok)."""
+    import datetime as _dt
+
+    if c is None:
+        return ""
+    if isinstance(c, _dt.datetime):
+        return c.strftime("%d.%m.%Y") if (c.hour, c.minute, c.second) == (0, 0, 0) else c.strftime("%d.%m.%Y %H:%M")
+    if isinstance(c, _dt.date):
+        return c.strftime("%d.%m.%Y")
+    if isinstance(c, float) and c.is_integer():
+        return str(int(c))
+    return str(c)
+
+
 def _excel_to_pdf_reportlab(xlsx_path: str, pdf_path: str) -> None:
     try:
         from openpyxl import load_workbook
@@ -2767,7 +2816,7 @@ def _excel_to_pdf_reportlab(xlsx_path: str, pdf_path: str) -> None:
     rows: List[List[str]] = []
     max_cols = 0
     for row in ws.iter_rows(values_only=True):
-        cells = ["" if c is None else str(c) for c in row]
+        cells = [_excel_cell_text(c) for c in row]
         while cells and cells[-1] == "":
             cells.pop()
         if cells:
@@ -2815,12 +2864,14 @@ def _excel_to_pdf_reportlab(xlsx_path: str, pdf_path: str) -> None:
         bottomMargin=MARGIN,
     )
     t = Table(rows, colWidths=[col_w] * max_cols, repeatRows=1 if len(rows) > 1 else 0)
+    font_reg, font_bold = _unicode_pdf_fonts()
     t.setStyle(
         TableStyle(
             [
                 ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#3a86ff")),
                 ("TEXTCOLOR", (0, 0), (-1, 0), colors.whitesmoke),
-                ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                ("FONTNAME", (0, 0), (-1, -1), font_reg),
+                ("FONTNAME", (0, 0), (-1, 0), font_bold),
                 ("FONTSIZE", (0, 0), (-1, -1), 8),
                 ("GRID", (0, 0), (-1, -1), 0.25, colors.grey),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
