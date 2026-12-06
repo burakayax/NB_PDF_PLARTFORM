@@ -89,7 +89,7 @@ export function ApiKeysPanel({
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/30 to-blue-600/25 text-cyan-100 ring-1 ring-cyan-400/40"><Sparkles className="h-5 w-5" /></div>
             <div className="min-w-0">
               <p className="text-[14px] font-black text-white">{tr ? "API erişimi Pro planına özel" : "API access is a Pro feature"}</p>
-              <p className="mt-0.5 text-[12.5px] leading-snug text-nb-muted">{tr ? "Anahtar oluşturup /v1 uçlarını kendi yazılımınızdan çağırmak için Pro veya Business'a geçin." : "Upgrade to Pro or Business to create keys and call /v1 endpoints from your own software."}</p>
+              <p className="mt-0.5 text-[12.5px] leading-snug text-nb-muted">{tr ? "Anahtar oluşturup /v1 uçlarını kendi yazılımınızdan çağırmak için Pro veya İşletme paketine geçin." : "Upgrade to Pro or Business to create keys and call /v1 endpoints from your own software."}</p>
             </div>
           </div>
           {onUpgrade && (
@@ -102,7 +102,7 @@ export function ApiKeysPanel({
 
       {/* Oluştur — Pro değilse buton AKTİF kalır ve yükseltmeye yönlendirir. */}
       <div className="mb-5 flex flex-col gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder={tr ? "Anahtar adı (ör. Muhasebe entegrasyonu)" : "Key name (e.g. Accounting integration)"}
+        <input value={name} onChange={(e) => setName(e.target.value)} placeholder={tr ? "Anahtar adı (ör. Muhasebe)" : "Key name (e.g. Accounting)"}
           onKeyDown={(e) => { if (e.key === "Enter") void create(); }}
           disabled={!hasApiAccess}
           className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[14px] text-white outline-none placeholder:text-slate-400 disabled:opacity-60" />

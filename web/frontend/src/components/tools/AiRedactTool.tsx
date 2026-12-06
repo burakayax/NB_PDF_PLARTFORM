@@ -13,13 +13,17 @@ import {
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { extractPdfText } from "../../lib/pdfText";
-import { ocrPdfToText } from "../../lib/ocr";
+import { findScannedPages, inspectRedactExtras, redactLimitWarnings, scannedRejectMessage } from "../../lib/scannedPdf";
+import { fileSha256 } from "../../lib/fileSha256";
+import { TotalSizeWarning } from "../common/TotalSizeWarning";
 import { redactPdf, saveBlobToUser } from "../../api";
 import { aiDetectSensitive, fetchAiQuota, type AiError, type AiQuota } from "../../api/ai";
 import { ToolRating } from "../common/ToolRating";
 import { AiCreditBadge } from "./AiCreditBadge";
 import { TopUpModal } from "./TopUpModal";
 import { AiResultNotice } from "./AiResultNotice";
+import { AiScopeWarning } from "./AiScopeWarning";
+import { AI_MAX_DOC_CHARS, AI_UNIT_CHARS, docCreditUnits } from "../../lib/aiScope";
 import { detectSensitiveByRegex } from "../../lib/redactDetectors";
 
 type Item = { id: string; type: string; label: string; value: string; checked: boolean };
@@ -48,7 +52,7 @@ const AI_TYPE_LABEL: Record<string, { tr: string; en: string }> = {
 type Props = { language: Language; accessToken: string | null; onLogin: () => void; onUpgrade: () => void; comingSoon?: boolean; initialFile?: File | null };
 
 /** AI HASSAS VERİ GİZLEME — TC/IBAN/telefon/e-posta'yı cihazda regex ile, isim/adresi
- * yapay zekâ ile bul; onaylananları sunucuda GERÇEKTEN kaldır (PyMuPDF redaction). */
+ * yapay zekâ ile bul; onaylananları sunucuda GERÇEKTEN kaldır (gerçek silme). */
 export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, comingSoon, initialFile }: Props) {
   const tr = language === "tr";
   const [file, setFile] = useState<File | null>(null);
@@ -61,7 +65,11 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
   const [quota, setQuota] = useState<AiQuota | null>(null);
   const [topUpOpen, setTopUpOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** Dosya kabul edilmediyse nedeni (taranmış belge). */
+  const [rejected, setRejected] = useState<string | null>(null);
   const [gate, setGate] = useState<null | "login" | "upgrade">(null);
+  /** Bu belgede gizleyemediğimiz ya da çıktıda değişecek şeyler (resim, ek, form/not). */
+  const [limits, setLimits] = useState({ hasImages: false, hasAttachments: false, hasFormsOrNotes: false });
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => { if (!comingSoon) void fetchAiQuota(accessToken).then((q) => q && setQuota(q)); }, [accessToken, comingSoon]);
@@ -73,7 +81,8 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
   }
 
   function regexDetect(text: string): Item[] {
-    return detectSensitiveByRegex(text, tr).map((d) => ({ ...d, id: uid(), checked: true }));
+    // Hiçbir öğe baştan işaretli gelmez: neyin silineceğine kullanıcı karar verir.
+    return detectSensitiveByRegex(text, tr).map((d) => ({ ...d, id: uid(), checked: false }));
   }
 
   // Araçlar arası aktarım: dışarıdan (Taramalarım) gelen PDF'i bir kez yükle.
@@ -88,13 +97,22 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
 
   async function pickFile(f: File | undefined) {
     if (!f) return;
-    setError(null); setResult(null); setItems([]); setAiDone(false);
+    setError(null); setRejected(null); setResult(null); setItems([]); setDocText(""); setFile(null); setAiDone(false);
     if (f.type !== "application/pdf") { setError(tr ? "Lütfen PDF seçin." : "Please choose a PDF."); return; }
-    setFile(f);
     try {
       setBusy(true);
-      const r = await extractPdfText(f);
-      const text = r.likelyScanned ? await ocrPdfToText(f) : r.text;
+      // Taranmış belge KABUL EDİLMEZ (silinecek metin yok). Kontrol en başta: hiçbir hak düşmeden.
+      const scanned = await findScannedPages(f);
+      if (scanned.length) {
+        setRejected(scannedRejectMessage(scanned, tr ? "tr" : "en"));
+        return;
+      }
+      // Uyarılar dosya ekrana gelmeden hazır olmalı: kullanıcı hak harcamadan önce görsün.
+      const extras = await inspectRedactExtras(f);
+      setLimits(extras);
+      setFile(f);
+      const pageText = (await extractPdfText(f, { wholeDocument: true })).text;
+      const text = [pageText, extras.fieldText].filter((t) => t.trim()).join("\n");
       setDocText(text);
       setItems(regexDetect(text));
     } catch { setError(tr ? "PDF okunamadı." : "Could not read the PDF."); }
@@ -106,11 +124,11 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
     setError(null); setGate(null);
     try {
       setAiBusy(true);
-      const { items: found, quota: q } = await aiDetectSensitive(docText, tr ? "tr" : "en", accessToken);
+      const { items: found, quota: q } = await aiDetectSensitive(docText.slice(0, AI_MAX_DOC_CHARS), tr ? "tr" : "en", accessToken, file ? await fileSha256(file) : undefined);
       if (q) setQuota(q);
       const mapped: Item[] = found.map((i) => {
         const lbl = AI_TYPE_LABEL[i.type];
-        return { id: uid(), type: i.type, label: lbl ? (tr ? lbl.tr : lbl.en) : (tr ? "Diğer" : "Other"), value: i.value, checked: true };
+        return { id: uid(), type: i.type, label: lbl ? (tr ? lbl.tr : lbl.en) : (tr ? "Diğer" : "Other"), value: i.value, checked: false };
       });
       setItems((prev) => mergeItems(prev, mapped));
       setAiDone(true);
@@ -133,7 +151,12 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
       setBusy(true);
       const blob = await redactPdf(file, terms, accessToken);
       setResult(blob);
-    } catch (e) { setError(e instanceof Error ? e.message : tr ? "Gizlenemedi." : "Failed."); }
+    } catch (e) {
+      const status = (e as { status?: number }).status;
+      if (status === 401) setGate("login");
+      // 403 (hak yok) dahil: liste ve seçimler ekranda kalır; kredi alınınca yeniden denenebilir.
+      else setError(e instanceof Error ? e.message : tr ? "Gizlenemedi." : "Failed.");
+    }
     finally { setBusy(false); }
   }
 
@@ -145,6 +168,9 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
   }
 
   const selectedCount = items.filter((i) => i.checked).length;
+  const limitWarnings = redactLimitWarnings(limits, tr ? "tr" : "en");
+  /** Bu belgede isim/adres aramanın bedeli (uzun belge birden çok hak harcar). */
+  const searchUnits = docCreditUnits(docText.length);
   const allChecked = items.length > 0 && items.every((i) => i.checked);
   /** Etikete göre gruplanmış öğeler — kategori bazlı toplu seçim için. */
   const groupedItems = useMemo(() => {
@@ -162,10 +188,10 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
       <div className="mb-5 flex items-start gap-4">
         <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500/25 via-violet-500/20 to-indigo-600/20 text-fuchsia-200 ring-1 ring-fuchsia-400/30 shadow-[0_0_30px_-8px_rgba(232,121,249,0.6)]"><EyeOff className="h-7 w-7" /></div>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-black tracking-tight text-white">{tr ? "Hassas Veri Gizle" : "Redact Sensitive Data"}</h1>
             <span className="rounded-full border border-fuchsia-400/35 bg-fuchsia-500/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-fuchsia-300">Pro</span>
-            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} /> : null}
+            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} accessToken={accessToken} onUnlocked={setQuota} /> : null}
           </div>
           <p className="mt-1 text-sm text-slate-400">{tr ? "TC, IBAN, telefon ve e-postayı cihazda bulur; isim/adresi yapay zekâ ile tespit eder; onayladıklarınızı PDF'ten GERÇEKTEN kaldırır (örtme değil)." : "Finds ID, IBAN, phone and email on your device; detects names/addresses with AI; truly removes what you confirm (not just covers)."}</p>
         </div>
@@ -189,6 +215,9 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
           <p className="mt-4 text-xl font-bold text-white">{tr ? "Veriler gizlendi 🎉" : "Data redacted 🎉"}</p>
           <p className="mt-1 text-sm text-slate-400">{tr ? "Seçtiğiniz bilgiler PDF'ten kalıcı olarak kaldırıldı." : "The selected information was permanently removed from the PDF."}</p>
           <div className="mx-auto mt-4 max-w-xl text-left"><AiResultNotice language={language} variant="redact" /></div>
+          {limits.hasImages ? (
+            <p className="mx-auto mt-3 max-w-xl rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 text-left text-[13px] font-medium text-amber-200">{redactLimitWarnings({ ...limits, hasAttachments: false, hasFormsOrNotes: false }, tr ? "tr" : "en")[0]}</p>
+          ) : null}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button type="button" onClick={download} className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-indigo-600 px-6 py-3 text-sm font-bold text-white transition hover:brightness-110"><Download className="h-4 w-4" />{tr ? "İndir" : "Download"}</button>
             <button type="button" onClick={() => { setResult(null); setFile(null); setItems([]); setDocText(""); setAiDone(false); }} className="rounded-2xl border border-white/15 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/[0.06]">{tr ? "Yeni belge" : "New document"}</button>
@@ -202,6 +231,15 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
             <p>{tr ? "Gerçek gizleme için dosyanız güvenli sunucumuzda işlenir (metin tespiti cihazınızda yapılır), işlem biter bitmez silinir." : "For true redaction your file is processed on our secure server (detection runs on your device) and deleted right after."}</p>
           </div>
 
+          <TotalSizeWarning message={rejected} className="mb-3" />
+          {/* Dosya kabul edilmeden çıkan hata (okunamadı, PDF değil) burada görünür; aksi halde ekran sessiz kalır. */}
+          {!file && error ? <p role="alert" className="mb-3 rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300">{error}</p> : null}
+          {file && docText.length > AI_MAX_DOC_CHARS ? (
+            <AiScopeWarning language={language} kind="redactTooLong" />
+          ) : file && !result && docText.length > AI_UNIT_CHARS ? (
+            <AiScopeWarning language={language} kind="cost" units={docCreditUnits(docText.length)} />
+          ) : null}
+
           {!file ? (
             <div onDragOver={(e) => { e.preventDefault(); e.currentTarget.dataset.over = "true"; }} onDragLeave={(e) => { delete e.currentTarget.dataset.over; }}
               onDrop={(e) => { e.preventDefault(); delete e.currentTarget.dataset.over; void pickFile(e.dataTransfer.files[0]); }} onClick={() => inputRef.current?.click()}
@@ -209,7 +247,7 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
               <input ref={inputRef} type="file" accept="application/pdf" className="hidden" onChange={(e) => { void pickFile(e.target.files?.[0]); e.target.value = ""; }} />
               <div className="nb-dropzone__icon mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500/30 to-indigo-600/30 text-fuchsia-100">{busy ? <Loader2 className="h-7 w-7 animate-spin" /> : <UploadCloud className="h-8 w-8" strokeWidth={2.25} />}</div>
               <p className="nb-dropzone__title mt-4 text-lg">{busy ? (tr ? "Belge okunuyor…" : "Reading…") : touchifyDropText(tr ? "PDF'i buraya sürükle" : "Drag your PDF here")}</p>
-              <p className="nb-dropzone__hint mt-1 text-sm">{tr ? "TC, IBAN, telefon, e-posta otomatik bulunur" : "ID, IBAN, phone, email auto-detected"}</p>
+              <p className="nb-dropzone__hint mt-1 text-sm">{tr ? "TC, IBAN, telefon, e-posta otomatik bulunur · taranmış PDF kabul edilmez" : "ID, IBAN, phone, email auto-detected · scanned PDFs not accepted"}</p>
             </div>
           ) : (
             <>
@@ -222,8 +260,34 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
                 </button>
               </div>
 
+              {limitWarnings.map((w) => (
+                <p key={w} data-redact-limit className="mb-3 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 text-[13px] font-medium text-amber-200">{w}</p>
+              ))}
+
+              {quota && !quota.unlimited && quota.remaining === searchUnits && !aiDone ? (
+                <p className="mb-3 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 text-[13px] font-medium text-amber-200">
+                  {searchUnits === 1
+                    ? tr
+                      ? "Son yapay zekâ hakkınız. Bununla isim/adres aratırsanız bu belgeyi bir kez daha gizleyebilirsiniz; gizlemeden sayfadan çıkmayın."
+                      : "This is your last AI allowance. If you use it to find names or addresses, you can still redact this document once. Don't leave the page before you do."
+                    : tr
+                      ? `Bu belgede isim/adres aramak kalan ${searchUnits} hakkınızın tamamını kullanır. Sonrasında bu belgeyi bir kez daha gizleyebilirsiniz; gizlemeden sayfadan çıkmayın.`
+                      : `Searching this document for names or addresses uses all ${searchUnits} of your remaining credits. You can still redact it once afterwards. Don't leave the page before you do.`}
+                </p>
+              ) : null}
+              {aiDone && quota && !quota.unlimited && (quota.remaining ?? 0) <= 0 ? (
+                <p className="mb-3 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 text-[13px] font-medium text-amber-200">
+                  {tr
+                    ? "Hakkınız bitti ama bu aramaya bir gizleme dahil: bu belgeyi bir kez gizleyebilirsiniz. Gizlemeden sayfadan çıkmayın."
+                    : "Your allowance is used up, but this search includes one redaction: you can redact this document once. Don't leave the page before you do."}
+                </p>
+              ) : null}
+
               {items.length > 0 ? (
                 <>
+                  <p className="mb-2 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 text-[13px] font-medium text-amber-200">
+                    {tr ? "Hiçbir bilgi baştan işaretli gelmez. Yalnız gizlemek istediklerinizi işaretleyin." : "Nothing is pre-selected. Tick only what you want to hide."}
+                  </p>
                   <div className="mb-2 flex items-center justify-between px-1">
                     <span className="text-[12px] font-semibold text-slate-300">{items.length} {tr ? "hassas öğe bulundu" : "sensitive items"} · {selectedCount} {tr ? "seçili" : "selected"}</span>
                     <button type="button" onClick={() => setItems((p) => p.map((i) => ({ ...i, checked: !allChecked })))} className="text-[12px] font-semibold text-fuchsia-300 hover:text-fuchsia-200">{allChecked ? (tr ? "Hiçbirini seçme" : "Deselect all") : (tr ? "Tümünü seç" : "Select all")}</button>
@@ -275,7 +339,7 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
 
               <button type="button" onClick={() => void runRedact()} disabled={busy || selectedCount === 0}
                 className="mt-4 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-violet-600 to-indigo-600 px-6 py-4 text-[15px] font-bold text-white shadow-[0_12px_32px_-10px_rgba(168,85,247,0.7)] transition hover:brightness-110 disabled:opacity-40">
-                {busy ? <><Loader2 className="h-5 w-5 animate-spin" />{tr ? "Gizleniyor…" : "Redacting…"}</> : <><EyeOff className="h-5 w-5" />{tr ? `${selectedCount} öğeyi gizle` : `Redact ${selectedCount} items`}</>}
+                {busy ? <><Loader2 className="h-5 w-5 animate-spin" />{tr ? "Gizleniyor…" : "Redacting…"}</> : <><EyeOff className="h-5 w-5" />{selectedCount === 0 ? (tr ? "Gizlenecekleri işaretleyin" : "Tick what to hide") : tr ? `${selectedCount} öğeyi gizle` : `Redact ${selectedCount} items`}</>}
               </button>
             </>
           )}

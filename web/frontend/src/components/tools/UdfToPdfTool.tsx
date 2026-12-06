@@ -10,6 +10,8 @@ import { canBatchProcess, useCurrentPlan } from "../../lib/currentPlan";
 import { zipStore } from "../../lib/zipStore";
 import { parseUdf, udfPlainText, UdfParseError, type UdfDocument } from "../../lib/udf";
 import { udfToPdf } from "../../lib/udfPdf";
+import { totalSizeLimitMessage } from "../../lib/uploadLimits";
+import { TotalSizeWarning } from "../common/TotalSizeWarning";
 
 /**
  * UDF'den PDF'e — UYAP Doküman Formatı'ndaki belgeyi PDF'e çevirir.
@@ -34,7 +36,8 @@ type Result = {
 };
 
 const MAX_FILES = 20;
-const MAX_BYTES = 40 * 1024 * 1024;
+/** Aracın kendi sınırı (tüm dosyaların toplamı); en küçük plan sınırından da düşüktür. */
+const MAX_TOTAL_MB = 40;
 const PREVIEW_CHARS = 1200;
 
 const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
@@ -140,6 +143,7 @@ export function UdfToPdfTool({ language }: { language: Language }) {
   };
 
   const totalIn = files.reduce((s, f) => s + f.file.size, 0);
+  const totalSizeError = totalSizeLimitMessage(files.map((f) => f.file), MAX_TOTAL_MB, language, { toolCap: true });
 
   const run = async () => {
     setError(null);
@@ -147,10 +151,7 @@ export function UdfToPdfTool({ language }: { language: Language }) {
       setError(tr ? "En az 1 UDF dosyası ekleyin." : "Add at least one UDF file.");
       return;
     }
-    if (totalIn > MAX_BYTES) {
-      setError(tr ? "Toplam boyut 40 MB'ı aşıyor." : "Total size exceeds 40 MB.");
-      return;
-    }
+    if (totalSizeError) return;
 
     setBusy(true);
     try {
@@ -285,6 +286,7 @@ export function UdfToPdfTool({ language }: { language: Language }) {
       <div className="tool-form">
         <WorkspaceUploadField
             toolId="udf-to-pdf"
+          limitMB={MAX_TOTAL_MB}
           language={language}
           accept=".udf"
           multiple
@@ -294,11 +296,11 @@ export function UdfToPdfTool({ language }: { language: Language }) {
           note={
             tr
               ? paid
-                ? "UYAP'tan indirdiğiniz .udf dosyası · tek seferde 20 dosyaya kadar · 40 MB"
-                : "UYAP'tan indirdiğiniz .udf dosyası · tek dosya ücretsiz · toplu çevirme Pro'da"
+                ? "UYAP'tan indirdiğiniz .udf dosyası · tek seferde 20 dosyaya kadar"
+                : "UYAP'tan indirdiğiniz .udf dosyası · toplu çevirme Pro'da"
               : paid
-                ? ".udf files from UYAP · up to 20 files at once · 40 MB"
-                : ".udf files from UYAP · one file free · batch conversion is Pro"
+                ? ".udf files from UYAP · up to 20 files at once"
+                : ".udf files from UYAP · batch conversion is Pro"
           }
           hideHeader={describesTool}
           onFiles={(fl) => addFiles(fl)}
@@ -354,11 +356,13 @@ export function UdfToPdfTool({ language }: { language: Language }) {
           </p>
         )}
 
+        <TotalSizeWarning message={totalSizeError} className="field--full" />
+
         <button
           type="button"
           className="primary-action"
           onClick={() => void run()}
-          disabled={busy || files.length === 0}
+          disabled={busy || files.length === 0 || totalSizeError !== null}
         >
           {busy ? (
             <span className="inline-flex items-center gap-2">

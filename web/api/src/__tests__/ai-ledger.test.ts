@@ -14,9 +14,13 @@ const m = vi.hoisted(() => ({
   reserve: vi.fn(),
   refund: vi.fn(),
   summarize: vi.fn(),
+  chat: vi.fn(),
+  units: vi.fn(() => 1),
 }));
 
-vi.mock("../lib/prisma.js", () => ({ prisma: { aiRequestLog: { create: m.logCreate, update: m.logUpdate } } }));
+vi.mock("../lib/prisma.js", () => ({
+  prisma: { aiRequestLog: { create: m.logCreate, update: m.logUpdate }, demoAccount: { findUnique: async () => null } },
+}));
 vi.mock("../modules/ai/ai.quota.js", () => ({
   getAiQuota: vi.fn(async () => ({ used: 1 })),
   reserveAiQuota: m.reserve,
@@ -27,7 +31,7 @@ vi.mock("../modules/ai/ai.quota.js", () => ({
 }));
 vi.mock("../modules/ai/ai.service.js", () => ({
   summarizeDocument: m.summarize,
-  chatWithDocument: vi.fn(),
+  chatWithDocument: m.chat,
   extractData: vi.fn(),
   translateDocument: vi.fn(),
   translateSegments: vi.fn(),
@@ -35,12 +39,21 @@ vi.mock("../modules/ai/ai.service.js", () => ({
   detectSensitive: vi.fn(),
   translationCreditCost: vi.fn(() => 1),
   totalSegmentChars: vi.fn(() => 0),
+  translationTextCreditCost: vi.fn(() => 1),
   MAX_TRANSLATE_CHARS: 1,
+  AI_MAX_DOC_CHARS: 360_000,
+  AI_MAX_COMPARE_CHARS: 180_000,
+  docCreditUnits: m.units,
 }));
 vi.mock("../modules/ai/contract-review.controller.js", () => ({ isContractReviewOpen: vi.fn() }));
-vi.mock("../modules/ai/ai-tool-switch.js", () => ({ closedAiTools: vi.fn(), closedAiToolNotes: vi.fn() }));
+vi.mock("../modules/ai/ai-tool-switch.js", async (original) => ({
+  ...(await original<typeof import("../modules/ai/ai-tool-switch.js")>()),
+  closedAiTools: vi.fn(),
+  closedAiToolNotes: vi.fn(),
+}));
 
-import { summarizeController } from "../modules/ai/ai.controller.js";
+import { chatController, summarizeController } from "../modules/ai/ai.controller.js";
+import { recordClaudeUsage } from "../modules/ai/ai-usage.js";
 
 const DOC = "Çok gizli sözleşme metni";
 function mk() {
@@ -93,5 +106,39 @@ describe("AI istek defteri", () => {
     const { req, res } = mk();
     await summarizeController(req, res);
     expect(m.logCreate).not.toHaveBeenCalled();
+  });
+});
+
+describe("uzun belgede hak", () => {
+  const answer = (usage: Record<string, number>) => async () => {
+    recordClaudeUsage({ model: "m", usage });
+    return "yanıt";
+  };
+  const ask = async () => {
+    const { req, res } = mk();
+    (req as unknown as { body: Record<string, unknown> }).body = { text: DOC, question: "teminat oranı?", lang: "tr" };
+    await chatController(req, res);
+  };
+
+  it("ilk soru uzunluk kadar hak harcar", async () => {
+    m.units.mockReturnValue(4);
+    m.chat.mockImplementation(answer({ input_tokens: 100, cache_creation_input_tokens: 90_000, output_tokens: 200 }));
+    await ask();
+    expect(m.reserve.mock.calls[0]?.[4]).toBe(4);
+    expect(m.refund).not.toHaveBeenCalled();
+  });
+
+  it("önbellekten yanıtlanan soru 1 hakka iner", async () => {
+    m.units.mockReturnValue(4);
+    m.chat.mockImplementation(answer({ input_tokens: 100, cache_read_input_tokens: 90_000, output_tokens: 200 }));
+    await ask();
+    expect(m.refund.mock.calls[0]?.[3]).toBe(3);
+  });
+
+  it("sınırı aşan belge hak düşülmeden reddedilir", async () => {
+    const { req, res } = mk();
+    (req as unknown as { body: Record<string, unknown> }).body = { text: "a".repeat(360_001), lang: "tr" };
+    await expect(summarizeController(req, res)).rejects.toMatchObject({ statusCode: 413 });
+    expect(m.reserve).not.toHaveBeenCalled();
   });
 });

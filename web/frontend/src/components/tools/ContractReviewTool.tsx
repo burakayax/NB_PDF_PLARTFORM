@@ -17,7 +17,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
-import { ocrPdfToText } from "../../lib/ocr";
+import { ocrPdfToText, MAX_TEXT_OCR_PAGES } from "../../lib/ocr";
 import { fetchAiQuota, fetchAiToolNotes, type AiError, type AiQuota } from "../../api/ai";
 import {
   deleteContractReview,
@@ -39,6 +39,7 @@ import {
 import {
   annotateContractPdf,
   CONTRACT_MAX_CHARS,
+  CONTRACT_MAX_PAGES,
   contractReportToMarkdown,
   embedProofInPdf,
   extractPdfTextPaged,
@@ -51,6 +52,9 @@ import { ToolRating } from "../common/ToolRating";
 import { CONTRACT_CONSENT_VERSION } from "../../lib/aiCredits";
 import { AiCreditBadge, creditBalance, monthlyLeft } from "./AiCreditBadge";
 import { TopUpModal } from "./TopUpModal";
+
+/** Detaylı denetimde kullanılabilen kredi: satın alınan kredi ya da (demo hesabında) demo için ayrılan hak. */
+const deepBalance = (q: AiQuota): number => Math.max(creditBalance(q), q.demo?.deepRemaining ?? 0);
 
 type Props = {
   language: Language;
@@ -170,7 +174,7 @@ const credits = useMemo(() => (scan?.units ?? (text ? estimateContractCredits(te
   const quickCredits = useMemo(() => (scan?.quickUnits ?? (text ? estimateQuickScanCredits(text.length) : 0)), [scan, text]);
   const running = job?.status === "running";
   /** Detaylı denetim (ağır araç) yalnız satın alınan krediyle çalışır (yönetici muaf). */
-  const insufficientCredits = !!quota && !quota.unlimited && creditBalance(quota) < credits;
+  const insufficientCredits = !!quota && !quota.unlimited && deepBalance(quota) < credits;
   /** Hızlı tarama basit araçlar gibi önce aylık haktan, bitince krediden düşer (yönetici muaf). */
   const insufficientQuick = !!quota && !quota.unlimited && monthlyLeft(quota) + creditBalance(quota) < quickCredits;
   const activeMode: ContractMode = job?.mode ?? report?.meta.mode ?? "full";
@@ -224,13 +228,18 @@ const credits = useMemo(() => (scan?.units ?? (text ? estimateContractCredits(te
     setReading("Belge okunuyor…");
     try {
       const r = await extractPdfTextPaged(f);
+      if (r.pageCount > CONTRACT_MAX_PAGES) {
+        setFile(null);
+        setError(`Belge tek seferde analiz edilemeyecek kadar uzun (${r.pageCount} sayfa). Bölümlere ayırıp deneyin.`);
+        return;
+      }
       let t = r.text;
       let pages = r.pageCount;
       if (r.likelyScanned) {
         setReading("Taranmış belge: cihazınızda metne çevriliyor (birkaç dakika sürebilir)…");
         t = await ocrPdfToText(f, (p) => setReading(`Metne çevriliyor: sayfa ${p.page}/${p.totalPages}`), true);
-        if (pages > 30) setError(`Taranmış belgelerde ilk 30 sayfa okunabilir (belgenizde ${pages} sayfa var). Kalan sayfalar analize girmez.`);
-        pages = Math.min(pages, 30);
+        if (pages > MAX_TEXT_OCR_PAGES) setError(`Taranmış belgelerde ilk ${MAX_TEXT_OCR_PAGES} sayfa okunabilir (belgenizde ${pages} sayfa var). Kalan sayfalar analize girmez.`);
+        pages = Math.min(pages, MAX_TEXT_OCR_PAGES);
       }
       if (t.replace(/<<<SAYFA \d+>>>/g, "").trim().length < 400) {
         setFile(null);
@@ -381,7 +390,7 @@ const credits = useMemo(() => (scan?.units ?? (text ? estimateContractCredits(te
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-black tracking-tight text-white">{tr ? "Sözleşme Denetçisi" : "Contract Auditor"}</h1>
             <span title={tr ? "Hızlı tarama aylık hakkınızdan (bitince krediden), detaylı denetim yalnızca satın alınan krediden düşer" : "Quick scan uses your monthly allowance (then credits); the detailed audit uses purchased credits only"} className="rounded-full border border-fuchsia-400/35 bg-fuchsia-500/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-fuchsia-300">{tr ? "Hak · Kredi" : "Allowance · Credits"}</span>
-            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} /> : null}
+            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} accessToken={accessToken} onUnlocked={setQuota} /> : null}
           </div>
           <p className="mt-1 text-sm text-slate-400">
             {tr
@@ -549,7 +558,7 @@ const credits = useMemo(() => (scan?.units ?? (text ? estimateContractCredits(te
                           <li className="flex gap-1.5"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />Her bulgu için önerilen yeni madde metni</li>
                           <li className="flex gap-1.5"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />Notlarınıza tek tek yanıt ve müzakere öncelikleri</li>
                         </ul>
-                        <p className="mt-2 text-[12px] leading-relaxed text-slate-300">En güçlü yapay zekâ modeli belgeyi birkaç kez okur, rakamları hesaplar, hukuki noktaları resmî kaynaklarda arar; bu yüzden daha pahalıdır. <b className="text-white">Yalnızca satın alınan krediden düşer</b> (aylık hak geçmez).{quota && !quota.unlimited ? <> Krediniz: <b className={insufficientCredits ? "text-red-300" : "text-emerald-300"}>{creditBalance(quota)}</b>.</> : null}</p>
+                        <p className="mt-2 text-[12px] leading-relaxed text-slate-300">En güçlü yapay zekâ modeli belgeyi birkaç kez okur, rakamları hesaplar, hukuki noktaları resmî kaynaklarda arar; bu yüzden daha pahalıdır. <b className="text-white">Yalnızca satın alınan krediden düşer</b> (aylık hak geçmez).{quota && !quota.unlimited ? <> Krediniz: <b className={insufficientCredits ? "text-red-300" : "text-emerald-300"}>{deepBalance(quota)}</b>.</> : null}</p>
                         {insufficientCredits ? (
                           <button type="button" onClick={() => setTopUpOpen(true)} className="mt-3 w-full rounded-xl bg-gradient-to-r from-amber-500 to-fuchsia-600 px-4 py-2.5 text-[13.5px] font-bold text-white transition hover:brightness-110">Krediniz yetmiyor — kredi paketlerini gör</button>
                         ) : (
@@ -896,7 +905,7 @@ function ConsentDialog({
   const quick = mode === "quick";
   const admin = !!quota?.unlimited;
   const monthly = quota ? monthlyLeft(quota) : 0;
-  const credits = quota ? creditBalance(quota) : 0;
+  const credits = quota ? (mode === "quick" ? creditBalance(quota) : deepBalance(quota)) : 0;
   // İşlemden sonra tahmini kalan
   const afterMonthly = quick ? Math.max(0, monthly - units) : monthly;
   const afterCredits = quick ? credits - Math.max(0, units - monthly) : credits - units;

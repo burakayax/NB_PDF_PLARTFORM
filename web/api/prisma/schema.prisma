@@ -260,6 +260,7 @@ model User {
   paymentCheckouts PaymentCheckout[]
   adminAuditLogs   AdminAuditLog[] @relation("AdminAuditActor")
   invoices         Invoice[]
+  demoAccount  DemoAccount?
   ownedTeam    Team?         @relation("TeamOwner")
   teamMembership TeamMember? @relation("TeamMemberUser")
 
@@ -332,6 +333,17 @@ model PaymentCheckout {
   originalNetAmount           String?   @map("original_net_amount")
   extraSeats                  Int       @default(0)     @map("extra_seats")
   seatsOnly                   Boolean   @default(false) @map("seats_only")
+  /// Yalnız koltuk alımında süre: "MONTH" (30 gün) ya da "PERIOD" (paket bitimine kadar).
+  seatTerm                    String?   @map("seat_term")
+  /// Yönetici paket sahibi adına aldıysa yöneticinin kimliği (kanıt kaydı).
+  purchasedByUserId String? @map("purchased_by_user_id")
+  /// İlk 7 gün yapay zekâ sınırı: paket ödemesi tamamlandığı andaki aylık sayaç ve ayı.
+  /// Boşsa (kuraldan önceki ödeme) sınır uygulanmaz.
+  aiUsedBefore        Int?      @map("ai_used_before")
+  aiUsedBeforeMonth   String?   @map("ai_used_before_month")
+  /// "Tamamını şimdi aç": 7 günlük iade garantisinden vazgeçme anı ve onaylayan (kanıt kaydı).
+  aiFullAccessAt      DateTime? @map("ai_full_access_at")
+  aiFullAccessByUserId String?  @map("ai_full_access_by_user_id")
   // Top-up (ek AI kredisi) satın alması → bu değer doluysa plan aktive edilmez, kredi eklenir.
   bonusAiCredits              Int?      @map("bonus_ai_credits")
   // CV Geçişi satın alması (saat). Doluysa plan aktive edilmez, User.cvPassUntil uzatılır.
@@ -595,6 +607,7 @@ model DownloadLog {
   isArchived Boolean           @default(false) @map("is_archived")
   archivedAt DateTime?         @map("archived_at")
   createdAt  DateTime          @default(now()) @map("created_at")
+  isDemo Boolean @default(false) @map("is_demo")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -775,9 +788,25 @@ model Team {
   owner    User          @relation("TeamOwner", fields: [ownerId], references: [id], onDelete: Cascade)
   members  TeamMember[]
   invoices TeamInvoice[]
+  seatGrants TeamSeatGrant[]
 
   @@index([ownerId])
   @@map("teams")
+}
+
+/// Süreli ek koltuk (ör. 1 aylık). Paket dönemiyle biten koltuklar Team.extraSeats'tedir.
+model TeamSeatGrant {
+  id                     String   @id @default(cuid())
+  teamId                 String   @map("team_id")
+  seats                  Int
+  endsAt                 DateTime @map("ends_at")
+  checkoutConversationId String?  @unique @map("checkout_conversation_id")
+  createdAt              DateTime @default(now()) @map("created_at")
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@index([teamId, endsAt])
+  @@map("team_seat_grants")
 }
 
 model TeamMember {
@@ -996,6 +1025,19 @@ model SocialToolVideo {
   @@map("social_tool_videos")
 }
 
+/// "Bir daha önerme" listesi: panelde kalıcı olarak dışlanan yazı / araç videosu.
+/// NEDEN: Bekleyen gönderi silinince kayıt tamamen düşer; paylaşım sırası o içeriği "hiç paylaşılmamış"
+/// sanıp aynısını yeniden seçerdi. guid blog yazısı için adres, araç videosu için "tool-reel:<araç>".
+model SocialExclusion {
+  guid      String   @id
+  kind      String
+  title     String
+  linkUrl   String   @default("") @map("link_url")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("social_exclusions")
+}
+
 /// Bir yazı için bulunmuş anahtar kelimeler — yazı başına BİR kez araştırılır.
 /// NEDEN ÖNBELLEK: Eski yazılar tekrar gündeme geldiğinde aynı araştırmayı
 /// yeniden yapmak hem para hem de gereksiz gecikme demek. Terimler `ttlDays`
@@ -1043,6 +1085,8 @@ model SignatureRequest {
   owner        User     @relation("SignatureRequestOwner", fields: [ownerId], references: [id], onDelete: Cascade)
   title        String
   filename     String
+  /// İsteğin düştüğü ekip havuzu (ekip sahibinin kimliği). Üye ekipten çıksa da hak havuzda sayılmaya devam eder.
+  poolOwnerId  String?  @map("pool_owner_id")
   /// İmzalanacak özgün belge.
   originalData Bytes    @map("original_data")
   /// Özgün belgenin parmak izi (SHA-256) — sonradan değişmediğini kanıtlar.
@@ -1072,6 +1116,7 @@ model SignatureRequest {
   events       SignatureEvent[]
 
   @@index([ownerId, createdAt])
+  @@index([poolOwnerId, createdAt])
   @@index([signerEmail])
   @@map("signature_requests")
 }
@@ -1115,6 +1160,13 @@ model ToolRating {
   /// IP + tarayıcı imzasının karması. Ham IP SAKLANMAZ.
   voterHash String   @map("voter_hash")
   createdAt DateTime @default(now()) @map("created_at")
+  /// Geri dönüş için: yorumu bırakan GİRİŞLİ üyenin kimliği (yalnız "haber verin" dediyse).
+  userId       String?   @map("user_id")
+  /// Geri dönüş için: kişinin kendi yazdığı e-posta (isteğe bağlı; yalnız bu geri bildirime yanıt için kullanılır).
+  contactEmail String?   @map("contact_email")
+  /// Yöneticinin yanıtı gönderildiği an ve metni (denetim için).
+  repliedAt    DateTime? @map("replied_at")
+  replyText    String?   @map("reply_text")
 
   @@unique([toolSlug, voterHash])
   @@index([toolSlug])
@@ -1165,6 +1217,8 @@ model ContractReviewLog {
   mode            String    @map("mode")
   units           Int       @map("units")
   chargeSource    String    @map("charge_source")
+  /// Düşülen hakkın kaynağı (iade aynı yere döner).
+  chargeDetail    String?   @map("charge_detail")
   chars           Int       @map("chars")
   docSha256       String    @map("doc_sha256")
   consentVersion  String    @map("consent_version")
@@ -1178,6 +1232,7 @@ model ContractReviewLog {
   reportSignature String?   @map("report_signature")
   finishedAt      DateTime? @map("finished_at")
   createdAt       DateTime  @default(now()) @map("created_at")
+  isDemo Boolean @default(false) @map("is_demo")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -1199,6 +1254,7 @@ model OutputRecord {
   planAtTime   String?  @map("plan_at_time")
   producedAt   DateTime? @map("produced_at")
   createdAt    DateTime @default(now()) @map("created_at")
+  isDemo Boolean @default(false) @map("is_demo")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -1226,6 +1282,7 @@ model AiRequestLog {
   outputTokens Int?      @map("output_tokens")
   createdAt    DateTime  @default(now()) @map("created_at")
   finishedAt   DateTime? @map("finished_at")
+  isDemo Boolean @default(false) @map("is_demo")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -1245,6 +1302,7 @@ model FinancialRecordArchive {
   payload        Json     @map("payload")
   retainUntil    DateTime @map("retain_until")
   createdAt      DateTime @default(now()) @map("created_at")
+  isDemo Boolean @default(false) @map("is_demo")
 
   @@index([emailSnapshot])
   @@index([retainUntil])
@@ -1262,6 +1320,7 @@ model LegalAcceptanceLog {
   ip        String?  @map("ip")
   userAgent String?  @map("user_agent")
   createdAt DateTime @default(now()) @map("created_at")
+  isDemo Boolean @default(false) @map("is_demo")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -1286,6 +1345,27 @@ model ServiceHealthEvent {
   @@map("service_health_events")
 }
 
+/// SUNUCU ARAÇ ÇAĞRISI KAYDI — PDF API'ye gelen her araç isteği: hangi araç, kim (üye kimliği ya da misafir), sonuç ve
+/// durum kodu, süre, dosya boyutu. Dosya içeriği/adı, IP ve e-posta YAZILMAZ. 30 gün saklanır (dataRetentionJobs).
+/// Kullanıcı silinse de kayıt kalır (kimlik artık eşleşmez, "silinmiş üye" görünür); bu yüzden ilişki tanımlı değil.
+model ToolCallLog {
+  id         String   @id @default(cuid())
+  at         DateTime @default(now())
+  tool       String   @map("tool")
+  userId     String?  @map("user_id")
+  guest      Boolean  @default(false) @map("guest")
+  status     Int      @map("status")
+  ok         Boolean  @map("ok")
+  reason     String?  @map("reason")
+  durationMs Int?     @map("duration_ms")
+  sizeKb     Int?     @map("size_kb")
+
+  @@index([at])
+  @@index([tool, at])
+  @@index([userId, at])
+  @@map("tool_call_logs")
+}
+
 /// ABONELİK İPTAL NEDENİ — kullanıcı iptal ederken seçtiği (isteğe bağlı) neden. Ürün kararları için
 /// ("neden gidiyorlar?"); kişisel veri içermez, serbest not kısa tutulur. Kullanıcı silinse de kayıt kalır.
 model CancellationFeedback {
@@ -1305,15 +1385,78 @@ model CancellationFeedback {
   @@map("cancellation_feedback")
 }
 
-/// "Bir daha önerme" listesi: panelde kalıcı olarak dışlanan yazı / araç videosu.
-/// NEDEN: Bekleyen gönderi silinince kayıt tamamen düşer; paylaşım sırası o içeriği "hiç paylaşılmamış"
-/// sanıp aynısını yeniden seçerdi. guid blog yazısı için adres, araç videosu için "tool-reel:<araç>".
-model SocialExclusion {
-  guid      String   @id
-  kind      String
-  title     String
-  linkUrl   String   @default("") @map("link_url")
-  createdAt DateTime @default(now()) @map("created_at")
+// ─── Demo Hesapları ──────────────────────────────────────────────────────────
+// Demo, normal bir hesabın üstüne eklenen KURAL KATMANIDIR. Satır, hesap silinse de durur
+// (userId boşalır): "bu e-posta demo kullandı" bilgisinin kaydıdır.
+model DemoAccount {
+  id                 String    @id @default(cuid())
+  userId             String?   @unique @map("user_id")
+  emailSnapshot      String    @map("email_snapshot")
+  nameSnapshot       String?   @map("name_snapshot")
+  company            String?   @map("company")
+  note               String?   @map("note")
+  plan               Plan      @map("plan")
+  config             Json      @map("config")
+  startMode          String    @map("start_mode") // NOW | FIRST_LOGIN | SCHEDULED
+  durationHours      Int?      @map("duration_hours")
+  startsAt           DateTime? @map("starts_at")
+  endsAt             DateTime? @map("ends_at")
+  firstLoginDeadline DateTime? @map("first_login_deadline")
+  firstLoginAt       DateTime? @map("first_login_at")
+  lastLoginAt        DateTime? @map("last_login_at")
+  suspendedAt        DateTime? @map("suspended_at")
+  endedAt            DateTime? @map("ended_at")
+  convertedAt        DateTime? @map("converted_at")
+  convertedPlan      Plan?     @map("converted_plan")
+  purgedAt           DateTime? @map("purged_at")
+  releasedAt         DateTime? @map("released_at") // süre bitti → hesap ücretsiz hesaba döndü
+  noticeSeenAt       DateTime? @map("notice_seen_at") // "demo bitti" bilgisi okundu
+  consentAcceptedAt  DateTime? @map("consent_accepted_at") // ilk giriş onay ekranı
+  cookieChoice       String?   @map("cookie_choice")
+  reminderSentFor    DateTime? @map("reminder_sent_for") // hatırlatmanın gönderildiği bitiş anı
+  reminderSentAt     DateTime? @map("reminder_sent_at")
+  trialGrantedAt     DateTime? @map("trial_granted_at") // ücretsize dönüşte hediye yapay zekâ hakkı (bir kez)
+  listHiddenAt       DateTime? @map("list_hidden_at") // yönetici listesinden kaldırıldı (kayıt ve demo geçmişi silinmez)
+  mustChangePassword Boolean   @default(false) @map("must_change_password")
+  emailStatus        String    @default("NOT_SENT") @map("email_status") // NOT_SENT | SENT | FAILED
+  emailSentAt        DateTime? @map("email_sent_at")
+  emailError         String?   @map("email_error")
+  createdByEmail     String    @map("created_by_email")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
 
-  @@map("social_exclusions")
+  user     User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  counters DemoCounter[]
+
+  @@index([createdAt])
+  @@index([endsAt])
+  @@map("demo_accounts")
+}
+
+// Demo kullanım sayaçları. key: ops | ai | deep | tool:<id> | ai:<id> | blocked:<id>
+model DemoCounter {
+  demoAccountId String @map("demo_account_id")
+  key           String @map("key")
+  count         Int    @default(0) @map("count")
+
+  demoAccount DemoAccount @relation(fields: [demoAccountId], references: [id], onDelete: Cascade)
+
+  @@id([demoAccountId, key])
+  @@map("demo_counters")
+}
+
+// Demo hesabı silinirken yasal saklama kayıtlarının AYRI kopyası. Hepsi "demoda kullanıldı" işaretlidir.
+model DemoRecordArchive {
+  id             String   @id @default(cuid())
+  demoAccountId  String   @map("demo_account_id")
+  originalUserId String   @map("original_user_id")
+  emailSnapshot  String   @map("email_snapshot")
+  isDemo         Boolean  @default(true) @map("is_demo")
+  payload        Json     @map("payload")
+  retainUntil    DateTime @map("retain_until")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@index([emailSnapshot])
+  @@index([retainUntil])
+  @@map("demo_record_archives")
 }

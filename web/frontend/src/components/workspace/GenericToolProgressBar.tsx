@@ -23,6 +23,8 @@ export type GenericToolProgressBarProps = {
   indeterminate: boolean;
   elapsedSec: number;
   remainingSec: number;
+  /** Dosya sunucuya yükleniyor (bu sırada ilerleme yükleme yüzdesidir). */
+  uploading?: boolean;
   fileMb: number;
   premiumLane: boolean;
   showCancel: boolean;
@@ -38,6 +40,7 @@ export function GenericToolProgressBar({
   indeterminate,
   elapsedSec,
   remainingSec,
+  uploading = false,
   fileMb,
   premiumLane,
   showCancel,
@@ -59,7 +62,9 @@ export function GenericToolProgressBar({
               {/* Arka plan işinde sunucunun bildirdiği GERÇEK konum
                   gösterilir (ör. "Sayfa 23/45"); kullanıcı işlemin
                   gerçekten ilerlediğini görür. */}
-              {toolJobProgress?.where
+              {uploading
+                ? W.toolProgressPhaseUploading
+                : toolJobProgress?.where
                 ? toolJobProgress.where
                 : genericToolPhaseLabel(
                     selectedFeatureId,

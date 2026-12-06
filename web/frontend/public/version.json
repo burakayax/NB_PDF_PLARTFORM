@@ -3,13 +3,13 @@
   "date": "2026-07-24",
   "notes": {
     "tr": [
-      "Yeni Görsel Sıkıştır aracı: JPG/PNG/WebP görselleri cihazında sıkıştır — üyeliksiz, dosya yüklenmez",
+      "Yeni Fotoğraf Sıkıştır aracı: JPG/PNG/WebP görselleri cihazında sıkıştır — üyeliksiz, dosya yüklenmez",
       "Yeni PDF'ten Görsel Çıkar aracı: gömülü fotoğraf ve logoları özgün kalitede çıkar",
       "PDF Merkezi artık sayfaya sığdırma ve yakınlaştırma (Ctrl + tekerlek) destekliyor",
       "Çeşitli iyileştirmeler ve hata düzeltmeleri"
     ],
     "en": [
-      "New Compress Image tool: shrink JPG/PNG/WebP on your device — no sign-up, nothing uploaded",
+      "New Compress Photo tool: shrink JPG/PNG/WebP on your device — no sign-up, nothing uploaded",
       "New Extract Images from PDF: pull embedded photos and logos out at original quality",
       "PDF Hub now supports fit-to-page and zoom (Ctrl + wheel)",
       "Various improvements and bug fixes"

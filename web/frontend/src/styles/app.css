@@ -1113,7 +1113,7 @@ textarea {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 28%),
-    rgba(15, 23, 42, 0.82);
+    rgb(15, 23, 42);
   backdrop-filter: blur(20px) saturate(1.15);
   -webkit-backdrop-filter: blur(20px) saturate(1.15);
   box-shadow:
@@ -2427,7 +2427,8 @@ textarea {
   gap: 12px;
   max-height: 420px;
   overflow-y: auto;
-  padding-right: 4px;
+  /* Üzerine gelince büyüyen kartın (scale 1.01, 2px yukarı) çerçevesi kaydırma kutusunda kesilmesin. */
+  padding: 5px 10px;
 }
 
 @keyframes merge-card-snap {

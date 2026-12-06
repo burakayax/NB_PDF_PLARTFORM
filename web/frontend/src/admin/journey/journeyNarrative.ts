@@ -47,7 +47,7 @@ const PLAN_NAMES: Record<string, string> = {
   STARTER: "Starter",
   PLUS: "Plus",
   PRO: "Pro",
-  BUSINESS: "Business",
+  BUSINESS: "İşletme",
 };
 
 function planLabel(v: unknown): string {

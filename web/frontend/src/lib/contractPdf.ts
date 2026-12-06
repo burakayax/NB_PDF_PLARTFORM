@@ -14,6 +14,8 @@ import type { ContractProof, ContractReport, Finding, Severity } from "../api/co
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
 const MAX_PAGES = 200;
+/** Metin okumada sayfa sınırı; aşılırsa belge yarım analiz edilmez, reddedilir. */
+export const CONTRACT_MAX_PAGES = 600;
 /** Sunucu sözleşme metni üst sınırı (karakter) — backend ile aynı. */
 export const CONTRACT_MAX_CHARS = 240_000;
 
@@ -27,7 +29,7 @@ export async function extractPdfTextPaged(file: File): Promise<PagedText> {
   const data = new Uint8Array(await file.arrayBuffer());
   const doc = await pdfjsLib.getDocument({ data, isEvalSupported: false }).promise;
   const pageCount = doc.numPages;
-  const pages = Math.min(pageCount, MAX_PAGES);
+  const pages = Math.min(pageCount, CONTRACT_MAX_PAGES);
   let out = "";
   let plain = 0;
   for (let i = 1; i <= pages; i++) {

@@ -10,6 +10,7 @@ import { IdCropDialog } from "./IdCropDialog";
 import { DropMenu } from "./photo/fields";
 import { alignmentsConflict, buildIdSheetPdf, CARD_MM, defaultAligns, layoutSheet, sameAlign, type AlignH, type AlignV, type CardKind, type SheetAlign, type SheetAligns, type SheetMode } from "../../lib/idCardSheet";
 import { isTiffFile } from "../../lib/tiffPages";
+import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 
 /** `original`: kullanıcının yüklediği dosya (yeniden kırpmak için), `cropped`: kırpılmış hali. */
 type Slot = { original: File; cropped: Blob; url: string } | null;
@@ -118,6 +119,7 @@ export function IdCardSheetTool({ language }: { language: Language }) {
   const aspect = CARD_MM[kind].w / CARD_MM[kind].h;
 
   // Dosya seçilince doğrudan kırpma penceresi açılır.
+  const sizeLimit = useToolSizeLimit(language, { paidCapMB: null });
   const pick = (i: 0 | 1, files: File[]) => {
     const f = files[0];
     if (!f) return;
@@ -125,6 +127,8 @@ export function IdCardSheetTool({ language }: { language: Language }) {
       setError(tr ? "Lütfen JPG veya PNG fotoğraf seçin." : "Please choose a JPG or PNG photo.");
       return;
     }
+    const other = count === 2 ? slots[i === 0 ? 1 : 0]?.original : undefined;
+    if (sizeLimit.reject(other ? [other, f] : [f])) return;
     setError(null);
     setCrop({ i, file: f });
   };
@@ -265,6 +269,8 @@ export function IdCardSheetTool({ language }: { language: Language }) {
           ) : (
             <WorkspaceUploadField
               toolId="kimlik-karti-tek-sayfa"
+              limitMB={sizeLimit.limitMB}
+              warning={i === (slots[0] ? 1 : 0) ? sizeLimit.message : null}
               language={language}
               accept="image/*"
               disabled={busy}

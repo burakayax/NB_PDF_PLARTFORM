@@ -1,12 +1,15 @@
 // Web uygulamasının kök bileşeni: karşılama, kimlik, yasal sayfalar ve PDF araçları görünümlerini tek state ile yönetir.
 // Oturum, abonelik ve dosya yükleme durumunun modüller arasında paylaşılması için tek React ağacında toplanır.
 // Bu bileşen parçalanırsa üst düzey hook ve görünüm geçişleri yeniden kablolanmak zorunda kalır.
+import { withAiMemberGate } from "./components/tools/withAiMemberGate";
+import { ScannedWordNote } from "./components/tools/ScannedWordNote";
 import { applyTheme, isLightReady, setLightReady, useThemePreference } from "./lib/theme";
 import { ACCOUNT_PANEL_PATHS, accountPanelFromPath } from "./lib/accountPaths";
 import {
   Suspense,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -42,7 +45,6 @@ import {
 import { AUTH_ACCESS_TOKEN_STORAGE_KEY, type AuthUser } from "./api/auth";
 import { submitContactForm } from "./api/contact";
 import { ApiKeysPanel } from "./components/dashboard/ApiKeysPanel";
-import { CookieNotice } from "./components/common/CookieNotice";
 import { AppToast, AUTO_DISMISS_MS } from "./components/common/AppToast";
 import { SESSION_CLOSED_NOTICE_KEY } from "./api/auth";
 import { ShareResultDialog } from "./components/common/ShareResultDialog";
@@ -87,10 +89,35 @@ import { BatchFileUpload } from "./components/ui/batch-file-upload";
 import { ChangePasswordModal } from "./components/dashboard/ChangePasswordModal";
 import { CheckoutCurrencyProvider } from "./contexts/CheckoutCurrencyContext";
 import { UserProfilePanel } from "./components/dashboard/UserProfilePanel";
-import { DashboardScannedDocs } from "./components/dashboard/DashboardScannedDocs";
+// PDF okuyucu + OCR motorunu çeken ağır bileşenler: ana sayfa açılışında yüklenmesin (yalnızca kullanılınca gelir).
+const DashboardScannedDocs = lazyWithRetry(() =>
+  import("./components/dashboard/DashboardScannedDocs").then((module) => ({
+    default: module.DashboardScannedDocs,
+  })),
+);
 import { PaymentSuccessModal } from "./components/dashboard/PaymentSuccessModal";
 import { userGreetingLine } from "./components/dashboard/userDisplayName";
 import { isFeatureLockedByPlan } from "./lib/planGate";
+import { useDemoAccount } from "./hooks/useDemoAccount";
+import { markDemoNoticeSeen, submitDemoConsent } from "./api/demo";
+import {
+  blockedDemoTool,
+  hiddenDemoAiModes,
+  demoGate,
+  isDemoFinishedStatus,
+  isDemoToolAllowed,
+  isDemoToolHidden,
+} from "./lib/demoAccess";
+import {
+  DemoConsentScreen,
+  DemoContactDialog,
+  DemoNavChip,
+  DemoPasswordScreen,
+  DemoStatusScreen,
+  DemoLockFrame,
+  DemoToolLocked,
+} from "./components/demo/DemoScreens";
+import { TOOLS as DEMO_TOOL_CATALOG } from "./lib/toolCatalog";
 import { SeoRouteManager } from "./components/seo/SeoRouteManager";
 import {
   fetchSubscriptionStatus,
@@ -117,11 +144,15 @@ const ToolFilePreview = lazyWithRetry(() =>
 );
 import { GuestPageTool, type PageToolId } from "./components/tools/GuestPageTool";
 import { DocumentScannerLaunch } from "./components/tools/DocumentScannerLaunch";
-import { PdfHub } from "./components/tools/PdfHub";
+const PdfHub = lazyWithRetry(() =>
+  import("./components/tools/PdfHub").then((module) => ({
+    default: module.PdfHub,
+  })),
+);
 import { WorkspaceFooter } from "./components/common/WorkspaceFooter";
 import { clearAllScans, clearScannedPdf, peekScannedPdf, purgeExpiredScans, saveScannedPdf, takeScanForAccount } from "./lib/pendingScan";
 import { uploadScanToLibrary } from "./api/scans";
-import { getToolSeo } from "./seo/seoContent.mjs";
+import { getToolSeo, useToolSeoReady } from "./seo/toolSeoRuntime";
 import {
   PdfEncryptedError,
 } from "./lib/clientPdfWorker";
@@ -131,6 +162,7 @@ import {
   isWorkspaceClientTool,
   CLIENT_PDF_MAX_BYTES,
 } from "./lib/clientPdfFlag";
+import { teamPurchaseRole } from "./lib/teamPurchase";
 import {
   buildResumeDownloadUrl,
   canResumeAfterPayment,
@@ -254,8 +286,10 @@ import {
   ToolSuccessBar,
   type ToolProgressSuccessState,
 } from "./components/workspace/ToolSuccessBar";
+import { SlowInspectHint } from "./components/workspace/SlowInspectHint";
 import { inspectUploadItems } from "./lib/uploadInspection";
-import { uploadLimitMessage } from "./lib/uploadLimits";
+import { uploadLimitMessage, planFileLimitMB, sizeLimitMessage, totalSizeLimitMessage, setFileLimitMB, GUEST_FILE_LIMIT_MB } from "./lib/uploadLimits";
+import { TotalSizeWarning } from "./components/common/TotalSizeWarning";
 import { DEFAULT_MINI_OPTIONS, type MiniToolOptions,
   buildToolFormData,
   buildBatchFormData,
@@ -266,7 +300,6 @@ import {
   formatTargetKb,
 } from "./lib/compressTarget";
 import { runClientPdfTool } from "./lib/clientToolRun";
-import { reportTeamActivity } from "./lib/teamActivity";
 import {
   checkToolSubmission,
   splitNeedsPages,
@@ -338,13 +371,13 @@ const TeamInviteAcceptPageLazy = lazyWithRetry(() =>
 // inmez; yalnız ilgili rota/panelde talep üzerine yüklenir). pdf-lib/fontkit/pdf
 // metin çıkarma gibi ağır bağımlılıklar bu chunk'lara taşınır.
 const AiPdfTool = lazyWithRetry(() =>
-  import("./components/tools/AiPdfTool").then((m) => ({ default: m.AiPdfTool })),
+  import("./components/tools/AiPdfTool").then((m) => ({ default: withAiMemberGate(m.AiPdfTool) })),
 );
 const AiBatchTool = lazyWithRetry(() =>
-  import("./components/tools/AiBatchTool").then((m) => ({ default: m.AiBatchTool })),
+  import("./components/tools/AiBatchTool").then((m) => ({ default: withAiMemberGate(m.AiBatchTool) })),
 );
 const AiCompareTool = lazyWithRetry(() =>
-  import("./components/tools/AiCompareTool").then((m) => ({ default: m.AiCompareTool })),
+  import("./components/tools/AiCompareTool").then((m) => ({ default: withAiMemberGate(m.AiCompareTool) })),
 );
 const PhotoStudioTool = lazyWithRetry(() =>
   import("./components/tools/PhotoStudioTool").then((m) => ({ default: m.PhotoStudioTool })),
@@ -353,10 +386,10 @@ const CvMakerTool = lazyWithRetry(() =>
   import("./components/tools/cv/CvMakerTool").then((m) => ({ default: m.CvMakerTool })),
 );
 const ContractReviewTool = lazyWithRetry(() =>
-  import("./components/tools/ContractReviewTool").then((m) => ({ default: m.ContractReviewTool })),
+  import("./components/tools/ContractReviewTool").then((m) => ({ default: withAiMemberGate(m.ContractReviewTool, { checkRight: false }) })),
 );
 const AiRedactTool = lazyWithRetry(() =>
-  import("./components/tools/AiRedactTool").then((m) => ({ default: m.AiRedactTool })),
+  import("./components/tools/AiRedactTool").then((m) => ({ default: withAiMemberGate(m.AiRedactTool) })),
 );
 const PdfEditor = lazyWithRetry(() =>
   import("./components/tools/PdfEditor").then((m) => ({ default: m.PdfEditor })),
@@ -471,6 +504,12 @@ type UploadItem = {
   corrupt: boolean;
   /** Sunucunun bildirdiği araç başına sayfa sınırları (yüklenirken uyarı için). */
   pageLimits: Record<string, number> | null;
+  /** Plan boyut sınırı aşıldı (dosya sunucuya gönderilmez). */
+  sizeError: string | null;
+  /** Sunucunun dosyayı reddetme gerekçesi; yalnız sunucu yolunda engeller. */
+  serverError?: string | null;
+  /** Ön kontrol sonuç vermedi (ağ/zaman aşımı); dosya "Hazır" gösterilmez. */
+  inspectFailed?: boolean;
 };
 
 type Feature = WorkspaceFeatureUi;
@@ -536,6 +575,7 @@ const pdfInspectionFeatures: FeatureId[] = [
 
 
 function App() {
+  useToolSeoReady(); // araç SEO metinleri ana sayfada geç indirilir; gelince yeniden çiz
   const { language, setLanguage, setLanguageAuto, detectInitialLanguage } =
     usePreferredLanguage();
   const {
@@ -554,6 +594,9 @@ function App() {
     clearSession,
     refreshSession,
   } = useAuthSession();
+  // Uzun arka plan işlerinde (15 dk'yı aşabilir) en güncel erişim anahtarı için; render kapanışlarındaki eski değer 401 veriyordu.
+  const accessTokenLiveRef = useRef<string | null>(accessToken ?? null);
+  accessTokenLiveRef.current = accessToken ?? null;
 
   // Oturum (e-posta, Google, geri yükleme) kurulunca dil kuralı: elle seçim > tarayıcı dili > hesap.
   // Hesaptaki kayıt (çoğu hesapta varsayılan "en") sayfa dilini ezmez; aksine hesap bu dile eşitlenir.
@@ -576,12 +619,8 @@ function App() {
   }, [isAuthenticated, user, accessToken, language, setLanguageAuto, updatePreferredLanguage]);
 
   const {
-    hasConsent,
     isReady: isCookieConsentReady,
     prefs: cookiePrefs,
-    acceptConsent,
-    acceptAll: acceptAllCookies,
-    acceptNecessaryOnly,
     savePreferences: saveCookiePreferences,
   } = useCookieConsent();
   const { cms, site, TOOLSPublic, flags, runtimeHydrated } = useSettings();
@@ -863,12 +902,26 @@ function App() {
   );
   const [changePasswordModalOpen, setChangePasswordModalOpen] = useState(false);
   const isTeamMember = Boolean(user?.isTeamMember);
+  // DEMO HESABI (demo değilse null). Paket değişince / ödeme sonrası hemen yeniden okunur.
+  const { demo, reload: reloadDemo } = useDemoAccount(
+    isAuthenticated ? (accessToken ?? null) : null,
+    user?.id ?? null,
+    `${user?.plan}|${userBalance?.plan}|${userBalance?.subscriptionExpiry ?? ""}|${paymentSuccessModal?.planName ?? ""}`,
+  );
+  const demoActive = demo?.status === "ACTIVE";
+  /** İlk giriş onayı, durum bilgisi ya da ilk şifre değişikliği bekliyorsa çalışma alanı kapalıdır. */
+  const demoGateScreen = demoGate(demo);
   // Plan bilgisini uygulama geneline duyur — sonuç ekranındaki üyelik daveti
   // ücretli aboneye çıkmasın (araçların çoğu kimlik bilgisini prop almıyor).
   useEffect(() => {
     // Admin her zaman en üst düzey (Business) özelliklerle çalışır.
     setCurrentPlan(user?.role === "ADMIN" ? "BUSINESS" : (user?.plan ?? null), Boolean(user?.isTeamMember), user?.cvPassUntil ?? null);
   }, [user?.plan, user?.role, user?.isTeamMember, user?.cvPassUntil]);
+  // Boyut sınırını da duyur: kendi yükleme alanını çizen araçlar plana göre sınır göstersin.
+  useEffect(() => {
+    setFileLimitMB(isAuthenticated ? currentFileLimitMB() : GUEST_FILE_LIMIT_MB);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- currentFileLimitMB aşağıdaki değerlerden hesaplanır
+  }, [isAuthenticated, user?.role, userBalance?.fileSizeLimitMB, subscriptionSummary?.currentPlan.name]);
   const [upgradeModalOpen, setUpgradeModalOpen] = useState(false);
   // Yükseltme modalını hangi aracın (payment_required) açtığı — modalda o araca özgü
   // bağlam banner'ı gösterip dönüşümü artırmak için. Modal kapanınca temizlenir.
@@ -1231,6 +1284,8 @@ function App() {
   /** Post-download "Dosyan indirildi — Paylaş?" bar; holds the already-downloaded bytes. */
   /** Arka plan işinin GERÇEK ilerlemesi (sayfa sayacı). Tahmini çubuğun yerine geçer. */
   const [toolJobProgress, setToolJobProgress] = useState<MergeJobStatus | null>(null);
+  /** Dosya sunucuya yüklenirken yüzde (0-100); yükleme bitince null. */
+  const [toolUploadPct, setToolUploadPct] = useState<number | null>(null);
   const [mergeShareReady, setMergeShareReady] = useState<{
     blob: Blob;
     filename: string;
@@ -1372,8 +1427,8 @@ function App() {
         user?.role === "ADMIN"
           ? TOOLSPublic.disabledFeatures
           : [...TOOLSPublic.disabledFeatures, ...(TOOLSPublic.adminOnlyFeatures ?? [])],
-      ),
-    [language, cms, TOOLSPublic.disabledFeatures, TOOLSPublic.adminOnlyFeatures, user?.role],
+      ).filter((f) => !isDemoToolHidden(demo, f.id)),
+    [language, cms, TOOLSPublic.disabledFeatures, TOOLSPublic.adminOnlyFeatures, user?.role, demo],
   );
 
   const selectedFeature = useMemo((): Feature => {
@@ -1407,10 +1462,14 @@ function App() {
     };
     if (user?.role === "ADMIN") return next; // admin: hiçbir araç kilitli olmaz
     for (const f of workspaceFeatures) {
-      if (isFeatureLockedByPlan(f.id, gate)) next.add(f.id);
+      // Demo hesabında kilidi paket değil demo ayarı belirler.
+      const locked = demoActive && demo ? !isDemoToolAllowed(demo, f.id) : isFeatureLockedByPlan(f.id, gate);
+      if (locked) next.add(f.id);
     }
     return next;
   }, [
+    demo,
+    demoActive,
     user?.role,
     isAuthenticated,
     subscriptionSummary,
@@ -1434,16 +1493,22 @@ function App() {
   const currentPdfIsEncrypted = Boolean(primaryUpload?.encrypted);
   const shouldInspectCurrentFeature =
     pdfInspectionFeatures.includes(selectedFeatureId);
+  /** Demoda kapalı araç açık: ekranı kilit çerçevesi örter; plan kilidi katmanı ayrıca çıkmaz. */
+  const demoLockShown = Boolean(demo && blockedDemoTool(demo, contentPanel, aiModal, selectedFeatureId));
   const selectedFeatureAllowed = useMemo(
     () =>
       user?.role === "ADMIN" ||
-      !isFeatureLockedByPlan(selectedFeatureId, {
-        isAuthenticated,
-        allowedFeatures: subscriptionSummary?.allowedFeatures ?? null,
-        loading: subscriptionLoading,
-        failed: subscriptionFailed,
-      }),
+      (demoActive && demo
+        ? isDemoToolAllowed(demo, selectedFeatureId)
+        : !isFeatureLockedByPlan(selectedFeatureId, {
+            isAuthenticated,
+            allowedFeatures: subscriptionSummary?.allowedFeatures ?? null,
+            loading: subscriptionLoading,
+            failed: subscriptionFailed,
+          })),
     [
+      demo,
+      demoActive,
       user?.role,
       isAuthenticated,
       subscriptionFailed,
@@ -1452,13 +1517,7 @@ function App() {
       selectedFeatureId,
     ],
   );
-  const shouldShowCookieNotice =
-    !GA_TEST_BYPASS_COOKIE_CONSENT && isCookieConsentReady && !hasConsent;
   const trackedView = getTrackedViewName(view);
-  const trackedPath =
-    view === "web"
-      ? workspacePathForFeature(selectedFeatureId)
-      : getTrackedPath(view);
   const workspaceBanner = useMemo(() => getCmsWorkspaceBanner(cms), [cms]);
   const serverAnalyticsEnabled = site.analyticsEnabled !== false;
 
@@ -1511,7 +1570,6 @@ function App() {
     enabled: gaEnabled,
     serverAnalyticsEnabled,
     view: trackedView,
-    path: trackedPath,
     language,
     accessToken,
   });
@@ -2235,6 +2293,17 @@ function App() {
     setUserBalance(balance);
   }, [accessToken, isAuthenticated, user]);
 
+  // Demo süresi dolunca hesap sunucuda ücretsize döner: ekrandaki paket bilgisi hemen yenilenir.
+  const demoJustFinished = !!demo && isDemoFinishedStatus(demo.status);
+  useEffect(() => {
+    if (!demoJustFinished) return;
+    void refreshSession()
+      .catch(() => null)
+      .then(() => refreshSubscriptionState());
+    // Yalnız "bitti" durumuna geçişte bir kez çalışır.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [demoJustFinished]);
+
   useEffect(() => {
     if (!isAuthenticated || !accessToken || !user) {
       setUserBalance(null);
@@ -2378,61 +2447,6 @@ function App() {
             /* optional */
           }
         }
-        if (isTeamMember && currentToken) {
-          const TOOL_NAMES_TR: Record<string, string> = {
-            split: "PDF Böl",
-            merge: "PDF Birleştir",
-            compress: "PDF Sıkıştır",
-            "pdf-to-word": "PDF'ten Word'e",
-            "word-to-pdf": "Word'den PDF'e",
-            "excel-to-pdf": "Excel'den PDF'e",
-            "pdf-to-excel": "PDF'ten Excel'e",
-            encrypt: "PDF Şifrele",
-            "unlock-pdf": "PDF Kilidi Aç",
-            "delete-pages": "Sayfa Sil",
-            "rotate-pdf": "PDF Döndür",
-            "organize-pdf": "Sayfa Sırala",
-            watermark: "Filigran",
-            "page-numbers": "Sayfa Numarası",
-            "repair-pdf": "PDF Onar",
-            "pdf-to-ppt": "PDF'ten PowerPoint'e",
-            "ppt-to-pdf": "PowerPoint'ten PDF'e",
-            "pdf-to-image": "PDF'ten Görsele",
-            "image-to-pdf": "Görselden PDF'e",
-            "html-to-pdf": "HTML'den PDF'e",
-            "pdf-to-text": "PDF'ten Metne",
-            "flatten-pdf": "PDF Düzleştir",
-            "grayscale-pdf": "PDF Siyah-Beyaz Yap",
-            "resize-pdf": "PDF Sayfa Boyutunu Değiştir",
-            "flip-pdf": "PDF Çevir (Ayna)",
-            "pdf-yatay-yap": "PDF Yatay Yap",
-            "alternate-mix-pdf": "PDF Sırayla Birleştir",
-            "deskew-pdf": "PDF Eğri Taramayı Düzelt",
-            "pdf-to-pdfa": "PDF'ten PDF/A'ya (Arşiv)",
-            "form-doldur": "PDF Form Doldur",
-            "ustveri-temizle": "PDF Gizli Bilgi Temizle",
-            "sayfa-duzeni": "Sayfa Düzeni",
-            "pdf-qr-ekle": "PDF'ye QR Kod Ekle",
-            "pdf-birlestir-icindekiler": "Birleştir + İçindekiler",
-            "imza-iste": "İmza İste",
-            "extract-images": "PDF'ten Görsel Çıkar",
-          };
-          fetch("/api/team/activity", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${currentToken}`,
-            },
-            body: JSON.stringify({
-              toolId,
-              toolName: TOOL_NAMES_TR[toolId] ?? toolId,
-              status: "SUCCESS",
-              pageCount: pageCount ?? null,
-            }),
-          }).catch(() => {
-            /* noop */
-          });
-        }
         applyWorkspaceCleanSlateAfterDownload(toolId);
         // Dosya belleğe alındı ama HENÜZ diske yazılmadı: sonuç ekranı çizilir,
         // kaydetme yeri kullanıcı "İndir"e bastığında sorulur. Aynı baytlar
@@ -2532,9 +2546,6 @@ function App() {
           } catch {
             /* noop */
           }
-        }
-        if (isTeamMember && accessToken) {
-          reportTeamActivity({ accessToken, toolId: "merge", language });
         }
         applyWorkspaceCleanSlateAfterDownload("merge");
         // Keep the already-downloaded bytes so the user can re-open/share them
@@ -2781,6 +2792,7 @@ function App() {
         "oauth_error",
         "email_verified",
         "token",
+        "email",
       ] as const) {
         const v = sp.get(key);
         if (v !== null) {
@@ -2810,6 +2822,15 @@ function App() {
       window.history.replaceState({}, "", withLangPrefix(workspacePathForFeature(selectedFeatureId), language));
     }
   }, [view, contentPanel, isAuthenticated, isRestoring, language, selectedFeatureId]);
+
+  // Oturumu olmayan biri /admin açınca ekran sonsuza dek "Oturum bilgileri yükleniyor…"da kalıyordu.
+  useEffect(() => {
+    if (view !== "admin" || isRestoring || isAuthenticated) {
+      return;
+    }
+    window.history.replaceState({}, "", "/nbadmin");
+    setView("admin_login");
+  }, [view, isRestoring, isAuthenticated]);
 
   useEffect(() => {
     if (view !== "admin" || isRestoring || !isAuthenticated) {
@@ -3413,7 +3434,9 @@ function App() {
     return true;
   }, []);
 
-  useEffect(() => {
+  // useLayoutEffect: geçiş ekran BOYANMADAN yapılır. useEffect ile üyeye bir an varsayılan araç
+  // (PDF Böl) görünüyordu; o anda seçilen/sürüklenen dosya yanlış araca gidip kayboluyordu.
+  useLayoutEffect(() => {
     if (!isAuthenticated || isRestoring) return;
     syncPanelFromSeoToolPath();
   }, [isAuthenticated, isRestoring, syncPanelFromSeoToolPath]);
@@ -3732,6 +3755,28 @@ function App() {
         item.encrypted &&
         (!item.password.trim() || !item.mergePasswordVerified),
     );
+  function currentFileLimitMB(): number {
+    const planId = subscriptionSummary?.currentPlan.name;
+    return planFileLimitMB(
+      userBalance?.fileSizeLimitMB,
+      PLANS.find((p) => p.id === planId)?.fileSizeMB,
+      user?.role === "ADMIN",
+    );
+  }
+  /**
+   * Dosya satırındaki engelleyici hata. Boyut sınırı her zaman geçerlidir. Sunucunun reddi
+   * (ör. sayfa sayısı) yalnız iş sunucuda yapılacaksa: cihazda işlenen küçük dosyalarda
+   * sunucunun sayfa sınırı uygulanmaz.
+   */
+  function rowError(item: UploadItem): string | null {
+    if (item.sizeError) return item.sizeError;
+    if (!item.serverError) return null;
+    const onDevice =
+      isWorkspaceClientTool(selectedFeature.id) &&
+      uploads.reduce((sum, u) => sum + u.file.size, 0) <= CLIENT_PDF_MAX_BYTES &&
+      !uploads.some((u) => u.password.trim().length > 0);
+    return onDevice ? null : item.serverError;
+  }
   const toolFilesStillInspecting =
     uploads.length > 0 &&
     uploads.some((u) => u.inspecting) &&
@@ -3849,11 +3894,13 @@ function App() {
   // PDF'ten Word'e: yüklenen dosya taranmış (görüntü) ise önceden bilgi verilir.
   // Kontrol cihazda yapılır; dosya bu iş için sunucuya gönderilmez.
   const [scannedWordWarn, setScannedWordWarn] = useState(false);
+  const [scannedWordPages, setScannedWordPages] = useState(0);
   const wordWarnFile =
     selectedFeatureId === "pdf-to-word" ? uploads[0]?.file ?? null : null;
   const wordWarnEncrypted = uploads[0]?.encrypted ?? false;
   useEffect(() => {
     setScannedWordWarn(false);
+    setScannedWordPages(0);
     if (!wordWarnFile || wordWarnEncrypted) {
       return;
     }
@@ -3863,6 +3910,7 @@ function App() {
       .then((r) => {
         if (!cancelled && r.likelyScanned) {
           setScannedWordWarn(true);
+          setScannedWordPages(r.pageCount);
         }
       })
       .catch(() => {
@@ -3874,14 +3922,16 @@ function App() {
   }, [wordWarnFile, wordWarnEncrypted]);
 
   const genericToolFileMb = toolRunFileBytes / (1024 * 1024);
-  const genericToolRemainingSec = Math.max(
+  const genericToolRemainingSecEstimated = Math.max(
     0,
     genericToolEstimateSec - genericToolElapsedSec,
   );
   // Arka planda çalışan araçlarda sunucu GERÇEK sayfa ilerlemesini bildirir;
   // o varsa süre tahminine dayalı çubuk kullanılmaz. Tahmini çubuk, işlem
   // tahminden uzun sürdüğünde %99'da donup "takıldı" izlenimi veriyordu.
-  const genericToolPercent = toolJobProgress
+  const genericToolPercent = toolUploadPct !== null
+    ? Math.min(99, Math.max(1, toolUploadPct))
+    : toolJobProgress
     ? Math.min(99, Math.max(2, toolJobProgress.percent))
     : Math.min(
         99,
@@ -3892,8 +3942,20 @@ function App() {
           ),
         ),
       );
+  // Kalan süre: yüklemede bilinmez (gizlenir); iş ilerlemesi varsa GERÇEK hıza göre,
+  // yoksa tahmine göre. Tahmin dolduysa yanlış süre göstermek yerine gizlenir.
+  const genericToolRemainingSec =
+    toolUploadPct !== null
+      ? 0
+      : toolJobProgress && toolJobProgress.percent >= 5
+        ? Math.round(
+            (genericToolElapsedSec * (100 - toolJobProgress.percent)) /
+              toolJobProgress.percent,
+          )
+        : genericToolRemainingSecEstimated;
   const genericProgressIndeterminate =
     !toolJobProgress &&
+    toolUploadPct === null &&
     genericToolProgressActive &&
     (premiumProcessingLane
       ? genericToolElapsedSec < 4 || genericToolPercent < 5
@@ -4007,10 +4069,20 @@ function App() {
     if (pct <= 0) {
       return W.compressResultNoGain;
     }
-    return `${W.compressResultGain(formatFileSize(from), formatFileSize(to), pct)} ${W.compressSignatureNote}`;
+    return `${W.compressResultGain(formatFileSize(from), formatFileSize(to), pct)}. ${W.compressSignatureNote}`;
   }, [resultReady, W]);
+  // Çok dosyalı araçlarda plan sınırı dosyaların TOPLAMI içindir.
+  const totalSizeError =
+    selectedFeature.multiple && toolNeedsUpload
+      ? totalSizeLimitMessage(
+          uploads.map((u) => u.file),
+          currentFileLimitMB(),
+          language,
+        )
+      : null;
   const submitDisabled =
     submitting ||
+    totalSizeError !== null ||
     (toolNeedsUpload && uploads.length === 0) ||
     !selectedFeatureAllowed ||
     (selectedFeature.id === "split" &&
@@ -4037,6 +4109,7 @@ function App() {
     (selectedFeature.id === "merge" &&
       uploads.some((u) => u.pageCount === 0)) ||
     toolFilesStillInspecting ||
+    uploads.some((u) => rowError(u) !== null) ||
     uploads.some(
       (u) => uploadLimitMessage(u, selectedFeatureId, language) !== null,
     ) ||
@@ -4064,6 +4137,8 @@ function App() {
     previewItem.file.type === "application/pdf" &&
     !previewItem.inspecting &&
     selectedFeature.id !== "compress" &&
+    // Birleştirmede sayfa önizlemesi gereksiz: sıralanabilir dosya listesi yeterli.
+    selectedFeature.id !== "merge" &&
     // Dönüştürme araçlarında işlem tüm belgeye uygulanır; sayfaları göstermek bir şey katmıyor.
     !CONVERSION_FEATURES_WITHOUT_PREVIEW.has(selectedFeature.id);
 
@@ -5301,13 +5376,20 @@ function App() {
                     language === "tr"
                       ? "İşlem başlatılamadı."
                       : "Could not start the operation.",
+                  onUploadProgress: (loaded, total) =>
+                    setToolUploadPct(
+                      total > 0 ? Math.round((loaded / total) * 100) : null,
+                    ),
                 },
               );
+              setToolUploadPct(null);
               const done = await waitForToolJob(started.job_id, accessToken, {
                 signal: toolSignal,
+                getAccessToken: () => accessTokenLiveRef.current,
                 onProgress: (st) => setToolJobProgress(st),
               });
-              setToolJobProgress(null);
+              // toolJobProgress burada SIFIRLANMAZ: sonuç indirilirken çubuk geri
+              // sarıp sahte yüzde göstermesin; işlem bitince aşağıda temizlenir.
               return {
                 result_id: done.result_id ?? "",
                 filename: done.filename ?? "",
@@ -5377,14 +5459,6 @@ function App() {
           /* noop */
         }
       }
-      if (isTeamMember && accessToken) {
-        reportTeamActivity({
-          accessToken,
-          toolId: selectedFeature.id,
-          language,
-          pageCount: directDownloadPageCount ?? null,
-        });
-      }
       // Sonuç ekranda gösterilir (ortak ToolResultPanel); dosya henüz diske
       // yazılmadı — kullanıcı "İndir"e basınca kaydetme yeri sorulacak.
       if (dl.blob) {
@@ -5444,6 +5518,8 @@ function App() {
         window.clearTimeout(toolStalemateWatchdogId);
         toolStalemateWatchdogId = undefined;
       }
+      setToolJobProgress(null);
+      setToolUploadPct(null);
       if (selectedFeature.id !== "merge") {
         setSubmitting(false);
         setToolRunStartedAt(null);
@@ -5481,16 +5557,20 @@ function App() {
       }
     }
 
-    const fileSizeLimitMB = userBalance?.fileSizeLimitMB ?? 200;
+    const fileSizeLimitMB = currentFileLimitMB();
     const MAX_FILE_BYTES =
       fileSizeLimitMB >= 999999 ? Infinity : fileSizeLimitMB * 1024 * 1024;
+    // Çok dosyalı araçlar (misafir aracıyla aynı): büyük dosya listeye eklenir, satırında
+    // sınır yazılır, sunucuya hiç gönderilmez ve toplam uyarısı düğmeyi kapatır.
+    // Tek dosyalı araçlar eskisi gibi listeye almaz.
+    const showSizeInRow = Boolean(selectedFeature.multiple);
     const oversized =
-      MAX_FILE_BYTES === Infinity
+      MAX_FILE_BYTES === Infinity || showSizeInRow
         ? []
         : typeOkFiles.filter((f) => f.size > MAX_FILE_BYTES);
     // Boyutu aşan dosyaları sisteme hiç ekleme; uygun olanları eklemeye devam et.
     const sizeOkFiles =
-      MAX_FILE_BYTES === Infinity
+      oversized.length === 0
         ? typeOkFiles
         : typeOkFiles.filter((f) => f.size <= MAX_FILE_BYTES);
     if (oversized.length > 0) {
@@ -5524,7 +5604,10 @@ function App() {
       return;
     }
 
-    const incomingItems = createUploadItems(freshFiles);
+    const incomingItems = createUploadItems(freshFiles).map((item) => ({
+      ...item,
+      sizeError: sizeLimitMessage(item.file.size, fileSizeLimitMB, language),
+    }));
     const nextItems = selectedFeature.multiple
       ? [...uploads, ...incomingItems]
       : incomingItems;
@@ -5536,20 +5619,22 @@ function App() {
       return;
     }
 
-    if (!shouldInspectCurrentFeature) {
+    // Sınırı aşan dosya ön kontrole (sunucuya yükleme) gönderilmez.
+    const toInspect = incomingItems.filter((item) => !item.sizeError);
+    if (!shouldInspectCurrentFeature || toInspect.length === 0) {
       return;
     }
 
     const token = inspectRunRef.current + 1;
     inspectRunRef.current = token;
     const withLoading = nextItems.map((item) =>
-      incomingItems.some((incoming) => incoming.id === item.id)
+      toInspect.some((incoming) => incoming.id === item.id)
         ? { ...item, inspecting: true }
         : item,
     );
     setUploads(withLoading);
 
-    const inspectedNewItems = await inspectUploadItems(incomingItems, {
+    const inspectedNewItems = await inspectUploadItems(toInspect, {
       accessToken,
       language,
       showToast,
@@ -5583,7 +5668,7 @@ function App() {
           (i) => i.pageCount === 0 && !i.corrupt,
         );
         const inspectFailedItems = inspectedNewItems.filter(
-          (i) => i.pageCount === null && !i.corrupt,
+          (i) => i.pageCount === null && !i.corrupt && !i.serverError,
         );
         if (corruptItems.length > 0) {
           showToast(
@@ -5645,14 +5730,16 @@ function App() {
   // yetkili olmayan kullanıcı (ADMIN/PRO/BUSINESS değil) AI araçlarında "Çok Yakında"
   // görür; yetkili kullanıcı gerçek aracı kullanır. Admin, ödeme açmadan erişir.
   const aiAllowed =
-    user?.role === "ADMIN" ||
-    userBalance?.isAdmin === true ||
-    ["STARTER", "PLUS", "PRO", "BUSINESS"].includes(userBalance?.plan ?? "") ||
-    // Hoş geldin hediyesi (ya da satın alınmış kredi) olan ücretsiz üye AI araçlarını açık görür;
-    // kredi bitince yine kapanır. Gerçek yetki/düşüm sunucuda (requireAiAccess + reserveAiQuota).
-    (userBalance?.aiBonusCredits ?? 0) > 0;
+    demo
+      ? demoActive && demo.ai.enabled && demo.ai.tools.length > 0
+      : user?.role === "ADMIN" ||
+        userBalance?.isAdmin === true ||
+        ["STARTER", "PLUS", "PRO", "BUSINESS"].includes(userBalance?.plan ?? "") ||
+        // Hoş geldin hediyesi (ya da satın alınmış kredi) olan ücretsiz üye AI araçlarını açık görür;
+        // kredi bitince yine kapanır. Gerçek yetki/düşüm sunucuda (requireAiAccess + reserveAiQuota).
+        (userBalance?.aiBonusCredits ?? 0) > 0;
   const aiComingSoon =
-    flags?.featureFlags?.paymentsDisabled !== false && !aiAllowed;
+    !demo && flags?.featureFlags?.paymentsDisabled !== false && !aiAllowed;
   const aiIsAdmin = user?.role === "ADMIN" || userBalance?.isAdmin === true;
 
   // Tarayıcı-üstü giriş/kayıt overlay'i (misafir "Pro'ya Geç"). Portal + z-[120]
@@ -5805,6 +5892,7 @@ function App() {
   // PDF Merkezi — PWA "PDF ile aç" (file_handlers) ile gelen PDF; state varken her şeyden önce.
   if (pdfHubFile) {
     return (
+      <Suspense fallback={<PageSkeleton />}>
       <PdfHub
         file={pdfHubFile}
         language={language}
@@ -5818,6 +5906,7 @@ function App() {
           setUpgradeModalOpen(true);
         }}
       />
+      </Suspense>
     );
   }
 
@@ -6205,28 +6294,12 @@ function App() {
       return (
         <>
           <MaintenancePage />
-          <CookieNotice
-            language={language}
-            visible={shouldShowCookieNotice}
-            onAcceptAll={acceptAllCookies}
-            onAcceptNecessaryOnly={acceptNecessaryOnly}
-            onSavePreferences={saveCookiePreferences}
-            onOpenPrivacy={() => openLegalPage("privacy")}
-          />
         </>
       );
     }
     return (
       <>
         <RuntimeBootstrapSplash />
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
       </>
     );
   }
@@ -6297,14 +6370,6 @@ function App() {
               </p>
             </div>
           </div>
-          <CookieNotice
-            language={language}
-            visible={shouldShowCookieNotice}
-            onAcceptAll={acceptAllCookies}
-            onAcceptNecessaryOnly={acceptNecessaryOnly}
-            onSavePreferences={saveCookiePreferences}
-            onOpenPrivacy={() => openLegalPage("privacy")}
-          />
         </>
       );
     }
@@ -6318,14 +6383,6 @@ function App() {
           selectedFeatureId={selectedFeatureId}
         />
         <MaintenancePage />
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
       </>
     );
   }
@@ -6434,6 +6491,7 @@ function App() {
     return (
       <ToolPublicLanding
         slug={toolSlug}
+        featureId={selectedFeatureId}
         language={language}
         onUse={() => {
           savePendingTool(selectedFeatureId);
@@ -6628,14 +6686,6 @@ function App() {
               closeLabel={language === "tr" ? "Kapat" : "Close"}
             />
           ) : null}
-          <CookieNotice
-            language={language}
-            visible={shouldShowCookieNotice}
-            onAcceptAll={acceptAllCookies}
-            onAcceptNecessaryOnly={acceptNecessaryOnly}
-            onSavePreferences={saveCookiePreferences}
-            onOpenPrivacy={() => openLegalPage("privacy")}
-          />
           {contactModalEl}
         </>
       </CheckoutCurrencyProvider>
@@ -6708,14 +6758,6 @@ function App() {
             closeLabel={language === "tr" ? "Kapat" : "Close"}
           />
         ) : null}
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
       </>
     );
   }
@@ -6767,14 +6809,6 @@ function App() {
             closeLabel={language === "tr" ? "Kapat" : "Close"}
           />
         ) : null}
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
       </>
     );
   }
@@ -6804,14 +6838,6 @@ function App() {
             onBack={closeLegalPage}
           />
         </Suspense>
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
       </>
     );
   }
@@ -6838,14 +6864,6 @@ function App() {
             </p>
           </div>
         </div>
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
       </>
     );
   }
@@ -6863,14 +6881,6 @@ function App() {
             </p>
           </div>
         </div>
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
       </>
     );
   }
@@ -6904,14 +6914,6 @@ function App() {
             closeLabel={language === "tr" ? "Kapat" : "Close"}
           />
         ) : null}
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
         <Suspense fallback={<PageSkeleton />}>
           <AdminTwoFactorGate
             accessToken={accessToken}
@@ -6936,6 +6938,15 @@ function App() {
       </>
     );
   }
+
+  /** Demo ayarı "gizle" ise aracın menü satırı çizilmez (işlev verilmez). */
+  const demoMenu = <T,>(slug: string, open: T): T | undefined => (isDemoToolHidden(demo, slug) ? undefined : open);
+  const demoHiddenAiModes = hiddenDemoAiModes(demo);
+  // Belge Tarayıcı bir pencere olarak açılır; demoda kapalıysa kilit ekranına götürülür.
+  const openScannerFromMenu = () => {
+    if (demo && demoActive && !isDemoToolAllowed(demo, "belge-tara")) setContentPanel("scanner");
+    else setScannerOpen(true);
+  };
 
   return (
     <CheckoutCurrencyProvider>
@@ -6967,14 +6978,57 @@ function App() {
           addedSeats={paymentSuccessModal?.addedSeats}
         />
 
-        {!isTeamMember && (
+        {demo && !demo.payments.open && upgradeModalOpen ? (
+          <DemoContactDialog demo={demo} language={language} onClose={() => setUpgradeModalOpen(false)} />
+        ) : null}
+
+        {demo && demoGateScreen === "status" ? (
+          <DemoStatusScreen
+            demo={demo}
+            language={language}
+            onUpgrade={() => setUpgradeModalOpen(true)}
+            onContinueFree={async () => {
+              if (accessToken) await markDemoNoticeSeen(accessToken).catch(() => null);
+              await reloadDemo();
+            }}
+            onLogout={() => void handleLogout()}
+          />
+        ) : null}
+        {demoGateScreen === "consent" ? (
+          <DemoConsentScreen
+            language={language}
+            initialCookies={{
+              analytics: cookiePrefs.analytics,
+              errorMonitoring: cookiePrefs.errorMonitoring,
+              marketing: cookiePrefs.marketing,
+            }}
+            onSubmit={async (input) => {
+              if (!accessToken) return;
+              await submitDemoConsent(accessToken, input);
+              saveCookiePreferences(input.cookies);
+              await reloadDemo();
+            }}
+            onLogout={() => void handleLogout()}
+          />
+        ) : null}
+        {demoGateScreen === "password" ? (
+          <DemoPasswordScreen
+            language={language}
+            changePassword={changePassword}
+            onDone={reloadDemo}
+            onLogout={() => void handleLogout()}
+          />
+        ) : null}
+
+        {!isTeamMember && !(demo && !demo.payments.open) && (
           <Suspense fallback={<ModalSkeleton />}>
             <PlanUpgradeModal
               open={upgradeModalOpen}
               onClose={() => { setUpgradeModalOpen(false); setUpgradeReasonTool(null); setUpgradeReasonKind(null); }}
               language={language}
               accessToken={accessToken ?? undefined}
-              user={user}
+              // Demo paketi "mevcut paket" sayılmaz: kullanıcı aynı paketi de satın alabilir.
+              user={demo && user ? { ...user, plan: "FREE" as const } : user}
               updateProfile={updateProfile}
               showToast={showToast}
               onOpenTerms={() => openLegalPage("terms")}
@@ -7160,9 +7214,12 @@ function App() {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">
                 {language === "tr"
-                  ? "Taranmış belgelerde metin görüntü olarak durduğundan, yazıları tanıyıp düzenlenebilir hâle getiriyoruz. Orijinal görünümü korumak için elimizden gelenin en iyisini yapacağız; ancak yazı tipi, boşluk ve düzen gibi bazı ayrıntılarda çıktı ile orijinal arasında farklılıklar oluşabilir. Dönüşümden sonra belgeyi gözden geçirmenizi öneririz."
-                  : "In scanned documents the text is stored as an image, so we recognize it and make it editable. We will do our best to preserve the original look; however, some details such as fonts, spacing and layout may differ between the output and the original. We recommend reviewing the document after conversion."}
+                  ? "Taranmış belgelerde metin görüntü olarak durduğundan, yazıları tanıyıp düzenlenebilir hâle getiriyoruz. Yazı tipi, boşluk ve düzen gibi bazı ayrıntılarda çıktı ile orijinal arasında farklılıklar oluşabilir. Dönüşümden sonra belgeyi gözden geçirmenizi öneririz."
+                  : "In scanned documents the text is stored as an image, so we recognize it and make it editable. Some details such as fonts, spacing and layout may differ between the output and the original. We recommend reviewing the document after conversion."}
               </p>
+              <div className="mt-3">
+                <ScannedWordNote language={language} pages={scannedWordPages} />
+              </div>
               <div className="mt-5 flex flex-wrap justify-end gap-2">
                 <button
                   type="button"
@@ -7202,7 +7259,7 @@ function App() {
 
         <ProductTour
           steps={tourSteps}
-          open={tourOpen}
+          open={tourOpen && !demoGateScreen}
           language={language}
           onClose={handleTourClose}
         />
@@ -7230,12 +7287,17 @@ function App() {
           onLogoClick={handleDashboardLogoClick}
           onProfile={handleNavProfile}
           onPassword={handleNavPassword}
-          onApi={() => { openWorkspace(); setContentPanel("api"); }}
+          onApi={demo && !demo.security.canApiKeys ? undefined : () => { openWorkspace(); setContentPanel("api"); }}
           onLogout={() => void handleLogout()}
           onUpgradeClick={
-            isTeamMember || limitsizProActive
+            !demo && (isTeamMember || limitsizProActive)
               ? undefined
               : () => setUpgradeModalOpen(true)
+          }
+          demoChip={
+            demo && demoActive ? (
+              <DemoNavChip demo={demo} language={language} placement="nav" onUpgrade={() => setUpgradeModalOpen(true)} />
+            ) : undefined
           }
           onOpenCreditsPanel={
             user?.role !== "ADMIN" ? openCreditsWorkspaceFromNav : undefined
@@ -7287,28 +7349,29 @@ function App() {
           onMediaChange={changeWorkspaceMedia}
           onOpenPhoto={openPhotoTool}
           photoActiveSlug={photoActiveSlug}
-          onOpenEditor={() => { void openPanelWithOpenPdf("editor"); }}
-          onOpenSign={() => { void openPanelWithOpenPdf("sign"); }}
-          onOpenAnnotate={() => { void openPanelWithOpenPdf("annotate"); }}
-          onOpenSnip={() => { void openPanelWithOpenPdf("snip"); }}
-          onOpenCompressImage={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("compress-image"); }}
-          onOpenResizeImage={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("resize-image"); }}
-          onOpenApplicationPhoto={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("application-photo"); }}
-          onOpenUdf={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("udf"); }}
-          onOpenDocConv={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("docconv"); }}
-          onOpenIdcard={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("idcard"); }}
-          onOpenTts={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tts"); }}
-          onOpenHeaderFooter={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("headerfooter"); }}
-          onOpenTiff={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tiff"); }}
-          onOpenCv={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("cv-olustur"); setContentPanel("cv"); }}
-          onOpenSearchable={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("aranabilir-pdf"); setContentPanel("searchable"); }}
-          onOpenLayout={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("sayfa-duzeni"); setContentPanel("layout"); }}
-          onOpenFormFill={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("form-doldur"); setContentPanel("formfill"); }}
-          onOpenSignRequest={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("imza-iste"); setContentPanel("signrequest"); }}
-          onOpenMetadata={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("ustveri-temizle"); setContentPanel("metadata"); }}
-          onOpenQr={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-qr-ekle"); setContentPanel("qr"); }}
-          onOpenToc={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-birlestir-icindekiler"); setContentPanel("toc"); }}
-          onOpenScan={() => setScannerOpen(true)}
+          hiddenAiModes={demoHiddenAiModes}
+          onOpenEditor={demoMenu("pdf-duzenle", () => { void openPanelWithOpenPdf("editor"); })}
+          onOpenSign={demoMenu("pdf-imzala", () => { void openPanelWithOpenPdf("sign"); })}
+          onOpenAnnotate={demoMenu("pdf-yorumla", () => { void openPanelWithOpenPdf("annotate"); })}
+          onOpenSnip={demoMenu("pdf-kesit-al", () => { void openPanelWithOpenPdf("snip"); })}
+          onOpenCompressImage={demoMenu("gorsel-sikistir", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("compress-image"); })}
+          onOpenResizeImage={demoMenu("gorsel-boyutlandir", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("resize-image"); })}
+          onOpenApplicationPhoto={demoMenu("basvuru-fotografi", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("application-photo"); })}
+          onOpenUdf={demoMenu("udf-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("udf"); })}
+          onOpenDocConv={demoMenu("txt-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("docconv"); })}
+          onOpenIdcard={demoMenu("kimlik-karti-tek-sayfa", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("idcard"); })}
+          onOpenTts={demoMenu("pdf-sesli-oku", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tts"); })}
+          onOpenHeaderFooter={demoMenu("pdf-ust-alt-bilgi", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("headerfooter"); })}
+          onOpenTiff={demoMenu("tiff-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tiff"); })}
+          onOpenCv={demoMenu("cv-olustur", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("cv-olustur"); setContentPanel("cv"); })}
+          onOpenSearchable={demoMenu("aranabilir-pdf", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("aranabilir-pdf"); setContentPanel("searchable"); })}
+          onOpenLayout={demoMenu("sayfa-duzeni", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("sayfa-duzeni"); setContentPanel("layout"); })}
+          onOpenFormFill={demoMenu("form-doldur", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("form-doldur"); setContentPanel("formfill"); })}
+          onOpenSignRequest={demoMenu("imza-iste", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("imza-iste"); setContentPanel("signrequest"); })}
+          onOpenMetadata={demoMenu("ustveri-temizle", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("ustveri-temizle"); setContentPanel("metadata"); })}
+          onOpenQr={demoMenu("pdf-qr-ekle", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-qr-ekle"); setContentPanel("qr"); })}
+          onOpenToc={demoMenu("pdf-birlestir-icindekiler", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-birlestir-icindekiler"); setContentPanel("toc"); })}
+          onOpenScan={demoMenu("belge-tara", openScannerFromMenu)}
           onScansClick={accessToken ? handleNavScans : undefined}
           contentPanel={contentPanel}
           overlay={narrowShell}
@@ -7339,28 +7402,29 @@ function App() {
             onMediaChange={changeWorkspaceMedia}
             onOpenPhoto={openPhotoTool}
             photoActiveSlug={photoActiveSlug}
-          onOpenEditor={() => { void openPanelWithOpenPdf("editor"); }}
-          onOpenSign={() => { void openPanelWithOpenPdf("sign"); }}
-          onOpenAnnotate={() => { void openPanelWithOpenPdf("annotate"); }}
-          onOpenSnip={() => { void openPanelWithOpenPdf("snip"); }}
-          onOpenCompressImage={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("compress-image"); }}
-          onOpenResizeImage={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("resize-image"); }}
-          onOpenApplicationPhoto={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("application-photo"); }}
-          onOpenUdf={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("udf"); }}
-          onOpenDocConv={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("docconv"); }}
-          onOpenIdcard={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("idcard"); }}
-          onOpenTts={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tts"); }}
-          onOpenHeaderFooter={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("headerfooter"); }}
-          onOpenTiff={() => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tiff"); }}
-          onOpenCv={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("cv-olustur"); setContentPanel("cv"); }}
-          onOpenSearchable={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("aranabilir-pdf"); setContentPanel("searchable"); }}
-          onOpenLayout={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("sayfa-duzeni"); setContentPanel("layout"); }}
-          onOpenFormFill={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("form-doldur"); setContentPanel("formfill"); }}
-          onOpenSignRequest={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("imza-iste"); setContentPanel("signrequest"); }}
-          onOpenMetadata={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("ustveri-temizle"); setContentPanel("metadata"); }}
-          onOpenQr={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-qr-ekle"); setContentPanel("qr"); }}
-          onOpenToc={() => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-birlestir-icindekiler"); setContentPanel("toc"); }}
-          onOpenScan={() => setScannerOpen(true)}
+            hiddenAiModes={demoHiddenAiModes}
+          onOpenEditor={demoMenu("pdf-duzenle", () => { void openPanelWithOpenPdf("editor"); })}
+          onOpenSign={demoMenu("pdf-imzala", () => { void openPanelWithOpenPdf("sign"); })}
+          onOpenAnnotate={demoMenu("pdf-yorumla", () => { void openPanelWithOpenPdf("annotate"); })}
+          onOpenSnip={demoMenu("pdf-kesit-al", () => { void openPanelWithOpenPdf("snip"); })}
+          onOpenCompressImage={demoMenu("gorsel-sikistir", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("compress-image"); })}
+          onOpenResizeImage={demoMenu("gorsel-boyutlandir", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("resize-image"); })}
+            onOpenApplicationPhoto={demoMenu("basvuru-fotografi", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("application-photo"); })}
+          onOpenUdf={demoMenu("udf-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("udf"); })}
+          onOpenDocConv={demoMenu("txt-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("docconv"); })}
+          onOpenIdcard={demoMenu("kimlik-karti-tek-sayfa", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("idcard"); })}
+          onOpenTts={demoMenu("pdf-sesli-oku", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tts"); })}
+          onOpenHeaderFooter={demoMenu("pdf-ust-alt-bilgi", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("headerfooter"); })}
+          onOpenTiff={demoMenu("tiff-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("tiff"); })}
+          onOpenCv={demoMenu("cv-olustur", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("cv-olustur"); setContentPanel("cv"); })}
+          onOpenSearchable={demoMenu("aranabilir-pdf", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("aranabilir-pdf"); setContentPanel("searchable"); })}
+          onOpenLayout={demoMenu("sayfa-duzeni", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("sayfa-duzeni"); setContentPanel("layout"); })}
+          onOpenFormFill={demoMenu("form-doldur", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("form-doldur"); setContentPanel("formfill"); })}
+          onOpenSignRequest={demoMenu("imza-iste", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("imza-iste"); setContentPanel("signrequest"); })}
+          onOpenMetadata={demoMenu("ustveri-temizle", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("ustveri-temizle"); setContentPanel("metadata"); })}
+          onOpenQr={demoMenu("pdf-qr-ekle", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-qr-ekle"); setContentPanel("qr"); })}
+          onOpenToc={demoMenu("pdf-birlestir-icindekiler", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-birlestir-icindekiler"); setContentPanel("toc"); })}
+          onOpenScan={demoMenu("belge-tara", openScannerFromMenu)}
           onScansClick={accessToken ? handleNavScans : undefined}
           />
           )}
@@ -7378,7 +7442,28 @@ function App() {
               accessToken={accessToken}
             />
           </Suspense>
+          {demo && demoActive ? (
+            <DemoNavChip demo={demo} language={language} placement="bar" onUpgrade={() => setUpgradeModalOpen(true)} />
+          ) : null}
           <div className={`mx-auto w-full max-w-5xl px-2 py-2 sm:px-4 sm:py-3 md:px-8 md:py-4 lg:max-w-6xl ${toolsCollapsed && !narrowShell ? "xl:max-w-[1760px]" : contentPanel === "cv" ? "xl:max-w-[1500px] 2xl:max-w-[1700px]" : "xl:max-w-7xl"}`}>
+            {demoGateScreen ? null : (<DemoLockFrame
+              locked={Boolean(demo && blockedDemoTool(demo, contentPanel, aiModal, selectedFeatureId))}
+              overlay={(() => {
+                // Demoda kapalı araç: ekranı soluk görünür, üstüne kilit kartı biner (ekranı olmayan araçta tek başına kalır).
+                const lockedTool = blockedDemoTool(demo, contentPanel, aiModal, selectedFeatureId);
+                if (!demo || !lockedTool) return null;
+                const entry = DEMO_TOOL_CATALOG.find((t) => t.id === lockedTool);
+                return (
+                  <DemoToolLocked
+                    overlay
+                    demo={demo}
+                    language={language}
+                    toolName={entry?.[language].name ?? lockedTool}
+                    onUpgrade={() => setUpgradeModalOpen(true)}
+                  />
+                );
+              })()}
+            >
             {isAuthenticated &&
             contentPanel !== "tool" &&
             contentPanel !== "ai" &&
@@ -7692,12 +7777,15 @@ function App() {
                   language={language}
                   accessToken={accessToken}
                   isOwner={!user?.isTeamMember}
+                  canPurchase={teamPurchaseRole(user) !== "employee"}
                   currentUserId={user?.id}
                 />
               </Suspense>
             ) : null}
 
-            {contentPanel === "pricing" &&
+            {contentPanel === "pricing" && demo && !demo.payments.open ? (
+              <DemoContactDialog demo={demo} language={language} onClose={() => setContentPanel("subscription")} />
+            ) : contentPanel === "pricing" &&
             accessToken &&
             user &&
             !isTeamMember ? (
@@ -7707,7 +7795,7 @@ function App() {
                   onClose={() => setContentPanel("subscription")}
                   language={language}
                   accessToken={accessToken}
-                  user={user}
+                  user={demo ? { ...user, plan: "FREE" as const } : user}
                   updateProfile={updateProfile}
                   showToast={showToast}
                   onOpenTerms={() => openLegalPage("terms")}
@@ -7752,12 +7840,14 @@ function App() {
                       : "Scan on your phone → «Save to my account» → download, share, or open in a PDF tool here."}
                   </p>
                 </div>
-                <DashboardScannedDocs
-                  language={language}
-                  accessToken={accessToken}
-                  onPickTool={(file, toolId) => void handleScannerPick(file, toolId)}
-                  lockedFeatures={lockedFeatures}
-                />
+                <Suspense fallback={<PageSkeleton />}>
+                  <DashboardScannedDocs
+                    language={language}
+                    accessToken={accessToken}
+                    onPickTool={(file, toolId) => void handleScannerPick(file, toolId)}
+                    lockedFeatures={lockedFeatures}
+                  />
+                </Suspense>
               </section>
             ) : null}
 
@@ -7854,7 +7944,7 @@ function App() {
                   <div className="relative min-h-[180px] md:min-h-[220px] xl:min-h-[260px]">
                     <div
                       className={
-                        !selectedFeatureAllowed
+                        !selectedFeatureAllowed && !demoLockShown
                           ? "pointer-events-none blur-[3px] transition-[filter] duration-200"
                           : undefined
                       }
@@ -7950,11 +8040,9 @@ function App() {
                                   language={language}
                                   disabled={submitting}
                                   maxFileBytes={
-                                    (userBalance?.fileSizeLimitMB ?? 200) >= 999999
+                                    currentFileLimitMB() >= 999999
                                       ? Infinity
-                                      : (userBalance?.fileSizeLimitMB ?? 200) *
-                                        1024 *
-                                        1024
+                                      : currentFileLimitMB() * 1024 * 1024
                                   }
                                   onRejectedType={(names) => {
                                     const label = allowedExtensionsLabel(
@@ -7973,8 +8061,7 @@ function App() {
                                     );
                                   }}
                                   onOversized={(names) => {
-                                    const limitMB =
-                                      userBalance?.fileSizeLimitMB ?? 200;
+                                    const limitMB = currentFileLimitMB();
                                     showToast(
                                       "error",
                                       language === "tr"
@@ -8017,6 +8104,7 @@ function App() {
                               language={language}
                               accept={selectedFeature.accept || "*"}
                               multiple={Boolean(selectedFeature.multiple)}
+                              limitMB={currentFileLimitMB()}
                               disabled={submitting}
                               busy={submitting}
                               compact={uploads.length > 0}
@@ -8025,6 +8113,9 @@ function App() {
                           </div>
                         ) : null}
 
+                        {/* Araç ayarları dosya yüklendikten sonra görünür (dosya istemeyen araçlar hariç). */}
+                        {!toolNeedsUpload || uploads.length > 0 ? (
+                          <>
                         {selectedFeature.id === "split" ? (
                           <>
                             {!["every", "size", "outline"].includes(splitMode) ? (
@@ -8369,16 +8460,27 @@ function App() {
                                   ? "Logo / görsel (isteğe bağlı)"
                                   : "Logo / image (optional)"}
                               </span>
-                              <input
-                                type="file"
-                                accept="image/png,image/jpeg,image/webp"
-                                onChange={(e) => {
-                                  const f = e.target.files?.[0] ?? null;
-                                  setWatermarkImage(
-                                    f && f.size <= 5 * 1024 * 1024 ? f : null,
-                                  );
-                                }}
-                              />
+                              {/* Tarayıcının kendi dosya düğmesi sayfa diline uymaz ("Choose File"): gizlenip kendi düğmemiz gösterilir. */}
+                              <label className="flex cursor-pointer flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 transition hover:bg-white/[0.06] focus-within:ring-2 focus-within:ring-cyan-400/40">
+                                <input
+                                  type="file"
+                                  accept="image/png,image/jpeg,image/webp"
+                                  className="sr-only"
+                                  onChange={(e) => {
+                                    const f = e.target.files?.[0] ?? null;
+                                    setWatermarkImage(
+                                      f && f.size <= 5 * 1024 * 1024 ? f : null,
+                                    );
+                                  }}
+                                />
+                                <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-1.5">
+                                  {language === "tr" ? "Görsel seç" : "Choose image"}
+                                </span>
+                                <span className="min-w-0 break-all">
+                                  {watermarkImage?.name ??
+                                    (language === "tr" ? "Seçilmedi" : "None selected")}
+                                </span>
+                              </label>
                               <span className="field-hint">
                                 {language === "tr"
                                   ? "Bir görsel seçerseniz filigran metin yerine bu görsel olur (PNG, JPG veya WebP, en fazla 5 MB). Saydam PNG'lerin saydamlığı korunur. Açı, boyut, saydamlık ve sayfa aralığı görsel için de geçerlidir."
@@ -9122,6 +9224,10 @@ function App() {
                           </div>
                         ) : null}
 
+                        {selectedFeature.id === "pdf-to-word" && scannedWordWarn ? (
+                          <ScannedWordNote language={language} pages={scannedWordPages} />
+                        ) : null}
+
                         {selectedFeature.id === "pdf-to-excel" ? (
                           <div className="rounded-lg border border-blue-400/20 bg-blue-500/10 px-3 py-2 text-xs text-blue-200/90">
                             {language === "tr"
@@ -9253,6 +9359,9 @@ function App() {
                                 }
                               />
                             </label>
+                          </>
+                        ) : null}
+
                           </>
                         ) : null}
 
@@ -9477,6 +9586,18 @@ function App() {
                                                   {W.inspecting}
                                                 </span>
                                               ) : null}
+                                              {item.inspecting ? (
+                                                <SlowInspectHint text={W.inspectingSlowHint} />
+                                              ) : null}
+                                              {!item.inspecting &&
+                                              rowError(item) ? (
+                                                <span
+                                                  role="alert"
+                                                  style={{ color: "#f87171", fontWeight: 600 }}
+                                                >
+                                                  ⚠ {rowError(item)}
+                                                </span>
+                                              ) : null}
                                               {!item.inspecting &&
                                               item.corrupt ? (
                                                 <span style={{ color: "#f87171", fontWeight: 600 }}>
@@ -9511,6 +9632,16 @@ function App() {
                                               {!item.inspecting &&
                                               !item.corrupt &&
                                               !item.encrypted &&
+                                              item.inspectFailed ? (
+                                                <span className="warning-text">
+                                                  {W.inspectFailedBadge}
+                                                </span>
+                                              ) : null}
+                                              {!item.inspecting &&
+                                              !item.corrupt &&
+                                              !item.encrypted &&
+                                              !item.inspectFailed &&
+                                              !rowError(item) &&
                                               !uploadLimitMessage(
                                                 item,
                                                 selectedFeatureId,
@@ -9682,6 +9813,11 @@ function App() {
                           </div>
                         ) : null}
 
+                        <TotalSizeWarning
+                          message={totalSizeError}
+                          className="field--full"
+                        />
+
                         <button
                           ref={primaryActionRef}
                           data-tour="process"
@@ -9697,7 +9833,7 @@ function App() {
                         </button>
                       </form>
                     </div>
-                    {!selectedFeatureAllowed ? (
+                    {!selectedFeatureAllowed && !demoLockShown ? (
                       <div className="absolute inset-0 z-20 flex flex-col items-center bg-nb-bg/70 px-5 text-center backdrop-blur-sm">
                         {/* Alan uzun olduğundan dikey ortalama mesajı ekranın dışına itiyordu; kaydırırken görünür kalsın diye üste yapışık. */}
                         <div className="sticky top-24 mt-12 flex flex-col items-center sm:mt-20">
@@ -9743,6 +9879,7 @@ function App() {
                 </section>
               </>
             ) : null}
+            </DemoLockFrame>)}
           </div>
           {TOOLSuccessBarActive && toolProgressSuccess ? (
             <ToolSuccessBar
@@ -9793,6 +9930,7 @@ function App() {
               indeterminate={genericProgressIndeterminate}
               elapsedSec={genericToolElapsedSec}
               remainingSec={genericToolRemainingSec}
+              uploading={toolUploadPct !== null}
               fileMb={genericToolFileMb}
               premiumLane={premiumProcessingLane}
               showCancel={showToolCancelButton}
@@ -9801,19 +9939,14 @@ function App() {
           ) : null}
         </div>
 
-        <WorkspaceFooter language={language} onOpenLegal={openLegalPage} onContact={openContactModal} />
+        {/* Sol araç menüsü açıkken alt bölüm de içerik kadar içeriden başlar; yoksa solu menünün altında kalır. */}
+        <div className={`mt-auto flex w-full shrink-0 flex-col transition-[padding] duration-200 ease-out ${narrowShell || toolsCollapsed ? "" : "lg:pl-72"}`}>
+          <WorkspaceFooter language={language} onOpenLegal={openLegalPage} onContact={openContactModal} columnClass={`mx-auto w-full max-w-5xl px-2 sm:px-4 md:px-8 lg:max-w-6xl ${toolsCollapsed && !narrowShell ? "xl:max-w-[1760px]" : contentPanel === "cv" ? "xl:max-w-[1500px] 2xl:max-w-[1700px]" : "xl:max-w-7xl"}`} />
+        </div>
         </div>
 
         {contactModalEl}
 
-        <CookieNotice
-          language={language}
-          visible={shouldShowCookieNotice}
-          onAcceptAll={acceptAllCookies}
-          onAcceptNecessaryOnly={acceptNecessaryOnly}
-          onSavePreferences={saveCookiePreferences}
-          onOpenPrivacy={() => openLegalPage("privacy")}
-        />
         {scanTransferModal}
       </div>
     </CheckoutCurrencyProvider>

@@ -1,3 +1,4 @@
+import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 import { createPortal } from "react-dom";
@@ -242,9 +243,11 @@ export function PdfSnipTool({ language, initialFile }: { language: Language; ini
     [],
   );
 
+  const sizeLimit = useToolSizeLimit(language, { paidCapMB: null });
   const loadFile = useCallback(
     async (file: File) => {
       setError(null);
+      if (sizeLimit.reject([file])) return;
       try {
         const buf = new Uint8Array(await file.arrayBuffer());
         const doc = await pdfjsLib.getDocument({ data: buf.slice() }).promise;
@@ -622,6 +625,8 @@ export function PdfSnipTool({ language, initialFile }: { language: Language; ini
         <div className="tool-form">
           <WorkspaceUploadField
             toolId="pdf-kesit-al"
+            limitMB={sizeLimit.limitMB}
+            warning={sizeLimit.message}
             language={language}
             accept="application/pdf,.pdf"
             label={tr ? "PDF'i buraya sürükle" : "Drag your PDF here"}

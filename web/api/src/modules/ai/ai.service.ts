@@ -4,8 +4,22 @@ import { getSetting } from "../../lib/site-config.service.js";
 import { SITE_SETTING_KEYS } from "../../lib/site-setting-keys.js";
 
 const API_URL = "https://api.anthropic.com/v1/messages";
-/** Maliyet sınırı: belge bu karakter sayısının üstündeyse kırpılır (~15K token). */
-const MAX_DOC_CHARS = 60_000;
+/**
+ * UZUN BELGE KURALI — belge KESİLMEZ.
+ *
+ * Her 60 bin karakter (~15-25K token) 1 hak sayılır; böylece hak başına maliyet belge uzasa da
+ * artmaz. Üst sınırı aşan belge yarım işlenmez, hak düşülmeden reddedilir.
+ */
+export const AI_UNIT_CHARS = 60_000;
+/** Tek işlemde okunabilen en uzun belge (~120 sayfa). En küçük bağlam penceresine de sığar. */
+export const AI_MAX_DOC_CHARS = 360_000;
+/** Karşılaştırmada belge başına üst sınır (iki belge birlikte tek isteğe sığmalı). */
+export const AI_MAX_COMPARE_CHARS = 180_000;
+
+/** Belge uzunluğuna göre düşülecek hak (en az 1). */
+export function docCreditUnits(chars: number): number {
+  return Math.max(1, Math.ceil(Math.min(chars, AI_MAX_DOC_CHARS) / AI_UNIT_CHARS));
+}
 /**
  * ÇEVİRİ ÜCRETLENDİRMESİ — belge boyutuyla orantılı.
  *
@@ -35,6 +49,8 @@ export function totalSegmentChars(segments: string[]): number {
 
 /** Tek bir yapay zekâ isteğinin üst süre sınırı. */
 const AI_REQUEST_TIMEOUT_MS = 90_000;
+/** Uzun belgede (birden çok haklık girdi) tanınan süre. */
+const AI_LONG_REQUEST_TIMEOUT_MS = 240_000;
 
 export type ChatTurn = { role: "user" | "assistant"; content: string };
 type Lang = "tr" | "en";
@@ -66,6 +82,10 @@ export async function isAiEnabledByFlag(): Promise<boolean> {
 
 /** Claude'a tek atımlık istek. Sosyal medya otomasyonu da bu yolu kullanır. */
 export type CallOpts = {
+  /** true → sistem metni (belge) önbelleğe alınır; peş peşe sorularda girdi maliyeti düşer. */
+  cacheSystem?: boolean;
+  /** true → yanıt çıktı sınırına takılıp yarım kaldıysa hata verir (kota harcanmaz). */
+  requireComplete?: boolean;
   /** Varsayılan: env.AI_MODEL */
   model?: string;
   /** Yalnızca düşünme destekleyen modellerde (Sonnet 5.5/Opus 5.5…) gönderilir. */
@@ -117,11 +137,15 @@ export async function callClaude(
       body: JSON.stringify({
         model,
         max_tokens: effectiveMaxTokens,
-        system,
+        system: opts?.cacheSystem ? [{ type: "text", text: system, cache_control: { type: "ephemeral" } }] : system,
         messages,
         ...modelExtras,
       }),
-      signal: AbortSignal.timeout(AI_REQUEST_TIMEOUT_MS),
+      signal: AbortSignal.timeout(
+        system.length + messages.reduce((n, m) => n + m.content.length, 0) > AI_UNIT_CHARS * 1.1
+          ? AI_LONG_REQUEST_TIMEOUT_MS
+          : AI_REQUEST_TIMEOUT_MS,
+      ),
     });
   } catch (err) {
     if (err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError")) {
@@ -134,8 +158,10 @@ export async function callClaude(
     throw new Error(`Claude API ${res.status}: ${detail.slice(0, 300)}`);
   }
   // Düşünen modellerde ilk blok `thinking` olabilir: yalnızca METİN bloklarını birleştir.
-  const data = (await res.json()) as { content?: Array<{ type?: string; text?: string }>; model?: string; usage?: { input_tokens?: number; output_tokens?: number } };
+  const data = (await res.json()) as { content?: Array<{ type?: string; text?: string }>; model?: string; stop_reason?: string; usage?: { input_tokens?: number; output_tokens?: number } };
   recordClaudeUsage(data);
+  // Yarım kalmış yanıt tamamlanmış gibi teslim edilmez (çeviri).
+  if (opts?.requireComplete && data.stop_reason === "max_tokens") throw new Error("AI_OUTPUT_TRUNCATED");
   return (data.content ?? [])
     .filter((b) => (b.type ?? "text") === "text" && typeof b.text === "string")
     .map((b) => b.text as string)
@@ -145,7 +171,8 @@ export async function callClaude(
 
 /** PDF metnini profesyonel, zengin ve yapılandırılmış biçimde özetler. */
 export async function summarizeDocument(text: string, lang: Lang): Promise<string> {
-  const doc = text.slice(0, MAX_DOC_CHARS);
+  const doc = text.slice(0, AI_MAX_DOC_CHARS);
+  const maxTokens = 3500 + 500 * (docCreditUnits(doc.length) - 1);
   const system =
     lang === "tr"
       ? `Sen üst düzey bir belge analisti ve özetleme uzmanısın. Verilen PDF belgesini TÜRKÇE, PROFESYONEL ve KAPSAMLI biçimde özetle.
@@ -213,7 +240,7 @@ FOCUS EXAMPLES BY TYPE:
 - Financial → period, income/expense, profit/loss, notable items, projections.
 
 RULES: Use ONLY info from the document, NEVER invent. Don't state data you're unsure about. If a section has no concrete information, OMIT that heading entirely — NEVER leave an empty heading. Fluent, professional, objective tone. No redundancy.`;
-  return callClaude(system, [{ role: "user", content: doc }], 2500);
+  return callClaude(system, [{ role: "user", content: doc }], maxTokens, { requireComplete: true });
 }
 
 /** Çıkarılan yapılandırılmış veri şeması (frontend ile paylaşılır). */
@@ -226,7 +253,7 @@ export type ExtractedData = {
 
 /** PDF'ten yapılandırılmış veri çıkarır (fatura/ihale/tablo → alanlar + kalemler). */
 export async function extractData(text: string, lang: Lang): Promise<ExtractedData> {
-  const doc = text.slice(0, MAX_DOC_CHARS);
+  const doc = text.slice(0, AI_MAX_DOC_CHARS);
   const system =
     lang === "tr"
       ? `Sen bir belge veri-çıkarma uzmanısın. Verilen PDF metninden yapılandırılmış veriyi çıkar.
@@ -249,7 +276,9 @@ Respond ONLY with the following JSON schema, with NO other text (NO markdown/bac
 {"docType":"...","fields":[{"label":"...","value":"..."}],"tables":[{"title":"...","columns":["..."],"rows":[["..."]]}],"note":"..."}
 
 RULES: Use only info from the document, NEVER invent. Skip fields not present. Keep money/date values as in the document. tables = [] if none. note is short (one sentence) or empty.`;
-  const raw = await callClaude(system, [{ role: "user", content: doc }], 2500);
+  const raw = await callClaude(system, [{ role: "user", content: doc }], 3000 + 800 * (docCreditUnits(doc.length) - 1), {
+    requireComplete: true,
+  });
   // Model bazen ``` ile sarar — temizle, sonra ilk { ... } bloğunu ayıkla.
   let jsonText = raw.replace(/^```(?:json)?/i, "").replace(/```$/i, "").trim();
   const first = jsonText.indexOf("{");
@@ -286,7 +315,17 @@ export type SensitiveItem = { type: string; value: string };
 /** Belgedeki hassas/kişisel verileri bulur (isim, adres, kimlik, hesap no vb.).
  * Regex'in kaçırdığı bağlamsal PII için. Döndürülen value'lar belgede GEÇTİĞİ gibi olmalı. */
 export async function detectSensitive(text: string, lang: Lang): Promise<SensitiveItem[]> {
-  const doc = text.slice(0, MAX_DOC_CHARS);
+  // Uzun belge parça parça taranır: tek istekte uzun liste yarıda kesilir ve veri kaçar.
+  const chunks = splitForTranslation(text.slice(0, AI_MAX_DOC_CHARS), AI_UNIT_CHARS).filter((chunk) => chunk.trim());
+  const found = new Map<string, SensitiveItem>();
+  for (let i = 0; i < chunks.length; i += 3) {
+    const batch = await Promise.all(chunks.slice(i, i + 3).map((chunk) => detectSensitiveChunk(chunk, lang)));
+    for (const item of batch.flat()) found.set(`${item.type}|${item.value}`, item);
+  }
+  return [...found.values()];
+}
+
+async function detectSensitiveChunk(doc: string, lang: Lang): Promise<SensitiveItem[]> {
   const system =
     lang === "tr"
       ? `Bir belgedeki KİŞİSEL/HASSAS verileri tespit eden bir uzmansın. KAPSAMLI davran: aşağıdaki türlerin HEPSİNİ ara.
@@ -345,7 +384,7 @@ When in doubt, INCLUDE it — the user reviews and ticks each item, so extra sug
 Do NOT include generic headings/terms that would make the document unreadable (e.g. bare labels like "Total", "Address"). If none, items: [].`;
   // 1500 → 3000: kategoriler genişledi, uzun belgelerde JSON yarıda kesilip
   // parse hatası veriyordu (catch → items: [] yani "hiçbir şey bulunamadı").
-  const raw = await callClaude(system, [{ role: "user", content: doc }], 3000);
+  const raw = await callClaude(system, [{ role: "user", content: doc }], 6000, { requireComplete: true });
   let jsonText = raw.replace(/^```(?:json)?/i, "").replace(/```$/i, "").trim();
   const first = jsonText.indexOf("{");
   const last = jsonText.lastIndexOf("}");
@@ -354,7 +393,8 @@ Do NOT include generic headings/terms that would make the document unreadable (e
   try {
     parsed = JSON.parse(jsonText);
   } catch {
-    return [];
+    // Okunamayan yanıt "hiçbir şey bulunamadı" sayılmaz: hata verilir, hak iade edilir.
+    throw new Error("AI_REDACT_PARSE");
   }
   const rawItems: Array<{ type?: unknown; value?: unknown }> = Array.isArray(parsed.items) ? parsed.items : [];
   return rawItems
@@ -370,8 +410,8 @@ export type CompareResult = {
 
 /** İki belgeyi karşılaştırır; anlamlı farkları (eklenen/çıkarılan/değişen) çıkarır. */
 export async function compareDocuments(textA: string, textB: string, lang: Lang): Promise<CompareResult> {
-  const a = textA.slice(0, 30_000);
-  const b = textB.slice(0, 30_000);
+  const a = textA.slice(0, AI_MAX_COMPARE_CHARS);
+  const b = textB.slice(0, AI_MAX_COMPARE_CHARS);
   const system =
     lang === "tr"
       ? `İki belgeyi (A = eski/ilk sürüm, B = yeni/ikinci sürüm) karşılaştıran bir analiz uzmanısın.
@@ -384,7 +424,12 @@ Find MEANINGFUL differences: added clauses/sections, removed ones, and changed o
 Respond ONLY with this JSON schema, with NO other text (NO markdown/backticks):
 {"summary":"...","changes":[{"type":"added|removed|changed","title":"...","detail":"..."}]}
 type: "added" (in B, not in A), "removed" (in A, not in B), "changed" (in both but different). title is a short heading; detail clearly describes the A→B change. summary is a one-two sentence overall assessment. If no differences, changes: [].`;
-  const raw = await callClaude(system, [{ role: "user", content: `--- BELGE A ---\n${a}\n\n--- BELGE B ---\n${b}` }], 3000);
+  const raw = await callClaude(
+    system,
+    [{ role: "user", content: `--- BELGE A ---\n${a}\n\n--- BELGE B ---\n${b}` }],
+    3500 + 700 * (docCreditUnits(a.length + b.length) - 1),
+    { requireComplete: true },
+  );
   let jsonText = raw.replace(/^```(?:json)?/i, "").replace(/```$/i, "").trim();
   const first = jsonText.indexOf("{");
   const last = jsonText.lastIndexOf("}");
@@ -412,13 +457,57 @@ const TRANSLATE_LANGS: Record<string, string> = {
   zh: "Chinese (Simplified)", ja: "Japanese", nl: "Dutch",
 };
 
-/** PDF metnini hedef dile çevirir; yapı/format korunur. */
+/** Düz metin çevirisinde tek model çağrısına verilen en uzun parça (çıktı sınırına rahat sığar). */
+const TRANSLATE_CHUNK_CHARS = 12_000;
+const TRANSLATE_PARALLEL = 3;
+
+/** Metni paragraf/satır/boşluk sınırlarından, hiçbir karakter kaybetmeden parçalara böler. */
+export function splitForTranslation(text: string, size = TRANSLATE_CHUNK_CHARS): string[] {
+  const parts: string[] = [];
+  let rest = text;
+  while (rest.length > size) {
+    const window = rest.slice(0, size);
+    let cut = window.lastIndexOf("\n\n");
+    if (cut < size / 2) cut = window.lastIndexOf("\n");
+    if (cut < size / 2) cut = window.lastIndexOf(" ");
+    if (cut < size / 2) cut = size - 1;
+    parts.push(rest.slice(0, cut + 1));
+    rest = rest.slice(cut + 1);
+  }
+  if (rest) parts.push(rest);
+  return parts;
+}
+
+/** Düz metin çevirisinde düşülecek hak: her 20 bin karakter 1 hak (en az 1). */
+export function translationTextCreditCost(text: string): number {
+  return Math.max(1, Math.ceil(text.length / TRANSLATE_CHARS_PER_CREDIT));
+}
+
+/** PDF metnini hedef dile çevirir; yapı/format korunur. Metnin TAMAMI çevrilir, kesilmez. */
 export async function translateDocument(text: string, targetCode: string): Promise<string> {
-  const doc = text.slice(0, MAX_DOC_CHARS);
   const target = TRANSLATE_LANGS[targetCode] ?? "English";
   const system = `You are a professional translator. Translate the document below into ${target}.
 Preserve the meaning, tone, structure and layout: keep headings, paragraphs, lists and tables (use markdown for structure). Translate names/terms naturally; keep numbers, dates, codes and proper nouns intact. Do NOT add any commentary, notes or explanations. Output ONLY the translated document.`;
-  return callClaude(system, [{ role: "user", content: doc }], 8000, { thinking: false });
+  const parts = splitForTranslation(text).filter((part) => part.trim());
+  const out = new Array<string>(parts.length);
+  let next = 0;
+  let failed = false;
+  const worker = async () => {
+    while (!failed && next < parts.length) {
+      const i = next++;
+      try {
+        out[i] = await callClaude(system, [{ role: "user", content: parts[i]! }], 8000, {
+          thinking: false,
+          requireComplete: true,
+        });
+      } catch (error) {
+        failed = true;
+        throw error;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(TRANSLATE_PARALLEL, parts.length) }, worker));
+  return out.join("\n\n");
 }
 
 function extractJsonArray(s: string): string {
@@ -514,12 +603,12 @@ export async function chatWithDocument(
   question: string,
   lang: Lang,
 ): Promise<string> {
-  const doc = text.slice(0, MAX_DOC_CHARS);
+  const doc = text.slice(0, AI_MAX_DOC_CHARS);
   const system =
     lang === "tr"
       ? `Aşağıdaki PDF belgesine dayanarak kullanıcının sorularını TÜRKÇE yanıtla. YALNIZCA belgedeki bilgiyi kullan; belgede yoksa "Bu bilgi belgede yok." de. Kısa ve net ol.\n\n--- BELGE ---\n${doc}`
       : `Answer the user's questions based ONLY on the following PDF document. If the answer isn't in the document, say "This isn't in the document." Be concise and clear.\n\n--- DOCUMENT ---\n${doc}`;
   // Son 8 turu bağlama al (maliyet sınırı), ardından yeni soru.
   const messages: ChatTurn[] = [...history.slice(-8), { role: "user", content: question }];
-  return callClaude(system, messages, 800);
+  return callClaude(system, messages, 1500, { cacheSystem: true });
 }

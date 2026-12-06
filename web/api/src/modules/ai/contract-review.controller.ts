@@ -1,3 +1,6 @@
+import { assertDemoAiAllowed } from "../demo/demo.guard.js";
+import { isDemoUser, loadDemoContext } from "../demo/demo.state.js";
+import { demoAiToolDecision } from "../demo/demo.ai-access.js";
 import { randomUUID } from "node:crypto";
 import type { Request, Response } from "express";
 import { HttpError } from "../../lib/http-error.js";
@@ -9,8 +12,8 @@ import {
   reserveAiQuota,
   refundAiQuota,
   reservePurchasedCredits,
-  refundPurchasedCredits,
-} from "./ai.quota.js";
+  aiHoldMessage,
+  refundPurchasedCredits, type AiReceipt } from "./ai.quota.js";
 import { contractAuditCredits, quickScanCredits } from "../../lib/plan-catalogue.js";
 import {
   prescanContract,
@@ -154,18 +157,29 @@ function clientIpFromRequest(request: Request): string | null {
   return typeof raw === "string" ? raw : null;
 }
 
+function parseReceipt(raw: string | null | undefined): AiReceipt | undefined {
+  if (!raw) return undefined;
+  try {
+    const r = JSON.parse(raw) as AiReceipt;
+    return Array.isArray(r.bonus) ? r : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Düşülen hak/krediyi geri yükler (aylık hak → kredi sırası `refundAiQuota` içinde). */
-async function giveBack(userId: string, mode: string, units: number): Promise<void> {
+async function giveBack(userId: string, mode: string, units: number, chargeDetail?: string | null): Promise<void> {
   const u = await prisma.user.findUnique({ where: { id: userId }, select: { plan: true, role: true } });
-  if (mode === "quick") await refundAiQuota(userId, String(u?.plan ?? ""), String(u?.role ?? ""), units);
-  else await refundPurchasedCredits(userId, String(u?.role ?? ""), units);
+  const receipt = parseReceipt(chargeDetail);
+  if (mode === "quick") await refundAiQuota(userId, String(u?.plan ?? ""), String(u?.role ?? ""), units, receipt);
+  else await refundPurchasedCredits(userId, String(u?.role ?? ""), units, receipt);
 }
 
 /** İşi başarısız işaretle ve (yalnızca bir kez) iade et. Hata iade sırasında olsa bile işlem sürer. */
 async function failAndRefund(jobId: string, reason: string): Promise<void> {
   try {
     const claim = await claimRefund(jobId, reason);
-    if (claim) await giveBack(claim.userId, claim.mode, claim.units);
+    if (claim) await giveBack(claim.userId, claim.mode, claim.units, claim.chargeDetail);
   } catch (e) {
     logApiFailure({ service: "contract-review", operation: "refund-failed", message: `${jobId}: ${e instanceof Error ? e.message.slice(0, 160) : "unknown"}` });
   }
@@ -195,14 +209,22 @@ export async function recoverContractReviewJobs(): Promise<number> {
 export async function isContractReviewOpen(role: string | undefined): Promise<boolean> {
   return isAiToolOpen("sozlesme-denetci", role);
 }
-async function assertContractReviewOpen(role: string | undefined): Promise<void> {
-  if (!(await isContractReviewOpen(role))) throw new HttpError(503, await aiToolClosedMessage("sozlesme-denetci"));
+async function assertContractReviewOpen(u: { id: string; role?: string }): Promise<void> {
+  const decision = await demoAiToolDecision(u.id, u.role, "sozlesme-denetci");
+  if (decision) {
+    if (!decision.open) throw new HttpError(403, "Bu yapay zekâ aracı demo hesabınızda kapalı.");
+    return;
+  }
+  if (!(await isContractReviewOpen(u.role))) throw new HttpError(503, await aiToolClosedMessage("sozlesme-denetci"));
 }
 
 export async function prescanContractController(req: Request, res: Response): Promise<void> {
   const u = req.authUser;
   if (!u) throw new HttpError(401, "Oturum gerekli.");
-  await assertContractReviewOpen(u.role);
+  await assertContractReviewOpen(u);
+  // Demo: ön tarama da maliyet doğurur; iki denetim türünden en az biri açık olmalı.
+  const demo = u.role === "ADMIN" ? null : await loadDemoContext(u.id);
+  if (demo) await assertDemoAiAllowed(demo, demo.config.ai.contractDeep ? "contract-review" : "contract-quick");
   const text = typeof req.body?.text === "string" ? req.body.text : "";
   checkText(text);
   if (prescanBusy.has(u.id)) throw new HttpError(409, "Önceki belge hâlâ taranıyor. Lütfen bekleyin.");
@@ -244,7 +266,7 @@ export async function prescanContractController(req: Request, res: Response): Pr
 export async function startContractReviewController(req: Request, res: Response): Promise<void> {
   const u = req.authUser;
   if (!u) throw new HttpError(401, "Oturum gerekli.");
-  await assertContractReviewOpen(u.role);
+  await assertContractReviewOpen(u);
 
   const text = typeof req.body?.text === "string" ? req.body.text : "";
   checkText(text);
@@ -318,7 +340,11 @@ export async function startContractReviewController(req: Request, res: Response)
     res.status(429).json({
       error: "quota_exceeded",
       message:
-        mode === "quick"
+        quota.demo
+          ? "Demo hesabınızdaki hak bu denetim için yetmiyor. Paket ya da kredi satın alabilir, ya da bizimle iletişime geçebilirsiniz."
+          : mode === "quick" && quota.hold
+          ? aiHoldMessage(quota.hold, units)
+          : mode === "quick"
           ? `Hızlı tarama ${units} hak harcar (önce aylık hakkınızdan, bitince krediden). Aylık hakkınız ve krediniz yetmiyor; ek kredi paketi alabilirsiniz.`
           : `Detaylı denetim ${units} KREDİ harcar (belge uzunluğuna göre) ve aylık hakkınızdan düşmez, yalnız satın alınan kredi kullanılır. Krediniz yetmiyor; ek kredi paketi alabilirsiniz.`,
       quota,
@@ -337,6 +363,7 @@ export async function startContractReviewController(req: Request, res: Response)
       mode,
       units,
       chargeSource: isAdmin ? "admin_exempt" : mode === "quick" ? "monthly_then_credit" : "credit",
+      chargeDetail: JSON.stringify(reserved),
       chars: text.length,
       docSha256: sha256Hex(text),
       consentVersion: consent.version.slice(0, 40),
@@ -344,7 +371,7 @@ export async function startContractReviewController(req: Request, res: Response)
       userAgent: typeof ua === "string" ? ua.slice(0, 1024) : null,
     });
   } catch (e) {
-    await (isAdmin ? Promise.resolve() : giveBack(u.id, mode, units)).catch(() => undefined);
+    await (isAdmin ? Promise.resolve() : giveBack(u.id, mode, units, JSON.stringify(reserved))).catch(() => undefined);
     logApiFailure({ service: "contract-review", operation: "ledger-create", message: e instanceof Error ? e.message.slice(0, 200) : "unknown" });
     throw new HttpError(503, "İşlem kaydı oluşturulamadı; hak/kredi düşülmedi. Lütfen tekrar deneyin.");
   }
@@ -460,6 +487,7 @@ export async function contractReviewDownloadController(req: Request, res: Respon
   await prisma.downloadLog.create({
     data: {
       userId: u.id,
+      isDemo: await isDemoUser(u.id),
       resultId: `${id}:${kind}:${sha}`,
       toolId: "sozlesme-denetci",
       clientIp: clientIpFromRequest(req),

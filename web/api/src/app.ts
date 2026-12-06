@@ -1,3 +1,4 @@
+import { registerDemoJobs } from "./jobs/demoJobs.js";
 import compression from "compression";
 import cookieParser from "cookie-parser";
 import cors from "cors";
@@ -197,21 +198,29 @@ app.use("/api", apiRouter);
 // rate-limiter'ı var; yalnız IP-bazlı abuse bloğu eklenir (defense-in-depth).
 app.use("/v1", abuseBlockMiddleware, v1Router);
 
-registerTeamJobs();
+// Yalnız kendi veritabanını düzenleyen, zararsız görevler her ortamda çalışır.
 registerDataRetentionJobs();
-registerHealthMonitorJobs();
-registerErrorTriageJobs();
-registerInvoiceScheduleJobs();
-registerReturnInvoiceJobs();
-registerIysReminderJobs();
-registerSubscriptionJobs();
-registerLifecycleEmailJobs();
-registerCheckoutRecoveryJobs();
 registerCheckoutExpiryJobs();
-registerLimitReachedEmailJobs();
 registerPlanOverrideJobs();
-registerSocialPostJobs();
-registerContractReviewJobs();
+registerDemoJobs();
+
+// E-posta atan / dış servise (fatura, yapay zeka, sosyal medya) istek yapan görevler YALNIZ canlıda
+// çalışır. Yerel geliştirme veritabanındaki deneme hesaplarına gerçek e-posta gitmesin, yerel açılış
+// yanlış alarm veya masraf üretmesin diye (İYS hatırlatması buna yol açmıştı).
+if (env.NODE_ENV === "production") {
+  registerTeamJobs();
+  registerHealthMonitorJobs();
+  registerErrorTriageJobs();
+  registerInvoiceScheduleJobs();
+  registerReturnInvoiceJobs();
+  registerIysReminderJobs();
+  registerSubscriptionJobs();
+  registerLifecycleEmailJobs();
+  registerCheckoutRecoveryJobs();
+  registerLimitReachedEmailJobs();
+  registerSocialPostJobs();
+  registerContractReviewJobs();
+}
 
 // İstek yolunu sorgu dizesi olmadan döndürür; günlük ve hata kayıtlarında tutarlı anahtar üretir.
 // Express'te path ve originalUrl farklı bağlamlarda farklı değerler verebileceği için tek yerde toplanır.
@@ -234,6 +243,7 @@ function skipDuplicateHttpErrorLog(request: express.Request, statusCode: number)
   const authFormRoutes =
     p === "/api/auth/login" ||
     p.endsWith("/auth/login") ||
+    p.endsWith("/auth/nbadmin") ||
     p === "/api/auth/register" ||
     p.endsWith("/auth/register");
   return authFormRoutes;

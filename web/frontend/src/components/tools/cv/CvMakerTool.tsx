@@ -538,7 +538,7 @@ function CvMakerInner({ language, accessToken, onLogin, onRegister, onUpgrade, i
         </>
       )}
       {signedIn ? (
-        <button type="button" onClick={() => { setTab(tab === "edit" ? "preview" : "edit"); window.scrollTo(0, 0); document.querySelector(".app-shell__scroll")?.scrollTo({ top: 0 }); }} className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-40 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 px-5 py-3 text-[14px] font-bold text-white shadow-[0_14px_34px_-8px_rgba(59,130,246,0.9)] ring-1 ring-white/20 lg:hidden">
+        <button type="button" onClick={() => { setTab(tab === "edit" ? "preview" : "edit"); window.scrollTo(0, 0); document.querySelector(".app-shell__scroll")?.scrollTo({ top: 0 }); }} className="nb-above-cookie fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-40 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 px-5 py-3 text-[14px] font-bold text-white shadow-[0_14px_34px_-8px_rgba(59,130,246,0.9)] ring-1 ring-white/20 lg:hidden">
           {tab === "edit" ? <><Eye className="h-4 w-4" />{tr ? "CV'mi gör" : "See my CV"}</> : <><PencilLine className="h-4 w-4" />{tr ? "Düzenlemeye dön" : "Back to editing"}</>}
         </button>
       ) : null}

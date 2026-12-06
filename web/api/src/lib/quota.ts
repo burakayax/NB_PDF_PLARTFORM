@@ -1,14 +1,28 @@
-import type { Organization, User } from "@prisma/client";
+import type { Organization, Prisma, User } from "@prisma/client";
 import { prisma } from "./prisma.js";
 import { createOrganizationForUser, revertExpiredOverride } from "../modules/organization/organization.service.js";
 import { getPlanDefinitionsResolved } from "../modules/subscription/plan-runtime.js";
 import { isFeatureKey } from "../modules/subscription/subscription.config.js";
-import { PLAN_LIMITS, businessMonthlyOps } from "./plan-catalogue.js";
+import { PLAN_LIMITS, MAX_SERVER_BATCH, businessMonthlyOps } from "./plan-catalogue.js";
+import { ownerGrantsBusiness } from "./team-entitlement.js";
+import { recordTeamActivity } from "./team-activity.js";
 import { getSavedLimits, type SavedLimits } from "./packages-config.service.js";
+import { totalExtraSeats } from "./team-entitlement.js";
+import { loadDemoContext, type DemoContext } from "../modules/demo/demo.state.js";
+import {
+  chargeDemoOperation,
+  decideDemoOperation,
+  demoDenialMessage,
+  DemoLimitRace,
+  noteBlockedAttempt,
+} from "../modules/demo/demo.guard.js";
+import { addToCounter, COUNTER, readCounters } from "../modules/demo/demo.counters.js";
 
 export interface QuotaCheckResult {
   allowed: boolean;
   reason?: string;
+  /** Demo hesabında kullanıcıya gösterilecek ret cümlesi. */
+  message?: string;
   resetAt?: Date;
   dailyUsed?: number;
   dailyLimit?: number | null;
@@ -17,6 +31,8 @@ export interface QuotaCheckResult {
   watermarkEnabled?: boolean;
   fileSizeLimitMB?: number;
   batchLimit?: number;
+  /** Geçerli paket (aktif ekip üyesinde BUSINESS). PDF sunucusu yoğunlukta iş sırasını buna göre verir. */
+  plan?: string;
 }
 
 /**
@@ -38,7 +54,8 @@ export const OPERATION_WEIGHTS: Readonly<Record<string, number>> = {
 };
 
 export function operationWeight(toolType: string): number {
-  const w = OPERATION_WEIGHTS[toolType];
+  // Toplu işlem ("batch-<araç>") dosya başına o aracın ağırlığıyla sayılır.
+  const w = OPERATION_WEIGHTS[toolType.replace(/^batch-/, "")];
   return Number.isInteger(w) && w >= 1 ? w : 1;
 }
 
@@ -65,14 +82,14 @@ export function effectiveOrgLimits(
     return {
       monthly: businessMonthlyOps(extraSeats, b?.monthlyOperationLimit ?? PLAN_LIMITS.BUSINESS.monthlyOperationLimit),
       fileSizeLimitMB: b?.fileSizeLimitMB ?? PLAN_LIMITS.BUSINESS.fileSizeLimitMB,
-      batchLimit: b?.batchLimit ?? PLAN_LIMITS.BUSINESS.batchLimit,
+      batchLimit: Math.min(MAX_SERVER_BATCH, b?.batchLimit ?? PLAN_LIMITS.BUSINESS.batchLimit),
     };
   }
   const p = saved?.[org.plan as keyof SavedLimits];
   return {
     monthly: p?.monthlyOperationLimit ?? org.monthlyOperationLimit,
     fileSizeLimitMB: p?.fileSizeLimitMB ?? org.fileSizeLimitMB,
-    batchLimit: p?.batchLimit ?? org.batchLimit,
+    batchLimit: Math.min(MAX_SERVER_BATCH, p?.batchLimit ?? org.batchLimit),
   };
 }
 
@@ -83,14 +100,15 @@ async function extraSeatsForOrg(
 ): Promise<number> {
   const team = await db.team.findFirst({
     where: { owner: { organizationId: orgId } },
-    select: { extraSeats: true },
+    select: { extraSeats: true, seatGrants: true },
   });
-  return team?.extraSeats ?? 0;
+  return team ? totalExtraSeats(team) : 0;
 }
 
 /**
  * Aktif ekibin üyesiyse: işlemlerin düşeceği HAVUZ org'u (ekip sahibinin org'u). Üye değilse,
- * ekip aboneliği bitmişse ya da sahibin org'u bulunamazsa null (üye kendi planına bakılır).
+ * sahibin paketi bitmişse ya da sahibin org'u bulunamazsa null (üye kendi planına bakılır).
+ * Karar yalnız ekip satırındaki bayrağa değil, sahibin GERÇEK paketine bakılarak verilir.
  */
 async function teamPoolOrg(
   db: Pick<typeof prisma, "team" | "user">,
@@ -103,7 +121,7 @@ async function teamPoolOrg(
     where: { id: user.teamOwnerId },
     include: { organization: true },
   });
-  return owner?.organization ?? null;
+  return ownerGrantsBusiness(owner) ? (owner?.organization ?? null) : null;
 }
 
 function getNextMidnightInTimezone(timezone: string): Date {
@@ -209,6 +227,107 @@ async function resetMonthlyIfNeeded(
   return org;
 }
 
+type UserWithOrg = User & { organization: Organization | null };
+
+async function demoOrg(user: UserWithOrg): Promise<Organization> {
+  const org = user.organization ?? (await createOrganizationForUser(user.id, user.name ?? user.email, "FREE"));
+  return resetDailyIfNeeded(org, user.timezone || "Europe/Istanbul");
+}
+
+async function checkDemoQuota(
+  user: UserWithOrg,
+  demo: DemoContext,
+  toolType: string,
+  fileCount: number,
+  totalSizeMB: number,
+): Promise<QuotaCheckResult> {
+  const org = await demoOrg(user);
+  const denial = await decideDemoOperation(demo, {
+    toolType,
+    fileCount,
+    totalSizeMB,
+    weight: operationWeight(toolType),
+    dayUsed: org.currentDayOperations,
+  });
+  const used = (await readCounters(demo.account.id))[COUNTER.ops] ?? 0;
+  const numbers = {
+    dailyUsed: org.currentDayOperations,
+    dailyLimit: demo.config.ops.daily,
+    monthlyUsed: used,
+    monthlyLimit: demo.config.ops.total,
+  };
+  if (denial) {
+    if (denial.reason === "tool_not_allowed_on_plan") await noteBlockedAttempt(demo.account.id, toolType);
+    const resetAt =
+      denial.reason === "daily_limit_reached" ? getNextMidnightInTimezone(user.timezone || "Europe/Istanbul") : undefined;
+    return { allowed: false, reason: denial.reason, message: demoDenialMessage(denial.reason, demo), resetAt, ...numbers };
+  }
+  return {
+    allowed: true,
+    plan: demo.account.plan,
+    watermarkEnabled: false,
+    fileSizeLimitMB: demo.config.fileSizeLimitMB,
+    batchLimit: demo.config.batchLimit,
+    ...numbers,
+  };
+}
+
+/** Demo için kontrol + düşüm; çağıranın transaction'ı içinde çalışır. */
+async function checkAndIncrementDemo(
+  tx: Prisma.TransactionClient,
+  user: UserWithOrg,
+  demo: DemoContext,
+  toolType: string,
+  fileCount: number,
+  totalSizeMB: number,
+  processingTimeMs?: number,
+): Promise<QuotaCheckResult> {
+  let org = user.organization;
+  if (!org) return { allowed: false, reason: "no_organization" };
+  if (isNewDayInTimezone(org.lastDailyReset, user.timezone || "Europe/Istanbul")) {
+    org = await tx.organization.update({
+      where: { id: org.id },
+      data: { currentDayOperations: 0, bonusDailyOperations: 0, lastDailyReset: new Date() },
+    });
+  }
+  const weight = operationWeight(toolType);
+  const denial = await decideDemoOperation(
+    demo,
+    { toolType, fileCount, totalSizeMB, weight, dayUsed: org.currentDayOperations },
+    tx,
+  );
+  if (denial) return { allowed: false, reason: denial.reason, message: demoDenialMessage(denial.reason, demo) };
+  await chargeDemoOperation(demo, toolType, weight, tx);
+  await tx.organization.update({
+    where: { id: org.id },
+    data: { currentDayOperations: { increment: weight }, currentMonthOperations: { increment: weight } },
+  });
+  await tx.user.update({ where: { id: user.id }, data: { totalOperationsCount: { increment: 1 } } });
+  await tx.operationLog.create({
+    data: {
+      userId: user.id,
+      organizationId: org.id,
+      toolType,
+      fileCount,
+      totalFileSizeMB: totalSizeMB,
+      isBatch: fileCount > 1,
+      status: "SUCCESS",
+      processingTimeMs: processingTimeMs ?? null,
+    },
+  });
+  const used = (await readCounters(demo.account.id, tx))[COUNTER.ops] ?? 0;
+  return {
+    allowed: true,
+    plan: demo.account.plan,
+    dailyUsed: org.currentDayOperations + weight,
+    dailyLimit: demo.config.ops.daily,
+    monthlyUsed: used,
+    monthlyLimit: demo.config.ops.total,
+    watermarkEnabled: false,
+    fileSizeLimitMB: demo.config.fileSizeLimitMB,
+  };
+}
+
 export async function checkQuota(
   userId: string,
   toolType: string,
@@ -229,6 +348,7 @@ export async function checkQuota(
     return {
       allowed: true,
       reason: "admin_bypass",
+      plan: "BUSINESS",
       fileSizeLimitMB: 999999,
       watermarkEnabled: false,
       batchLimit: 999,
@@ -238,6 +358,10 @@ export async function checkQuota(
       monthlyLimit: null,
     };
   }
+
+  // DEMO HESABI: paket sınırları yerine panelden verilen demo kuralları geçerlidir.
+  const demo = await loadDemoContext(userId);
+  if (demo) return checkDemoQuota(user, demo, toolType, fileCount, totalSizeMB);
 
   // Aktif Business ekibinin üyesi: işlemler ekip sahibinin HAVUZUNDAN düşer (Business sınırları
   // geçerlidir; "sınırsız" değil). Ekip aboneliği bitmişse üye kendi planının kotasına döner.
@@ -300,6 +424,18 @@ export async function checkQuota(
     }
   }
 
+  // Toplu işlemde her dosya hak sayılır: tamamına yetecek hak yoksa hiç başlamaz.
+  if (fileCount > 1 && lim.monthly < 999999) {
+    if (currentOrg.currentMonthOperations + fileCount * operationWeight(toolType) > lim.monthly) {
+      return {
+        allowed: false,
+        reason: "monthly_limit_reached",
+        monthlyUsed: currentOrg.currentMonthOperations,
+        monthlyLimit: lim.monthly,
+      };
+    }
+  }
+
   // Check daily limit (kullanıcıya özel limit + bugünlük bonus dahil)
   const effDailyLimit = effectiveDailyLimit(currentOrg, savedLimits);
   if (effDailyLimit !== null) {
@@ -329,6 +465,7 @@ export async function checkQuota(
 
   return {
     allowed: true,
+    plan: poolOrg ? "BUSINESS" : currentOrg.plan,
     dailyUsed: currentOrg.currentDayOperations,
     dailyLimit: effDailyLimit,
     monthlyUsed: currentOrg.currentMonthOperations,
@@ -356,6 +493,11 @@ export async function incrementQuota(
   // Aktif Business ekibinin üyesi: sayaç ekip havuzunda (sahibin org'u) tutulur.
   const countOrg = (await teamPoolOrg(prisma, user)) ?? user.organization;
   if (!countOrg) return;
+  const demo = await loadDemoContext(userId);
+  if (demo) {
+    await addToCounter(demo.account.id, COUNTER.ops, operationWeight(toolType));
+    await addToCounter(demo.account.id, COUNTER.tool(toolType.replace(/^batch-/, "")), operationWeight(toolType));
+  }
 
   await prisma.$transaction([
     prisma.organization.update({
@@ -382,6 +524,7 @@ export async function incrementQuota(
       },
     }),
   ]);
+  if (user.isTeamMember) await recordTeamActivity(userId, toolType);
 }
 
 /**
@@ -395,7 +538,8 @@ export async function checkAndIncrementQuota(
   totalSizeMB: number,
   processingTimeMs?: number,
 ): Promise<QuotaCheckResult> {
-  return prisma.$transaction(async (tx) => {
+  let teamMember = false;
+  const run = () => prisma.$transaction(async (tx): Promise<QuotaCheckResult> => {
     const user = await tx.user.findUnique({
       where: { id: userId },
       include: { organization: true },
@@ -424,14 +568,13 @@ export async function checkAndIncrementQuota(
       return { allowed: true, reason: "admin_bypass", fileSizeLimitMB: 999999, watermarkEnabled: false, batchLimit: 999, dailyUsed: 0, dailyLimit: null, monthlyUsed: 0, monthlyLimit: null };
     }
 
+    const demo = await loadDemoContext(userId, tx);
+    if (demo) return checkAndIncrementDemo(tx, user, demo, toolType, fileCount, totalSizeMB, processingTimeMs);
+
     // Aktif Business ekibinin üyesi: sınırlar ve sayaç ekip sahibinin HAVUZUNDADIR (Business sınırları
-    // geçerli; ekip aboneliği bitmişse üye kendi planına döner). Yalnızca ekip sahibinin org kaydı
-    // bulunamayan nadir durumda eski davranış (izin) korunur.
+    // geçerli; sahibin paketi bitmişse üye kendi planına döner).
     const poolOrg = await teamPoolOrg(tx, user);
-    if (user.isTeamMember && user.teamOwnerId && !poolOrg) {
-      const t = await tx.team.findUnique({ where: { ownerId: user.teamOwnerId } });
-      if (t?.subscriptionStatus === "ACTIVE") return { allowed: true, reason: "team_member_business" };
-    }
+    teamMember = user.isTeamMember;
 
     let org = poolOrg ?? user.organization;
     if (!org) return { allowed: false, reason: "no_organization" };
@@ -493,6 +636,38 @@ export async function checkAndIncrementQuota(
       fileSizeLimitMB: lim.fileSizeLimitMB,
     };
   });
+  let result: QuotaCheckResult;
+  try {
+    result = await run();
+  } catch (e) {
+    // Eşzamanlı istek son demo hakkını aldı: düşümler geri alındı, istek reddedilir.
+    if (!(e instanceof DemoLimitRace)) throw e;
+    result = { allowed: false, reason: e.denial.reason };
+  }
+  if (result.allowed && teamMember) await recordTeamActivity(userId, toolType);
+  return result;
+}
+
+/**
+ * Toplu işlemde ilk dosyanın hakkı indirmede düşer; kalan dosyaların hakkı İŞLEM SIRASINDA burada
+ * düşülür. Eskiden 50 dosyalık bir toplu işlem tek hak sayılıyordu. Yalnız sayacı artırır.
+ */
+export async function chargeExtraOperations(userId: string, units: number): Promise<number> {
+  const amount = Math.min(500, Math.max(0, Math.trunc(units) || 0));
+  if (amount === 0) return 0;
+  const user = await prisma.user.findUnique({ where: { id: userId }, include: { organization: true } });
+  if (!user || user.role === "ADMIN") return 0;
+  const org = (await teamPoolOrg(prisma, user)) ?? user.organization;
+  if (!org) return 0;
+  const timezone = user.timezone || "Europe/Istanbul";
+  await resetMonthlyIfNeeded(await resetDailyIfNeeded(org, timezone), timezone);
+  const demo = await loadDemoContext(userId);
+  if (demo) await addToCounter(demo.account.id, COUNTER.ops, amount);
+  await prisma.organization.update({
+    where: { id: org.id },
+    data: { currentDayOperations: { increment: amount }, currentMonthOperations: { increment: amount } },
+  });
+  return amount;
 }
 
 /**
@@ -582,6 +757,22 @@ export async function getQuotaSummary(userId: string) {
       batchLimit: 999,
       fileSizeLimitMB: 999999,
       isAdmin: true,
+      overrideExpiresAt: null,
+      basePlan: null,
+    };
+  }
+
+  const demo = await loadDemoContext(userId);
+  if (demo) {
+    const used = (await readCounters(demo.account.id))[COUNTER.ops] ?? 0;
+    return {
+      plan: demo.status === "ACTIVE" ? demo.account.plan : ("FREE" as const),
+      daily: { used: org.currentDayOperations, limit: demo.config.ops.daily, resetAt },
+      monthly: { used, limit: demo.config.ops.total },
+      watermarkEnabled: false,
+      batchLimit: demo.config.batchLimit,
+      fileSizeLimitMB: demo.config.fileSizeLimitMB,
+      isAdmin: false,
       overrideExpiresAt: null,
       basePlan: null,
     };

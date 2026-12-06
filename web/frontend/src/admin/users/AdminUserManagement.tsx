@@ -1,3 +1,4 @@
+import { Avatar, Pill, PvBtn, PvSearch, PvSelect, type PillTone } from "../shell/ui";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Mail, UserPlus } from "lucide-react";
 import {
@@ -8,6 +9,7 @@ import {
   fetchAdminUsers,
   patchAdminUser,
   grantAdminTempPlan,
+  setAdminTeamSeats,
   postAdminBlockedEmail,
   deleteAdminBlockedEmail,
   adminResetUserRateLimit,
@@ -39,23 +41,24 @@ function userStatus(
   blockedSet: Set<string>,
 ): { label: string; className: string } {
   if (u.role === "ADMIN") {
-    return { label: "Yönetici", className: "bg-violet-500/20 text-violet-200 ring-violet-500/35" };
+    return { label: "Yönetici", className: "bg-[var(--pv-ana-z)] text-[var(--pv-ana)] ring-violet-500/35" };
   }
   if (blockedSet.has(u.email.toLowerCase())) {
-    return { label: "Kara liste", className: "bg-rose-500/20 text-rose-200 ring-rose-500/35" };
+    return { label: "Kara liste", className: "bg-[var(--pv-kirmizi-z)] text-[var(--pv-kirmizi)] ring-rose-500/35" };
   }
   if (!u.isVerified) {
-    return { label: "Onaysız", className: "bg-amber-500/20 text-amber-100 ring-amber-500/35" };
+    return { label: "E-posta onayı bekliyor", className: "bg-[var(--pv-sari-z)] text-[var(--pv-sari)] ring-amber-500/35" };
   }
   if (u.plan === "FREE") {
-    return { label: "Ücretsiz", className: "bg-slate-500/20 text-slate-200 ring-slate-500/35" };
+    return { label: "Ücretsiz", className: "bg-slate-500/20 text-[var(--pv-yazi)] ring-slate-500/35" };
   }
   // Ücretli abone — planı göster (Starter / Plus / Pro / Business).
-  const paidLabels: Record<string, string> = { STARTER: "Starter", PLUS: "Plus", BUSINESS: "Business" };
-  return { label: paidLabels[u.plan] ?? "Pro", className: "bg-emerald-500/20 text-emerald-200 ring-emerald-500/30" };
+  const paidLabels: Record<string, string> = { STARTER: "Starter", PLUS: "Plus", BUSINESS: "İşletme" };
+  return { label: paidLabels[u.plan] ?? "Pro", className: "bg-[var(--pv-yesil-z)] text-[var(--pv-yesil)] ring-emerald-500/30" };
 }
 
 const PAGE_SIZE = 20;
+const PLAN_TR: Record<string, string> = { FREE: "Ücretsiz", STARTER: "Başlangıç", PLUS: "Plus", PRO: "Pro", BUSINESS: "İşletme" };
 
 export function AdminUserManagement({ accessToken, uiMode }: Props) {
   const advanced = uiMode === "advanced";
@@ -220,95 +223,48 @@ export function AdminUserManagement({ accessToken, uiMode }: Props) {
         }}
       />
 
-      {advanced ? (
-        <AdminImpactCard title="Dikkat">
-          <p>
-            Bir kullanıcının planını, rolünü veya e-posta doğrulamasını değiştirdiğinde
-            <strong className="text-slate-100"> hemen aktif olur</strong> (beklemeye gerek yok).
-            Verdiğin/aldığın krediler kayda geçer. <strong className="text-slate-100">Hesap silme ve engelleme geri alınamaz</strong> — dikkatli ol.
-          </p>
-        </AdminImpactCard>
-      ) : (
-        <AdminMutedBox>Kullanıcı satırında <strong className="text-slate-200">Yönet</strong> ile sağ paneli açın; toplu işlem için satırları işaretleyin.</AdminMutedBox>
-      )}
-
-      <AdminToolbar
-        searchPlaceholder="E-posta, ad ara…"
-        searchValue={q}
-        onSearchChange={setQ}
-        isSearching={q !== qDebounced}
-        filters={
-          <>
-            <select
-              className="rounded-lg border border-slate-600/50 bg-slate-900/80 px-2.5 py-1.5 text-xs font-medium text-slate-200"
-              value={plan}
-              onChange={(e) => {
-                setPage(1);
-                setPlan(e.target.value as typeof plan);
-              }}
-            >
-              <option value="all">Tüm planlar</option>
-              <option value="FREE">FREE</option>
-              <option value="STARTER">STARTER</option>
-              <option value="PLUS">PLUS</option>
-              <option value="PRO">PRO</option>
-              <option value="BUSINESS">BUSINESS</option>
-            </select>
-            <select
-              className="rounded-lg border border-slate-600/50 bg-slate-900/80 px-2.5 py-1.5 text-xs font-medium text-slate-200"
-              value={verified}
-              onChange={(e) => {
-                setPage(1);
-                setVerified(e.target.value as typeof verified);
-              }}
-            >
-              <option value="all">E-posta: tümü</option>
-              <option value="yes">Doğrulanmış</option>
-              <option value="no">Doğrulanmamış</option>
-            </select>
-            <select
-              className="rounded-lg border border-slate-600/50 bg-slate-900/80 px-2.5 py-1.5 text-xs font-medium text-slate-200"
-              value={sortKey}
-              onChange={(e) => {
-                setPage(1);
-                setSortKey(e.target.value as typeof sortKey);
-              }}
-              title="Sıralama"
-            >
-              <option value="createdAt-desc">Kayıt: yeni → eski</option>
-              <option value="createdAt-asc">Kayıt: eski → yeni</option>
-              <option value="plan-desc">Plana göre (abone önce)</option>
-              <option value="email-asc">E-postaya göre (A→Z)</option>
-            </select>
-          </>
-        }
-        actions={
-          <button
-            type="button"
-            onClick={() => setCreateOpen((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-violet-500/35 bg-violet-500/10 px-3 py-2 text-xs font-semibold text-violet-100 transition hover:bg-violet-500/20"
-          >
-            <UserPlus className="h-3.5 w-3.5" />
-            {createOpen ? "Formu gizle" : "Kullanıcı ekle"}
-          </button>
-        }
-      />
+      <div className="flex flex-wrap items-center gap-2">
+        <PvSearch value={q} onChange={(e) => setQ(e.target.value)} placeholder="E-posta veya ad ara" aria-label="Kullanıcı ara" className="min-w-0" />
+        <PvSelect aria-label="Plan" className="!w-auto" value={plan} onChange={(e) => { setPage(1); setPlan(e.target.value as typeof plan); }}>
+          <option value="all" className="bg-[var(--pv-yuzey)] text-[var(--pv-yazi)]">Tüm paketler</option>
+          <option value="FREE" className="bg-[var(--pv-yuzey)] text-[var(--pv-yazi)]">Ücretsiz</option>
+          <option value="STARTER" className="bg-[var(--pv-yuzey)] text-[var(--pv-yazi)]">Başlangıç</option>
+          <option value="PLUS" className="bg-[var(--pv-yuzey)] text-[var(--pv-yazi)]">Plus</option>
+          <option value="PRO" className="bg-[var(--pv-yuzey)] text-[var(--pv-yazi)]">Pro</option>
+          <option value="BUSINESS" className="bg-[var(--pv-yuzey)] text-[var(--pv-yazi)]">İşletme</option>
+        </PvSelect>
+        <PvSelect aria-label="E-posta onayı" className="!w-auto" value={verified} onChange={(e) => { setPage(1); setVerified(e.target.value as typeof verified); }}>
+          <option value="all" className="bg-[var(--pv-yuzey)] text-[var(--pv-yazi)]">E-posta: tümü</option>
+          <option value="yes" className="bg-[var(--pv-yuzey)] text-[var(--pv-yazi)]">Onaylı</option>
+          <option value="no" className="bg-[var(--pv-yuzey)] text-[var(--pv-yazi)]">Onay bekliyor</option>
+        </PvSelect>
+        <PvSelect aria-label="Sıralama" className="!w-auto" value={sortKey} onChange={(e) => { setPage(1); setSortKey(e.target.value as typeof sortKey); }}>
+          <option value="createdAt-desc" className="bg-[var(--pv-yuzey)] text-[var(--pv-yazi)]">Yeniden eskiye</option>
+          <option value="createdAt-asc" className="bg-[var(--pv-yuzey)] text-[var(--pv-yazi)]">Eskiden yeniye</option>
+          <option value="plan-desc" className="bg-[var(--pv-yuzey)] text-[var(--pv-yazi)]">Plana göre (abone önce)</option>
+          <option value="email-asc" className="bg-[var(--pv-yuzey)] text-[var(--pv-yazi)]">E-postaya göre (A-Z)</option>
+        </PvSelect>
+        <PvBtn tone="primary" onClick={() => setCreateOpen((v) => !v)}>
+          <UserPlus className="h-4 w-4" aria-hidden />
+          {createOpen ? "Formu gizle" : "Kullanıcı ekle"}
+        </PvBtn>
+      </div>
 
       {selected.size > 0 ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-500/25 bg-cyan-500/10 px-4 py-3">
-          <p className="text-sm text-cyan-100">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--pv-ana)]/30 bg-[var(--pv-ana-z)] px-4 py-3">
+          <p className="text-sm text-[var(--pv-ana)]">
             <span className="font-bold">{selected.size}</span> kullanıcı seçildi
           </p>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => void copySelectedEmails()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-slate-900/40 px-3 py-1.5 text-xs font-semibold text-cyan-100"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--pv-ana)] bg-[var(--pv-yuzey)] px-3 py-1.5 text-xs font-semibold text-[var(--pv-ana)]"
             >
               <Mail className="h-3.5 w-3.5" />
               E-postaları kopyala
             </button>
-            <button type="button" onClick={() => setSelected(new Set())} className="text-xs text-slate-400 underline">
+            <button type="button" onClick={() => setSelected(new Set())} className="text-xs text-[var(--pv-soluk)] underline">
               Seçimi temizle
             </button>
           </div>
@@ -351,17 +307,17 @@ export function AdminUserManagement({ accessToken, uiMode }: Props) {
             <AdminField label="Soyad">
               <input value={newLast} onChange={(e) => setNewLast(e.target.value)} className={adminInputClass} />
             </AdminField>
-            <button type="submit" className="sm:col-span-2 rounded-xl bg-violet-600 py-2.5 text-sm font-semibold text-white">
+            <button type="submit" className="sm:col-span-2 rounded-xl bg-[var(--pv-dugme)] py-2.5 text-sm font-semibold text-white">
               Oluştur
             </button>
           </form>
         </AdminSection>
       ) : null}
 
-      {err ? <p className="text-sm text-rose-300">{err}</p> : null}
+      {err ? <p className="text-sm text-[var(--pv-kirmizi)]">{err}</p> : null}
 
       {loading && rows.length === 0 ? (
-        <p className="text-sm text-slate-400">Yükleniyor…</p>
+        <p className="text-sm text-[var(--pv-soluk)]">Yükleniyor…</p>
       ) : !loading && total === 0 ? (
         <EmptyState
           title="Kullanıcı bulunamadı"
@@ -377,106 +333,50 @@ export function AdminUserManagement({ accessToken, uiMode }: Props) {
           }}
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-900/20">
-          <div className="hidden border-b border-slate-800/50 bg-slate-800/30 px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 sm:flex sm:items-center sm:gap-3">
-            <div className="w-6 shrink-0">
-              <input
-                type="checkbox"
-                className="h-3.5 w-3.5 rounded border-slate-600"
-                checked={allOnPage}
-                onChange={toggleAllPage}
-                aria-label="Sayfadakileri seç"
-              />
+        <div className="overflow-hidden rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)]">
+          <div className="hidden items-center gap-3 border-b border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-4 py-3 text-xs font-semibold text-[var(--pv-soluk)] md:flex">
+            <div className="w-5 shrink-0">
+              <input type="checkbox" className="h-4 w-4" checked={allOnPage} onChange={toggleAllPage} aria-label="Sayfadakileri seç" />
             </div>
             <div className="min-w-0 flex-1">Kullanıcı</div>
-            <div className="w-24 shrink-0 hidden lg:block">Konum</div>
-            <div className="w-28 shrink-0 hidden xl:block">Kayıt tarihi</div>
-            <div className="w-24 shrink-0">Durum</div>
-            <div className="w-20 shrink-0">Plan</div>
-            <div className="w-[132px] shrink-0 text-right">İşlem</div>
+            <div className="w-24 shrink-0">Paket</div>
+            <div className="w-32 shrink-0">Durum</div>
+            <div className="hidden w-28 shrink-0 lg:block">Konum</div>
+            <div className="hidden w-24 shrink-0 xl:block">Kayıt</div>
+            <div className="w-[140px] shrink-0 text-right">İşlem</div>
           </div>
           <ul>
             {rows.map((u) => {
               const st = userStatus(u, blockedSet);
-              const ownerRow = u.isTeamMember && u.teamOwnerId
-                ? rows.find((r) => r.id === u.teamOwnerId)
-                : null;
+              const ownerRow = u.isTeamMember && u.teamOwnerId ? rows.find((r) => r.id === u.teamOwnerId) : null;
+              const statusText = st.label === "Yönetici" || st.label === "Kara liste" ? st.label : !u.isVerified ? "Onay bekliyor" : "Aktif";
+              const tone: PillTone = st.label === "Kara liste" ? "red" : st.label === "Yönetici" ? "blue" : !u.isVerified ? "amber" : "green";
               return (
-                <li
-                  key={u.id}
-                  className={`flex flex-wrap items-center gap-2 border-b border-slate-800/40 px-3 py-3 last:border-0 sm:flex-nowrap sm:gap-3 sm:px-4 ${u.isTeamMember ? "bg-cyan-950/20" : ""}`}
-                >
-                  <div className="flex w-full shrink-0 items-center gap-2 sm:w-6 sm:flex-col sm:justify-center">
-                    <input
-                      type="checkbox"
-                      className="h-3.5 w-3.5 rounded border-slate-600"
-                      checked={selected.has(u.id)}
-                      onChange={() =>
-                        setSelected((s) => {
-                          const n = new Set(s);
-                          if (n.has(u.id)) n.delete(u.id);
-                          else n.add(u.id);
-                          return n;
-                        })
-                      }
-                    />
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/25 to-slate-800 text-sm font-bold text-cyan-100 ring-1 ring-white/[0.08] sm:hidden">
-                      {userInitials(u)}
-                    </div>
-                  </div>
-                  <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/25 to-slate-800 text-sm font-bold text-cyan-100 ring-1 ring-white/[0.08] sm:flex">
-                      {userInitials(u)}
-                    </div>
+                <li key={u.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[var(--pv-cizgi)] px-4 py-3 last:border-0 md:flex-nowrap">
+                  <input type="checkbox" className="h-4 w-4 shrink-0" aria-label={`${u.email} seç`} checked={selected.has(u.id)}
+                    onChange={() => setSelected((s0) => { const n = new Set(s0); if (n.has(u.id)) n.delete(u.id); else n.add(u.id); return n; })} />
+                  <div className="flex min-w-0 flex-1 basis-[200px] items-center gap-3">
+                    <Avatar name={u.name || u.firstName || u.email} />
                     <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <p className="truncate text-sm font-medium text-slate-100">{u.name || u.firstName || "—"}</p>
-                        {u.isTeamMember && (
-                          <span className="shrink-0 rounded-full bg-cyan-500/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-cyan-300 ring-1 ring-cyan-500/25">
-                            Ekip Üyesi
-                          </span>
-                        )}
-                      </div>
-                      <p className="truncate font-mono text-[11px] text-slate-400">{u.email}</p>
-                      {ownerRow && (
-                        <p className="truncate text-[10px] text-cyan-600">
-                          ↳ {ownerRow.name || ownerRow.email}
-                        </p>
-                      )}
+                      <p className="flex items-center gap-1.5 text-sm font-semibold text-[var(--pv-yazi)]">
+                        <span className="truncate">{u.name || u.firstName || "—"}</span>
+                        {u.isTeamMember ? <span className="shrink-0 rounded-full bg-[var(--pv-ana-z)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--pv-ana)]">Ekip üyesi</span> : null}
+                      </p>
+                      <p className="truncate text-xs text-[var(--pv-soluk)]">{u.email}</p>
+                      {ownerRow ? <p className="truncate text-[11px] text-[var(--pv-soluk)]">↳ {ownerRow.name || ownerRow.email}</p> : null}
                     </div>
                   </div>
-                  <div className="hidden w-24 shrink-0 flex-col gap-0.5 lg:flex">
-                    <span className="truncate text-xs text-slate-300">{u.country ?? "—"}</span>
-                    <span className="truncate text-[11px] text-slate-400">{u.city ?? ""}</span>
+                  <div className="w-24 shrink-0 text-sm text-[var(--pv-yazi)]">{PLAN_TR[u.plan] ?? u.plan}</div>
+                  <div className="w-32 shrink-0">
+                    <Pill tone={tone}>{statusText}</Pill>
                   </div>
-                  <div className="hidden w-28 shrink-0 xl:block">
-                    <span className="text-[11px] font-mono text-slate-400">
-                      {new Date(u.createdAt).toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit", year: "numeric" })}
-                    </span>
+                  <div className="hidden w-28 shrink-0 truncate text-xs text-[var(--pv-soluk)] lg:block">{[u.city, u.country].filter(Boolean).join(", ") || "—"}</div>
+                  <div className="hidden w-24 shrink-0 text-xs tabular-nums text-[var(--pv-soluk)] xl:block">
+                    {new Date(u.createdAt).toLocaleDateString("tr-TR", { day: "2-digit", month: "short" })}
                   </div>
-                  {/* Masaüstü (sm+): header ile birebir hizalı sabit sütunlar */}
-                  <div className="hidden w-24 shrink-0 sm:block">
-                    <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${st.className}`}>{st.label}</span>
-                  </div>
-                  <div className="hidden w-20 shrink-0 font-mono text-xs text-slate-400 sm:block">{u.plan}</div>
-                  <div className="hidden w-[132px] shrink-0 items-center justify-end gap-2 sm:flex">
-                    <button type="button" onClick={() => void openDetail(u)} title="Detaylar ve geçmiş"
-                      className="shrink-0 rounded-lg bg-violet-500/15 px-2.5 py-1.5 text-xs font-semibold text-violet-200 ring-1 ring-violet-500/30 transition hover:bg-violet-500/25">Detay</button>
-                    <button type="button" onClick={() => setSelectOpen(u)}
-                      className="shrink-0 rounded-lg bg-cyan-500/15 px-3 py-1.5 text-xs font-semibold text-cyan-100 ring-1 ring-cyan-500/30 transition hover:bg-cyan-500/25">Yönet</button>
-                  </div>
-                  {/* Mobil (< sm): hepsi tek satırda */}
-                  <div className="flex w-full items-center justify-between gap-2 sm:hidden">
-                    <div className="flex items-center gap-2">
-                      <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${st.className}`}>{st.label}</span>
-                      <span className="shrink-0 font-mono text-xs text-slate-400">{u.plan}</span>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-2">
-                      <button type="button" onClick={() => void openDetail(u)}
-                        className="rounded-lg bg-violet-500/15 px-2.5 py-1.5 text-xs font-semibold text-violet-200 ring-1 ring-violet-500/30">Detay</button>
-                      <button type="button" onClick={() => setSelectOpen(u)}
-                        className="rounded-lg bg-cyan-500/15 px-3 py-1.5 text-xs font-semibold text-cyan-100 ring-1 ring-cyan-500/30">Yönet</button>
-                    </div>
+                  <div className="ml-auto flex w-[140px] shrink-0 items-center justify-end gap-2">
+                    <PvBtn className="!h-9" onClick={() => void openDetail(u)} title="Detaylar ve geçmiş">Detay</PvBtn>
+                    <PvBtn className="!h-9" tone="primary" onClick={() => setSelectOpen(u)}>Yönet</PvBtn>
                   </div>
                 </li>
               );
@@ -485,83 +385,15 @@ export function AdminUserManagement({ accessToken, uiMode }: Props) {
         </div>
       )}
 
-      <div className="flex items-center justify-between text-xs text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--pv-soluk)]">
         <span>
-          {total} kullanıcı — sayfa {page} / {Math.max(1, Math.ceil(total / PAGE_SIZE))}
+          {total.toLocaleString("tr-TR")} kullanıcı · sayfa {page} / {Math.max(1, Math.ceil(total / PAGE_SIZE))}
         </span>
         <div className="flex gap-2">
-          <button
-            type="button"
-            disabled={page <= 1}
-            onClick={() => setPage((p) => p - 1)}
-            className="rounded-lg border border-slate-700 px-2 py-1 text-xs font-medium disabled:opacity-30"
-          >
-            ← Önceki
-          </button>
-          <button
-            type="button"
-            disabled={page * PAGE_SIZE >= total}
-            onClick={() => setPage((p) => p + 1)}
-            className="rounded-lg border border-slate-700 px-2 py-1 text-xs font-medium disabled:opacity-30"
-          >
-            Sonraki →
-          </button>
+          <PvBtn className="!h-9" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>Önceki</PvBtn>
+          <PvBtn className="!h-9" disabled={page * PAGE_SIZE >= total} onClick={() => setPage((p) => p + 1)}>Sonraki</PvBtn>
         </div>
       </div>
-
-      {advanced ? (
-        <AdminSection title="Kara liste" description="Bu adreslerle yeni hesap açılamaz" variant="amber">
-          <form
-            className="mt-1 flex flex-wrap items-end gap-2"
-            onSubmit={async (e) => {
-              e.preventDefault();
-              if (!blockEmailInput.trim()) return;
-              setErr(null);
-              try {
-                await postAdminBlockedEmail(accessToken, { email: blockEmailInput.trim(), reason: blockReasonInput.trim() || undefined });
-                setBlockEmailInput("");
-                setBlockReasonInput("");
-                await loadBlocked();
-              } catch (er) {
-                setErr(er instanceof Error ? er.message : "Engel eklenemedi");
-              }
-            }}
-          >
-            <AdminField label="E-posta" htmlFor="blk-em">
-              <input id="blk-em" type="email" required className={adminInputClass} value={blockEmailInput} onChange={(e) => setBlockEmailInput(e.target.value)} />
-            </AdminField>
-            <AdminField label="Not" htmlFor="blk-reason">
-              <input id="blk-reason" className={adminInputClass} value={blockReasonInput} onChange={(e) => setBlockReasonInput(e.target.value)} />
-            </AdminField>
-            <button type="submit" className="rounded-xl bg-amber-600/30 px-4 py-2 text-sm font-semibold text-amber-50">
-              Ekle
-            </button>
-          </form>
-          <ul className="mt-3 max-h-36 space-y-1 overflow-y-auto text-xs">
-            {blocked.map((b) => (
-              <li key={b.email} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800/50 px-2 py-1.5">
-                <span className="font-mono text-slate-200">{b.email}</span>
-                <button
-                  type="button"
-                  className="text-rose-300/90"
-                  onClick={() => {
-                    requestDanger({
-                      title: "Kaldır",
-                      message: `${b.email} engeli kaldırılacak`,
-                      action: async () => {
-                        await deleteAdminBlockedEmail(accessToken, b.email);
-                        await loadBlocked();
-                      },
-                    });
-                  }}
-                >
-                  Kaldır
-                </button>
-              </li>
-            ))}
-          </ul>
-        </AdminSection>
-      ) : null}
 
       <UserManagePanel
         user={selectOpen}
@@ -623,18 +455,18 @@ function UsageGrantSection({
     n === null || n === undefined ? "∞" : String(n);
 
   return (
-    <div className="rounded-xl border border-cyan-500/20 bg-cyan-950/15 p-3">
-      <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-cyan-300/90">
+    <div className="rounded-xl border border-[var(--pv-ana)] bg-cyan-950/15 p-3">
+      <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--pv-ana)]">
         Günlük kullanım hakkı
       </p>
 
       {cur ? (
-        <div className="mb-3 grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg bg-slate-900/40 px-3 py-2 text-[11px] sm:grid-cols-3">
-          <span className="text-slate-400">Plan limiti: <span className="font-semibold text-slate-200">{fmtLimit(cur.planDailyLimit)}</span></span>
-          <span className="text-slate-400">Özel limit: <span className={`font-semibold ${cur.customDailyLimit != null ? "text-cyan-200" : "text-slate-400"}`}>{cur.customDailyLimit != null ? cur.customDailyLimit : "—"}</span></span>
-          <span className="text-slate-400">Bugünkü bonus: <span className={`font-semibold ${cur.bonusDailyOperations > 0 ? "text-emerald-300" : "text-slate-400"}`}>{cur.bonusDailyOperations > 0 ? `+${cur.bonusDailyOperations}` : "—"}</span></span>
-          <span className="text-slate-400">Efektif limit: <span className="font-semibold text-amber-200">{fmtLimit(cur.effectiveDailyLimit)}</span></span>
-          <span className="text-slate-400">Bugün kullanılan: <span className="font-semibold text-slate-200">{cur.currentDayOperations}</span></span>
+        <div className="mb-3 grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg bg-[var(--pv-yuzey)] px-3 py-2 text-[11px] sm:grid-cols-3">
+          <span className="text-[var(--pv-soluk)]">Plan limiti: <span className="font-semibold text-[var(--pv-yazi)]">{fmtLimit(cur.planDailyLimit)}</span></span>
+          <span className="text-[var(--pv-soluk)]">Özel limit: <span className={`font-semibold ${cur.customDailyLimit != null ? "text-[var(--pv-ana)]" : "text-[var(--pv-soluk)]"}`}>{cur.customDailyLimit != null ? cur.customDailyLimit : "—"}</span></span>
+          <span className="text-[var(--pv-soluk)]">Bugünkü bonus: <span className={`font-semibold ${cur.bonusDailyOperations > 0 ? "text-[var(--pv-yesil)]" : "text-[var(--pv-soluk)]"}`}>{cur.bonusDailyOperations > 0 ? `+${cur.bonusDailyOperations}` : "—"}</span></span>
+          <span className="text-[var(--pv-soluk)]">Efektif limit: <span className="font-semibold text-[var(--pv-sari)]">{fmtLimit(cur.effectiveDailyLimit)}</span></span>
+          <span className="text-[var(--pv-soluk)]">Bugün kullanılan: <span className="font-semibold text-[var(--pv-yazi)]">{cur.currentDayOperations}</span></span>
         </div>
       ) : null}
 
@@ -650,8 +482,8 @@ function UsageGrantSection({
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {/* Bugünlük +N işlem */}
-        <div className="rounded-lg border border-slate-800/60 bg-slate-900/40 p-2.5">
-          <p className="mb-1.5 text-[11px] font-medium text-slate-300">Bugün için ekstra işlem</p>
+        <div className="rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-2.5">
+          <p className="mb-1.5 text-[11px] font-medium text-[var(--pv-yazi)]">Bugün için ekstra işlem</p>
           <div className="flex items-center gap-2">
             <input
               type="number"
@@ -675,17 +507,17 @@ function UsageGrantSection({
                   return `Bugün +${bonus} işlem eklendi. Bugünkü limit: ${r.effectiveDailyLimit ?? "∞"} (kullanılan: ${r.usedToday}).`;
                 })
               }
-              className="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/25 disabled:opacity-50"
+              className="rounded-lg border border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] px-3 py-1.5 text-xs font-semibold text-emerald-100 hover:bg-[var(--pv-yesil-z)] disabled:opacity-50"
             >
               {busy === "bonus" ? "…" : "Ekle"}
             </button>
           </div>
-          <p className="mt-1.5 text-[10px] leading-snug text-slate-400">Sadece bugün geçerli; gece sıfırlanır.</p>
+          <p className="mt-1.5 text-[10px] leading-snug text-[var(--pv-soluk)]">Sadece bugün geçerli; gece sıfırlanır.</p>
         </div>
 
         {/* Kalıcı özel günlük limit */}
-        <div className="rounded-lg border border-slate-800/60 bg-slate-900/40 p-2.5">
-          <p className="mb-1.5 text-[11px] font-medium text-slate-300">Kalıcı özel günlük limit</p>
+        <div className="rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-2.5">
+          <p className="mb-1.5 text-[11px] font-medium text-[var(--pv-yazi)]">Kalıcı özel günlük limit</p>
           <div className="flex items-center gap-2">
             <input
               type="number"
@@ -713,7 +545,7 @@ function UsageGrantSection({
                   return `Özel günlük limit ${lim} olarak ayarlandı (efektif: ${r.effectiveDailyLimit ?? "∞"}).`;
                 })
               }
-              className="rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-3 py-1.5 text-xs font-semibold text-cyan-100 hover:bg-cyan-500/25 disabled:opacity-50"
+              className="rounded-lg border border-[var(--pv-ana)] bg-[var(--pv-ana-z)] px-3 py-1.5 text-xs font-semibold text-[var(--pv-ana)] hover:bg-[var(--pv-ana-z)] disabled:opacity-50"
             >
               {busy === "limit" ? "…" : "Kaydet"}
             </button>
@@ -734,17 +566,17 @@ function UsageGrantSection({
                   return "Özel limit kaldırıldı; kullanıcı plan limitine döndü.";
                 })
               }
-              className="rounded-lg border border-slate-600/50 bg-slate-800/60 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700/60 disabled:opacity-50"
+              className="rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-2.5 py-1.5 text-xs font-semibold text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)] disabled:opacity-50"
             >
               {busy === "clear" ? "…" : "Kaldır"}
             </button>
           </div>
-          <p className="mt-1.5 text-[10px] leading-snug text-slate-400">Plan limitini ezer; her gün geçerli.</p>
+          <p className="mt-1.5 text-[10px] leading-snug text-[var(--pv-soluk)]">Plan limitini ezer; her gün geçerli.</p>
         </div>
       </div>
 
       {msg ? (
-        <p className={`mt-2.5 text-xs ${msg.ok ? "text-emerald-300" : "text-rose-300"}`}>{msg.text}</p>
+        <p className={`mt-2.5 text-xs ${msg.ok ? "text-[var(--pv-yesil)]" : "text-[var(--pv-kirmizi)]"}`}>{msg.text}</p>
       ) : null}
     </div>
   );
@@ -782,7 +614,7 @@ function UserDetailPanel({
         <div className="flex flex-col gap-4">
           {/* Günlük kota sistemi kaldırıldı (araçlar sınırsız) — eski UsageGrantSection çıkarıldı. */}
 
-          <div className="flex gap-1 rounded-xl bg-slate-900/60 p-1">
+          <div className="flex gap-1 rounded-xl bg-[var(--pv-yuzey)] p-1">
             {(["payments", "tools"] as const).map((t) => (
               <button
                 key={t}
@@ -790,8 +622,8 @@ function UserDetailPanel({
                 onClick={() => onTabChange(t)}
                 className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition ${
                   tab === t
-                    ? "bg-slate-700 text-white shadow"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)] shadow"
+                    : "text-[var(--pv-soluk)] hover:text-[var(--pv-yazi)]"
                 }`}
               >
                 {t === "payments" ? "Ödemeler" : "Araç Kullanımı"}
@@ -806,10 +638,10 @@ function UserDetailPanel({
             <div
               className={`rounded-xl border px-3.5 py-2.5 text-[12px] leading-relaxed ${
                 detail.paylasim.risk === "yuksek"
-                  ? "border-rose-500/30 bg-rose-500/[0.08] text-rose-200"
+                  ? "border-[var(--pv-kirmizi)] bg-rose-500/[0.08] text-[var(--pv-kirmizi)]"
                   : detail.paylasim.risk === "izlenmeli"
-                    ? "border-amber-400/30 bg-amber-500/[0.08] text-amber-200"
-                    : "border-slate-700/60 bg-slate-900/40 text-slate-400"
+                    ? "border-[var(--pv-sari-c)] bg-amber-500/[0.08] text-[var(--pv-sari)]"
+                    : "border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] text-[var(--pv-soluk)]"
               }`}
             >
               <p className="font-semibold">
@@ -820,29 +652,29 @@ function UserDetailPanel({
                     : "Cihaz kullanımı olağan"}
               </p>
               <p className="mt-0.5">{detail.paylasim.aciklama}</p>
-              <p className="mt-1 text-slate-400">
+              <p className="mt-1 text-[var(--pv-soluk)]">
                 Şu an açık oturum: {detail.paylasim.acikOturum} · Farklı ağ: {detail.paylasim.agSayisi}
               </p>
             </div>
           )}
 
           {loading ? (
-            <p className="py-8 text-center text-sm text-slate-400">Yükleniyor…</p>
+            <p className="py-8 text-center text-sm text-[var(--pv-soluk)]">Yükleniyor…</p>
           ) : !detail ? (
-            <p className="py-8 text-center text-sm text-slate-400">Veri yüklenemedi.</p>
+            <p className="py-8 text-center text-sm text-[var(--pv-soluk)]">Veri yüklenemedi.</p>
           ) : tab === "payments" ? (
             <div className="space-y-3">
               {detail.paymentCheckouts.length === 0 && detail.creditPackCheckouts.length === 0 ? (
-                <p className="py-6 text-center text-sm text-slate-400">Ödeme kaydı yok.</p>
+                <p className="py-6 text-center text-sm text-[var(--pv-soluk)]">Ödeme kaydı yok.</p>
               ) : (
                 <>
                   {detail.paymentCheckouts.length > 0 ? (
                     <div>
-                      <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">Abonelik Ödemeleri</p>
-                      <div className="overflow-x-auto rounded-xl border border-slate-800/60">
+                      <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--pv-soluk)]">Abonelik Ödemeleri</p>
+                      <div className="overflow-x-auto rounded-xl border border-[var(--pv-cizgi)]">
                         <table className="w-full text-xs">
                           <thead>
-                            <tr className="border-b border-slate-800 text-left text-slate-400">
+                            <tr className="border-b border-[var(--pv-cizgi)] text-left text-[var(--pv-soluk)]">
                               <th className="px-3 py-2">Tarih</th>
                               <th className="px-3 py-2">Plan</th>
                               <th className="px-3 py-2 text-right">Tutar</th>
@@ -851,11 +683,11 @@ function UserDetailPanel({
                           </thead>
                           <tbody>
                             {detail.paymentCheckouts.map((p) => (
-                              <tr key={p.id} className="border-b border-slate-800/40 last:border-0">
-                                <td className="px-3 py-2 font-mono text-slate-400">{fmtDate(p.createdAt)}</td>
-                                <td className="px-3 py-2 font-medium text-cyan-200">{p.plan}</td>
-                                <td className="px-3 py-2 text-right tabular-nums text-slate-200">{p.priceTry} {p.paymentCurrency}</td>
-                                <td className={`px-3 py-2 font-semibold ${p.status === "completed" ? "text-emerald-300" : p.status === "pending" ? "text-amber-300" : "text-rose-300"}`}>
+                              <tr key={p.id} className="border-b border-[var(--pv-cizgi)] last:border-0">
+                                <td className="px-3 py-2 font-mono text-[var(--pv-soluk)]">{fmtDate(p.createdAt)}</td>
+                                <td className="px-3 py-2 font-medium text-[var(--pv-ana)]">{p.plan}</td>
+                                <td className="px-3 py-2 text-right tabular-nums text-[var(--pv-yazi)]">{p.priceTry} {p.paymentCurrency}</td>
+                                <td className={`px-3 py-2 font-semibold ${p.status === "completed" ? "text-[var(--pv-yesil)]" : p.status === "pending" ? "text-[var(--pv-sari)]" : "text-[var(--pv-kirmizi)]"}`}>
                                   {p.status}
                                 </td>
                               </tr>
@@ -868,11 +700,11 @@ function UserDetailPanel({
 
                   {detail.creditPackCheckouts.length > 0 ? (
                     <div>
-                      <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">Kredi Paketi Ödemeleri</p>
-                      <div className="overflow-x-auto rounded-xl border border-slate-800/60">
+                      <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--pv-soluk)]">Kredi Paketi Ödemeleri</p>
+                      <div className="overflow-x-auto rounded-xl border border-[var(--pv-cizgi)]">
                         <table className="w-full text-xs">
                           <thead>
-                            <tr className="border-b border-slate-800 text-left text-slate-400">
+                            <tr className="border-b border-[var(--pv-cizgi)] text-left text-[var(--pv-soluk)]">
                               <th className="px-3 py-2">Tarih</th>
                               <th className="px-3 py-2">Paket</th>
                               <th className="px-3 py-2">Kredi</th>
@@ -882,12 +714,12 @@ function UserDetailPanel({
                           </thead>
                           <tbody>
                             {detail.creditPackCheckouts.map((c) => (
-                              <tr key={c.id} className="border-b border-slate-800/40 last:border-0">
-                                <td className="px-3 py-2 font-mono text-slate-400">{fmtDate(c.createdAt)}</td>
-                                <td className="px-3 py-2 text-slate-200">{c.product}</td>
-                                <td className="px-3 py-2 font-bold tabular-nums text-amber-200">{c.credits}</td>
-                                <td className="px-3 py-2 text-right tabular-nums text-slate-200">{c.finalPriceTry} {c.paymentCurrency}</td>
-                                <td className={`px-3 py-2 font-semibold ${c.status === "completed" ? "text-emerald-300" : c.status === "pending" ? "text-amber-300" : "text-rose-300"}`}>
+                              <tr key={c.id} className="border-b border-[var(--pv-cizgi)] last:border-0">
+                                <td className="px-3 py-2 font-mono text-[var(--pv-soluk)]">{fmtDate(c.createdAt)}</td>
+                                <td className="px-3 py-2 text-[var(--pv-yazi)]">{c.product}</td>
+                                <td className="px-3 py-2 font-bold tabular-nums text-[var(--pv-sari)]">{c.credits}</td>
+                                <td className="px-3 py-2 text-right tabular-nums text-[var(--pv-yazi)]">{c.finalPriceTry} {c.paymentCurrency}</td>
+                                <td className={`px-3 py-2 font-semibold ${c.status === "completed" ? "text-[var(--pv-yesil)]" : c.status === "pending" ? "text-[var(--pv-sari)]" : "text-[var(--pv-kirmizi)]"}`}>
                                   {c.status}
                                 </td>
                               </tr>
@@ -903,12 +735,12 @@ function UserDetailPanel({
           ) : (
             <div className="space-y-2">
               {(detail.toolUsageDetails ?? []).length === 0 ? (
-                <p className="py-6 text-center text-sm text-slate-400">Araç kullanım kaydı yok.</p>
+                <p className="py-6 text-center text-sm text-[var(--pv-soluk)]">Araç kullanım kaydı yok.</p>
               ) : (
-                <div className="overflow-x-auto rounded-xl border border-slate-800/60">
+                <div className="overflow-x-auto rounded-xl border border-[var(--pv-cizgi)]">
                   <table className="w-full text-xs">
                     <thead>
-                      <tr className="border-b border-slate-800 text-left text-slate-400">
+                      <tr className="border-b border-[var(--pv-cizgi)] text-left text-[var(--pv-soluk)]">
                         <th className="px-3 py-2">Araç</th>
                         <th className="px-3 py-2">Son kullanım</th>
                         <th className="px-3 py-2 text-right">Kullanım</th>
@@ -916,9 +748,9 @@ function UserDetailPanel({
                     </thead>
                     <tbody>
                       {(detail.toolUsageDetails ?? []).map((a) => (
-                        <tr key={a.toolId} className="border-b border-slate-800/40 last:border-0">
-                          <td className="px-3 py-2 font-mono text-slate-300">{a.toolId}</td>
-                          <td className="px-3 py-2 text-slate-400">
+                        <tr key={a.toolId} className="border-b border-[var(--pv-cizgi)] last:border-0">
+                          <td className="px-3 py-2 font-mono text-[var(--pv-yazi)]">{a.toolId}</td>
+                          <td className="px-3 py-2 text-[var(--pv-soluk)]">
                             {a.sonKullanim
                               ? new Date(a.sonKullanim).toLocaleDateString("tr-TR", {
                                   day: "2-digit",
@@ -927,7 +759,7 @@ function UserDetailPanel({
                                 })
                               : "—"}
                           </td>
-                          <td className="px-3 py-2 text-right font-bold tabular-nums text-cyan-200">{a.count}</td>
+                          <td className="px-3 py-2 text-right font-bold tabular-nums text-[var(--pv-ana)]">{a.count}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -966,6 +798,9 @@ function UserManagePanel({
   const [tempDays, setTempDays] = useState(3);
   const [tempBusy, setTempBusy] = useState(false);
   const [tempMsg, setTempMsg] = useState<string | null>(null);
+  const [seatCount, setSeatCount] = useState(0);
+  const [seatBusy, setSeatBusy] = useState(false);
+  const [seatMsg, setSeatMsg] = useState<string | null>(null);
   const [resetRateLimitBusy, setResetRateLimitBusy] = useState(false);
   const [resetRateLimitMsg, setResetRateLimitMsg] = useState<string | null>(null);
 
@@ -974,6 +809,8 @@ function UserManagePanel({
       setPlan(user.plan);
       setVok(user.isVerified);
       setTempMsg(null);
+      setSeatCount(0);
+      setSeatMsg(null);
     }
   }, [user]);
 
@@ -994,16 +831,16 @@ function UserManagePanel({
               {userInitials(user)}
             </div>
             <div>
-              <p className="text-sm font-semibold text-white">{user.name || "İsimsiz"}</p>
-              <p className="text-xs text-slate-400">{user.authProvider} · {user.preferredLanguage}</p>
+              <p className="text-sm font-semibold text-[var(--pv-yazi)]">{user.name || "İsimsiz"}</p>
+              <p className="text-xs text-[var(--pv-soluk)]">{user.authProvider} · {user.preferredLanguage}</p>
             </div>
             <span className={`ml-auto rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${st.className}`}>
               {st.label}
             </span>
           </div>
 
-          <div className="space-y-3 rounded-2xl border border-slate-800/50 bg-slate-800/20 p-4">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Erişim</p>
+          <div className="space-y-3 rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-4">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--pv-soluk)]">Erişim</p>
             <AdminField label="Plan">
               <select
                 className={adminInputClass}
@@ -1017,6 +854,12 @@ function UserManagePanel({
                 <option value="BUSINESS">BUSINESS</option>
               </select>
             </AdminField>
+            {plan !== "FREE" && (
+              <p className="rounded-xl border border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] px-3 py-2 text-[11px] leading-snug text-[var(--pv-sari)]">
+                Buradan verilen plan <span className="font-semibold">süresizdir</span>, kendiliğinden bitmez. Satılan ya da
+                deneme paketleri için aşağıdaki “Süreli plan” bölümünü kullanın (en çok 365 gün).
+              </p>
+            )}
             <AdminToggle
               id="uv"
               label="E-posta doğrulandı"
@@ -1040,7 +883,7 @@ function UserManagePanel({
                   setSaving(false);
                 }
               }}
-              className="w-full rounded-xl bg-cyan-600 py-2.5 text-sm font-semibold text-white"
+              className="w-full rounded-xl bg-[var(--pv-dugme)] py-2.5 text-sm font-semibold text-white"
             >
               {saving ? "…" : "Değişiklikleri kaydet"}
             </button>
@@ -1056,8 +899,8 @@ function UserManagePanel({
                 tarihinde bitiyor → sonra <span className="font-semibold">{user.basePlan ?? "FREE"}</span> planına döner.
               </div>
             ) : null}
-            <p className="text-[11px] leading-snug text-slate-400">
-              N günlük plan tanımla; süre bitince kullanıcı önceki planına döner. Mevcut aboneliğinin süresi bu süreçte <span className="text-slate-300">durmaz</span>.
+            <p className="text-[11px] leading-snug text-[var(--pv-soluk)]">
+              N günlük plan tanımla; süre bitince kullanıcı önceki planına döner. Mevcut aboneliğinin süresi bu süreçte <span className="text-[var(--pv-yazi)]">durmaz</span>.
             </p>
             <div className="flex gap-2">
               <AdminField label="Plan">
@@ -1107,24 +950,65 @@ function UserManagePanel({
             {tempMsg ? <p className="text-[11px] leading-snug text-fuchsia-200/90">{tempMsg}</p> : null}
           </div>
 
-          <div className="grid grid-cols-2 gap-3 text-[11px]">
-            <div className="rounded-xl border border-slate-800/50 bg-slate-800/20 p-3">
-              <p className="text-slate-400">Bugünkü işlem</p>
-              <p className="mt-1 font-semibold text-slate-200">{user.usageToday ? `${user.usageToday.operationsCount} işlem` : "—"}</p>
+          {user.plan === "BUSINESS" && (
+            <div className="space-y-3 rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-4">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--pv-soluk)]">İşletme ek koltuk</p>
+              <p className="text-[11px] leading-snug text-[var(--pv-soluk)]">
+                Pakette ekip sahibi dahil 5 kişi vardır. Buraya yazılan sayı mevcut ek koltuk sayısının yerine geçer
+                (0–45). Yalnız ekip sahibinde kullanılır.
+              </p>
+              <AdminField label="Ek koltuk">
+                <input
+                  type="number"
+                  min={0}
+                  max={45}
+                  className={adminInputClass}
+                  value={seatCount}
+                  onChange={(e) => setSeatCount(Math.max(0, Math.min(45, Math.floor(Number(e.target.value) || 0))))}
+                />
+              </AdminField>
+              <button
+                type="button"
+                disabled={seatBusy}
+                onClick={async () => {
+                  setSeatBusy(true);
+                  setSeatMsg(null);
+                  try {
+                    const res = await setAdminTeamSeats(accessToken, user.id, seatCount);
+                    setSeatMsg(`Kaydedildi: ek koltuk ${res.extraSeats}, toplam ${res.totalPeople} kişi.`);
+                    onRefresh();
+                  } catch (e) {
+                    setSeatMsg(e instanceof Error ? e.message : "Hata");
+                  } finally {
+                    setSeatBusy(false);
+                  }
+                }}
+                className="w-full rounded-xl border border-[var(--pv-ana)] bg-[var(--pv-ana-z)] py-2.5 text-sm font-semibold text-[var(--pv-ana)] hover:bg-[var(--pv-ana-z)] disabled:opacity-50"
+              >
+                {seatBusy ? "…" : "Ek koltuk sayısını kaydet"}
+              </button>
+              {seatMsg ? <p className="text-[11px] leading-snug text-[var(--pv-ana)]">{seatMsg}</p> : null}
             </div>
-            <div className="rounded-xl border border-slate-800/50 bg-slate-800/20 p-3">
-              <p className="text-slate-400">Konum</p>
-              <p className="mt-1 font-semibold text-slate-200">{[user.city, user.country].filter(Boolean).join(", ") || "—"}</p>
+          )}
+
+          <div className="grid grid-cols-2 gap-3 text-[11px]">
+            <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-3">
+              <p className="text-[var(--pv-soluk)]">Bugünkü işlem</p>
+              <p className="mt-1 font-semibold text-[var(--pv-yazi)]">{user.usageToday ? `${user.usageToday.operationsCount} işlem` : "—"}</p>
+            </div>
+            <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-3">
+              <p className="text-[var(--pv-soluk)]">Konum</p>
+              <p className="mt-1 font-semibold text-[var(--pv-yazi)]">{[user.city, user.country].filter(Boolean).join(", ") || "—"}</p>
             </div>
           </div>
 
-          <div className="flex flex-col gap-2 border-t border-slate-800 pt-4">
+          <div className="flex flex-col gap-2 border-t border-[var(--pv-cizgi)] pt-4">
             {/* Rate Limit Reset */}
             <div className="flex flex-col gap-1.5">
               <button
                 type="button"
                 disabled={resetRateLimitBusy}
-                className="rounded-lg border border-amber-500/40 bg-amber-500/10 py-2 text-sm font-medium text-amber-200 transition hover:bg-amber-500/20 disabled:opacity-50"
+                className="rounded-lg border border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] py-2 text-sm font-medium text-[var(--pv-sari)] transition hover:bg-[var(--pv-sari-z)] disabled:opacity-50"
                 onClick={async () => {
                   setResetRateLimitBusy(true);
                   setResetRateLimitMsg(null);
@@ -1141,13 +1025,13 @@ function UserManagePanel({
                 {resetRateLimitBusy ? "…" : "🚫 Rate Limit Sıfırla"}
               </button>
               {resetRateLimitMsg && (
-                <p className="text-[11px] text-amber-200/80">{resetRateLimitMsg}</p>
+                <p className="text-[11px] text-[var(--pv-sari)]">{resetRateLimitMsg}</p>
               )}
             </div>
 
             <button
               type="button"
-              className="rounded-lg border border-slate-600 py-2 text-sm text-slate-300"
+              className="rounded-lg border border-[var(--pv-cizgi)] py-2 text-sm text-[var(--pv-yazi)]"
               onClick={() =>
                 requestDanger({
                   title: "Kullanıcıyı sil",
@@ -1165,7 +1049,7 @@ function UserManagePanel({
             </button>
             <button
               type="button"
-              className="rounded-lg border border-rose-500/40 bg-rose-500/10 py-2 text-sm font-medium text-rose-200"
+              className="rounded-lg border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] py-2 text-sm font-medium text-[var(--pv-kirmizi)]"
               onClick={() =>
                 requestDanger({
                   title: "Sil + engelle",

@@ -57,7 +57,7 @@ const L = {
     login: "Giriş yap",
     plans: "Paketlere bak",
     dropLabel: "PDF dosyanı buraya sürükle",
-    dropNote: (mb: number) => `Tek PDF · ${mb} MB'a kadar · sunucuda işlenir, işlem sonrası silinir`,
+    dropNote: "Tek PDF · sunucuda işlenir, işlem sonrası silinir",
     selected: "Seçilen dosya",
     remove: "Kaldır",
     howTitle: "Nasıl küçültelim?",
@@ -106,7 +106,7 @@ const L = {
     login: "Sign in",
     plans: "See plans",
     dropLabel: "Drag your PDF here",
-    dropNote: (mb: number) => `One PDF · up to ${mb} MB · processed on our server, deleted afterwards`,
+    dropNote: "One PDF · processed on our server, deleted afterwards",
     selected: "Selected file",
     remove: "Remove",
     howTitle: "How should we shrink it?",
@@ -404,12 +404,13 @@ export function GuestCompressTool({ language, onRegister, onLogin }: Props) {
 
         <WorkspaceUploadField
           toolId="compress"
+          limitMB={maxMB}
           language={language}
           accept="application/pdf,.pdf"
           disabled={phase === "running"}
           appendMode={!!file}
           label={touchifyDropText(t.dropLabel)}
-          note={t.dropNote(maxMB)}
+          note={t.dropNote}
           hideHeader={describesTool}
           onFiles={pick}
         />

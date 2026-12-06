@@ -7,7 +7,7 @@ const PLAN_LABELS: Record<string, string> = {
   STARTER: "Starter",
   PLUS: "Plus",
   PRO: "Pro",
-  BUSINESS: "Business",
+  BUSINESS: "İşletme",
 };
 
 export function planInvoiceLabel(plan: string | null | undefined): string {
@@ -33,7 +33,12 @@ export function subscriptionInvoiceName(input: {
 }): string {
   const period = billingPeriodLabel(input);
   const seats = Math.max(0, Math.floor(input.extraSeats ?? 0));
-  if (input.seatsOnly && seats > 0) return `${seats} Ek Koltuk (${period})`;
+  if (input.seatsOnly && seats > 0) {
+    // Dönem içi koltuk tam ay/yıl olmayabilir; faturada gerçek gün sayısı yazar.
+    const days = input.subscriptionDays;
+    const seatPeriod = days != null && days !== 30 && days < 365 ? `${days} Gün` : period;
+    return `${seats} Ek Koltuk (${seatPeriod})`;
+  }
   if (seats > 0) return `${planInvoiceLabel(input.plan)} Abonelik + ${seats} Ek Koltuk (${period})`;
   return `${planInvoiceLabel(input.plan)} Abonelik (${period})`;
 }

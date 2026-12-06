@@ -23,6 +23,7 @@ vi.mock("../lib/prisma.js", () => ({
     paymentCheckout: { findMany: m.checkoutFindMany },
     invoice: { findMany: m.invoiceFindMany },
     financialRecordArchive: { create: m.archiveCreate, findMany: m.archiveFindMany },
+    demoAccount: { findUnique: async () => null },
   },
 }));
 vi.mock("../modules/admin/admin-audit.service.js", () => ({ logAdminAudit: m.audit }));

@@ -20,7 +20,7 @@ from typing import Annotated, Any, Optional
 
 from pathlib import Path
 
-from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, Request, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from app.api.pdf_auth import extract_bearer_header_only, extract_pdf_access_token
 from app.core.operations import (
@@ -44,7 +44,9 @@ from app.core.operations import (
     save_office_upload,
     save_any_upload,
     max_bytes_from_decision,
+    add_to_upload_total,
 )
+from src.office_locale import locale_from_accept_language  # noqa: E402  (yol, operations içe aktarılınca eklenir)
 from app.core.jobs import (
     cleanup_job,
     create_merge_job,
@@ -70,6 +72,7 @@ from app.core.result_store import (
 )
 from app.core.saas_gate import (
     entitlement_check,
+    charge_batch_extra,
     entitlement_consume,
     settle_download,
     saas_current_user_id,
@@ -250,6 +253,7 @@ def health_deps():
 def capabilities():
     import shutil
     base = operation_capabilities()
+    base["page_limits"] = page_limits()
     base["tool_availability"] = {
         "wkhtmltopdf": bool(shutil.which("wkhtmltopdf")),
         "tesseract":   bool(shutil.which("tesseract")),
@@ -279,11 +283,13 @@ async def merge_pdfs(
     workdir = create_workdir()
     try:
         saved_paths: list[Path] = []
+        total_bytes = 0
         for idx, upload in enumerate(files):
             orig_name = Path(upload.filename or "upload.pdf").name
             unique_name = f"{idx:04d}__{orig_name}"
             saved = await save_upload(upload, workdir, filename=unique_name, max_bytes=max_bytes_from_decision(decision))
             validate_pdf_before_processing(saved, filename=orig_name, expected_max_bytes=max_bytes_from_decision(decision))
+            total_bytes = add_to_upload_total(total_bytes, saved, max_bytes_from_decision(decision))
             saved_paths.append(saved)
 
         passwords: dict[str, str] = {}
@@ -675,6 +681,7 @@ async def excel_to_pdf(
     background_tasks: BackgroundTasks,
     token: Annotated[str, Depends(extract_pdf_access_token)],
     file: UploadFile = File(...),
+    accept_language: str | None = Header(default=None),
 ):
     decision = await entitlement_check(token, "excel-to-pdf")
     workdir = create_workdir()
@@ -683,7 +690,10 @@ async def excel_to_pdf(
         sp = str(saved_file)
         output_name = format_derived_filename(file.filename or saved_file.name, "PDF", "pdf")
         output_path = workdir / output_name
-        await run_sandboxed(engine.excel_to_pdf, sp, str(output_path))
+        await run_sandboxed(
+            engine.excel_to_pdf, sp, str(output_path),
+            number_locale=locale_from_accept_language(accept_language),
+        )
         user_id = await saas_current_user_id(token)
 
         def _store():
@@ -1165,6 +1175,7 @@ async def batch_process(
     color: str = Form(default="#666666"),
     pages: str = Form(default=""),
     header_footer_json: str = Form(default=""),
+    accept_language: str | None = Header(default=None),
 ):
     """Birden fazla dosyayı aynı araçla işle; sonuçları ZIP olarak döndür."""
     tool_type = tool_type.strip().lower()
@@ -1223,6 +1234,7 @@ async def batch_process(
         output_paths: list[tuple[Path, str]] = []
 
         _office_tools = {"word-to-pdf", "excel-to-pdf", "ppt-to-pdf"}
+        total_bytes = 0
         for idx, upload in enumerate(files):
             orig_name = Path(upload.filename or f"file_{idx}.pdf").name
             unique_name = f"{idx:04d}__{orig_name}"
@@ -1232,6 +1244,7 @@ async def batch_process(
                 saved = await save_any_upload(upload, workdir, filename=unique_name, max_bytes=max_bytes_from_decision(decision))
             else:
                 saved = await save_upload(upload, workdir, filename=unique_name, max_bytes=max_bytes_from_decision(decision))
+            total_bytes = add_to_upload_total(total_bytes, saved, max_bytes_from_decision(decision))
             sp = str(saved)
 
             def _process_one(sp=sp, orig_name=orig_name, idx=idx) -> tuple[Path, str]:
@@ -1258,7 +1271,7 @@ async def batch_process(
                 elif tool_type == "excel-to-pdf":
                     out_name = format_derived_filename(orig_name, "PDF", "pdf")
                     out_path = workdir / f"{idx:04d}_{out_name}"
-                    engine.excel_to_pdf(sp, str(out_path))
+                    engine.excel_to_pdf(sp, str(out_path), number_locale=locale_from_accept_language(accept_language))
                     return out_path, out_name
                 elif tool_type == "encrypt":
                     if not u_pwd:
@@ -1358,6 +1371,8 @@ async def batch_process(
             )
 
         handle = await run_sandboxed(_store_zip)
+        # Her dosya bir işlem sayılır: ilki indirmede, kalanı burada düşülür.
+        await charge_batch_extra(token, tool_type, len(output_paths))
         return {
             "result_id": handle.result_id,
             "filename": handle.filename,
@@ -1674,7 +1689,9 @@ async def download_result(
     )
     background_tasks.add_task(delete_result, result_id)
     # Kota: tarayıcı onayına güvenme; teslimden sonra sunucu da düşer (çift sayım yok).
-    background_tasks.add_task(settle_download, token, result_id, tool)
+    background_tasks.add_task(
+        settle_download, token, result_id, tool, meta.get("size_bytes"), meta.get("page_count")
+    )
 
     # S3 backend: download from S3 and stream to browser (avoids CORS issues).
     # Local backend: return local file path.

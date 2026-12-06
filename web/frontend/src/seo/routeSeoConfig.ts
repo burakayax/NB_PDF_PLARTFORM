@@ -5,7 +5,8 @@ import { toolSlugForFeature } from "../lib/toolRoutes";
 import type { FeatureKey } from "../api/subscription";
 // Tek gerçek SEO içerik kaynağı — statik prerender (generate-seo-files.mjs) ile
 // runtime'ın aynı metni kullanmasını garanti eder.
-import { getToolSeo, LANDING_SEO, LEGAL_SEO, PRICING_SEO } from "./seoContent.mjs";
+import { LANDING_SEO, LEGAL_SEO, PRICING_SEO } from "./seoLight.mjs";
+import { getToolSeo } from "./toolSeoRuntime";
 import { toolSlugToTr } from "./enSlugs.mjs";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -152,6 +153,23 @@ export function resolveRouteSeo(context: SeoRouteContext): SeoRouteConfig {
     return {
       ...copy,
       canonicalPath: `/tools/${slug}`,
+      index: true,
+      follow: true,
+      ogImage: "/og-image.png",
+      ogLocale: locale,
+      ogLocaleAlternate: localeAlt,
+    };
+  }
+
+  // Alt dizindeki yasal sayfalar: kuralı olmadığı için JS sonrası canonical ana sayfayı gösteriyor,
+  // Google bunları ana sayfanın kopyası sayıyordu.
+  const yasalAlt = /^(?:\/en)?\/(legal\/[a-z-]+)\/?$/.exec(pathname)?.[1];
+  const yasalSeo = yasalAlt ? (LEGAL_SEO as Record<string, Record<Language, { title: string; description: string }>>)[yasalAlt] : undefined;
+  if (yasalSeo) {
+    return {
+      title: yasalSeo[context.language].title,
+      description: yasalSeo[context.language].description,
+      canonicalPath: `/${yasalAlt}`,
       index: true,
       follow: true,
       ogImage: "/og-image.png",

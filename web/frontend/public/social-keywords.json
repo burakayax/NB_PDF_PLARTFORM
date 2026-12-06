@@ -345,6 +345,110 @@
     ],
     "tool": "/tools/gorsel-cevir"
   },
+  "https://www.pdfplatform.app/blog/fotograf-kb-kucultme-20-50-100-kb": {
+    "tr": [
+      "Başvuru",
+      "Görsel",
+      "Sıkıştırma",
+      "fotoğraf boyutu küçültme",
+      "resim boyutu küçültme kb",
+      "resim kb düşürme",
+      "fotoğraf kb düşürme",
+      "100 kb resim yapma",
+      "50 kb fotoğraf",
+      "resim mb düşürme",
+      "görsel sıkıştırma",
+      "jpg sıkıştırma"
+    ],
+    "en": [
+      "Applications",
+      "Images",
+      "Compression",
+      "reduce image size in kb",
+      "compress image to 100kb",
+      "reduce photo size kb",
+      "image compressor",
+      "compress image to target size",
+      "reduce image size",
+      "compress jpg",
+      "online image compressor"
+    ],
+    "tool": "/tools/gorsel-sikistir"
+  },
+  "https://www.pdfplatform.app/en/blog/reduce-photo-size-kb-application-form": {
+    "tr": [
+      "Başvuru",
+      "Görsel",
+      "Sıkıştırma",
+      "fotoğraf boyutu küçültme",
+      "resim boyutu küçültme kb",
+      "resim kb düşürme",
+      "fotoğraf kb düşürme",
+      "100 kb resim yapma",
+      "50 kb fotoğraf",
+      "resim mb düşürme",
+      "görsel sıkıştırma",
+      "jpg sıkıştırma"
+    ],
+    "en": [
+      "Applications",
+      "Images",
+      "Compression",
+      "reduce image size in kb",
+      "compress image to 100kb",
+      "reduce photo size kb",
+      "image compressor",
+      "compress image to target size",
+      "reduce image size",
+      "compress jpg",
+      "online image compressor"
+    ],
+    "tool": "/tools/gorsel-sikistir"
+  },
+  "https://www.pdfplatform.app/blog/pdf-1-mb-alti-kucultme-hedef-boyut": {
+    "tr": [
+      "PDF Sıkıştır",
+      "Hedef Boyut",
+      "Başvuru",
+      "pdf sıkıştırma",
+      "pdf boyut küçültme",
+      "pdf küçültme",
+      "pdf boyutunu mb'a düşürme",
+      "pdf boyutunu kb'a düşürme",
+      "compress pdf"
+    ],
+    "en": [
+      "Compress PDF",
+      "Target Size",
+      "Applications",
+      "reduce pdf size",
+      "shrink pdf",
+      "compress pdf online"
+    ],
+    "tool": "/tools/compress"
+  },
+  "https://www.pdfplatform.app/en/blog/compress-pdf-under-1-mb-target-size": {
+    "tr": [
+      "PDF Sıkıştır",
+      "Hedef Boyut",
+      "Başvuru",
+      "pdf sıkıştırma",
+      "pdf boyut küçültme",
+      "pdf küçültme",
+      "pdf boyutunu mb'a düşürme",
+      "pdf boyutunu kb'a düşürme",
+      "compress pdf"
+    ],
+    "en": [
+      "Compress PDF",
+      "Target Size",
+      "Applications",
+      "reduce pdf size",
+      "shrink pdf",
+      "compress pdf online"
+    ],
+    "tool": "/tools/compress"
+  },
   "https://www.pdfplatform.app/blog/dikey-yatay-karisik-pdf-sayfa-yonu": {
     "tr": [
       "Sayfa Yönü",

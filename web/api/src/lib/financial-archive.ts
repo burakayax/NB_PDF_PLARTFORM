@@ -33,8 +33,12 @@ export async function archiveFinancialRecordsBeforeDelete(userId: string, reason
   const retainUntil = new Date();
   retainUntil.setFullYear(retainUntil.getFullYear() + FINANCIAL_ARCHIVE_RETENTION_YEARS);
 
+  // Demo ile başlamış hesabın mali kaydı da "demoda kullanıldı" belirteci taşır.
+  const usedDemo = (await prisma.demoAccount.findUnique({ where: { userId }, select: { id: true } })) !== null;
+
   await prisma.financialRecordArchive.create({
     data: {
+      isDemo: usedDemo,
       originalUserId: userId,
       emailSnapshot: user.email,
       nameSnapshot: [user.firstName, user.lastName].filter(Boolean).join(" ") || null,

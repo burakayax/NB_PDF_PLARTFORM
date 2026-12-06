@@ -27,6 +27,8 @@ from typing import Any
 import httpx
 from fastapi import HTTPException
 
+from app.core import mem_gate
+
 logger = logging.getLogger(__name__)
 
 # Node SaaS API (Express :4000). Açık zaman aşımı + bağlantı süresi — Windows’ta sonsuz beklemeyi önler.
@@ -162,6 +164,39 @@ def _detail_from_response(r: httpx.Response) -> str:
     return text or getattr(r, "reason_phrase", None) or "SaaS isteği başarısız."
 
 
+async def _redact_decision(token: str, doc_sha256: str, *, consume: bool) -> None:
+    """Gizleme iznini Node verir. Doğrulanamazsa işlem YAPILMAZ / dosya VERİLMEZ (kapalı kalır)."""
+    url = f"{saas_api_base()}/api/ai/redact-access"
+    busy = "Üyelik şu an doğrulanamadı. Lütfen biraz sonra tekrar deneyin."
+    try:
+        async with httpx.AsyncClient(timeout=_SAAS_QUICK_GET_TIMEOUT) as client:
+            if consume:
+                r = await client.post(url, headers=_user_headers(token), json={"doc": doc_sha256})
+            else:
+                r = await client.get(url, headers=_user_headers(token), params={"doc": doc_sha256})
+    except httpx.HTTPError as exc:
+        logger.warning("redact access check unreachable: %s", exc)
+        raise HTTPException(status_code=503, detail=busy)
+    if r.status_code == 200:
+        return
+    if r.status_code == 401:
+        raise HTTPException(status_code=401, detail="Oturumunuz sona ermiş. Lütfen tekrar giriş yapın.")
+    if r.status_code == 403:
+        raise HTTPException(status_code=403, detail=_detail_from_response(r))
+    logger.warning("redact access check failed: status=%s", r.status_code)
+    raise HTTPException(status_code=503, detail=busy)
+
+
+async def require_redact_access(token: str, doc_sha256: str) -> None:
+    """İşlemden ÖNCE: kalan hak ya da bu belgenin dahil gizlemesi var mı? Hiçbir şey harcamaz."""
+    await _redact_decision(token, doc_sha256, consume=False)
+
+
+async def consume_redact_access(token: str, doc_sha256: str) -> None:
+    """Dosya hazır, teslimden ÖNCE: varsa belgenin dahil gizlemesi burada harcanır."""
+    await _redact_decision(token, doc_sha256, consume=True)
+
+
 # ---------------------------------------------------------------------------
 # Session / identity helpers (unchanged)
 # ---------------------------------------------------------------------------
@@ -291,10 +326,13 @@ async def saas_user_identity(token: str) -> dict[str, Any]:
     user = data.get("user") if isinstance(data, dict) else None
     if not isinstance(user, dict) or not user.get("id"):
         raise HTTPException(status_code=502, detail="Kullanıcı kimliği bulunamadı.")
+    demo_editor = user.get("demoEditor")
     return {
         "user_id": str(user.get("id")),
         "plan": str(user.get("plan") or "FREE").upper(),
         "role": str(user.get("role") or "USER").upper(),
+        # Yalnız demo hesaplarında dolu: PDF Düzenle iznini paket değil demo ayarı belirler.
+        "demo_editor": demo_editor if isinstance(demo_editor, dict) else None,
     }
 
 
@@ -415,7 +453,8 @@ def plan_locked_payload(exc: PlanLockedError) -> dict[str, Any]:
     d = exc.decision
     return {
         "error": PLAN_LOCKED_REASON,
-        "detail": "Bu araç mevcut planınızda kapalı. Kullanmak için planınızı yükseltin.",
+        # Demo hesabında Node kendi açıklamasını gönderir ("demo hesabınızda kapalı"); o aynen gösterilir.
+        "detail": str(d.get("message") or "Bu araç mevcut planınızda kapalı. Kullanmak için planınızı yükseltin."),
         "tool": exc.tool_id,
         "saasGating": {
             "allowed": False,
@@ -467,12 +506,20 @@ async def entitlement_check(
     except Exception as exc:
         raise HTTPException(status_code=502, detail="Entitlement response unreadable.") from exc
     decision = _validate_decision(data)
+    mem_gate.note_plan(decision.get("plan"))  # yoğunlukta ağır işlerin sırası plana göre
     if (
         reject_plan_locked
         and not decision.get("allowed")
         and decision.get("reason") == PLAN_LOCKED_REASON
     ):
         raise PlanLockedError(tool_id, decision)
+    # Demo hesabı retleri: Node'un hazırladığı açıklama kullanıcıya aynen iletilir.
+    if (
+        reject_plan_locked
+        and not decision.get("allowed")
+        and str(decision.get("reason") or "").startswith("demo_")
+    ):
+        raise HTTPException(status_code=403, detail=str(decision.get("message") or "Bu işlem demo hesabınızda kapalı."))
     return decision
 
 
@@ -504,7 +551,33 @@ async def entitlement_consume(token: str, tool_id: str) -> dict[str, Any]:
     return _validate_consume(data)
 
 
-async def settle_download(token: str, result_id: str, tool_id: str) -> None:
+async def charge_batch_extra(token: str, tool_id: str, files: int) -> None:
+    """Toplu işlemde 2. dosyadan itibaren hakkı düşer (ilk dosyanınki indirmede düşer).
+
+    Hata teslimatı bozmaz — yalnızca loglanır.
+    """
+    if files < 2:
+        return
+    try:
+        r = await _httpx_post_json_with_retry(
+            f"{saas_api_base()}/api/entitlement/charge-extra",
+            headers=_user_headers(token),
+            json_body={"toolId": tool_id, "files": files},
+            attempts=1,
+        )
+        if r.status_code != 200:
+            logger.warning("charge_batch_extra non-200: %s %s", r.status_code, r.text[:200])
+    except Exception as exc:
+        logger.warning("charge_batch_extra failed tool=%s files=%s: %s", tool_id, files, exc)
+
+
+async def settle_download(
+    token: str,
+    result_id: str,
+    tool_id: str,
+    size_bytes: int | None = None,
+    page_count: int | None = None,
+) -> None:
     """Dosya teslim edildikten sonra kotayı SUNUCU tarafında da düşürür.
 
     Tarayıcı "indirdim" onayını hiç göndermese bile hak yanar; onay sonradan gelirse
@@ -514,10 +587,16 @@ async def settle_download(token: str, result_id: str, tool_id: str) -> None:
     """
     try:
         await asyncio.sleep(3)
+        body: dict[str, Any] = {"resultId": result_id, "toolId": tool_id}
+        # Boyut/sayfa yalnız ekip kullanım raporu içindir.
+        if isinstance(size_bytes, int) and size_bytes >= 0:
+            body["sizeBytes"] = size_bytes
+        if isinstance(page_count, int) and page_count > 0:
+            body["pageCount"] = page_count
         r = await _httpx_post_json_with_retry(
             f"{saas_api_base()}/api/entitlement/download-settle",
             headers=_user_headers(token),
-            json_body={"resultId": result_id, "toolId": tool_id},
+            json_body=body,
             attempts=2,
         )
         if r.status_code != 200:

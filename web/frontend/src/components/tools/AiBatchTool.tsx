@@ -21,9 +21,13 @@ import { saveBlobToUser } from "../../api";
 import { AiCreditBadge } from "./AiCreditBadge";
 import { TopUpModal } from "./TopUpModal";
 import { AiResultNotice } from "./AiResultNotice";
+import { AiScopeWarning, type AiScopeKind } from "./AiScopeWarning";
+import { AI_MAX_DOC_CHARS, AI_UNIT_CHARS, MAX_TRANSLATE_CHARS, docCreditUnits } from "../../lib/aiScope";
 import { ToolRating } from "../common/ToolRating";
+import { TotalSizeWarning } from "../common/TotalSizeWarning";
+import { limitHint, totalSizeLimitMessage, useFileLimitMB } from "../../lib/uploadLimits";
 import { extractPdfText } from "../../lib/pdfText";
-import { ocrPdfToText } from "../../lib/ocr";
+import { ocrPdfToText, MAX_TEXT_OCR_PAGES } from "../../lib/ocr";
 import { summaryToPdf, pdfBytesToBlob } from "../../lib/summaryPdf";
 import {
   aiExtract,
@@ -44,6 +48,9 @@ type BatchFile = {
   status: FileStatus;
   extract?: ExtractedData;
   text?: string; // özet/çeviri sonucu
+  /** Belgenin yalnız bir bölümü işlendiyse gösterilecek uyarı. */
+  scope?: AiScopeKind;
+  units?: number;
   error?: string;
 };
 
@@ -75,6 +82,8 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
   const [error, setError] = useState<string | null>(null);
   const [gate, setGate] = useState<null | "login" | "upgrade">(null);
   const [dragOver, setDragOver] = useState(false);
+  const limitMB = useFileLimitMB();
+  const totalSizeError = totalSizeLimitMessage(files.map((f) => f.file), limitMB, language);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -116,13 +125,18 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
     return "other";
   }
 
-  async function readText(file: File): Promise<string> {
+  async function readText(file: File): Promise<{ text: string; scope?: AiScopeKind; units?: number }> {
     const r = await extractPdfText(file);
-    if (r.likelyScanned) return await ocrPdfToText(file);
-    return r.text;
+    const text = r.likelyScanned ? await ocrPdfToText(file) : r.text;
+    const limit = op === "translate" ? MAX_TRANSLATE_CHARS : AI_MAX_DOC_CHARS;
+    if (text.length > limit || (!r.likelyScanned && r.truncated)) return { text, scope: "tooLong" };
+    if (r.likelyScanned && r.pageCount > MAX_TEXT_OCR_PAGES) return { text, scope: "scannedPages" };
+    if (op !== "translate" && text.length > AI_UNIT_CHARS) return { text, scope: "cost", units: docCreditUnits(text.length) };
+    return { text };
   }
 
   async function runBatch() {
+    if (totalSizeError) return;
     setError(null);
     setGate(null);
     setRunning(true);
@@ -135,7 +149,9 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
         setStatus(bf.id, { status: "reading", error: undefined });
         let text = "";
         try {
-          text = await readText(bf.file);
+          const read = await readText(bf.file);
+          text = read.text;
+          setStatus(bf.id, { scope: read.scope, units: read.units });
         } catch {
           setStatus(bf.id, { status: "error", error: tr ? "Okunamadı" : "Unreadable" });
           continue;
@@ -233,10 +249,10 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
           <Layers className="h-7 w-7" />
         </div>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-black tracking-tight text-white">{tr ? "AI Toplu İşlem" : "AI Batch"}</h1>
             <span className="rounded-full border border-fuchsia-400/35 bg-fuchsia-500/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-fuchsia-300">Pro</span>
-            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} /> : null}
+            {quota && !comingSoon ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} accessToken={accessToken} onUnlocked={setQuota} /> : null}
           </div>
           <p className="mt-1 text-sm text-slate-400">
             {tr ? "Bir klasör dolusu PDF'i tek seferde işle: her belgeyi özetle, verisini çıkar ya da çevir; sonuçları tek CSV/PDF olarak indir." : "Process a whole folder of PDFs at once: summarize, extract data or translate each; export results as one CSV/PDF."}
@@ -306,7 +322,7 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
               onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
             <div className="nb-dropzone__icon mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500/30 to-indigo-600/30 text-fuchsia-100"><UploadCloud className="h-7 w-7" strokeWidth={2.25} /></div>
             <p className="nb-dropzone__title mt-3 text-base">{touchifyDropText(tr ? "PDF'leri buraya sürükle" : "Drag your PDFs here")}</p>
-            <p className="nb-dropzone__hint mt-1 text-[13px]">{tr ? `ya da tıklayıp seç · en fazla ${MAX_FILES} dosya` : `or click to choose · up to ${MAX_FILES} files`}</p>
+            <p className="nb-dropzone__hint mt-1 text-[13px]">{[tr ? "ya da tıklayıp seç" : "or click to choose", tr ? `en fazla ${MAX_FILES} dosya` : `up to ${MAX_FILES} files`, limitHint(limitMB, true, language)].filter(Boolean).join(" · ")}</p>
           </div>
 
           {error && <p className="mt-3 rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300">{error}</p>}
@@ -323,6 +339,13 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
                   <Trash2 className="h-3.5 w-3.5" />{tr ? "Tümünü sil" : "Clear all"}
                 </button>
               </div>
+              {op === "translate" && (
+                <p className="mb-2 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-300">
+                  {tr
+                    ? "Toplu çeviride hak belge uzunluğuna göre düşer: her 20 bin karakter için 1 hak."
+                    : "Batch translation is charged by length: 1 credit per 20,000 characters."}
+                </p>
+              )}
               <ul className="space-y-2">
                 {files.map((f) => (
                   <li key={f.id} className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5">
@@ -338,6 +361,7 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
                         <button type="button" onClick={() => remove(f.id)} className="shrink-0 rounded-md p-1.5 text-slate-400 transition hover:bg-red-500/10 hover:text-red-400"><X className="h-4 w-4" /></button>
                       )}
                     </div>
+                    {f.scope && <div className="mt-2 [&>p]:mb-0"><AiScopeWarning language={language} kind={f.scope} units={f.units} /></div>}
                     {/* Extract sonucu — kompakt önizleme */}
                     {f.status === "done" && f.extract && (f.extract.fields.length > 0) && (
                       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -356,6 +380,8 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
                 ))}
               </ul>
 
+              <TotalSizeWarning message={totalSizeError} className="mt-4" />
+
               {/* Çalıştır / ilerleme */}
               {running ? (
                 <div className="mt-4">
@@ -365,7 +391,7 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
                   <p className="mt-2 text-center text-[12px] text-slate-400">{tr ? `İşleniyor… ${progress}/${files.length}` : `Processing… ${progress}/${files.length}`}</p>
                 </div>
               ) : (
-                <button type="button" onClick={() => void runBatch()} disabled={files.every((f) => f.status === "done" || f.status === "skipped")}
+                <button type="button" onClick={() => void runBatch()} disabled={totalSizeError !== null || files.every((f) => f.status === "done" || f.status === "skipped")}
                   className="mt-4 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-violet-600 to-indigo-600 px-6 py-4 text-[15px] font-bold text-white shadow-[0_12px_32px_-10px_rgba(168,85,247,0.7)] transition hover:brightness-110 disabled:opacity-40">
                   <Sparkles className="h-5 w-5" />
                   {tr ? `${files.filter((f) => f.status !== "done" && f.status !== "skipped").length} dosyayı işle` : `Process ${files.filter((f) => f.status !== "done" && f.status !== "skipped").length} files`}

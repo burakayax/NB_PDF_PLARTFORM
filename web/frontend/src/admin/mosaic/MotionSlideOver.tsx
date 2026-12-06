@@ -45,7 +45,7 @@ export function MotionSlideOver({
         >
           <motion.button
             type="button"
-            className="absolute inset-0 cursor-default bg-slate-950/65 backdrop-blur-sm"
+            className="absolute inset-0 cursor-default bg-[var(--pv-yuzey)] backdrop-blur-sm"
             aria-label="Kapat"
             onClick={onClose}
             initial={{ opacity: 0 }}
@@ -57,23 +57,23 @@ export function MotionSlideOver({
           <div className="absolute inset-0 flex justify-end" onClick={onClose}>
             <motion.aside
               onClick={(e) => e.stopPropagation()}
-              className={`flex h-full w-full ${widthClassName} flex-col border-l border-slate-700/50 bg-slate-900/98 shadow-2xl ring-1 ring-white/[0.06]`}
+              className={`flex h-full w-full ${widthClassName} flex-col border-l border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] shadow-2xl ring-1 ring-white/[0.06]`}
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "tween", ease: [0.4, 0, 0.2, 1], duration: 0.3 }}
             >
-              <div className="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4">
+              <div className="flex items-start justify-between gap-4 border-b border-[var(--pv-cizgi)] px-5 py-4">
                 <div className="min-w-0">
-                  <h2 id="mosaic-slideover-title" className="text-base font-semibold tracking-tight text-slate-100">
+                  <h2 id="mosaic-slideover-title" className="text-base font-semibold tracking-tight text-[var(--pv-yazi)]">
                     {title}
                   </h2>
-                  {description ? <p className="mt-0.5 text-sm text-slate-400">{description}</p> : null}
+                  {description ? <p className="mt-0.5 text-sm text-[var(--pv-soluk)]">{description}</p> : null}
                 </div>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-slate-200"
+                  className="rounded-lg p-1.5 text-[var(--pv-soluk)] transition hover:bg-[var(--pv-yuzey2)] hover:text-[var(--pv-yazi)]"
                   aria-label="Kapat"
                 >
                   <X className="h-5 w-5" />

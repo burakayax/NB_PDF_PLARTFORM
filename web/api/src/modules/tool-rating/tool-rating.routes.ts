@@ -18,6 +18,7 @@ import { z } from "zod";
 
 import { asyncHandler } from "../../lib/async-handler.js";
 import { HttpError } from "../../lib/http-error.js";
+import { attachOptionalAuth } from "../../middleware/auth.middleware.js";
 import {
   BEST_RATING,
   COMMENT_ASKED_BELOW,
@@ -38,6 +39,10 @@ const SLUG = /^[a-z0-9-]{2,64}$/;
 const bodySchema = z.object({
   value: z.number().int().min(WORST_RATING).max(BEST_RATING),
   comment: z.string().max(1000).optional(),
+  /** Geri dönüş için kişinin kendi yazdığı e-posta (isteğe bağlı). */
+  contactEmail: z.string().trim().email().max(254).optional(),
+  /** Giriş yapmış üye "düzelince haber verin" dedi mi (hesap e-postasına gider). */
+  notifyMe: z.boolean().optional(),
 });
 
 /**
@@ -62,10 +67,12 @@ function slugOf(raw: unknown): string {
 toolRatingRouter.post(
   "/:slug",
   voteLimiter,
+  // Giriş yapmışsa kimliği okunur (misafir engellenmez); yalnız "haber verin" denirse saklanır.
+  attachOptionalAuth,
   asyncHandler(async (request, response) => {
     const slug = slugOf(request.params.slug);
     const parsed = bodySchema.safeParse(request.body);
-    if (!parsed.success) throw new HttpError(400, "Puan 1 ile 5 arasında olmalı.");
+    if (!parsed.success) throw new HttpError(400, "Puan 1 ile 5 arasında olmalı; e-posta geçerli bir adres olmalı.");
 
     const ip = request.ip ?? "";
     const userAgent = String(request.get("user-agent") ?? "");
@@ -74,6 +81,8 @@ toolRatingRouter.post(
       value: parsed.data.value,
       voterHash: voterHashFor(ip, userAgent),
       comment: normalizeComment(parsed.data.comment),
+      userId: parsed.data.notifyMe ? (request.authUser?.id ?? null) : null,
+      contactEmail: parsed.data.contactEmail?.toLowerCase() ?? null,
     });
 
     // Oy verenin kendi oyunu görmesi için güncel özet geri döner.

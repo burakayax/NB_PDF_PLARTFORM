@@ -19,6 +19,8 @@ ENV PYTHONUNBUFFERED=1 \
 #   libreoffice-{writer,calc,impress} → word/excel/ppt → PDF (soffice --headless).
 #     Yalın kurulum: yalnız gerekli bileşenler + --no-install-recommends (tam meta paketten küçük).
 #     fonts-liberation → dönüşümlerde temel yazı tipleri (Arial/Times benzeri metrikler).
+#     carlito/caladea → Calibri/Cambria ile aynı ölçüde (yoksa Word belgesinde satır ve sayfalar kayar);
+#     dejavu/noto-core → geniş karakter desteği. Liste, ayrı Office sunucusundaki (Gotenberg 8) ile uyumlu tutulur.
 RUN apt-get update && apt-get install -y --no-install-recommends \
       wkhtmltopdf \
       tesseract-ocr \
@@ -31,6 +33,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       libreoffice-calc \
       libreoffice-impress \
       fonts-liberation \
+      fonts-liberation2 \
+      fonts-crosextra-carlito \
+      fonts-crosextra-caladea \
+      fonts-dejavu \
+      fonts-noto-core \
       curl \
     && rm -rf /var/lib/apt/lists/*
 
@@ -45,6 +52,11 @@ RUN mkdir -p /usr/share/tessdata-best \
     && curl -fsSL -o /usr/share/tessdata-best/eng.traineddata \
       https://github.com/tesseract-ocr/tessdata_best/raw/main/eng.traineddata
 ENV TESSDATA_PREFIX=/usr/share/tessdata-best
+# glibc: iş parçacığı başına bellek bölgesi sayısını sınırla (büyük işten sonra RSS yüksek kalmasın).
+ENV MALLOC_ARENA_MAX=2
+# Tesseract (OpenMP) tek vCPU'lu sunucuda ana makinenin çekirdeklerini görüp iş parçacığı çakışması yapar ve OCR'ı
+# katlayarak yavaşlatır; 1 iş parçacığı = tahmin edilebilir hız (canlıda taranmış sayfa ~10-18 sn).
+ENV OMP_THREAD_LIMIT=1
 
 # Güvenlik (eMudhra ara sertifika ihlali, 2026-10): sistem sertifika deposunu
 # imaj derlenirken güncelle. Bu satır değişince Docker önbelleği geçersiz olur.

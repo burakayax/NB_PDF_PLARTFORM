@@ -43,7 +43,7 @@
       <category>Privacy</category>
       <category>EXIF</category>
       <category>Photos</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/remove-location-from-a-photo-exif.png" type="image/png" length="66671" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/remove-location-from-a-photo-exif.png" type="image/png" length="110091" />
       <media:content url="https://www.pdfplatform.app/en/covers/remove-location-from-a-photo-exif.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/remove-location-from-a-photo-exif.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/remove-location-from-a-photo-exif.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -71,7 +71,7 @@
       <category>Photos</category>
       <category>Enlarging</category>
       <category>Resolution</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/enlarge-a-small-photo-without-expecting-miracles.png" type="image/png" length="61927" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/enlarge-a-small-photo-without-expecting-miracles.png" type="image/png" length="65412" />
       <media:content url="https://www.pdfplatform.app/en/covers/enlarge-a-small-photo-without-expecting-miracles.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/enlarge-a-small-photo-without-expecting-miracles.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/enlarge-a-small-photo-without-expecting-miracles.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -134,7 +134,7 @@
       <category>HEIC</category>
       <category>iPhone</category>
       <category>Photos</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-open-heic-files-and-convert-to-jpg.png" type="image/png" length="105424" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-open-heic-files-and-convert-to-jpg.png" type="image/png" length="83464" />
       <media:content url="https://www.pdfplatform.app/en/covers/how-to-open-heic-files-and-convert-to-jpg.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/how-to-open-heic-files-and-convert-to-jpg.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/how-to-open-heic-files-and-convert-to-jpg.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -227,6 +227,70 @@
       <media:content url="https://www.pdfplatform.app/en/covers/square/jpg-png-webp-avif-heic-which-to-choose.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/jpg-png-webp-avif-heic-which-to-choose.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/en/covers/jpg-png-webp-avif-heic-which-to-choose.png" />
+    </item>
+    <item>
+      <title>Compress a PDF Under 1 MB: The Target Size Method</title>
+      <link>https://www.pdfplatform.app/en/blog/compress-pdf-under-1-mb-target-size</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/compress-pdf-under-1-mb-target-size</guid>
+      <pubDate>Mon, 23 Nov 2026 10:55:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/pdf-1-mb-alti-kucultme-hedef-boyut" />
+      <description><![CDATA[Instead of guessing at quality settings, choose a target size: the tool searches for the highest quality that fits under the limit, and tells you plainly if it cannot.]]></description>
+      <content:encoded><![CDATA[<p>An application screen or an email says the file can be at most 1 MB, and your PDF is several times that. Lowering quality by guesswork, downloading the file, checking its size and starting over when it misses is tiring and usually costs more quality than needed. A target size removes that loop.</p>
+<h2>By quality, or to a target size?</h2>
+<p>The Compress PDF tool offers two routes. With «By quality» you pick the quality and the size follows: Automatic (recommended), Balanced or Aggressive. With «To a target size» you set a ceiling and the tool looks for the highest quality that fits under it. The two cannot be combined: while a target is set, the tool chooses the quality.</p>
+<p>If you have a limit, a target size is the right choice. If you simply want a smaller file with no limit in mind, compressing by quality is enough.</p>
+<h2>Step by step: bring a PDF down to a target</h2>
+<ol><li><strong>Add the PDF</strong> — Drag the file onto the tool. It is sent over an encrypted connection, processed on a server and deleted afterwards.</li><li><strong>Choose «To a target size»</strong> — The ready-made targets are 100 KB, 200 KB, 500 KB, 1 MB, 2 MB, 5 MB and 10 MB. If your form says «1 MB maximum», pick 1 MB.</li><li><strong>Compress the PDF</strong> — The tool looks for the highest quality that fits under the limit. When it finishes it shows the old and new size and the percentage saved.</li><li><strong>Download the result</strong> — If the file is under the target, you can upload it straight away. You can also share the result instead of downloading it.</li></ol>
+<p><strong>Compress PDF</strong> — Pick a target size and let the tool set the quality. <a href="https://www.pdfplatform.app/en/tools/compress">Open the tool</a></p>
+<h2>What if it cannot reach the target?</h2>
+<p>Some PDFs, especially those with many high-resolution photos or scans, do not reach the limit by lowering quality alone. The tool does not quietly damage the file to hit the number; it tells you plainly that it could not get under the target and shows the smallest result it reached. After that you can try:</p>
+<ul><li>Choosing «Aggressive» quality to shrink images further.</li><li>Raising the target one step (for example 2 MB instead of 1 MB), if the form allows it.</li><li>Ticking «If it cannot reach the target, turn pages into images». Note: with this option the pages become images and the text in the file can no longer be selected or searched. Do not use it if the text must stay selectable.</li></ul>
+<h2>Files that are already compressed</h2>
+<p>Compressing a PDF that was already compressed well may not make it meaningfully smaller. In that case the tool tells you the file is already well compressed and that you can use the original. Before compressing a large file, deleting pages you do not need or splitting it into several files also reduces the size directly.</p>
+<h2>Common mistakes</h2>
+<ul><li>Choosing «Aggressive» when there is no limit. Without a limit, Automatic is enough for most documents and does not degrade images needlessly.</li><li>Compressing an already compressed file again and again. The gain shrinks each round; start from the original.</li><li>Turning a scanned document into images without thinking about whether it needs to stay searchable. Turning pages into images makes the text unselectable.</li><li>Not checking what size and format the institution asks for. The description on the screen always wins.</li></ul>
+<blockquote><p>Choose one step below the limit instead of landing exactly on it: systems sometimes count a megabyte as 1,000,000 bytes and sometimes as 1,048,576. Check the size the tool reports against the form yourself.</p></blockquote>]]></content:encoded>
+      <category>Compress PDF</category>
+      <category>Target Size</category>
+      <category>Applications</category>
+      <enclosure url="https://www.pdfplatform.app/en/covers/compress-pdf-under-1-mb-target-size.png" type="image/png" length="59365" />
+      <media:content url="https://www.pdfplatform.app/en/covers/compress-pdf-under-1-mb-target-size.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/en/covers/square/compress-pdf-under-1-mb-target-size.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/en/covers/tall/compress-pdf-under-1-mb-target-size.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/en/covers/compress-pdf-under-1-mb-target-size.png" />
+    </item>
+    <item>
+      <title>Reduce a Photo to 20, 50 or 100 KB for Application Forms</title>
+      <link>https://www.pdfplatform.app/en/blog/reduce-photo-size-kb-application-form</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/reduce-photo-size-kb-application-form</guid>
+      <pubDate>Mon, 23 Nov 2026 09:47:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/fotograf-kb-kucultme-20-50-100-kb" />
+      <description><![CDATA[A phone photo easily weighs a few MB, while application forms often ask for 20, 50 or 100 KB. Here is how to hit the target without guessing at quality percentages.]]></description>
+      <content:encoded><![CDATA[<p>You filled in the application form, you are uploading the photo, and the screen says the file is too large. A phone photo easily weighs several megabytes, while forms often set a tiny limit such as 20, 50 or 100 KB. The fix is not cropping the photo; it is compressing the file below the limit.</p>
+<h2>KB versus MB</h2>
+<p>1 MB is 1024 KB. Taking a 3 MB photo down to 100 KB therefore shrinks the file roughly thirtyfold. Some quality is traded for that, and the aim is to keep the loss below what the eye can see.</p>
+<h2>Target-size mode: no quality guesswork</h2>
+<p>The classic way is to guess a quality percentage, download, check the size and start over if it misses. In the target-size mode of Compress Photo you skip all that: type the target and the tool finds the highest quality that stays under it.</p>
+<ol><li><strong>Add your photo</strong> — Drop the image into the tool. It is processed in your browser and never sent to a server.</li><li><strong>Choose «To a target size»</strong> — There are one-click buttons for 20 KB, 50 KB, 100 KB, 200 KB, 500 KB and 1 MB. For any other figure, type it in KB.</li><li><strong>Read the result screen</strong> — The tool states which quality was used as a percentage and explains what it means. If the dimensions had to be reduced, it says so plainly.</li><li><strong>Download and upload</strong> — If the file is under the target, upload it straight to the application screen.</li></ol>
+<p><strong>Compress Photo</strong> — Type the target size and we pick the quality — your photo never leaves your device. <a href="https://www.pdfplatform.app/en/tools/compress-image">Open the tool</a></p>
+<h2>How much quality is lost?</h2>
+<p>You can read the quality percentage the tool reports like this: above 80% the loss is invisible. Below 45% text and fine detail start to degrade. For photos where the face matters, open the result at full size and check that the face is still sharp.</p>
+<h2>When the target cannot be reached</h2>
+<p>A very small target (say 20 KB) combined with a very large photo may need more than lower quality. The tool then says so plainly and hands you the smallest version it achieved; it never quietly gives you a file above the target. Two ways forward:</p>
+<ul><li>First lower the pixel dimensions with Resize Photo, then compress. A smaller size takes far fewer KB at the same quality.</li><li>Raise the target slightly, if the form allows it.</li></ul>
+<h2>Common mistakes</h2>
+<ul><li>Cropping the photo to make it smaller. Cropping permanently discards part of the picture and is usually unnecessary; target-size mode keeps the whole image.</li><li>Compressing the same photo again and again. Every lossy save costs a little more quality. Always start from the high-quality original.</li><li>Mixing up pixel size and file size. A size such as 300 × 400 and a limit such as 60 KB are separate requirements, and you must meet both.</li><li>Using a screenshot instead of a photo. Screenshots are often larger than needed and the wrong size.</li></ul>
+<blockquote><p>Crop first, resize second, compress last. That order avoids squashing the face and needless quality loss.</p></blockquote>]]></content:encoded>
+      <category>Applications</category>
+      <category>Images</category>
+      <category>Compression</category>
+      <enclosure url="https://www.pdfplatform.app/en/covers/reduce-photo-size-kb-application-form.png" type="image/png" length="109518" />
+      <media:content url="https://www.pdfplatform.app/en/covers/reduce-photo-size-kb-application-form.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/en/covers/square/reduce-photo-size-kb-application-form.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/en/covers/tall/reduce-photo-size-kb-application-form.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/en/covers/reduce-photo-size-kb-application-form.png" />
     </item>
     <item>
       <title>Wide Table Tiny on a Portrait PDF Page? Make It Readable</title>
@@ -358,7 +422,7 @@
 <h2>What you get</h2>
 <ul><li>One PDF with your files merged in the order you pick</li><li>A contents page at the front listing each section and its starting page</li><li>A click on any line jumps to that section's first page</li><li>Bookmarks in the PDF reader's side panel</li><li>Optional: a Page 3 / 42 footer on every page and a Back to contents link at the start of each section</li></ul>
 <h2>Step by step</h2>
-<ol><li><strong>Add the files</strong> — Choose 2 to 20 PDFs, up to 50 MB each. Every file becomes a card with a thumbnail and its page count.</li><li><strong>Put them in order</strong> — Drag the cards or move them with the arrows; use Sort A-Z to order by name.</li><li><strong>Edit the titles</strong> — The default title is the file name with underscores and dashes turned into spaces. Write something meaningful to the reader, such as Annex 1 Lease Agreement.</li><li><strong>Choose the settings</strong> — Set the heading, numbering, footer and back link, and change the output file name.</li><li><strong>Merge and download</strong> — If the contents run long they continue onto the next page automatically, and section page numbers are calculated to match.</li></ol>
+<ol><li><strong>Add the files</strong> — Choose 2 to 20 PDFs. The size limit applies to all files combined: 80 MB without an account or on a free account, higher on paid plans. Every file becomes a card with a thumbnail and its page count.</li><li><strong>Put them in order</strong> — Drag the cards or move them with the arrows; use Sort A-Z to order by name.</li><li><strong>Edit the titles</strong> — The default title is the file name with underscores and dashes turned into spaces. Write something meaningful to the reader, such as Annex 1 Lease Agreement.</li><li><strong>Choose the settings</strong> — Set the heading, numbering, footer and back link, and change the output file name.</li><li><strong>Merge and download</strong> — If the contents run long they continue onto the next page automatically, and section page numbers are calculated to match.</li></ol>
 <p><strong>Merge + Table of Contents</strong> — Merge PDFs and add a clickable contents page and bookmarks; your files never leave your device. <a href="https://www.pdfplatform.app/en/tools/merge-pdf-table-of-contents">Open the tool</a></p>
 <h2>Writing titles that work</h2>
 <p>File names are often written for computers: scan_0047. A contents page is for a person. Use short titles that say what the item is, like Annex 3 Bank guarantee letter. Very long titles are cut to two lines at most, so put the main idea first.</p>
@@ -988,6 +1052,9 @@
       <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/cv-on-yazi-nasil-yazilir" />
       <description><![CDATA[A good cover letter doesn't repeat the CV; it says what the CV doesn't. A four-paragraph structure.]]></description>
       <content:encoded><![CDATA[<p>A cover letter is the short letter alongside your CV where you answer "why this job, why me". Rather than repeating the CV, it puts it in context.</p>
+<h2>What is a cover letter?</h2>
+<p>A cover letter (called an "ön yazı" in Turkish) is a one-page letter sent with your CV. The CV lists your history; the cover letter explains why you are applying for this role and how your experience answers the ad.</p>
+<p>It is most often requested for applications abroad and in English-language postings. If the ad asks for one, always include it; if not, a good one can still help.</p>
 <h2>A four-paragraph structure</h2>
 <ol><li>Opening: say which role you're applying for and what interests you, in a sentence or two.</li><li>Evidence: link one or two requirements from the ad to a concrete result from your CV, with numbers and context.</li><li>Motivation: why this company or role, and what it adds for you.</li><li>Close: state that you'd welcome an interview, thank the reader and refer to your contact details.</li></ol>
 <h2>Length and tone</h2>
@@ -1043,6 +1110,9 @@
       <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/cv-nasil-hazirlanir" />
       <description><![CDATA[A good CV is not the one that says everything, but the one that shows the right things quickly. A step-by-step roadmap from section order to how to word each bullet.]]></description>
       <content:encoded><![CDATA[<p>Recruiters tend to spend very little time on a first read of a CV, so the useful information has to be easy to find. A good CV doesn't list everything you've done; it puts the items most relevant to the role up front. These steps give you a simple route when starting from scratch.</p>
+<h2>How to make a simple CV in 6 steps</h2>
+<p>If you just want a clean CV quickly, follow this order. Each step is explained in detail below.</p>
+<ol><li><strong>Pick a plain, single-column template</strong> — You don't need graphics or colour blocks; a readable typeface and generous white space are enough.</li><li><strong>Write the header</strong> — Name, target title, phone, email and city. Leave out your national ID number and full address.</li><li><strong>Add a two-to-three sentence summary</strong> — Say who you are, what field you work in and what you're looking for.</li><li><strong>Add experience or education</strong> — List jobs newest first; if you have none yet, lead with education, internships, projects and volunteering.</li><li><strong>Keep skills short</strong> — Six to eight skills relevant to the ad, plus languages, are enough.</li><li><strong>Save as a PDF</strong> — Name it first-last-cv.pdf and check that the text is selectable.</li></ol>
 <h2>1. Start with the target</h2>
 <p>Instead of sending the same CV to every posting, read the job ad and note the skills it asks for. Move the matching experience and skills up and shorten the rest. This doesn't mean rewriting the CV each time; adjusting order and emphasis is enough.</p>
 <h2>2. Put the sections in the right order</h2>
@@ -1190,7 +1260,7 @@
 <h2>Four safeguards against made-up findings</h2>
 <ol><li>Every finding carries a word-for-word quote, and software searches for that quote in the document. A finding whose quote cannot be found never reaches the report.</li><li>Page numbers come from where the quote really sits in the document, not from the model's estimate.</li><li>In the detailed audit, statute articles are never written from the model's memory. Only text read from an official source is shown, with a link, and anything that could not be read is marked 'could not verify'.</li><li>What the system does not know is listed openly in an assumptions section.</li></ol>
 <h2>Where it can still fail</h2>
-<ul><li>It can be wrong, either missing a risk or overstating one. The output is a preliminary assessment, not legal advice.</li><li>It cannot judge what it has not seen. An annex that is not in the file cannot be analysed, and the report says so.</li><li>Only the detailed audit checks current law; the quick scan gives no statutory basis.</li><li>Very long documents (above roughly 240,000 characters) have to be split, and for scans the first 30 pages are read.</li></ul>
+<ul><li>It can be wrong, either missing a risk or overstating one. The output is a preliminary assessment, not legal advice.</li><li>It cannot judge what it has not seen. An annex that is not in the file cannot be analysed, and the report says so.</li><li>Only the detailed audit checks current law; the quick scan gives no statutory basis.</li><li>Very long documents (above roughly 240,000 characters) have to be split, and for scans the first 120 pages are read.</li></ul>
 <h2>Choosing between the two modes</h2>
 <p>Use the quick scan for a first look. It takes about 1 to 2 minutes and uses 8 to 20 units depending on length, drawn from the monthly allowance first and then from credits. Use the detailed audit for a contract you are about to sign. It takes about 6 to 12 minutes and uses 85 to 122 credits, from purchased credits only. It costs more because the strongest model reads the document several times and checks legal points against official sources.</p>
 <p><strong>Contract Auditor</strong> — Start with a quick scan and move to the detailed audit if the contract matters. Text is read on your device. <a href="https://www.pdfplatform.app/en/tools/contract-review-ai">Open the tool</a></p>
@@ -1374,8 +1444,8 @@
 <ol><li><strong>Add the document</strong> — Give the PDF to the redaction tool. If the text is searchable in the document, it works directly.</li><li><strong>Choose what to remove</strong> — Patterned data such as identity numbers, phone numbers and bank account numbers is found automatically. Tick the ones you want removed.</li><li><strong>Check and download</strong> — Your selections are stripped out of the document. In the downloaded file, try selecting and copying those areas, and nothing should come out.</li></ol>
 <p><strong>Redact Sensitive Data</strong> — Truly remove identity numbers, bank details and addresses instead of painting over them. <a href="https://www.pdfplatform.app/en/tools/redact-pdf">Open the tool</a></p>
 <h2>Scanned documents behave differently</h2>
-<p>If your document was scanned or photographed, the writing is an image and there is no selectable text layer. That is both good and bad news.</p>
-<p>The good news is that the text cannot be copied anyway. The bad news is that it is still readable by eye, so you still need to cover it, and the covering has to be applied to the image itself. Zoom into the redacted area in the downloaded file to confirm it is genuinely covered.</p>
+<p>If your document was scanned or photographed, the writing is an image and there is no selectable text layer. The text cannot be copied, but it is still readable by eye.</p>
+<p>Our redaction tool does not accept scanned documents: it cannot safely delete writing inside a photo, so the information could stay visible. Upload a PDF whose text you can select with the mouse.</p>
 <h2>What to hide for whom</h2>
 <p>Over-redacting makes a document useless, and under-redacting does not protect you. A practical rule: anything the recipient does not need for the task can be hidden.</p>
 <ul><li>A government body: usually hide nothing. They will verify your identity, and an incomplete document gets rejected.</li><li>An employer: the identity number is often required, but family details, home address and health data usually are not.</li><li>Private parties such as agents, sellers or websites: identity number and date of birth are almost never needed.</li><li>Anything you will post publicly: do not share the document at all, because even a redacted document carries details that can identify you.</li></ul>
@@ -1505,7 +1575,7 @@
       <description><![CDATA[Application systems rarely tell you why a photo failed. It is nearly always the pixel dimensions, the file size, or both, and they are fixed separately.]]></description>
       <content:encoded><![CDATA[<p>It is the last day of applications, the form is filled in and you have reached the photo. The system will not accept it, and the error is rarely informative. In almost every case the pixel dimensions or the file size do not match what was asked for.</p>
 <h2>A typical requirement</h2>
-<p>Turkish exam applications commonly ask for:</p>
+<p>The official exam guide does not publish pixel or KB values; the application screen is what counts. These are commonly seen conditions, so treat them as an example and compare them with your own screen:</p>
 <ul><li>Pixel dimensions: 300 x 400 (width by height).</li><li>File size: 60 KB at most.</li><li>Format: JPG (JPEG).</li><li>Content: taken within the last six months, white background, face clearly visible.</li></ul>
 <p>These requirements differ between institutions and change from year to year. The note on the application screen always governs, and the method below works whatever size is asked for.</p>
 <h2>Pixels and kilobytes are different things</h2>
@@ -1693,7 +1763,7 @@
 <p>On PDF Platform these page tools run in your browser, with no hourly cap, no daily cap and no account, up to 80 MB per file.</p>
 <blockquote><p>Test the claim yourself: open the merge tool, open your browser's Network tab (F12) and run a merge. If no request uploads your file, the work happened on your own machine.</p></blockquote>
 <h2>Where we have limits too</h2>
-<p>Conversion to Word, OCR and compression run on our servers, so the free plan has a daily allowance for them. The difference from Sejda is only where the limit falls: page operations, the jobs free users run most often, are never counted here.</p>
+<p>Conversion to Word and compression run on our servers, so the free plan has a daily allowance for them (OCR runs on your device). The difference from Sejda is only where the limit falls: page operations, the jobs free users run most often, are never counted here.</p>
 <p><strong>Merge PDF</strong> — No hourly cap, no account. It runs in your browser and your file is not uploaded. <a href="https://www.pdfplatform.app/en/tools/merge-pdf">Open the tool</a></p>
 <h2>Quick decision guide</h2>
 <ul><li>Batch page work (merge, split, rotate, delete, reorder): use a browser-based tool with no meter.</li><li>Editing text inside a PDF: both can do it, so compare on the file you actually have.</li><li>One heavy job, once: Sejda's week pass is likely cheapest.</li><li>Desktop software: Sejda.</li><li>Steady monthly volume: compare $7.50 for Sejda Web with $7.99 for PDF Platform Plus.</li></ul>
@@ -1766,15 +1836,15 @@
 <p>If you are on Windows and do not mind installing Creator, you may not need an alternative at all.</p>
 <h2>Closing the gap on any system</h2>
 <p>PDF Platform runs in the browser, so Mac, Linux, Windows and phones behave the same, and the page operations happen on your device so nothing is uploaded.</p>
-<ul><li>On your device, nothing uploaded: merge, split, rotate, crop, delete and reorder pages, image-to-PDF, signing and annotation.</li><li>On a server: Word, Excel and PowerPoint conversion, OCR, compression and the AI tools. A browser cannot do these alone, and each tool's page says which kind it is.</li></ul>
+<ul><li>On your device, nothing uploaded: merge, split, rotate, crop, delete and reorder pages, image-to-PDF, signing and annotation.</li><li>On a server: Word, Excel and PowerPoint conversion, compression and the AI tools. OCR runs on your device. A browser cannot do the server jobs alone, and each tool's page says which kind it is.</li></ul>
 <blockquote><p>Check it in thirty seconds: open the merge tool, disconnect from the internet and run the merge. If it completes, your file is going nowhere.</p></blockquote>
 <h2>What is free</h2>
 <p>PDF24's unlimited free online tools are a serious advantage, so here is the equivalent picture for us:</p>
-<ul><li>The on-device tools are free and unlimited with no account, up to 80 MB per file, and add no watermark to the output.</li><li>Server-side tools such as conversion and OCR have a small daily allowance on the free plan, with more on paid plans.</li></ul>
+<ul><li>Most on-device tools are free and unlimited with no account, up to 80 MB per file, and add no watermark to the output.</li><li>Server-side tools such as conversion and compression have a small daily allowance on the free plan, with more on paid plans.</li></ul>
 <p>For page editing the free side is unlimited here too. For conversion and OCR it is not, so choose with that in mind.</p>
 <p><strong>Merge PDF</strong> — Mac, Linux or Windows. It runs in your browser and your file is not uploaded. <a href="https://www.pdfplatform.app/en/tools/merge-pdf">Open the tool</a></p>
 <h2>A quick way to decide</h2>
-<ul><li>On Windows and happy to install software: PDF24 Creator already works offline, so stay where you are.</li><li>On Mac, Linux or Android with a sensitive document: use a browser-based tool that does not upload.</li><li>Conversion or OCR: both send the file to a server, so the question is whose server you trust. If you want unlimited free use, PDF24 is strong.</li><li>A locked-down work computer where nothing can be installed: a browser-based tool is your only choice anyway.</li></ul>]]></content:encoded>
+<ul><li>On Windows and happy to install software: PDF24 Creator already works offline, so stay where you are.</li><li>On Mac, Linux or Android with a sensitive document: use a browser-based tool that does not upload.</li><li>Conversion or compression: both send the file to a server, so the question is whose server you trust. If you want unlimited free use, PDF24 is strong.</li><li>A locked-down work computer where nothing can be installed: a browser-based tool is your only choice anyway.</li></ul>]]></content:encoded>
       <category>Comparison</category>
       <category>Privacy</category>
       <category>PDF Tools</category>
@@ -1951,7 +2021,7 @@
 <p><strong>Try the PDF Tools</strong> — Merge, split, crop and rotate without your file leaving your device, with no sign-up, free. <a href="https://www.pdfplatform.app/en/tools/merge-pdf">Open the tool</a></p>
 <h2>What can run locally and what cannot</h2>
 <p>Not everything can run in a browser, and the right tool is the one that tells you the split clearly. The general rule:</p>
-<ul><li>Can run on your device, file never leaves: merge, split, rotate, delete pages, reorder, crop, image to PDF, sign and annotate.</li><li>Needs a server: Word, Excel and PowerPoint conversion, OCR (turning scans into text), high-ratio compression and AI (summarize, chat, translate). Even here, a good tool does not store content and uses an encrypted connection.</li></ul>
+<ul><li>Can run on your device, file never leaves: merge, split, rotate, delete pages, reorder, crop, image to PDF, sign and annotate.</li><li>Needs a server: Word, Excel and PowerPoint conversion, high-ratio compression and AI (summarize, chat, translate). Even here, a good tool does not store content and uses an encrypted connection.</li></ul>
 <h2>Putting it together</h2>
 <ol><li><strong>Is it a sensitive document?</strong> — If yes, pick a tool that runs the operation on your device so the file does not go online.</li><li><strong>Is it a simple task such as merge, split or crop?</strong> — Skip tools that require sign-up or installation. These jobs can be done instantly with no account.</li><li><strong>Do you need conversion or OCR?</strong> — Those need a server, so confirm content is not stored and an encrypted connection is used.</li></ol>
 <blockquote><p>A quick test: open the tool, pick a file and watch how fast it finishes. If you get an instant result with no upload bar, the operation is probably running on your device. To be sure, switch off your connection and try again.</p></blockquote>]]></content:encoded>
@@ -2050,7 +2120,7 @@
 <h2>But is that what most people do?</h2>
 <p>In practice most PDF work is far simpler: merging a few files, deleting pages, fixing a sideways page, shrinking a document, signing a form and occasionally converting to Word. A full desktop suite and a monthly fee are well beyond that. Ask yourself how many of the things you did in Acrobat last month actually required Acrobat.</p>
 <h2>What you can do without it</h2>
-<ul><li>Merge, split, rotate, delete pages and reorder pages, free and on your device.</li><li>Image to PDF, document scanning, page numbers and watermarks.</li><li>Adding text, annotating and signing.</li><li>Word, Excel and PowerPoint conversion, compression and OCR, on the server with content not stored.</li></ul>
+<ul><li>Merge, split, rotate, delete pages and reorder pages, free and on your device.</li><li>Image to PDF, document scanning, page numbers and watermarks.</li><li>Adding text, annotating and signing.</li><li>Word, Excel and PowerPoint conversion and compression, on the server with content not stored.</li></ul>
 <p>PDF Platform runs entirely in the browser, so there is no download, install or plugin. Structural tasks such as merge, split and sign happen on your device and the file does not even go to a server. An account is only needed for larger files, history and advanced conversion.</p>
 <p><strong>Open PDF Tools</strong> — Merge, convert and sign with no install, free. <a href="https://www.pdfplatform.app/en/tools/merge-pdf">Open the tool</a></p>
 <blockquote><p>Do not install Acrobat just to sign or merge one PDF. You can do it in the browser in seconds, without your file leaving your device.</p></blockquote>
@@ -2222,8 +2292,8 @@
 <p>The difference is not the feature list but where the work happens. Every server-side tool costs money to run, and that cost has to be capped somewhere, which is why daily and hourly limits exist. Page operations need no server. Done in the browser, there is nothing left to meter, so the limit disappears because the server cost disappeared, not out of generosity.</p>
 <p><strong>Merge PDF</strong> — Add your files, reorder and download one PDF, unlimited and free. <a href="https://www.pdfplatform.app/en/tools/merge-pdf">Open the tool</a></p>
 <h2>Which jobs are genuinely unlimited</h2>
-<ul><li>Merge, split, delete pages, reorder, rotate and crop: these run on your device, with no limit and no account.</li><li>Images to PDF, document scanning, signing and markup: also on your device.</li><li>Word and Excel conversion, OCR and compression: these run on a server, with a daily allowance on the free plan.</li><li>AI tools (summarize, translate, extract, compare): server-side and plan-dependent.</li></ul>
-<p>So the honest split is this. Structural tools are fully free and signup-free. Conversion, OCR and AI tools run on the server and need an account for larger files and history, although content is not stored.</p>
+<ul><li>Merge, split, delete pages, reorder, rotate and crop: these run on your device, with no limit and no account.</li><li>Images to PDF, document scanning, signing and markup: also on your device.</li><li>Word conversion and compression: these run on a server, with a daily allowance on the free plan (Excel conversion is included in paid plans). OCR runs on your device and needs a free account.</li><li>AI tools (summarize, translate, extract, compare): server-side and plan-dependent.</li></ul>
+<p>So the honest split is this. Structural tools are fully free and signup-free. Conversion and AI tools run on the server and need an account for larger files and history, although content is not stored.</p>
 <blockquote><p>If you only need to merge, split or rotate, you can do it without creating an account or hitting a daily limit, and your file never leaves your device.</p></blockquote>
 <h2>Measure your own need</h2>
 <p>Look at what you actually did over the last month, and how often. For most people the bulk is page editing, which a tool without limits or an account covers. If you convert to Word or run OCR regularly, you will need to look at paid plans on both sides, and then what you compare is the monthly cost.</p>
@@ -2441,7 +2511,7 @@
 <ul><li>Merge, Split, Rotate, Delete Pages and Reorder Pages, all on your device.</li><li>Images to PDF, signing and annotating a PDF, on your device.</li><li>Document Scanner, including the camera image, entirely on your device.</li></ul>
 <p><strong>Merge On-Device</strong> — Merge your PDFs in your browser, without uploading to a server. <a href="https://www.pdfplatform.app/en/tools/merge-pdf">Open the tool</a></p>
 <h2>Does every tool run on-device?</h2>
-<p>No, and it is better to say so. Heavy jobs such as Word and Excel conversion, OCR and compression run on the server because they are not practical in a browser. With AI tools your file is not uploaded; the text is extracted on your device and only the text is processed. It should always be clear which tool runs where.</p>
+<p>No, and it is better to say so. Heavy jobs such as Word and Excel conversion and compression run on the server because they are not practical in a browser (OCR runs on your device). With AI tools your file is not uploaded; the text is extracted on your device and only the text is processed. It should always be clear which tool runs where.</p>
 <h2>Why some jobs need a server</h2>
 <p>That not every tool runs locally is a matter of the work's nature rather than a choice. Rearranging, merging, rotating or deleting pages changes the document's structure, which a browser handles comfortably. Word conversion, OCR, compression and AI processing need serious computing power and large components, and downloading those into every visitor's browser would be neither fast nor realistic.</p>
 <h2>A practical rule for your own documents</h2>
@@ -2555,7 +2625,7 @@
 <h2>Photographing paperwork</h2>
 <p>Whether photographed paperwork is accepted is usually decided at the moment of the shot. Put the document on a flat surface, light it from the front, keep all four edges in frame and hold the phone parallel to the page. If there are shadows or skew, use the scanning flow instead of converting directly, because it finds the edges and corrects perspective.</p>
 <h2>Heavy jobs and phone limits</h2>
-<p>Heavy jobs such as Word and Excel conversion, OCR and compression are not practical on a phone, so they run on the server. They work on mobile too, but the file is uploaded. Structural tasks such as merging and scanning stay entirely on your device.</p>
+<p>Heavy jobs such as Word and Excel conversion and compression are not practical on a phone, so they run on the server. They work on mobile too, but the file is uploaded. Structural tasks such as merging and scanning stay entirely on your device.</p>
 <p>Work in the browser uses the phone's memory, so processing a few hundred scanned pages can slow down or restart the tab. For files like that, split the document or leave the job to a computer. For everyday documents a phone is more than enough.</p>]]></content:encoded>
       <category>Mobile</category>
       <category>On-device</category>
@@ -2668,7 +2738,7 @@
 <h2>Verify afterwards</h2>
 <ul><li>Reopen the document and search for what you removed. Any result means removal did not happen.</li><li>Select the text and paste it elsewhere; the redacted part should not appear.</li><li>Review every page, because the same detail may repeat elsewhere.</li><li>Check document properties, since a name or file path may remain in the metadata.</li><li>Save the redacted version under a new name and share from that file.</li></ul>
 <h2>Scans behave differently</h2>
-<p>In a scanned document the page is an image. With no text layer there is no text to remove, and covering an area stays permanent on the image. But if the document has been through OCR, an invisible text layer sits beneath it, and the information in that layer can still be copied. With scans, check whether a text layer exists.</p>]]></content:encoded>
+<p>In a scanned document the page is an image. With no text layer there is no text to remove, and covering an area stays permanent on the image. But if the document has been through OCR, an invisible text layer sits beneath it, and the information in that layer can still be copied. With scans, check whether a text layer exists. Our redaction tool does not accept pages that are only an image.</p>]]></content:encoded>
       <category>Privacy</category>
       <category>Redaction</category>
       <category>GDPR</category>
@@ -3175,7 +3245,7 @@
 <p>A freshly merged file is rarely ready to send as it is. Page numbers, compression and a tidy first page change how it is received.</p>
 <ul><li>Add page numbers so the reader can see all annexes arrived.</li><li>Compress it if it is large, since merged scans quickly pass email limits.</li><li>Delete stray blank pages, especially scanned reverse sides.</li><li>Remove sensitive information permanently before sending.</li></ul>
 <h2>Why it needs no server</h2>
-<p>Merging does not reprocess content. The page objects are simply rearranged into one file, which a browser can do alone. With no server involved there is nothing to meter, so there is no daily allowance, hourly cap or account. Word conversion and OCR genuinely need computation, so they run on a server. That is the difference.</p>
+<p>Merging does not reprocess content. The page objects are simply rearranged into one file, which a browser can do alone. With no server involved there is nothing to meter, so there is no daily allowance, hourly cap or account. Word conversion genuinely needs computation, so it runs on a server. That is the difference.</p>
 <h2>Mixed page sizes and orientations</h2>
 <p>Putting a landscape table into an A4 contract leaves a file with mixed sizes. It is not an error and looks fine on screen, but a printer may scale pages differently. If you will print it, bring the pages to the same orientation before merging.</p>]]></content:encoded>
       <category>PDF Tools</category>
@@ -3290,77 +3360,6 @@
       <media:content url="https://www.pdfplatform.app/en/covers/square/summarize-long-documents-with-ai.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/summarize-long-documents-with-ai.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/en/covers/summarize-long-documents-with-ai.png" />
-    </item>
-    <item>
-      <title>Translate a PDF Into Another Language, Keep the Layout</title>
-      <link>https://www.pdfplatform.app/en/blog/translate-pdf-online</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/translate-pdf-online</guid>
-      <pubDate>Fri, 03 Jul 2026 15:54:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/pdf-baska-dile-cevirme" />
-      <description><![CDATA[Pasting a PDF into a translation page destroys its structure. Here is a way to translate that keeps headings, lists and tables, and an honest list of its limits.]]></description>
-      <content:encoded><![CDATA[<p>Reading a contract, paper or manual in a language you do not know is a common problem, and most solutions wreck the formatting on the way. This guide covers a method that keeps the document's structure intact, plus the cases where machine translation is not enough.</p>
-<h2>What goes wrong with copy and paste</h2>
-<p>Copy text into a translation page and headings, lists and tables vanish. On long documents the result becomes unmanageable, and numbers, dates and proper nouns have to survive untouched.</p>
-<h2>Translating with structure kept</h2>
-<p>The AI Translate tool translates meaning and layout together:</p>
-<ol><li><strong>Upload the PDF</strong> — Text is read on your device, with OCR for scans. Your file is not uploaded; only the text goes to translation.</li><li><strong>Choose the target language</strong> — Pick from 12+ languages, including English, German, French, Spanish, Arabic and Russian.</li><li><strong>Translate and download</strong> — Headings, lists and tables are preserved. Copy the result or download it as a clean PDF.</li></ol>
-<p><strong>AI Translate</strong> — Translate your PDF into any language with structure preserved, and download it as a PDF. <a href="https://www.pdfplatform.app/en/tools/translate-pdf">Open the tool</a></p>
-<h2>Where a human translator is still required</h2>
-<p>AI translation is excellent for speed and understanding. Anything that needs legal weight, such as a notary, a court or an official application, requires a sworn translator. Use AI for a fast first reading and a draft.</p>
-<blockquote><p>To grasp what a long document is about before translating, generate a summary first with the AI Summarize tool.</p></blockquote>
-<h2>Prepare the file first</h2>
-<p>Translation works on the text taken from the document, so clean extraction means accurate translation. In a scan, skewed pages and shadows reduce recognition, and every word lost there is missing from the translation. Straightening pages and making the document searchable first is the cheapest quality gain you can make.</p>
-<h2>Leave these untranslated</h2>
-<ul><li>Names of people, organizations and brands.</li><li>Addresses, especially if they will be used for international post.</li><li>Product codes, serial numbers and reference numbers.</li><li>Names of legislation and clause numbers.</li><li>Currency abbreviations and technical units.</li></ul>
-<p>Checking these first when you review a translation catches the easiest errors.</p>
-<h2>Be careful with technical and legal text</h2>
-<p>Field-specific terms can differ from everyday meanings. In law, indemnity, warranty and liability map differently between legal systems, and in technical writing the same word is read differently across industries. Use the translation to understand, and for a binding decision go back to the original and, if needed, a specialist.</p>
-<h2>Keep original and translation together</h2>
-<p>When working across languages, merge the original and the translation into one document. You can then point to the text the other side sees while you discuss a clause, which is the most practical way for a team to be sure everyone means the same thing.</p>
-<h2>What to do next</h2>
-<ul><li>Summarize a long document for its key points.</li><li>Ask the document directly about a clause you do not follow.</li><li>Extract the differences if you have two versions.</li><li>Remove unnecessary personal data before sharing the translation.</li></ul>]]></content:encoded>
-      <category>AI</category>
-      <category>Translation</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/translate-pdf-online.png" type="image/png" length="72120" />
-      <media:content url="https://www.pdfplatform.app/en/covers/translate-pdf-online.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/en/covers/square/translate-pdf-online.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/en/covers/tall/translate-pdf-online.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/en/covers/translate-pdf-online.png" />
-    </item>
-    <item>
-      <title>Screening Research Papers Faster for Literature Reviews</title>
-      <link>https://www.pdfplatform.app/en/blog/summarize-academic-papers</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/summarize-academic-papers</guid>
-      <pubDate>Fri, 03 Jul 2026 14:28:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/akademik-makale-ozetleme-literatur" />
-      <description><![CDATA[The skill in a literature review is not reading everything. It is deciding quickly what deserves a full read. A staged method plus structured summaries gets you there.]]></description>
-      <content:encoded><![CDATA[<p>For a thesis, assignment or research project, reading dozens of papers in full is nearly impossible. The real skill is screening quickly for the papers that will actually enter your review.</p>
-<h2>Four things to find fast</h2>
-<ul><li>Research question or hypothesis: what does it ask?</li><li>Method: what kind of study is it, such as an experiment, survey or meta-analysis?</li><li>Findings: what did it find?</li><li>Conclusion and contribution: what does it add, and what are its limits?</li></ul>
-<h2>Screening in three stages</h2>
-<p>Experienced researchers do not begin by reading a paper end to end. They screen in stages, spending more time on fewer papers each time.</p>
-<ol><li>Title and abstract. Papers unrelated to your question drop out here, usually about half of a hundred.</li><li>Structured summary. Look at research question, method and findings. Most of the remainder drops out here.</li><li>Full read. Read end to end and take notes only on papers that will genuinely enter your review.</li></ol>
-<h2>Let AI do the middle stage</h2>
-<p>The AI Summarize tool recognizes academic text and gives a structured summary around research question, method, findings and conclusion. You can see whether a paper fits your review without reading it.</p>
-<p><strong>AI Summarize</strong> — See in seconds whether a paper is useful to you. <a href="https://www.pdfplatform.app/en/tools/summarize-pdf">Open the tool</a></p>
-<blockquote><p>With many papers, use AI Batch to summarize them all and gather the results in one document. Mind plagiarism and citation rules: a summary is not a substitute for reading the source and citing it correctly.</p></blockquote>
-<h2>Do not skip the method section</h2>
-<p>However striking a finding looks, the method determines how strong it is. Treating a survey of fifty people and a longitudinal study of thousands as equally weighty is among the most criticized flaws in literature reviews. Check sample size, study design and data collection while reading the summary, and you avoid a hard defence later.</p>
-<h2>Limitations and conflicting findings</h2>
-<p>A good review does not just line up studies that agree. It also shows conflicting findings. A paper's own limitations section is the most valuable part for this, because it states the boundary the authors set around their work. Note it separately while summarizing and your discussion section becomes much easier to write.</p>
-<h2>Tie every note to its source</h2>
-<p>If you do not record which paper a sentence came from, you will hunt for the source again while writing. A practical layout is a one-line citation per paper, three or four summary bullets, and direct quotes with page numbers. Gathering batch output into one document makes this easy to maintain.</p>
-<h2>What a summary cannot do</h2>
-<p>A summary conveys what the paper claims, not whether the claim holds. Catching a statistical error, an unsuitable control group or an overreaching generalization is still the reader's job. Use summaries to speed up screening, but citing a paper you have not read is not academically defensible.</p>]]></content:encoded>
-      <category>Academic</category>
-      <category>Summarize</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/summarize-academic-papers.png" type="image/png" length="59264" />
-      <media:content url="https://www.pdfplatform.app/en/covers/summarize-academic-papers.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/en/covers/square/summarize-academic-papers.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/en/covers/tall/summarize-academic-papers.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/en/covers/summarize-academic-papers.png" />
     </item>
   </channel>
 </rss>

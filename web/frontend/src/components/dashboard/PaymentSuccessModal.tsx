@@ -106,11 +106,11 @@ export function PaymentSuccessModal({
               ? [
                   tr ? `${addedSeats} yeni koltuk hemen kullanılabilir` : `${addedSeats} new seats immediately available`,
                   tr ? "Ekip panosundan yeni üyeleri davet edin" : "Invite new members from the team dashboard",
-                  tr ? "Koltuklar mevcut aboneliğinize eklendi" : "Seats added to your existing subscription",
+                  tr ? "Koltuklar mevcut paket döneminizle birlikte biter" : "Seats end together with your current plan period",
                 ]
               : [
                   tr ? "Tüm premium PDF araçlarına erişim" : "Access to all premium PDF tools",
-                  tr ? "Öncelikli işlem kuyruğu" : "Priority processing queue",
+                  tr ? "Daha yüksek işlem hakkı" : "Higher operation limits",
                   tr ? "Büyük dosya desteği" : "Large file support",
                 ]
             ).map((item) => (

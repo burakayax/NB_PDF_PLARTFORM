@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { assertNotDemoAccount } from "../demo/demo.state.js";
 import { getSavedLimits } from "../../lib/packages-config.service.js";
 import { AI_TOOL_CATALOG } from "../ai/ai-tool-switch.js";
 import type { Express } from "express";
@@ -69,6 +70,7 @@ import {
   putPackagesMarketing,
   putPlansOverride,
   grantTemporaryPlanForAdmin,
+  setTeamExtraSeatsForAdmin,
   putTOOLSConfig,
   updateAppSettingsForAdmin,
   updateToolRegistryForAdmin,
@@ -187,6 +189,16 @@ export async function adminGrantTempPlanController(
     actor,
   );
   response.json(result);
+}
+
+export async function adminSetTeamSeatsController(request: Request, response: Response) {
+  const raw = request.params.id;
+  const userId = Array.isArray(raw) ? raw[0] : raw;
+  if (!userId) {
+    throw new HttpError(400, "User id is required.");
+  }
+  const extraSeats = Number((request.body as { extraSeats?: unknown } | undefined)?.extraSeats);
+  response.json(await setTeamExtraSeatsForAdmin(userId, extraSeats, adminActor(request)));
 }
 
 export async function adminDeleteUserController(
@@ -397,7 +409,7 @@ export async function adminCreateUserController(
       parsed.error.issues[0]?.message ?? "Invalid body.",
     );
   }
-  const user = await createUserForAdmin(parsed.data);
+  const user = await createUserForAdmin(parsed.data, adminActor(request));
   const actor = adminActor(request);
   await logAdminAudit(
     actor,
@@ -730,6 +742,7 @@ export async function adminGrantCreditsController(
     );
   }
   const { userId, amount, reason } = parsed.data;
+  await assertNotDemoAccount(userId);
   const actor = adminActor(request);
 
   let result;
@@ -782,6 +795,7 @@ export async function adminGrantBonusOpsController(
     throw new HttpError(400, parsed.error.issues[0]?.message ?? "Invalid body.");
   }
   const { userId, amount, reason } = parsed.data;
+  await assertNotDemoAccount(userId);
   const actor = adminActor(request);
 
   let result;
@@ -819,6 +833,7 @@ export async function adminSetCustomDailyLimitController(
     throw new HttpError(400, parsed.error.issues[0]?.message ?? "Invalid body.");
   }
   const { userId, dailyLimit, reason } = parsed.data;
+  await assertNotDemoAccount(userId);
   const actor = adminActor(request);
 
   let result;
@@ -921,6 +936,7 @@ export async function adminAdjustCreditsController(
     );
   }
   const { userId, amount, reason } = parsed.data;
+  await assertNotDemoAccount(userId);
   const actor = adminActor(request);
 
   try {
@@ -1008,6 +1024,19 @@ export async function adminIssueRefundController(
   {
     const { prisma } = await import("../../lib/prisma.js");
     const co = await prisma.paymentCheckout.findUnique({ where: { conversationId } });
+    // Kural kurumsal alıcıdan iade faturası istenmeden ÖNCE uygulanır.
+    if (co && co.status === "completed" && co.aiFullAccessAt && !forceOverrideWindow) {
+      throw new HttpError(
+        422,
+        "Müşteri yapay zekâ hakkının tamamını açtı ve 7 günlük iade garantisinden vazgeçti. Yine de iade etmek istiyorsanız zorlayarak iade edin.",
+      );
+    }
+    if (co && co.status === "completed" && co.bonusAiCredits != null && !forceOverrideWindow) {
+      throw new HttpError(
+        422,
+        "Kredi paketi iade edilmez. Bizden kaynaklanan bir hata (ör. çift çekim) için zorlayarak iade edin; hesapta kalan paket kredisi silinir.",
+      );
+    }
     if (co && co.status === "completed") {
       const { findCorporateIssuedInvoice, requestReturnInvoice } = await import("../payment/return-invoice.service.js");
       const inv = await findCorporateIssuedInvoice(co.id);
@@ -1051,6 +1080,8 @@ export async function adminIssueRefundController(
     refundedAt: new Date().toISOString(),
     // true: para PayTR üzerinden otomatik iade edildi. false: iade elle yapılmalı (eski/PayTR dışı ödeme).
     providerRefunded,
+    // Paketle birlikte iade edilen ek koltuk ödemeleri (yoksa null).
+    seatRefunds: done.seatRefunds,
   });
 }
 

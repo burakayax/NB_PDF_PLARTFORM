@@ -52,11 +52,11 @@ describe("ödeme özeti = sunucunun tahsil ettiği tutar", () => {
     expect(q.listTotal).toBe(12.99);
   });
 
-  it("yıllık Business + 3 ek koltuk: koltuklara %17 yıllık indirim de dahil", () => {
+  it("yıllık Business + 3 ek koltuk: koltukta indirim yok (12 × aylık)", () => {
     const q = buildCheckoutQuote({ ...base, plan: plan("BUSINESS"), planId: "BUSINESS", cycle: "YEARLY", currency: "TRY", extraSeats: 3 })!;
-    // plan net 15.000/1,2 = 12.500,00 ; koltuk: 3 × 249,17 × 12 × 0,83 = 7.445,20
-    expect(q.net).toBe(19945.2);
-    expect(q.total).toBe(23934.24);
+    // plan net 15.000/1,2 = 12.500,00 ; koltuk: 3 × 249,17 × 12 = 8.970,12
+    expect(q.net).toBe(21470.12);
+    expect(q.total).toBe(25764.14);
   });
 
   it("yalnız koltuk satın alma: plan bedeli yok", () => {

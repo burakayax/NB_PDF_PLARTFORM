@@ -4,6 +4,7 @@
   sonuna "-en" alır ve dile göre otomatik seçilir (bkz. lib/langAsset.ts).
   Galeri bileşeni: components/landing/ProductGallery.tsx
 */
+import { withAiMemberGate } from "../tools/withAiMemberGate";
 import { isDocToolSlug } from "../../lib/docToolSlugs";
 import { useCallback, useEffect, useRef, useState, Suspense, Fragment } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
@@ -17,16 +18,9 @@ import PdfToolsSection from "../ui/pdf-tools-section";
 import PricingSection from "../ui/pricing-section";
 import { GuestToolCore, type Picked as GuestPickedFile } from "../tools/GuestToolCore";
 import { GuestPageToolCore, type PageToolId } from "../tools/GuestPageTool";
-import { AiPdfTool } from "../tools/AiPdfTool";
-import { AiBatchTool } from "../tools/AiBatchTool";
-import { AiCompareTool } from "../tools/AiCompareTool";
-import { ContractReviewTool } from "../tools/ContractReviewTool";
-import { AiRedactTool } from "../tools/AiRedactTool";
 
-import { PdfEditor } from "../tools/PdfEditor";
 import { lazyWithRetry } from "../../lib/lazyWithRetry";
 
-import { ImageCompressTool } from "../tools/ImageCompressTool";
 import { saveScannedPdf } from "../../lib/pendingScan";
 import { useResponsive } from "../dashboard/hooks/useResponsive";
 import { toolVisual } from "../common/ToolUploadPanel";
@@ -36,6 +30,7 @@ import { ToolPageContext } from "../common/toolPageContext";
 import { PhotoToolHost, isPhotoHostSlug } from "../tools/photo/photoToolHost";
 import { PHOTO_TOOL_META } from "../../seo/photoTools.mjs";
 import {
+  ArrowDown,
   ArrowRightLeft,
   Camera,
   Eraser,
@@ -138,16 +133,53 @@ import { HERO_CATS, PDF_CATS, PHOTO_CATS, PHOTO_DEFAULT_SLUG, catOfFreeTool, fir
 import { localizedPath } from "../../seo/enSlugs.mjs";
 import { LandingIcon } from "./LandingIcon";
 import { HeroBackground } from "./HeroBackground";
+import { AudienceMarquee } from "./AudienceMarquee";
 import { ThemeToggle } from "../common/ThemeToggle";
 import { RunsWhereBadge } from "../common/RunsWhereBadge";
 import { ProductGallery } from "./ProductGallery";
-import { PaytrBadge } from "../common/PaytrBadge";
+import { SiteFooter } from "../common/SiteFooter";
 import { langAsset, langAssetFallback } from "../../lib/langAsset";
 import { usePwaInstall } from "../../pwa/usePwaInstall";
 
 // Belge tarayıcı ağır bir bileşendir (kamera + görüntü işleme). Doğrudan içe
 // aktarılırsa ana pakete girer ve açılış sayfasının ilk yüklenmesini yavaşlatır.
 // Yalnızca tarayıcı penceresi açıldığında indirilir.
+// Ağır araçlar (pdf-lib/pdfjs/OCR çeker): ana sayfa açılışında değil, araç seçilince yüklenir.
+const AiPdfTool = lazyWithRetry(() =>
+  import("../tools/AiPdfTool").then((module) => ({
+    default: withAiMemberGate(module.AiPdfTool),
+  })),
+);
+const AiBatchTool = lazyWithRetry(() =>
+  import("../tools/AiBatchTool").then((module) => ({
+    default: withAiMemberGate(module.AiBatchTool),
+  })),
+);
+const AiCompareTool = lazyWithRetry(() =>
+  import("../tools/AiCompareTool").then((module) => ({
+    default: withAiMemberGate(module.AiCompareTool),
+  })),
+);
+const ContractReviewTool = lazyWithRetry(() =>
+  import("../tools/ContractReviewTool").then((module) => ({
+    default: withAiMemberGate(module.ContractReviewTool, { checkRight: false }),
+  })),
+);
+const AiRedactTool = lazyWithRetry(() =>
+  import("../tools/AiRedactTool").then((module) => ({
+    default: withAiMemberGate(module.AiRedactTool),
+  })),
+);
+const PdfEditor = lazyWithRetry(() =>
+  import("../tools/PdfEditor").then((module) => ({
+    default: module.PdfEditor,
+  })),
+);
+const ImageCompressTool = lazyWithRetry(() =>
+  import("../tools/ImageCompressTool").then((module) => ({
+    default: module.ImageCompressTool,
+  })),
+);
 const DocumentScanner = lazyWithRetry(() =>
   import("../tools/DocumentScanner").then((m) => ({ default: m.DocumentScanner })),
 );
@@ -1035,6 +1067,7 @@ function Hero({
         {heroMedia !== "pdf" ? (
         <motion.h1
           {...stagger(1)}
+          initial={false}
           className="mt-8 text-[2.6rem] sm:text-6xl md:text-7xl font-black leading-[1.08] tracking-tight text-white"
           style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
         >
@@ -1077,6 +1110,7 @@ function Hero({
         ) : (
         <motion.h1
           {...stagger(1)}
+          initial={false}
           className="text-[2.6rem] sm:text-6xl md:text-7xl font-black leading-[1.08] tracking-tight text-white"
           style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
         >
@@ -1105,7 +1139,7 @@ function Hero({
         {/* Subheading */}
         <motion.p
           {...stagger(2)}
-          className="mt-6 text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed"
+          className="mt-6 text-lg sm:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed"
           style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
         >
           {heroMedia === "photo"
@@ -1131,7 +1165,7 @@ function Hero({
           {heroMedia === "pdf" && (
           <a
             href="#tools"
-            className="group mx-auto mb-4 flex max-w-2xl items-center gap-3 rounded-2xl border border-cyan-400/20 bg-cyan-500/[0.06] px-4 py-3 text-left transition hover:border-cyan-400/40 hover:bg-cyan-500/[0.1]"
+            className="group mb-4 flex w-full flex-wrap items-center gap-3 rounded-2xl sm:flex-nowrap border border-cyan-400/20 bg-cyan-500/[0.06] px-4 py-3 text-left transition hover:border-cyan-400/40 hover:bg-cyan-500/[0.1]"
           >
             <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300 ring-1 ring-cyan-400/25">
               <Sparkles className="h-4 w-4" />
@@ -1151,9 +1185,23 @@ function Hero({
                 </>
               )}
             </span>
-            <span className="flex-shrink-0 text-[13px] font-bold text-cyan-300 transition group-hover:translate-y-0.5">
-              {tr ? "Tümünü gör ↓" : "See all ↓"}
-            </span>
+            <motion.span
+              className="inline-flex w-full flex-shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-700 to-indigo-700 py-2 sm:w-auto pl-4 pr-2 text-[13.5px] font-bold text-white shadow-[0_8px_20px_-12px_rgba(34,211,238,0.5)] ring-1 ring-white/10 transition-transform group-hover:scale-105"
+              animate={{ opacity: [1, 0.6, 1] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            >
+              {tr ? "Tümünü gör" : "See all"}
+              {/* Ok yukarıdan girip aşağıdan çıkar: "devamı aşağıda" yönünü gösterir. */}
+              <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full shadow-sm" style={{ backgroundColor: "#e2e8f0" }} aria-hidden="true">
+                <motion.span
+                  className="flex"
+                  animate={{ y: [-18, 0, 0, 18], opacity: [0, 1, 1, 0] }}
+                  transition={{ duration: 1.8, times: [0, 0.3, 0.7, 1], repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <ArrowDown className="h-4 w-4" strokeWidth={2.75} style={{ color: "#4f46e5" }} />
+                </motion.span>
+              </span>
+            </motion.span>
           </a>
           )}
 
@@ -1260,7 +1308,7 @@ function Hero({
                   {tr ? "Kamerayla tara" : "Scan with camera"}
                 </button>
               ) : (
-                <span className="hidden items-center gap-1.5 pr-2 text-[12px] font-semibold text-slate-400 lg:absolute lg:right-1 lg:top-1/2 lg:inline-flex lg:-translate-y-1/2">
+                <span className="hidden items-center gap-1.5 text-[12px] font-semibold text-slate-400 lg:inline-flex">
                   <Lock className="h-3.5 w-3.5" />
                   {tr ? `${freeCount} araç üyeliksiz` : `${freeCount} tools need no account`}
                 </span>
@@ -1534,7 +1582,9 @@ function Hero({
               // → hideHeader). GuestToolCore/GuestPageToolCore bunu zaten hardcode
               // ediyor, o yüzden yalnızca WorkspaceUploadField kullanan araçları sarıyoruz.
               <ToolPageContext.Provider value={{ describesTool: true, showBenefitsAnyway: true }}>
-                <PdfEditor language={language} accessToken={accessToken} initialFile={editorOn ? scannedFile : null} />
+                <Suspense fallback={<HeroToolSkeleton />}>
+<PdfEditor language={language} accessToken={accessToken} initialFile={editorOn ? scannedFile : null} />
+</Suspense>
               </ToolPageContext.Provider>
             ) : pageTool === "sayfa-duzeni" ? (
               <ToolPageContext.Provider value={{ describesTool: true, showBenefitsAnyway: true }}>
@@ -1615,29 +1665,35 @@ function Hero({
                 </Suspense>
               </ToolPageContext.Provider>
             ) : aiTool === "batch" ? (
-              <AiBatchTool
+              <Suspense fallback={<HeroToolSkeleton />}>
+<AiBatchTool
                 language={language}
                 accessToken={accessToken}
                 onLogin={onLogin}
                 onUpgrade={onUpgrade}
                 comingSoon={aiComingSoon}
               />
+</Suspense>
             ) : aiTool === "compare" ? (
-              <AiCompareTool
+              <Suspense fallback={<HeroToolSkeleton />}>
+<AiCompareTool
                 language={language}
                 accessToken={accessToken}
                 onLogin={onLogin}
                 onUpgrade={onUpgrade}
                 comingSoon={aiComingSoon}
               />
+</Suspense>
             ) : aiTool === "contract" ? (
-              <ContractReviewTool
+              <Suspense fallback={<HeroToolSkeleton />}>
+<ContractReviewTool
                 language={language}
                 accessToken={accessToken}
                 onLogin={onLogin}
                 onUpgrade={onUpgrade}
                 comingSoon={aiComingSoon}
               />
+</Suspense>
             ) : aiTool === "photo" ? (
               <Suspense fallback={<HeroToolSkeleton />}>
                 <PhotoStudioTool
@@ -1649,15 +1705,18 @@ function Hero({
                 />
               </Suspense>
             ) : aiTool === "redact" ? (
-              <AiRedactTool
+              <Suspense fallback={<HeroToolSkeleton />}>
+<AiRedactTool
                 language={language}
                 accessToken={accessToken}
                 onLogin={onLogin}
                 onUpgrade={onUpgrade}
                 comingSoon={aiComingSoon}
               />
+</Suspense>
             ) : aiTool ? (
-              <AiPdfTool
+              <Suspense fallback={<HeroToolSkeleton />}>
+<AiPdfTool
                 key={aiTool}
                 mode={aiTool}
                 language={language}
@@ -1666,9 +1725,12 @@ function Hero({
                 onUpgrade={onUpgrade}
                 comingSoon={aiComingSoon}
               />
+</Suspense>
             ) : freeTool === "gorsel-sikistir" ? (
               <ToolPageContext.Provider value={{ describesTool: true, showBenefitsAnyway: true }}>
-                <ImageCompressTool language={language} />
+                <Suspense fallback={<HeroToolSkeleton />}>
+<ImageCompressTool language={language} />
+</Suspense>
               </ToolPageContext.Provider>
             ) : isPageToolId(freeTool) ? (
               <GuestPageToolCore key={freeTool} tool={freeTool} language={language} initialFile={scannedFile} />
@@ -1742,23 +1804,11 @@ function Hero({
 
         </div>
 
-        {/* Audience pills */}
-        <motion.div
-          {...stagger(5)}
-          className="mt-6 flex flex-wrap justify-center gap-2"
-        >
-          {(heroMedia === "pdf" ? copy.hero.audience : []).map((tag) => (
-            <span
-              key={tag}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-[11px] font-bold uppercase tracking-[0.2em] text-blue-300"
-            >
-              <span
-                className="w-1 h-1 rounded-full bg-blue-400"
-                aria-hidden="true"
-              />
-              {tag}
-            </span>
-          ))}
+        {/* Hedef kitle şeridi: ekranın tüm genişliğine taşar (bölüm overflow-hidden, yana kaydırma çıkmaz). */}
+        <motion.div {...stagger(5)} className="mt-6">
+          <div style={{ width: "100vw", marginLeft: "calc(50% - 50vw)" }}>
+            <AudienceMarquee tags={heroMedia === "pdf" ? copy.hero.audience : []} language={language} />
+          </div>
         </motion.div>
       </div>
     </section>
@@ -1873,7 +1923,7 @@ function Features({ language }: { language: Language }) {
             ✦ {copy.features.kicker}
           </span>
           <h2
-            className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white max-w-3xl mx-auto"
+            className="nb-title-accent text-3xl sm:text-4xl md:text-5xl font-extrabold text-white max-w-3xl mx-auto"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
             {copy.features.title}
@@ -2017,7 +2067,7 @@ function HowItWorks({ language }: { language: Language }) {
             ✦ {tr ? "Nasıl Çalışır?" : "How It Works"}
           </span>
           <h2
-            className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white"
+            className="nb-title-accent text-3xl sm:text-4xl md:text-5xl font-extrabold text-white"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
             {tr ? "3 Adımda Tamamla" : "As Simple as 1-2-3"}
@@ -2178,7 +2228,7 @@ function Testimonials({ language }: { language: Language }) {
             ★ {tr ? "Kullanıcı Yorumları" : "Testimonials"}
           </span>
           <h2
-            className="text-3xl sm:text-4xl font-extrabold text-white"
+            className="nb-title-accent text-3xl sm:text-4xl font-extrabold text-white"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
             {tr
@@ -2319,7 +2369,7 @@ function Faq({ language }: { language: Language }) {
             ? {tr ? "Sık Sorulan Sorular" : "FAQ"}
           </span>
           <h2
-            className="text-3xl sm:text-4xl font-extrabold text-white"
+            className="nb-title-accent text-3xl sm:text-4xl font-extrabold text-white"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
             {tr ? "Merak Ettikleriniz" : "Common Questions"}
@@ -2429,7 +2479,7 @@ function FinalCta({
           transition={{ duration: 0.55 }}
         >
           <h2
-            className="text-4xl sm:text-5xl font-black text-white mb-4"
+            className="nb-title-accent text-4xl sm:text-5xl font-black text-white mb-4"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
             {isPhoto
@@ -2471,327 +2521,6 @@ function FinalCta({
         </motion.div>
       </div>
     </section>
-  );
-}
-
-// ─── Footer ───────────────────────────────────────────────────────────────────
-
-/** Sosyal medya URL'sinden okunabilir platform etiketi üretir (footer + aria). */
-function socialLabelFromUrl(url: string): string {
-  let host = "";
-  try {
-    host = new URL(url).hostname.replace(/^www\./, "").toLowerCase();
-  } catch {
-    return "Bağlantı";
-  }
-  const map: Array<[RegExp, string]> = [
-    [/(^|\.)x\.com$/, "X"],
-    [/(^|\.)twitter\.com$/, "X"],
-    [/(^|\.)instagram\.com$/, "Instagram"],
-    [/(^|\.)linkedin\.com$/, "LinkedIn"],
-    [/(^|\.)(facebook\.com|fb\.com)$/, "Facebook"],
-    [/(^|\.)(youtube\.com|youtu\.be)$/, "YouTube"],
-    [/(^|\.)github\.com$/, "GitHub"],
-    [/(^|\.)tiktok\.com$/, "TikTok"],
-    [/(^|\.)(t\.me|telegram\.(me|org))$/, "Telegram"],
-    [/(^|\.)pinterest\.(com|[a-z]{2})$/, "Pinterest"],
-    [/(^|\.)threads\.(net|com)$/, "Threads"],
-    [/(^|\.)(reddit\.com)$/, "Reddit"],
-    [/(^|\.)(medium\.com)$/, "Medium"],
-  ];
-  for (const [re, label] of map) {
-    if (re.test(host)) {
-      return label;
-    }
-  }
-  return host;
-}
-
-/** Sosyal medya URL'sinden platform anahtarı (ikon seçimi için). */
-type SocialPlatform =
-  | "x"
-  | "instagram"
-  | "linkedin"
-  | "facebook"
-  | "youtube"
-  | "github"
-  | "tiktok"
-  | "telegram"
-  | "pinterest"
-  | "threads"
-  | "reddit"
-  | "medium"
-  | "link";
-
-function socialPlatformFromUrl(url: string): SocialPlatform {
-  let host = "";
-  try {
-    host = new URL(url).hostname.replace(/^www\./, "").toLowerCase();
-  } catch {
-    return "link";
-  }
-  const map: Array<[RegExp, SocialPlatform]> = [
-    [/(^|\.)(x\.com|twitter\.com)$/, "x"],
-    [/(^|\.)instagram\.com$/, "instagram"],
-    [/(^|\.)linkedin\.com$/, "linkedin"],
-    [/(^|\.)(facebook\.com|fb\.com)$/, "facebook"],
-    [/(^|\.)(youtube\.com|youtu\.be)$/, "youtube"],
-    [/(^|\.)github\.com$/, "github"],
-    [/(^|\.)tiktok\.com$/, "tiktok"],
-    [/(^|\.)(t\.me|telegram\.(me|org))$/, "telegram"],
-    [/(^|\.)pinterest\.(com|[a-z]{2})$/, "pinterest"],
-    [/(^|\.)threads\.(net|com)$/, "threads"],
-    [/(^|\.)reddit\.com$/, "reddit"],
-    [/(^|\.)medium\.com$/, "medium"],
-  ];
-  for (const [re, key] of map) {
-    if (re.test(host)) {
-      return key;
-    }
-  }
-  return "link";
-}
-
-/** Marka sosyal medya ikonları (24×24 viewBox, currentColor). */
-const SOCIAL_ICON_PATHS: Record<SocialPlatform, string> = {
-  x: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z",
-  instagram:
-    "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z",
-  linkedin:
-    "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
-  facebook:
-    "M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z",
-  youtube:
-    "M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z",
-  github:
-    "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
-  tiktok:
-    "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
-  telegram:
-    "M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z",
-  pinterest:
-    "M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z",
-  threads:
-    "M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.781 3.631 2.695 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.331-3.082.881-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 013.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65zm1.036-11.775c-.234 0-.472.007-.714.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.84 2.784 1.768 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 00-2.24-.222z",
-  reddit:
-    "M24 11.779c0-1.459-1.192-2.645-2.657-2.645-.715 0-1.363.286-1.84.746-1.81-1.191-4.259-1.949-6.971-2.046l1.483-4.669 4.016.941-.006.058c0 1.193.975 2.163 2.174 2.163 1.198 0 2.172-.97 2.172-2.163s-.975-2.164-2.172-2.164c-.92 0-1.704.574-2.021 1.379l-4.329-1.015c-.189-.046-.381.063-.44.249l-1.654 5.207c-2.746.076-5.229.834-7.059 2.032-.478-.46-1.126-.746-1.84-.746C1.192 9.134 0 10.32 0 11.779c0 1.06.63 1.972 1.535 2.384-.038.246-.057.494-.057.743 0 3.763 4.827 6.82 10.762 6.82 5.936 0 10.763-3.057 10.763-6.82 0-.249-.019-.497-.056-.743.905-.412 1.535-1.324 1.535-2.384zm-17.224 1.816c0-.834.679-1.512 1.515-1.512.833 0 1.511.678 1.511 1.512 0 .833-.678 1.512-1.511 1.512-.836 0-1.515-.679-1.515-1.512zm9.052 4.997c-.878.876-2.303 1.302-4.354 1.302l-.019-.003-.02.003c-2.048 0-3.474-.426-4.354-1.302-.161-.161-.161-.422 0-.583.16-.16.421-.16.582 0 .688.687 1.888 1.021 3.772 1.021l.02.002.019-.002c1.884 0 3.084-.334 3.772-1.021.16-.16.422-.16.582 0 .161.161.161.422 0 .583zm-.19-3.485c-.834 0-1.512-.679-1.512-1.512 0-.834.678-1.512 1.512-1.512.833 0 1.511.678 1.511 1.512 0 .833-.678 1.512-1.511 1.512z",
-  medium:
-    "M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z",
-  link: "M10.59 13.41a1 1 0 001.42 0l4-4a3 3 0 10-4.24-4.24l-1.3 1.3a1 1 0 001.42 1.42l1.3-1.3a1 1 0 011.4 1.4l-4 4a1 1 0 000 1.42zm2.82-2.82a1 1 0 00-1.42 0l-4 4a3 3 0 004.24 4.24l1.3-1.3a1 1 0 00-1.42-1.42l-1.3 1.3a1 1 0 01-1.4-1.4l4-4a1 1 0 000-1.42z",
-};
-
-function SocialIcon({
-  platform,
-  className,
-}: {
-  platform: SocialPlatform;
-  className?: string;
-}) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d={SOCIAL_ICON_PATHS[platform]} />
-    </svg>
-  );
-}
-
-function Footer({
-  language,
-  onOpenTerms,
-  onOpenPrivacy,
-  onOpenKvkk,
-  onUseWebApp,
-  onOpenAbout,
-  onContactClick,
-  media = "pdf",
-}: {
-  language: Language;
-  onOpenTerms: () => void;
-  onOpenPrivacy: () => void;
-  onOpenKvkk: () => void;
-  onUseWebApp: () => void;
-  onOpenAbout: () => void;
-  onContactClick: () => void;
-  media?: HeroMedia;
-}) {
-  const tr = language === "tr";
-  const copy = landingTranslations[language];
-  const { site } = useSettings();
-  const socialLinks = site.socialLinks ?? [];
-
-  const yol = (p: string) => localizedPath(p, language);
-  // Her öğe gerçek bir <a href>: arama motorları bağlantıyı görür. Tıklamada
-  // sayfa yenilemeden uygulama içi yönlendirme (action) çalışır.
-  type FooterLink = { label: string; href: string; action?: () => void };
-  // PDF araç bağlantıları TÜM sayfalarda kalır (SEO kararı: iç bağlantı gücü). Fotoğraf
-  // sayfasında foto araçları ek olarak ÜSTTE görünür.
-  const pdfIds = [
-    "merge", "split", "compress", "pdf-to-word", "word-to-pdf", "pdf-to-image",
-    "image-to-pdf", "pdf-duzenle", "pdf-imzala", "taranmis-pdf-ocr", "pdf-ozetle", "unlock-pdf",
-  ];
-  const photoIds = ["basvuru-fotografi", "gorsel-sikistir", "gorsel-boyutlandir", "gorsel-cevir", "gorsel-kirp", "exif-temizle", "kimlik-karti-tek-sayfa", "cv-olustur"];
-  const toLinks = (ids: string[]): FooterLink[] =>
-    ids
-      .map((id) => TOOLS.find((t) => t.id === id))
-      .filter((t): t is (typeof TOOLS)[number] => Boolean(t))
-      .map((t) => ({
-        label: tr ? t.tr.name : t.en.name,
-        href: yol(`/tools/${t.id === "merge" ? "merge-pdf" : t.id === "split" ? "split-pdf" : t.id}`),
-      }));
-  // Footer yalnızca BULUNULAN sayfanın araçlarını gösterir (Patron kararı): PDF sayfasında PDF,
-  // Fotoğraf sayfasında fotoğraf araçları; Video'da henüz araç olmadığı için sütun yoktur.
-  const toolCols: { heading: string; links: FooterLink[] }[] =
-    media === "pdf"
-      ? [{ heading: tr ? "Popüler araçlar" : "Popular tools", links: toLinks(pdfIds) }]
-      : media === "photo"
-        ? [{ heading: tr ? "Fotoğraf araçları" : "Photo tools", links: toLinks(photoIds) }]
-        : [];
-  const cols: { heading: string; links: FooterLink[] }[] = [
-    {
-      heading: tr ? "Ürün" : "Product",
-      links: [
-        { label: tr ? "Tüm araçlar" : "All tools", href: yol("/#tools"), action: onUseWebApp },
-        { label: tr ? "Fiyatlandırma" : "Pricing", href: yol("/pricing") },
-        { label: "Blog", href: yol("/blog") },
-        { label: tr ? "Geliştirici API" : "Developer API", href: yol("/pdf-api") },
-      ],
-    },
-    ...toolCols,
-    {
-      heading: tr ? "Şirket" : "Company",
-      links: [
-        { label: tr ? "Hakkımızda" : "About", href: yol("/about"), action: onOpenAbout },
-        { label: tr ? "İletişim" : "Contact", href: yol("/contact"), action: onContactClick },
-      ],
-    },
-    {
-      heading: tr ? "Yasal" : "Legal",
-      links: [
-        { label: copy.footer.termsLabel, href: yol("/terms"), action: onOpenTerms },
-        { label: copy.footer.privacyLabel, href: yol("/privacy"), action: onOpenPrivacy },
-        ...(tr
-          ? [
-              { label: "KVKK", href: yol("/kvkk"), action: onOpenKvkk },
-              { label: "Ön Bilgilendirme", href: yol("/legal/on-bilgilendirme") },
-              { label: "Mesafeli Satış", href: yol("/legal/mesafeli-satis") },
-              { label: "İptal ve İade", href: yol("/legal/iptal-iade") },
-              { label: "Çerez Politikası", href: yol("/legal/cerez-politikasi") },
-            ]
-          : []),
-      ],
-    },
-  ];
-
-  return (
-    <footer className="relative border-t border-white/[0.06] bg-black/30 backdrop-blur-sm">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
-      <div className="mx-auto max-w-6xl px-6 py-12 sm:px-8 sm:py-14">
-        <div className="flex flex-col gap-10 xl:flex-row xl:justify-between xl:gap-10">
-          {/* Brand */}
-          <div className="max-w-sm xl:max-w-[17rem] xl:shrink-0">
-            <button
-              onClick={onUseWebApp}
-              aria-label={copy.navbar.productLabel}
-              className="group flex items-center"
-            >
-              <img src="/emblem.png" alt="" aria-hidden="true" className="h-10 w-10 object-contain" />
-              <span
-                className="ml-2.5 text-lg font-extrabold tracking-tight text-white transition-opacity group-hover:opacity-90"
-                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-              >
-                PDF Platform
-              </span>
-            </button>
-            <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-gray-400">
-              {copy.footer.description}
-            </p>
-            {socialLinks.length > 0 ? (
-              <nav
-                aria-label={tr ? "Sosyal medya" : "Social media"}
-                className="mt-5 flex flex-wrap items-center gap-2.5"
-              >
-                {socialLinks.map((url) => {
-                  const label = socialLabelFromUrl(url);
-                  const platform = socialPlatformFromUrl(url);
-                  return (
-                    <a
-                      key={url}
-                      href={url}
-                      target="_blank"
-                      rel="me noopener noreferrer"
-                      aria-label={label}
-                      title={label}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.03] text-gray-400 transition-colors hover:border-white/25 hover:bg-white/[0.07] hover:text-white"
-                    >
-                      <SocialIcon platform={platform} className="h-[18px] w-[18px]" />
-                    </a>
-                  );
-                })}
-              </nav>
-            ) : null}
-          </div>
-
-          {/* Link columns */}
-          <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 xl:flex xl:gap-x-8">
-            {cols.map((col) => {
-              const wide = col.links.length > 8;
-              const renderList = (links: FooterLink[]) => (
-                <ul className={links.length > 4 && wide ? "columns-2 [column-gap:2rem] [column-rule:1px_solid_rgba(148,163,184,0.22)] sm:columns-3 xl:columns-2" : "space-y-2.5"}>
-                  {links.map((link) => (
-                    <li key={link.label} className={links.length > 4 && wide ? "mb-2.5 break-inside-avoid" : undefined}>
-                      <a
-                        href={link.href}
-                        onClick={
-                          link.action
-                            ? (e) => {
-                                e.preventDefault();
-                                link.action!();
-                              }
-                            : undefined
-                        }
-                        className="text-[13.5px] text-gray-400 transition-colors hover:text-white xl:whitespace-nowrap"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              );
-              return (
-                <div key={col.heading} className={`min-w-[7rem] ${wide ? "order-last col-span-2 sm:col-span-3 xl:order-none xl:col-span-1" : ""}`}>
-                  <p className="mb-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-gray-400">{col.heading}</p>
-                  {/* Uzun liste iki şeride bölünür (ince çizgiyle ayrılır): footer kısalır, bağlantılar aynen kalır. */}
-                  {renderList(col.links)}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom bar */}
-      <div className="border-t border-white/[0.06]">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-6 py-6 text-center sm:flex-row sm:justify-between sm:gap-3 sm:px-8 sm:text-left">
-          <div className="space-y-1">
-            <p className="text-xs text-gray-400">
-              © {new Date().getFullYear()} NB Global Studio.{" "}
-              {tr ? "Tüm hakları saklıdır." : "All rights reserved."}
-            </p>
-            <p className="text-[11.5px] text-gray-500">
-              Burak KAYA · {tr ? "Hızırbey V.D." : "Hızırbey Tax Office"} 5300847203 · Toklu Mah. Gürpınar Sk. No: 2/26 Ortahisar/Trabzon · 0541 784 9889 · info@pdfplatform.app
-            </p>
-          </div>
-          <div className="flex items-center gap-3 text-xs text-gray-400">
-            <PaytrBadge height={16} tr={tr} />
-            <p>{tr ? "Verimlilik için ❤️ ile yapıldı" : "Made with ❤️ for productivity"}</p>
-          </div>
-        </div>
-      </div>
-    </footer>
   );
 }
 
@@ -2954,14 +2683,14 @@ export function LandingPage({
         />
       </main>
 
-      <Footer
+      <SiteFooter
         language={language}
         onOpenTerms={onOpenTerms}
         onOpenPrivacy={onOpenPrivacy}
         onOpenKvkk={onOpenKvkk}
         onUseWebApp={onUseWebApp}
         onOpenAbout={onOpenAbout}
-        onContactClick={onContactClick}
+        onContact={onContactClick}
         media={media}
       />
     </div>

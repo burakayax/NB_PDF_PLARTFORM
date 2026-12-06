@@ -61,6 +61,7 @@ const KULLANICI = {
 
 vi.mock("../lib/prisma.js", () => ({
   prisma: {
+    demoAccount: { findUnique: async () => null },
     refreshToken: {
       findUnique: async ({ where }: any) =>
         depo.find((t) => (where.id ? t.id === where.id : t.tokenHash === where.tokenHash)) ?? null,

@@ -71,6 +71,29 @@ def _ocr_spans(page_img: Any, dpi: float, width_pt: float) -> list[dict[str, Any
     return spans
 
 
+# Aynı satırdaki iki parça arasında yazı boyutunun bu katından geniş boşluk varsa ayrı öğe sayılır.
+# Grafik eksen etiketleri (1 2 3 … 12) gibi aralıklı sayılar tek metne birleşirse düzenlenince sıkışır.
+_WIDE_GAP_EM = 1.2
+
+
+def _split_wide_gaps(spans: list[list[Any]]) -> list[list[Any]]:
+    """Her span'i, içindeki GENİŞ boşluklardan (sekme/sütun aralığı gibi) ayrı parçalara böler."""
+    out: list[list[Any]] = []
+    for sp in spans:
+        cur: list[Any] = []
+        for g in sp:
+            if g.ch == " " and g.adv > _WIDE_GAP_EM * max(g.size, 1.0) and cur:
+                out.append(cur)
+                cur = []
+                continue
+            if not cur and g.ch == " " and out and g.adv > _WIDE_GAP_EM * max(g.size, 1.0):
+                continue
+            cur.append(g)
+        if cur:
+            out.append(cur)
+    return out
+
+
 def analyze_pdf(pdf: pikepdf.Pdf, *, want_ocr: bool = False, reader_factory: Any = None) -> dict[str, Any]:
     """Düzenlenebilir öğeleri döndürür: {"pages": [...], "fonts": {...}}."""
     from src.pdfcore import content as _ct
@@ -129,7 +152,7 @@ def analyze_pdf(pdf: pikepdf.Pdf, *, want_ocr: bool = False, reader_factory: Any
 
         for bi, bl in enumerate(blocks):
             for li, ln in enumerate(bl):
-                for si, sp in enumerate(ln):
+                for si, sp in enumerate(_split_wide_gaps(ln)):
                     txt = "".join(g.ch if g.ch else "�" for g in sp)
                     if not txt.strip():
                         continue

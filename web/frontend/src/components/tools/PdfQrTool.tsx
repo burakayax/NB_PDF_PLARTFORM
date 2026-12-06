@@ -5,6 +5,7 @@
  * QR, PDF'ye VEKTÖR olarak çizilir — baskıda bulanıklaşmaz. Orijinal sayfa
  * içeriği (metin, bağlantılar, formlar) değiştirilmez; QR üstüne eklenir.
  */
+import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AlertTriangle, ChevronLeft, ChevronRight, FileText, ImagePlus, Loader2, QrCode, Sliders, Trash2, Plus, X, ZoomIn, ZoomOut } from "lucide-react";
@@ -30,7 +31,6 @@ const T = {
     reading: "Belge okunuyor…",
     encrypted: "Bu dosya şifreli. Lütfen şifresini kaldırıp tekrar yükleyin.",
     broken: "Dosya okunamadı. Bozuk olabilir; başka bir PDF dene.",
-    tooBig: "Dosya 50 MB'dan büyük. Önce sıkıştırıp tekrar dene.",
     kinds: { url: "Web sitesi", vcard: "Kişi kartı", phone: "Telefon", email: "E-posta", whatsapp: "WhatsApp", wifi: "Wi-Fi", text: "Metin" },
     content: "QR içeriği",
     url: "Web sitesi adresi", urlPh: "ornek.com",
@@ -91,7 +91,6 @@ const T = {
     reading: "Reading the document…",
     encrypted: "This file is password-protected. Remove the password and upload it again.",
     broken: "The file could not be read. It may be corrupt; try another PDF.",
-    tooBig: "The file is larger than 50 MB. Compress it first and try again.",
     kinds: { url: "Website", vcard: "Contact card", phone: "Phone", email: "Email", whatsapp: "WhatsApp", wifi: "Wi-Fi", text: "Text" },
     content: "QR content",
     url: "Website address", urlPh: "example.com",
@@ -157,7 +156,6 @@ const KONUMLAR: Record<"tl" | "tr" | "bl" | "br" | "center", Konum> = {
 };
 
 const PREVIEW_PX = 1600;
-const MAX_BYTES = 50 * 1024 * 1024;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 function indir(blob: Blob, ad: string) {
@@ -276,11 +274,12 @@ export function PdfQrTool({
   const [calisiyor, setCalisiyor] = useState(false);
   const [sonuc, setSonuc] = useState<{ blob: Blob; ad: string; sayfa: number } | null>(null);
 
+  const sizeLimit = useToolSizeLimit(language, { paidCapMB: 80 });
   const dosyaYukle = useCallback(
     async (f: File | undefined) => {
       if (!f) return;
       setHata(null);
-      if (f.size > MAX_BYTES) return setHata(t.tooBig);
+      if (sizeLimit.reject([f])) return;
       setOkuyor(true);
       try {
         const b = new Uint8Array(await f.arrayBuffer());
@@ -623,6 +622,8 @@ export function PdfQrTool({
         <div className="tool-form">
           <WorkspaceUploadField
             toolId="pdf-qr-ekle"
+            limitMB={sizeLimit.limitMB}
+            warning={sizeLimit.message}
             language={language}
             accept="application/pdf,.pdf"
             note={t.hint}

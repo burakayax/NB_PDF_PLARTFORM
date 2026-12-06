@@ -1,10 +1,8 @@
-import { Router } from "express";
+import { Router, type Request, type Response } from "express";
 import { requireAuth } from "../../middleware/auth.middleware.js";
 import { requirePermission } from "../../lib/rbac.js";
 import { csrfOriginCheck } from "../../middleware/csrf.middleware.js";
 import {
-  inviteMember,
-  acceptInvitation,
   removeMember,
   getOrganization,
 } from "./organization.service.js";
@@ -26,51 +24,13 @@ router.get("/", requireAuth(), async (req, res) => {
   }
 });
 
-// POST /api/org/invite — invite a member (OWNER/ADMIN only, BUSINESS plan)
-router.post(
-  "/invite",
-  csrfOriginCheck,
-  requireAuth(),
-  requirePermission("invite_members"),
-  async (req, res) => {
-    try {
-      const user = (req as any).authUser;
-      const { email, role = "MEMBER" } = req.body;
-
-      if (!email) {
-        res.status(400).json({ error: "email required" });
-        return;
-      }
-
-      const frontendOrigin =
-        process.env.FRONTEND_ORIGIN ?? "http://localhost:5173";
-
-      const invitation = await inviteMember(
-        user.organizationId,
-        user.name ?? user.email,
-        email,
-        role,
-        frontendOrigin,
-      );
-
-      res.json({ invitation });
-    } catch (e: any) {
-      res.status(400).json({ error: e.message });
-    }
-  },
-);
-
-// GET /api/org/invite/accept/:token — accept invitation (authenticated user)
-router.get("/invite/accept/:token", requireAuth(), async (req, res) => {
-  try {
-    const user = (req as any).authUser;
-    const token = Array.isArray(req.params.token) ? req.params.token[0] : req.params.token;
-    const org = await acceptInvitation(token as string, user.id);
-    res.json({ org, message: "Davete başarıyla katıldınız." });
-  } catch (e: any) {
-    res.status(400).json({ error: e.message });
-  }
-});
+// ESKİ ÜYE DAVETİ KAPALI (2026-12-01): bu yol koltuk ücreti ve ekip havuzu kurallarını
+// atlıyordu. Davetler yalnız /api/team üzerinden yapılır; arayüz bu uçları kullanmıyor.
+function inviteMoved(_req: Request, res: Response) {
+  res.status(410).json({ error: "Davetler Ekip sayfasından yapılır." });
+}
+router.post("/invite", csrfOriginCheck, requireAuth(), inviteMoved);
+router.get("/invite/accept/:token", requireAuth(), inviteMoved);
 
 // DELETE /api/org/members/:userId — remove a member
 router.delete(

@@ -3,11 +3,21 @@ export const COPY_2 = {
   "osym-sinav-basvurusu-fotograf-boyutu": {
     hook: "Sınav başvurusunda fotoğraf yüklenmiyor mu?",
     slides: [
-      ["İstenen şartlar", "Yaygın şart: 300×400 piksel, en fazla 60 KB, JPG, son altı ayda çekilmiş, beyaz arka planlı. Başvuru ekranındaki açıklama her zaman esastır."],
+      ["İstenen şartlar", "Örnek şart (kılavuz yayımlamaz): 300×400 piksel, en fazla 60 KB, JPG, son altı ayda çekilmiş, beyaz arka planlı. Başvuru ekranındaki açıklama her zaman esastır."],
       ["Piksel ile KB aynı şey değil", "Piksel ölçüsü fotoğrafın eni ve boyu. Dosya boyutu KB. 300×400 bir fotoğraf yine de 400 KB tutabilir."],
       ["Önce kırpın, sonra küçültün", "Telefon fotoğrafı 4:3 ya da 16:9, vesikalık ise 3:4. Önce 3:4'e kırpın, yüz ortada kalsın; sonra 300×400'e getirin."],
       ["Hâlâ büyükse", "Dosyayı sıkıştırın ve kaliteyi kademeli düşürün. Sonra fotoğrafı tam boyutta açıp yüzün net olduğunu kontrol edin."],
       ["Sık yapılan hatalar", "Ekran görüntüsü kullanmak, küçük fotoğrafı büyütüp bulanıklaştırmak, krem ya da gri duvarı beyaz sanmak."],
+    ],
+  },
+  "fotograf-kb-kucultme-20-50-100-kb": {
+    hook: "Fotoğraf 100 KB'a nasıl düşer?",
+    slides: [
+      ["KB ile MB arasındaki fark", "1 MB, 1024 KB eder. 3 MB'lık bir fotoğrafı 100 KB'a indirmek, dosyayı kabaca otuzda bire düşürmek demek."],
+      ["Hedef boyutu yazın", "Kalite yüzdesini tahmin etmeyin. Hedefi seçin; araç o sınırın altında kalan en yüksek kaliteyi kendisi bulur."],
+      ["Hazır düğmeler var", "20, 50, 100, 200, 500 KB ve 1 MB tek tıkla seçilir. Başka bir rakam gerekiyorsa KB cinsinden elle yazın."],
+      ["Hedefe inilemezse", "Araç bunu açıkça söyler. Önce piksel ölçüsünü düşürün, sonra sıkıştırın ya da hedefi biraz yükseltin."],
+      ["Kırpmayın", "Kırpmak görüntünün bir kısmını kalıcı atar. Dosyanız tarayıcınızda işlenir, sunucuya yüklenmez."],
     ],
   },
   "bordro-sayfalarini-ayirma": {
@@ -92,7 +102,7 @@ export const COPY_2 = {
       ["Sejda'nın iyi olduğu yerler", "Metni gerçekten düzenleyebilen az sayıdaki çevrimiçi araçtan biri, masaüstü sürümü var, haftalık 5 dolarlık geçiş kartı esnek."],
       ["Sayfa işleri sunucu istemez", "Birleştirme, bölme, döndürme, kırpma, silme, sıralama tarayıcıda yapılabilir. Dosya yüklenmez, sayacak bir sunucu işi de kalmaz."],
       ["Bizde nasıl?", "Bu araçlar PDF Platform'da tarayıcıda çalışır: saatlik ve günlük sınır yok, üyelik yok, dosya başına 80 MB'a kadar."],
-      ["Dürüst olalım", "Word'e çevirme, OCR ve sıkıştırma bizde de sunucuda çalışır ve ücretsiz planda günlük hak var. Bu araçlarda biz de sınırlıyız."],
+      ["Dürüst olalım", "Word'e çevirme ve sıkıştırma bizde de sunucuda çalışır ve ücretsiz planda günlük hak var. Bu araçlarda biz de sınırlıyız."],
       ["Kendiniz deneyin", "Birleştirme aracını açın, interneti kesin, birleştirin. Tamamlanıyorsa işlem cihazınızda yapılıyor demektir."],
     ],
   },

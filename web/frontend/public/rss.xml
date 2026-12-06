@@ -44,7 +44,7 @@
       <category>Gizlilik</category>
       <category>EXIF</category>
       <category>Fotoğraf</category>
-      <enclosure url="https://www.pdfplatform.app/covers/fotograftan-konum-bilgisi-silme-exif.png" type="image/png" length="64506" />
+      <enclosure url="https://www.pdfplatform.app/covers/fotograftan-konum-bilgisi-silme-exif.png" type="image/png" length="109004" />
       <media:content url="https://www.pdfplatform.app/covers/fotograftan-konum-bilgisi-silme-exif.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/fotograftan-konum-bilgisi-silme-exif.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/fotograftan-konum-bilgisi-silme-exif.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -72,7 +72,7 @@
       <category>Fotoğraf</category>
       <category>Büyütme</category>
       <category>Çözünürlük</category>
-      <enclosure url="https://www.pdfplatform.app/covers/kucuk-fotografi-buyutme-bulanik-olmasin.png" type="image/png" length="61066" />
+      <enclosure url="https://www.pdfplatform.app/covers/kucuk-fotografi-buyutme-bulanik-olmasin.png" type="image/png" length="67067" />
       <media:content url="https://www.pdfplatform.app/covers/kucuk-fotografi-buyutme-bulanik-olmasin.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/kucuk-fotografi-buyutme-bulanik-olmasin.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/kucuk-fotografi-buyutme-bulanik-olmasin.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -134,7 +134,7 @@
       <category>HEIC</category>
       <category>iPhone</category>
       <category>Fotoğraf</category>
-      <enclosure url="https://www.pdfplatform.app/covers/heic-dosyasi-nasil-acilir-jpg-yapma.png" type="image/png" length="102351" />
+      <enclosure url="https://www.pdfplatform.app/covers/heic-dosyasi-nasil-acilir-jpg-yapma.png" type="image/png" length="79744" />
       <media:content url="https://www.pdfplatform.app/covers/heic-dosyasi-nasil-acilir-jpg-yapma.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/heic-dosyasi-nasil-acilir-jpg-yapma.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/heic-dosyasi-nasil-acilir-jpg-yapma.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -229,6 +229,70 @@
       <media:content url="https://www.pdfplatform.app/covers/square/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/covers/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png" />
+    </item>
+    <item>
+      <title>PDF&apos;i 1 MB&apos;ın Altına Düşürme: Hedef Boyut Yöntemi</title>
+      <link>https://www.pdfplatform.app/blog/pdf-1-mb-alti-kucultme-hedef-boyut</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/blog/pdf-1-mb-alti-kucultme-hedef-boyut</guid>
+      <pubDate>Mon, 23 Nov 2026 10:55:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/compress-pdf-under-1-mb-target-size" />
+      <description><![CDATA[Kalite ayarını tahminle denemek yerine hedef boyutu seçin: araç sınırın altına inen en yüksek kaliteyi kendisi arar. İnemezse de bunu açıkça söyler.]]></description>
+      <content:encoded><![CDATA[<p>Bir başvuru ekranı ya da e-posta «dosya en fazla 1 MB olabilir» diyor, sizin PDF'iniz ise bunun birkaç katı. Kaliteyi tahminle düşürüp dosyayı indirmek, boyutuna bakmak ve tutmadıysa baştan denemek hem yorucu hem de çoğu zaman gereğinden fazla kalite kaybettirir. Hedef boyut yöntemi bu döngüyü ortadan kaldırır.</p>
+<h2>Kaliteye göre mi, hedef boyuta göre mi?</h2>
+<p>PDF Sıkıştır aracında iki yol vardır. «Kaliteye göre» seçeneğinde kaliteyi siz seçersiniz ve boyut ona göre çıkar: Otomatik (önerilen), Dengeli ya da Agresif. «Hedef boyuta göre» seçeneğinde ise bir üst sınır belirlersiniz; araç o sınırın altına inen en yüksek kaliteyi arar. İkisi birlikte seçilemez: hedef seçiliyken kaliteyi araç belirler.</p>
+<p>Bir sınırınız varsa hedef boyut doğru seçimdir. Sınırınız yoksa, yalnızca dosyanın küçülmesini istiyorsanız kaliteye göre sıkıştırmak yeterlidir.</p>
+<h2>Adım adım: PDF'i hedef boyuta indirin</h2>
+<ol><li><strong>PDF'i ekleyin</strong> — Dosyayı araca sürükleyin. Dosya şifreli aktarılır, sunucuda işlenir ve işlem sonrası silinir.</li><li><strong>«Hedef boyuta göre» seçeneğini seçin</strong> — Hazır hedefler 100 KB, 200 KB, 500 KB, 1 MB, 2 MB, 5 MB ve 10 MB'tır. Formunuz «en fazla 1 MB» diyorsa 1 MB'ı seçin.</li><li><strong>PDF'i sıkıştırın</strong> — Araç sınırın altına inen en yüksek kaliteyi arar. Bittiğinde eski ve yeni boyutu ile yüzde kaç küçüldüğünü yazar.</li><li><strong>Sonucu indirin</strong> — Dosya hedefin altındaysa doğrudan yükleyebilirsiniz. İsterseniz sonucu indirmek yerine paylaşabilirsiniz.</li></ol>
+<p><strong>PDF Sıkıştır</strong> — Hedef boyutu seçin, kaliteyi araç ayarlasın. <a href="https://www.pdfplatform.app/tools/compress">Aracı aç</a></p>
+<h2>Hedefe inilemezse ne olur?</h2>
+<p>Bazı PDF'ler, özellikle çok sayıda yüksek çözünürlüklü fotoğraf ya da tarama içerenler, kaliteyi düşürmekle istenen sınıra inmeyebilir. Bu durumda araç boyutu tutturmak için dosyayı sessizce bozmaz; hedefin altına inilemediğini ve ulaşabildiği en küçük sonucu açıkça yazar. Sonra şunları deneyebilirsiniz:</p>
+<ul><li>«Agresif» kaliteyi seçip görselleri daha çok küçültmek.</li><li>Hedefi bir kademe yükseltmek (örneğin 1 MB yerine 2 MB), form izin veriyorsa.</li><li>«Hedefe inemezse sayfaları görüntüye çevir» seçeneğini işaretlemek. Dikkat: bu seçenekte sayfalar görüntüye dönüşür ve dosyadaki yazı artık seçilemez ve aranamaz olur. Metnin seçilebilir kalması gerekiyorsa bunu kullanmayın.</li></ul>
+<h2>Zaten sıkıştırılmış dosyalar</h2>
+<p>Daha önce iyi sıkıştırılmış bir PDF'i tekrar sıkıştırınca boyut anlamlı biçimde küçülmeyebilir. Bu durumda araç dosyanın zaten çok iyi sıkıştırıldığını söyler ve orijinali kullanabileceğinizi belirtir. Büyük bir dosyayı sıkıştırmadan önce, içindeki gereksiz sayfaları silmek ya da birkaç dosyaya bölmek de boyutu doğrudan azaltır.</p>
+<h2>Sık yapılan hatalar</h2>
+<ul><li>Sınır yokken de «Agresif» seçmek. Sınır yoksa Otomatik çoğu belge için yeterlidir ve görselleri gereksiz bozmaz.</li><li>Sıkıştırılmış dosyayı tekrar tekrar sıkıştırmak. Her turda kazanç azalır; asıl dosyadan başlayın.</li><li>Taranmış bir belgeyi görüntüye çevirmeden önce arama yapılabilir olması gerekip gerekmediğini düşünmemek. Görüntüye çevirmek metni seçilemez yapar.</li><li>Kurumun hangi boyutu ve biçimi istediğini kontrol etmemek. Ekrandaki açıklama her zaman esastır.</li></ul>
+<blockquote><p>Hedefin tam sınırda olması yerine bir kademe altını seçmek güvenlidir: sistemler bazen megabaytı 1.000.000 bayt, bazen 1.048.576 bayt sayar. Bunu aracın göstereceği boyuttan sonra kendiniz kontrol edin.</p></blockquote>]]></content:encoded>
+      <category>PDF Sıkıştır</category>
+      <category>Hedef Boyut</category>
+      <category>Başvuru</category>
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-1-mb-alti-kucultme-hedef-boyut.png" type="image/png" length="59504" />
+      <media:content url="https://www.pdfplatform.app/covers/pdf-1-mb-alti-kucultme-hedef-boyut.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/covers/square/pdf-1-mb-alti-kucultme-hedef-boyut.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/covers/tall/pdf-1-mb-alti-kucultme-hedef-boyut.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/covers/pdf-1-mb-alti-kucultme-hedef-boyut.png" />
+    </item>
+    <item>
+      <title>Fotoğraf KB Küçültme: 20, 50, 100 KB&apos;a Düşürme</title>
+      <link>https://www.pdfplatform.app/blog/fotograf-kb-kucultme-20-50-100-kb</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/blog/fotograf-kb-kucultme-20-50-100-kb</guid>
+      <pubDate>Mon, 23 Nov 2026 09:47:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/reduce-photo-size-kb-application-form" />
+      <description><![CDATA[Telefonla çekilen fotoğraf birkaç MB tutar; başvuru ekranları ise çoğu zaman 20, 50 ya da 100 KB ister. Kalite yüzdesiyle uğraşmadan hedef boyuta inmenin yolu burada.]]></description>
+      <content:encoded><![CDATA[<p>Başvuru formunu doldurdunuz, fotoğrafı yüklüyorsunuz ve ekran «dosya boyutu çok büyük» diyor. Telefonla çekilmiş bir fotoğraf kolayca birkaç megabayt tutar; formlar ise çoğunlukla 20, 50 ya da 100 KB gibi çok küçük bir sınır ister. Çözüm fotoğrafı kırpmak değil, dosyayı sınırın altına sıkıştırmaktır.</p>
+<h2>KB ve MB: aradaki fark</h2>
+<p>1 MB, 1024 KB eder. Yani 3 MB'lık bir fotoğrafı 100 KB'a düşürmek, dosyayı kabaca otuzda bire indirmek demektir. Bu kadar büyük bir küçültme için kalite bir miktar feda edilir; önemli olan bu kaybın gözle fark edilmeyecek sınırda kalmasıdır.</p>
+<h2>Hedef boyut modu: kalite ayarıyla uğraşmayın</h2>
+<p>Klasik yöntemde kalite yüzdesini tahminle ayarlar, dosyayı indirir, boyutuna bakar ve tutmadıysa baştan denersiniz. Fotoğraf Sıkıştır aracının hedef boyut modunda bunu siz yapmazsınız: hedefi yazarsınız, araç o sınırın altında kalan en yüksek kaliteyi kendisi bulur.</p>
+<ol><li><strong>Fotoğrafı yükleyin</strong> — Görseli araca ekleyin. Dosyanız sunucuya gönderilmez, tarayıcınızda işlenir.</li><li><strong>«Hedef boyuta göre» seçeneğini seçin</strong> — 20 KB, 50 KB, 100 KB, 200 KB, 500 KB ve 1 MB için hazır düğmeler vardır. Başka bir rakam gerekiyorsa KB cinsinden elle yazabilirsiniz.</li><li><strong>Sonuç ekranını okuyun</strong> — Araç hangi kalitenin kullanıldığını yüzde olarak yazar ve bunun ne anlama geldiğini açıklar. Gerekirse ölçünün küçültüldüğünü de açıkça söyler.</li><li><strong>İndirin ve yükleyin</strong> — Dosya hedefin altındaysa doğrudan başvuru ekranına yükleyebilirsiniz.</li></ol>
+<p><strong>Fotoğraf Sıkıştır</strong> — Hedef boyutu yazın, kaliteyi biz ayarlayalım — fotoğrafınız cihazınızdan çıkmaz. <a href="https://www.pdfplatform.app/tools/gorsel-sikistir">Aracı aç</a></p>
+<h2>Kalite ne kadar düşer?</h2>
+<p>Aracın verdiği kalite yüzdesini şöyle yorumlayabilirsiniz: %80 üzerindeki kayıp gözle fark edilmez. %45'in altına inildiğinde yazılar ve ince ayrıntılar bozulmaya başlar. Vesikalık gibi yüzün önemli olduğu fotoğraflarda sonucu tam boyutta açıp yüzün net göründüğünden emin olun.</p>
+<h2>Hedefe inilemezse</h2>
+<p>Çok küçük bir hedef (örneğin 20 KB) ve çok büyük bir fotoğraf birleşince yalnızca kaliteyi düşürmek yetmeyebilir. Bu durumda araç bunu açıkça söyler ve elde ettiği en küçük hâli verir; sessizce hedefin üstünde bir dosya vermez. Böyle bir durumda iki yol vardır:</p>
+<ul><li>Önce Fotoğraf Boyutlandır aracıyla piksel ölçüsünü düşürün, sonra sıkıştırın. Küçük bir ölçü, aynı kalitede çok daha az KB tutar.</li><li>Formun izin veriyorsa hedefi biraz yükseltin.</li></ul>
+<h2>Sık yapılan hatalar</h2>
+<ul><li>Boyutu düşürmek için fotoğrafı kırpmak. Kırpmak görüntünün bir kısmını kalıcı olarak atar ve çoğu zaman gereksizdir; hedef boyut modu görüntünün tamamını korur.</li><li>Aynı fotoğrafı üst üste defalarca sıkıştırmak. Her kayıplı kaydetme kaliteyi biraz daha düşürür. Her seferinde yüksek kaliteli aslından başlayın.</li><li>Piksel ölçüsü ile dosya boyutunu karıştırmak. 300 × 400 gibi bir ölçü ile 60 KB gibi bir boyut ayrı şartlardır; ikisini ayrı ayrı sağlamanız gerekir.</li><li>Ekran görüntüsünü fotoğraf yerine kullanmak. Ekran görüntüsü çoğu zaman gereğinden büyük ve yanlış ölçüdedir.</li></ul>
+<blockquote><p>Önce kırpın, sonra boyutlandırın, en son sıkıştırın. Bu sıra yüzün ezilmesini ve gereksiz kalite kaybını önler.</p></blockquote>]]></content:encoded>
+      <category>Başvuru</category>
+      <category>Görsel</category>
+      <category>Sıkıştırma</category>
+      <enclosure url="https://www.pdfplatform.app/covers/fotograf-kb-kucultme-20-50-100-kb.png" type="image/png" length="105427" />
+      <media:content url="https://www.pdfplatform.app/covers/fotograf-kb-kucultme-20-50-100-kb.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/covers/square/fotograf-kb-kucultme-20-50-100-kb.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/covers/tall/fotograf-kb-kucultme-20-50-100-kb.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/covers/fotograf-kb-kucultme-20-50-100-kb.png" />
     </item>
     <item>
       <title>Dikey Sayfada Küçük Kalan Tablo Nasıl Okunur Hâle Gelir?</title>
@@ -360,7 +424,7 @@
 <h2>Ne elde edersiniz?</h2>
 <ul><li>Dosyaların seçtiğiniz sırayla birleştiği tek bir PDF</li><li>En başta, her bölümün adını ve başlangıç sayfasını gösteren içindekiler sayfası</li><li>İçindekilerdeki her satıra tıklayınca ilgili bölümün ilk sayfasına gidiş</li><li>PDF okuyucunun kenar panelinde yer imleri</li><li>İsteğe bağlı: her sayfada «Sayfa 3 / 42» alt bilgisi ve her bölümün başında «İçindekilere dön» bağlantısı</li></ul>
 <h2>Adım adım</h2>
-<ol><li><strong>Dosyaları ekleyin</strong> — En az 2, en çok 20 PDF seçin; dosya başına 50 MB sınırı var. Her dosya küçük resmi ve sayfa sayısıyla bir kart olur.</li><li><strong>Sıralayın</strong> — Kartları sürükleyin ya da oklarla taşıyın; «A-Z sırala» ile ada göre dizin.</li><li><strong>Başlıkları düzenleyin</strong> — Varsayılan başlık dosya adıdır; alt çizgi ve tireler boşluğa çevrilir. «Ek-1 Kira Sözleşmesi» gibi okuyucuya anlamlı bir ad yazın.</li><li><strong>Ayarları seçin</strong> — Sayfa başlığını, numaralandırmayı, alt bilgiyi ve geri dönüş bağlantısını belirleyin; dosya adını değiştirin.</li><li><strong>Birleştirin ve indirin</strong> — İçindekiler uzunsa otomatik olarak sonraki sayfaya devam eder; bölüm sayfa numaraları buna göre hesaplanır.</li></ol>
+<ol><li><strong>Dosyaları ekleyin</strong> — En az 2, en çok 20 PDF seçin. Boyut sınırı tüm dosyaların toplamı içindir: üyeliksiz ve ücretsiz hesapta 80 MB, ücretli planlarda daha yüksek. Her dosya küçük resmi ve sayfa sayısıyla bir kart olur.</li><li><strong>Sıralayın</strong> — Kartları sürükleyin ya da oklarla taşıyın; «A-Z sırala» ile ada göre dizin.</li><li><strong>Başlıkları düzenleyin</strong> — Varsayılan başlık dosya adıdır; alt çizgi ve tireler boşluğa çevrilir. «Ek-1 Kira Sözleşmesi» gibi okuyucuya anlamlı bir ad yazın.</li><li><strong>Ayarları seçin</strong> — Sayfa başlığını, numaralandırmayı, alt bilgiyi ve geri dönüş bağlantısını belirleyin; dosya adını değiştirin.</li><li><strong>Birleştirin ve indirin</strong> — İçindekiler uzunsa otomatik olarak sonraki sayfaya devam eder; bölüm sayfa numaraları buna göre hesaplanır.</li></ol>
 <p><strong>Birleştir + İçindekiler</strong> — PDF'leri birleştirin, tıklanabilir içindekiler ve yer imi ekleyin; dosyalarınız cihazınızdan çıkmaz. <a href="https://www.pdfplatform.app/tools/pdf-birlestir-icindekiler">Aracı aç</a></p>
 <h2>İyi bir içindekiler için başlık yazmak</h2>
 <p>Dosya adları çoğu zaman bilgisayar için yazılmıştır: «tarama_0047». İçindekiler ise bir insanın gözüne hitap eder. «Ek-3 Banka teminat mektubu» gibi kısa, ne olduğunu söyleyen başlıklar yazın. Çok uzun başlıklar en çok iki satıra kısaltılır; ana fikri başa koyun.</p>
@@ -989,7 +1053,10 @@
       <dc:creator>PDF Platform</dc:creator>
       <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/how-to-write-a-cover-letter" />
       <description><![CDATA[İyi bir ön yazı CV'nin tekrarı değildir; CV'nin söylemediğini söyler. Dört paragrafta hazırlanacak bir yapı.]]></description>
-      <content:encoded><![CDATA[<p>Ön yazı, CV'nizin yanında işverene "neden bu iş, neden ben" sorusunu yanıtladığınız kısa mektuptur. CV'nizi tekrar etmek yerine, onu bağlama oturtur.</p>
+      <content:encoded><![CDATA[<p>Ön yazı (İngilizcesiyle cover letter), CV'nizin yanında işverene "neden bu iş, neden ben" sorusunu yanıtladığınız kısa mektuptur. CV'nizi tekrar etmek yerine, onu bağlama oturtur.</p>
+<h2>Cover letter nedir?</h2>
+<p>Cover letter, Türkçede ön yazı ya da niyet mektubu olarak da geçer: iş başvurusuna CV ile birlikte eklenen, tek sayfalık kısa bir mektuptur. CV geçmişinizi listeler; cover letter ise bu pozisyona neden başvurduğunuzu ve deneyiminizin ilana nasıl karşılık geldiğini anlatır.</p>
+<p>Yurt dışı başvurularında ve İngilizce ilanlarda çoğunlukla istenir; Türkiye'deki ilanlarda her zaman istenmez ama eklendiğinde fark yaratabilir. İlan "cover letter" ya da "ön yazı" istiyorsa mutlaka ekleyin.</p>
 <h2>Dört paragraflık yapı</h2>
 <ol><li>Açılış: Hangi pozisyona başvurduğunuzu ve sizi neyin ilgilendirdiğini bir iki cümleyle söyleyin.</li><li>Kanıt: İlandaki bir ya da iki gereksinimi, CV'nizdeki somut bir sonuçla ilişkilendirin (rakam ve bağlamla).</li><li>Motivasyon: Bu şirketi ya da rolü neden seçtiğinizi, size ne kattığını anlatın.</li><li>Kapanış: Görüşme isteğinizi belirtin, teşekkür edin, iletişim bilgilerinize atıf yapın.</li></ol>
 <h2>Uzunluk ve ton</h2>
@@ -1045,6 +1112,9 @@
       <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/how-to-write-a-cv" />
       <description><![CDATA[İyi bir CV her şeyi anlatan değil, doğru şeyleri hızlı gösteren CV'dir. Başlıkların sırasından deneyim maddelerinin nasıl yazılacağına kadar adım adım bir yol haritası.]]></description>
       <content:encoded><![CDATA[<p>İşe alımcılar bir CV'ye çoğunlukla çok kısa bir süre ayırır; bu yüzden ilk bakışta işe yarar bilgiyi bulabilmeleri gerekir. İyi bir CV, yaptığınız her şeyi sıralayan değil, başvurduğunuz pozisyonla en ilgili olanları öne çıkaran belgedir. Aşağıdaki adımlar sıfırdan CV hazırlarken izleyebileceğiniz sade bir yol haritası.</p>
+<h2>Basit CV nasıl hazırlanır? 6 adımda</h2>
+<p>Hızlıca sade bir CV çıkarmak istiyorsanız şu sırayı izleyin. Her adım aşağıda ayrıntılı anlatılıyor.</p>
+<ol><li><strong>Sade, tek sütunlu bir şablon seçin</strong> — Süslü grafikler ve renk bloklarına gerek yok; okunaklı bir yazı tipi ve bol boşluk yeterli.</li><li><strong>Üst bilgiyi yazın</strong> — Ad soyad, hedef unvan, telefon, e-posta ve şehir. T.C. kimlik numarası ve tam adres yazmayın.</li><li><strong>2–3 cümlelik profil özeti ekleyin</strong> — Kim olduğunuzu, hangi alanda çalıştığınızı ve ne aradığınızı söyleyin.</li><li><strong>Deneyim veya eğitimi yazın</strong> — İş deneyiminiz varsa en yeniden eskiye sıralayın; yoksa eğitim, staj, proje ve gönüllü çalışmaları öne alın.</li><li><strong>Becerileri kısa tutun</strong> — İlanla ilgili 6–8 beceri ve bildiğiniz diller yeterli.</li><li><strong>PDF olarak kaydedin</strong> — Dosyayı ad-soyad-cv.pdf gibi adlandırın ve metnin seçilebildiğini kontrol edin.</li></ol>
 <h2>1. Önce hedefi belirleyin</h2>
 <p>Aynı CV'yi her ilana göndermek yerine, başvurduğunuz pozisyonun ilanını okuyun ve istenen becerileri not edin. CV'nizdeki deneyim ve becerilerden ilanla örtüşenleri öne alın, ilgisiz olanları kısaltın. Bu, CV'nizi her seferinde baştan yazmak demek değildir; yalnızca sıralamayı ve vurguyu ayarlamak yeterlidir.</p>
 <h2>2. Bölümleri doğru sırayla dizin</h2>
@@ -1192,7 +1262,7 @@
 <h2>Güvenceler</h2>
 <ul><li>Her bulgu belgeden birebir alıntıyla gelir ve bu alıntı, belge metninde yazılımla aranır; bulunamayan bulgu rapora girmez.</li><li>Sayfa numarası modelin tahmininden değil, alıntının belgedeki gerçek konumundan hesaplanır.</li><li>Detaylı denetimde kanun maddesi modelin hafızasından yazılmaz; yalnızca resmî kaynakta okunan içerik gösterilir ve kaynak bağlantısı verilir. Okunamayan nokta “doğrulanamadı” diye işaretlenir.</li><li>Bilinmeyen bilgi varsayımlar bölümünde açıkça belirtilir.</li></ul>
 <h2>Sınırlar: bilmeniz gerekenler</h2>
-<ul><li>Hata yapabilir: bir riski kaçırabilir ya da gereğinden önemli gösterebilir. Bu bir ön değerlendirmedir, hukuki danışmanlık değildir.</li><li>Görmediği belgeyi değerlendiremez: belgede metni olmayan ekler analiz edilemez; bu rapora yazılır.</li><li>Güncel mevzuat kontrolü yalnızca detaylı denetimde yapılır; hızlı tarama kanun maddesi dayanağı vermez.</li><li>Çok uzun belgeler (yaklaşık 240 bin karakter üstü) bölümlere ayrılmalıdır; taranmış belgelerde ilk 30 sayfa okunur.</li></ul>
+<ul><li>Hata yapabilir: bir riski kaçırabilir ya da gereğinden önemli gösterebilir. Bu bir ön değerlendirmedir, hukuki danışmanlık değildir.</li><li>Görmediği belgeyi değerlendiremez: belgede metni olmayan ekler analiz edilemez; bu rapora yazılır.</li><li>Güncel mevzuat kontrolü yalnızca detaylı denetimde yapılır; hızlı tarama kanun maddesi dayanağı vermez.</li><li>Çok uzun belgeler (yaklaşık 240 bin karakter üstü) bölümlere ayrılmalıdır; taranmış belgelerde ilk 120 sayfa okunur.</li></ul>
 <h2>Hızlı tarama mı, detaylı denetim mi?</h2>
 <p>Hızlı tarama, belgeye ilk bakış için uygundur: yaklaşık 1-2 dakika sürer ve belge uzunluğuna göre 8 ile 20 hak harcar (önce aylık hakkınızdan, bitince krediden). Detaylı denetim, imzalanacak önemli bir sözleşme içindir: yaklaşık 6-12 dakika sürer ve 85 ile 122 kredi harcar; yalnızca satın alınan krediden düşer. Detaylı denetim daha pahalıdır çünkü en güçlü model belgeyi birkaç kez okur ve hukuki noktaları resmî kaynaklarda arar.</p>
 <p><strong>Sözleşme Denetçisi</strong> — Önce hızlı tarama ile belgeye bakın, önemliyse detaylı denetime geçin. Metin cihazınızda okunur. <a href="https://www.pdfplatform.app/tools/sozlesme-denetci">Aracı aç</a></p>
@@ -1381,8 +1451,8 @@
 <ol><li><strong>Belgeyi ekleyin</strong> — PDF'i Hassas Veri Gizle aracına verin. Metin, belgede aranabilir durumdaysa doğrudan çalışır.</li><li><strong>Kaldırılacakları seçin</strong> — TC kimlik numarası, telefon, IBAN gibi kalıplar otomatik bulunur. Listeden gizlemek istediklerinizi işaretleyin.</li><li><strong>Kontrol edip indirin</strong> — Seçtikleriniz belgeden tamamen çıkarılır. İnen dosyada o alanları seçip kopyalamayı deneyin — boş gelmeli.</li></ol>
 <p><strong>Hassas Veri Gizle</strong> — Kimlik numarası, IBAN ve adresi belgeden gerçekten kaldırın — üstünü boyamakla yetinmeyin. <a href="https://www.pdfplatform.app/tools/hassas-veri-gizle">Aracı aç</a></p>
 <h2>Taranmış belgelerde durum farklı</h2>
-<p>Belgeniz taranmış ya da fotoğrafla oluşturulmuşsa içindeki yazı aslında bir resimdir; seçilebilir bir metin katmanı yoktur. Bu, iki yönlü bir haberdir.</p>
-<p>İyi tarafı: metin zaten kopyalanamaz. Kötü tarafı: gözle okunabilir olduğu için üzerini kapatmanız yine de gerekir, ve kapatma işleminin görselin kendisine uygulanması şarttır. Böyle bir belgede gizlediğiniz alanın gerçekten kapandığından emin olmak için indirdiğiniz dosyayı yakınlaştırarak kontrol edin.</p>
+<p>Belgeniz taranmış ya da fotoğrafla oluşturulmuşsa içindeki yazı aslında bir resimdir; seçilebilir bir metin katmanı yoktur. Metin kopyalanamasa da gözle okunur.</p>
+<p>Hassas Veri Gizle aracımız taranmış belgeleri kabul etmez: fotoğraftaki yazıyı güvenli biçimde silemez ve bilginin gizlenmeden kalması riskini doğurur. Araca, yazıları fareyle seçilebilen bir PDF yükleyin.</p>
 <h2>Neyi gizlemeli, neyi gizlememeli?</h2>
 <p>Aşırı gizleme belgeyi işe yaramaz hâle getirir; az gizleme sizi korumaz. Pratik bir ölçü: karşı tarafın yapacağı iş için gerekmeyen her şey gizlenebilir.</p>
 <ul><li>Resmî kuruma verilen belgede: genellikle hiçbir şeyi gizlemeyin. Kurum kimlik doğrulaması yapacaktır ve eksik belge reddedilir.</li><li>İşverene verilen belgede: kimlik numarası genelde gereklidir; ancak aile bilgileri, adres ve sağlık verisi çoğu zaman gerekmez.</li><li>Emlakçı, satıcı, internet sitesi gibi özel taraflarda: kimlik numarası ve doğum tarihi neredeyse hiç gerekmez.</li><li>İnternette paylaşacaksanız: belgeyi hiç paylaşmayın. Gizlenmiş bir belge bile sizi tanınabilir kılacak ayrıntılar taşır.</li></ul>
@@ -1510,7 +1580,7 @@
       <media:thumbnail url="https://www.pdfplatform.app/covers/bordro-sayfalarini-ayirma.png" />
     </item>
     <item>
-      <title>ÖSYM Fotoğraf Boyutu: 300×400 Piksel ve 60 KB</title>
+      <title>ÖSYM ve Sınav Başvurusu Fotoğraf Boyutu: Piksel ve KB Ayarı</title>
       <link>https://www.pdfplatform.app/blog/osym-sinav-basvurusu-fotograf-boyutu</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/blog/osym-sinav-basvurusu-fotograf-boyutu</guid>
       <pubDate>Tue, 22 Sep 2026 16:45:00 GMT</pubDate>
@@ -1519,7 +1589,7 @@
       <description><![CDATA[Başvuru ekranı fotoğrafı kabul etmiyor ve sebebini söylemiyor. Sorun neredeyse her zaman aynı iki şeyden biri: piksel ölçüsü ya da dosya boyutu tutmuyor.]]></description>
       <content:encoded><![CDATA[<p>Sınav başvurusunun son günü, formu doldurdunuz ve sıra fotoğrafa geldi. Sistem fotoğrafı kabul etmiyor. Hata mesajı da genelde açıklayıcı değil. Sorun neredeyse her zaman iki şeyden birindedir: fotoğrafın piksel ölçüsü ya da dosya boyutu isteneni tutmuyordur.</p>
 <h2>İstenen ölçüler</h2>
-<p>Sınav başvurularında fotoğraf için yaygın olarak şu şartlar aranır:</p>
+<p>ÖSYM'nin kılavuzu piksel ya da KB değeri yayımlamıyor; başvuru ekranı ne istiyorsa o esastır. Sınav başvurularında yaygın görülen şartlar şöyledir, bunları örnek olarak alın ve kendi ekranınızdakiyle karşılaştırın:</p>
 <ul><li>Piksel ölçüsü: 300 × 400 (genişlik × yükseklik).</li><li>Dosya boyutu: en fazla 60 KB.</li><li>Biçim: JPG (JPEG).</li><li>İçerik: son altı ay içinde çekilmiş, beyaz arka planlı, yüzü net gösteren bir fotoğraf.</li></ul>
 <p>Bu şartlar kurumdan kuruma ve yıldan yıla değişebilir. Başvuru ekranındaki açıklama her zaman esastır; aşağıdaki yöntem hangi ölçü istenirse istensin aynı şekilde çalışır.</p>
 <h2>Piksel ölçüsü ile dosya boyutu farklı şeylerdir</h2>
@@ -1537,7 +1607,7 @@
       <category>Başvuru</category>
       <category>Görsel</category>
       <category>Boyutlandırma</category>
-      <enclosure url="https://www.pdfplatform.app/covers/osym-sinav-basvurusu-fotograf-boyutu.png" type="image/png" length="90507" />
+      <enclosure url="https://www.pdfplatform.app/covers/osym-sinav-basvurusu-fotograf-boyutu.png" type="image/png" length="95630" />
       <media:content url="https://www.pdfplatform.app/covers/osym-sinav-basvurusu-fotograf-boyutu.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/osym-sinav-basvurusu-fotograf-boyutu.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/osym-sinav-basvurusu-fotograf-boyutu.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1663,7 +1733,7 @@
       <media:thumbnail url="https://www.pdfplatform.app/covers/udf-dosyasi-nasil-acilir.png" />
     </item>
     <item>
-      <title>e-Devlet Belgelerini Tek PDF&apos;te Birleştirme</title>
+      <title>e-Devlet Belgelerini Tek PDF Yap: Adli Sicil, İkametgâh, SGK</title>
       <link>https://www.pdfplatform.app/blog/edevlet-belgelerini-tek-pdf-yapma</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/blog/edevlet-belgelerini-tek-pdf-yapma</guid>
       <pubDate>Tue, 22 Sep 2026 09:15:00 GMT</pubDate>
@@ -1690,7 +1760,7 @@
       <category>e-Devlet</category>
       <category>Resmî Evrak</category>
       <category>Birleştirme</category>
-      <enclosure url="https://www.pdfplatform.app/covers/edevlet-belgelerini-tek-pdf-yapma.png" type="image/png" length="55068" />
+      <enclosure url="https://www.pdfplatform.app/covers/edevlet-belgelerini-tek-pdf-yapma.png" type="image/png" length="63099" />
       <media:content url="https://www.pdfplatform.app/covers/edevlet-belgelerini-tek-pdf-yapma.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/edevlet-belgelerini-tek-pdf-yapma.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/edevlet-belgelerini-tek-pdf-yapma.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1802,7 +1872,7 @@
 <blockquote><p>İddiayı sınamak otuz saniye sürer: birleştirme aracını açın, internet bağlantınızı kesin, birleştirmeyi çalıştırın. Tamamlanıyorsa dosyanız hiçbir yere gitmiyor demektir.</p></blockquote>
 <h2>Neyin ücretsiz olduğu</h2>
 <p>Burada da açık olalım, çünkü PDF24'ün çevrimiçi araçları kısıtsız ücretsiz ve bu ciddi bir avantaj:</p>
-<ul><li>Cihazda çalışan araçlar üyeliksiz, ücretsiz ve sınırsızdır (dosya başına 80 MB'a kadar). Çıktıya filigran eklenmez.</li><li>Sunucu gerektiren araçlarda (dönüştürme, sıkıştırma) ücretsiz plan günde 3 işlem hakkı verir; fazlası ücretli planlardadır.</li></ul>
+<ul><li>Cihazda çalışan araçların çoğu üyeliksiz, ücretsiz ve sınırsızdır (dosya başına 80 MB'a kadar). Çıktıya filigran eklenmez.</li><li>Sunucu gerektiren araçlarda (dönüştürme, sıkıştırma) ücretsiz plan günde 3 işlem hakkı verir; fazlası ücretli planlardadır.</li></ul>
 <p>Yani yalnızca sayfa düzenleme işleri yapıyorsanız ücretsiz taraf sizin için de kısıtsızdır. Dönüştürme ve OCR'de durum farklıdır — bunu bilerek seçin.</p>
 <p><strong>PDF Birleştir</strong> — Mac, Linux, Windows fark etmez — tarayıcınızda çalışır, dosyanız yüklenmez. <a href="https://www.pdfplatform.app/tools/merge-pdf">Aracı aç</a></p>
 <h2>Hangisini seçmelisiniz?</h2>
@@ -1986,7 +2056,7 @@
 <p><strong>PDF Araçlarını Dene</strong> — Birleştir, böl, kırp, döndür — dosyan cihazından çıkmadan, üyeliksiz ve ücretsiz. <a href="https://www.pdfplatform.app/tools/merge-pdf">Aracı aç</a></p>
 <h2>Hangi işlem cihazda yapılabilir, hangisi sunucu ister?</h2>
 <p>Dürüst olmak gerekir: her işlem tarayıcıda yapılamaz. Doğru araç, bu ayrımı sana açıkça söyleyendir. Genel kural:</p>
-<ul><li>Cihazda yapılabilir (dosya çıkmaz): birleştir, böl, döndür, sayfa sil, sayfa sırala, kırp, görsel→PDF, imza ve işaretleme.</li><li>Sunucu gerektirir: Word/Excel/PowerPoint dönüştürme, OCR (taranmış belgeyi metne çevirme), yüksek oranlı sıkıştırma ve yapay zekâ (özet, sohbet, çeviri). Burada da iyi bir araç içeriği saklamaz ve şifreli bağlantı kullanır.</li></ul>
+<ul><li>Cihazda yapılabilir (dosya çıkmaz): birleştir, böl, döndür, sayfa sil, sayfa sırala, kırp, görsel→PDF, imza ve işaretleme.</li><li>Sunucu gerektirir: Word/Excel/PowerPoint dönüştürme, yüksek oranlı sıkıştırma ve yapay zekâ (özet, sohbet, çeviri). Burada da iyi bir araç içeriği saklamaz ve şifreli bağlantı kullanır.</li></ul>
 <h2>Kısa özet: nasıl seçmeli?</h2>
 <ol><li><strong>Hassas belge mi?</strong> — Evetse, işlemi cihazında (tarayıcıda) yapan bir araç seç — dosya internete gitmesin.</li><li><strong>Sadece basit bir iş mi (birleştir/böl/kırp)?</strong> — Üyelik ve kurulum isteyeni ele; bunlar üyeliksiz ve anında yapılabilir.</li><li><strong>Dönüştürme/OCR gerekiyor mu?</strong> — Bunlar sunucu ister; içeriğin saklanmadığını ve şifreli aktarım kullanıldığını doğrula.</li></ol>
 <blockquote><p>Pratik test: Aracı aç, bir dosya seç ve işlemin ne kadar sürede bittiğine bak. Yükleme çubuğu görmeden anında sonuç geliyorsa, işlem büyük olasılıkla cihazında yapılıyordur — yani dosyan internete gitmemiştir.</p></blockquote>]]></content:encoded>
@@ -2036,7 +2106,7 @@
       <media:thumbnail url="https://www.pdfplatform.app/covers/pdf-kucultme-eposta-whatsapp.png" />
     </item>
     <item>
-      <title>Telefonda PDF Düzenleme: Uygulama Yüklemeden</title>
+      <title>Telefonda PDF Güncelleme ve Düzenleme: Uygulamasız</title>
       <link>https://www.pdfplatform.app/blog/telefonda-pdf-duzenleme-uygulamasiz</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/blog/telefonda-pdf-duzenleme-uygulamasiz</guid>
       <pubDate>Thu, 23 Jul 2026 13:06:00 GMT</pubDate>
@@ -2044,6 +2114,10 @@
       <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/edit-a-pdf-on-your-phone" />
       <description><![CDATA[Telefona uygulama kurmadan PDF'e metin ekle, imzala, işaretle — hepsi tarayıcıda. Android ve iPhone'da nasıl yapılır.]]></description>
       <content:encoded><![CDATA[<p>Yolda bir belgeyi imzalaman ya da bir forma not eklemen gerekti ama telefonuna PDF uygulaması kurmak istemiyorsun. Gerek de yok — bunların çoğunu telefon tarayıcında, kurulum olmadan yapabilirsin.</p>
+<h2>Telefonda PDF güncelleme nasıl yapılır?</h2>
+<p>PDF güncellemek çoğunlukla belgede bir şeyi değiştirmek demektir. Hangi aracı açacağın, neyi değiştireceğine bağlı:</p>
+<ul><li>Yanlış yazılmış tarih, isim ya da tutarı değiştirmek → PDF Düzenle</li><li>Boş alana bilgi yazmak ya da not eklemek → PDF İşaretle</li><li>İmza eklemek → PDF İmzala</li><li>Sayfa silmek, sıralamak ya da yeni dosya eklemek → Sayfa Sil, Sayfa Sırala, Birleştir</li></ul>
+<p>Sonunda güncel hâli yeni bir dosya olarak indirirsin; elindeki asıl dosya değişmez. Aradığın PDF okuyucu uygulamasını güncellemekse bunu App Store ya da Google Play'den yaparsın.</p>
 <h2>Telefonda uygulamasız neler yapabilirsin?</h2>
 <ul><li>Üzerine metin/not ekleme ve boşlukları doldurma → İşaretle aracı</li><li>İmza atma (parmakla çiz, yaz veya fotoğrafını yükle) → İmzala aracı</li><li>Fosforlu, kutu, çizim ile işaretleme → İşaretle aracı</li><li>Mevcut yazıyı gerçekten silip değiştirme → Düzenle aracı</li></ul>
 <h2>Adım adım (Android ve iPhone)</h2>
@@ -2065,7 +2139,7 @@
 <p>Telefonda çalışırken belgeler çoğu zaman toplu taşımada ya da ofiste, başkalarının görebileceği bir ekranda açılır. Hassas belgelerle çalışırken ortamı gözden geçirmek ve işiniz bittiğinde indirilenler klasöründeki ara kopyaları silmek iyi bir alışkanlıktır. Sayfa işlemleri cihazda çalıştığı için belge zaten dışarı çıkmaz; kalan risk fiziksel ortamdır.</p>]]></content:encoded>
       <category>Nasıl Yapılır</category>
       <category>Mobil</category>
-      <enclosure url="https://www.pdfplatform.app/covers/telefonda-pdf-duzenleme-uygulamasiz.png" type="image/png" length="74580" />
+      <enclosure url="https://www.pdfplatform.app/covers/telefonda-pdf-duzenleme-uygulamasiz.png" type="image/png" length="84438" />
       <media:content url="https://www.pdfplatform.app/covers/telefonda-pdf-duzenleme-uygulamasiz.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/telefonda-pdf-duzenleme-uygulamasiz.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/telefonda-pdf-duzenleme-uygulamasiz.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2081,7 +2155,7 @@
       <description><![CDATA[Çoğu PDF işi için pahalı Acrobat aboneliğine gerek yok. Birleştirmeden imzaya, kurulum olmadan tarayıcıda yapabileceğiniz işler ve dürüst sınırlar.]]></description>
       <content:encoded><![CDATA[<p>Adobe Acrobat güçlü bir program, ama tam sürümü ücretli ve kurulum ister. İyi haber: gündelik PDF işlerinin büyük kısmı için ne abonelik ne de kurulum gerekir — hepsini tarayıcınızda ücretsiz yapabilirsiniz.</p>
 <h2>Acrobat olmadan hangi işleri yapabilirsiniz?</h2>
-<ul><li>Birleştir, böl, döndür, sayfa sil, sayfa sırala — hepsi ücretsiz ve cihazınızda.</li><li>Görselden PDF, belge tarama, sayfa numarası ve filigran ekleme.</li><li>Metin ekleme, işaretleme ve imza atma.</li><li>Word/Excel/PowerPoint dönüştürme, sıkıştırma ve OCR (sunucuda, içerik saklanmaz).</li></ul>
+<ul><li>Birleştir, böl, döndür, sayfa sil, sayfa sırala — hepsi ücretsiz ve cihazınızda.</li><li>Görselden PDF, belge tarama, sayfa numarası ve filigran ekleme.</li><li>Metin ekleme, işaretleme ve imza atma.</li><li>Word/Excel/PowerPoint dönüştürme ve sıkıştırma (sunucuda, içerik saklanmaz).</li></ul>
 <h2>Kurulum ve abonelik derdi yok</h2>
 <p>PDF Platform tamamen tarayıcıda çalışır — indirme, kurulum veya eklenti gerektirmez. Birleştirme, bölme ve imza gibi yapısal işlemler cihazınızda yapılır; dosyanız sunucuya bile gitmez. Üyelik yalnızca daha büyük dosyalar, geçmiş kaydı ve gelişmiş dönüştürme için gerekir.</p>
 <p><strong>PDF Araçlarını Aç</strong> — Birleştirin, dönüştürün, imzalayın — kurulum olmadan, ücretsiz. <a href="https://www.pdfplatform.app/tools/merge-pdf">Aracı aç</a></p>
@@ -2229,7 +2303,7 @@
 <p><strong>PDF Birleştir</strong> — Dosyalarınızı ekleyin, sıralayın ve tek PDF olarak indirin — cihazınızda, ücretsiz. <a href="https://www.pdfplatform.app/tools/merge-pdf">Aracı aç</a></p>
 <h2>Hangi araçlar cihazda, hangileri sunucuda?</h2>
 <p>Dürüst olmak gerekirse her işlem tarayıcıda yapılamaz. Ayrımı net söyleyelim:</p>
-<ul><li>Cihazda (dosya çıkmaz): birleştir, böl, döndür, sayfa sil, sayfa sırala, görsel → PDF, belge tara, imza ve işaretleme.</li><li>Sunucuda (içerik saklanmaz, şifreli bağlantı): Word/Excel/PowerPoint dönüştürme, OCR, sıkıştırma ve yapay zekâ araçları (özet, sohbet, çeviri).</li></ul>
+<ul><li>Cihazda (dosya çıkmaz): birleştir, böl, döndür, sayfa sil, sayfa sırala, görsel → PDF, belge tara, imza ve işaretleme.</li><li>Sunucuda (içerik saklanmaz, şifreli bağlantı): Word/Excel/PowerPoint dönüştürme, sıkıştırma ve yapay zekâ araçları (özet, sohbet, çeviri).</li></ul>
 <blockquote><p>Gizli bir belgeyi yalnızca birleştirmek/bölmek istiyorsanız cihazda çalışan araçları seçin; dosyanız hiç internete çıkmaz. Dönüştürme gerekiyorsa işlem sonrası içerik saklanmaz.</p></blockquote>
 <h2>iLovePDF'in iyi olduğu yerler</h2>
 <p>Bir karşılaştırmanın işe yaraması için dürüst olması gerekir. iLovePDF bu işi uzun süredir yapıyor ve iyi yapıyor; alternatife geçerken neyi bırakacağınızı bilmelisiniz:</p>
@@ -2265,7 +2339,7 @@
 <p>PDF Platform'da birleştirme, bölme, döndürme, sayfa silme, sayfa sıralama ve görselden PDF gibi yapısal araçlar üyeliksiz, günlük sınır olmadan ve zorunlu filigran eklenmeden çalışır. Üstelik bu işlemler tamamen tarayıcınızda (cihazınızda) yapılır — dosyanız sunucuya hiç gitmez.</p>
 <p><strong>PDF Birleştir</strong> — Dosyalarınızı ekleyin, sıralayın ve tek PDF olarak indirin — sınırsız ve ücretsiz. <a href="https://www.pdfplatform.app/tools/merge-pdf">Aracı aç</a></p>
 <h2>Hangi işler ücretsiz, hangileri hesap ister?</h2>
-<p>Dürüst ayrım: yapısal araçlar tamamen ücretsiz ve üyeliksizdir. Word/Excel dönüştürme, OCR ve yapay zekâ araçları (özet, sohbet, çeviri) sunucuda çalışır; bunlar için daha büyük dosyalar ve geçmiş kaydı hesap gerektirir ancak içerik saklanmaz.</p>
+<p>Dürüst ayrım: yapısal araçlar tamamen ücretsiz ve üyeliksizdir. Word/Excel dönüştürme ve yapay zekâ araçları (özet, sohbet, çeviri) sunucuda çalışır (OCR ise cihazınızda çalışır); bunlar için daha büyük dosyalar ve geçmiş kaydı hesap gerektirir ancak içerik saklanmaz.</p>
 <ul><li>Sınırsız &amp; üyeliksiz: birleştir, böl, döndür, sil, sırala, görsel → PDF, belge tara, imza, işaretleme.</li><li>Hesap/plan: Word/Excel/PowerPoint dönüştürme, OCR, sıkıştırma ve AI araçları (daha büyük dosya + geçmiş için).</li></ul>
 <blockquote><p>Sadece birleştir/böl/döndür gibi bir iş yapacaksanız hiç hesap açmadan, günlük sınıra takılmadan halledebilirsiniz — dosyanız da cihazınızdan çıkmaz.</p></blockquote>
 <h2>SmallPDF'in gerçekten iyi olduğu yerler</h2>
@@ -2273,7 +2347,7 @@
 <h2>Asıl fark nerede?</h2>
 <p>Fark özellik listesinde değil, işin nerede yapıldığında. Sunucuda çalışan her aracın maliyeti vardır ve bu maliyet bir yerden sınırlanmak zorundadır; günlük ya da saatlik sınırlar bu yüzden konur. Sayfa işlemleri ise sunucu gerektirmez. Bunlar tarayıcıda yapıldığında sayılacak bir işlem kalmaz: sınır, sunucu maliyeti ortadan kalktığı için kalkar — cömertlikten değil.</p>
 <h2>Hangi işler gerçekten sınırsız?</h2>
-<ul><li>Birleştirme, bölme, sayfa silme, sıralama, döndürme ve kırpma: cihazda çalışır, sınır ve üyelik yoktur.</li><li>Görselleri PDF yapmak, belge taramak, imza ve işaretleme: yine cihazda.</li><li>Word/Excel'e dönüştürme, OCR, sıkıştırma: sunucuda çalışır; ücretsiz planda günlük hak vardır.</li><li>Yapay zekâ araçları (özet, çeviri, veri çıkarma, karşılaştırma): sunucuda, plana bağlı.</li></ul>
+<ul><li>Birleştirme, bölme, sayfa silme, sıralama, döndürme ve kırpma: cihazda çalışır, sınır ve üyelik yoktur.</li><li>Görselleri PDF yapmak, belge taramak, imza ve işaretleme: yine cihazda.</li><li>Word'e dönüştürme ve sıkıştırma: sunucuda çalışır; ücretsiz planda günlük hak vardır (Excel dönüştürme ücretli planlara dahildir). OCR ise cihazda çalışır ve ücretsiz hesap ister.</li><li>Yapay zekâ araçları (özet, çeviri, veri çıkarma, karşılaştırma): sunucuda, plana bağlı.</li></ul>
 <h2>Kendi ihtiyacınızı doğru ölçün</h2>
 <p>Karar vermenin en pratik yolu, son bir ayda hangi işi kaç kez yaptığınıza bakmaktır. Çoğu kişinin yaptığı işlerin büyük bölümü sayfa düzenlemedir; bu durumda sınırsız ve üyeliksiz çalışan bir araç ihtiyacı karşılar. Düzenli olarak Word'e dönüştürme ya da OCR yapıyorsanız iki tarafta da ücretli plana bakmanız gerekir; o noktada karşılaştırılacak şey aylık maliyettir.</p>
 <h2>Sınamak otuz saniye sürer</h2>
@@ -2490,7 +2564,7 @@
 <ul><li>Birleştir, Böl, Döndür, Sayfa Sil, Sayfaları Sırala — hepsi cihazınızda.</li><li>Görselden PDF, PDF'e imza atma ve yorumlama — cihazınızda.</li><li>Belge Tarayıcı — kamera görüntüsü de dahil, tamamen cihazınızda.</li></ul>
 <p><strong>Cihazda Birleştir</strong> — PDF'lerinizi sunucuya yüklemeden, tarayıcınızda birleştirin. <a href="https://www.pdfplatform.app/tools/merge-pdf">Aracı aç</a></p>
 <h2>Peki her araç cihazda mı çalışır?</h2>
-<p>Dürüst olalım: hayır. Word/Excel'e dönüştürme, OCR ve sıkıştırma gibi ağır işler sunucuda yapılır (bunlar tarayıcıda pratik değildir). Yapay zekâ araçlarında ise dosyanız yüklenmez — metin cihazınızda çıkarılıp yalnızca metin işlenir. Yani hangi aracın nerede çalıştığı bellidir.</p>
+<p>Dürüst olalım: hayır. Word/Excel'e dönüştürme ve sıkıştırma gibi ağır işler sunucuda yapılır (bunlar tarayıcıda pratik değildir); OCR ise cihazınızda çalışır. Yapay zekâ araçlarında ise dosyanız yüklenmez — metin cihazınızda çıkarılıp yalnızca metin işlenir. Yani hangi aracın nerede çalıştığı bellidir.</p>
 <blockquote><p>Gizliliğin en önemli olduğu belgelerde (kimlik, sözleşme, sağlık) cihazda çalışan yapısal araçları ve belge tarayıcıyı tercih edin; paylaşım öncesi gerekiyorsa hassas verileri gerçek redaction ile kaldırın.</p></blockquote>
 <p><strong>Hassas Veri Gizle</strong> — Paylaşmadan önce kişisel verileri kalıcı olarak kaldırın. <a href="https://www.pdfplatform.app/tools/hassas-veri-gizle">Redaction aracı</a></p>
 <h2>Bir aracın gerçekten cihazda çalıştığını nasıl anlarsınız?</h2>
@@ -2603,7 +2677,7 @@
 <p>Belge Tarayıcı, telefon kameranı kullanarak belgenin köşelerini otomatik bulur, perspektifi düzeltir ve temiz bir PDF üretir — tamamen cihazında. Kimlik, sözleşme veya fatura gibi belgeleri buluta göndermeden dijitalleştirebilirsin.</p>
 <p><strong>Belge Tara</strong> — Telefon kameranla belgeyi tarayıp PDF yap — cihazında, gizli. <a href="https://www.pdfplatform.app/tools/belge-tara">Tarayıcıyı aç</a></p>
 <h2>Peki ağır işler?</h2>
-<p>Word/Excel'e dönüştürme, OCR ve sıkıştırma gibi ağır işler telefonda pratik olmadığı için sunucuda yapılır; telefonda da çalışırlar, sadece dosya yüklenir. Yapısal işlemler ise (birleştir, tara vb.) tamamen cihazında kalır.</p>
+<p>Word/Excel'e dönüştürme ve sıkıştırma gibi ağır işler telefonda pratik olmadığı için sunucuda yapılır; telefonda da çalışırlar, sadece dosya yüklenir. Yapısal işlemler ise (birleştir, tara vb.) tamamen cihazında kalır.</p>
 <h2>Neden telefona bir PDF uygulaması kurmak istemezsiniz?</h2>
 <p>Mağazalardaki ücretsiz PDF uygulamalarının çoğu ücretsiz değildir; bedeli parayla değil başka şeylerle ödersiniz. Tipik karşılaşılan durumlar bellidir: çıktıya filigran basılması, günlük işlem sınırı, belgelerinizin uygulamanın bulut hesabına yüklenmesi, gereğinden geniş izinler ve abonelik ekranıyla karşılaşmak. Yılda birkaç kez PDF birleştirmek için bunların hiçbirini üstlenmek gerekmez.</p>
 <h2>Telefonda dosyalara ulaşmak</h2>
@@ -2726,7 +2800,7 @@
 <h2>Gizledikten sonra doğrulama</h2>
 <ul><li>Belgeyi yeniden açıp gizlediğiniz bilgiyi arayın; sonuç çıkıyorsa kaldırma gerçekleşmemiştir.</li><li>Metni seçip başka bir yere yapıştırın; gizlenen kısım gelmemeli.</li><li>Tüm sayfaları gözden geçirin; aynı bilgi başka sayfada tekrarlanıyor olabilir.</li><li>Belge özelliklerine bakın; üstveride isim ya da yol bilgisi kalmış olabilir.</li><li>Gizlenmiş sürümü ayrı bir adla kaydedin ve paylaşımı o dosyadan yapın.</li></ul>
 <h2>Taranmış belgelerde durum farklı</h2>
-<p>Taranmış bir belgede sayfa görüntüdür; metin katmanı yoksa kaldırılacak bir metin de yoktur ve alanın üzerinin kapatılması görüntü üzerinde kalıcı olur. Ancak belge daha önce OCR'dan geçirildiyse altında görünmez bir metin katmanı bulunur ve o katmandaki bilgi kopyalanabilir. Bu yüzden taranmış belgelerde de metin katmanının varlığını kontrol etmek gerekir.</p>]]></content:encoded>
+<p>Taranmış bir belgede sayfa görüntüdür; metin katmanı yoksa kaldırılacak bir metin de yoktur ve alanın üzerinin kapatılması görüntü üzerinde kalıcı olur. Ancak belge daha önce OCR'dan geçirildiyse altında görünmez bir metin katmanı bulunur ve o katmandaki bilgi kopyalanabilir. Bu yüzden taranmış belgelerde de metin katmanının varlığını kontrol etmek gerekir. Hassas Veri Gizle aracımız yalnız görüntüden oluşan sayfaları kabul etmez.</p>]]></content:encoded>
       <category>KVKK</category>
       <category>Gizlilik</category>
       <category>Redaction</category>
@@ -3001,7 +3075,7 @@
       <media:thumbnail url="https://www.pdfplatform.app/covers/pdf-e-imza-atma-nasil-yapilir.png" />
     </item>
     <item>
-      <title>PDF Üzerine Yazma ve İşaretleme: Vurgu, Not ve Çizim</title>
+      <title>PDF Üzerine Nasıl Yazı Yazılır? Not, Vurgu, Çizim</title>
       <link>https://www.pdfplatform.app/blog/pdf-uzerine-yazma-isaretleme</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/blog/pdf-uzerine-yazma-isaretleme</guid>
       <pubDate>Fri, 10 Jul 2026 11:19:00 GMT</pubDate>
@@ -3009,6 +3083,9 @@
       <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/write-and-mark-up-a-pdf" />
       <description><![CDATA[Bir belgeyi incelerken önemli yerleri işaretlemek, kenara not düşmek veya bir yeri kutuya almak istersiniz. PDF İşaretle aracıyla fosforlu vurgu, çizim, kutu, ok ve metin notunu — yazıyı silmeden, cihazınızdan çıkmadan — nasıl ekleyeceğinizi gösteriyoruz.]]></description>
       <content:encoded><![CDATA[<p>Bir sözleşmeyi, ödevi ya da raporu incelerken kalem elinizde olsun istersiniz: önemli cümleyi fosforlu boyayın, kenara not düşün, bir maddeyi kutuya alın, bir yeri okla gösterin. PDF İşaretle bunu tarayıcıda, dosyanız cihazınızdan çıkmadan yapmanızı sağlar.</p>
+<h2>PDF üzerine nasıl yazı yazılır?</h2>
+<ul><li>PDF İşaretle aracında dosyanızı açın.</li><li>Araç çubuğundan «Metin»i seçin ve yazının geleceği yere dokunun.</li><li>Araç çubuğunda açılan kutuya yazınızı yazın; «Seç» aracıyla yerini ve boyutunu ayarlayın.</li><li>«Uygula ve İndir» ile yazılı PDF'i alın.</li></ul>
+<p>Bu yöntem belgenin üzerine yeni yazı ekler. Belgede zaten duran bir kelimeyi değiştirmek istiyorsanız PDF Düzenle aracı gerekir.</p>
 <h2>Hangi işaretleme araçları var?</h2>
 <ul><li>Fosforlu: metnin üzerini yarı saydam boyar; alttaki yazı okunur kalır.</li><li>Kalem: serbest çizim; düz çizgi modu da var.</li><li>Kutu ve Ok: bir bölgeyi çerçeveleyin veya işaret edin.</li><li>Metin: kenara veya belge üzerine not yazın.</li></ul>
 <h2>Adım adım: PDF'i işaretleme</h2>
@@ -3031,7 +3108,7 @@
       <category>İşaretleme</category>
       <category>Vurgu</category>
       <category>Not</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-uzerine-yazma-isaretleme.png" type="image/png" length="71870" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-uzerine-yazma-isaretleme.png" type="image/png" length="62530" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-uzerine-yazma-isaretleme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-uzerine-yazma-isaretleme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-uzerine-yazma-isaretleme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3373,78 +3450,6 @@
       <media:content url="https://www.pdfplatform.app/covers/square/uzun-belgeleri-ai-ile-ozetleme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/uzun-belgeleri-ai-ile-ozetleme.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/covers/uzun-belgeleri-ai-ile-ozetleme.png" />
-    </item>
-    <item>
-      <title>PDF&apos;i Başka Dile Çevirmenin En Hızlı Yolu (Yapıyı Bozmadan)</title>
-      <link>https://www.pdfplatform.app/blog/pdf-baska-dile-cevirme</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/blog/pdf-baska-dile-cevirme</guid>
-      <pubDate>Fri, 03 Jul 2026 15:54:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/translate-pdf-online" />
-      <description><![CDATA[Bir PDF'i başka dile çevirirken en büyük dert, düzenin bozulmasıdır. Yapay zekâ ile anlamı ve yapıyı koruyarak nasıl çevireceğinizi anlatıyoruz.]]></description>
-      <content:encoded><![CDATA[<p>Yabancı dildeki bir sözleşmeyi, makaleyi ya da kılavuzu anlamak için çeviri şart. Ama çoğu yöntem belgenin düzenini dağıtır. İşte anlamı ve yapıyı koruyarak çevirmenin pratik yolu.</p>
-<h2>Kopyala-yapıştır çeviri neden yetersiz?</h2>
-<p>Metni kopyalayıp bir çeviri sitesine yapıştırdığınızda başlıklar, listeler ve tablolar kaybolur; uzun belgelerde bu iş içinden çıkılmaz hale gelir. Ayrıca sayı, tarih ve özel isimlerin olduğu gibi kalması gerekir.</p>
-<h2>Yapay zekâ ile çeviri — yapıyı koruyarak</h2>
-<p>PDF Platform'un AI Çeviri aracı belgeyi anlamı ve düzeniyle birlikte çevirir:</p>
-<ol><li><strong>PDF'i yükleyin</strong> — Metin cihazınızda okunur; taranmış belgede OCR devreye girer. Dosyanız karşıya yüklenmez, yalnızca metni çeviriye gider.</li><li><strong>Hedef dili seçin</strong> — İngilizce, Almanca, Fransızca, İspanyolca, Arapça, Rusça dahil 12'den fazla dil arasından seçin.</li><li><strong>Çevirin ve PDF indirin</strong> — Başlık, liste ve tablolar korunarak çevrilir; sonucu kopyalayabilir ya da düzgün bir PDF olarak indirebilirsiniz.</li></ol>
-<p><strong>AI Çeviri</strong> — PDF'inizi seçtiğiniz dile çevirin — yapı korunur, PDF olarak indirin. <a href="https://www.pdfplatform.app/tools/pdf-ceviri">Aracı aç</a></p>
-<h2>Ne zaman insan çevirmen gerekir?</h2>
-<p>Yapay zekâ çevirisi hız ve anlama için mükemmeldir. Ancak resmî/hukuki geçerlilik gereken belgelerde (noter, mahkeme, resmî başvuru) yeminli tercüman şarttır. Yapay zekâ bu tür işlerde hızlı bir ön-anlama ve taslak için idealdir.</p>
-<blockquote><p>Çeviriden önce belgenin ne anlattığını hızlıca kavramak isterseniz AI Özet aracıyla önce bir özet çıkarabilirsiniz.</p></blockquote>
-<h2>Çeviriden önce belgeyi hazırlamak</h2>
-<p>Çeviri, belgeden çıkarılan metin üzerinde çalışır. Bu yüzden metnin ne kadar temiz çıktığı, çevirinin ne kadar isabetli olduğunu doğrudan belirler. Taranmış bir belgede eğik sayfalar ve gölgeler tanıma oranını düşürür; düşen her kelime çeviride de eksik kalır. Sayfaları düzeltmek ve belgeyi önce aranabilir hâle getirmek, çeviri kalitesine yapılan en ucuz yatırımdır.</p>
-<h2>Neler çevrilmemeli?</h2>
-<p>İyi bir çeviri, her şeyi çevirmez. Bazı öğelerin olduğu gibi kalması gerekir, çünkü çevrildiklerinde anlamlarını değil işlevlerini kaybederler.</p>
-<ul><li>Kişi, kurum ve marka adları.</li><li>Adresler — özellikle uluslararası gönderide kullanılacaksa.</li><li>Ürün kodları, seri numaraları ve referans numaraları.</li><li>Yasal metin adları ve madde numaraları.</li><li>Para birimi kısaltmaları ve teknik birimler.</li></ul>
-<p>Çeviri sonrası belgeyi gözden geçirirken önce bu öğelere bakmak, en kolay yakalanan hataları ortaya çıkarır.</p>
-<h2>Teknik ve hukuki metinlerde dikkat</h2>
-<p>Alan terimleri günlük anlamlarından farklı olabilir ve bağlamı bilmeyen bir çeviri yanıltıcı sonuç verir. Hukukta «tazminat», «garanti» ve «sorumluluk» gibi kavramların hukuk sistemine göre karşılıkları değişir; teknik metinlerde ise aynı kelime sektöre göre farklı anlaşılır. Çeviriyi kavramak için kullanın; bağlayıcı bir karar verecekseniz asıl metni ve gerekiyorsa bir uzmanı devreye alın.</p>
-<h2>Çeviriyi asıl metinle birlikte saklamak</h2>
-<p>Yabancı dildeki bir belgeyle çalışırken en çok işe yarayan düzen, asıl metin ile çeviriyi bir arada tutmaktır. İkisini tek bir belgede birleştirdiğinizde, bir maddeyi tartışırken karşı tarafın gördüğü metinle sizin okuduğunuz metni yan yana gösterebilirsiniz. Ekibinizle çalışırken bu, aynı şeyden bahsettiğinizden emin olmanın en pratik yoludur.</p>
-<h2>Çeviri sonrası yapılabilecekler</h2>
-<ul><li>Uzun belgede ana noktaları çıkarmak için özet almak.</li><li>Anlaşılmayan bir maddeyi doğrudan belgeye sormak.</li><li>İki sürüm varsa aralarındaki farkı çıkarmak.</li><li>Çeviriyi paylaşmadan önce gereksiz kişisel verileri kaldırmak.</li></ul>]]></content:encoded>
-      <category>Yapay Zekâ</category>
-      <category>Çeviri</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-baska-dile-cevirme.png" type="image/png" length="69551" />
-      <media:content url="https://www.pdfplatform.app/covers/pdf-baska-dile-cevirme.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/covers/square/pdf-baska-dile-cevirme.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/covers/tall/pdf-baska-dile-cevirme.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/covers/pdf-baska-dile-cevirme.png" />
-    </item>
-    <item>
-      <title>Akademik Makaleleri Hızlı Özetleme (Literatür Taraması İçin)</title>
-      <link>https://www.pdfplatform.app/blog/akademik-makale-ozetleme-literatur</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/blog/akademik-makale-ozetleme-literatur</guid>
-      <pubDate>Fri, 03 Jul 2026 14:28:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/summarize-academic-papers" />
-      <description><![CDATA[Literatür taramasında en çok zaman, ilgisiz makaleleri elemekle kaybedilir. Yapay zekâ ile bir makalenin işinize yarayıp yaramadığını saniyelerde anlayın.]]></description>
-      <content:encoded><![CDATA[<p>Tez, ödev ya da araştırma için literatür taraması yaparken onlarca makaleyi tek tek okumak imkânsıza yakındır. Asıl beceri, hangi makalenin işinize yaradığını hızlıca ayıklamaktır.</p>
-<h2>Bir makalede hızlıca bakılacaklar</h2>
-<ul><li>Araştırma sorusu / hipotez: ne soruyor?</li><li>Yöntem: nasıl bir çalışma (deney, anket, meta-analiz)?</li><li>Bulgular: ne buldu?</li><li>Sonuç ve katkı: alana ne ekliyor, sınırlılıkları neler?</li></ul>
-<h2>Yapay zekâ ile eleme</h2>
-<p>PDF Platform'un AI Özet aracı akademik metni tanır ve araştırma sorusu, yöntem, bulgular ve sonuç ekseninde yapılandırılmış bir özet verir. Bir makalenin taramanıza uygun olup olmadığını okumadan görürsünüz.</p>
-<p><strong>AI Özet</strong> — Makalenin işinize yarayıp yaramadığını saniyelerde görün. <a href="https://www.pdfplatform.app/tools/pdf-ozetle">Aracı aç</a></p>
-<blockquote><p>Çok sayıda makaleniz varsa AI Toplu İşlem ile hepsini birden özetleyip tek bir belgede toplayabilir, taramanızı hızlandırabilirsiniz. İntihal/atıf kurallarına dikkat edin — özet, kaynağı okumak ve doğru atıf yapmak yerine geçmez.</p></blockquote>
-<h2>Taramayı üç aşamalı yapın</h2>
-<p>Deneyimli araştırmacılar bir makaleyi baştan sona okumaya hemen başlamaz. Yaygın yöntem, elemeyi kademelendirmektir: her aşamada daha az makaleye daha çok zaman ayırırsınız.</p>
-<ul><li>Birinci aşama — başlık ve özet: konuyla ilgisi yoksa burada elenir. Yüz makalenin yarısı genelde bu adımda düşer.</li><li>İkinci aşama — yapılandırılmış özet: araştırma sorusu, yöntem ve bulguları görün. Kalanın çoğu burada elenir.</li><li>Üçüncü aşama — tam okuma: yalnızca taramanıza gerçekten girecek makaleleri baştan sona okuyun ve not alın.</li></ul>
-<h2>Yöntem bölümünü neden atlamamalı?</h2>
-<p>Bulgular çarpıcı görünse bile, o bulgunun ne kadar güçlü olduğunu yöntem belirler. Elli kişilik bir anketle binlerce kişilik boylamsal bir çalışmanın aynı ağırlıkta aktarılması, literatür taramasının en sık eleştirilen yanıdır. Özet okurken örneklem büyüklüğü, çalışma tasarımı ve veri toplama biçimine bakmak, sonradan savunmada zorlanmanızı önler.</p>
-<h2>Sınırlılıklar ve çelişen bulgular</h2>
-<p>İyi bir literatür taraması yalnızca birbirini destekleyen çalışmaları sıralamaz; çelişen bulguları da gösterir. Makalenin kendi «sınırlılıklar» bölümü bu açıdan en değerli kısımdır, çünkü yazarın kendi çalışmasına koyduğu sınırı anlatır. Özetlerken bu bölümü ayrıca not almak, tartışma bölümünü yazarken işinizi kolaylaştırır.</p>
-<h2>Notlarınızı kaynağa bağlı tutun</h2>
-<p>Özetten aldığınız bir cümleyi hangi makaleden aldığınızı kaydetmezseniz, tez yazarken kaynağı yeniden aramak zorunda kalırsınız. Pratik bir düzen: her makale için tek satırlık künye, üç-dört maddelik özet ve sayfa numaralı doğrudan alıntılar. Toplu özetleme yaparken çıktıyı tek belgede toplamak bu düzeni kurmayı kolaylaştırır.</p>
-<h2>Yapay zekâ özetinin sınırı</h2>
-<p>Özet, makalenin iddiasını aktarır; o iddianın doğru olup olmadığını değerlendirmez. İstatistiksel bir hatayı, uygunsuz bir kontrol grubunu ya da abartılı bir genellemeyi yakalamak hâlâ okuyan kişinin işidir. Bu yüzden özet, elemeyi hızlandırmak için kullanılır — atıf vereceğiniz makaleyi okumadan atıf vermek akademik olarak savunulabilir değildir.</p>]]></content:encoded>
-      <category>Akademik</category>
-      <category>Özetleme</category>
-      <enclosure url="https://www.pdfplatform.app/covers/akademik-makale-ozetleme-literatur.png" type="image/png" length="62461" />
-      <media:content url="https://www.pdfplatform.app/covers/akademik-makale-ozetleme-literatur.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/covers/square/akademik-makale-ozetleme-literatur.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/covers/tall/akademik-makale-ozetleme-literatur.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/covers/akademik-makale-ozetleme-literatur.png" />
     </item>
   </channel>
 </rss>

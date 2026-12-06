@@ -25,7 +25,7 @@ import { saasFetch, buildSaasApiUrl } from "../../api/saasHttp";
  * silinir.
  */
 
-const CARD = "rounded-2xl border border-white/[0.08] bg-white/[0.02]";
+const CARD = "rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)]";
 const PAGE_SIZE = 50;
 
 type ConsentRow = {
@@ -38,6 +38,7 @@ type ConsentRow = {
   ip: string | null;
   userAgent: string | null;
   createdAt: string;
+  isDemo?: boolean;
 };
 
 type Payload = {
@@ -53,7 +54,18 @@ const SOURCE_LABEL: Record<string, string> = {
   settings: "Hesap ayarları",
   unsubscribe_link: "Çıkış bağlantısı",
   admin: "Yönetici",
+  unsubscribe_page: "Çıkış sayfası",
+  demo_first_login: "Demo ilk giriş",
 };
+
+/** Kaydın bir demo hesabına ait olduğunu gösterir. */
+function DemoMark() {
+  return (
+    <span className="ml-2 inline-block rounded-full border border-[var(--pv-ana)] bg-[var(--pv-ana-z)] px-2 py-0.5 text-[10px] font-bold text-[var(--pv-ana)]">
+      Demo
+    </span>
+  );
+}
 
 function formatDateTime(iso: string): string {
   try {
@@ -81,7 +93,7 @@ type IysPending = {
   batchSize: number;
   until: string | null;
   uploadedUntil: string | null;
-  rows: { email: string; granted: boolean; at: string }[];
+  rows: { email: string; granted: boolean; at: string; isDemo?: boolean }[];
 };
 
 /**
@@ -157,31 +169,31 @@ function IysUploadCard({ accessToken }: { accessToken: string }) {
   };
 
   const pending = p?.pendingTotal ?? 0;
-  const urgent = p?.urgency === "overdue" ? "border-red-400/40 bg-red-500/[0.06]"
-    : p?.urgency === "warn" ? "border-amber-400/40 bg-amber-500/[0.06]"
-    : "border-white/[0.08] bg-white/[0.02]";
+  const urgent = p?.urgency === "overdue" ? "border-[var(--pv-kirmizi)] bg-red-500/[0.06]"
+    : p?.urgency === "warn" ? "border-[var(--pv-sari-c)] bg-amber-500/[0.06]"
+    : "border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)]";
 
   return (
     <div className={`rounded-2xl border ${urgent} space-y-3 p-5`}>
       {p?.urgency === "overdue" ? (
-        <p className="text-sm font-semibold text-red-300">
+        <p className="text-sm font-semibold text-[var(--pv-kirmizi)]">
           3 iş günlük bildirim süresi doldu — hemen yükleyin.
         </p>
       ) : p?.urgency === "warn" ? (
-        <p className="text-sm font-semibold text-amber-300">
+        <p className="text-sm font-semibold text-[var(--pv-sari)]">
           Bildirim süresinin son günü — bugün yükleyin.
         </p>
       ) : null}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-base font-semibold text-white">İYS'ye yüklenecek onaylar</h3>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-400">
+          <h3 className="text-base font-semibold text-[var(--pv-yazi)]">İYS'ye yüklenecek onaylar</h3>
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--pv-soluk)]">
             Yeni onay ve ret kayıtları İYS'ye <b>3 iş günü içinde</b> bildirilmeli. Dosyayı indirin,
             İYS panelinde <i>İzin Yönetimi → İzin Ekle → Dosyadan çoklu izin yükle</i> ile yükleyin,
             sonra buradan "Yükledim" düğmesine basın. Tek dosyada en fazla 50 adres olur.
           </p>
         </div>
-        <div className="flex shrink-0 gap-2">
+        <div className="flex min-w-0 flex-wrap gap-2">
           <button
             type="button"
             onClick={() => void download()}
@@ -196,7 +208,7 @@ function IysUploadCard({ accessToken }: { accessToken: string }) {
             onClick={() => void markUploaded()}
             disabled={busy || !downloaded || pending === 0}
             title={downloaded ? "" : "Önce dosyayı indirin"}
-            className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-400/20 disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] px-4 py-2 text-sm font-semibold text-[var(--pv-yesil)] transition hover:bg-[var(--pv-yesil-z)] disabled:opacity-40"
           >
             <Check className="h-4 w-4" />
             İYS'ye yükledim
@@ -204,22 +216,23 @@ function IysUploadCard({ accessToken }: { accessToken: string }) {
         </div>
       </div>
 
-      {msg ? <p className="text-sm text-amber-300">{msg}</p> : null}
+      {msg ? <p className="text-sm text-[var(--pv-sari)]">{msg}</p> : null}
 
       {p ? (
         pending === 0 ? (
-          <p className="text-sm text-emerald-300">Bekleyen onay yok — hepsi İYS'ye yüklendi.</p>
+          <p className="text-sm text-[var(--pv-yesil)]">Bekleyen onay yok — hepsi İYS'ye yüklendi.</p>
         ) : (
-          <div className="text-sm text-slate-300">
+          <div className="text-sm text-[var(--pv-yazi)]">
             <p>
-              <b className="text-white">{pending}</b> adres bekliyor
+              <b className="text-[var(--pv-yazi)]">{pending}</b> adres bekliyor
               {pending > p.batchSize ? ` (bu dosyada ilk ${p.batchSize}; yükledikten sonra kalanı indirin)` : ""}
               :
             </p>
-            <ul className="mt-2 space-y-1 text-xs text-slate-400">
+            <ul className="mt-2 space-y-1 text-xs text-[var(--pv-soluk)]">
               {p.rows.map((r) => (
                 <li key={r.email}>
                   {r.granted ? "Onay" : "Ret"} · {r.email} · {formatDateTime(r.at)}
+                  {r.isDemo ? <DemoMark /> : null}
                 </li>
               ))}
             </ul>
@@ -239,6 +252,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
   const [queryDraft, setQueryDraft] = useState("");
   const [query, setQuery] = useState("");
   const [downloading, setDownloading] = useState(false);
+  const [demoOnly, setDemoOnly] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -249,6 +263,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
         offset: String(offset),
       });
       if (query) params.set("q", query);
+      if (demoOnly) params.set("demo", "1");
       const res = await saasFetch(`/api/admin/email-compliance/consents?${params.toString()}`, {
         headers: { authorization: `Bearer ${accessToken}` },
       });
@@ -259,7 +274,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
     } finally {
       setLoading(false);
     }
-  }, [accessToken, offset, query]);
+  }, [accessToken, offset, query, demoOnly]);
 
   useEffect(() => {
     void load();
@@ -278,6 +293,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
     try {
       const params = new URLSearchParams();
       if (query) params.set("q", query);
+      if (demoOnly) params.set("demo", "1");
       const res = await fetch(
         buildSaasApiUrl(`/api/admin/email-compliance/consents/export?${params.toString()}`),
         { headers: { authorization: `Bearer ${accessToken}` }, credentials: "include" },
@@ -309,7 +325,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
 
   if (loading && !data) {
     return (
-      <div className="flex items-center justify-center py-24 text-slate-400">
+      <div className="flex items-center justify-center py-24 text-[var(--pv-soluk)]">
         <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Yükleniyor…
       </div>
     );
@@ -320,14 +336,14 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
   const pageEnd = Math.min(offset + PAGE_SIZE, total);
 
   return (
-    <div className="space-y-5 px-6 py-6">
+    <div className="space-y-5">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
-            <ShieldCheck className="h-5 w-5 text-emerald-400" />
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-[var(--pv-yazi)]">
+            <ShieldCheck className="h-5 w-5 text-[var(--pv-yesil)]" />
             Onay kayıtları
           </h2>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-400">
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--pv-soluk)]">
             Tanıtım e-postası izninin kanıt defteri. Kim, ne zaman, hangi kanaldan onay verdi ya
             da listeden çıktı — hepsi burada. Bir denetimde ya da şikâyette bu kaydı belge olarak
             sunabilirsiniz. Kayıtlar 3 yıl saklanır, elle silinemez.
@@ -338,7 +354,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
           <button
             type="button"
             onClick={() => void load()}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.04] px-3 py-2 text-sm text-slate-200 transition hover:bg-white/[0.08]"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-3 py-2 text-sm text-[var(--pv-yazi)] transition hover:bg-[var(--pv-yuzey2)]"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             Yenile
@@ -363,26 +379,26 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
 
       {error ? (
         <div className={`${CARD} flex items-start gap-3 p-4`}>
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
-          <p className="text-sm text-slate-300">{error}</p>
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--pv-sari)]" />
+          <p className="text-sm text-[var(--pv-yazi)]">{error}</p>
         </div>
       ) : null}
 
       {/* Özet sayılar */}
       <div className="grid gap-3 sm:grid-cols-3">
         <div className={`${CARD} p-4`}>
-          <p className="text-xs uppercase tracking-wide text-slate-400">Toplam kayıt</p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums text-white">{total}</p>
+          <p className="text-xs uppercase tracking-wide text-[var(--pv-soluk)]">Toplam kayıt</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-[var(--pv-yazi)]">{total}</p>
         </div>
         <div className={`${CARD} p-4`}>
-          <p className="text-xs uppercase tracking-wide text-slate-400">Onay verildi</p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums text-emerald-300">
+          <p className="text-xs uppercase tracking-wide text-[var(--pv-soluk)]">Onay verildi</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-[var(--pv-yesil)]">
             {data?.totals.granted ?? 0}
           </p>
         </div>
         <div className={`${CARD} p-4`}>
-          <p className="text-xs uppercase tracking-wide text-slate-400">Listeden çıkıldı</p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums text-rose-300">
+          <p className="text-xs uppercase tracking-wide text-[var(--pv-soluk)]">Listeden çıkıldı</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-[var(--pv-kirmizi)]">
             {data?.totals.revoked ?? 0}
           </p>
         </div>
@@ -391,7 +407,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
       {/* Arama */}
       <div className="flex gap-2">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--pv-soluk)]" />
           <input
             type="text"
             value={queryDraft}
@@ -400,16 +416,28 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
               if (e.key === "Enter") submitSearch();
             }}
             placeholder="E-posta adresi ya da kullanıcı kimliği ile ara…"
-            className="w-full rounded-xl border border-white/[0.1] bg-black/25 py-2 pl-9 pr-3 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-cyan-400/60"
+            className="w-full rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] py-2 pl-9 pr-3 text-sm text-[var(--pv-yazi)] outline-none placeholder:text-[var(--pv-soluk)] focus:border-[var(--pv-ana)]"
           />
         </div>
         <button
           type="button"
           onClick={submitSearch}
-          className="rounded-xl border border-white/[0.1] bg-white/[0.04] px-4 py-2 text-sm text-slate-200 transition hover:bg-white/[0.08]"
+          className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-4 py-2 text-sm text-[var(--pv-yazi)] transition hover:bg-[var(--pv-yuzey2)]"
         >
           Ara
         </button>
+        <label className="flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-3 text-sm text-[var(--pv-yazi)]">
+          <input
+            type="checkbox"
+            className="h-4 w-4 accent-cyan-500"
+            checked={demoOnly}
+            onChange={(e) => {
+              setOffset(0);
+              setDemoOnly(e.target.checked);
+            }}
+          />
+          Yalnız demo
+        </label>
         {query ? (
           <button
             type="button"
@@ -418,7 +446,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
               setQuery("");
               setOffset(0);
             }}
-            className="rounded-xl px-3 py-2 text-sm text-slate-400 transition hover:text-white"
+            className="rounded-xl px-3 py-2 text-sm text-[var(--pv-soluk)] transition hover:text-[var(--pv-yazi)]"
           >
             Temizle
           </button>
@@ -428,11 +456,11 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
       {/* Defter */}
       {rows.length === 0 ? (
         <div className={`${CARD} p-10 text-center`}>
-          <ShieldCheck className="mx-auto h-8 w-8 text-slate-500" />
-          <p className="mt-3 text-sm text-slate-300">
+          <ShieldCheck className="mx-auto h-8 w-8 text-[var(--pv-soluk)]" />
+          <p className="mt-3 text-sm text-[var(--pv-yazi)]">
             {query ? "Bu aramaya uyan kayıt yok." : "Henüz onay kaydı yok."}
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[var(--pv-soluk)]">
             Kayıt formundaki tanıtım e-postası kutusu işaretlendiğinde ve biri listeden
             çıktığında buraya kayıt düşer.
           </p>
@@ -441,7 +469,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
         <div className={`${CARD} overflow-hidden`}>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-sm">
-              <thead className="border-b border-white/[0.06] bg-white/[0.02] text-xs uppercase tracking-wide text-slate-400">
+              <thead className="border-b border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] text-xs uppercase tracking-wide text-[var(--pv-soluk)]">
                 <tr>
                   <th className="px-4 py-3 font-medium">İşlem</th>
                   <th className="px-4 py-3 font-medium">E-posta</th>
@@ -451,41 +479,42 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
                   <th className="px-4 py-3 font-medium">Tarayıcı</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.04]">
+              <tbody className="divide-y divide-[var(--pv-cizgi)]">
                 {rows.map((r) => (
-                  <tr key={r.id} className="align-top transition hover:bg-white/[0.02]">
+                  <tr key={r.id} className="align-top transition hover:bg-[var(--pv-yuzey)]">
                     <td className="whitespace-nowrap px-4 py-3">
                       {r.granted ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-2 py-1 text-xs font-medium text-emerald-300">
+                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] px-2 py-1 text-xs font-medium text-[var(--pv-yesil)]">
                           <Check className="h-3 w-3" /> Onay verildi
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-rose-400/25 bg-rose-400/10 px-2 py-1 text-xs font-medium text-rose-300">
+                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-2 py-1 text-xs font-medium text-[var(--pv-kirmizi)]">
                           <X className="h-3 w-3" /> Geri alındı
                         </span>
                       )}
                     </td>
                     <td className="px-4 py-3">
-                      <span className="text-slate-200">{r.email}</span>
+                      <span className="text-[var(--pv-yazi)]">{r.email}</span>
+                      {r.isDemo ? <DemoMark /> : null}
                       {r.consentText ? (
                         <p
-                          className="mt-1 max-w-md text-xs leading-relaxed text-slate-500"
+                          className="mt-1 max-w-md text-xs leading-relaxed text-[var(--pv-soluk)]"
                           title={r.consentText}
                         >
                           Onayladığı metin: {r.consentText}
                         </p>
                       ) : null}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-300">
+                    <td className="whitespace-nowrap px-4 py-3 text-[var(--pv-yazi)]">
                       {SOURCE_LABEL[r.source] ?? r.source}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 tabular-nums text-slate-300">
+                    <td className="whitespace-nowrap px-4 py-3 tabular-nums text-[var(--pv-yazi)]">
                       {formatDateTime(r.createdAt)}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 tabular-nums text-slate-400">
+                    <td className="whitespace-nowrap px-4 py-3 tabular-nums text-[var(--pv-soluk)]">
                       {r.ip ?? "—"}
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-500" title={r.userAgent ?? ""}>
+                    <td className="px-4 py-3 text-xs text-[var(--pv-soluk)]" title={r.userAgent ?? ""}>
                       {shortAgent(r.userAgent)}
                     </td>
                   </tr>
@@ -496,8 +525,8 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
 
           {/* Sayfalama */}
           {total > PAGE_SIZE ? (
-            <div className="flex items-center justify-between border-t border-white/[0.06] px-4 py-3 text-sm">
-              <span className="text-slate-400">
+            <div className="flex items-center justify-between border-t border-[var(--pv-cizgi)] px-4 py-3 text-sm">
+              <span className="text-[var(--pv-soluk)]">
                 {offset + 1}–{pageEnd} / {total} kayıt
               </span>
               <div className="flex gap-2">
@@ -505,7 +534,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
                   type="button"
                   disabled={offset === 0 || loading}
                   onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}
-                  className="rounded-lg border border-white/[0.1] px-3 py-1.5 text-slate-200 transition hover:bg-white/[0.06] disabled:opacity-40"
+                  className="rounded-lg border border-[var(--pv-cizgi)] px-3 py-1.5 text-[var(--pv-yazi)] transition hover:bg-[var(--pv-yuzey2)] disabled:opacity-40"
                 >
                   Önceki
                 </button>
@@ -513,7 +542,7 @@ export function ConsentLogTab({ accessToken }: { accessToken: string }) {
                   type="button"
                   disabled={pageEnd >= total || loading}
                   onClick={() => setOffset(offset + PAGE_SIZE)}
-                  className="rounded-lg border border-white/[0.1] px-3 py-1.5 text-slate-200 transition hover:bg-white/[0.06] disabled:opacity-40"
+                  className="rounded-lg border border-[var(--pv-cizgi)] px-3 py-1.5 text-[var(--pv-yazi)] transition hover:bg-[var(--pv-yuzey2)] disabled:opacity-40"
                 >
                   Sonraki
                 </button>

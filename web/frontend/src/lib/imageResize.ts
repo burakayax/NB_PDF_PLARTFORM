@@ -60,7 +60,7 @@ async function getPica(): Promise<PicaInstance> {
 }
 
 /** Kaynaktan hangi bölgenin alınacağı + hedefte nereye çizileceği. */
-function planGeometry(sw: number, sh: number, opts: ResizeOptions) {
+export function planGeometry(sw: number, sh: number, opts: ResizeOptions) {
   const tw = Math.max(1, Math.round(opts.width));
   const th = Math.max(1, Math.round(opts.height));
 

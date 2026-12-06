@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Star, X } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { buildSaasApiUrl } from "../../api/saasHttp";
+import { FeedbackContactFields, ratingRequestHeaders, useFeedbackContact } from "./FeedbackContact";
 import { promptAlreadyUsed, rememberPromptDismissed, rememberVote } from "../../lib/toolRatingMemory";
 
 /**
@@ -33,8 +34,9 @@ const L = {
   tr: {
     ask: "Bu araç işini gördü mü?",
     thanks: "Teşekkürler.",
-    thanksLow: "Teşekkürler — neyin ters gittiğini yazarsanız düzeltiriz.",
-    placeholder: "Ne olmadı? (isteğe bağlı)",
+    thanksLow: "Teşekkürler — yazdıklarınız bize ulaştı.",
+    thanksReply: "Teşekkürler — düzelince size haber vereceğiz.",
+    placeholder: "Eksik ya da öneriniz var mı? (isteğe bağlı)",
     send: "Gönder",
     skip: "Geç",
     failed: "Puan kaydedilemedi.",
@@ -44,8 +46,9 @@ const L = {
   en: {
     ask: "Did this tool do the job?",
     thanks: "Thanks.",
-    thanksLow: "Thanks — tell us what went wrong and we'll fix it.",
-    placeholder: "What didn't work? (optional)",
+    thanksLow: "Thanks — your note reached us.",
+    thanksReply: "Thanks — we'll let you know once it's fixed.",
+    placeholder: "Anything missing, or a suggestion? (optional)",
     send: "Send",
     skip: "Skip",
     failed: "Couldn't save your rating.",
@@ -54,10 +57,10 @@ const L = {
   },
 } as const;
 
-/** Bu puanın altında kısa açıklama sorulur — sunucudaki eşikle aynı.
+/** Bu puanın altında kısa açıklama sorulur — sunucudaki eşikle aynı. 6 = her puanda sorulur.
  *  Kalıcı puan satırı (ToolScore) da aynı eşiği kullanır; iki yerde ayrı sayı
  *  durmasın diye buradan paylaşılıyor. */
-export const COMMENT_ASKED_BELOW = 4;
+export const COMMENT_ASKED_BELOW = 6;
 
 export function ToolRating({ toolSlug, language }: { toolSlug: string; language: Language }) {
   const t = L[language === "tr" ? "tr" : "en"];
@@ -68,6 +71,8 @@ export function ToolRating({ toolSlug, language }: { toolSlug: string; language:
   const [value, setValue] = useState(0);
   const [comment, setComment] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const contact = useFeedbackContact();
+  const [replied, setReplied] = useState(false);
 
   const send = async (rating: number, text?: string) => {
     setState("sending");
@@ -76,10 +81,12 @@ export function ToolRating({ toolSlug, language }: { toolSlug: string; language:
       // servisine giderdi. Proje genelinde kullanilan taban yardimcisi sart.
       const res = await fetch(buildSaasApiUrl(`/api/tool-rating/${encodeURIComponent(toolSlug)}`), {
         method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ value: rating, comment: text }),
+        headers: ratingRequestHeaders(),
+        // Geri dönüş bilgisi yalnızca yorumla birlikte gider.
+        body: JSON.stringify({ value: rating, comment: text, ...(text?.trim() ? contact.extra() : {}) }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      setReplied(Boolean(text?.trim()) && contact.wantsReply());
       // `fromPrompt: true` — soruyu susturan tek şey, sorunun KENDİSİNDE
       // verilen oydur. Kalıcı satırdan verilen oy burayı susturmaz.
       rememberVote(toolSlug, rating, { fromPrompt: true });
@@ -92,8 +99,7 @@ export function ToolRating({ toolSlug, language }: { toolSlug: string; language:
 
   const pick = (rating: number) => {
     setValue(rating);
-    // Yüksek puanda beklemeye gerek yok: tek tıkla biter.
-    if (rating >= COMMENT_ASKED_BELOW) void send(rating);
+    // Her puanda yorum sorulur; "Geç" ile yorumsuz gönderilir.
   };
 
   if (asked) {
@@ -103,12 +109,16 @@ export function ToolRating({ toolSlug, language }: { toolSlug: string; language:
   if (state === "done") {
     return (
       <p className="mt-4 text-center text-[13px] text-slate-300">
-        {value < COMMENT_ASKED_BELOW ? t.thanksLow : t.thanks}
+        {replied ? t.thanksReply : comment.trim() ? t.thanksLow : t.thanks}
       </p>
     );
   }
 
   const askComment = value > 0 && value < COMMENT_ASKED_BELOW && state !== "sending";
+  const sendComment = () => {
+    // Geçersiz adres yazıldıysa adres atlanır, yorum yine gider.
+    void send(value, comment);
+  };
 
   return (
     <div className="nb-rating-glow relative mt-5 rounded-2xl border border-amber-400/30 bg-amber-500/[0.05] px-4 pb-3 pt-4">
@@ -150,7 +160,8 @@ export function ToolRating({ toolSlug, language }: { toolSlug: string; language:
       </div>
 
       {askComment ? (
-        <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+        <div className="mt-3 flex flex-col gap-2">
+         <div className="flex flex-col gap-2 sm:flex-row">
           <input
             type="text"
             value={comment}
@@ -162,7 +173,7 @@ export function ToolRating({ toolSlug, language }: { toolSlug: string; language:
           <div className="flex gap-2">
             <button
               type="button"
-              onClick={() => void send(value, comment)}
+              onClick={sendComment}
               className="rounded-lg bg-gradient-to-r from-cyan-600 to-blue-600 px-4 py-2 text-[13px] font-semibold text-white"
             >
               {t.send}
@@ -175,6 +186,8 @@ export function ToolRating({ toolSlug, language }: { toolSlug: string; language:
               {t.skip}
             </button>
           </div>
+         </div>
+         {comment.trim() ? <FeedbackContactFields language={language} state={contact} /> : null}
         </div>
       ) : null}
 

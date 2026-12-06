@@ -340,23 +340,23 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
     <div className="space-y-6">
       <AdminImpactCard title="Bu sekmede ne değişir?">
         <p>
-          <strong className="text-slate-100">Özellik / beta bayrakları</strong> ve <strong className="text-slate-100">sistem bildirimi</strong> doğrudan{" "}
-          <code className="text-slate-200">global.flags</code> ve <code className="text-slate-200">global.notifications</code> üzerinden yayınlanır.{" "}
-          <strong className="text-slate-100">Bakım modu</strong> hâlâ <strong className="text-slate-100">Site ayarları</strong> sekmesindedir.
+          <strong className="text-[var(--pv-yazi)]">Özellik / beta bayrakları</strong> ve <strong className="text-[var(--pv-yazi)]">sistem bildirimi</strong> doğrudan{" "}
+          <code className="text-[var(--pv-yazi)]">global.flags</code> ve <code className="text-[var(--pv-yazi)]">global.notifications</code> üzerinden yayınlanır.{" "}
+          <strong className="text-[var(--pv-yazi)]">Bakım modu</strong> hâlâ <strong className="text-[var(--pv-yazi)]">Site ayarları</strong> sekmesindedir.
         </p>
         <p>
-          <strong className="text-slate-100">Denetim günlüğü</strong> yönetici eylemlerini kaydeder. <strong className="text-slate-100">Sürüm geçmişi</strong> her kayıttan önceki JSON anlık görüntüsünü saklar; geri al ile o hâle dönersiniz.
+          <strong className="text-[var(--pv-yazi)]">Denetim günlüğü</strong> yönetici eylemlerini kaydeder. <strong className="text-[var(--pv-yazi)]">Sürüm geçmişi</strong> her kayıttan önceki JSON anlık görüntüsünü saklar; geri al ile o hâle dönersiniz.
         </p>
       </AdminImpactCard>
 
       <AdminSection title="Sistem bildirimi (tüm site)" description="Üstte sabit ince duyuru; ziyaretçi diline göre EN veya TR metin gösterilir." variant="sky">
         <AdminField label="Duyuruyu göster">
-          <label className="flex cursor-pointer items-center gap-3 text-sm text-slate-200">
+          <label className="flex cursor-pointer items-center gap-3 text-sm text-[var(--pv-yazi)]">
             <input
               type="checkbox"
               checked={notif.enabled}
               onChange={(e) => setNotif((n) => ({ ...n, enabled: e.target.checked }))}
-              className="h-4 w-4 rounded border-white/20 bg-black/40"
+              className="h-4 w-4 rounded border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)]"
             />
             Etkin
           </label>
@@ -405,7 +405,7 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
       >
         <div className="space-y-2">
           {social.length === 0 ? (
-            <p className="text-xs text-slate-400">Henüz hesap eklenmedi. “Hesap ekle” ile başlayın.</p>
+            <p className="text-xs text-[var(--pv-soluk)]">Henüz hesap eklenmedi. “Hesap ekle” ile başlayın.</p>
           ) : null}
           {social.map((url, i) => (
             <div key={i} className="flex gap-2">
@@ -420,7 +420,7 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
               <button
                 type="button"
                 onClick={() => setSocial((prev) => prev.filter((_, idx) => idx !== i))}
-                className="shrink-0 rounded-lg border border-white/[0.12] px-3 text-xs font-semibold text-slate-300 hover:border-red-400/40 hover:text-red-200"
+                className="shrink-0 rounded-lg border border-[var(--pv-cizgi)] px-3 text-xs font-semibold text-[var(--pv-yazi)] hover:border-[var(--pv-kirmizi)] hover:text-[var(--pv-kirmizi)]"
               >
                 Sil
               </button>
@@ -431,7 +431,7 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
           <button
             type="button"
             onClick={() => setSocial((prev) => [...prev, ""])}
-            className="rounded-lg border border-white/[0.12] px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-white/25"
+            className="rounded-lg border border-[var(--pv-cizgi)] px-3 py-1.5 text-xs font-semibold text-[var(--pv-yazi)] hover:border-[var(--pv-cizgi)]"
           >
             + Hesap ekle
           </button>
@@ -439,7 +439,7 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
             type="button"
             disabled={busy}
             onClick={() => void saveSocial()}
-            className="rounded-xl bg-sky-600/75 px-5 py-2 text-sm font-semibold text-white disabled:opacity-40"
+            className="rounded-xl bg-sky-600/75 px-5 py-2 text-sm font-semibold text-[var(--pv-yazi)] disabled:opacity-40"
           >
             {busy ? "Kaydediliyor…" : "Sosyal medyayı kaydet"}
           </button>
@@ -463,25 +463,25 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
                 <li
                   key={t.id}
                   className={`flex items-start gap-3 rounded-2xl border p-4 transition ${
-                    on ? "border-emerald-400/25 bg-emerald-500/[0.05]" : "border-white/[0.08] bg-black/20"
+                    on ? "border-[var(--pv-yesil)] bg-emerald-500/[0.05]" : "border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)]"
                   }`}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-semibold text-white">{t.label}</span>
+                      <span className="text-sm font-semibold text-[var(--pv-yazi)]">{t.label}</span>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
-                          on ? "bg-emerald-500/15 text-emerald-300" : "bg-slate-500/20 text-slate-300"
+                          on ? "bg-[var(--pv-yesil-z)] text-[var(--pv-yesil)]" : "bg-slate-500/20 text-[var(--pv-yazi)]"
                         }`}
                       >
                         {on ? "Herkese açık" : "Kapalı · Çok Yakında"}
                       </span>
-                      {changed ? <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10.5px] font-semibold text-amber-200">Kaydedilmedi</span> : null}
+                      {changed ? <span className="rounded-full bg-[var(--pv-sari-z)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--pv-sari)]">Kaydedilmedi</span> : null}
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-400">{t.description}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--pv-soluk)]">{t.description}</p>
                     {!on ? (
                       <label className="mt-3 block">
-                        <span className="text-[11px] font-semibold text-slate-300">Kullanıcıya gösterilecek not</span>
+                        <span className="text-[11px] font-semibold text-[var(--pv-yazi)]">Kullanıcıya gösterilecek not</span>
                         <textarea
                           value={aiNote[t.id] ?? ""}
                           maxLength={AI_NOTE_MAX}
@@ -490,7 +490,7 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
                           placeholder="Örn. Şirketleşme sürecindeyiz, Kasım'da açılacak. (Boş bırakırsanız: «Bu araç şu an kullanıma kapalı. Çok yakında.»)"
                           className={`${adminInputClass} mt-1 min-h-[56px] text-xs`}
                         />
-                        <span className="mt-0.5 block text-right text-[10.5px] text-slate-500">
+                        <span className="mt-0.5 block text-right text-[10.5px] text-[var(--pv-soluk)]">
                           {(aiNote[t.id] ?? "").length}/{AI_NOTE_MAX}
                         </span>
                       </label>
@@ -515,16 +515,16 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
               type="button"
               disabled={busy || !aiDirty}
               onClick={() => void saveAiTools()}
-              className="rounded-xl bg-violet-600/80 px-5 py-2 text-sm font-semibold text-white disabled:opacity-40"
+              className="rounded-xl bg-violet-600/80 px-5 py-2 text-sm font-semibold text-[var(--pv-yazi)] disabled:opacity-40"
             >
               {busy ? "Kaydediliyor…" : "Araç durumlarını kaydet"}
             </button>
             {aiDirty ? (
-              <button type="button" onClick={() => { setAiOpen({ ...aiSaved }); setAiNote({ ...aiNoteSaved }); }} className="text-xs font-semibold text-slate-300 underline-offset-2 hover:underline">
+              <button type="button" onClick={() => { setAiOpen({ ...aiSaved }); setAiNote({ ...aiNoteSaved }); }} className="text-xs font-semibold text-[var(--pv-yazi)] underline-offset-2 hover:underline">
                 Değişiklikleri geri al
               </button>
             ) : (
-              <span className="text-xs text-slate-500">Tüm değişiklikler kaydedildi.</span>
+              <span className="text-xs text-[var(--pv-soluk)]">Tüm değişiklikler kaydedildi.</span>
             )}
           </div>
           <AdminMutedBox>
@@ -537,23 +537,23 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
         {meta ? (
           <div className="space-y-3">
             {meta.featureFlagCatalog.map((f) => (
-              <label key={f.key} className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/[0.06] bg-black/20 p-3 text-sm text-slate-200">
+              <label key={f.key} className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-3 text-sm text-[var(--pv-yazi)]">
                 <input
                   type="checkbox"
                   checked={featureMap[f.key] === true}
                   onChange={(e) => patchFeature(f.key, e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-white/20 bg-black/40"
+                  className="mt-0.5 h-4 w-4 rounded border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)]"
                 />
                 <span>
-                  <span className="font-semibold text-white">{f.label}</span>
-                  <span className="mt-0.5 block text-xs text-slate-400">{f.description}</span>
-                  <code className="mt-1 block text-[10px] text-slate-400">{f.key}</code>
+                  <span className="font-semibold text-[var(--pv-yazi)]">{f.label}</span>
+                  <span className="mt-0.5 block text-xs text-[var(--pv-soluk)]">{f.description}</span>
+                  <code className="mt-1 block text-[10px] text-[var(--pv-soluk)]">{f.key}</code>
                 </span>
               </label>
             ))}
           </div>
         ) : (
-          <p className="text-sm text-slate-400">Katalog yükleniyor…</p>
+          <p className="text-sm text-[var(--pv-soluk)]">Katalog yükleniyor…</p>
         )}
       </AdminSection>
 
@@ -561,17 +561,17 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
         {meta ? (
           <div className="space-y-3">
             {meta.betaFlagCatalog.map((f) => (
-              <label key={f.key} className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/[0.06] bg-black/20 p-3 text-sm text-slate-200">
+              <label key={f.key} className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-3 text-sm text-[var(--pv-yazi)]">
                 <input
                   type="checkbox"
                   checked={betaMap[f.key] === true}
                   onChange={(e) => patchBeta(f.key, e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-white/20 bg-black/40"
+                  className="mt-0.5 h-4 w-4 rounded border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)]"
                 />
                 <span>
-                  <span className="font-semibold text-white">{f.label}</span>
-                  <span className="mt-0.5 block text-xs text-slate-400">{f.description}</span>
-                  <code className="mt-1 block text-[10px] text-slate-400">{f.key}</code>
+                  <span className="font-semibold text-[var(--pv-yazi)]">{f.label}</span>
+                  <span className="mt-0.5 block text-xs text-[var(--pv-soluk)]">{f.description}</span>
+                  <code className="mt-1 block text-[10px] text-[var(--pv-soluk)]">{f.key}</code>
                 </span>
               </label>
             ))}
@@ -583,15 +583,15 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
         type="button"
         disabled={busy}
         onClick={() => void saveFlagsAndNotifications()}
-        className="rounded-xl bg-violet-700 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-40"
+        className="rounded-xl bg-[var(--pv-dugme)] px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-40"
       >
         {busy ? "Kaydediliyor…" : "Bayrakları ve bildirimi kaydet"}
       </button>
 
       <AdminSection title="Denetim günlüğü" description="Kim, hangi ayarı veya kullanıcıyı değiştirdi.">
-        <div className="overflow-x-auto rounded-xl border border-white/[0.08]">
+        <div className="overflow-x-auto rounded-xl border border-[var(--pv-cizgi)]">
           <table className="w-full min-w-[720px] text-left text-[11px]">
-            <thead className="border-b border-white/[0.08] text-slate-400">
+            <thead className="border-b border-[var(--pv-cizgi)] text-[var(--pv-soluk)]">
               <tr>
                 <th className="px-2 py-2">Zaman</th>
                 <th className="px-2 py-2">Yönetici</th>
@@ -602,7 +602,7 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
             </thead>
             <tbody>
               {audit.map((row) => (
-                <tr key={row.id} className="border-b border-white/[0.04] text-slate-300">
+                <tr key={row.id} className="border-b border-[var(--pv-cizgi)] text-[var(--pv-yazi)]">
                   <td className="whitespace-nowrap px-2 py-1.5 font-mono text-[10px]">{new Date(row.createdAt).toLocaleString("tr-TR")}</td>
                   <td className="max-w-[140px] truncate px-2 py-1.5">{row.userEmail}</td>
                   <td className="px-2 py-1.5">{row.action}</td>
@@ -616,7 +616,7 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
         <button
           type="button"
           onClick={() => void reloadAudit()}
-          className="mt-2 rounded-lg border border-white/[0.12] px-3 py-1.5 text-xs font-semibold text-slate-200"
+          className="mt-2 rounded-lg border border-[var(--pv-cizgi)] px-3 py-1.5 text-xs font-semibold text-[var(--pv-yazi)]"
         >
           Listeyi yenile
         </button>
@@ -632,9 +632,9 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
             ))}
           </select>
         </AdminField>
-        <div className="overflow-x-auto rounded-xl border border-white/[0.08]">
+        <div className="overflow-x-auto rounded-xl border border-[var(--pv-cizgi)]">
           <table className="w-full min-w-[560px] text-left text-[11px]">
-            <thead className="border-b border-white/[0.08] text-slate-400">
+            <thead className="border-b border-[var(--pv-cizgi)] text-[var(--pv-soluk)]">
               <tr>
                 <th className="px-2 py-2">Zaman</th>
                 <th className="px-2 py-2">Kim</th>
@@ -644,7 +644,7 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
             </thead>
             <tbody>
               {revisions.map((r) => (
-                <tr key={r.id} className="border-b border-white/[0.04] text-slate-300">
+                <tr key={r.id} className="border-b border-[var(--pv-cizgi)] text-[var(--pv-yazi)]">
                   <td className="whitespace-nowrap px-2 py-1.5 font-mono text-[10px]">{new Date(r.createdAt).toLocaleString("tr-TR")}</td>
                   <td className="px-2 py-1.5">{r.userEmail}</td>
                   <td className="max-w-[240px] truncate px-2 py-1.5">{r.summary ?? "—"}</td>
@@ -652,7 +652,7 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
                     <button
                       type="button"
                       onClick={() => setRollbackId(r.id)}
-                      className="rounded-lg bg-amber-500/25 px-2 py-1 text-[10px] font-semibold text-amber-100"
+                      className="rounded-lg bg-[var(--pv-sari-z)] px-2 py-1 text-[10px] font-semibold text-[var(--pv-sari)]"
                     >
                       Bu sürüme dön
                     </button>
@@ -665,7 +665,7 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
         <button
           type="button"
           onClick={() => void reloadRevisions()}
-          className="mt-2 rounded-lg border border-white/[0.12] px-3 py-1.5 text-xs font-semibold text-slate-200"
+          className="mt-2 rounded-lg border border-[var(--pv-cizgi)] px-3 py-1.5 text-xs font-semibold text-[var(--pv-yazi)]"
         >
           Geçmişi yenile
         </button>
@@ -673,7 +673,7 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
 
       <AdminSection title="Varsayılana sıfırla" description="Dikkat: seçilen kapsamlar anında fabrika varsayılanına döner. Onay için RESET yazın." variant="amber">
         <AdminMutedBox>
-          <code className="text-slate-300">packages.config</code> sıfırlanınca plan / fiyat birleşik kaydı boş nesneye döner; ardından planları yeniden yapılandırın.
+          <code className="text-[var(--pv-yazi)]">packages.config</code> sıfırlanınca plan / fiyat birleşik kaydı boş nesneye döner; ardından planları yeniden yapılandırın.
         </AdminMutedBox>
         {meta ? (
           <div className="space-y-2">
@@ -683,7 +683,7 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
                   type="checkbox"
                   checked={resetPick[scope] === true}
                   onChange={(e) => setResetPick((p) => ({ ...p, [scope]: e.target.checked }))}
-                  className="h-4 w-4 rounded border-amber-400/40 bg-black/40"
+                  className="h-4 w-4 rounded border-[var(--pv-sari-c)] bg-[var(--pv-yuzey2)]"
                 />
                 <code className="text-xs">{scope}</code>
               </label>
@@ -697,13 +697,13 @@ export function SystemControlTab({ accessToken }: { accessToken: string }) {
           type="button"
           disabled={busy || confirmReset !== "RESET"}
           onClick={() => setResetOpen(true)}
-          className="rounded-xl border border-red-500/40 bg-red-500/15 px-4 py-2 text-sm font-semibold text-red-100 disabled:opacity-40"
+          className="rounded-xl border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-4 py-2 text-sm font-semibold text-red-100 disabled:opacity-40"
         >
           Seçilenleri sıfırla
         </button>
       </AdminSection>
 
-      {msg ? <p className="text-sm text-slate-400">{msg}</p> : null}
+      {msg ? <p className="text-sm text-[var(--pv-soluk)]">{msg}</p> : null}
 
       <ConfirmModal
         open={Boolean(rollbackId)}

@@ -15,9 +15,10 @@ import { ValueMomentNudge } from "./ValueMomentNudge";
 import { imagesToPdf, type ImagePageSize } from "../../lib/clientPdf";
 import { pdfBytesToBlob } from "../../lib/clientPdfCore";
 import { filesToImageInputs, isTiffFile } from "../../lib/tiffPages";
+import { totalSizeLimitMessage, useFileLimitMB } from "../../lib/uploadLimits";
+import { TotalSizeWarning } from "../common/TotalSizeWarning";
 
 const MAX_FILES = 30;
-const MAX_BYTES = 200 * 1024 * 1024;
 
 type Item = { id: string; file: File };
 let seq = 0;
@@ -26,6 +27,7 @@ export const tiffOutputName = (name: string) => `${name.replace(/\.tiff?$/i, "")
 
 export function TiffToPdfTool({ language }: { language: Language }) {
   const tr = language === "tr";
+  const limitMB = useFileLimitMB();
   const { describesTool } = useToolPageContext();
   const [items, setItems] = useState<Item[]>([]);
   const [pageSize, setPageSize] = useState<ImagePageSize>("original");
@@ -43,11 +45,6 @@ export function TiffToPdfTool({ language }: { language: Language }) {
       setError(tr ? "Lütfen TIFF (.tif / .tiff) dosyası seçin. JPG, PNG ve WebP için «Görselden PDF'e» aracını kullanın." : "Please choose a TIFF (.tif / .tiff) file. For JPG, PNG and WebP use the Image to PDF tool.");
       return;
     }
-    const big = take.find((f) => f.size > MAX_BYTES);
-    if (big) {
-      setError(tr ? `${big.name} 200 MB'tan büyük.` : `${big.name} is larger than 200 MB.`);
-      return;
-    }
     if (skipped > 0 || tiffs.length > take.length) {
       setError(tr ? "Bazı dosyalar atlandı (yalnız TIFF kabul edilir; en çok 30 dosya)." : "Some files were skipped (only TIFF is accepted; up to 30 files).");
     }
@@ -63,7 +60,10 @@ export function TiffToPdfTool({ language }: { language: Language }) {
       return n;
     });
 
+  const totalSizeError = totalSizeLimitMessage(items.map((x) => x.file), limitMB, language);
+
   const run = async () => {
+    if (totalSizeError) return;
     setError(null);
     setBusy(true);
     try {
@@ -102,6 +102,7 @@ export function TiffToPdfTool({ language }: { language: Language }) {
     <div className="tool-form">
       <WorkspaceUploadField
         toolId="tiff-to-pdf"
+        limitMB={limitMB}
         language={language}
         accept="image/tiff,.tif,.tiff"
         multiple
@@ -109,7 +110,11 @@ export function TiffToPdfTool({ language }: { language: Language }) {
         appendMode={items.length > 0}
         hideBenefits={items.length > 0}
         label={tr ? "TIFF dosyalarını buraya sürükle" : "Drag your TIFF files here"}
-        note={tr ? "TIF / TIFF · çok sayfalı olabilir · cihazınızdan çıkmaz" : "TIF / TIFF · may be multi-page · stays on your device"}
+        note={[
+          "TIF / TIFF",
+          tr ? "çok sayfalı olabilir" : "may be multi-page",
+          tr ? "cihazınızdan çıkmaz" : "stays on your device",
+        ].filter(Boolean).join(" · ")}
         hideHeader={describesTool}
         onFiles={add}
       />
@@ -167,8 +172,10 @@ export function TiffToPdfTool({ language }: { language: Language }) {
 
       {error && <p className="field--full mt-2 rounded-xl border border-amber-500/20 bg-amber-500/[0.06] px-4 py-2.5 text-[13px] text-amber-200" role="alert">{error}</p>}
 
+      <TotalSizeWarning message={totalSizeError} className="field--full mt-3" />
+
       {items.length > 0 && (
-        <button type="button" className="primary-action mt-3" onClick={() => void run()} disabled={busy}>
+        <button type="button" className="primary-action mt-3" onClick={() => void run()} disabled={busy || totalSizeError !== null}>
           {busy ? <span className="inline-flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" />{tr ? "Çevriliyor…" : "Converting…"}</span> : tr ? "PDF'e çevir" : "Convert to PDF"}
         </button>
       )}

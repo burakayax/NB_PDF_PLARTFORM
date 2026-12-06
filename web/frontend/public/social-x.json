@@ -885,7 +885,7 @@
       "tags": [
         "#PDF"
       ],
-      "hook": "PDF Üzerine Yazma ve İşaretleme",
+      "hook": "PDF Üzerine Nasıl Yazı Yazılır?",
       "tips": [
         {
           "title": "Hangi araçlar var?",
@@ -1060,7 +1060,7 @@
           "text": "Tarama, kenar bulma, perspektif düzeltme, Renkli, Gri ve Siyah-Beyaz filtre, PDF kaydetme ve paylaşma. Üyelik istemez, tek taramada 3 sayfa"
         },
         {
-          "title": "Pro ne ekler?",
+          "title": "Ücretli planlar ne ekler?",
           "text": "Gölgeleri temizleyen «Otomatik» filtre, tek taramada sınırsız sayfa ve Ctrl+F ile aranabilir PDF (OCR). Hepsi yine cihazınızda çalışır"
         },
         {
@@ -1514,7 +1514,7 @@
         },
         {
           "title": "Her iş cihazda olmuyor",
-          "text": "Word ve Excel'e dönüştürme, OCR ve sıkıştırma gibi ağır işler sunucuda yapılır"
+          "text": "Word ve Excel'e dönüştürme ve sıkıştırma gibi ağır işler sunucuda yapılır"
         },
         {
           "title": "Nasıl sınarsınız?",
@@ -1561,7 +1561,7 @@
         },
         {
           "title": "Ağır işler",
-          "text": "Word ya da Excel'e dönüştürme, OCR ve sıkıştırma telefonda da çalışır ama dosya sunucuya yüklenir"
+          "text": "Word ya da Excel'e dönüştürme ve sıkıştırma telefonda da çalışır ama dosya sunucuya yüklenir"
         }
       ],
       "card": "/x-cards/tip/telefonda-pdf-islemleri-uygulamasiz.png",
@@ -1718,7 +1718,7 @@
         },
         {
           "title": "Sınırı olanlar",
-          "text": "Word ve Excel'e dönüştürme, OCR ve sıkıştırma ücretsiz planda günlük hakla çalışır. Yapay zekâ araçları plana bağlıdır"
+          "text": "Word'e dönüştürme ve sıkıştırma ücretsiz planda günlük hakla çalışır (Excel dönüştürme ücretli planlarda). Yapay zekâ araçları plana bağlıdır"
         }
       ],
       "card": "/x-cards/tip/smallpdf-alternatifi-sinirsiz-ucretsiz.png",
@@ -1917,7 +1917,7 @@
         },
         {
           "title": "Her iş cihazda yapılamaz",
-          "text": "Birleştirme, bölme, döndürme, kırpma, sayfa silme ve imza cihazda olur. Word dönüştürme, OCR, sıkıştırma ve yapay zekâ sunucu ister. İyi araç bunu açıkça söyler"
+          "text": "Birleştirme, bölme, döndürme, kırpma, sayfa silme ve imza cihazda olur. Word dönüştürme, sıkıştırma ve yapay zekâ sunucu ister. İyi araç bunu açıkça söyler"
         }
       ],
       "card": "/x-cards/tip/ucretsiz-pdf-araci-nasil-secilir.png",
@@ -1979,7 +1979,7 @@
       "tags": [
         "#PDF"
       ],
-      "hook": "Telefonda PDF Düzenleme",
+      "hook": "Telefonda PDF Güncelleme ve Düzenleme",
       "tips": [
         {
           "title": "Tarayıcıdan açın",
@@ -2206,7 +2206,7 @@
         },
         {
           "title": "Hangi işler cihazda?",
-          "text": "Birleştirme, bölme, döndürme, kırpma, sayfa silme, sıralama, görselden PDF, imzalama. Word dönüştürme, OCR, sıkıştırma ve yapay zekâ araçları sunucuda çalışır"
+          "text": "Birleştirme, bölme, döndürme, kırpma, sayfa silme, sıralama, görselden PDF, imzalama. Word dönüştürme, sıkıştırma ve yapay zekâ araçları sunucuda çalışır. OCR cihazınızda çalışır"
         },
         {
           "title": "30 saniyede sınayın",
@@ -2288,7 +2288,7 @@
         },
         {
           "title": "Dürüst olalım",
-          "text": "Word'e çevirme, OCR ve sıkıştırma bizde de sunucuda çalışır ve ücretsiz planda günlük hak var. Bu araçlarda biz de sınırlıyız"
+          "text": "Word'e çevirme ve sıkıştırma bizde de sunucuda çalışır ve ücretsiz planda günlük hak var. Bu araçlarda biz de sınırlıyız"
         },
         {
           "title": "Kendiniz deneyin",
@@ -2397,7 +2397,7 @@
       "tags": [
         "#eDevlet"
       ],
-      "hook": "e-Devlet Belgelerini Tek PDF'te Birleştirme",
+      "hook": "e-Devlet Belgelerini Tek PDF Yap",
       "tips": [
         {
           "title": "Barkod belgenin kimliği",
@@ -2604,11 +2604,11 @@
       "tags": [
         "#Fotoğraf"
       ],
-      "hook": "ÖSYM Fotoğraf Boyutu",
+      "hook": "ÖSYM ve Sınav Başvurusu Fotoğraf Boyutu",
       "tips": [
         {
           "title": "İstenen şartlar",
-          "text": "Yaygın şart: 300×400 piksel, en fazla 60 KB, JPG, son altı ayda çekilmiş, beyaz arka planlı. Başvuru ekranındaki açıklama her zaman esastır"
+          "text": "Örnek şart (kılavuz yayımlamaz): 300×400 piksel, en fazla 60 KB, JPG, son altı ayda çekilmiş, beyaz arka planlı. Başvuru ekranındaki açıklama her zaman esastır"
         },
         {
           "title": "Piksel ile KB aynı şey değil",
@@ -4125,6 +4125,84 @@
       "factCards": [
         "/x-cards/fact/dikey-yatay-karisik-pdf-sayfa-yonu-1.png",
         "/x-cards/fact/dikey-yatay-karisik-pdf-sayfa-yonu-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/pdf-1-mb-alti-kucultme-hedef-boyut": {
+      "slug": "pdf-1-mb-alti-kucultme-hedef-boyut",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "PDF'i 1 MB'ın Altına Düşürme",
+      "tips": [
+        {
+          "title": "Tahmin etmeyin",
+          "text": "Kaliteyi deneme yanılmayla düşürmek yorucu ve gereğinden fazla kalite kaybettirir. Sınır varsa hedef boyutu seçin"
+        },
+        {
+          "title": "Hazır hedefler",
+          "text": "100 KB, 200 KB, 500 KB, 1 MB, 2 MB, 5 MB ve 10 MB tek tıkla seçilir. Formunuz hangi sınırı söylüyorsa onu işaretleyin"
+        },
+        {
+          "title": "Araç kaliteyi arar",
+          "text": "Sınırın altına inen en yüksek kaliteyi araç kendisi bulur. Sonuçta eski ve yeni boyutu görürsünüz"
+        },
+        {
+          "title": "İnemezse söyler",
+          "text": "Boyutu tutturmak için dosyayı sessizce bozmaz. Ulaşabildiği en küçük sonucu yazar; Agresif ya da bir üst hedefi deneyin"
+        },
+        {
+          "title": "Görüntüye çevirmeden önce",
+          "text": "Bu seçenekte yazı seçilemez ve aranamaz olur. Metin gerekiyorsa işaretlemeyin"
+        }
+      ],
+      "card": "/x-cards/tip/pdf-1-mb-alti-kucultme-hedef-boyut.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/pdf-1-mb-alti-kucultme-hedef-boyut-1.png",
+        "/x-cards/fact/pdf-1-mb-alti-kucultme-hedef-boyut-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotograf-kb-kucultme-20-50-100-kb": {
+      "slug": "fotograf-kb-kucultme-20-50-100-kb",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğraf KB Küçültme",
+      "tips": [
+        {
+          "title": "KB ile MB arasındaki fark",
+          "text": "1 MB, 1024 KB eder. 3 MB'lık bir fotoğrafı 100 KB'a indirmek, dosyayı kabaca otuzda bire düşürmek demek"
+        },
+        {
+          "title": "Hedef boyutu yazın",
+          "text": "Kalite yüzdesini tahmin etmeyin. Hedefi seçin; araç o sınırın altında kalan en yüksek kaliteyi kendisi bulur"
+        },
+        {
+          "title": "Hazır düğmeler var",
+          "text": "20, 50, 100, 200, 500 KB ve 1 MB tek tıkla seçilir. Başka bir rakam gerekiyorsa KB cinsinden elle yazın"
+        },
+        {
+          "title": "Hedefe inilemezse",
+          "text": "Araç bunu açıkça söyler. Önce piksel ölçüsünü düşürün, sonra sıkıştırın ya da hedefi biraz yükseltin"
+        },
+        {
+          "title": "Kırpmayın",
+          "text": "Kırpmak görüntünün bir kısmını kalıcı atar. Dosyanız tarayıcınızda işlenir, sunucuya yüklenmez"
+        }
+      ],
+      "card": "/x-cards/tip/fotograf-kb-kucultme-20-50-100-kb.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/fotograf-kb-kucultme-20-50-100-kb-1.png",
+        "/x-cards/fact/fotograf-kb-kucultme-20-50-100-kb-2.png"
       ]
     },
     "https://www.pdfplatform.app/blog/jpg-png-webp-avif-heic-farki-hangisi-secilmeli": {

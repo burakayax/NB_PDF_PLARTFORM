@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import time
 import logging
 import os
 from contextlib import asynccontextmanager
@@ -59,6 +60,7 @@ from app.api.guest_compress_routes import router as guest_compress_router
 from app.api.tool_routes_extra import router as tool_routes_extra
 from app.api.internal_billing import router as internal_billing_router
 from app.core.result_store import start_ttl_sweeper
+from app.core import mem_gate
 from app.core.thread_pool import (
     CpuCapacityTimeout,
     init_pdf_thread_pool,
@@ -105,13 +107,18 @@ async def _app_lifespan(app: FastAPI):
     from app.core.pdf_security import log_pdf_library_versions
     app.state.pdf_library_versions = log_pdf_library_versions()
     init_pdf_thread_pool()
+    mem_gate.get_gate()  # bütçe, iş yokken (boştaki bellek doğru ölçülürken) hesaplanır
     start_ttl_sweeper()
     # Hizmet sağlık kaydı: her dakika Node'a kalp atışı (kendi kesinti kaydımız; dış izleyiciden bağımsız).
     from app.core.service_health import heartbeat_loop
 
     heartbeat_task = asyncio.create_task(heartbeat_loop())
+    from app.core.mem_release import idle_release_loop
+
+    release_task = asyncio.create_task(idle_release_loop())
     yield
     heartbeat_task.cancel()
+    release_task.cancel()
     shutdown_pdf_thread_pool(wait=True, cancel_futures=False)
 
 
@@ -195,6 +202,7 @@ else:
         expose_headers=["X-SaaS-Gating"],
     )
 
+app.add_middleware(mem_gate.RequestPathMiddleware)
 app.add_middleware(SlowAPIMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
 
@@ -235,6 +243,41 @@ async def report_server_errors(request: Request, call_next):
         except Exception:  # noqa: BLE001 — bildirim asla yanıtı bozmamalı
             pass
     return response
+
+
+_TOOL_CALL_SKIP_PREFIXES = ("/api/health", "/api/internal", "/api/auth")
+
+
+@app.middleware("http")
+async def track_tool_calls(request: Request, call_next):
+    """Her POST /api araç isteğini kaydeder: yol, durum, süre, boyut ve (Node'da doğrulanacak) oturum anahtarı.
+    Sürmekte olan işlemler kalp atışına eklenir (bellek aşımında hangi işlemin sürdüğü görünsün). İçerik/dosya adı tutulmaz."""
+    path = request.url.path
+    if request.method != "POST" or not path.startswith("/api/") or path.startswith(_TOOL_CALL_SKIP_PREFIXES):
+        return await call_next(request)
+    from app.core import service_health
+
+    try:
+        size_kb = int(request.headers.get("content-length", "")) // 1024
+    except ValueError:
+        size_kb = None
+    auth = request.headers.get("authorization") or ""
+    token = auth[7:].strip() if auth.lower().startswith("bearer ") else None
+    handle = service_health.inflight_start(path, size_kb, token)
+    started = time.monotonic()
+    status = 500
+    try:
+        response = await call_next(request)
+        status = response.status_code
+        return response
+    finally:
+        service_health.inflight_end(handle)
+        try:
+            asyncio.create_task(
+                service_health.report_tool_call(path, status, (time.monotonic() - started) * 1000, size_kb, token)
+            )
+        except Exception:  # noqa: BLE001 — kayıt asla yanıtı bozmamalı
+            pass
 
 
 @app.middleware("http")

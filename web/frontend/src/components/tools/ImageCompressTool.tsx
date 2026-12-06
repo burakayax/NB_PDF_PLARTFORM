@@ -15,6 +15,8 @@ import {
   type CompressOutcome,
   type OutputFormat,
 } from "../../lib/imageCompress";
+import { totalSizeLimitMessage, useFileLimitMB } from "../../lib/uploadLimits";
+import { TotalSizeWarning } from "../common/TotalSizeWarning";
 
 /**
  * GÖRSEL SIKIŞTIR — Görsel→PDF (GuestToolCore) ile AYNI akış/kabuk:
@@ -160,6 +162,8 @@ export function ImageCompressTool({ language }: { language: Language }) {
     setError(null);
   };
 
+  const limitMB = useFileLimitMB();
+  const totalSizeError = totalSizeLimitMessage(files.map((f) => f.file), limitMB, language);
   const totalIn = files.reduce((s, f) => s + f.file.size, 0);
 
   const run = async () => {
@@ -333,7 +337,8 @@ export function ImageCompressTool({ language }: { language: Language }) {
           disabled={busy}
           appendMode={files.length > 0}
           label={tr ? "Görselleri buraya sürükle" : "Drag your images here"}
-          note={tr ? "JPG, PNG, WebP · 80 MB'a kadar" : "JPG, PNG, WebP · up to 80 MB"}
+          note="JPG, PNG, WebP"
+          limitMB={limitMB}
           hideHeader={describesTool}
           onFiles={(fl) => addFiles(fl)}
         />
@@ -491,7 +496,9 @@ export function ImageCompressTool({ language }: { language: Language }) {
           </p>
         )}
 
-        <button type="button" className="primary-action" data-busy={busy ? "true" : undefined} onClick={() => void run()} disabled={busy || files.length === 0}>
+        <TotalSizeWarning message={totalSizeError} className="field--full" />
+
+        <button type="button" className="primary-action" data-busy={busy ? "true" : undefined} onClick={() => void run()} disabled={busy || files.length === 0 || totalSizeError !== null}>
           {busy ? (
             <span className="inline-flex items-center gap-2">
               <Loader2 className="h-4 w-4 animate-spin" />

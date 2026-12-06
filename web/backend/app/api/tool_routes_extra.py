@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-import ipaddress
 import json
 import logging
 import os as _os
 import re
-import socket
 import urllib.parse
 from pathlib import Path
 from typing import Annotated, Any
@@ -31,6 +29,7 @@ from app.core.operations import (
     save_office_upload,
     save_any_upload,
     max_bytes_from_decision,
+    add_to_upload_total,
 )
 from app.core.preview_thumbnail import (
     generate_blurred_pdf_thumbnail_from_path,
@@ -49,6 +48,7 @@ from app.core.jobs import create_conversion_job
 from app.core.saas_gate import (
     consume_editor_download,
     entitlement_check,
+    entitlement_consume,
     record_output_proof,
     saas_current_user_id,
     saas_user_identity,
@@ -59,126 +59,83 @@ from app.core.pdf_security import (
     log_suspicious_pdf,
 )
 from src import pdf_toolkit_extra as ptx
+from starlette.concurrency import run_in_threadpool
+from app.core import ssrf
+from app.core.client_ip import client_ip as _client_ip
 
 logger = logging.getLogger(__name__)
 
 engine = operations.get_engine()
 
-_PRIVATE_NETS = [
-    ipaddress.ip_network("0.0.0.0/8"),
-    ipaddress.ip_network("10.0.0.0/8"),
-    ipaddress.ip_network("100.64.0.0/10"),
-    ipaddress.ip_network("127.0.0.0/8"),
-    ipaddress.ip_network("169.254.0.0/16"),  # AWS metadata + link-local
-    ipaddress.ip_network("172.16.0.0/12"),
-    ipaddress.ip_network("192.168.0.0/16"),
-    ipaddress.ip_network("198.18.0.0/15"),
-    ipaddress.ip_network("::1/128"),
-    ipaddress.ip_network("fc00::/7"),
-    ipaddress.ip_network("fe80::/10"),
-]
-
-
-def _check_ip_not_private(addr: ipaddress.IPv4Address | ipaddress.IPv6Address) -> None:
-    """Raises HTTPException(400) if ip_address belongs to a private/reserved network."""
-    for net in _PRIVATE_NETS:
-        if addr in net:
-            raise HTTPException(status_code=400, detail="İzin verilmeyen hedef: dahili/özel ağ adresi.")
-
-
 def _resolve_ssrf_safe(url: str) -> tuple[str, urllib.parse.ParseResult]:
-    """DNS'i bir kez çözümler, IP'yi doğrular ve (çözülmüş_ip, parsed_url) döndürür.
+    """DNS'i bir kez çözer, adresi doğrular ve (çözülmüş_ip, parsed_url) döndürür.
 
-    DNS rebinding (TOCTOU) saldırısını engeller:
-    - Hostname yalnızca BİR KEZ çözümlenir.
-    - Dönen IP doğrulanır.
-    - Çağıran, asıl HTTP isteğini bu IP üzerinden yapar; hostname tekrar çözümlenmez.
-    """
+    Çağıran asıl isteği bu IP'ye yapar; ad tekrar çözülmez (DNS rebinding kapalı)."""
     parsed = urllib.parse.urlparse(url)
     if parsed.scheme not in ("http", "https"):
         raise HTTPException(status_code=400, detail="Yalnızca HTTP ve HTTPS URL'leri desteklenmektedir.")
-    hostname = parsed.hostname
-    if not hostname:
+    if not parsed.hostname:
         raise HTTPException(status_code=400, detail="Geçersiz URL: sunucu adresi bulunamadı.")
-
-    # IP literal mi? — doğrudan doğrula, DNS'e gerek yok.
-    try:
-        addr = ipaddress.ip_address(hostname)
-        _check_ip_not_private(addr)
-        return str(addr), parsed
-    except ValueError:
-        pass  # hostname, literal IP değil — DNS ile çözümle
-
-    # DNS'i bir kez çözümle ve tüm dönen IP'leri doğrula.
-    try:
-        infos = socket.getaddrinfo(hostname, None)
-    except OSError:
-        raise HTTPException(status_code=400, detail="URL'deki sunucu adı çözümlenemedi.")
-
-    if not infos:
-        raise HTTPException(status_code=400, detail="URL'deki sunucu adı çözümlenemedi.")
-
-    for info in infos:
-        ip_str = info[4][0]
-        try:
-            addr = ipaddress.ip_address(ip_str)
-        except ValueError:
-            continue
-        _check_ip_not_private(addr)
-
-    # Tüm IP'ler doğrulandı; ilk çözümlenen IP'yi döndür.
-    resolved_ip = infos[0][4][0]
-    return resolved_ip, parsed
+    ip = ssrf.resolve_public(parsed.hostname)
+    if ip is None:
+        raise HTTPException(status_code=400, detail="İzin verilmeyen ya da çözümlenemeyen hedef adres.")
+    return ip, parsed
 
 
 def _ssrf_safe_request_guard(request_url: str) -> bool:
-    """HTML→PDF tarayıcı render'ı sırasında yapılan HER alt istek (görsel/CSS/
-    font) için True/False döner. _resolve_ssrf_safe ile aynı özel-ağ listesini
-    kullanır; tek fark HTTPException fırlatmak yerine sessizce reddetmesi
-    (Playwright route handler'ı sadece izin/red bekliyor)."""
+    """Tarayıcının her isteği için izin/red. Asıl bağlantı kapısı ``ssrf.GuardProxy``'dir."""
     try:
         parsed = urllib.parse.urlparse(request_url)
-    except Exception:
-        return False
-    if parsed.scheme not in ("http", "https"):
-        return parsed.scheme in ("data", "blob")
-    hostname = parsed.hostname
-    if not hostname:
-        return False
-    try:
-        addr = ipaddress.ip_address(hostname)
-        _check_ip_not_private(addr)
-        return True
+        if parsed.scheme not in ("http", "https"):
+            return parsed.scheme in ("data", "blob")
+        return ssrf.resolve_public(parsed.hostname or "") is not None
     except ValueError:
-        pass
-    except HTTPException:
         return False
-    try:
-        infos = socket.getaddrinfo(hostname, None)
-    except OSError:
-        return False
-    if not infos:
-        return False
-    for info in infos:
+
+
+def _offline_request_guard(request_url: str) -> bool:
+    """Ham HTML: uzak kaynak yüklenmez, yalnız belgenin içine gömülü olanlar."""
+    return request_url.startswith(("data:", "blob:", "about:"))
+
+
+def _fetch_public_page(url: str) -> tuple[str, str]:
+    """Sayfayı doğrulanmış IP'den indirir; her yönlendirme yeniden doğrulanır. (html, son_adres)"""
+    import httpx as _httpx
+
+    for _ in range(6):
+        ip, parsed = _resolve_ssrf_safe(url)
+        port = parsed.port or (443 if parsed.scheme == "https" else 80)
+        ip_part = f"[{ip}]" if ":" in ip else ip
+        path_qs = (parsed.path or "/") + (f"?{parsed.query}" if parsed.query else "")
+        host = parsed.hostname or ""
+        # Bağlantı IP'ye, kimlik adrese göre: SNI ve sertifika denetimi gerçek alan adıyla yapılır.
+        headers = {
+            "Host": parsed.netloc.rsplit("@", 1)[-1],
+            "User-Agent": "Mozilla/5.0 (compatible; PDFPlatformBot/1.0; +https://pdfplatform.app)",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "tr,en;q=0.8",
+        }
         try:
-            addr = ipaddress.ip_address(info[4][0])
-        except ValueError:
-            continue
-        try:
-            _check_ip_not_private(addr)
-        except HTTPException:
-            return False
-    return True
+            with _httpx.Client(verify=True, timeout=30.0, follow_redirects=False, trust_env=False) as client:
+                resp = client.send(
+                    client.build_request(
+                        "GET",
+                        f"{parsed.scheme}://{ip_part}:{port}{path_qs}",
+                        headers=headers,
+                        extensions={"sni_hostname": host},
+                    )
+                )
+            if resp.is_redirect and resp.headers.get("location"):
+                url = urllib.parse.urljoin(url, resp.headers["location"])
+                continue
+            resp.raise_for_status()
+        except _httpx.HTTPError as exc:
+            raise HTTPException(status_code=400, detail="URL içeriği alınamadı.") from exc
+        return resp.text, url
+    raise HTTPException(status_code=400, detail="URL çok fazla yönlendirme yapıyor.")
+
 
 router = APIRouter(prefix="/api", tags=["nb-pdf-TOOLS-extras"])
-
-
-def _client_ip(request: Request) -> str:
-    """Mümkünse gerçek istemci IP'sini döndürür."""
-    fwd = request.headers.get("x-forwarded-for")
-    if fwd:
-        return fwd.split(",")[0].strip()
-    return request.client.host if request.client else "<bilinmiyor>"
 
 
 def _after_save_validate(
@@ -446,10 +403,19 @@ def _hex_to_rgb01(hex_str: str | None) -> tuple[float, float, float]:
     return (0.0, 0.0, 0.0)
 
 
+async def _require_demo_editor(token: str, demo_editor: dict[str, Any]) -> None:
+    """Demo hesabı PDF Düzenle kullanabilir mi? Kapalıysa ya da hak bittiyse 403."""
+    if not demo_editor.get("allowed"):
+        raise HTTPException(status_code=403, detail=str(demo_editor.get("message") or "Bu araç demo hesabınızda kapalı."))
+    decision = await entitlement_check(token, "pdf-duzenle")
+    if not decision.get("allowed"):
+        raise HTTPException(status_code=403, detail=str(decision.get("message") or "Demo işlem hakkınız bitti."))
+
+
 async def _editor_quota_identity(request: Request, authorization: str | None) -> dict[str, Any]:
     """PDF Düzenle günlük hak kimliği: {unlimited, key, limit, guest, user_id}.
 
-    Misafir → IP özeti (1/gün); oturum açmış ücretsiz → kullanıcı (2/gün), Başlangıç (10/gün);
+    Misafir → IP özeti (1/gün); oturum açmış ücretsiz → kullanıcı (2/gün), Başlangıç (5/gün);
     Plus/Pro/Business/yönetici sınırsız. Geçersiz jeton misafir sayılır."""
     key = _edl.guest_key(_client_ip(request))
     limit = _edl.GUEST_DAILY_LIMIT
@@ -457,13 +423,19 @@ async def _editor_quota_identity(request: Request, authorization: str | None) ->
     if token:
         try:
             ident = await saas_user_identity(token)
+        except HTTPException:
+            ident = None  # geçersiz/eksik jeton → misafir muamelesi
+        if ident is not None and ident.get("demo_editor") is not None:
+            # DEMO: paket sayacı yerine demo kuralları. Ret burada YUTULMAZ (misafir hakkına düşmez).
+            await _require_demo_editor(token, ident["demo_editor"])
+            return {"unlimited": True, "key": None, "limit": 0, "guest": False,
+                    "user_id": ident["user_id"], "demo_token": token}
+        if ident is not None:
             if ident["role"] == "ADMIN" or ident["plan"] in ("PLUS", "PRO", "BUSINESS"):
                 return {"unlimited": True, "key": None, "limit": 0, "guest": False, "user_id": ident["user_id"]}
             _lim = _edl.STARTER_DAILY_LIMIT if ident["plan"] == "STARTER" else _edl.FREE_DAILY_LIMIT
             return {"unlimited": False, "key": _edl.user_key(ident["user_id"]), "limit": _lim,
                     "guest": False, "user_id": ident["user_id"], "plan": ident["plan"]}
-        except HTTPException:
-            pass  # geçersiz/eksik jeton → misafir muamelesi
     return {"unlimited": False, "key": key, "limit": limit, "guest": True, "user_id": None}
 
 
@@ -490,6 +462,23 @@ async def _editor_quota_consume(ident: dict[str, Any]) -> dict[str, Any]:
         ok, used, lim = _edl.consume(ident["key"], ident["limit"])
         dec = {"allowed": ok, "used": used, "limit": lim, "resetAt": _edl.reset_at_iso(), "guest": ident["guest"]}
     return dec
+
+
+@router.get("/edit-text/quota")
+@limiter.limit("60/minute")
+async def edit_text_quota(
+    request: Request,
+    authorization: Annotated[str | None, Header(alias="Authorization")] = None,
+):
+    """PDF Düzenle hak durumu (hak DÜŞMEZ). Arayüz dosyayı yüklemeden ÖNCE sorar."""
+    ident = await _editor_quota_identity(request, authorization)
+    if ident["unlimited"]:
+        return {"unlimited": True, "allowed": True}
+    dec = await _editor_quota_peek(ident)
+    return {
+        "unlimited": False, "allowed": bool(dec.get("allowed")), "used": dec.get("used"),
+        "limit": dec.get("limit"), "resetAt": dec.get("resetAt"), "guest": ident["guest"],
+    }
 
 
 @router.post("/edit-text")
@@ -528,9 +517,12 @@ async def tool_edit_text(
         if not _tok:
             raise HTTPException(status_code=401, detail="Bu işlem için oturum açın.")
         _ident = await saas_user_identity(_tok)
+        _demo = _ident.get("demo_editor")
+        if _demo is not None and not _demo.get("translateAllowed"):
+            await _require_demo_editor(_tok, _demo)
         # Tek kural (indirme yoluyla aynı): yalnız Plus/Pro/Business ve yönetici sınırsız; Başlangıç ve
         # ücretsiz üye günlük hakka tabidir.
-        if not (_ident["role"] == "ADMIN" or _ident["plan"] in ("PLUS", "PRO", "BUSINESS")):
+        if _demo is None and not (_ident["role"] == "ADMIN" or _ident["plan"] in ("PLUS", "PRO", "BUSINESS")):
             _key = _edl.user_key(_ident["user_id"])
             _dec = await consume_editor_download(_key, plan=_ident["plan"])
             if _dec is None:
@@ -606,6 +598,11 @@ async def tool_edit_text(
         if _store_result:
             handle = result_or_bytes
             quota: dict[str, Any] = {"unlimited": True}
+            if _quota_ident and _quota_ident.get("demo_token"):
+                _spent = await entitlement_consume(_quota_ident["demo_token"], "pdf-duzenle")
+                if _spent.get("status") != "ok":  # yarış: ön kontrolden sonra demo hakkı doldu
+                    delete_result(handle.result_id)
+                    raise HTTPException(status_code=403, detail="Demo işlem hakkınız bitti.")
             if _quota_ident and not _quota_ident["unlimited"]:
                 _dec = await _editor_quota_consume(_quota_ident)
                 if not _dec.get("allowed"):  # yarış: ön kontrolden sonra hak doldu
@@ -705,14 +702,28 @@ async def tool_redact_pdf(
     file: UploadFile = File(...),
     terms: str = Form("[]"),
     password: str = Form(""),
+    token: str = Depends(extract_pdf_access_token),
 ):
     """Hassas veri gizleme: verilen metin parçalarını (TC/IBAN/telefon/e-posta/isim…)
     TÜM sayfalarda bulup GERÇEKTEN kaldırır. Siyah kutu yerine, kaldırılan
     bölgenin orijinal görüntüsü BULANIKLAŞTIRILARAK geri konur — renk korunur, metin
-    PDF'ten silinir (geri getirilemez), örtme değil. `terms`: JSON string listesi. Misafire açık (token yok);
-    boyut/oran/sandbox korur. NOT: dosya sunucuya yüklenir (frontend'de gizlilik uyarısı)."""
+    PDF'ten silinir (geri getirilemez), örtme değil. `terms`: JSON string listesi. MİSAFİRE KAPALI: oturum +
+    plan/kalan hak gerekir. NOT: dosya sunucuya yüklenir (frontend'de gizlilik uyarısı)."""
     import json as _json
 
+    import hashlib
+
+    from app.core import saas_gate as _gate
+
+    # Belgenin parmak izi: yapay zekâ aramasına dahil gizleme yalnız aynı belge için geçerlidir.
+    digest = hashlib.sha256()
+    while chunk := file.file.read(1024 * 1024):
+        digest.update(chunk)
+        if file.file.tell() > 50 * 1024 * 1024:
+            break  # boyut sınırı aşılmış; save_upload reddedecek
+    file.file.seek(0)
+    doc_sha = digest.hexdigest()
+    await _gate.require_redact_access(token, doc_sha)
     decision = {"fileSizeLimitMB": 50}
     workdir = create_workdir()
     try:
@@ -720,7 +731,7 @@ async def tool_redact_pdf(
         _after_save_validate(saved, request, decision, file.filename)
         try:
             raw_terms = _json.loads(terms or "[]")
-            term_list = [str(t) for t in raw_terms if isinstance(t, (str, int, float)) and str(t).strip()]
+            term_list = [str(t).strip() for t in raw_terms if isinstance(t, (str, int, float)) and str(t).strip()]
         except Exception:
             term_list = []
         # Uzun terimler önce (kısa alt-dizeleri gereksiz eşlemeyi azalt); tekilleştir.
@@ -729,7 +740,7 @@ async def tool_redact_pdf(
         sp = str(saved)
         out_p = workdir / format_derived_filename(file.filename or saved.name, "Gizlenmis", "pdf")
 
-        def _run() -> bytes:
+        def _run(precise: bool) -> tuple[str | None, bytes]:
             import io as _io
             from PIL import ImageFilter as _ImageFilter
             from src.pdfcore import PdfiumReader
@@ -738,12 +749,16 @@ async def tool_redact_pdf(
             from src.pdfcore import pages as _pc
             from src.pdfcore.errors import PdfPasswordRequired, PdfPasswordWrong
             from app.core import edit_apply as _ea
+            from app.core import redact_safety as _rs
+            from app.core import redact_hidden as _rh
 
             try:
                 doc = _pc.open_pdf(sp, pwd)
             except (PdfPasswordRequired, PdfPasswordWrong):
                 raise HTTPException(status_code=400, detail="Şifreli PDF için doğru parola gerekli.")
             try:
+                # Form alanları ve notlar sayfaya işlenir: içlerindeki yazı da aynı yöntemle silinir.
+                _rh.flatten_interactive(doc)
                 # Koordinatlar tek uzayda (görünen sayfa) kalsın diye döndürme kaldırılır.
                 for _pg in doc.pages:
                     try:
@@ -752,14 +767,21 @@ async def tool_redact_pdf(
                         pass
                 reader = PdfiumReader(_pc.pdf_to_bytes(doc))
                 builders: dict[int, Any] = {}
+                found: set[str] = set()
                 try:
+                    taranmis = _rs.scanned_pages(reader)
+                    if taranmis:
+                        return _rs.SCANNED_MESSAGE.format(pages=", ".join(map(str, taranmis[:10]))), b""
                     for pi in range(len(doc.pages)):
                         page = doc.pages[pi]
                         # 1. Gizlenecek tüm bölgeleri bul (büyük/küçük harf duyarsız).
                         rects: list[tuple[float, float, float, float]] = []
                         for term in term_list:
                             try:
-                                rects.extend(reader.search_rects(pi, term))
+                                hits = _rs.find_rects(reader, pi, term)
+                                if hits:
+                                    found.add(term)
+                                    rects.extend(hits)
                             except Exception:
                                 pass
                         if not rects:
@@ -783,7 +805,11 @@ async def tool_redact_pdf(
                             _ea.blank_image_pixels(doc, page, rects, (1.0, 1.0, 1.0))
                         except Exception:
                             pass
-                        _ct.remove_in_rects(doc, page, rects, text=True, paths=True)
+                        # Hassas kip: yalnız ortası kutuda kalan harf silinir (komşu satır korunur).
+                        _ct.remove_in_rects(
+                            doc, page, rects, text=True, paths=True,
+                            glyph_filter=_rs.glyph_center_inside(rects) if precise else None,
+                        )
 
                         # 4. Beyaz zemin + bulanık raster (kaldırmadan SONRA, sayfa üstüne).
                         def _draw(cv, rects=rects, blur_imgs=blur_imgs):
@@ -796,14 +822,38 @@ async def tool_redact_pdf(
                         builders[pi] = _draw
                 finally:
                     reader.close()
+                # Seçilenlerden BİRİ bile bulunamadıysa dosya verilmez (kullanıcı hepsinin silindiğini sanır).
+                missing = [t for t in term_list if t not in found]
+                if missing or not term_list:
+                    return _rs.missing_message(missing), b""
                 if builders:
                     _ov.stamp_pages(doc, builders)
+                # Görünmeyen yerler (bağlantı, belge özellikleri, yer imi, ekli dosya...).
+                _rh.scrub(doc, term_list)
                 _pc.save_pdf(doc, out_p)
-                return out_p.read_bytes()
+                result = out_p.read_bytes()
+                check = PdfiumReader(result)
+                try:
+                    if _rs.has_leftover(check, term_list) or _rh.hidden_leftover(result, term_list):
+                        return _rs.LEFTOVER_MESSAGE, b""
+                finally:
+                    check.close()
+                return None, result
             finally:
                 doc.close()
 
-        pdf_bytes = await run_sandboxed(_run)
+        # Hata metni süreç sınırını güvenle geçsin diye istisna değil DEĞER döner.
+        error, pdf_bytes = await run_sandboxed(_run, True)
+        if error:
+            from app.core import redact_safety as _rs_msg
+
+            if error == _rs_msg.LEFTOVER_MESSAGE:
+                # Güvenlik ağı: sıra dışı yazı tipi ölçülerinde iz kaldıysa geniş silmeyle yeniden dene.
+                error, pdf_bytes = await run_sandboxed(_run, False)
+        if error:
+            raise HTTPException(status_code=422, detail=error)
+        # Yalnız BAŞARILI sonuçta: hata alan kullanıcının dahil gizlemesi yanmaz.
+        await _gate.consume_redact_access(token, doc_sha)
         return Response(
             content=pdf_bytes,
             media_type="application/pdf",
@@ -829,12 +879,19 @@ async def tool_pdf_analyze(
     file: UploadFile = File(...),
     password: str = Form(""),
     ocr: str = Form(""),
+    authorization: Annotated[str | None, Header(alias="Authorization")] = None,
 ):
     """Her sayfadaki öğeleri (metin span'leri + görseller) bbox/renk/boyutla döndürür
     → frontend her öğeyi tıklanıp düzenlenebilir/silinebilir yapar. Misafire açık.
 
     ocr=1: metin katmanı OLMAYAN (taranmış) sayfalarda Tesseract OCR (get_textpage_ocr)
     çalıştırıp koordinatlı DÜZENLENEBİLİR metin döndürür → taranmış PDF de editörde düzenlenebilir."""
+    # Günlük hakkı kalmayana analiz YAPILMAZ (arayüzdeki engel tek başına aşılabilir). Hak düşmez.
+    _ident = await _editor_quota_identity(request, authorization)
+    if not _ident["unlimited"]:
+        _pk = await _editor_quota_peek(_ident)
+        if not _pk.get("allowed"):
+            return _editor_limit_response(_pk, _ident["guest"])
     decision = {"fileSizeLimitMB": 50}
     want_ocr = str(ocr).strip().lower() in ("1", "true", "yes")
     workdir = create_workdir()
@@ -1608,8 +1665,10 @@ async def tool_image_to_pdf(
     workdir = create_workdir()
     try:
         paths: list[str] = []
+        total_bytes = 0
         for i, up in enumerate(files):
             p = await save_any_upload(up, workdir, filename=f"{i:04d}_{Path(up.filename or 'img').name}", max_bytes=max_bytes_from_decision(decision))
+            total_bytes = add_to_upload_total(total_bytes, p, max_bytes_from_decision(decision))
             paths.append(str(p))
         user_id = await saas_current_user_id(token)
         out_p = workdir / "fotograflar.pdf"
@@ -1650,51 +1709,10 @@ async def tool_html_to_pdf(
     if not _url_valid:
         source_url = ""
 
-    # SSRF / DNS-rebinding önlemi:
-    # Hostname'i yalnızca BİR KEZ çözümle, IP'yi doğrula, ardından
-    # asıl HTTP isteğini doğrudan bu IP'ye yap (ikinci DNS çözümlemesi olmaz).
+    # Adres bizim tarafımızda doğrulanır; yönlendirmeler de her adımda yeniden denetlenir.
     pre_fetched_html: str | None = None
-    pre_fetched_base_url: str | None = None
     if _url_valid:
-        import httpx as _httpx
-        resolved_ip, parsed_url = _resolve_ssrf_safe(_url_stripped)
-        port = parsed_url.port or (443 if parsed_url.scheme == "https" else 80)
-        path_qs = (parsed_url.path or "/") + (f"?{parsed_url.query}" if parsed_url.query else "")
-        direct_url = f"{parsed_url.scheme}://{resolved_ip}:{port}{path_qs}"
-        # BAĞLANTI IP'YE, KİMLİK ADRESE GÖRE.
-        #
-        # NEDEN: İç ağa sızmayı (SSRF) önlemek için bağlantı, doğrulanmış IP'ye
-        # kurulur. Ancak TLS el sıkışmasında sunucuya "hangi site için geldim"
-        # bilgisi (SNI) gönderilmezse günümüzdeki neredeyse tüm sunucular
-        # bağlantıyı reddeder — ölçümde her adres SSLV3_ALERT_HANDSHAKE_FAILURE
-        # veriyordu, yani araç hiç çalışmıyordu. `sni_hostname` uzantısı bunu
-        # düzeltir: bağlantı yine IP'ye gider, el sıkışma ve sertifika denetimi
-        # gerçek alan adı üzerinden yapılır. Böylece sertifika doğrulaması da
-        # (verify=True) yeniden açılabildi.
-        _host = parsed_url.hostname or ""
-        # Kimliksiz istekleri reddeden siteler var (ölçüm: Wikipedia kimliksiz
-        # istekte 403, kimlikle 200). Kendimizi açıkça tanıtıyoruz.
-        _basliklar = {
-            "Host": _host,
-            "User-Agent": "Mozilla/5.0 (compatible; PDFPlatformBot/1.0; +https://pdfplatform.app)",
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Accept-Language": "tr,en;q=0.8",
-        }
-        try:
-            with _httpx.Client(verify=True, timeout=30.0, follow_redirects=False) as _istemci:
-                resp = _istemci.send(
-                    _istemci.build_request(
-                        "GET",
-                        direct_url,
-                        headers=_basliklar,
-                        extensions={"sni_hostname": _host},
-                    )
-                )
-            resp.raise_for_status()
-        except _httpx.HTTPError as exc:
-            raise HTTPException(status_code=400, detail=f"URL içeriği alınamadı: {exc}") from exc
-        pre_fetched_html = resp.text
-        pre_fetched_base_url = _url_stripped  # xhtml2pdf için göreli URL çözümlemesi
+        pre_fetched_html, _url_stripped = await run_in_threadpool(_fetch_public_page, _url_stripped)
 
     decision = await entitlement_check(token, "html-to-pdf")
     workdir = create_workdir()
@@ -1702,20 +1720,20 @@ async def tool_html_to_pdf(
         user_id = await saas_current_user_id(token)
         out_p = workdir / "web.pdf"
         _html_content = pre_fetched_html or html or "<html><body><p>Boş</p></body></html>"
-        _base_url = pre_fetched_base_url
 
         def _run():
-            # Birincil motor: gerçek Chromium (Playwright) — sayfayı olduğu
-            # gibi (CSS/görsel/webfont) render eder. Alt istekler dahi SSRF
-            # filtresinden geçer. Yalnız URL girişinde denenir (ham HTML
-            # metninde base_url/relatif kaynak çözümü daha kırılgan).
-            rendered = False
-            if _url_valid:
+            # Birincil motor: gerçek Chromium. Tüm ağ trafiği koruyucu vekilden geçer; ham HTML'de
+            # hiçbir uzak kaynak yüklenmez. Yedek motor da uzak kaynak çekmez.
+            with ssrf.GuardProxy(allow=bool(_url_valid)) as proxy_url:
                 rendered = ptx.render_url_via_browser(
-                    _url_stripped, str(out_p), request_guard=_ssrf_safe_request_guard
+                    _url_stripped if _url_valid else "",
+                    str(out_p),
+                    request_guard=_ssrf_safe_request_guard if _url_valid else _offline_request_guard,
+                    proxy_server=proxy_url,
+                    html=None if _url_valid else _html_content,
                 )
             if not rendered:
-                ptx.html_to_pdf_file(_html_content, str(out_p), base_url=_base_url)
+                ptx.html_to_pdf_file(_html_content, str(out_p), allow_remote=False)
             _maybe_watermark_pdf(out_p, bool(decision.get("watermarkEnabled", False)))
             return _pack_pdf_result_file(out_p, "web.pdf", user_id, "html-to-pdf")
 
@@ -2045,9 +2063,11 @@ async def tool_alternate_mix_pdf(
     try:
         user_id = await saas_current_user_id(token)
         yollar = []
+        total_bytes = 0
         for idx, up in enumerate(files):
             ad = Path(up.filename or f"dosya{idx}.pdf").name
             kayit = await save_upload(up, workdir, filename=f"{idx:02d}__{ad}", max_bytes=max_bytes_from_decision(decision))
+            total_bytes = add_to_upload_total(total_bytes, kayit, max_bytes_from_decision(decision))
             _after_save_validate(kayit, request, decision, ad)
             yollar.append(str(kayit))
         out_p = workdir / "serpistirilmis.pdf"

@@ -2,27 +2,9 @@
 # Dökümantasyon: https://render.com/docs/blueprint-spec
 
 services:
-  # ─── Gotenberg (Word/Excel/PPT → PDF motoru, iç servis) ────────────────────
-  # Resmi imaj, LibreOffice'i sarıp HTTP üzerinden sunuyor — kalite LibreOffice
-  # ile birebir aynı (motor aynı), tek fark her istekte process açıp
-  # kapatmamak: hız + güvenilirlik (health check, kuyruk, timeout Gotenberg
-  # tarafında yönetiliyor). "pserv" = private service: dışarıya açık DEĞİL,
-  # sadece bu Render hesabındaki diğer servisler internal ağdan erişebilir.
-  - type: pserv
-    name: nb-gotenberg
-    branch: main
-    # NOT: CI'daki (.github/workflows/ci.yml) deploy job'ı şu an SADECE
-    # nb-pdf-api/nb-auth-api/nb-pdf-frontend için hook tetikliyor. Bu
-    # servise render.yaml/Dockerfile değişikliği push'ladığında CI onu
-    # OTOMATİK yeniden dağıtmaz — Render dashboard'dan elle "Manual Deploy"
-    # gerekir (ya da CI'ya RENDER_DEPLOY_HOOK_GOTENBERG eklenip HOOK_PDF
-    # deseni tekrarlanabilir).
-    autoDeployTrigger: off
-    runtime: docker
-    region: frankfurt        # nb-pdf-api ile AYNI bölge olmalı (internal ağ bölgeler arası çalışmaz)
-    plan: starter
-    dockerfilePath: infra/gotenberg/Dockerfile
-    dockerContext: infra/gotenberg
+  # Word/Excel/PPT → PDF: ŞİMDİLİK TEK SUNUCU (2026-12-01, maliyet kararı). Dönüşüm nb-pdf-api içindeki
+  # LibreOffice ile yapılır. Ayrı Office sunucusuna dönüş: docs/rehber/07-CANLIYA-OLCEKLENDIRME.md
+  # ("Office dönüşümü için ayrı sunucu"); infra/gotenberg ve koddaki GOTENBERG_URL yolu duruyor.
 
   # ─── PDF API (FastAPI / Python) ───────────────────────────────────────────
   - type: web
@@ -33,23 +15,22 @@ services:
     # Sistem araçları (tesseract/wkhtmltopdf/LibreOffice) Dockerfile'da kurulur.
     runtime: docker
     region: frankfurt         # EU kullanıcılarına yakın; değiştirilebilir
-    plan: starter             # Starter (512MB): UYUMAZ → cold-start yok ("PDF kontrol
-                              # ediliyor" takılması free plan cold-start'ından kaynaklanıyordu).
-                              # Not: AI-OCR (docling/easyocr) ağır işler için ~2GB → 'standard'
-                              # gerekir. Temel PDF araçları Starter'da çalışır; büyük dosya/OCR'da
-                              # OOM olursa 'standard'a yükseltin.
+    plan: standard            # 2 GB / 1 CPU (2026-12-01'de panelden de yükseltildi; yeni adı 1c-2g).
+                              # Office dönüşümü ve uzun taranmış belge bu sunucuda çalıştığı için
+                              # küçültülmemeli.
     dockerfilePath: web/backend/Dockerfile
     dockerContext: .          # proje kökü — imaj hem web/backend hem paylaşılan src/ içerir
     healthCheckPath: /api/health   # router prefix="/api" → health endpoint /api/health
     envVars:
       - key: WEB_CONCURRENCY
-        value: "1"            # free 512 MB RAM için tek gunicorn worker (OOM'u önler)
+        value: "1"            # tek gunicorn worker KALMALI (bellek kapısı işlem başınadır)
       - key: PDF_API_HOST
         value: "0.0.0.0"
       - key: PDF_CPU_WORKERS
-        value: "1"            # 512MB starter: ağır PDF işlemlerini SIRAYA al (aynı anda tek
-                              # işlem) → tepe bellek ~yarıya iner, OOM/restart önlenir. Büyük
-                              # plana (standard 2GB) geçince 2+ yapılabilir.
+        value: "8"            # Aynı anda ÇALIŞABİLECEK iş parçacığı. Ağır işleri sayı değil BELLEK
+                              # KAPISI sınırlar (app/core/mem_gate.py): bütçe sunucunun belleğinden
+                              # hesaplanır; 512MB'ta ağır işler yine tek tek, 2GB'ta sığdığı kadar.
+                              # WEB_CONCURRENCY 1 KALMALI (kapı işlem başınadır).
       - key: TRUSTED_HTTPS
         value: "true"
       - key: ENVIRONMENT
@@ -101,16 +82,6 @@ services:
         value: "1"
       - key: EDITOR_FREE_DAILY_LIMIT
         value: "2"
-      # Word/Excel/PPT → PDF: Gotenberg (yukarıdaki nb-gotenberg private
-      # servisi) internal ağdan "host:port" olarak enjekte edilir. Kod tarafı
-      # (src/pdf_engine.py: gotenberg_convert_to_pdf) şemayı (http://) kendisi
-      # ekler. Servis her nedense ayakta değilse/ulaşılamazsa otomatik olarak
-      # yerel LibreOffice subprocess yoluna düşülür — tek nokta arızası değil.
-      - key: GOTENBERG_URL
-        fromService:
-          name: nb-gotenberg
-          type: pserv
-          property: hostport
 
   # ─── Auth API (Express / Node.js) ─────────────────────────────────────────
   - type: web

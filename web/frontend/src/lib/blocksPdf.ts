@@ -64,13 +64,24 @@ export async function blocksToPdf(blocks: Block[], opts: BlocksPdfOptions = {}):
   };
 
   type Tok = { s: string; b: boolean; w: number };
+  // Aynı sözcük belgede defalarca geçer; genişliği bir kez ölçülür.
+  const widths = new Map<string, number>();
+  const wordWidth = (w: string, b: boolean, size: number): number => {
+    const key = `${b ? 1 : 0}|${size}|${w}`;
+    let v = widths.get(key);
+    if (v === undefined) {
+      v = (b ? bld : reg).widthOfTextAtSize(w, size);
+      widths.set(key, v);
+    }
+    return v;
+  };
   const tokensOf = (runs: Run[], size: number, forceBold: boolean): Tok[] => {
     const out: Tok[] = [];
     for (const r of runs) {
       const b = forceBold || !!r.b;
       const f = b ? bld : reg;
       for (const w of clean(r.t, f).split(/ +/)) {
-        if (w) out.push({ s: w, b, w: f.widthOfTextAtSize(w, size) });
+        if (w) out.push({ s: w, b, w: wordWidth(w, b, size) });
       }
     }
     return out;
@@ -111,9 +122,18 @@ export async function blocksToPdf(blocks: Block[], opts: BlocksPdfOptions = {}):
   const drawTokens = (line: Tok[], x: number, baseY: number, size: number, color = INK) => {
     const sp = reg.widthOfTextAtSize(" ", size);
     let cx = x;
-    for (const t of line) {
-      page.drawText(t.s, { x: cx, y: baseY, size, font: t.b ? bld : reg, color });
-      cx += t.w + sp;
+    // Aynı kalınlıktaki yan yana sözcükler TEK seferde basılır: sözcük sözcük basmak
+    // dönüştürmeyi yavaşlatıyor ve çıkan dosyayı büyütüyordu. Konumlar değişmez.
+    for (let i = 0; i < line.length; ) {
+      const b = line[i].b;
+      let text = "";
+      let advance = 0;
+      for (; i < line.length && line[i].b === b; i++) {
+        text += (text ? " " : "") + line[i].s;
+        advance += line[i].w + sp;
+      }
+      page.drawText(text, { x: cx, y: baseY, size, font: b ? bld : reg, color });
+      cx += advance;
     }
   };
 

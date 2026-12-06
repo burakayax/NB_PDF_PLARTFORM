@@ -151,6 +151,11 @@ const OUTPUT_EN = {
 
 const clean = (s) => String(s).replace(/\|/g, "/");
 
+/** Yapay zekâ aracı olup PDF'in KENDİSİNİ de sunucuya yükleyenler (sayfa düzenini korumak için). */
+const AI_UPLOADS_FILE = new Set(["pdf-ceviri"]);
+const AI_FILE_TR = { where: "Sunucuda + metin yapay zekâ sağlayıcısında", upload: "Sunucuya yüklenir, işlem biter bitmez silinir" };
+const AI_FILE_EN = { where: "On our server + text to AI provider", upload: "Uploaded, deleted as soon as processing ends" };
+
 /** Gizlilik metni için "| a | b |" biçiminde tablo satırları (başlık dahil). */
 export function toolProcessingTableLines(lang) {
   const tr = lang === "tr";
@@ -160,8 +165,9 @@ export function toolProcessingTableLines(lang) {
   const lines = [header];
   for (const t of TOOL_PROCESSING) {
     const w = t.where;
+    const dosyaYukler = AI_UPLOADS_FILE.has(t.id) ? (tr ? AI_FILE_TR : AI_FILE_EN) : null;
     lines.push(
-      `| ${clean(tr ? t.nameTr : t.nameEn)} | ${tr ? WHERE_TR[w] : WHERE_EN[w]} | ${tr ? UPLOAD_TR[w] : UPLOAD_EN[w]} | ${tr ? OUTPUT_TR[w] : OUTPUT_EN[w]} | ${clean(tr ? t.noteTr : t.noteEn) || "—"} |`,
+      `| ${clean(tr ? t.nameTr : t.nameEn)} | ${dosyaYukler?.where ?? (tr ? WHERE_TR[w] : WHERE_EN[w])} | ${dosyaYukler?.upload ?? (tr ? UPLOAD_TR[w] : UPLOAD_EN[w])} | ${tr ? OUTPUT_TR[w] : OUTPUT_EN[w]} | ${clean(tr ? t.noteTr : t.noteEn) || "—"} |`,
     );
   }
   return lines;

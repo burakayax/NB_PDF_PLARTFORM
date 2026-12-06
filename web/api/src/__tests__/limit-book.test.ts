@@ -77,7 +77,7 @@ describe("effectiveOrgLimits + kayıtlı limit", () => {
 
   it("Business: kayıtlı taban + ek koltuk havuzu", () => {
     const b = { plan: "BUSINESS" as const, monthlyOperationLimit: 1, fileSizeLimitMB: 1, batchLimit: 1 };
-    expect(effectiveOrgLimits(b, 2, false, { BUSINESS: { monthlyOperationLimit: 8000 } }).monthly).toBe(8000 + 2 * 1000);
-    expect(effectiveOrgLimits(b, 2, false, null).monthly).toBe(PLAN_LIMITS.BUSINESS.monthlyOperationLimit + 2000);
+    expect(effectiveOrgLimits(b, 2, false, { BUSINESS: { monthlyOperationLimit: 8000 } }).monthly).toBe(8000 + 2 * 500);
+    expect(effectiveOrgLimits(b, 2, false, null).monthly).toBe(PLAN_LIMITS.BUSINESS.monthlyOperationLimit + 1000);
   });
 });

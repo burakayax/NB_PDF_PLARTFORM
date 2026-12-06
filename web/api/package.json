@@ -70,6 +70,7 @@
     "vitest": "^4.1.12"
   },
   "overrides": {
+    "effect": "^3.22.1",
     "tmp": "^0.2.6",
     "deepmerge-ts": "^8.0.2",
     "qs": "^6.16.1",

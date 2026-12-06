@@ -25,9 +25,9 @@ import {
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { extractPdfText } from "../../lib/pdfText";
-import { ocrPdfToText } from "../../lib/ocr";
+import { ocrPdfToText, MAX_TEXT_OCR_PAGES } from "../../lib/ocr";
 import { summaryToPdf, pdfBytesToBlob } from "../../lib/summaryPdf";
-import { analyzePdf, editPdfText, NATIVE_SAVE_DIALOG, type PdfTextEdit, type PdfFontKey } from "../../api";
+import { analyzePdf, editPdfText, EditDailyLimitError, NATIVE_SAVE_DIALOG, type PdfTextEdit, type PdfFontKey } from "../../api";
 import {
   aiSummarize,
   aiChat,
@@ -53,6 +53,8 @@ import { AiCreditBadge, creditBalance, monthlyLeft } from "./AiCreditBadge";
 import { AI_MONTHLY_CREDITS_BY_PLAN } from "../../lib/aiCredits";
 import { TopUpModal } from "./TopUpModal";
 import { AiResultNotice } from "./AiResultNotice";
+import { AiScopeWarning } from "./AiScopeWarning";
+import { AI_MAX_DOC_CHARS, AI_QUIZ_CHARS, AI_UNIT_CHARS, docCreditUnits, quizCreditUnits } from "../../lib/aiScope";
 
 type AiMode = "summarize" | "chat" | "extract" | "translate" | "quiz";
 
@@ -154,6 +156,8 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
   const [fileName, setFileName] = useState<string | null>(null);
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [docText, setDocText] = useState("");
+  // Okuma sınırı yüzünden belgenin eksik okunduğu durum (null: tamamı okundu).
+  const [partialRead, setPartialRead] = useState<"scannedPages" | "tooLong" | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [gate, setGate] = useState<null | "login" | "upgrade">(null);
@@ -211,20 +215,31 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
 
   function handleAiError(e: unknown) {
     const err = e as AiError;
-    if (err?.status === 401) {
+    // Çeviri, PDF Düzenle'nin günlük hakkını kullanır; hak doluysa analiz en başta reddedilir (AI hakkı harcanmaz).
+    if (e instanceof EditDailyLimitError) {
+      setError(
+        tr
+          ? `Bugünkü PDF düzenleme hakkınız doldu (${e.limit}/gün). Çeviri de bu haktan kullanır; hak her gün yenilenir, Plus ve üzeri planlarda sınırsızdır.`
+          : `You've used today's PDF edits (${e.limit}/day). Translation uses the same allowance; it renews daily and is unlimited on Plus and above.`,
+      );
+    } else if (err?.status === 401) {
       setGate("login");
       setError(tr ? "Devam etmek için ücretsiz hesabınla giriş yap." : "Log in with your free account to continue.");
     } else if (err?.status === 403 || err?.code === "pro_required") {
       setGate("upgrade");
       setError(
         tr
-          ? "Yapay zekâ özellikleri Pro ve Business planlarına özeldir."
-          : "AI features are exclusive to Pro and Business plans.",
+          ? "Yapay zekâ özellikleri için Başlangıç ve üzeri bir plan ya da işlem kredisi gerekir."
+          : "AI features need a Starter plan or higher, or AI credits.",
       );
     } else if (err?.status === 429 || err?.code === "quota_exceeded") {
       if (err.quota) setQuota(err.quota);
       setError(
-        tr
+        err.quota?.demo
+          ? tr
+            ? "Demo yapay zekâ hakkınız bitti."
+            : "Your demo AI allowance is used up."
+          : tr
           ? "Aylık AI hakkın ve kredin bitti — aylık hak ay başında yenilenir; ek kredi alabilirsin."
           : "Your monthly allowance and credits are used up — the allowance renews monthly; you can buy extra credits.",
       );
@@ -261,7 +276,8 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
     setPdfFile(f);
     try {
       setBusy(true);
-      const { text, likelyScanned } = await extractPdfText(f);
+      const { text, likelyScanned, truncated, pageCount } = await extractPdfText(f);
+      setPartialRead(likelyScanned ? (pageCount > MAX_TEXT_OCR_PAGES ? "scannedPages" : null) : truncated ? "tooLong" : null);
       if (likelyScanned) {
         // Metin çıkmadı (taranmış/görüntü) → cihazda SESSİZCE hazırla. Kullanıcıya
         // teknik detay (OCR) gösterme; sadece "hazırlanıyor" şeridi.
@@ -386,6 +402,11 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
     setError(null);
     setGate(null);
     if (!pdfFile) return;
+    // Hak bittiyse çevirinin sunucuda çalışan analiz adımı da başlamaz.
+    if (quota && !quota.unlimited && (quota.remaining ?? 0) <= 0) {
+      setError(tr ? "Yapay zekâ hakkınız bitti. Ek kredi alabilir ya da planınızı yükseltebilirsiniz." : "You have no AI allowance left. Buy extra credits or upgrade your plan.");
+      return;
+    }
     try {
       setBusy(true);
       setTranslatedBlob(null);
@@ -768,12 +789,12 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
           <Sparkles className="h-7 w-7" />
         </div>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-black tracking-tight text-white">{title}</h1>
             <span className="rounded-full border border-fuchsia-400/35 bg-fuchsia-500/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-fuchsia-300">
               Pro
             </span>
-            {quota ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} /> : null}
+            {quota ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} accessToken={accessToken} onUnlocked={setQuota} /> : null}
           </div>
           <p className="mt-1 text-sm text-slate-400">{subtitle}</p>
         </div>
@@ -789,7 +810,7 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
           </p>
           <p className="mt-0.5 text-emerald-100/80">
             {tr
-              ? `Daha fazlası için Pro'ya geç: ayda ${AI_MONTHLY_CREDITS_BY_PLAN.PRO} yapay zekâ işlemi (Business: ${AI_MONTHLY_CREDITS_BY_PLAN.BUSINESS}).`
+              ? `Daha fazlası için Pro'ya geç: ayda ${AI_MONTHLY_CREDITS_BY_PLAN.PRO} yapay zekâ işlemi (İşletme: ${AI_MONTHLY_CREDITS_BY_PLAN.BUSINESS}).`
               : `Want more? Go Pro: ${AI_MONTHLY_CREDITS_BY_PLAN.PRO} AI operations a month (Business: ${AI_MONTHLY_CREDITS_BY_PLAN.BUSINESS}).`}
           </p>
         </div>
@@ -865,7 +886,9 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
               : touchifyDropText(tr ? "PDF'i buraya sürükle veya seç" : "Drag your PDF here or browse")}
           </p>
           <p className="nb-dropzone__hint relative mt-1.5 text-sm">
-            {tr ? "Metin cihazında çıkarılır — dosyan sunucuya yüklenmez." : "Text is extracted on your device — the file is never uploaded."}
+            {mode === "translate"
+              ? tr ? "Sayfa düzenini korumak için PDF'in sunucumuza yüklenir, işlem bitince silinir." : "To keep the page layout, your PDF is uploaded to our server and deleted when processing ends."
+              : tr ? "Metin cihazında çıkarılır — dosyan sunucuya yüklenmez." : "Text is extracted on your device — the file is never uploaded."}
           </p>
           <div className="relative mt-6 flex flex-wrap items-center justify-center gap-2 text-[12px] font-medium text-slate-400">
             {[
@@ -912,6 +935,13 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
             </button>
           </div>
           <div className="mb-4 -mt-2"><AiResultNotice language={language} /></div>
+          {mode !== "translate" && partialRead === "scannedPages" && <AiScopeWarning language={language} kind="scannedPages" />}
+          {mode === "quiz" && docText.length > AI_QUIZ_CHARS && <AiScopeWarning language={language} kind="quizFirstPart" />}
+          {mode !== "translate" && mode !== "quiz" && (docText.length > AI_MAX_DOC_CHARS || partialRead === "tooLong" ? (
+            <AiScopeWarning language={language} kind="tooLong" />
+          ) : docText.length > AI_UNIT_CHARS ? (
+            <AiScopeWarning language={language} kind={mode === "chat" ? "chatCost" : "cost"} units={docCreditUnits(docText.length)} />
+          ) : null)}
 
           {mode === "quiz" ? (
             quiz ? (
@@ -937,7 +967,7 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
               </p>
             ) : (
               <>
-                <QuizOptions tr={tr} count={quizCount} types={quizTypes} level={quizLevel} cost={quizCount > 10 ? 2 : 1} onCount={setQuizCount} onTypes={setQuizTypes} onLevel={setQuizLevel} examTitle={quizExamTitle} label={quizLabel} showPoints={quizPoints} onExamTitle={setQuizExamTitle} onLabel={setQuizLabel} examDate={quizDate} onExamDate={setQuizDate} onShowPoints={setQuizPoints} />
+                <QuizOptions tr={tr} count={quizCount} types={quizTypes} level={quizLevel} cost={quizCreditUnits(quizCount, docText.length)} onCount={setQuizCount} onTypes={setQuizTypes} onLevel={setQuizLevel} examTitle={quizExamTitle} label={quizLabel} showPoints={quizPoints} onExamTitle={setQuizExamTitle} onLabel={setQuizLabel} examDate={quizDate} onExamDate={setQuizDate} onShowPoints={setQuizPoints} />
                 <button type="button" onClick={() => void runQuiz()}
                   className="group flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-violet-600 to-indigo-600 px-6 py-4 text-[15px] font-bold text-white shadow-[0_12px_32px_-10px_rgba(168,85,247,0.7)] transition hover:brightness-110">
                   <ListChecks className="h-5 w-5" />
@@ -1206,7 +1236,7 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
           {gate === "upgrade" && (
             <p className="-mt-1 text-[12.5px] text-amber-100/80">
               {tr
-                ? `Aylık yapay zekâ işlemi: Başlangıç ${AI_MONTHLY_CREDITS_BY_PLAN.STARTER}, Plus ${AI_MONTHLY_CREDITS_BY_PLAN.PLUS}, Pro ${AI_MONTHLY_CREDITS_BY_PLAN.PRO}, Business ${AI_MONTHLY_CREDITS_BY_PLAN.BUSINESS}.`
+                ? `Aylık yapay zekâ işlemi: Başlangıç ${AI_MONTHLY_CREDITS_BY_PLAN.STARTER}, Plus ${AI_MONTHLY_CREDITS_BY_PLAN.PLUS}, Pro ${AI_MONTHLY_CREDITS_BY_PLAN.PRO}, İşletme ${AI_MONTHLY_CREDITS_BY_PLAN.BUSINESS}.`
                 : `AI operations a month: Starter ${AI_MONTHLY_CREDITS_BY_PLAN.STARTER}, Plus ${AI_MONTHLY_CREDITS_BY_PLAN.PLUS}, Pro ${AI_MONTHLY_CREDITS_BY_PLAN.PRO}, Business ${AI_MONTHLY_CREDITS_BY_PLAN.BUSINESS}.`}
             </p>
           )}

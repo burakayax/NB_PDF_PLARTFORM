@@ -22,9 +22,10 @@ from src.pdfcore import pages as _pc
 # pdf_engine'den parola açma + OCR (taranmış sayfalar için)
 from src.pdf_engine import (
     _open_pdf_reader,
+    ensure_pdf_openable,
     is_pdf_encrypted,
     get_num_pages,
-    ocr_page_text,
+    page_text_with_ocr,
     gotenberg_convert_to_pdf,
 )
 
@@ -334,141 +335,22 @@ def add_watermark_image(
 # (Rakip karşılaştırması, 8 Ekim 2026: Sejda'da olup bizde olmayan araçlar)
 # ═══════════════════════════════════════════════════════════════════════════
 
-_GRI_RENK_OPERATORLERI = {"rg", "RG", "k", "K", "sc", "SC", "scn", "SCN"}
-
-
-def _luma(r: float, g: float, b: float) -> float:
-    return max(0.0, min(1.0, 0.299 * r + 0.587 * g + 0.114 * b))
-
-
-def _cmyk_gri(c: float, m: float, y: float, k: float) -> float:
-    return max(0.0, min(1.0, 1.0 - min(1.0, 0.299 * c + 0.587 * m + 0.114 * y + k)))
-
-
-def _icerik_akisini_griye_cevir(pdf, nesne, pikepdf) -> bool:
-    """Bir sayfa/form içerik akışındaki renk komutlarını gri komutlarına çevirir.
-
-    rg/RG (RGB) ve k/K (CMYK) → g/G; sc/scn/SC/SCN yalnızca 3 ya da 4 SAYI işlenenliyse
-    (DeviceRGB/CMYK) çevrilir. Desen/gölgeleme/ICC tabanlı renk uzayları (işlenen
-    sayısı farklı ya da ad içeren) olduğu gibi bırakılır. Değişiklik olduysa True döner.
-    """
-    try:
-        komutlar = pikepdf.parse_content_stream(nesne)
-    except Exception:
-        return False
-    yeni = []
-    degisti = False
-    for ops, op in komutlar:
-        o = str(op)
-        if o in _GRI_RENK_OPERATORLERI:
-            try:
-                sayilar = [float(x) for x in ops]
-            except (TypeError, ValueError):
-                sayilar = None
-            if sayilar is not None and len(sayilar) == 3:
-                g = _luma(*sayilar)
-            elif sayilar is not None and len(sayilar) == 4:
-                g = _cmyk_gri(*sayilar)
-            else:
-                g = None
-            if g is not None:
-                yeni_op = "G" if o in ("RG", "K", "SC", "SCN") else "g"
-                yeni.append(pikepdf.ContentStreamInstruction([round(g, 4)], pikepdf.Operator(yeni_op)))
-                degisti = True
-                continue
-        yeni.append(pikepdf.ContentStreamInstruction(ops, op))
-    if degisti:
-        nesne.write(pikepdf.unparse_content_stream(yeni))
-    return degisti
-
-
-def _gorseli_griye_cevir(xobj, pikepdf, io, Image, kalite: int = 85) -> bool:
-    """Görsel XObject'i 8 bit gri JPEG'e çevirir. Maske/ardıl yapılar bozulmasın diye yalnızca
-    düz renkli (RGB/CMYK/gri-olmayan) görsellerde çalışır. Başarısızsa False (görsel olduğu gibi kalır)."""
-    try:
-        cs = xobj.get("/ColorSpace")
-        ad = str(cs) if cs is not None and not isinstance(cs, pikepdf.Array) else (str(cs[0]) if cs is not None else "")
-        if ad in ("/DeviceGray", "/CalGray") or xobj.get("/ImageMask", False):
-            return False
-        pdfimg = pikepdf.PdfImage(xobj)
-        im = pdfimg.as_pil_image()
-        if im.mode in ("1", "L"):
-            return False
-        gri = im.convert("L")
-        buf = io.BytesIO()
-        gri.save(buf, format="JPEG", quality=kalite, optimize=True)
-        veri = buf.getvalue()
-        xobj.write(veri, filter=pikepdf.Name.DCTDecode)
-        xobj.ColorSpace = pikepdf.Name.DeviceGray
-        xobj.BitsPerComponent = 8
-        for anahtar in ("/Decode", "/DecodeParms", "/Intent"):
-            if anahtar in xobj:
-                del xobj[anahtar]
-        return True
-    except Exception:
-        return False
-
-
 def grayscale_pdf(input_path: str, output_path: str, password: Optional[str] = None) -> dict:
     """PDF'in tüm renklerini gri tonlamaya çevirir (metin ve vektörler seçilebilir kalır).
 
-    Görseller 8 bit gri JPEG olur, renk komutları (RGB/CMYK) gri komutlarına çevrilir.
-    Döner: {"gorsel": n, "icerik": m} (çevrilen görsel ve içerik akışı sayısı).
-    SINIRLAMA: Desen, gölgeleme ve ICC/Separation renk uzaylarındaki renkler değişmeyebilir.
+    Ayrıntı: ``src/pdfcore/grayscale.py``. Döner: {"gorsel": n, "icerik": m}.
     """
-    import io
+    from src.pdfcore.grayscale import convert_to_grayscale
 
     import pikepdf
-    from PIL import Image
 
-    op = (password or "").strip()
+    pdf = _open_pdf(input_path, password=password)
     try:
-        pdf = pikepdf.open(input_path, password=op) if op else pikepdf.open(input_path)
-    except pikepdf.PasswordError:
-        raise Exception("PDF şifreli; doğru parolayı girin.")
-    gorsel = icerik = 0
-    try:
-        gorulen: set = set()
-
-        def nesne_isle(obj) -> None:
-            nonlocal gorsel, icerik
-            try:
-                anahtar = obj.objgen
-            except Exception:
-                anahtar = None
-            if anahtar and anahtar != (0, 0):
-                if anahtar in gorulen:
-                    return
-                gorulen.add(anahtar)
-            res = obj.get("/Resources") if hasattr(obj, "get") else None
-            if res is not None:
-                xobjs = res.get("/XObject")
-                if xobjs is not None:
-                    for ad in list(xobjs.keys()):
-                        x = xobjs[ad]
-                        alt = str(x.get("/Subtype", ""))
-                        if alt == "/Image":
-                            k = x.objgen
-                            if k not in gorulen:
-                                gorulen.add(k)
-                                if _gorseli_griye_cevir(x, pikepdf, io, Image):
-                                    gorsel += 1
-                        elif alt == "/Form":
-                            if _icerik_akisini_griye_cevir(pdf, x, pikepdf):
-                                icerik += 1
-                            nesne_isle(x)
-
-        for page in pdf.pages:
-            for ic in (page.Contents if isinstance(page.get("/Contents"), pikepdf.Array) else [page.get("/Contents")]):
-                if ic is None:
-                    continue
-                if _icerik_akisini_griye_cevir(pdf, ic, pikepdf):
-                    icerik += 1
-            nesne_isle(page.obj)
+        sonuc = convert_to_grayscale(pdf)
         pdf.save(output_path, compress_streams=True, object_stream_mode=pikepdf.ObjectStreamMode.generate)
     finally:
         pdf.close()
-    return {"gorsel": gorsel, "icerik": icerik}
+    return sonuc
 
 
 _SAYFA_BOYUTLARI_MM = {
@@ -479,6 +361,98 @@ _SAYFA_BOYUTLARI_MM = {
     "letter": (215.9, 279.4),
     "legal": (215.9, 355.6),
 }
+
+
+def _sayfayi_olcekle(pdf, page, w: float, h: float, sx: float, sy: float, tasinan: set) -> tuple:
+    """Sayfanın görünür alanını (sx, sy) ile ölçekleyip w×h kâğıda ortalar; açıklamaları da taşır."""
+    import re
+
+    import pikepdf
+
+    x0, y0, x1, y1 = _pc.page_box(page)
+    e = (w - (x1 - x0) * sx) / 2.0 - sx * x0
+    f = (h - (y1 - y0) * sy) / 2.0 - sy * y0
+
+    def nokta(dizi) -> "pikepdf.Array":
+        return pikepdf.Array([round(float(v) * (sx if k % 2 == 0 else sy) + (e if k % 2 == 0 else f), 4)
+                              for k, v in enumerate(dizi)])
+
+    # Eski içerik tek bir form nesnesine alınır: içeride dengesiz q/Q olsa bile ölçek bozulmaz,
+    # kırpma kutusu dışındaki (gizli) içerik de kenar boşluğu açılınca görünmez.
+    kaynaklar = _pc._inherited(page, "/Resources", pikepdf.Dictionary())
+    page.contents_coalesce()
+    icerik = page.obj.get("/Contents")
+    form = pdf.make_stream(icerik.read_bytes() if icerik is not None else b"")
+    form["/Type"] = pikepdf.Name.XObject
+    form["/Subtype"] = pikepdf.Name.Form
+    form["/BBox"] = pikepdf.Array([x0, y0, x1, y1])
+    form["/Resources"] = kaynaklar
+    if "/Group" in page.obj:  # saydamlık grubu korunmazsa karışım renkleri değişir
+        form["/Group"] = page.obj["/Group"]
+    page.obj["/Resources"] = pikepdf.Dictionary(XObject=pikepdf.Dictionary(NbPg=form))
+    cizim = f"q {sx:.8f} 0 0 {sy:.8f} {e:.6f} {f:.6f} cm /NbPg Do Q\n"
+    page.obj["/Contents"] = pdf.make_stream(cizim.encode("ascii"))
+
+    for annot in page.obj.get("/Annots", []):
+        if annot.is_indirect:
+            if annot.objgen in tasinan:
+                continue
+            tasinan.add(annot.objgen)
+        for anahtar in ("/Rect", "/QuadPoints", "/L", "/Vertices", "/CL"):
+            if anahtar in annot:
+                annot[anahtar] = nokta(annot[anahtar])
+        if "/InkList" in annot:
+            annot["/InkList"] = pikepdf.Array([nokta(yol) for yol in annot["/InkList"]])
+        # Alan düzenlenince görüntüleyici yazıyı yeniden çizer; punto da kutuyla küçülsün.
+        for sahip in (annot, annot.get("/Parent")):
+            if sahip is None or "/DA" not in sahip:
+                continue
+            if sahip.is_indirect and sahip is not annot:
+                if sahip.objgen in tasinan:
+                    continue
+                tasinan.add(sahip.objgen)
+            da = bytes(sahip["/DA"]).decode("latin-1")
+            sahip["/DA"] = pikepdf.String(
+                re.sub(r"([\d.]+)(\s+Tf)", lambda m: f"{float(m.group(1)) * min(sx, sy):.2f}{m.group(2)}", da)
+            )
+
+    kutu = pikepdf.Array([0, 0, round(w, 4), round(h, 4)])
+    page.obj["/MediaBox"] = kutu
+    for anahtar in ("/CropBox", "/TrimBox", "/BleedBox", "/ArtBox"):
+        page.obj[anahtar] = kutu
+        del page.obj[anahtar]
+    return sx, sy, e, f
+
+
+def _hedefleri_olcekle(pdf, matrisler: dict) -> None:
+    """Yer imi ve iç bağlantılardaki konumları (ör. [sayfa /XYZ x y z]) yeni ölçeğe taşır."""
+    import pikepdf
+
+    # Her tür için dizideki x (0) / y (1) konumları.
+    eksenler = {"/XYZ": (0, 1), "/FitH": (1,), "/FitBH": (1,), "/FitV": (0,), "/FitBV": (0,), "/FitR": (0, 1, 0, 1)}
+
+    def gez(o) -> None:
+        if isinstance(o, pikepdf.Array):
+            if len(o) > 2 and isinstance(o[0], pikepdf.Dictionary) and isinstance(o[1], pikepdf.Name):
+                m = matrisler.get(o[0].objgen)
+                if m:
+                    for i, eksen in enumerate(eksenler.get(str(o[1]), ()), start=2):
+                        if i < len(o) and o[i] is not None:
+                            olcek, kayma = (m[0], m[2]) if eksen == 0 else (m[1], m[3])
+                            o[i] = round(float(o[i]) * olcek + kayma, 4)
+                    return
+            degerler = list(o)
+        elif isinstance(o, (pikepdf.Dictionary, pikepdf.Stream)):
+            degerler = [o[k] for k in o.keys()]
+        else:
+            return
+        for v in degerler:
+            # Dolaylı nesneler dıştaki döngüde bir kez gezilir.
+            if isinstance(v, (pikepdf.Array, pikepdf.Dictionary)) and not v.is_indirect:
+                gez(v)
+
+    for nesne in pdf.objects:
+        gez(nesne)
 
 
 def resize_pdf_pages(
@@ -492,7 +466,7 @@ def resize_pdf_pages(
     margin_mm: float = 0.0,
     password: Optional[str] = None,
 ) -> dict:
-    """Her sayfayı hedef kâğıt boyutuna getirir (vektör içerik korunur, görüntülenemez hale gelmez).
+    """Her sayfayı hedef kâğıt boyutuna getirir (vektör içerik, form, bağlantı ve yer imleri korunur).
 
     size: a3|a4|a5|a6|letter|legal|custom (custom_w_mm × custom_h_mm).
     orientation: auto (her sayfanın yönü korunur) | portrait | landscape.
@@ -513,40 +487,38 @@ def resize_pdf_pages(
         fit = "fit"
     marj = max(0.0, min(100.0, float(margin_mm))) * _MM
 
-    src = _open_pdf(input_path, password=password)
-    out = _pc.new_pdf()
+    # Sayfalar YENİDEN YARATILMAZ, yerinde ölçeklenir: doldurulabilir form, bağlantılar, notlar ve
+    # yer imleri belgede kalır. İçerik matrisle taşınır, açıklama kutuları aynı matrisle güncellenir.
+    pdf = _open_pdf(input_path, password=password)
     try:
-        n = len(src.pages)
-        for pno in range(n):
-            kw, kh = _pc.page_visual_size(src.pages[pno])
+        n = len(pdf.pages)
+        tasinan: set = set()
+        matrisler: dict = {}
+        for page in pdf.pages:
+            kw, kh = _pc.page_visual_size(page)
             w, h = w_mm * _MM, h_mm * _MM
             yatay = kw > kh
             if orientation == "landscape" or (orientation == "auto" and yatay):
                 w, h = max(w, h), min(w, h)
             else:
                 w, h = min(w, h), max(w, h)
-            out.add_blank_page(page_size=(w, h))
-            yeni = out.pages[len(out.pages) - 1]
-            hedef = (marj, marj, w - marj, h - marj)
-            hw, hh = hedef[2] - hedef[0], hedef[3] - hedef[1]
+            hw, hh = w - 2 * marj, h - 2 * marj
             if hw <= 0 or hh <= 0:
                 raise Exception("Boşluk sayfadan büyük.")
-            if fit == "stretch":
-                _pc.place_page(out, yeni, src, pno, hedef, keep_proportion=False)
-            elif fit == "fill":
-                oran = max(hw / kw, hh / kh)
-                gw, gh = kw * oran, kh * oran
-                dx = hedef[0] + (hw - gw) / 2
-                dy = hedef[1] + (hh - gh) / 2
-                # Taşan kısım sayfa sınırının dışında kaldığı için görünmez (kenar boşluğu 0 iken kesilir).
-                _pc.place_page(out, yeni, src, pno, (dx, dy, dx + gw, dy + gh), keep_proportion=True)
-            else:
-                _pc.place_page(out, yeni, src, pno, hedef, keep_proportion=True)
-        _pc.save_pdf(out, output_path)
+            sx, sy = hw / kw, hh / kh  # görünen eksenlerde
+            if fit == "fill":
+                sx = sy = max(sx, sy)
+            elif fit != "stretch":
+                sx = sy = min(sx, sy)
+            # /Rotate korunur; hesap sayfanın kendi (döndürülmemiş) koordinatlarında yapılır.
+            if _pc.page_rotation(page) in (90, 270):
+                w, h, sx, sy = h, w, sy, sx
+            matrisler[page.obj.objgen] = _sayfayi_olcekle(pdf, page, w, h, sx, sy, tasinan)
+        _hedefleri_olcekle(pdf, matrisler)
+        _pc.save_pdf(pdf, output_path)
         return {"sayfa": n, "genislik_mm": round(w_mm, 1), "yukseklik_mm": round(h_mm, 1)}
     finally:
-        out.close()
-        src.close()
+        pdf.close()
 
 
 def flip_pdf(
@@ -560,7 +532,7 @@ def flip_pdf(
     """Sayfaları ayna gibi çevirir: horizontal (soldan sağa), vertical (baş aşağı).
 
     Görünen yöne göre uygulanır (döndürülmüş sayfalarda da "yatay" ekrandaki yataydır).
-    Not: Etkileşimli form alanı/not gibi açıklamalar çevrilmez, yalnızca sayfa içeriği çevrilir.
+    Form değerleri ve notlar içerikle birlikte çevrilir (sayfaya işlenir, artık düzenlenemez).
     """
     import pikepdf
 
@@ -577,6 +549,9 @@ def flip_pdf(
         son = toplam if int(to_page) <= 0 else min(toplam, int(to_page))
         if ilk > son:
             raise Exception("Sayfa aralığı geçersiz.")
+        # Form kutuları ve notlar içerikle birlikte çevrilsin diye önce sayfaya işlenir.
+        if any("/Annots" in pdf.pages[i].obj for i in range(ilk - 1, son)):
+            _aciklamalari_sayfaya_isle(pdf)
         for i in range(ilk - 1, son):
             page = pdf.pages[i]
             kutu = [float(x) for x in (page.get("/CropBox") or page.MediaBox)]
@@ -634,6 +609,10 @@ def alternate_mix_pdfs(
                 if k < len(idx):
                     out.pages.append(d.pages[idx[k]])
         toplam = len(out.pages)
+        defaults: dict = {}
+        for d in docs:
+            _pc.collect_form_defaults(out, d, defaults)
+        _pc.rebuild_acroform(out, defaults)
         _pc.save_pdf(out, output_path)
         return {"sayfa": toplam, "belge": len(docs)}
     finally:
@@ -830,15 +809,24 @@ def split_pdf_advanced(
                 aralıklar.append((a, alt, f"{base_name}_{a + 1}-{alt + 1}"))
                 a = alt + 1
         elif mode == "outline":
-            toc = [t for t in _pc.get_toc(src) if t[0] == 1 and 1 <= t[2] <= n]
-            if not toc:
-                raise Exception("Bu PDF'te üst düzey yer imi (bookmark) bulunamadı.")
-            toc.sort(key=lambda t: t[2])
-            baslangiclar = []
-            for _lvl, baslik, sayfa in toc:
-                if baslangiclar and baslangiclar[-1][1] == sayfa - 1:
-                    continue  # aynı sayfada birden çok yer imi → ilki
-                baslangiclar.append((baslik, sayfa - 1))
+            tum = [t for t in _pc.fill_headings(_pc.get_toc(src)) if t[2] <= n]
+            if not tum:
+                raise Exception("Bu PDF'te yer imi (bookmark) bulunamadı.")
+            # En üst düzey tek parça veriyorsa (ör. tek kök: belge adı, altında bölümler) bir alt düzeye inilir.
+            baslangiclar: list = []
+            for duzey in sorted({t[0] for t in tum}):
+                secilen: dict = {}  # sayfa dizini -> (düzey, başlık); aynı sayfada ilk üst düzey adı
+                for lvl, baslik, sayfa in tum:
+                    if lvl > duzey:
+                        continue
+                    onceki = secilen.get(sayfa - 1)
+                    if onceki is None or (duzey > 1 and lvl > onceki[0]):
+                        secilen[sayfa - 1] = (lvl, baslik)
+                baslangiclar = [(secilen[a][1], a) for a in sorted(secilen)]
+                if len(baslangiclar) > 1 or (baslangiclar and baslangiclar[0][1] > 0):
+                    break
+            if len(baslangiclar) == 1 and baslangiclar[0][1] == 0:
+                raise Exception("Yer imlerinin hepsi ilk sayfayı gösteriyor; bölünecek bir şey yok.")
             if baslangiclar[0][1] > 0:
                 baslangiclar.insert(0, ("Giriş", 0))
             for idx, (baslik, a) in enumerate(baslangiclar):
@@ -1315,10 +1303,7 @@ def pdf_to_text(input_path: str, output_path: str, password: Optional[str] = Non
     with PdfiumReader(input_path, password) as okuyucu:
         lines: list[str] = []
         for i in range(len(okuyucu)):
-            text = okuyucu.text(i).strip()
-            if not text:
-                # Metin katmanı yok (taranmış/görüntü sayfa) → Tesseract OCR ile metni tanı.
-                text = ocr_page_text(okuyucu, i).strip()
+            text = page_text_with_ocr(okuyucu, i)
             if text:
                 lines.append(f"--- Sayfa {i + 1} ---")
                 lines.append(text)
@@ -1329,8 +1314,240 @@ def pdf_to_text(input_path: str, output_path: str, password: Optional[str] = Non
     return True
 
 
+def _alan_degeri(annot, anahtar):
+    """Form alanı özelliğini döndürür; özellik üst alandan (/Parent) miras alınmış olabilir."""
+    dugum, derinlik = annot, 0
+    while dugum is not None and derinlik < 32:
+        if anahtar in dugum:
+            return dugum[anahtar]
+        dugum, derinlik = dugum.get("/Parent"), derinlik + 1
+    return None
+
+
+def _renk_dizisi(dizi):
+    """PDF renk dizisini (gri / RGB / CMYK) 0–1 aralığında RGB'ye çevirir; yoksa None."""
+    if dizi is None:
+        return None
+    v = [float(x) for x in dizi]
+    if len(v) == 1:
+        return (v[0], v[0], v[0])
+    if len(v) == 3:
+        return (v[0], v[1], v[2])
+    if len(v) == 4:
+        c, m, y, k = v
+        return ((1 - c) * (1 - k), (1 - m) * (1 - k), (1 - y) * (1 - k))
+    return None
+
+
+def _yazi_bicimi(da: str):
+    """Alanın /DA metninden punto (0 = otomatik) ve yazı rengini okur."""
+    parcalar = (da or "").split()
+    punto, renk = 0.0, (0.0, 0.0, 0.0)
+    for i, p in enumerate(parcalar):
+        try:
+            if p == "Tf" and i >= 1:
+                punto = abs(float(parcalar[i - 1]))
+            elif p in ("g", "rg", "k"):
+                adet = {"g": 1, "rg": 3, "k": 4}[p]
+                if i >= adet:
+                    renk = _renk_dizisi(parcalar[i - adet:i]) or renk
+        except ValueError:
+            continue
+    return punto, renk
+
+
+def _satirlara_bol(metin: str, font: str, punto: float, genislik: float) -> list[str]:
+    satirlar: list[str] = []
+    for paragraf in metin.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        satir = ""
+        for kelime in paragraf.split(" "):
+            aday = f"{satir} {kelime}" if satir else kelime
+            if _ov.text_width(aday, font, punto) <= genislik:
+                satir = aday
+                continue
+            if satir:
+                satirlar.append(satir)
+            # Tek başına sığmayan kelime harf harf bölünür; hiçbir harf kaybolmaz.
+            satir = ""
+            for harf in kelime:
+                if satir and _ov.text_width(satir + harf, font, punto) > genislik:
+                    satirlar.append(satir)
+                    satir = ""
+                satir += harf
+        satirlar.append(satir)
+    return satirlar
+
+
+def _alan_gorunumu(pdf, annot, alan_turu: str, varsayilan_da: str, varsayilan_q: int) -> None:
+    """Yazı / seçim alanının (ya da görünümü hiç olmayan işaretli kutunun) görünümünü çizip
+    /AP olarak bağlar. PDF'in yerleşik yazı tiplerinde Ş, Ğ, İ, ı bulunmadığı için gömülü
+    Türkçe destekli yazı tipi kullanılır."""
+    import pikepdf
+    from reportlab.pdfgen import canvas as rl_canvas
+
+    x0, y0, x1, y1 = [float(v) for v in annot["/Rect"]]
+    en, boy = abs(x1 - x0), abs(y1 - y0)
+    if en < 1 or boy < 1:
+        return
+    mk = annot.get("/MK")
+    aci = (int(mk.get("/R", 0)) if mk is not None else 0) % 360
+    if aci in (90, 270):
+        en, boy = boy, en
+
+    font_yolu = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "..", "web", "backend", "app", "assets", "Roboto-Regular.ttf"
+    )
+    if not os.path.isfile(font_yolu):
+        # Sessizce eksik çıktı üretmektense işlem durur.
+        raise Exception("Form yazıları için gereken yazı tipi bulunamadı.")
+    font, _ = _ov.resolve_font(font_yolu)
+
+    tampon = io.BytesIO()
+    c = rl_canvas.Canvas(tampon, pagesize=(en, boy))
+    zemin = _renk_dizisi(mk.get("/BG")) if mk is not None else None
+    cerceve = _renk_dizisi(mk.get("/BC")) if mk is not None else None
+    if zemin:
+        c.setFillColorRGB(*zemin)
+        c.rect(0, 0, en, boy, stroke=0, fill=1)
+    if cerceve:
+        bs = annot.get("/BS")
+        kalinlik = float(bs.get("/W", 1)) if bs is not None else 1.0
+        if kalinlik > 0:
+            c.setStrokeColorRGB(*cerceve)
+            c.setLineWidth(kalinlik)
+            c.rect(kalinlik / 2, kalinlik / 2, en - kalinlik, boy - kalinlik, stroke=1, fill=0)
+
+    da = _alan_degeri(annot, "/DA")
+    punto, renk = _yazi_bicimi(str(da) if da is not None else varsayilan_da)
+    c.setFillColorRGB(*renk)
+    pay = 2.0
+
+    if alan_turu == "/Btn":
+        c.setFont(font, min(en, boy) * 0.85)
+        c.drawCentredString(en / 2, boy / 2 - min(en, boy) * 0.3, "X")
+    else:
+        deger = _alan_degeri(annot, "/V")
+        degerler = [] if deger is None else (list(deger) if isinstance(deger, pikepdf.Array) else [deger])
+        metinler = [str(d) for d in degerler]
+        secenekler = _alan_degeri(annot, "/Opt")
+        if alan_turu == "/Ch" and secenekler is not None:
+            # Seçim listesinde saklanan değer ile ekranda görünen yazı farklı olabilir.
+            gorunen = {str(o[0]): str(o[1]) for o in secenekler if isinstance(o, pikepdf.Array) and len(o) > 1}
+            metinler = [gorunen.get(m, m) for m in metinler]
+        metin = "\n".join(metinler)
+        bayrak = int(_alan_degeri(annot, "/Ff") or 0)
+        azami = int(_alan_degeri(annot, "/MaxLen") or 0)
+        hizalama = _alan_degeri(annot, "/Q")
+        hizalama = int(hizalama) if hizalama is not None else varsayilan_q
+        if alan_turu == "/Tx" and bayrak & (1 << 13):
+            metin = "*" * len(metin)
+        cok_satirli = (alan_turu == "/Tx" and bool(bayrak & (1 << 12))) or len(metinler) > 1
+        tarak = alan_turu == "/Tx" and bool(bayrak & (1 << 24)) and azami > 0 and not cok_satirli
+
+        if metin:
+            if cok_satirli:
+                boyut = punto or min(12.0, boy * 0.65)
+                satirlar = _satirlara_bol(metin, font, boyut, en - 2 * pay)
+                # Alana sığmıyorsa punto küçültülür; yazı kesilmez.
+                while len(satirlar) * boyut * 1.15 > boy - pay and boyut > 4:
+                    boyut -= 0.5
+                    satirlar = _satirlara_bol(metin, font, boyut, en - 2 * pay)
+                taban = boy - pay - boyut * 0.93
+            else:
+                boyut = punto or max(4.0, min(12.0, boy * 0.65))
+                if not tarak:
+                    genislik = _ov.text_width(metin, font, boyut)
+                    if genislik > en - 2 * pay:
+                        boyut = max(3.0, boyut * (en - 2 * pay) / genislik)
+                satirlar = [metin]
+                taban = (boy - boyut) / 2 + boyut * 0.22
+            c.setFont(font, boyut)
+            if tarak:
+                hucre = en / azami
+                for i, harf in enumerate(metin[:azami]):
+                    c.drawCentredString(hucre * (i + 0.5), taban, harf)
+            else:
+                for i, satir in enumerate(satirlar):
+                    y = taban - i * boyut * 1.15
+                    if hizalama == 1:
+                        c.drawCentredString(en / 2, y, satir)
+                    elif hizalama == 2:
+                        c.drawRightString(en - pay, y, satir)
+                    else:
+                        c.drawString(pay, y, satir)
+    c.showPage()
+    c.save()
+
+    with pikepdf.open(io.BytesIO(tampon.getvalue())) as gecici:
+        xobj = pdf.copy_foreign(gecici.make_indirect(gecici.pages[0].as_form_xobject()))
+    if aci:
+        xobj.Matrix = pikepdf.Array(
+            {90: [0, 1, -1, 0, boy, 0], 180: [-1, 0, 0, -1, en, boy], 270: [0, -1, 1, 0, 0, en]}.get(aci, [1, 0, 0, 1, 0, 0])
+        )
+    annot["/AP"] = pikepdf.Dictionary(N=xobj)
+    if alan_turu == "/Btn" and "/AS" in annot:
+        del annot["/AS"]
+
+
+def _form_gorunumlerini_hazirla(pdf) -> None:
+    """Düzleştirmeden önce her form alanının görünümünün güncel olmasını sağlar."""
+    import pikepdf
+
+    acro = pdf.Root.get("/AcroForm")
+    # NeedAppearances: dosyayı dolduran program görünümü güncellemediğini bildiriyor.
+    yenile = acro is not None and bool(acro.get("/NeedAppearances", False))
+    varsayilan_da = str(acro.get("/DA", "")) if acro is not None else ""
+    varsayilan_q = int(acro.get("/Q", 0)) if acro is not None else 0
+    for page in pdf.pages:
+        for annot in page.obj.get("/Annots", []):
+            if str(annot.get("/Subtype", "")) != "/Widget" or "/Rect" not in annot:
+                continue
+            alan_turu = str(_alan_degeri(annot, "/FT") or "")
+            gorunum = annot.get("/AP")
+            gorunum_var = gorunum is not None and "/N" in gorunum
+            if alan_turu in ("/Tx", "/Ch"):
+                if yenile or (not gorunum_var and _alan_degeri(annot, "/V") is not None):
+                    _alan_gorunumu(pdf, annot, alan_turu, varsayilan_da, varsayilan_q)
+            elif alan_turu == "/Btn":
+                deger = str(_alan_degeri(annot, "/V") or "/Off")
+                isaretli = deger != "/Off"
+                if not gorunum_var:
+                    basma_dugmesi = bool(int(_alan_degeri(annot, "/Ff") or 0) & (1 << 16))
+                    if isaretli and not basma_dugmesi:
+                        _alan_gorunumu(pdf, annot, alan_turu, varsayilan_da, varsayilan_q)
+                elif yenile or "/AS" not in annot:
+                    durumlar = gorunum["/N"]
+                    if isinstance(durumlar, pikepdf.Dictionary):
+                        annot["/AS"] = pikepdf.Name(deger if deger in durumlar else "/Off")
+    if yenile:
+        del acro["/NeedAppearances"]
+
+
+def _aciklamalari_sayfaya_isle(pdf) -> None:
+    """Form değerlerini ve görünür açıklamaları sayfa içeriğine işler; form kutuları kalkar."""
+    import pikepdf
+
+    _form_gorunumlerini_hazirla(pdf)
+    # ÖNCE görünümler sayfaya işlenir; açıklama nesneleri ancak bundan sonra kalkar.
+    pdf.flatten_annotations("all")
+    # Geriye kalan form kutuları boş / gizlidir (görünümü olmayan imza alanı vb.).
+    for page in pdf.pages:
+        if "/Annots" in page.obj:
+            kalan = [a for a in page.obj["/Annots"] if str(a.get("/Subtype", "")) != "/Widget"]
+            if kalan:
+                page.obj["/Annots"] = pikepdf.Array(kalan)
+            else:
+                del page.obj["/Annots"]
+    if "/AcroForm" in pdf.Root:
+        del pdf.Root["/AcroForm"]
+
+
 def flatten_pdf(input_path: str, output_path: str, password: Optional[str] = None) -> bool:
-    """Etkileşimli form alanlarını ve açıklamaları PDF içeriğine gömer (düzleştirir)."""
+    """Form alanlarını ve görünür açıklamaları sayfa içeriğine işler (düzleştirir).
+
+    Yazılan değerler, işaretler ve notlar sayfada kalır; yalnız artık değiştirilemez olurlar.
+    Bağlantılar korunur, gizli alanlar sayfaya işlenmez.
+    """
     try:
         import pikepdf
     except ImportError as e:
@@ -1340,22 +1557,7 @@ def flatten_pdf(input_path: str, output_path: str, password: Optional[str] = Non
         # pikepdf password varsayılanı "" (parolasız); None geçmek bazı sürümlerde
         # TypeError verir. Her zaman string geçiyoruz.
         with pikepdf.open(input_path, password=op) as pdf:
-            # Form alanlarını sil — içerik zaten sayfaya render edilmiş olarak kalır
-            if "/AcroForm" in pdf.Root:
-                del pdf.Root["/AcroForm"]
-            for page in pdf.pages:
-                if "/Annots" in page:
-                    annots = page["/Annots"]
-                    keep = []
-                    for annot in annots:
-                        atype = str(annot.get("/Subtype", ""))
-                        if atype not in ("/Widget", "/FreeText", "/Stamp", "/Highlight",
-                                         "/Underline", "/StrikeOut", "/Squiggly", "/Caret"):
-                            keep.append(annot)
-                    if keep:
-                        page["/Annots"] = pikepdf.Array(keep)
-                    else:
-                        del page["/Annots"]
+            _aciklamalari_sayfaya_isle(pdf)
             pdf.save(output_path, compress_streams=True)
     except pikepdf.PasswordError:
         raise Exception("PDF şifreli; düzleştirmek için doğru parolayı girin.")
@@ -1392,7 +1594,7 @@ def pdf_to_images_zip(
         raise Exception("Görüntü formatı jpg, png veya tiff olmalıdır.")
     ext = "png" if fmt == "png" else ("tiff" if fmt in ("tif", "tiff") else "jpg")
     pwd = (password or "").strip()
-    _open_pdf_reader(pdf_path, password=password)
+    ensure_pdf_openable(pdf_path, password=password)
     n = get_num_pages(pdf_path, password=password)
 
     # Tek sayfa işlendiği için ek iş parçacığı kazanç sağlamaz, yalnızca bellek
@@ -1440,6 +1642,40 @@ def pdf_to_images_zip(
     return zip_path
 
 
+def _gomulu_gorsel_baytlari(nesne) -> tuple[bytes, str]:
+    """Gömülü bir görselin baytlarını ve uzantısını döndürür.
+
+    Saydamlık maskesi (SMask) olan görseller (logo, şeffaf PNG) düz çıkarılınca
+    şeffaflığı kaybeder ve arkası siyah/renkli görünür. Bu durumda ana görsel ile
+    maske birleştirilip şeffaf bir PNG üretilir. Maskesi olmayanlar özgün biçimiyle
+    (JPEG/PNG…) hiç yeniden kodlanmadan çıkarılır.
+    """
+    from pikepdf import PdfImage
+
+    try:
+        maske = nesne.get("/SMask")
+    except Exception:
+        maske = None
+    if maske is not None:
+        try:
+            ana = PdfImage(nesne).as_pil_image()
+            alfa = PdfImage(maske).as_pil_image().convert("L")
+            if alfa.size != ana.size:
+                alfa = alfa.resize(ana.size)
+            if ana.mode not in ("RGB", "RGBA", "L", "LA"):
+                ana = ana.convert("RGB")
+            ana = ana.convert("RGBA")
+            ana.putalpha(alfa)
+            tampon = io.BytesIO()
+            ana.save(tampon, format="PNG")
+            return tampon.getvalue(), ".png"
+        except Exception:
+            pass  # maske çözülemezse düz çıkarmaya düş
+    tampon = io.BytesIO()
+    uzanti = PdfImage(nesne).extract_to(stream=tampon)
+    return tampon.getvalue(), uzanti
+
+
 def extract_images_zip(
     pdf_path: str,
     workdir: str,
@@ -1476,9 +1712,7 @@ def extract_images_zip(
                         continue
                     gorulen.add(kimlik)
                     try:
-                        buf = io.BytesIO()
-                        uzanti = PdfImage(nesne).extract_to(stream=buf)
-                        veri = buf.getvalue()
+                        veri, uzanti = _gomulu_gorsel_baytlari(nesne)
                     except Exception:
                         continue
                     if not veri:
@@ -1565,6 +1799,8 @@ def render_url_via_browser(
     output_path: str,
     request_guard: Optional[Callable[[str], bool]] = None,
     timeout_ms: int = 45000,
+    proxy_server: Optional[str] = None,
+    html: Optional[str] = None,
 ) -> bool:
     """Gerçek Chromium (Playwright) ile URL'yi olduğu gibi PDF'e basar.
 
@@ -1574,9 +1810,9 @@ def render_url_via_browser(
     (flexbox/grid, webfont) düzgün işleyemediği için stilsiz, bozuk karakterli
     çıktı veriyordu; bu fonksiyon birincil motor olarak onların yerini alır.
 
-    request_guard verilirse, sayfanın yaptığı HER alt istek (görsel/CSS/font)
-    bu callback'ten geçer — SSRF/DNS-rebinding koruması ana belgeyle sınırlı
-    kalmaz, tüm kaynaklara uygulanır. Playwright kurulu değilse veya render
+    request_guard her istekte çağrılır (önbellek yok). proxy_server verilirse tarayıcının TÜM
+    trafiği (yönlendirmeler ve sonradan gezinme dahil, localhost da) o vekilden geçer.
+    html verilirse adres yerine bu metin, JavaScript kapalı olarak basılır. Playwright kurulu değilse veya render
     başarısız olursa False döner (çağıran yedek motora düşer).
     """
     try:
@@ -1585,40 +1821,31 @@ def render_url_via_browser(
         return False
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
+            launch_args: dict = {
+                "args": [
+                    "--no-sandbox",
+                    "--disable-dev-shm-usage",
+                    "--disable-quic",
+                    "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
+                ]
+            }
+            if proxy_server:
+                launch_args["proxy"] = {"server": proxy_server, "bypass": "<-loopback>"}
+            browser = p.chromium.launch(**launch_args)
             try:
                 context = browser.new_context(
                     user_agent="Mozilla/5.0 (compatible; PDFPlatformBot/1.0; +https://pdfplatform.app)",
+                    service_workers="block",
+                    java_script_enabled=html is None,
                 )
                 page = context.new_page()
                 if request_guard is not None:
-                    # Host başına önbellek: aynı alan adına (ör. Wikipedia'da
-                    # tek sayfa ~40 alt istek yapıyor, çoğu aynı CDN host'una)
-                    # her seferinde DNS sorgusu yapmak hem yavaş hem de
-                    # Playwright'ın eşzamanlı istek dağıtıcısında ara sıra
-                    # yarış durumuna (route.request erişiminde TypeError)
-                    # yol açıp ana belge isteğini iptal ettirebiliyordu —
-                    # kullanıcıya boş sayfa olarak yansıyordu.
-                    _guard_cache: Dict[str, bool] = {}
-
                     # DİKKAT: Playwright, handler'ın parametre SAYISINA bakıp
                     # 2+ parametreli fonksiyonları (route, request) ikilisiyle
-                    # çağırıyor. request_guard/_guard_cache'i "varsayılan
-                    # parametre" hilesiyle bağlamak handler'ı 2 parametreliymiş
-                    # gibi gösteriyor; Playwright ikinci argümana GERÇEK
-                    # request nesnesini basıp closure'ı bozuyordu (ana belge
-                    # isteği sessizce iptal oluyor, kullanıcı boş PDF görüyordu).
-                    # Bu yüzden TEK parametreli, dış değişkenlere closure ile
-                    # erişen bir fonksiyon kullanılmalı.
+                    # çağırıyor; bu yüzden handler TEK parametreli olmalı.
                     def _route(route):
                         try:
-                            req_url = route.request.url
-                            host = urlsplit(req_url).netloc
-                            if host in _guard_cache:
-                                allowed = _guard_cache[host]
-                            else:
-                                allowed = bool(request_guard(req_url))
-                                _guard_cache[host] = allowed
+                            allowed = bool(request_guard(route.request.url))
                         except Exception:
                             allowed = False
                         try:
@@ -1630,7 +1857,10 @@ def render_url_via_browser(
                             pass
                     page.route("**/*", _route)
                 try:
-                    page.goto(url, wait_until="networkidle", timeout=timeout_ms)
+                    if html is not None:
+                        page.set_content(html, wait_until="load", timeout=timeout_ms)
+                    else:
+                        page.goto(url, wait_until="networkidle", timeout=timeout_ms)
                 except _PwError:
                     # Ağ hiç durulmadı (ör. sürekli analytics isteği) — sayfa
                     # yine de DOM'a yüklenmiş olabilir, elimizdekiyle devam et.
@@ -1649,7 +1879,67 @@ def render_url_via_browser(
     return os.path.isfile(output_path) and os.path.getsize(output_path) > 32
 
 
-def html_to_pdf_file(html: str, output_path: str, base_url: Optional[str] = None) -> bool:
+def _uzak_kaynaklari_sok(html_text: str) -> str:
+    """Gömülü olmayan her kaynağı (görsel, stil, çerçeve, @import, url()) HTML'den çıkarır."""
+    from html import escape
+    from html.parser import HTMLParser
+
+    atilan = {"script", "iframe", "frame", "frameset", "object", "embed", "applet", "link", "base", "meta"}
+    adresli = {"src", "srcset", "background", "poster", "data", "href", "xlink:href", "lowsrc", "dynsrc",
+               "action", "formaction", "archive", "codebase", "code", "profile", "manifest"}
+
+    def css_guvenli(css: str) -> bool:
+        d = css.lower()
+        return not any(k in d for k in ("url", "@import", "\\", "image-set", "expression"))
+
+    class _Suzgec(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__(convert_charrefs=True)
+            self.out: list[str] = []
+            self.raw: Optional[str] = None  # içinde olunan script/style
+            self.css: list[str] = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag in ("script", "style"):
+                self.raw, self.css = tag, []
+                return
+            if tag in atilan:
+                return
+            parts = [tag]
+            for name, value in attrs:
+                value = value or ""
+                if name.startswith("on") or (name == "style" and not css_guvenli(value)):
+                    continue
+                if name in adresli and not (tag == "a" and name == "href"):
+                    if not value.strip().lower().startswith(("data:", "#")):
+                        continue
+                parts.append(f'{name}="{escape(value)}"')
+            self.out.append("<" + " ".join(parts) + ">")
+
+        def handle_endtag(self, tag):
+            if tag == self.raw:
+                css = "".join(self.css)
+                if tag == "style" and css_guvenli(css):
+                    self.out.append(f"<style>{css}</style>")
+                self.raw = None
+            elif tag not in atilan:
+                self.out.append(f"</{tag}>")
+
+        def handle_data(self, data):
+            if self.raw:
+                self.css.append(data)
+            else:
+                self.out.append(escape(data, quote=False))
+
+    f = _Suzgec()
+    f.feed(html_text or "")
+    f.close()
+    return '<meta charset="utf-8">' + "".join(f.out)
+
+
+def html_to_pdf_file(
+    html: str, output_path: str, base_url: Optional[str] = None, allow_remote: bool = True
+) -> bool:
     """Önce wkhtmltopdf (daha uyumlu), sonra xhtml2pdf dener.
 
     Bu, render_url_via_browser (Playwright) kullanılamadığında ya da ham HTML
@@ -1657,6 +1947,17 @@ def html_to_pdf_file(html: str, output_path: str, base_url: Optional[str] = None
     wkhtmltopdf sistemde yoksa xhtml2pdf ile devam eder (sınırlı CSS desteği).
     Her ikisi de başarısız olursa kullanıcı dostu bir hata mesajı fırlatır.
     """
+    ek_bayraklar: list[str] = []
+    if not allow_remote:
+        # Web sunucusu: kullanıcı HTML'i iç ağa istek attıramasın. Kaynaklar sökülür; kaçan olursa
+        # wkhtmltopdf kapalı bir vekile yönlendirildiği için dışarı çıkamaz.
+        html = _uzak_kaynaklari_sok(html)
+        base_url = None
+        ek_bayraklar = [
+            "--proxy", "http://127.0.0.1:9",
+            "--load-error-handling", "ignore",
+            "--load-media-error-handling", "ignore",
+        ]
     wk = shutil.which("wkhtmltopdf")
     if wk:
         # NOT: pdfkit (Python sarmalayıcısı) CVE-2025-26240 nedeniyle kaldırıldı;
@@ -1676,6 +1977,7 @@ def html_to_pdf_file(html: str, output_path: str, base_url: Optional[str] = None
                     "--disable-javascript",
                     "--disable-local-file-access",
                     "--disable-smart-shrinking",
+                    *ek_bayraklar,
                     "-",  # HTML'i stdin'den oku
                     output_path,
                 ],
@@ -1724,6 +2026,7 @@ def html_to_pdf_file(html: str, output_path: str, base_url: Optional[str] = None
                 dest=out,
                 encoding="utf-8",
                 path_base=base_url or None,
+                link_callback=None if allow_remote else (lambda uri, _rel: uri if uri.startswith("data:") else ""),
             )
         return not status.err and os.path.isfile(output_path) and os.path.getsize(output_path) > 32
 
@@ -1845,6 +2148,89 @@ def _slayta_gorunmez_metin(slide, sayfa, slide_w, slide_h, sayfa_w_pt, sayfa_h_p
     return eklenen
 
 
+_YAZI_PARCA_SAYFA = 25
+
+
+class _ParcaliYaziOkuyucu:
+    """pdfplumber ile sayfa yazısını PARÇA PARÇA okur.
+
+    pdfminer açık belgede okuduğu her nesneyi (taranmış sayfaların görüntüleri dâhil) elinde tutar;
+    sayfa önbelleğini boşaltmak yetmez, bellek dosya boyutuyla büyür. Belge her
+    ``_YAZI_PARCA_SAYFA`` sayfada bir kapatılıp yalnız sıradaki sayfalar için yeniden açılır.
+    Ölçüm (2026-12-01, 500 sayfalık 465 MB taranmış belge): bu ve ``ensure_pdf_openable`` ile
+    tepe bellek 1964 MB → 605 MB; çıktı ve süre aynı.
+    """
+
+    def __init__(self, yol: str, parola: str, sayfa_sayisi: int) -> None:
+        self._yol, self._parola, self._n = yol, parola or "", sayfa_sayisi
+        self._belge = None
+        self._bas = -1
+
+    def sayfa(self, i: int):
+        """0 tabanlı sayfa; yazı katmanı okunamıyorsa None."""
+        import gc
+
+        import pdfplumber
+
+        if not 0 <= i < self._n:
+            return None
+        bas = i - i % _YAZI_PARCA_SAYFA
+        if bas != self._bas:
+            self.kapat()
+            gc.collect()  # pdfminer nesneleri birbirine bağlı: döngüler hemen toplanmalı
+            self._bas = bas
+            try:
+                numaralar = list(range(bas + 1, min(bas + _YAZI_PARCA_SAYFA, self._n) + 1))
+                self._belge = pdfplumber.open(self._yol, password=self._parola, pages=numaralar)
+            except Exception:
+                self._belge = None
+        if self._belge is None or i - bas >= len(self._belge.pages):
+            return None
+        return self._belge.pages[i - bas]
+
+    def birak(self, i: int) -> None:
+        if self._belge is None or not 0 <= i - self._bas < len(self._belge.pages):
+            return
+        try:
+            s = self._belge.pages[i - self._bas]
+            s.flush_cache()
+            s.get_textmap.cache_clear()
+        except Exception:
+            pass
+
+    def kapat(self) -> None:
+        belge, self._belge = self._belge, None
+        if belge is not None:
+            try:
+                belge.close()
+            except Exception:
+                pass
+
+
+_SLAYT_PNG_ESIK = 400 * 1024
+
+
+def _slayt_resmi_kaydet(im, png_yolu: str) -> str:
+    """Slayta konacak sayfa görüntüsünü yazar; dönüş: kullanılacak dosya.
+
+    Düz yazı/çizim sayfaları PNG kalır (küçük ve kayıpsız). Taranmış ya da fotoğraf ağırlıklı sayfada
+    PNG sayfa başına MB'larca yer tutar (500 sayfada 1,1 GB sunum, 1,7 GB bellek); bunlar yüksek
+    kaliteli, renk örneklemesi düşürülmemiş JPEG olur (ölçüm: 2352 KB → 835 KB, PSNR 40 dB).
+    """
+    im.save(png_yolu, "PNG")
+    png_boyut = os.path.getsize(png_yolu)
+    if png_boyut <= _SLAYT_PNG_ESIK:
+        return png_yolu
+    jpg_yolu = png_yolu[:-4] + ".jpg"
+    rgb = im if im.mode in ("RGB", "L") else im.convert("RGB")
+    rgb.save(jpg_yolu, "JPEG", quality=92, subsampling=0, optimize=True)
+    if os.path.getsize(jpg_yolu) < png_boyut * 0.6:
+        os.remove(png_yolu)
+        return jpg_yolu
+    os.remove(jpg_yolu)
+    return png_yolu
+
+
 def pdf_to_pptx(
     pdf_path: str,
     pptx_path: str,
@@ -1857,20 +2243,41 @@ def pdf_to_pptx(
     from pptx.util import Emu
     import pdfplumber
 
+    from src.pdfcore.orientation import upright_copy
+
+    # Yan / ters görünen sayfalar slaytta da yan kalır ve yazıları düzenlenemez (resme gömülür):
+    # önce metin yönüne göre düzeltilmiş kopya çıkarılır (PDF→Word/Excel ile aynı).
+    with tempfile.TemporaryDirectory() as yon_dir:
+        duz = upright_copy(pdf_path, yon_dir, password)
+        if duz != pdf_path:
+            return pdf_to_pptx(duz, pptx_path, None, dpi=dpi, progress_callback=progress_callback)
+
     pwd = (password or "").strip()
-    _open_pdf_reader(pdf_path, password=password)
+    ensure_pdf_openable(pdf_path, password=password)
     n = get_num_pages(pdf_path, password=password)
 
     # Sayfa sayfa ve tek iş parçacığıyla — PDF→Görsel ile aynı sebep: 300 DPI'da
     # birkaç sayfayı birden açmak 512 MB'lık sunucuda süreci öldürüyor ve TÜM
     # servisi düşürüyordu. Uzun belgelerde çözünürlük de otomatik düşer.
     guvenli_dpi = _guvenli_raster_dpi(n, int(dpi))
+    # Düzenlenebilir sunum: yazı gerçek metin kutusu, şekil/resim arka planda. NB_PPT_EDITABLE=0 ile kapatılır;
+    # herhangi bir hata olursa aşağıdaki eski (resim + görünmez metin) yola düşülür.
+    if os.environ.get("NB_PPT_EDITABLE", "1").strip() != "0":
+        try:
+            from src.pdf_to_pptx_editable import pdf_to_pptx_editable
+
+            if pdf_to_pptx_editable(pdf_path, pptx_path, password=pwd or None,
+                                    progress_callback=progress_callback, dpi=float(guvenli_dpi)):
+                return True
+        except Exception as exc:
+            if "iptal" in str(exc).lower():
+                raise
     # PDF'in gerçek sayfa boyutunu al (ilk sayfa referans)
     # pdfplumber sayfa boyutunu pt cinsinden verir; 1 pt = 12700 EMU
     PT_TO_EMU = 12700
     page_w_pt, page_h_pt = 595.0, 842.0  # A4 varsayılan
     try:
-        with pdfplumber.open(pdf_path, password=pwd or "") as _pdf:
+        with pdfplumber.open(pdf_path, password=pwd or "", pages=[1]) as _pdf:
             if _pdf.pages:
                 p0 = _pdf.pages[0]
                 page_w_pt = float(p0.width)
@@ -1894,14 +2301,7 @@ def pdf_to_pptx(
     # Metin katmanı için pdfplumber belgesi döngü boyunca açık kalır. Sayfalar
     # tembel yüklenir ve her sayfadan sonra önbelleği boşaltılır: 200 sayfalık bir
     # belgede bellek sayfa sayısıyla büyümesin (sunucu 512 MB ile çalışıyor).
-    _pdfplumber_belge = None
-    _pdfplumber_sayfalari = None
-    try:
-        _pdfplumber_belge = pdfplumber.open(pdf_path, password=pwd or "")
-        _pdfplumber_sayfalari = _pdfplumber_belge.pages
-    except Exception:
-        _pdfplumber_belge = None
-        _pdfplumber_sayfalari = None
+    _yazi = _ParcaliYaziOkuyucu(pdf_path, pwd, n)
 
     _done = 0
     for start in range(1, n + 1, _RASTER_PAGE_BATCH):
@@ -1918,7 +2318,7 @@ def pdf_to_pptx(
             fd, tmp = tempfile.mkstemp(suffix=".png")
             os.close(fd)
             try:
-                im.save(tmp, "PNG")
+                resim_yolu = _slayt_resmi_kaydet(im, tmp)
                 img_w_px, img_h_px = im.size
                 # En-boy oranını koruyarak slayta sığdır (letterbox)
                 scale = min(slide_w / img_w_px, slide_h / img_h_px)
@@ -1926,43 +2326,26 @@ def pdf_to_pptx(
                 pic_h = Emu(int(img_h_px * scale))
                 left = Emu(int((slide_w - pic_w) / 2))
                 top = Emu(int((slide_h - pic_h) / 2))
-                slide.shapes.add_picture(tmp, left, top, width=pic_w, height=pic_h)
+                slide.shapes.add_picture(resim_yolu, left, top, width=pic_w, height=pic_h)
                 # Görselin üzerine seçilebilir (görünmez) metin katmanı.
                 try:
-                    if _pdfplumber_sayfalari is not None:
-                        _sayfa_no = _done - 1
-                        if 0 <= _sayfa_no < len(_pdfplumber_sayfalari):
-                            _slayta_gorunmez_metin(
-                                slide,
-                                _pdfplumber_sayfalari[_sayfa_no],
-                                slide_w,
-                                slide_h,
-                                page_w_pt,
-                                page_h_pt,
-                            )
+                    _sayfa = _yazi.sayfa(_done - 1)
+                    if _sayfa is not None:
+                        _slayta_gorunmez_metin(slide, _sayfa, slide_w, slide_h, page_w_pt, page_h_pt)
                 except Exception:
                     # Metin katmanı eklenemezse slayt yine geçerlidir (yalnız görsel).
                     pass
             finally:
-                try:
-                    os.remove(tmp)
-                except OSError:
-                    pass
+                for gecici in (tmp, tmp[:-4] + ".jpg"):
+                    try:
+                        os.remove(gecici)
+                    except OSError:
+                        pass
             # Sayfa önbelleğini bırak: uzun belgelerde bellek birikmesin.
-            try:
-                if _pdfplumber_sayfalari is not None and 0 <= _done - 1 < len(_pdfplumber_sayfalari):
-                    _s = _pdfplumber_sayfalari[_done - 1]
-                    _s.flush_cache()
-                    _s.get_textmap.cache_clear()
-            except Exception:
-                pass
+            _yazi.birak(_done - 1)
             del im
 
-    if _pdfplumber_belge is not None:
-        try:
-            _pdfplumber_belge.close()
-        except Exception:
-            pass
+    _yazi.kapat()
 
     prs.save(pptx_path)
     return True

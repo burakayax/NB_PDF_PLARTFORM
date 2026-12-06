@@ -1,3 +1,4 @@
+import { BOOKKEEPING_OPS } from "../ai/redact-access.js";
 import { timingSafeEqual } from "node:crypto";
 import type { Request, Response } from "express";
 import { HttpError } from "../../lib/http-error.js";
@@ -78,7 +79,7 @@ async function dayCore(ymd: string, adminIds: string[]): Promise<DayCore> {
     prisma.paymentCheckout.count({ where: { completedAt: day, userId: notAdmin } }),
     prisma.paymentCheckout.count({ where: { refundedAt: day, userId: notAdmin } }),
     prisma.operationLog.count({ where: { createdAt: day, userId: notAdmin } }),
-    prisma.aiRequestLog.count({ where: { createdAt: day, userId: notAdmin } }),
+    prisma.aiRequestLog.count({ where: { createdAt: day, userId: notAdmin, op: { notIn: BOOKKEEPING_OPS } } }),
   ]);
   return { newUsers, activeUsers, pageViews, visitors, paid, refunds, operations, aiRequests };
 }
@@ -132,7 +133,7 @@ export async function buildNightlySummary(ymd: string) {
     prisma.operationLog.groupBy({ by: ["toolType"], where: { createdAt: day, userId: notAdmin }, _count: { _all: true }, orderBy: { _count: { toolType: "desc" } }, take: 10 }),
     prisma.clientErrorLog.count({ where: { createdAt: day } }),
     prisma.pageView.groupBy({ by: ["path"], where: viewWhere, _count: { _all: true }, orderBy: { _count: { path: "desc" } }, take: 8 }),
-    prisma.aiRequestLog.groupBy({ by: ["op"], where: { createdAt: day, userId: notAdmin }, _count: { _all: true }, _sum: { units: true }, orderBy: { _count: { op: "desc" } } }),
+    prisma.aiRequestLog.groupBy({ by: ["op"], where: { createdAt: day, userId: notAdmin, op: { notIn: BOOKKEEPING_OPS } }, _count: { _all: true }, _sum: { units: true }, orderBy: { _count: { op: "desc" } } }),
     prisma.cancellationFeedback.groupBy({ by: ["reason"], where: { createdAt: day, userId: notAdmin }, _count: { _all: true } }),
     loadServiceStatus(start, end).catch(() => null),
     gotenbergStatus(),

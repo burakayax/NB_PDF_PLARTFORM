@@ -1,3 +1,4 @@
+import { isDemoUser } from "../demo/demo.state.js";
 import type { Request, Response } from "express";
 import { z } from "zod";
 
@@ -9,11 +10,16 @@ import {
   incrementQuota,
   checkAndIncrementQuota,
   getQuotaSummary,
+  chargeExtraOperations,
+  operationWeight,
 } from "../../lib/quota.js";
+import { MAX_SERVER_BATCH } from "../../lib/plan-catalogue.js";
 import { canExecute } from "./entitlement.engine.js";
 import { notePdfHeartbeat, recordHttpFailure } from "../../lib/service-health.js";
+import { recordToolCall } from "../../lib/tool-call-log.js";
 import { consumeEditorDownload, peekEditorDownload } from "./editor-download.service.js";
 import { downloadLogCreateSchema, entitlementBodySchema } from "./entitlement.schema.js";
+import { getSpendableBonus } from "../ai/ai.quota.js";
 
 function clientIpFromRequest(request: Request): string | null {
   const xff = request.headers["x-forwarded-for"];
@@ -48,6 +54,7 @@ export async function entitlementCheckController(
   response.status(200).json({
     allowed: result.allowed,
     reason: result.reason ?? (result.allowed ? "quota_available" : "quota_exceeded"),
+    message: result.message ?? null,
     cost: 0,
     creditsBefore: 0,
     creditsAfter: 0,
@@ -58,7 +65,21 @@ export async function entitlementCheckController(
     resetAt: result.resetAt?.toISOString() ?? null,
     watermarkEnabled: result.watermarkEnabled ?? false,
     fileSizeLimitMB: result.fileSizeLimitMB ?? 999999,
+    plan: result.plan ?? null,
   });
+}
+
+/** POST /api/entitlement/charge-extra — toplu işlemin ek dosyaları için hak düşer. */
+export async function chargeExtraController(request: Request, response: Response) {
+  const userId = request.authUser?.id;
+  if (!userId) {
+    throw new HttpError(401, "Authentication is required.");
+  }
+  const { toolId, files } = z
+    .object({ toolId: z.string().trim().min(1).max(64), files: z.number().int().min(2).max(MAX_SERVER_BATCH) })
+    .parse(request.body);
+  const charged = await chargeExtraOperations(userId, (files - 1) * operationWeight(toolId));
+  response.status(200).json({ ok: true, charged });
 }
 
 /**
@@ -133,7 +154,7 @@ export async function entitlementBalanceController(
   }
 
   // Hoş geldin hediyesi / satın alınmış AI kredisi (ücretsiz üyede AI araçlarını açar).
-  const aiRow = await prisma.user.findUnique({ where: { id: userId }, select: { bonusAiCredits: true } });
+  const aiBonusCredits = await getSpendableBonus(userId, summary.plan, request.authUser?.role);
 
   // Ücretli planlar için abonelik başlangıç ve bitiş tarihleri
   let subscriptionExpiry: string | null = null;
@@ -178,7 +199,7 @@ export async function entitlementBalanceController(
     // Süreli (geçici) plan: bitiş tarihi + bitince dönülecek plan (yoksa null).
     overrideExpiresAt: summary.overrideExpiresAt,
     basePlan: summary.basePlan,
-    aiBonusCredits: Math.max(0, aiRow?.bonusAiCredits ?? 0),
+    aiBonusCredits,
   });
 }
 
@@ -242,6 +263,7 @@ export async function downloadLogCreateController(
   const row = await prisma.downloadLog.create({
     data: {
       userId,
+      isDemo: await isDemoUser(userId),
       resultId: body.resultId,
       toolId: body.toolId,
       clientIp: clientIpFromRequest(request),
@@ -379,6 +401,7 @@ export async function outputRecordController(request: Request, response: Respons
     await prisma.outputRecord.create({
       data: {
         userId: user.id,
+        isDemo: await isDemoUser(user.id),
         toolId: body.toolId,
         resultId: body.resultId,
         fileSha256: body.sha256.toLowerCase(),
@@ -397,13 +420,31 @@ export async function outputRecordController(request: Request, response: Respons
 }
 
 const serviceEventSchema = z.object({
-  kind: z.enum(["heartbeat", "http_5xx"]),
+  kind: z.enum(["heartbeat", "http_5xx", "tool_call"]),
   component: z.literal("pdf"),
   ok: z.boolean().optional(),
   latencyMs: z.number().int().min(0).max(600_000).optional(),
   path: z.string().max(300).optional(),
-  status: z.number().int().min(500).max(599).optional(),
-});
+  status: z.number().int().min(100).max(599).optional(),
+  // Kalp atışı ekleri: süreç kimliği (yeniden başlatma tespiti), bellek, sürmekte olan işlemler.
+  bootId: z.string().max(64).optional(),
+  rssMb: z.number().min(0).max(100_000).optional(),
+  inflight: z
+    .array(
+      z.object({
+        tool: z.string().max(200),
+        ageSec: z.number().min(0).max(100_000),
+        sizeKb: z.number().min(0).max(10_000_000).nullable().optional(),
+        token: z.string().max(4000).optional(),
+      }),
+    )
+    .max(20)
+    .optional(),
+  // Araç çağrısı: süre, dosya boyutu ve (doğrulanıp atılacak) oturum anahtarı.
+  durationMs: z.number().min(0).max(3_600_000).optional(),
+  sizeKb: z.number().min(0).max(10_000_000).optional(),
+  token: z.string().max(4000).optional(),
+}).refine((b) => b.kind !== "http_5xx" || b.status === undefined || b.status >= 500, { message: "http_5xx için durum 500+ olmalı." });
 
 /**
  * POST /api/entitlement/internal/service-event — PDF API'nin kalp atışı ve 5xx bildirimi (X-Internal-Secret).
@@ -418,8 +459,22 @@ export async function serviceEventController(request: Request, response: Respons
   }
   const body = serviceEventSchema.parse(request.body);
   if (body.kind === "heartbeat") {
-    await notePdfHeartbeat(body.ok !== false, body.latencyMs);
-  } else if (body.path && body.status) {
+    await notePdfHeartbeat(body.ok !== false, body.latencyMs, Date.now(), {
+      ...(body.bootId ? { bootId: body.bootId } : {}),
+      ...(body.rssMb !== undefined ? { rssMb: body.rssMb } : {}),
+      ...(body.inflight ? { inflight: body.inflight.map((i) => ({ tool: i.tool, ageSec: i.ageSec, sizeKb: i.sizeKb ?? null, ...(i.token ? { token: i.token } : {}) })) } : {}),
+    });
+  } else if (body.kind === "tool_call") {
+    if (body.path && body.status) {
+      await recordToolCall({
+        tool: body.path,
+        status: body.status,
+        ...(body.durationMs !== undefined ? { durationMs: body.durationMs } : {}),
+        ...(body.sizeKb !== undefined ? { sizeKb: body.sizeKb } : {}),
+        ...(body.token ? { token: body.token } : {}),
+      });
+    }
+  } else if (body.path && body.status && body.status >= 500) {
     await recordHttpFailure("pdf", body.path, body.status);
   }
   response.status(200).json({ ok: true });

@@ -12,8 +12,9 @@ import { PDFDocument, degrees, rgb, LineCapStyle } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import { zipSync, strToU8 } from "fflate";
 import { PdfEncryptedError } from "./clientPdfCore";
+import { pageFrame, uprightPlacement } from "./pdfPageFrame";
 import { PDF_SAVE_OPTIONS } from "./pdfSaveOptions";
-import { yerImleriniAktar } from "./pdfOutlines";
+import { birlesikYerImleriniAktar, yerImleriniAktar } from "./pdfOutlines";
 import type { SearchablePage, SignatureItem, AnnotationItem } from "./clientPdfCore";
 
 // Geriye-uyum: `./clientPdf`'ten doğrudan import eden çağıranlar (SearchablePdfTool,
@@ -64,16 +65,24 @@ export async function mergePdfs(
 ): Promise<Uint8Array> {
   if (files.length === 0) throw new Error("No files to merge.");
   const out = await PDFDocument.create();
+  const kaynaklar: PDFDocument[] = [];
   for (const bytes of files) {
     const src = await loadPdf(bytes);
     const copied = await out.copyPages(src, src.getPageIndices());
     copied.forEach((p) => out.addPage(p));
+    kaynaklar.push(src);
   }
+  birlesikYerImleriniAktar(kaynaklar, out);
   markaKunyesi(out);
   return out.save(PDF_SAVE_OPTIONS);
 }
 
-type ImageInput = { bytes: ArrayBuffer | Uint8Array; mime: string };
+type ImageInput = {
+  bytes: ArrayBuffer | Uint8Array;
+  mime: string;
+  /** Kaynağın çözünürlüğü (inç başına nokta); verilirse "original" sayfa, gerçek kâğıt ölçüsünde olur. */
+  dpi?: number;
+};
 
 /** A4 (nokta cinsinden). Çalışma kâğıdı çıktısının varsayılan sayfası. */
 const A4 = { w: 595.28, h: 841.89 };
@@ -178,8 +187,13 @@ export async function imagesToPdf(
       : await out.embedJpg(img.bytes);
 
     if (pageSize === "original") {
-      const page = out.addPage([embedded.width, embedded.height]);
-      page.drawImage(embedded, { x: 0, y: 0, width: embedded.width, height: embedded.height });
+      // Çözünürlük biliniyorsa (taranmış TIFF) sayfa gerçek kâğıt ölçüsünde olur: 300 dpi'lik A4 tarama
+      // 2480x3508 punto (87x124 cm) değil, 595x842 punto (A4) çıkar. Bilinmiyorsa piksel = punto.
+      const k = img.dpi ? 72 / img.dpi : 1;
+      const w = embedded.width * k;
+      const h = embedded.height * k;
+      const page = out.addPage([w, h]);
+      page.drawImage(embedded, { x: 0, y: 0, width: w, height: h });
       continue;
     }
 
@@ -274,32 +288,19 @@ export async function applySignatures(
       img = await doc.embedPng(it.pngBytes);
       embedCache.set(it.pngBytes, img);
     }
-    const { width: pw, height: ph } = page.getSize();
-    const w = it.wNorm * pw;
+    const fr = pageFrame(page);
+    const w = it.wNorm * fr.visW;
     const h = it.aspect > 0 ? w / it.aspect : w;
     const op = it.opacity ?? 1;
-    const rot = it.rotationDeg ?? 0;
-    if (!rot) {
-      const x = it.xNorm * pw;
-      const y = ph - it.yNorm * ph - h; // üst-tabanlı → pdf-lib alt-sol origin
-      page.drawImage(img, { x, y, width: w, height: h, opacity: op });
-    } else {
-      // Merkez etrafında döndür: pdf-lib köşe-pivotludur, pivot'u telafi ederiz.
-      // Ekran saat yönü → pdf-lib (y-yukarı) saat tersi olduğundan açı ters işaretli.
-      const phi = (-rot * Math.PI) / 180;
-      const cx = it.xNorm * pw + w / 2;
-      const cy = ph - it.yNorm * ph - h / 2;
-      const rx = (w / 2) * Math.cos(phi) - (h / 2) * Math.sin(phi);
-      const ry = (w / 2) * Math.sin(phi) + (h / 2) * Math.cos(phi);
-      page.drawImage(img, {
-        x: cx - rx,
-        y: cy - ry,
-        width: w,
-        height: h,
-        opacity: op,
-        rotate: degrees(-rot),
-      });
-    }
+    const pl = uprightPlacement(fr, it.xNorm * fr.visW, it.yNorm * fr.visH, w, h, it.rotationDeg ?? 0);
+    page.drawImage(img, {
+      x: pl.x,
+      y: pl.y,
+      width: w,
+      height: h,
+      opacity: op,
+      ...(Math.abs(pl.angleDeg) > 1e-9 ? { rotate: degrees(pl.angleDeg) } : {}),
+    });
   }
   markaKunyesi(doc);
   return doc.save(PDF_SAVE_OPTIONS);
@@ -319,13 +320,20 @@ export async function applyAnnotations(
   for (const it of items) {
     const page = pages[it.page];
     if (!page) continue;
-    const { width: pw, height: ph } = page.getSize();
+    // Koordinatlar okuyucuda GÖRÜNEN alana oranlıdır (sayfa döndürülmüş/kırpılmış olabilir).
+    const fr = pageFrame(page);
+    const pw = fr.visW;
+    const ph = fr.visH;
+    const pt = (xn: number, yn: number) => fr.toPdf(xn * pw, yn * ph);
     const col = "color" in it ? rgb(it.color[0], it.color[1], it.color[2]) : rgb(0, 0, 0);
     if (it.type === "highlight" || it.type === "rect") {
-      const w = it.wNorm * pw;
-      const h = it.hNorm * ph;
-      const x = it.xNorm * pw;
-      const y = ph - it.yNorm * ph - h; // üst-taban → pdf-lib alt-sol
+      // Dönmüş sayfada eksen eşleşmesi değişir: iki karşı köşeyi eşleyip dikdörtgeni yeniden kur.
+      const p1 = pt(it.xNorm, it.yNorm);
+      const p2 = pt(it.xNorm + it.wNorm, it.yNorm + it.hNorm);
+      const x = Math.min(p1.x, p2.x);
+      const y = Math.min(p1.y, p2.y);
+      const w = Math.abs(p2.x - p1.x);
+      const h = Math.abs(p2.y - p1.y);
       if (it.type === "highlight") {
         page.drawRectangle({ x, y, width: w, height: h, color: col, opacity: 0.35 });
       } else {
@@ -344,8 +352,8 @@ export async function applyAnnotations(
       const pts = it.pointsNorm;
       for (let i = 1; i < pts.length; i++) {
         page.drawLine({
-          start: { x: pts[i - 1][0] * pw, y: ph - pts[i - 1][1] * ph },
-          end: { x: pts[i][0] * pw, y: ph - pts[i][1] * ph },
+          start: pt(pts[i - 1][0], pts[i - 1][1]),
+          end: pt(pts[i][0], pts[i][1]),
           thickness: it.thickness,
           color: col,
           lineCap: LineCapStyle.Round,
@@ -353,8 +361,8 @@ export async function applyAnnotations(
         });
       }
     } else if (it.type === "line") {
-      const start = { x: it.x1Norm * pw, y: ph - it.y1Norm * ph };
-      const end = { x: it.x2Norm * pw, y: ph - it.y2Norm * ph };
+      const start = pt(it.x1Norm, it.y1Norm);
+      const end = pt(it.x2Norm, it.y2Norm);
       page.drawLine({ start, end, thickness: it.thickness, color: col, lineCap: LineCapStyle.Round });
       if (it.arrow) {
         const ang = Math.atan2(end.y - start.y, end.x - start.x);
@@ -378,9 +386,14 @@ export async function applyAnnotations(
       }
       const w = it.wNorm * pw;
       const h = it.aspect > 0 ? w / it.aspect : w;
-      const x = it.xNorm * pw;
-      const y = ph - it.yNorm * ph - h;
-      page.drawImage(img, { x, y, width: w, height: h });
+      const pl = uprightPlacement(fr, it.xNorm * pw, it.yNorm * ph, w, h);
+      page.drawImage(img, {
+        x: pl.x,
+        y: pl.y,
+        width: w,
+        height: h,
+        ...(fr.rot ? { rotate: degrees(pl.angleDeg) } : {}),
+      });
     }
   }
   markaKunyesi(doc);
@@ -587,12 +600,11 @@ function setPageCrop(page: ReturnType<PDFDocument["getPage"]>, crop: CropRect): 
   const wN = clamp01(crop.wNorm);
   const hN = clamp01(crop.hNorm);
   if (wN <= 0.001 || hN <= 0.001) throw new Error("Crop area is empty.");
-  const mb = page.getMediaBox();
-  const w = wN * mb.width;
-  const h = hN * mb.height;
-  const x = mb.x + xN * mb.width;
-  const y = mb.y + mb.height - yN * mb.height - h; // yNorm üst-tabanlı → pdf-lib alt-sol origin
-  page.setCropBox(x, y, w, h);
+  // Dikdörtgen okuyucuda GÖRÜNEN alana oranlıdır (sayfa döndürülmüş/önceden kırpılmış olabilir).
+  const fr = pageFrame(page);
+  const p1 = fr.toPdf(xN * fr.visW, yN * fr.visH);
+  const p2 = fr.toPdf((xN + wN) * fr.visW, (yN + hN) * fr.visH);
+  page.setCropBox(Math.min(p1.x, p2.x), Math.min(p1.y, p2.y), Math.abs(p2.x - p1.x), Math.abs(p2.y - p1.y));
 }
 
 /** KIRP — sayfaların görünür alanını (CropBox) daraltır. İçerik SİLİNMEZ (standart,

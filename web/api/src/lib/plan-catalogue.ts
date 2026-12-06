@@ -123,7 +123,8 @@ export const AI_MONTHLY_CREDITS: Record<CataloguePlanId, number> = {
   STARTER: 5,
   PLUS: 15,
   PRO: 40,
-  BUSINESS: 100,
+  /** EKİP HAVUZU (kişi başı DEĞİL). SABİTTİR: ek koltuk yapay zekâ hakkı eklemez. */
+  BUSINESS: 200,
 };
 
 /** Aylık sunucu işlem sınırı yok anlamına gelen büyük değer (DB'de null yerine bu tutulur). */
@@ -149,8 +150,11 @@ export const PLAN_LIMITS: Record<CataloguePlanId, PlanLimits> = {
   STARTER: { dailyOperationLimit: 25, monthlyOperationLimit: 250, fileSizeLimitMB: 100, batchLimit: 0 },
   PLUS: { dailyOperationLimit: null, monthlyOperationLimit: 600, fileSizeLimitMB: 250, batchLimit: 0 },
   PRO: { dailyOperationLimit: null, monthlyOperationLimit: 1000, fileSizeLimitMB: 500, batchLimit: 25 },
-  BUSINESS: { dailyOperationLimit: null, monthlyOperationLimit: 5000, fileSizeLimitMB: 1000, batchLimit: 100 },
+  BUSINESS: { dailyOperationLimit: null, monthlyOperationLimit: 5000, fileSizeLimitMB: 1000, batchLimit: 50 },
 };
+
+/** PDF sunucusunun tek istekte kabul ettiği en çok dosya (routes.py /batch ile AYNI). Panel ayarı bunu aşamaz. */
+export const MAX_SERVER_BATCH = 50;
 
 /**
  * BUSINESS EKİP SINIRLARI (2026-11-16, finans raporu Ek A) — "sınırsız" vaadi KALDIRILDI.
@@ -161,9 +165,12 @@ export const PLAN_LIMITS: Record<CataloguePlanId, PlanLimits> = {
  * sınırsız kalır. Sunucu işlemi, imza isteği ve ek koltuk tavanı EKİP HAVUZUDUR: ekibin tamamı
  * (sahibi + üyeleri) aynı sayaçtan düşer. Havuz, ek koltukla büyür.
  *
- *  - Sunucu işlemi: ayda 5.000 (5 koltuk dahil) + ek koltuk başına 1.000
- *  - Dosya boyutu: 1.000 MB (≈1 GB), toplu işlem: 100 dosya (PLAN_LIMITS.BUSINESS)
- *  - İmza isteği: ayda 300 + ek koltuk başına 60
+ *  - Sunucu işlemi: ayda 5.000 (5 koltuk dahil) + ek koltuk başına 500
+ *  - Dosya boyutu: 1.000 MB (≈1 GB), toplu işlem: 50 dosya (PLAN_LIMITS.BUSINESS); toplu işlemde HER DOSYA hak sayılır
+ *  - Yapay zekâ: ayda SABİT 200 (EKİP HAVUZU; ek koltukla artmaz). Kişi başı verildiğinde 6 kişilik ekip
+ *    haklarını bitirirse Business zarar yazıyordu (2026-12-01 denetimi).
+ *  - İmza isteği: ayda 300 + ek koltuk başına 20 (2026-12-01: ek koltuk Pro paketinden ucuza geldiği için
+ *    1.000 + 60 yerine 500 + 20 yapıldı)
  *  - Koltuk: 5 dahil, en fazla 50 (45 ek); fazlası özel teklif
  * Ekranlardaki, e-postalardaki ve SEO sayfalarındaki metinler bu sayıları taşır;
  * `plan-limits-sync.test.ts` ön yüz kopyasıyla ayrışmayı yakalar.
@@ -173,11 +180,11 @@ export const BUSINESS_TEAM = {
   maxTotalSeats: 50,
   maxExtraSeats: 45,
   /** Ek koltuk başına eklenen aylık sunucu işlemi. */
-  extraSeatMonthlyOps: 1000,
+  extraSeatMonthlyOps: 500,
   /** Ekip havuzu: ayda imza isteği (5 koltuk için). */
   signatureRequestsBase: 300,
   /** Ek koltuk başına eklenen aylık imza isteği. */
-  extraSeatSignatureRequests: 60,
+  extraSeatSignatureRequests: 20,
 } as const;
 
 /** Business ekibinin aylık sunucu işlem havuzu (ek koltuk sayısına göre). */
@@ -252,10 +259,7 @@ export function topupCheckoutAmount(
  * Kredi başına fiyat, paket büyüdükçe düşer (50 → 500).
  */
 export const TOPUP_PACKS = [
-  // Pay-per-use — abone olmayan kullanıcı için tek/az işlem (basit araçlar).
-  { id: "ai-1", credits: 1, priceUSD: 0.99, priceTRY: 29 },
-  { id: "ai-5", credits: 5, priceUSD: 3.49, priceTRY: 89 },
-  // Toplu paketler.
+  // En küçük paket 50 kredidir (2026-12-01); 1 ve 5 kredilik paketler kaldırıldı.
   { id: "ai-50", credits: 50, priceUSD: 4.99, priceTRY: 359 },
   // Tek bir (en uzun belge dahil) sözleşme denetimini karşılayan en küçük paket.
   { id: "ai-125", credits: 125, priceUSD: 10.49, priceTRY: 759 },

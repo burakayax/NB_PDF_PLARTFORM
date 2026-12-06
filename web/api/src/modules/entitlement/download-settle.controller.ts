@@ -1,13 +1,18 @@
+import { isDemoUser } from "../demo/demo.state.js";
 import type { Request, Response } from "express";
 import { z } from "zod";
 
 import { HttpError } from "../../lib/http-error.js";
 import { prisma } from "../../lib/prisma.js";
 import { checkAndIncrementQuota } from "../../lib/quota.js";
+import { attachTeamActivityFile } from "../../lib/team-activity.js";
 
 const settleSchema = z.object({
   resultId: z.string().trim().min(1).max(256),
   toolId: z.string().trim().min(1).max(64),
+  /** Teslim edilen dosya (ekip raporu için); kota kararını etkilemez. */
+  sizeBytes: z.number().int().nonnegative().optional(),
+  pageCount: z.number().int().positive().max(1_000_000).optional(),
 });
 
 /** Tarayıcı onayı bekleyen satırı, sonuç numarası yoksa bu süre içinde eşleştiririz. */
@@ -47,7 +52,7 @@ export async function downloadSettleController(request: Request, response: Respo
   if (!row) {
     // Tarayıcı hiç kayıt açmadı (doğrudan indirme): kaydı biz açıp sayarız.
     row = await prisma.downloadLog.create({
-      data: { userId, resultId: body.resultId, toolId: body.toolId, status: "PENDING" },
+      data: { userId, isDemo: await isDemoUser(userId), resultId: body.resultId, toolId: body.toolId, status: "PENDING" },
     });
   }
 
@@ -55,11 +60,15 @@ export async function downloadSettleController(request: Request, response: Respo
     where: { id: row.id, userId, status: { not: "SUCCESS" } },
     data: { status: "SUCCESS", ackedAt: new Date() },
   });
+  const fileSizeMB = body.sizeBytes === undefined ? null : Math.round((body.sizeBytes / (1024 * 1024)) * 100) / 100;
   if (claimed.count === 0) {
+    // Tarayıcı onayı önce geldi: kayıt açıldı, dosya bilgisini ekle.
+    await attachTeamActivityFile(userId, row.toolId, fileSizeMB, body.pageCount ?? null);
     response.status(200).json({ ok: true, already: true });
     return;
   }
 
   const quota = await checkAndIncrementQuota(userId, row.toolId, 1, 0);
+  await attachTeamActivityFile(userId, row.toolId, fileSizeMB, body.pageCount ?? null);
   response.status(200).json({ ok: true, quotaCounted: quota.allowed });
 }

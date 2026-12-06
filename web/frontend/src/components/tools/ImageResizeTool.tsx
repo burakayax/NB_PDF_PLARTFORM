@@ -9,7 +9,7 @@ import { useToolPageContext } from "../common/toolPageContext";
 import { PhotoFileCard, PhotoResultSummary } from "./photo/photoKit";
 import { ToolResultPanel } from "../common/ToolResultPanel";
 import { ValueMomentNudge } from "./ValueMomentNudge";
-import { extForFormat, type OutputFormat } from "../../lib/imageCompress";
+import { extForFormat, ImageDamagedError, type OutputFormat } from "../../lib/imageCompress";
 import { resizeImage, SIZE_PRESETS, type FitMode, type SizePreset } from "../../lib/imageResize";
 import { localizedPath } from "../../seo/enSlugs.mjs";
 
@@ -244,7 +244,8 @@ export function ImageResizeTool({ language }: { language: Language }) {
           disabled={busy}
           appendMode={!!file}
           label={tr ? "Görseli buraya sürükle" : "Drag your image here"}
-          note={tr ? "JPG, PNG, WebP · 80 MB'a kadar" : "JPG, PNG, WebP · up to 80 MB"}
+          note="JPG, PNG, WebP"
+          limitMB={MAX_BYTES / (1024 * 1024)}
           hideHeader={describesTool}
           onFiles={addFiles}
         />

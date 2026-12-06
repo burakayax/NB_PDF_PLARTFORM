@@ -1,3 +1,4 @@
+import { isDemoUser } from "../demo/demo.state.js";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { prisma } from "../../lib/prisma.js";
 import { env } from "../../config/env.js";
@@ -73,6 +74,8 @@ export type NewLog = {
   mode: "quick" | "full";
   units: number;
   chargeSource: "monthly_then_credit" | "credit" | "admin_exempt";
+  /** Düşülen hakkın kaynağı (JSON makbuz). */
+  chargeDetail?: string | null;
   chars: number;
   docSha256: string;
   consentVersion: string;
@@ -81,7 +84,7 @@ export type NewLog = {
 };
 
 export async function createLog(l: NewLog): Promise<void> {
-  await prisma.contractReviewLog.create({ data: { ...l, consentAt: new Date() } });
+  await prisma.contractReviewLog.create({ data: { ...l, isDemo: await isDemoUser(l.userId), consentAt: new Date() } });
 }
 
 export async function markDone(id: string, proof: ProofRecord): Promise<void> {
@@ -100,7 +103,7 @@ export async function markDone(id: string, proof: ProofRecord): Promise<void> {
  * İşi FAILED yapar ve — yalnızca BİR KEZ (atomik) — iade gerektiğini bildirir.
  * @returns iade yapılmalıysa log satırı; zaten işlenmişse (ya da yönetici muafsa) null.
  */
-export async function claimRefund(id: string, reason: string): Promise<{ userId: string; mode: string; units: number; chargeSource: string } | null> {
+export async function claimRefund(id: string, reason: string): Promise<{ userId: string; mode: string; units: number; chargeSource: string; chargeDetail: string | null } | null> {
   const row = await prisma.contractReviewLog.findUnique({ where: { id } });
   if (!row) return null;
   const claimed = await prisma.contractReviewLog.updateMany({
@@ -109,7 +112,7 @@ export async function claimRefund(id: string, reason: string): Promise<{ userId:
   });
   if (claimed.count !== 1) return null;
   if (row.chargeSource === "admin_exempt") return null; // yönetici: hiçbir şey düşülmemişti
-  return { userId: row.userId, mode: row.mode, units: row.units, chargeSource: row.chargeSource };
+  return { userId: row.userId, mode: row.mode, units: row.units, chargeSource: row.chargeSource, chargeDetail: row.chargeDetail ?? null };
 }
 
 /** Son 24 saatte (iade edilen) başarısız analiz sayısı — kötüye kullanım koruması. */

@@ -48,11 +48,11 @@ export function MaintenancePage() {
               aria-hidden
             />
             <img
-              src="/icons/maskable-512.png"
+              src="/icons/icon-512.png"
               alt="PDF Platform"
               width={144}
               height={144}
-              className="h-36 w-36 rounded-[28px] shadow-[0_24px_80px_-28px_rgba(34,211,238,0.45)] ring-1 ring-white/10"
+              className="h-36 w-36 drop-shadow-[0_24px_40px_rgba(34,211,238,0.25)]"
             />
           </div>
 

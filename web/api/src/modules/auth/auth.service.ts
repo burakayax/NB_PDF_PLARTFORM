@@ -1,3 +1,6 @@
+import { assertDemoMay } from "../demo/demo.guard.js";
+import { demoSessionLimit, recordDemoLogin } from "../demo/demo.lifecycle.js";
+import { PLAN_CHECKOUT_WHERE } from "../payment/subscription-period.js";
 import { randomUUID } from "node:crypto";
 import type {
   AuthProvider,
@@ -238,12 +241,13 @@ export type OturumBilgisi = {
  * Yeni oturum açılmadan ÖNCE çağrılır, bu yüzden sınır-1 kadar yer bırakır.
  */
 async function eskiOturumlariBudaOturum(userId: string) {
+  const sinir = (await demoSessionLimit(userId)) ?? MAX_ACTIVE_SESSIONS;
   const acik = await prisma.refreshToken.findMany({
     where: { userId, revokedAt: null, expiresAt: { gt: new Date() } },
     orderBy: { lastUsedAt: "desc" },
     select: { id: true },
   });
-  const fazla = acik.slice(MAX_ACTIVE_SESSIONS - 1);
+  const fazla = acik.slice(sinir - 1);
   if (fazla.length) {
     await prisma.refreshToken.updateMany({
       where: { id: { in: fazla.map((t) => t.id) } },
@@ -347,6 +351,12 @@ async function createSession(
   return (await issueSession(user, isDesktop, bilgi, undefined, rememberMe))!;
 }
 
+/** İade hakkı hangi hesabın ödemesine bakar: ekip üyesinde yok, yöneticide paket sahibi. */
+function refundAccountId(user: Pick<User, "id" | "isTeamMember" | "teamOwnerId" | "teamMemberRole">): string | null {
+  if (!user.isTeamMember || !user.teamOwnerId) return user.id;
+  return user.teamMemberRole === "MANAGER" ? user.teamOwnerId : null;
+}
+
 async function sessionResult(
   user: User,
   accessToken: string,
@@ -358,14 +368,14 @@ async function sessionResult(
   if (user.plan !== "FREE") {
     try {
       const lastCheckout = await prisma.paymentCheckout.findFirst({
-        where: { userId: user.id, status: "completed" },
+        where: { userId: refundAccountId(user) ?? "", status: "completed", ...PLAN_CHECKOUT_WHERE },
         orderBy: { completedAt: "desc" },
-        select: { completedAt: true, createdAt: true },
+        select: { completedAt: true, createdAt: true, aiFullAccessAt: true },
       });
       if (lastCheckout) {
         const completedAt = lastCheckout.completedAt ?? lastCheckout.createdAt;
         const ageMs = Date.now() - completedAt.getTime();
-        publicUser.refundEligible = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000;
+        publicUser.refundEligible = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000 && !lastCheckout.aiFullAccessAt;
       } else {
         publicUser.refundEligible = false;
       }
@@ -452,6 +462,43 @@ async function sendVerificationEmail(user: User, rawToken: string) {
     html: emailTemplate.html,
     text: emailTemplate.text,
   });
+}
+
+/** "Tekrar gönder" sınırları: aynı hesaba 60 sn'de bir, günde en çok 5 doğrulama e-postası. */
+const RESEND_COOLDOWN_MS = 60_000;
+const RESEND_DAILY_MAX = 5;
+
+/**
+ * Onaysız bir hesaba yeni doğrulama bağlantısı gönderir — SINIRLARLA. Sınır doluysa sessizce göndermez (false döner).
+ * E-posta servisi hata verirse 503 fırlatır (kullanıcı kaydı silinmez).
+ */
+export async function sendVerificationWithLimits(user: User): Promise<boolean> {
+  const now = Date.now();
+  const [last, today] = await Promise.all([
+    prisma.emailVerificationToken.findFirst({ where: { userId: user.id }, orderBy: { createdAt: "desc" }, select: { createdAt: true } }),
+    prisma.emailVerificationToken.count({ where: { userId: user.id, createdAt: { gte: new Date(now - 24 * 3600 * 1000) } } }),
+  ]);
+  if ((last && now - last.createdAt.getTime() < RESEND_COOLDOWN_MS) || today >= RESEND_DAILY_MAX) {
+    authLog.warn("verification resend skipped (cooldown or daily cap)", { userId: user.id, today });
+    return false;
+  }
+  const rawToken = await createEmailVerificationToken(user.id);
+  await prisma.user.update({ where: { id: user.id }, data: { verificationToken: rawToken } });
+  try {
+    await sendVerificationEmail(user, rawToken);
+  } catch (error) {
+    authLog.error("verification email resend failed (user kept)", { userId: user.id, error: String(error) });
+    throw new HttpError(503, "We could not send the verification email. Please try again in a few minutes.");
+  }
+  authLog.info("verification email re-sent to unverified user", { userId: user.id });
+  return true;
+}
+
+/** POST /api/auth/resend-verification: hesap yoksa/onaylıysa/Google hesabıysa hiçbir şey yapmaz; yanıt her durumda aynıdır. */
+export async function resendVerificationEmail(email: string): Promise<void> {
+  const user = await prisma.user.findUnique({ where: { email } });
+  if (!user || user.isVerified || user.authProvider !== "local") return;
+  await sendVerificationWithLimits(user);
 }
 
 async function sendAdminNotificationEmail(user: User) {
@@ -591,6 +638,19 @@ export async function registerUser(
     where: { email: input.email },
   });
 
+  // Doğrulama e-postası ulaşmadığı için onaysız kalmış hesap: şifre/ad DEĞİŞMEDEN yeni doğrulama bağlantısı gönderilir.
+  // (Aynı adresle tekrar kayıt olmak "bağlantıyı tekrar gönder" işlevi görür; onaylı hesaplarda eski davranış: 409.)
+  if (existingUser && !existingUser.isVerified && existingUser.authProvider === "local" && !options?.skipEmailVerification) {
+    // Aynı sınırlar ("tekrar gönder" ile ortak): 60 sn bekleme + günde en çok 5 gönderim. Sınır doluysa e-posta GÖNDERİLMEZ
+    // ama yanıt aynıdır (başkasının adresine posta yağdırmak da, hesabın var olup olmadığını sezmek de mümkün olmaz).
+    await sendVerificationWithLimits(existingUser);
+    return {
+      message: "Verification email sent. Please verify your email before signing in.",
+      verificationRequired: true,
+      user: toPublicUser(existingUser),
+    };
+  }
+
   if (existingUser) {
     authLog.warn("register rejected: email already exists", {
       email: input.email,
@@ -695,15 +755,16 @@ export async function registerUser(
       if (error instanceof Error) {
         logger.error("auth",error.stack);
       }
-      authLog.error("register: verification email failed, rolling back user", {
+      // Kullanıcı SİLİNMEZ: yönetim panelinde "E-posta onayı bekliyor" olarak görünür (kayıt kanıtı kalır) ve kişi
+      // aynı adresle tekrar kayıt olarak yeni doğrulama bağlantısı alabilir (yukarıdaki dal).
+      authLog.error("register: verification email failed (user kept as unverified)", {
         userId: user.id,
         email: user.email,
         error: String(error),
       });
-      await prisma.user.delete({ where: { id: user.id } });
       throw new HttpError(
         503,
-        "We could not send the verification email. Please try again later.",
+        "Your account was created, but we could not send the verification email. Please register again with the same email in a few minutes to receive a new link.",
       );
     }
   }
@@ -824,6 +885,8 @@ export async function loginUser(
   }
 
   user = await prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
+  // Demo: süre "ilk girişte başlar" ise burada başlar.
+  await recordDemoLogin(user.id);
   authLog.info("login: success", { userId: user.id, email: user.email });
   return createSession(user, Boolean(deviceId), bilgi, deviceId ? undefined : input.rememberMe);
 }
@@ -1011,6 +1074,8 @@ export async function deleteUserAccount(userId: string, password?: string): Prom
     }
   }
 
+  await assertDemoMay(userId, "canDeleteAccount");
+
   // Explicitly delete refresh tokens before the user row so any in-flight
   // token rotation cannot race past the cascade (defensive; cascade covers it).
   await prisma.refreshToken.deleteMany({ where: { userId } });
@@ -1044,14 +1109,14 @@ export async function getUserById(userId: string) {
 
   if (user.plan !== "FREE") {
     const lastCheckout = await prisma.paymentCheckout.findFirst({
-      where: { userId, status: "completed" },
+      where: { userId: refundAccountId(user) ?? "", status: "completed", ...PLAN_CHECKOUT_WHERE },
       orderBy: { completedAt: "desc" },
-      select: { completedAt: true, createdAt: true },
+      select: { completedAt: true, createdAt: true, aiFullAccessAt: true },
     });
     if (lastCheckout) {
       const completedAt = lastCheckout.completedAt ?? lastCheckout.createdAt;
       const ageMs = Date.now() - completedAt.getTime();
-      publicUser.refundEligible = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000;
+      publicUser.refundEligible = ageMs <= REFUND_WINDOW_DAYS * 24 * 60 * 60 * 1000 && !lastCheckout.aiFullAccessAt;
     } else {
       publicUser.refundEligible = false;
     }
@@ -1161,6 +1226,8 @@ export async function changeUserPassword(
     );
   }
 
+  await assertDemoMay(userId, "canChangePassword");
+
   const currentMatches = await verifyPassword(
     input.currentPassword,
     user.passwordHash,
@@ -1187,6 +1254,7 @@ export async function changeUserPassword(
     where: { id: userId },
     data: { passwordHash },
   });
+  await prisma.demoAccount.updateMany({ where: { userId }, data: { mustChangePassword: false } });
 
   authLog.info("security_event", {
     event: "password_changed",
@@ -1450,12 +1518,16 @@ export async function signInWithGoogle(params: {
 
 export async function verifyEmailToken(rawToken: string) {
   const tokenHash = hashToken(rawToken);
-  const tokenRecord = ensureVerificationTokenUsable(
-    await prisma.emailVerificationToken.findUnique({
-      where: { tokenHash },
-      include: { user: true },
-    }),
-  );
+  const found = await prisma.emailVerificationToken.findUnique({
+    where: { tokenHash },
+    include: { user: true },
+  });
+  // Bağlantı e-posta tarayıcısı (güvenlik taraması) tarafından önceden açılmış olabilir: hesap zaten
+  // doğrulandıysa kullanılmış/süresi dolmuş bağlantı hata sayılmaz.
+  if (found?.user.isVerified) {
+    throw new HttpError(400, "Email address is already verified.");
+  }
+  const tokenRecord = ensureVerificationTokenUsable(found);
 
   if (tokenRecord.user.isVerified) {
     throw new HttpError(400, "Email address is already verified.");

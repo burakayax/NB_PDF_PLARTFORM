@@ -315,7 +315,10 @@ def hybrid_pdf_to_word(pdf_path: str, docx_path: str, *, use_claude: bool = Fals
     return info
 
 
-_PRODUCT_MAX_PAGES = 10
+# 2026-12-01: 10 → 50. Ölçüm (taranmış, sayfa başı farklı): 10 sayfa 44 sn/686 MB, 30 sayfa 132 sn/771 MB,
+# 100 sayfa 486 sn/1147 MB, 200 sayfa 864 sn/1833 MB (2 GB sınırına dayanıyor). Değişirse ön yüzdeki
+# SCANNED_LOOK_MAX_PAGES ve mem_gate.SCAN_LOOK_MAX_PAGES de değişmeli.
+_PRODUCT_MAX_PAGES = 50
 
 
 def try_hybrid_pdf_to_word(pdf_path: str, docx_path: str, password: Optional[str] = None,

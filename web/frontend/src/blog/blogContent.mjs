@@ -12,6 +12,7 @@ import { QR_TOC_POSTS } from "./blogContentQrToc.mjs";
 import { TIFF_POSTS } from "./blogContentTiff.mjs";
 import { YATAY_POSTS } from "./blogContentYatay.mjs";
 import { FOTO_POSTS } from "./blogContentFoto.mjs";
+import { PDF_HEDEF_POSTS } from "./blogContentPdfHedef.mjs";
 
 export const BLOG_BASE = "/blog";
 
@@ -26,6 +27,7 @@ export const BLOG_POSTS = [
   ...TIFF_POSTS,
   ...YATAY_POSTS,
   ...FOTO_POSTS,
+  ...PDF_HEDEF_POSTS,
   post(
     {
       slug: "sozlesme-imzalamadan-once-kontrol-listesi",
@@ -238,7 +240,7 @@ export const BLOG_POSTS = [
       faq: [
         { q: "Sözleşme tasarısını değiştirtebilir miyim?", a: "Genellikle hayır; teklif vermekle kabul etmiş olursunuz. Bu yüzden itirazlar ve açıklama talepleri, teklif vermeden önce ve ilgili süreler içinde yapılmalıdır." },
         { q: "Sözleşme Denetçisi kamu ihalelerini de inceler mi?", a: "Evet. “Kamu ihalesi / şartname” seçeneğini işaretlediğinizde, ihale mevzuatına aykırılık soruları da dikkate alınır. Sonuç bir ön değerlendirmedir; önemli ihalelerde bir uzmana danışın." },
-        { q: "Taranmış şartnameyi yükleyebilir miyim?", a: "Evet; metin cihazınızda OCR ile okunur (ilk 30 sayfa). Metin içeren PDF’ler daha hızlı ve daha doğru sonuç verir." },
+        { q: "Taranmış şartnameyi yükleyebilir miyim?", a: "Evet; metin cihazınızda OCR ile okunur (ilk 120 sayfa). Metin içeren PDF’ler daha hızlı ve daha doğru sonuç verir." },
       ],
     },
     {
@@ -272,7 +274,7 @@ export const BLOG_POSTS = [
       faq: [
         { q: "Can the draft contract be changed?", a: "Usually not, since bidding means accepting it. Objections and clarification requests have to be made before you bid and within the stated time limits." },
         { q: "Does the Contract Auditor cover public tenders?", a: "Yes. Tick the 'Public tender / specification' option and questions about compliance with procurement rules are also considered. The result is a preliminary assessment; for important tenders consult a specialist." },
-        { q: "Can I upload a scanned specification?", a: "Yes. Text is read on your device with OCR (first 30 pages). PDFs with real text give faster and more accurate results." },
+        { q: "Can I upload a scanned specification?", a: "Yes. Text is read on your device with OCR (first 120 pages). PDFs with real text give faster and more accurate results." },
       ],
     },
   ),
@@ -402,7 +404,7 @@ export const BLOG_POSTS = [
           "Hata yapabilir: bir riski kaçırabilir ya da gereğinden önemli gösterebilir. Bu bir ön değerlendirmedir, hukuki danışmanlık değildir.",
           "Görmediği belgeyi değerlendiremez: belgede metni olmayan ekler analiz edilemez; bu rapora yazılır.",
           "Güncel mevzuat kontrolü yalnızca detaylı denetimde yapılır; hızlı tarama kanun maddesi dayanağı vermez.",
-          "Çok uzun belgeler (yaklaşık 240 bin karakter üstü) bölümlere ayrılmalıdır; taranmış belgelerde ilk 30 sayfa okunur.",
+          "Çok uzun belgeler (yaklaşık 240 bin karakter üstü) bölümlere ayrılmalıdır; taranmış belgelerde ilk 120 sayfa okunur.",
         ] },
         { t: "h2", x: "Hızlı tarama mı, detaylı denetim mi?" },
         { t: "p", x: "Hızlı tarama, belgeye ilk bakış için uygundur: yaklaşık 1-2 dakika sürer ve belge uzunluğuna göre 8 ile 20 hak harcar (önce aylık hakkınızdan, bitince krediden). Detaylı denetim, imzalanacak önemli bir sözleşme içindir: yaklaşık 6-12 dakika sürer ve 85 ile 122 kredi harcar; yalnızca satın alınan krediden düşer. Detaylı denetim daha pahalıdır çünkü en güçlü model belgeyi birkaç kez okur ve hukuki noktaları resmî kaynaklarda arar." },
@@ -444,7 +446,7 @@ export const BLOG_POSTS = [
           "It can be wrong, either missing a risk or overstating one. The output is a preliminary assessment, not legal advice.",
           "It cannot judge what it has not seen. An annex that is not in the file cannot be analysed, and the report says so.",
           "Only the detailed audit checks current law; the quick scan gives no statutory basis.",
-          "Very long documents (above roughly 240,000 characters) have to be split, and for scans the first 30 pages are read.",
+          "Very long documents (above roughly 240,000 characters) have to be split, and for scans the first 120 pages are read.",
         ] },
         { t: "h2", x: "Choosing between the two modes" },
         { t: "p", x: "Use the quick scan for a first look. It takes about 1 to 2 minutes and uses 8 to 20 units depending on length, drawn from the monthly allowance first and then from credits. Use the detailed audit for a contract you are about to sign. It takes about 6 to 12 minutes and uses 85 to 122 credits, from purchased credits only. It costs more because the strongest model reads the document several times and checks legal points against official sources." },
@@ -567,7 +569,7 @@ export const BLOG_POSTS = [
         { t: "tip", x: "Test the claim yourself: open the merge tool, open your browser's Network tab (F12) and run a merge. If no request uploads your file, the work happened on your own machine." },
 
         { t: "h2", x: "Where we have limits too" },
-        { t: "p", x: "Conversion to Word, OCR and compression run on our servers, so the free plan has a daily allowance for them. The difference from Sejda is only where the limit falls: page operations, the jobs free users run most often, are never counted here." },
+        { t: "p", x: "Conversion to Word and compression run on our servers, so the free plan has a daily allowance for them (OCR runs on your device). The difference from Sejda is only where the limit falls: page operations, the jobs free users run most often, are never counted here." },
 
         { t: "cta", title: "Merge PDF", x: "No hourly cap, no account. It runs in your browser and your file is not uploaded.", btn: "Open the tool", tool: "/tools/merge-pdf" },
 
@@ -584,7 +586,7 @@ export const BLOG_POSTS = [
       faq: [
         { q: "What is Sejda's free limit?", a: "Three tasks per hour, plus per-tool page limits (50 pages for organising pages, 200 for most tools) and file size limits (50 MB for most tools, 100 MB for compression). No account is required." },
         { q: "Is there a Sejda alternative with no hourly cap?", a: "For page operations, yes. On PDF Platform, merging, splitting, rotating, cropping, deleting and reordering pages run in your browser with no hourly or daily cap and no account." },
-        { q: "Are conversion and OCR unlimited too?", a: "No. Conversion to Word, OCR and compression run on a server and the free plan includes a daily allowance. On those tools we are limited as well." },
+        { q: "Are conversion and compression unlimited too?", a: "No. Conversion to Word and compression run on a server and the free plan includes a daily allowance; OCR runs on your device. On those tools we are limited as well." },
         { q: "What does Sejda offer that PDF Platform does not?", a: "A desktop version and a week pass. For a one-off heavy job, the $5 seven-day pass is a genuinely useful option with no equivalent here." },
         { q: "Can I edit the text inside a PDF?", a: "Yes. The Edit PDF tool changes and deletes existing text in the document; that work runs on a server." },
       ],
@@ -792,7 +794,7 @@ export const BLOG_POSTS = [
         { t: "h2", x: "Neyin ücretsiz olduğu" },
         { t: "p", x: "Burada da açık olalım, çünkü PDF24'ün çevrimiçi araçları kısıtsız ücretsiz ve bu ciddi bir avantaj:" },
         { t: "ul", items: [
-          "Cihazda çalışan araçlar üyeliksiz, ücretsiz ve sınırsızdır (dosya başına 80 MB'a kadar). Çıktıya filigran eklenmez.",
+          "Cihazda çalışan araçların çoğu üyeliksiz, ücretsiz ve sınırsızdır (dosya başına 80 MB'a kadar). Çıktıya filigran eklenmez.",
           "Sunucu gerektiren araçlarda (dönüştürme, sıkıştırma) ücretsiz plan günde 3 işlem hakkı verir; fazlası ücretli planlardadır.",
         ] },
         { t: "p", x: "Yani yalnızca sayfa düzenleme işleri yapıyorsanız ücretsiz taraf sizin için de kısıtsızdır. Dönüştürme ve OCR'de durum farklıdır — bunu bilerek seçin." },
@@ -811,8 +813,8 @@ export const BLOG_POSTS = [
         { q: "PDF24 Mac'te çalışıyor mu?", a: "Çevrimiçi araçları (PDF24 Tools) Mac'te tarayıcıdan çalışır. Kurulan sürüm olan PDF24 Creator ise yalnızca Windows içindir; Mac ve Linux sürümü yoktur." },
         { q: "PDF24 dosyalarımı sunucuya yüklüyor mu?", a: "Çevrimiçi araçlarda evet — dosya işlenmek üzere PDF24'ün sunucularına gider ve kendi ifadeleriyle kısa süre sonra silinir. Windows'taki Creator sürümü çevrimdışı çalıştığı için yüklemez." },
         { q: "Mac veya Linux'ta dosyamı yüklemeden PDF işleyebilir miyim?", a: "Evet. PDF Platform'da birleştirme, bölme, döndürme, kırpma, sayfa silme ve sıralama, görselden PDF, imzalama ve işaretleme tamamen tarayıcınızda çalışır; işletim sistemi fark etmez ve dosya yüklenmez." },
-        { q: "Dosyamın yüklenmediğini nasıl doğrularım?", a: "Tarayıcınızın geliştirici araçlarında Ağ (Network) sekmesini açıp aracı kullanın. Cihazda çalışan araçlar dosyanızı sunucuya göndermez, bu yüzden dosya yükleme isteği görmezsiniz. Sunucu gerektiren araçlarda (dönüştürme, OCR, yapay zekâ) yükleme isteği görürsünüz." },
-        { q: "Ücretsiz mi?", a: "Cihazda çalışan araçlar üyeliksiz, ücretsiz ve sınırsızdır; çıktıya filigran eklenmez. Sunucu gerektiren araçlarda (dönüştürme, sıkıştırma) ücretsiz plan günde 3 işlem hakkı verir." },
+        { q: "Dosyamın yüklenmediğini nasıl doğrularım?", a: "Tarayıcınızın geliştirici araçlarında Ağ (Network) sekmesini açıp aracı kullanın. Cihazda çalışan araçlar dosyanızı sunucuya göndermez, bu yüzden dosya yükleme isteği görmezsiniz. Sunucu gerektiren araçlarda (dönüştürme, sıkıştırma, yapay zekâ) yükleme isteği görürsünüz." },
+        { q: "Ücretsiz mi?", a: "Cihazda çalışan araçların çoğu üyeliksiz, ücretsiz ve sınırsızdır; çıktıya filigran eklenmez. Sunucu gerektiren araçlarda (dönüştürme, sıkıştırma) ücretsiz plan günde 3 işlem hakkı verir." },
       ],
     },
     {
@@ -843,14 +845,14 @@ export const BLOG_POSTS = [
         { t: "p", x: "PDF Platform runs in the browser, so Mac, Linux, Windows and phones behave the same, and the page operations happen on your device so nothing is uploaded." },
         { t: "ul", items: [
           "On your device, nothing uploaded: merge, split, rotate, crop, delete and reorder pages, image-to-PDF, signing and annotation.",
-          "On a server: Word, Excel and PowerPoint conversion, OCR, compression and the AI tools. A browser cannot do these alone, and each tool's page says which kind it is.",
+          "On a server: Word, Excel and PowerPoint conversion, compression and the AI tools. OCR runs on your device. A browser cannot do the server jobs alone, and each tool's page says which kind it is.",
         ] },
         { t: "tip", x: "Check it in thirty seconds: open the merge tool, disconnect from the internet and run the merge. If it completes, your file is going nowhere." },
         { t: "h2", x: "What is free" },
         { t: "p", x: "PDF24's unlimited free online tools are a serious advantage, so here is the equivalent picture for us:" },
         { t: "ul", items: [
-          "The on-device tools are free and unlimited with no account, up to 80 MB per file, and add no watermark to the output.",
-          "Server-side tools such as conversion and OCR have a small daily allowance on the free plan, with more on paid plans.",
+          "Most on-device tools are free and unlimited with no account, up to 80 MB per file, and add no watermark to the output.",
+          "Server-side tools such as conversion and compression have a small daily allowance on the free plan, with more on paid plans.",
         ] },
         { t: "p", x: "For page editing the free side is unlimited here too. For conversion and OCR it is not, so choose with that in mind." },
         { t: "cta", title: "Merge PDF", x: "Mac, Linux or Windows. It runs in your browser and your file is not uploaded.", btn: "Open the tool", tool: "/tools/merge-pdf" },
@@ -858,7 +860,7 @@ export const BLOG_POSTS = [
         { t: "ul", items: [
           "On Windows and happy to install software: PDF24 Creator already works offline, so stay where you are.",
           "On Mac, Linux or Android with a sensitive document: use a browser-based tool that does not upload.",
-          "Conversion or OCR: both send the file to a server, so the question is whose server you trust. If you want unlimited free use, PDF24 is strong.",
+          "Conversion or compression: both send the file to a server, so the question is whose server you trust. If you want unlimited free use, PDF24 is strong.",
           "A locked-down work computer where nothing can be installed: a browser-based tool is your only choice anyway.",
         ] },
       ],
@@ -866,8 +868,8 @@ export const BLOG_POSTS = [
         { q: "Does PDF24 work on a Mac?", a: "The online tools (PDF24 Tools) work on a Mac in the browser. The installed version, PDF24 Creator, is Windows-only, with no Mac or Linux build." },
         { q: "Does PDF24 upload my files?", a: "With the online tools, yes. The file goes to PDF24's servers to be processed and, in their words, is removed after a short time. The Windows Creator version works offline and does not upload." },
         { q: "Can I process PDFs on Mac or Linux without uploading them?", a: "Yes. On PDF Platform, merging, splitting, rotating, cropping, deleting and reordering pages, image-to-PDF, signing and annotation all run in your browser regardless of operating system, with no upload." },
-        { q: "How can I verify nothing is uploaded?", a: "Open your browser's developer tools, switch to the Network tab and run the tool. On-device tools send no file upload request, while tools that need a server (conversion, OCR, AI) do." },
-        { q: "Is it free?", a: "The on-device tools are free, unlimited and need no account, and no watermark is added to the output. Tools that need a server (conversion, OCR) come with a small daily allowance on the free plan." },
+        { q: "How can I verify nothing is uploaded?", a: "Open your browser's developer tools, switch to the Network tab and run the tool. On-device tools send no file upload request, while tools that need a server (conversion, compression, AI) do." },
+        { q: "Is it free?", a: "Most on-device tools are free, unlimited and need no account, and no watermark is added to the output. Tools that need a server (conversion, compression) come with a small daily allowance on the free plan." },
       ],
     },
   ),
@@ -1285,7 +1287,7 @@ export const BLOG_POSTS = [
         { t: "p", x: "A freshly merged file is rarely ready to send as it is. Page numbers, compression and a tidy first page change how it is received." },
         { t: "ul", items: ["Add page numbers so the reader can see all annexes arrived.", "Compress it if it is large, since merged scans quickly pass email limits.", "Delete stray blank pages, especially scanned reverse sides.", "Remove sensitive information permanently before sending."] },
         { t: "h2", x: "Why it needs no server" },
-        { t: "p", x: "Merging does not reprocess content. The page objects are simply rearranged into one file, which a browser can do alone. With no server involved there is nothing to meter, so there is no daily allowance, hourly cap or account. Word conversion and OCR genuinely need computation, so they run on a server. That is the difference." },
+        { t: "p", x: "Merging does not reprocess content. The page objects are simply rearranged into one file, which a browser can do alone. With no server involved there is nothing to meter, so there is no daily allowance, hourly cap or account. Word conversion genuinely needs computation, so it runs on a server. That is the difference." },
         { t: "h2", x: "Mixed page sizes and orientations" },
         { t: "p", x: "Putting a landscape table into an A4 contract leaves a file with mixed sizes. It is not an error and looks fine on screen, but a printer may scale pages differently. If you will print it, bring the pages to the same orientation before merging." },
       ],
@@ -1324,7 +1326,7 @@ export const BLOG_POSTS = [
         { t: "h2", x: "Yapay zekâ ile çeviri — yapıyı koruyarak" },
         { t: "p", x: "PDF Platform'un AI Çeviri aracı belgeyi anlamı ve düzeniyle birlikte çevirir:" },
         { t: "steps", items: [
-          { title: "PDF'i yükleyin", x: "Metin cihazınızda okunur; taranmış belgede OCR devreye girer. Dosyanız karşıya yüklenmez, yalnızca metni çeviriye gider." },
+          { title: "PDF'i yükleyin", x: "Taranmış belgede OCR devreye girer. Sayfa düzenini korumak için PDF sunucumuza yüklenir ve işlem bitince silinir; yapay zekâ sağlayıcısına yalnızca metin gönderilir." },
           { title: "Hedef dili seçin", x: "İngilizce, Almanca, Fransızca, İspanyolca, Arapça, Rusça dahil 12'den fazla dil arasından seçin." },
           { title: "Çevirin ve PDF indirin", x: "Başlık, liste ve tablolar korunarak çevrilir; sonucu kopyalayabilir ya da düzgün bir PDF olarak indirebilirsiniz." },
         ] },
@@ -1368,7 +1370,7 @@ export const BLOG_POSTS = [
         { t: "h2", x: "Translating with structure kept" },
         { t: "p", x: "The AI Translate tool translates meaning and layout together:" },
         { t: "steps", items: [
-          { title: "Upload the PDF", x: "Text is read on your device, with OCR for scans. Your file is not uploaded; only the text goes to translation." },
+          { title: "Upload the PDF", x: "Scans are read with OCR. To keep the layout, the PDF is uploaded to our server and deleted when processing ends; only the text is sent to the AI provider." },
           { title: "Choose the target language", x: "Pick from 12+ languages, including English, German, French, Spanish, Arabic and Russian." },
           { title: "Translate and download", x: "Headings, lists and tables are preserved. Copy the result or download it as a clean PDF." },
         ] },
@@ -3120,21 +3122,29 @@ export const BLOG_POSTS = [
     {
       slug: "pdf-uzerine-yazma-isaretleme",
       date: "2026-07-10",
-      updated: "2026-07-10",
+      updated: "2026-12-05",
       readMinutes: 5,
       tags: { tr: ["İşaretleme", "Vurgu", "Not"], en: ["Markup", "Highlight", "Notes"] },
       accent: "amber",
       tool: "/tools/pdf-yorumla",
     },
     {
-      title: "PDF Üzerine Yazma ve İşaretleme: Vurgu, Not ve Çizim",
+      title: "PDF Üzerine Nasıl Yazı Yazılır? Not, Vurgu, Çizim",
       description:
-        "PDF üzerine nasıl yazılır ve işaretlenir? Fosforlu vurgu, serbest çizim, kutu, ok ve metin notu ekleyin. Her şey cihazınızda işlenir — üyeliksiz.",
+        "PDF üzerine yazı yazmak için dosyayı açın, Metin aracını seçip sayfaya dokunun, yazın ve indirin. Vurgu, çizim ve ok da var. Üyeliksiz, cihazda.",
       excerpt:
         "Bir belgeyi incelerken önemli yerleri işaretlemek, kenara not düşmek veya bir yeri kutuya almak istersiniz. PDF İşaretle aracıyla fosforlu vurgu, çizim, kutu, ok ve metin notunu — yazıyı silmeden, cihazınızdan çıkmadan — nasıl ekleyeceğinizi gösteriyoruz.",
       blocks: [
         { t: "lead", x: "Bir sözleşmeyi, ödevi ya da raporu incelerken kalem elinizde olsun istersiniz: önemli cümleyi fosforlu boyayın, kenara not düşün, bir maddeyi kutuya alın, bir yeri okla gösterin. PDF İşaretle bunu tarayıcıda, dosyanız cihazınızdan çıkmadan yapmanızı sağlar." },
 
+        { t: "h2", x: "PDF üzerine nasıl yazı yazılır?" },
+        { t: "ul", items: [
+          "PDF İşaretle aracında dosyanızı açın.",
+          "Araç çubuğundan «Metin»i seçin ve yazının geleceği yere dokunun.",
+          "Araç çubuğunda açılan kutuya yazınızı yazın; «Seç» aracıyla yerini ve boyutunu ayarlayın.",
+          "«Uygula ve İndir» ile yazılı PDF'i alın.",
+        ] },
+        { t: "p", x: "Bu yöntem belgenin üzerine yeni yazı ekler. Belgede zaten duran bir kelimeyi değiştirmek istiyorsanız PDF Düzenle aracı gerekir." },
         { t: "h2", x: "Hangi işaretleme araçları var?" },
         { t: "ul", items: ["Fosforlu: metnin üzerini yarı saydam boyar; alttaki yazı okunur kalır.", "Kalem: serbest çizim; düz çizgi modu da var.", "Kutu ve Ok: bir bölgeyi çerçeveleyin veya işaret edin.", "Metin: kenara veya belge üzerine not yazın."] },
 
@@ -3492,7 +3502,7 @@ export const BLOG_POSTS = [
       ],
       faq: [
         { q: "CamScanner ücretsiz mi?", a: "Tarama uygulamalarının ücretsiz sürümlerinin sınırları ve çıktı kuralları zamanla değişebilir; güncel koşulları uygulamanın kendi sayfasından kontrol edin. Filigransız ve üyeliksiz bir seçenek arıyorsanız PDF Platform belge tarayıcısı cihazınızda çalışır ve temel tarama ücretsizdir." },
-        { q: "Ücretsiz bir CamScanner alternatifi var mı?", a: "Evet. PDF Platform'un belge tarayıcısı tarayıcıda çalışır; tarama, perspektif düzeltme, filtreler, PDF oluşturma ve paylaşma ücretsizdir ve çıktıya zorunlu filigran koymaz." },
+        { q: "Ücretsiz bir CamScanner alternatifi var mı?", a: "Evet. PDF Platform'un belge tarayıcısı tarayıcıda çalışır; tarama, perspektif düzeltme, siyah-beyaz/gri filtreler, PDF oluşturma ve paylaşma ücretsizdir ve çıktıya zorunlu filigran koymaz. Ücretsizde tek taramada 3 sayfa alınır; otomatik çekim, gölge temizleme, sınırsız sayfa ve OCR ücretli planlara dahildir." },
         { q: "Belgelerim buluta yüklenir mi?", a: "Hayır. Tüm tarama ve PDF oluşturma işlemi cihazınızda çalışır; belgeniz sunucuya gönderilmez." },
         { q: "Çıktıda filigran olur mu?", a: "Hayır. Oluşturduğunuz PDF'e zorunlu filigran eklenmez." },
         { q: "Hangi özellikler Pro?", a: "Otomatik gölge temizleme filtresi, tek taramada sınırsız sayfa ve aranabilir PDF (OCR) Pro özellikleridir. Temel tarama ve PDF oluşturma ücretsizdir." },
@@ -3522,7 +3532,7 @@ export const BLOG_POSTS = [
       ],
       faq: [
         { q: "Is CamScanner free?", a: "The limits and output rules of any scanning app's free version can change, so check the current terms on the app's own page. If you want a free option with no forced watermark and no account, the PDF Platform scanner runs on your device with basic scanning free." },
-        { q: "Is there a free CamScanner alternative?", a: "Yes. The PDF Platform document scanner runs in the browser. Scanning, perspective correction, filters, PDF creation and sharing are free, and it adds no forced watermark to the output." },
+        { q: "Is there a free CamScanner alternative?", a: "Yes. The PDF Platform document scanner runs in the browser. Scanning, perspective correction, black-and-white/grey filters, PDF creation and sharing are free, and it adds no forced watermark to the output. The free plan takes 3 pages per scan; auto-capture, shadow removal, unlimited pages and OCR are included in paid plans." },
         { q: "Are my documents uploaded to the cloud?", a: "No. All scanning and PDF creation runs on your device, and your document is never sent to a server." },
         { q: "Will there be a watermark on the output?", a: "No. No forced watermark is added to the PDF you create." },
         { q: "Which features are Pro?", a: "The automatic shadow-removal filter, unlimited pages per scan and searchable PDF (OCR) are Pro features. Basic scanning and PDF creation are free." },
@@ -4521,7 +4531,7 @@ export const BLOG_POSTS = [
         {"t": "h2", "x": "Gizledikten sonra doğrulama"},
         {"t": "ul", "items": ["Belgeyi yeniden açıp gizlediğiniz bilgiyi arayın; sonuç çıkıyorsa kaldırma gerçekleşmemiştir.", "Metni seçip başka bir yere yapıştırın; gizlenen kısım gelmemeli.", "Tüm sayfaları gözden geçirin; aynı bilgi başka sayfada tekrarlanıyor olabilir.", "Belge özelliklerine bakın; üstveride isim ya da yol bilgisi kalmış olabilir.", "Gizlenmiş sürümü ayrı bir adla kaydedin ve paylaşımı o dosyadan yapın."]},
         {"t": "h2", "x": "Taranmış belgelerde durum farklı"},
-        {"t": "p", "x": "Taranmış bir belgede sayfa görüntüdür; metin katmanı yoksa kaldırılacak bir metin de yoktur ve alanın üzerinin kapatılması görüntü üzerinde kalıcı olur. Ancak belge daha önce OCR'dan geçirildiyse altında görünmez bir metin katmanı bulunur ve o katmandaki bilgi kopyalanabilir. Bu yüzden taranmış belgelerde de metin katmanının varlığını kontrol etmek gerekir."},
+        {"t": "p", "x": "Taranmış bir belgede sayfa görüntüdür; metin katmanı yoksa kaldırılacak bir metin de yoktur ve alanın üzerinin kapatılması görüntü üzerinde kalıcı olur. Ancak belge daha önce OCR'dan geçirildiyse altında görünmez bir metin katmanı bulunur ve o katmandaki bilgi kopyalanabilir. Bu yüzden taranmış belgelerde de metin katmanının varlığını kontrol etmek gerekir. Hassas Veri Gizle aracımız yalnız görüntüden oluşan sayfaları kabul etmez."},
       ],
       faq: [
         {"q": "Gizlenen bilgi geri getirilebilir mi?", "a": "Kalıcı kaldırma yapıldığında ilgili metin belgeden çıkarılır; kopyalanamaz, aranamaz ve kurtarılamaz. Yalnızca üzerine kutu çizen yöntemlerde bilgi dosyada kalır ve geri okunabilir."},
@@ -4568,7 +4578,7 @@ export const BLOG_POSTS = [
         { t: "h2", x: "Verify afterwards" },
         { t: "ul", items: ["Reopen the document and search for what you removed. Any result means removal did not happen.", "Select the text and paste it elsewhere; the redacted part should not appear.", "Review every page, because the same detail may repeat elsewhere.", "Check document properties, since a name or file path may remain in the metadata.", "Save the redacted version under a new name and share from that file."] },
         { t: "h2", x: "Scans behave differently" },
-        { t: "p", x: "In a scanned document the page is an image. With no text layer there is no text to remove, and covering an area stays permanent on the image. But if the document has been through OCR, an invisible text layer sits beneath it, and the information in that layer can still be copied. With scans, check whether a text layer exists." },
+        { t: "p", x: "In a scanned document the page is an image. With no text layer there is no text to remove, and covering an area stays permanent on the image. But if the document has been through OCR, an invisible text layer sits beneath it, and the information in that layer can still be copied. With scans, check whether a text layer exists. Our redaction tool does not accept pages that are only an image." },
       ],
       faq: [
         { q: "Can redacted information be recovered?", a: "With permanent removal the text is taken out of the document, so it cannot be copied, searched or recovered. With methods that only draw a box, the information stays in the file and can be read back." },
@@ -4610,7 +4620,7 @@ export const BLOG_POSTS = [
         ] },
         { t: "cta", title: "Cihazda Birleştir", x: "PDF'lerinizi sunucuya yüklemeden, tarayıcınızda birleştirin.", btn: "Aracı aç", tool: "/tools/merge-pdf" },
         { t: "h2", x: "Peki her araç cihazda mı çalışır?" },
-        { t: "p", x: "Dürüst olalım: hayır. Word/Excel'e dönüştürme, OCR ve sıkıştırma gibi ağır işler sunucuda yapılır (bunlar tarayıcıda pratik değildir). Yapay zekâ araçlarında ise dosyanız yüklenmez — metin cihazınızda çıkarılıp yalnızca metin işlenir. Yani hangi aracın nerede çalıştığı bellidir." },
+        { t: "p", x: "Dürüst olalım: hayır. Word/Excel'e dönüştürme ve sıkıştırma gibi ağır işler sunucuda yapılır (bunlar tarayıcıda pratik değildir); OCR ise cihazınızda çalışır. Yapay zekâ araçlarında ise dosyanız yüklenmez — metin cihazınızda çıkarılıp yalnızca metin işlenir. Yani hangi aracın nerede çalıştığı bellidir." },
         { t: "tip", x: "Gizliliğin en önemli olduğu belgelerde (kimlik, sözleşme, sağlık) cihazda çalışan yapısal araçları ve belge tarayıcıyı tercih edin; paylaşım öncesi gerekiyorsa hassas verileri gerçek redaction ile kaldırın." },
         { t: "cta", title: "Hassas Veri Gizle", x: "Paylaşmadan önce kişisel verileri kalıcı olarak kaldırın.", btn: "Redaction aracı", tool: "/tools/hassas-veri-gizle" },
         {"t": "h2", "x": "Bir aracın gerçekten cihazda çalıştığını nasıl anlarsınız?"},
@@ -4630,7 +4640,7 @@ export const BLOG_POSTS = [
         {"q": "Cihazda çalışan araçlarda kalite farkı var mı?", "a": "Yoktur. Sayfa işlemleri belgenin yapısını değiştirir; içerik yeniden sıkıştırılmaz, olduğu gibi taşınır."},
         {"q": "Sunucuda işlenen dosyalar ne oluyor?", "a": "İşlem tamamlandıktan sonra sunucuda tutulmaz. Yine de en güvenli belge, hiç gönderilmeyen belgedir; mümkün olan işlemleri cihazda yapmak bu yüzden tercih edilir."},
         { q: "PDF'i sunucuya yüklemeden işleyebilir miyim?", a: "Evet. Birleştirme, bölme, döndürme, sayfa silme/sıralama, görselden PDF, imza, yorumlama ve belge tarama gibi yapısal işlemler tamamen tarayıcınızda çalışır; dosya internete gönderilmez." },
-        { q: "Hangi araçlar sunucuda çalışır?", a: "Word/Excel/PowerPoint dönüşümü, OCR ve sıkıştırma gibi ağır işler sunucuda yapılır. Yapay zekâ araçlarında dosya yüklenmez; yalnızca cihazda çıkarılan metin işlenir." },
+        { q: "Hangi araçlar sunucuda çalışır?", a: "Word/Excel/PowerPoint dönüşümü ve sıkıştırma gibi ağır işler sunucuda yapılır; OCR cihazınızda çalışır. Yapay zekâ araçlarında dosya yüklenmez; yalnızca cihazda çıkarılan metin işlenir." },
         { q: "Cihazda işleme neden daha hızlı?", a: "Dosya yüklenip indirilmediği için bekleme olmaz; işlem tarayıcınızda anında yapılır." },
       ],
     },
@@ -4656,7 +4666,7 @@ export const BLOG_POSTS = [
         ] },
         { t: "cta", title: "Merge On-Device", x: "Merge your PDFs in your browser, without uploading to a server.", btn: "Open the tool", tool: "/tools/merge-pdf" },
         { t: "h2", x: "Does every tool run on-device?" },
-        { t: "p", x: "No, and it is better to say so. Heavy jobs such as Word and Excel conversion, OCR and compression run on the server because they are not practical in a browser. With AI tools your file is not uploaded; the text is extracted on your device and only the text is processed. It should always be clear which tool runs where." },
+        { t: "p", x: "No, and it is better to say so. Heavy jobs such as Word and Excel conversion and compression run on the server because they are not practical in a browser (OCR runs on your device). With AI tools your file is not uploaded; the text is extracted on your device and only the text is processed. It should always be clear which tool runs where." },
         { t: "h2", x: "Why some jobs need a server" },
         { t: "p", x: "That not every tool runs locally is a matter of the work's nature rather than a choice. Rearranging, merging, rotating or deleting pages changes the document's structure, which a browser handles comfortably. Word conversion, OCR, compression and AI processing need serious computing power and large components, and downloading those into every visitor's browser would be neither fast nor realistic." },
         { t: "h2", x: "A practical rule for your own documents" },
@@ -4672,7 +4682,7 @@ export const BLOG_POSTS = [
         { q: "Is there a quality difference with on-device tools?", a: "No. Page operations change the document's structure, and content is not recompressed but carried across as it is." },
         { q: "What happens to files processed on a server?", a: "They are not retained after processing finishes. Even so, the safest document is one never sent, which is why local processing is preferred wherever possible." },
         { q: "Can I process a PDF without uploading it to a server?", a: "Yes. Structural operations such as merging, splitting, rotating, deleting and reordering pages, images to PDF, signing, annotating and document scanning run entirely in your browser, and the file is not sent to the internet." },
-        { q: "Which tools run on the server?", a: "Heavy jobs such as Word, Excel and PowerPoint conversion, OCR and compression run on the server. With AI tools the file is not uploaded; only the text extracted on your device is processed." },
+        { q: "Which tools run on the server?", a: "Heavy jobs such as Word, Excel and PowerPoint conversion and compression run on the server; OCR runs on your device. With AI tools the file is not uploaded; only the text extracted on your device is processed." },
         { q: "Why is on-device processing faster?", a: "Because the file is not uploaded and downloaded, there is no wait. The operation happens instantly in your browser." },
       ],
     },
@@ -4710,7 +4720,7 @@ export const BLOG_POSTS = [
         { t: "p", x: "Belge Tarayıcı, telefon kameranı kullanarak belgenin köşelerini otomatik bulur, perspektifi düzeltir ve temiz bir PDF üretir — tamamen cihazında. Kimlik, sözleşme veya fatura gibi belgeleri buluta göndermeden dijitalleştirebilirsin." },
         { t: "cta", title: "Belge Tara", x: "Telefon kameranla belgeyi tarayıp PDF yap — cihazında, gizli.", btn: "Tarayıcıyı aç", tool: "/tools/belge-tara" },
         { t: "h2", x: "Peki ağır işler?" },
-        { t: "p", x: "Word/Excel'e dönüştürme, OCR ve sıkıştırma gibi ağır işler telefonda pratik olmadığı için sunucuda yapılır; telefonda da çalışırlar, sadece dosya yüklenir. Yapısal işlemler ise (birleştir, tara vb.) tamamen cihazında kalır." },
+        { t: "p", x: "Word/Excel'e dönüştürme ve sıkıştırma gibi ağır işler telefonda pratik olmadığı için sunucuda yapılır; telefonda da çalışırlar, sadece dosya yüklenir. Yapısal işlemler ise (birleştir, tara vb.) tamamen cihazında kalır." },
         {"t": "h2", "x": "Neden telefona bir PDF uygulaması kurmak istemezsiniz?"},
         {"t": "p", "x": "Mağazalardaki ücretsiz PDF uygulamalarının çoğu ücretsiz değildir; bedeli parayla değil başka şeylerle ödersiniz. Tipik karşılaşılan durumlar bellidir: çıktıya filigran basılması, günlük işlem sınırı, belgelerinizin uygulamanın bulut hesabına yüklenmesi, gereğinden geniş izinler ve abonelik ekranıyla karşılaşmak. Yılda birkaç kez PDF birleştirmek için bunların hiçbirini üstlenmek gerekmez."},
         {"t": "h2", "x": "Telefonda dosyalara ulaşmak"},
@@ -4728,7 +4738,7 @@ export const BLOG_POSTS = [
         {"q": "Telefonda çalışırken internet gerekli mi?", "a": "Sayfayı açmak için internet gerekir. Sayfa işlemleri cihazınızda yapılır ve dosyanız yüklenmez. Dönüştürme ve yapay zekâ işlemleri için ayrıca sunucuya bağlantı gerekir."},
         {"q": "Çıktıya filigran ekleniyor mu?", "a": "Hayır. İndirdiğiniz dosyada görünür filigran bulunmaz."},
         { q: "Telefonda PDF birleştirmek için uygulama gerekir mi?", a: "Hayır. PDF birleştirme, sayfa silme/döndürme ve belge tarama gibi işlemler doğrudan telefon tarayıcında, cihazında çalışır; uygulama yüklemene gerek yoktur." },
-        { q: "Dosyam telefonda güvende mi?", a: "Yapısal işlemler (birleştir, böl, döndür, tara) tamamen cihazında yapılır; dosya internete gönderilmez. Yalnızca dönüştürme/OCR gibi ağır işler sunucuda çalışır." },
+        { q: "Dosyam telefonda güvende mi?", a: "Yapısal işlemler (birleştir, böl, döndür, tara) tamamen cihazında yapılır; dosya internete gönderilmez. Yalnızca dönüştürme/sıkıştırma gibi ağır işler sunucuda çalışır." },
         { q: "Çıktıya filigran ekleniyor mu?", a: "Hayır. Ürettiğin PDF'e zorunlu filigran eklenmez." },
       ],
     },
@@ -4761,7 +4771,7 @@ export const BLOG_POSTS = [
         { t: "h2", x: "Photographing paperwork" },
         { t: "p", x: "Whether photographed paperwork is accepted is usually decided at the moment of the shot. Put the document on a flat surface, light it from the front, keep all four edges in frame and hold the phone parallel to the page. If there are shadows or skew, use the scanning flow instead of converting directly, because it finds the edges and corrects perspective." },
         { t: "h2", x: "Heavy jobs and phone limits" },
-        { t: "p", x: "Heavy jobs such as Word and Excel conversion, OCR and compression are not practical on a phone, so they run on the server. They work on mobile too, but the file is uploaded. Structural tasks such as merging and scanning stay entirely on your device." },
+        { t: "p", x: "Heavy jobs such as Word and Excel conversion and compression are not practical on a phone, so they run on the server. They work on mobile too, but the file is uploaded. Structural tasks such as merging and scanning stay entirely on your device." },
         { t: "p", x: "Work in the browser uses the phone's memory, so processing a few hundred scanned pages can slow down or restart the tab. For files like that, split the document or leave the job to a computer. For everyday documents a phone is more than enough." },
       ],
       faq: [
@@ -4770,7 +4780,7 @@ export const BLOG_POSTS = [
         { q: "Do I need a connection while working on a phone?", a: "Page operations run on the device, so once the page has loaded they can finish even if the connection drops. Conversion and AI tools do need a connection." },
         { q: "Is a watermark added to the output?", a: "No. The file you download carries no visible watermark." },
         { q: "Do I need an app to merge PDFs on my phone?", a: "No. Merging, deleting and rotating pages and scanning documents run right in your phone's browser, on your device, and you do not need to install an app." },
-        { q: "Is my file safe on my phone?", a: "Structural tasks such as merge, split, rotate and scan happen entirely on your device, and the file is not sent to the internet. Only heavy jobs like conversion and OCR run on the server." },
+        { q: "Is my file safe on my phone?", a: "Structural tasks such as merge, split, rotate and scan happen entirely on your device, and the file is not sent to the internet. Only heavy jobs like conversion and compression run on the server." },
         { q: "Is a forced watermark added to the PDF I create?", a: "No. No forced watermark is added to the PDF you create." },
       ],
     },
@@ -4891,7 +4901,7 @@ export const BLOG_POSTS = [
         { t: "p", x: "Dürüst olmak gerekirse her işlem tarayıcıda yapılamaz. Ayrımı net söyleyelim:" },
         { t: "ul", items: [
           "Cihazda (dosya çıkmaz): birleştir, böl, döndür, sayfa sil, sayfa sırala, görsel → PDF, belge tara, imza ve işaretleme.",
-          "Sunucuda (içerik saklanmaz, şifreli bağlantı): Word/Excel/PowerPoint dönüştürme, OCR, sıkıştırma ve yapay zekâ araçları (özet, sohbet, çeviri).",
+          "Sunucuda (içerik saklanmaz, şifreli bağlantı): Word/Excel/PowerPoint dönüştürme, sıkıştırma ve yapay zekâ araçları (özet, sohbet, çeviri).",
         ] },
         { t: "tip", x: "Gizli bir belgeyi yalnızca birleştirmek/bölmek istiyorsanız cihazda çalışan araçları seçin; dosyanız hiç internete çıkmaz. Dönüştürme gerekiyorsa işlem sonrası içerik saklanmaz." },
 
@@ -4924,11 +4934,11 @@ export const BLOG_POSTS = [
       ],
       faq: [
         { q: "iLovePDF'ye tamamen ücretsiz bir alternatif var mı?", a: "Evet. PDF Platform'da birleştir, böl, döndür, sil gibi yapısal araçlar üyeliksiz, ücretsiz ve zorunlu filigransızdır; işlem tarayıcınızda çalışır." },
-        { q: "Dosyam gerçekten sunucuya yüklenmiyor mu?", a: "Yapısal araçlarda (birleştir, böl, döndür, sil, sırala, görsel → PDF) dosyanız tamamen cihazınızda işlenir, internete hiç gönderilmez. Dönüştürme ve OCR gibi işlemler sunucuda yapılır ancak içerik saklanmaz." },
+        { q: "Dosyam gerçekten sunucuya yüklenmiyor mu?", a: "Yapısal araçlarda (birleştir, böl, döndür, sil, sırala, görsel → PDF) dosyanız tamamen cihazınızda işlenir, internete hiç gönderilmez. Dönüştürme ve sıkıştırma gibi işlemler sunucuda yapılır ancak içerik saklanmaz." },
         { q: "Ücretsiz çıktıya filigran ekleniyor mu?", a: "Hayır. PDF Platform ücretsiz çıktılara zorunlu filigran eklemez." },
         { q: "Üye olmadan kullanabilir miyim?", a: "Evet. Temel araçlar üyelik veya kurulum gerektirmez; doğrudan tarayıcıda çalışırsınız." },
         { q: "Masaüstü uygulaması var mı?", a: "Hayır. PDF Platform tarayıcıda çalışır. Telefonda ana ekrana eklenip uygulama gibi kullanılabilir, ancak ayrı bir masaüstü programı bulunmuyor." },
-        { q: "Dosyamın cihazdan çıkmadığını nasıl doğrularım?", a: "Tarayıcınızın geliştirici araçlarında Ağ (Network) sekmesini açıp aracı kullanın. Cihazda çalışan araçlar dosyanızı sunucuya göndermez, bu yüzden dosya yükleme isteği görmezsiniz. Sunucu gerektiren araçlarda (dönüştürme, OCR, yapay zekâ) yükleme isteği görürsünüz." },
+        { q: "Dosyamın cihazdan çıkmadığını nasıl doğrularım?", a: "Tarayıcınızın geliştirici araçlarında Ağ (Network) sekmesini açıp aracı kullanın. Cihazda çalışan araçlar dosyanızı sunucuya göndermez, bu yüzden dosya yükleme isteği görmezsiniz. Sunucu gerektiren araçlarda (dönüştürme, sıkıştırma, yapay zekâ) yükleme isteği görürsünüz." },
       ],
     },
     {
@@ -4985,11 +4995,11 @@ export const BLOG_POSTS = [
       ],
       faq: [
         { q: "Is there a completely free alternative to iLovePDF?", a: "Yes. On PDF Platform, structural tools such as merge, split, rotate and delete are free, need no signup and add no forced watermark, and processing runs in your browser." },
-        { q: "Is my file really not uploaded to a server?", a: "For structural tools (merge, split, rotate, delete, reorder, image to PDF) your file is processed entirely on your device and never sent to the internet. Operations such as conversion and OCR run on the server, but content is not stored." },
+        { q: "Is my file really not uploaded to a server?", a: "For structural tools (merge, split, rotate, delete, reorder, image to PDF) your file is processed entirely on your device and never sent to the internet. Operations such as conversion and compression run on the server, but content is not stored." },
         { q: "Is a watermark added to the free output?", a: "No. PDF Platform does not add a forced watermark to free output." },
         { q: "Can I use it without an account?", a: "Yes. The basic tools need no account or installation, and you work directly in the browser." },
         { q: "Is there a desktop app?", a: "No. PDF Platform runs in the browser. You can add it to your phone's home screen and use it like an app, but there is no separate desktop program." },
-        { q: "How can I verify my file never leaves my device?", a: "Open your browser's developer tools, switch to the Network tab and run the tool. On-device tools send no file upload request, while tools that need a server (conversion, OCR, AI) do." },
+        { q: "How can I verify my file never leaves my device?", a: "Open your browser's developer tools, switch to the Network tab and run the tool. On-device tools send no file upload request, while tools that need a server (conversion, compression, AI) do." },
       ],
     },
   ),
@@ -5127,7 +5137,7 @@ export const BLOG_POSTS = [
         { t: "p", x: "PDF Platform'da birleştirme, bölme, döndürme, sayfa silme, sayfa sıralama ve görselden PDF gibi yapısal araçlar üyeliksiz, günlük sınır olmadan ve zorunlu filigran eklenmeden çalışır. Üstelik bu işlemler tamamen tarayıcınızda (cihazınızda) yapılır — dosyanız sunucuya hiç gitmez." },
         { t: "cta", title: "PDF Birleştir", x: "Dosyalarınızı ekleyin, sıralayın ve tek PDF olarak indirin — sınırsız ve ücretsiz.", btn: "Aracı aç", tool: "/tools/merge-pdf" },
         { t: "h2", x: "Hangi işler ücretsiz, hangileri hesap ister?" },
-        { t: "p", x: "Dürüst ayrım: yapısal araçlar tamamen ücretsiz ve üyeliksizdir. Word/Excel dönüştürme, OCR ve yapay zekâ araçları (özet, sohbet, çeviri) sunucuda çalışır; bunlar için daha büyük dosyalar ve geçmiş kaydı hesap gerektirir ancak içerik saklanmaz." },
+        { t: "p", x: "Dürüst ayrım: yapısal araçlar tamamen ücretsiz ve üyeliksizdir. Word/Excel dönüştürme ve yapay zekâ araçları (özet, sohbet, çeviri) sunucuda çalışır (OCR ise cihazınızda çalışır); bunlar için daha büyük dosyalar ve geçmiş kaydı hesap gerektirir ancak içerik saklanmaz." },
         { t: "ul", items: [
           "Sınırsız & üyeliksiz: birleştir, böl, döndür, sil, sırala, görsel → PDF, belge tara, imza, işaretleme.",
           "Hesap/plan: Word/Excel/PowerPoint dönüştürme, OCR, sıkıştırma ve AI araçları (daha büyük dosya + geçmiş için).",
@@ -5138,7 +5148,7 @@ export const BLOG_POSTS = [
         {"t": "h2", "x": "Asıl fark nerede?"},
         {"t": "p", "x": "Fark özellik listesinde değil, işin nerede yapıldığında. Sunucuda çalışan her aracın maliyeti vardır ve bu maliyet bir yerden sınırlanmak zorundadır; günlük ya da saatlik sınırlar bu yüzden konur. Sayfa işlemleri ise sunucu gerektirmez. Bunlar tarayıcıda yapıldığında sayılacak bir işlem kalmaz: sınır, sunucu maliyeti ortadan kalktığı için kalkar — cömertlikten değil."},
         {"t": "h2", "x": "Hangi işler gerçekten sınırsız?"},
-        {"t": "ul", "items": ["Birleştirme, bölme, sayfa silme, sıralama, döndürme ve kırpma: cihazda çalışır, sınır ve üyelik yoktur.", "Görselleri PDF yapmak, belge taramak, imza ve işaretleme: yine cihazda.", "Word/Excel'e dönüştürme, OCR, sıkıştırma: sunucuda çalışır; ücretsiz planda günlük hak vardır.", "Yapay zekâ araçları (özet, çeviri, veri çıkarma, karşılaştırma): sunucuda, plana bağlı."]},
+        {"t": "ul", "items": ["Birleştirme, bölme, sayfa silme, sıralama, döndürme ve kırpma: cihazda çalışır, sınır ve üyelik yoktur.", "Görselleri PDF yapmak, belge taramak, imza ve işaretleme: yine cihazda.", "Word'e dönüştürme ve sıkıştırma: sunucuda çalışır; ücretsiz planda günlük hak vardır (Excel dönüştürme ücretli planlara dahildir). OCR ise cihazda çalışır ve ücretsiz hesap ister.", "Yapay zekâ araçları (özet, çeviri, veri çıkarma, karşılaştırma): sunucuda, plana bağlı."]},
         {"t": "h2", "x": "Kendi ihtiyacınızı doğru ölçün"},
         {"t": "p", "x": "Karar vermenin en pratik yolu, son bir ayda hangi işi kaç kez yaptığınıza bakmaktır. Çoğu kişinin yaptığı işlerin büyük bölümü sayfa düzenlemedir; bu durumda sınırsız ve üyeliksiz çalışan bir araç ihtiyacı karşılar. Düzenli olarak Word'e dönüştürme ya da OCR yapıyorsanız iki tarafta da ücretli plana bakmanız gerekir; o noktada karşılaştırılacak şey aylık maliyettir."},
         {"t": "h2", "x": "Sınamak otuz saniye sürer"},
@@ -5146,13 +5156,13 @@ export const BLOG_POSTS = [
       ],
       faq: [
         {"q": "Ücretsiz kullanımda filigran var mı?", "a": "İndirdiğiniz dosyada görünür filigran bulunmaz. Yalnızca indirmeden önceki hızlı önizlemede işaretli bir kopya gösterilir."},
-        {"q": "Üyeliksiz hangi araçları kullanabilirim?", "a": "Cihazda çalışan araçların tamamı üyeliksiz kullanılabilir. Sunucuda çalışan dönüştürme, OCR ve yapay zekâ araçları için hesap gerekir."},
+        {"q": "Üyeliksiz hangi araçları kullanabilirim?", "a": "Cihazda çalışan araçların çoğu üyeliksiz kullanılabilir (OCR ve form doldurma gibi bazıları ücretsiz hesap ister). Sunucuda çalışan dönüştürme ve yapay zekâ araçları için hesap gerekir."},
         {"q": "Dosya boyutu sınırı nedir?", "a": "Cihazda çalışan araçlarda dosya başına 80 MB'a kadar çalışılabilir. Pratikteki asıl sınır cihazınızın belleğidir."},
         {"q": "Masaüstü uygulamanız var mı?", "a": "Masaüstü uygulaması bu karşılaştırmada SmallPDF'in olup bizde olmayan yanlarından biri. Site tarayıcıda çalışır ve masaüstüne kısayol olarak eklenebilir."},
         { q: "SmallPDF'ye ücretsiz ve sınırsız bir alternatif var mı?", a: "Evet. PDF Platform'da yapısal araçlar (birleştir, böl, döndür, sil, sırala, görsel → PDF) üyeliksiz, günlük sınır olmadan ve zorunlu filigransız çalışır." },
         { q: "Günlük işlem sınırı var mı?", a: "Cihazda çalışan yapısal araçlarda günlük işlem sınırı yoktur; istediğiniz kadar kullanabilirsiniz." },
         { q: "Üye olmadan kullanabilir miyim?", a: "Evet. Temel araçlar üyelik veya kurulum gerektirmez; doğrudan tarayıcıda çalışırsınız." },
-        { q: "Dosyalarım sunucuya yükleniyor mu?", a: "Yapısal araçlarda dosyanız tamamen cihazınızda işlenir, sunucuya gitmez. Dönüştürme/OCR gibi işlemler sunucuda yapılır ama içerik saklanmaz." },
+        { q: "Dosyalarım sunucuya yükleniyor mu?", a: "Yapısal araçlarda dosyanız tamamen cihazınızda işlenir, sunucuya gitmez. Dönüştürme/sıkıştırma gibi işlemler sunucuda yapılır ama içerik saklanmaz." },
       ],
     },
     {
@@ -5175,8 +5185,8 @@ export const BLOG_POSTS = [
         { t: "p", x: "The difference is not the feature list but where the work happens. Every server-side tool costs money to run, and that cost has to be capped somewhere, which is why daily and hourly limits exist. Page operations need no server. Done in the browser, there is nothing left to meter, so the limit disappears because the server cost disappeared, not out of generosity." },
         { t: "cta", title: "Merge PDF", x: "Add your files, reorder and download one PDF, unlimited and free.", btn: "Open the tool", tool: "/tools/merge-pdf" },
         { t: "h2", x: "Which jobs are genuinely unlimited" },
-        { t: "ul", items: ["Merge, split, delete pages, reorder, rotate and crop: these run on your device, with no limit and no account.", "Images to PDF, document scanning, signing and markup: also on your device.", "Word and Excel conversion, OCR and compression: these run on a server, with a daily allowance on the free plan.", "AI tools (summarize, translate, extract, compare): server-side and plan-dependent."] },
-        { t: "p", x: "So the honest split is this. Structural tools are fully free and signup-free. Conversion, OCR and AI tools run on the server and need an account for larger files and history, although content is not stored." },
+        { t: "ul", items: ["Merge, split, delete pages, reorder, rotate and crop: these run on your device, with no limit and no account.", "Images to PDF, document scanning, signing and markup: also on your device.", "Word conversion and compression: these run on a server, with a daily allowance on the free plan (Excel conversion is included in paid plans). OCR runs on your device and needs a free account.", "AI tools (summarize, translate, extract, compare): server-side and plan-dependent."] },
+        { t: "p", x: "So the honest split is this. Structural tools are fully free and signup-free. Conversion and AI tools run on the server and need an account for larger files and history, although content is not stored." },
         { t: "tip", x: "If you only need to merge, split or rotate, you can do it without creating an account or hitting a daily limit, and your file never leaves your device." },
         { t: "h2", x: "Measure your own need" },
         { t: "p", x: "Look at what you actually did over the last month, and how often. For most people the bulk is page editing, which a tool without limits or an account covers. If you convert to Word or run OCR regularly, you will need to look at paid plans on both sides, and then what you compare is the monthly cost." },
@@ -5185,13 +5195,13 @@ export const BLOG_POSTS = [
       ],
       faq: [
         { q: "Are there watermarks on free use?", a: "The file you download carries no visible watermark. A marked copy appears only in the quick preview shown before downloading." },
-        { q: "Which tools can I use without an account?", a: "Every tool that runs on your device works without an account. Server-side conversion, OCR and AI tools require one." },
+        { q: "Which tools can I use without an account?", a: "Most tools that run on your device work without an account (OCR and form filling, for example, need a free one). Server-side conversion and AI tools require one." },
         { q: "What is the file size limit?", a: "On-device tools work with files up to 80 MB. In practice the real limit is your device's memory." },
         { q: "Do you have a desktop app?", a: "A desktop app is one of the things SmallPDF has and we do not. The site runs in the browser and can be added to your desktop as a shortcut." },
         { q: "Is there a free, unlimited alternative to SmallPDF?", a: "Yes. On PDF Platform, structural tools (merge, split, rotate, delete, reorder, image to PDF) work with no signup, no daily limit and no forced watermark." },
         { q: "Is there a daily task limit?", a: "The on-device structural tools have no daily task limit, so use them as much as you like." },
         { q: "Can I use it without an account?", a: "Yes. The basic tools need no account or installation, and you work directly in the browser." },
-        { q: "Are my files uploaded to a server?", a: "For structural tools your file is processed entirely on your device and not sent to a server. Conversion and OCR run on the server, but content is not stored." },
+        { q: "Are my files uploaded to a server?", a: "For structural tools your file is processed entirely on your device and not sent to a server. Conversion and compression run on the server, but content is not stored." },
       ],
     },
   ),
@@ -5320,7 +5330,7 @@ export const BLOG_POSTS = [
           "Birleştir, böl, döndür, sayfa sil, sayfa sırala — hepsi ücretsiz ve cihazınızda.",
           "Görselden PDF, belge tarama, sayfa numarası ve filigran ekleme.",
           "Metin ekleme, işaretleme ve imza atma.",
-          "Word/Excel/PowerPoint dönüştürme, sıkıştırma ve OCR (sunucuda, içerik saklanmaz).",
+          "Word/Excel/PowerPoint dönüştürme ve sıkıştırma (sunucuda, içerik saklanmaz).",
         ] },
         { t: "h2", x: "Kurulum ve abonelik derdi yok" },
         { t: "p", x: "PDF Platform tamamen tarayıcıda çalışır — indirme, kurulum veya eklenti gerektirmez. Birleştirme, bölme ve imza gibi yapısal işlemler cihazınızda yapılır; dosyanız sunucuya bile gitmez. Üyelik yalnızca daha büyük dosyalar, geçmiş kaydı ve gelişmiş dönüştürme için gerekir." },
@@ -5367,7 +5377,7 @@ export const BLOG_POSTS = [
           "Merge, split, rotate, delete pages and reorder pages, free and on your device.",
           "Image to PDF, document scanning, page numbers and watermarks.",
           "Adding text, annotating and signing.",
-          "Word, Excel and PowerPoint conversion, compression and OCR, on the server with content not stored.",
+          "Word, Excel and PowerPoint conversion and compression, on the server with content not stored.",
         ] },
         { t: "p", x: "PDF Platform runs entirely in the browser, so there is no download, install or plugin. Structural tasks such as merge, split and sign happen on your device and the file does not even go to a server. An account is only needed for larger files, history and advanced conversion." },
         { t: "cta", title: "Open PDF Tools", x: "Merge, convert and sign with no install, free.", btn: "Open the tool", tool: "/tools/merge-pdf" },
@@ -5435,7 +5445,7 @@ export const BLOG_POSTS = [
         {"q": "Ücretsiz araçlarla profesyonel sonuç alınır mı?", "a": "Günlük işlerin neredeyse tamamı için evet. Karmaşık form tasarımı, baskı öncesi renk yönetimi ve sertifikalı imza gibi işler için özel yazılım gerekir."},
         {"q": "Kurulum gerekiyor mu?", "a": "Hayır; araçlar tarayıcıda çalışır. Sayfa işlemleri cihazınızda yapıldığı için dosyanız sunucuya gönderilmez."},
         {"q": "Düzenlenen belge özgün kalitesini korur mu?", "a": "Sayfa işlemlerinde içerik yeniden sıkıştırılmadığı için kalite değişmez. Sıkıştırma işleminde ise kaliteyi bilerek düşürürsünüz; seçim sizindir."},
-        {"q": "Hangi işler için hesap açmam gerekir?", "a": "Cihazda çalışan araçlar üyelik istemez. Dönüştürme, OCR ve yapay zekâ araçları sunucuda çalıştığı için hesap gerektirir."},
+        {"q": "Hangi işler için hesap açmam gerekir?", "a": "Cihazda çalışan araçların çoğu üyelik istemez (OCR ve form doldurma gibi bazıları ücretsiz hesap ister). Dönüştürme ve yapay zekâ araçları sunucuda çalıştığı için hesap gerektirir."},
         { q: "PDF'i ücretsiz düzenleyebilir miyim?", a: "Evet. Metin ekleme, işaretleme ve imza gibi işlemler ücretsizdir; mevcut yazıyı gerçek anlamda silip değiştirmek için de PDF Düzenle aracını kullanabilirsiniz." },
         { q: "PDF'teki yazıyı gerçekten silebilir miyim?", a: "Evet. PDF Düzenle aracı, seçtiğiniz bölgedeki metni gerçekten kaldırır (üstünü örtmez) ve yerine yenisini yazabilirsiniz." },
         { q: "Kurulum gerekiyor mu?", a: "Hayır. Tüm düzenleme araçları tarayıcıda çalışır; indirme veya kurulum gerekmez." },
@@ -5476,7 +5486,7 @@ export const BLOG_POSTS = [
         { q: "Can free tools produce professional results?", a: "For nearly all everyday work, yes. Complex form design, pre-press colour management and certificate-based signatures need specialist software." },
         { q: "Is an installation required?", a: "No. The tools run in the browser. Because page operations happen on your device, your file is not sent to a server." },
         { q: "Does the edited document keep its original quality?", a: "In page operations content is not recompressed, so quality is unchanged. Compression lowers quality deliberately, and that choice is yours." },
-        { q: "Which jobs require an account?", a: "On-device tools need no account. Conversion, OCR and AI tools run on a server and do require one." },
+        { q: "Which jobs require an account?", a: "Most on-device tools need no account (OCR and form filling need a free one). Conversion and AI tools run on a server and do require one." },
         { q: "Can I edit a PDF for free?", a: "Yes. Tasks such as adding text, annotating and signing are free. To truly delete and replace existing text, use the Edit PDF tool." },
         { q: "Can I really delete text in a PDF?", a: "Yes. The Edit PDF tool actually removes the text in the selected area instead of just covering it, and lets you type new text in its place." },
         { q: "Do I need to install anything?", a: "No. All editing tools run in the browser, and no download or installation is required." },
@@ -5630,7 +5640,7 @@ export const BLOG_POSTS = [
         { t: "p", x: "Dürüst olmak gerekir: her işlem tarayıcıda yapılamaz. Doğru araç, bu ayrımı sana açıkça söyleyendir. Genel kural:" },
         { t: "ul", items: [
           "Cihazda yapılabilir (dosya çıkmaz): birleştir, böl, döndür, sayfa sil, sayfa sırala, kırp, görsel→PDF, imza ve işaretleme.",
-          "Sunucu gerektirir: Word/Excel/PowerPoint dönüştürme, OCR (taranmış belgeyi metne çevirme), yüksek oranlı sıkıştırma ve yapay zekâ (özet, sohbet, çeviri). Burada da iyi bir araç içeriği saklamaz ve şifreli bağlantı kullanır.",
+          "Sunucu gerektirir: Word/Excel/PowerPoint dönüştürme, yüksek oranlı sıkıştırma ve yapay zekâ (özet, sohbet, çeviri). Burada da iyi bir araç içeriği saklamaz ve şifreli bağlantı kullanır.",
         ] },
 
         { t: "h2", x: "Kısa özet: nasıl seçmeli?" },
@@ -5645,7 +5655,7 @@ export const BLOG_POSTS = [
         { q: "Ücretsiz PDF araçları güvenli mi?", a: "Çoğu dosyanı sunucusuna yükler; genelde güvenlidir ama hassas belgeler için işlemi cihazında (tarayıcıda) yapan araçları tercih et — o zaman dosya internete hiç gönderilmez." },
         { q: "Dosyamı yüklemeden PDF birleştirebilir miyim?", a: "Evet. Tarayıcıda çalışan araçlarda (ör. PDF Platform'un birleştirme aracı) dosya cihazında işlenir, sunucuya gitmez. Sürükle, sırala, indir — hepsi yerel." },
         { q: "Ücretsiz araçlar filigran koyar mı?", a: "Bazıları koyar. Seçmeden önce ücretsiz çıktıya zorunlu filigran eklenip eklenmediğini kontrol et; PDF Platform zorunlu filigran eklemez." },
-        { q: "Hangi PDF işlemleri sunucu gerektirir?", a: "Word/Excel dönüştürme, OCR, yüksek sıkıştırma ve yapay zekâ araçları sunucuda çalışır. Birleştir, böl, kırp, döndür gibi yapısal işlemler cihazında yapılabilir." },
+        { q: "Hangi PDF işlemleri sunucu gerektirir?", a: "Word/Excel dönüştürme, yüksek sıkıştırma ve yapay zekâ araçları sunucuda çalışır. Birleştir, böl, kırp, döndür gibi yapısal işlemler cihazında yapılabilir." },
         { q: "En iyi ücretsiz PDF aracı hangisi?", a: "İşine bağlı: hassas belgede cihazda çalışan yapısal araçlar; dönüştürmede biçimi koruyan dönüştürücüler; uzun belgede yapay zekâ araçları. Öncelik gizlilikse, cihazda-işleme yaklaşımı belirleyici olur." },
       ],
     },
@@ -5675,7 +5685,7 @@ export const BLOG_POSTS = [
         { t: "p", x: "Not everything can run in a browser, and the right tool is the one that tells you the split clearly. The general rule:" },
         { t: "ul", items: [
           "Can run on your device, file never leaves: merge, split, rotate, delete pages, reorder, crop, image to PDF, sign and annotate.",
-          "Needs a server: Word, Excel and PowerPoint conversion, OCR (turning scans into text), high-ratio compression and AI (summarize, chat, translate). Even here, a good tool does not store content and uses an encrypted connection.",
+          "Needs a server: Word, Excel and PowerPoint conversion, high-ratio compression and AI (summarize, chat, translate). Even here, a good tool does not store content and uses an encrypted connection.",
         ] },
         { t: "h2", x: "Putting it together" },
         { t: "steps", items: [
@@ -5689,7 +5699,7 @@ export const BLOG_POSTS = [
         { q: "Are free PDF tools safe?", a: "Most upload your file to a server, which is usually safe, but for sensitive documents prefer tools that process on your device in the browser, so the file is never sent to the internet." },
         { q: "Can I merge PDFs without uploading my file?", a: "Yes. With browser-based tools such as the PDF Platform merge tool, the file is processed on your device and not sent to a server. Drag, reorder and download, all local." },
         { q: "Do free tools add a watermark?", a: "Some do. Before choosing, check whether a forced watermark is added to the free output. PDF Platform does not add one." },
-        { q: "Which PDF operations need a server?", a: "Word and Excel conversion, OCR, high compression and AI tools run on a server. Structural tasks such as merge, split, crop and rotate can run on your device." },
+        { q: "Which PDF operations need a server?", a: "Word and Excel conversion, high compression and AI tools run on a server. Structural tasks such as merge, split, crop and rotate can run on your device." },
         { q: "What is the best free PDF tool?", a: "It depends on the task: on-device structural tools for sensitive files, format-preserving converters for conversion and AI tools for long documents. If privacy is the priority, the on-device approach is the deciding factor." },
       ],
     },
@@ -5807,20 +5817,29 @@ export const BLOG_POSTS = [
     {
       slug: "telefonda-pdf-duzenleme-uygulamasiz",
       date: "2026-07-23",
-      updated: "2026-07-23",
+      updated: "2026-12-05",
       readMinutes: 4,
       tags: { tr: ["Nasıl Yapılır", "Mobil"], en: ["How-to", "Mobile"] },
       accent: "sky",
       tool: "/tools/pdf-yorumla",
     },
     {
-      title: "Telefonda PDF Düzenleme: Uygulama Yüklemeden",
+      title: "Telefonda PDF Güncelleme ve Düzenleme: Uygulamasız",
       description:
-        "Telefonda uygulama kurmadan PDF düzenle: metin/not ekle, imzala, işaretle. Tarayıcıda çalışır — Android ve iPhone'da, dosyan cihazından çıkmadan.",
+        "Telefonda PDF güncelleme nasıl yapılır? Uygulama kurmadan yazıyı değiştir, metin ekle, imzala. Android ve iPhone'da tarayıcıdan adım adım.",
       excerpt:
         "Telefona uygulama kurmadan PDF'e metin ekle, imzala, işaretle — hepsi tarayıcıda. Android ve iPhone'da nasıl yapılır.",
       blocks: [
         { t: "lead", x: "Yolda bir belgeyi imzalaman ya da bir forma not eklemen gerekti ama telefonuna PDF uygulaması kurmak istemiyorsun. Gerek de yok — bunların çoğunu telefon tarayıcında, kurulum olmadan yapabilirsin." },
+        { t: "h2", x: "Telefonda PDF güncelleme nasıl yapılır?" },
+        { t: "p", x: "PDF güncellemek çoğunlukla belgede bir şeyi değiştirmek demektir. Hangi aracı açacağın, neyi değiştireceğine bağlı:" },
+        { t: "ul", items: [
+          "Yanlış yazılmış tarih, isim ya da tutarı değiştirmek → PDF Düzenle",
+          "Boş alana bilgi yazmak ya da not eklemek → PDF İşaretle",
+          "İmza eklemek → PDF İmzala",
+          "Sayfa silmek, sıralamak ya da yeni dosya eklemek → Sayfa Sil, Sayfa Sırala, Birleştir",
+        ] },
+        { t: "p", x: "Sonunda güncel hâli yeni bir dosya olarak indirirsin; elindeki asıl dosya değişmez. Aradığın PDF okuyucu uygulamasını güncellemekse bunu App Store ya da Google Play'den yaparsın." },
         { t: "h2", x: "Telefonda uygulamasız neler yapabilirsin?" },
         { t: "ul", items: [
           "Üzerine metin/not ekleme ve boşlukları doldurma → İşaretle aracı",
@@ -6455,16 +6474,16 @@ export const BLOG_POSTS = [
     {
       slug: "edevlet-belgelerini-tek-pdf-yapma",
       date: "2026-09-22",
-      updated: "2026-09-22",
+      updated: "2026-11-24",
       readMinutes: 6,
       tags: { tr: ["e-Devlet", "Resmî Evrak", "Birleştirme"], en: ["e-Government", "Official Documents", "Merge"] },
       accent: "sky",
       tool: "/tools/merge-pdf",
     },
     {
-      title: "e-Devlet Belgelerini Tek PDF'te Birleştirme",
+      title: "e-Devlet Belgelerini Tek PDF Yap: Adli Sicil, İkametgâh, SGK",
       description:
-        "e-Devlet'ten indirdiğiniz belgeleri tek dosyada toplamanın doğru yolu: karekodu bozmadan birleştirme, sıralama ve boyutu sınırın altında tutma.",
+        "İkametgâh, adli sicil, nüfus kayıt örneği ve SGK dökümünü karekodu bozmadan tek PDF yapın; sıralama ve boyutu sınırın altında tutma rehberi.",
       excerpt:
         "Bir başvuru için e-Devlet'ten beş ayrı belge indirdiniz ve karşı taraf «hepsini tek PDF olarak gönderin» diyor. Bu işin bir inceliği var: barkodlu belgelerin doğrulanabilirliğini bozmamak.",
       blocks: [
@@ -6508,6 +6527,8 @@ export const BLOG_POSTS = [
         { q: "Belgenin sırasını nasıl değiştiririm?", a: "Dosyaları ekledikten sonra listede sürükleyerek istediğiniz sıraya dizin; yeni belge o sırayla oluşur." },
         { q: "Ekran görüntüsü alıp birleştirebilir miyim?", a: "Önerilmez. Ekran görüntüsünde doğrulama barkodu çoğu zaman okunmaz ve belge geçersiz sayılabilir. e-Devlet'in «PDF olarak indir» seçeneğini kullanın." },
         { q: "Dosya boyutu büyükse ne yapmalıyım?", a: "Genelde araya karışan taranmış bir belge sebeptir. Yalnızca onu sıkıştırıp öyle birleştirin; e-Devlet çıktılarının netliğine dokunmayın." },
+        { q: "e-Devlet'ten PDF indirme: dosyayı nasıl kaydederim?", a: "Belgeyi e-Devlet'te oluşturduktan sonra ekrandaki PDF olarak indirme seçeneğini kullanın; ekran görüntüsü almayın. İndirdiğiniz dosya zaten dijital ve barkodludur, birleştirme ya da sıkıştırma için doğrudan kullanabilirsiniz." },
+        { q: "e-Devlet'ten indirdiğim PDF açılmıyor, ne yapmalıyım?", a: "Önce dosyayı yeniden indirin ve adını ya da uzantısını değiştirmeden açın. Hâlâ açılmıyorsa başka bir PDF okuyucuyla ya da tarayıcınızla deneyin; bazı okuyucular Türkçe karakterleri yanlış gösterebilir. Yeniden indirilen dosya da hiçbir okuyucuda açılmıyorsa e-Devlet'ten belgeyi yeniden oluşturun." },
       ],
     },
     {
@@ -6590,8 +6611,8 @@ export const BLOG_POSTS = [
         { t: "cta", title: "Hassas Veri Gizle", x: "Kimlik numarası, IBAN ve adresi belgeden gerçekten kaldırın — üstünü boyamakla yetinmeyin.", btn: "Aracı aç", tool: "/tools/hassas-veri-gizle" },
 
         { t: "h2", x: "Taranmış belgelerde durum farklı" },
-        { t: "p", x: "Belgeniz taranmış ya da fotoğrafla oluşturulmuşsa içindeki yazı aslında bir resimdir; seçilebilir bir metin katmanı yoktur. Bu, iki yönlü bir haberdir." },
-        { t: "p", x: "İyi tarafı: metin zaten kopyalanamaz. Kötü tarafı: gözle okunabilir olduğu için üzerini kapatmanız yine de gerekir, ve kapatma işleminin görselin kendisine uygulanması şarttır. Böyle bir belgede gizlediğiniz alanın gerçekten kapandığından emin olmak için indirdiğiniz dosyayı yakınlaştırarak kontrol edin." },
+        { t: "p", x: "Belgeniz taranmış ya da fotoğrafla oluşturulmuşsa içindeki yazı aslında bir resimdir; seçilebilir bir metin katmanı yoktur. Metin kopyalanamasa da gözle okunur." },
+        { t: "p", x: "Hassas Veri Gizle aracımız taranmış belgeleri kabul etmez: fotoğraftaki yazıyı güvenli biçimde silemez ve bilginin gizlenmeden kalması riskini doğurur. Araca, yazıları fareyle seçilebilen bir PDF yükleyin." },
 
         { t: "h2", x: "Neyi gizlemeli, neyi gizlememeli?" },
         { t: "p", x: "Aşırı gizleme belgeyi işe yaramaz hâle getirir; az gizleme sizi korumaz. Pratik bir ölçü: karşı tarafın yapacağı iş için gerekmeyen her şey gizlenebilir." },
@@ -6611,7 +6632,7 @@ export const BLOG_POSTS = [
         { q: "Gizlediğim bilginin gerçekten kaldırıldığını nasıl anlarım?", a: "İnen dosyada o alanı fareyle seçip kopyalamayı deneyin ve bir metin kutusuna yapıştırın. Hiçbir şey gelmiyorsa veri belgeden çıkarılmıştır." },
         { q: "Hangi bilgiler otomatik bulunuyor?", a: "TC kimlik numarası, telefon numarası ve IBAN gibi belirli kalıba sahip veriler otomatik tespit edilir; listeden hangilerinin kaldırılacağını siz seçersiniz." },
         { q: "Resmî kuruma verdiğim belgede kimlik numaramı gizlemeli miyim?", a: "Hayır. Kurum kimlik doğrulaması yapacaktır ve gizlenmiş belge eksik sayılarak reddedilebilir. Gizleme, bilgiye ihtiyacı olmayan özel taraflara gönderdiğiniz belgeler için anlamlıdır." },
-        { q: "Taranmış belgede gizleme çalışır mı?", a: "Taranmış belgede yazı bir görseldir; seçilebilir metin katmanı yoktur. Bu yüzden kapatma işlemi görselin kendisine uygulanır — indirdikten sonra alanı yakınlaştırarak kontrol edin." },
+        { q: "Taranmış belgede gizleme çalışır mı?", a: "Hayır. Taranmış belgede yazı bir görseldir ve Hassas Veri Gizle aracımız bu belgeleri kabul etmez. Yazıları fareyle seçilebilen bir PDF yükleyin." },
       ],
     },
     {
@@ -6636,8 +6657,8 @@ export const BLOG_POSTS = [
         ] },
         { t: "cta", title: "Redact Sensitive Data", x: "Truly remove identity numbers, bank details and addresses instead of painting over them.", btn: "Open the tool", tool: "/tools/hassas-veri-gizle" },
         { t: "h2", x: "Scanned documents behave differently" },
-        { t: "p", x: "If your document was scanned or photographed, the writing is an image and there is no selectable text layer. That is both good and bad news." },
-        { t: "p", x: "The good news is that the text cannot be copied anyway. The bad news is that it is still readable by eye, so you still need to cover it, and the covering has to be applied to the image itself. Zoom into the redacted area in the downloaded file to confirm it is genuinely covered." },
+        { t: "p", x: "If your document was scanned or photographed, the writing is an image and there is no selectable text layer. The text cannot be copied, but it is still readable by eye." },
+        { t: "p", x: "Our redaction tool does not accept scanned documents: it cannot safely delete writing inside a photo, so the information could stay visible. Upload a PDF whose text you can select with the mouse." },
         { t: "h2", x: "What to hide for whom" },
         { t: "p", x: "Over-redacting makes a document useless, and under-redacting does not protect you. A practical rule: anything the recipient does not need for the task can be hidden." },
         { t: "ul", items: [
@@ -6654,7 +6675,7 @@ export const BLOG_POSTS = [
         { q: "How do I know the information was really removed?", a: "In the downloaded file, select that area, copy it and paste into a text box. If nothing comes out, the data has been taken out of the document." },
         { q: "Which details are detected automatically?", a: "Patterned data such as national identity numbers, phone numbers and bank account numbers is detected automatically, and you choose from the list which ones to remove." },
         { q: "Should I hide my identity number on a document for a government body?", a: "No. They will verify your identity, and a redacted document may be treated as incomplete and rejected. Redaction makes sense for private parties who do not need the data." },
-        { q: "Does redaction work on scanned documents?", a: "In a scanned document the writing is an image with no selectable text layer, so the covering is applied to the image itself. Zoom into the area after downloading to check it." },
+        { q: "Does redaction work on scanned documents?", a: "No. In a scanned document the writing is an image, and our redaction tool does not accept these files. Upload a PDF whose text you can select with the mouse." },
       ],
     },
   ),
@@ -7020,7 +7041,7 @@ export const BLOG_POSTS = [
       tool: "/tools/gorsel-boyutlandir",
     },
     {
-      title: "ÖSYM Fotoğraf Boyutu: 300×400 Piksel ve 60 KB",
+      title: "ÖSYM ve Sınav Başvurusu Fotoğraf Boyutu: Piksel ve KB Ayarı",
       description:
         "Sınav başvurusunda fotoğraf yüklenmiyor mu? İstenen piksel ölçüsünü ve dosya boyutunu tutturmanın adım adım yolu — kurulum gerekmeden.",
       excerpt:
@@ -7029,7 +7050,7 @@ export const BLOG_POSTS = [
         { t: "lead", x: "Sınav başvurusunun son günü, formu doldurdunuz ve sıra fotoğrafa geldi. Sistem fotoğrafı kabul etmiyor. Hata mesajı da genelde açıklayıcı değil. Sorun neredeyse her zaman iki şeyden birindedir: fotoğrafın piksel ölçüsü ya da dosya boyutu isteneni tutmuyordur." },
 
         { t: "h2", x: "İstenen ölçüler" },
-        { t: "p", x: "Sınav başvurularında fotoğraf için yaygın olarak şu şartlar aranır:" },
+        { t: "p", x: "ÖSYM'nin kılavuzu piksel ya da KB değeri yayımlamıyor; başvuru ekranı ne istiyorsa o esastır. Sınav başvurularında yaygın görülen şartlar şöyledir, bunları örnek olarak alın ve kendi ekranınızdakiyle karşılaştırın:" },
         { t: "ul", items: [
           "Piksel ölçüsü: 300 × 400 (genişlik × yükseklik).",
           "Dosya boyutu: en fazla 60 KB.",
@@ -7066,7 +7087,7 @@ export const BLOG_POSTS = [
         { t: "p", x: "Şunu tekrar etmekte fayda var: bir aracın fotoğrafı doğru ölçüye getirmesi, fotoğrafın biyometrik şartları karşıladığı anlamına gelmez. Arka plan, yüzün konumu ve ifade gibi şartlar fotoğrafın çekimiyle ilgilidir." },
       ],
       faq: [
-        { q: "Sınav başvurusunda fotoğraf kaç piksel olmalı?", a: "Yaygın olarak 300 × 400 piksel ve en fazla 60 KB, JPG biçiminde istenir. Şartlar değişebildiği için başvuru ekranındaki açıklamayı esas alın." },
+        { q: "Sınav başvurusunda fotoğraf kaç piksel olmalı?", a: "Sınav başvurularında yaygın olarak 300 × 400 piksel ve en fazla 60 KB, JPG biçiminde istenir; ancak bu bir örnektir ve ÖSYM kılavuzu bu değerleri yayımlamaz. Şartlar değiştiği için başvuru ekranındaki açıklamayı esas alın." },
         { q: "Fotoğrafım doğru ölçüde ama dosya boyutu büyük, ne yapmalıyım?", a: "Piksel ölçüsü ile dosya boyutu farklı şeylerdir. Ölçüyü koruyup fotoğrafı ayrıca sıkıştırın; vesikalık boyutta %70 kalite genellikle hem sınırın altına iner hem yüzü net bırakır." },
         { q: "Telefon fotoğrafımı doğrudan kullanabilir miyim?", a: "Önce kırpmanız gerekir. Kamera fotoğrafı 4:3 ya da 16:9 orandadır; vesikalık 3:4 orandadır. Yüz merkezde olacak şekilde kırpıp sonra boyutlandırın." },
         { q: "Küçük bir fotoğrafı büyütebilir miyim?", a: "Büyütebilirsiniz ama sonuç bulanık olur; kaybolan ayrıntı geri gelmez. Mümkünse fotoğrafın yüksek çözünürlüklü aslından başlayın." },
@@ -7082,7 +7103,7 @@ export const BLOG_POSTS = [
       blocks: [
         { t: "lead", x: "It is the last day of applications, the form is filled in and you have reached the photo. The system will not accept it, and the error is rarely informative. In almost every case the pixel dimensions or the file size do not match what was asked for." },
         { t: "h2", x: "A typical requirement" },
-        { t: "p", x: "Turkish exam applications commonly ask for:" },
+        { t: "p", x: "The official exam guide does not publish pixel or KB values; the application screen is what counts. These are commonly seen conditions, so treat them as an example and compare them with your own screen:" },
         { t: "ul", items: [
           "Pixel dimensions: 300 x 400 (width by height).",
           "File size: 60 KB at most.",
@@ -7114,11 +7135,125 @@ export const BLOG_POSTS = [
         { t: "p", x: "Worth repeating: a tool that brings a photo to the right size does not make it biometrically compliant. Background, the position of the face and the expression all depend on how the photo was taken." },
       ],
       faq: [
-        { q: "What pixel size should an exam application photo be?", a: "Commonly 300 x 400 pixels, at most 60 KB, in JPG format. Requirements change, so rely on the note shown on the application screen." },
+        { q: "What pixel size should an exam application photo be?", a: "Commonly 300 x 400 pixels, at most 60 KB, in JPG format, but this is an example, not an official figure. Requirements change, so rely on the note shown on the application screen." },
         { q: "My photo is the right size but the file is too big. What now?", a: "Pixel dimensions and file size are different things. Keep the dimensions and compress the photo separately; at passport-photo size, 70% quality usually gets under the limit while keeping the face sharp." },
         { q: "Can I use my phone photo directly?", a: "You need to crop it first. Camera photos are 4:3 or 16:9 while a passport photo is 3:4. Crop with the face centred, then resize." },
         { q: "Can I enlarge a small photo?", a: "You can, but the result will be blurry, because lost detail does not return. Start from the highest-resolution original you have." },
         { q: "Does this tool make a photo biometric?", a: "No. It only sets the size. A white background, the position of the face and a neutral expression depend on the photo itself and must be handled separately." },
+      ],
+    },
+  ),
+
+  post(
+    {
+      slug: "fotograf-kb-kucultme-20-50-100-kb",
+      date: "2026-11-23",
+      updated: "2026-11-23",
+      readMinutes: 5,
+      tags: { tr: ["Başvuru", "Görsel", "Sıkıştırma"], en: ["Applications", "Images", "Compression"] },
+      accent: "amber",
+      tool: "/tools/gorsel-sikistir",
+    },
+    {
+      title: "Fotoğraf KB Küçültme: 20, 50, 100 KB'a Düşürme",
+      description:
+        "Başvuru formu «en fazla 100 KB» diyor ve fotoğrafınız megabaytlarca mı? Hedef boyutu yazıp fotoğrafı KB'a düşürmenin adım adım yolu — üyeliksiz, cihazınızda.",
+      excerpt:
+        "Telefonla çekilen fotoğraf birkaç MB tutar; başvuru ekranları ise çoğu zaman 20, 50 ya da 100 KB ister. Kalite yüzdesiyle uğraşmadan hedef boyuta inmenin yolu burada.",
+      blocks: [
+        { t: "lead", x: "Başvuru formunu doldurdunuz, fotoğrafı yüklüyorsunuz ve ekran «dosya boyutu çok büyük» diyor. Telefonla çekilmiş bir fotoğraf kolayca birkaç megabayt tutar; formlar ise çoğunlukla 20, 50 ya da 100 KB gibi çok küçük bir sınır ister. Çözüm fotoğrafı kırpmak değil, dosyayı sınırın altına sıkıştırmaktır." },
+
+        { t: "h2", x: "KB ve MB: aradaki fark" },
+        { t: "p", x: "1 MB, 1024 KB eder. Yani 3 MB'lık bir fotoğrafı 100 KB'a düşürmek, dosyayı kabaca otuzda bire indirmek demektir. Bu kadar büyük bir küçültme için kalite bir miktar feda edilir; önemli olan bu kaybın gözle fark edilmeyecek sınırda kalmasıdır." },
+
+        { t: "h2", x: "Hedef boyut modu: kalite ayarıyla uğraşmayın" },
+        { t: "p", x: "Klasik yöntemde kalite yüzdesini tahminle ayarlar, dosyayı indirir, boyutuna bakar ve tutmadıysa baştan denersiniz. Fotoğraf Sıkıştır aracının hedef boyut modunda bunu siz yapmazsınız: hedefi yazarsınız, araç o sınırın altında kalan en yüksek kaliteyi kendisi bulur." },
+        { t: "steps", items: [
+          { title: "Fotoğrafı yükleyin", x: "Görseli araca ekleyin. Dosyanız sunucuya gönderilmez, tarayıcınızda işlenir." },
+          { title: "«Hedef boyuta göre» seçeneğini seçin", x: "20 KB, 50 KB, 100 KB, 200 KB, 500 KB ve 1 MB için hazır düğmeler vardır. Başka bir rakam gerekiyorsa KB cinsinden elle yazabilirsiniz." },
+          { title: "Sonuç ekranını okuyun", x: "Araç hangi kalitenin kullanıldığını yüzde olarak yazar ve bunun ne anlama geldiğini açıklar. Gerekirse ölçünün küçültüldüğünü de açıkça söyler." },
+          { title: "İndirin ve yükleyin", x: "Dosya hedefin altındaysa doğrudan başvuru ekranına yükleyebilirsiniz." },
+        ] },
+
+        { t: "cta", title: "Fotoğraf Sıkıştır", x: "Hedef boyutu yazın, kaliteyi biz ayarlayalım — fotoğrafınız cihazınızdan çıkmaz.", btn: "Aracı aç", tool: "/tools/gorsel-sikistir" },
+
+        { t: "h2", x: "Kalite ne kadar düşer?" },
+        { t: "p", x: "Aracın verdiği kalite yüzdesini şöyle yorumlayabilirsiniz: %80 üzerindeki kayıp gözle fark edilmez. %45'in altına inildiğinde yazılar ve ince ayrıntılar bozulmaya başlar. Vesikalık gibi yüzün önemli olduğu fotoğraflarda sonucu tam boyutta açıp yüzün net göründüğünden emin olun." },
+
+        { t: "h2", x: "Hedefe inilemezse" },
+        { t: "p", x: "Çok küçük bir hedef (örneğin 20 KB) ve çok büyük bir fotoğraf birleşince yalnızca kaliteyi düşürmek yetmeyebilir. Bu durumda araç bunu açıkça söyler ve elde ettiği en küçük hâli verir; sessizce hedefin üstünde bir dosya vermez. Böyle bir durumda iki yol vardır:" },
+        { t: "ul", items: [
+          "Önce Fotoğraf Boyutlandır aracıyla piksel ölçüsünü düşürün, sonra sıkıştırın. Küçük bir ölçü, aynı kalitede çok daha az KB tutar.",
+          "Formun izin veriyorsa hedefi biraz yükseltin.",
+        ] },
+
+        { t: "h2", x: "Sık yapılan hatalar" },
+        { t: "ul", items: [
+          "Boyutu düşürmek için fotoğrafı kırpmak. Kırpmak görüntünün bir kısmını kalıcı olarak atar ve çoğu zaman gereksizdir; hedef boyut modu görüntünün tamamını korur.",
+          "Aynı fotoğrafı üst üste defalarca sıkıştırmak. Her kayıplı kaydetme kaliteyi biraz daha düşürür. Her seferinde yüksek kaliteli aslından başlayın.",
+          "Piksel ölçüsü ile dosya boyutunu karıştırmak. 300 × 400 gibi bir ölçü ile 60 KB gibi bir boyut ayrı şartlardır; ikisini ayrı ayrı sağlamanız gerekir.",
+          "Ekran görüntüsünü fotoğraf yerine kullanmak. Ekran görüntüsü çoğu zaman gereğinden büyük ve yanlış ölçüdedir.",
+        ] },
+        { t: "tip", x: "Önce kırpın, sonra boyutlandırın, en son sıkıştırın. Bu sıra yüzün ezilmesini ve gereksiz kalite kaybını önler." },
+      ],
+      faq: [
+        { q: "Fotoğrafı 100 KB'a nasıl düşürürüm?", a: "Fotoğraf Sıkıştır aracında fotoğrafı yükleyin, «Hedef boyuta göre» seçeneğine geçin ve 100 KB düğmesine basın. Araç, 100 KB'ın altında kalan en yüksek kaliteyi kendisi bulur." },
+        { q: "20 KB ya da 50 KB gibi çok küçük hedeflere inilir mi?", a: "20 KB ve 50 KB için de hazır düğmeler vardır. Fotoğraf çok büyükse yalnız kalite yetmeyebilir; bu durumda araç bunu açıkça söyler ve önce piksel ölçüsünü düşürmenizi önerir." },
+        { q: "1 MB kaç KB eder?", a: "1 MB, 1024 KB'dır." },
+        { q: "Boyutu düşürmek için fotoğrafı kırpmalı mıyım?", a: "Hayır. Kırpmak görüntünün bir kısmını kalıcı olarak atar. Hedef boyut modu görüntünün tamamını koruyarak dosyayı küçültür." },
+        { q: "Hedefe inilemezse ne olur?", a: "Araç bunu açıkça söyler ve elde ettiği en küçük hâli verir. Ardından piksel ölçüsünü düşürmeyi ya da hedefi biraz yükseltmeyi deneyebilirsiniz." },
+        { q: "Fotoğrafım sunucuya yüklenir mi?", a: "Hayır. Sıkıştırma tamamen tarayıcınızda çalışır; fotoğrafınız internete gönderilmez ve üyelik gerekmez." },
+      ],
+    },
+    {
+      title: "Reduce a Photo to 20, 50 or 100 KB for Application Forms",
+      description:
+        "A form says «100 KB maximum» but your photo is several megabytes? Type the target size and shrink the photo step by step — no signup, on your device.",
+      excerpt:
+        "A phone photo easily weighs a few MB, while application forms often ask for 20, 50 or 100 KB. Here is how to hit the target without guessing at quality percentages.",
+      blocks: [
+        { t: "lead", x: "You filled in the application form, you are uploading the photo, and the screen says the file is too large. A phone photo easily weighs several megabytes, while forms often set a tiny limit such as 20, 50 or 100 KB. The fix is not cropping the photo; it is compressing the file below the limit." },
+
+        { t: "h2", x: "KB versus MB" },
+        { t: "p", x: "1 MB is 1024 KB. Taking a 3 MB photo down to 100 KB therefore shrinks the file roughly thirtyfold. Some quality is traded for that, and the aim is to keep the loss below what the eye can see." },
+
+        { t: "h2", x: "Target-size mode: no quality guesswork" },
+        { t: "p", x: "The classic way is to guess a quality percentage, download, check the size and start over if it misses. In the target-size mode of Compress Photo you skip all that: type the target and the tool finds the highest quality that stays under it." },
+        { t: "steps", items: [
+          { title: "Add your photo", x: "Drop the image into the tool. It is processed in your browser and never sent to a server." },
+          { title: "Choose «To a target size»", x: "There are one-click buttons for 20 KB, 50 KB, 100 KB, 200 KB, 500 KB and 1 MB. For any other figure, type it in KB." },
+          { title: "Read the result screen", x: "The tool states which quality was used as a percentage and explains what it means. If the dimensions had to be reduced, it says so plainly." },
+          { title: "Download and upload", x: "If the file is under the target, upload it straight to the application screen." },
+        ] },
+
+        { t: "cta", title: "Compress Photo", x: "Type the target size and we pick the quality — your photo never leaves your device.", btn: "Open the tool", tool: "/tools/gorsel-sikistir" },
+
+        { t: "h2", x: "How much quality is lost?" },
+        { t: "p", x: "You can read the quality percentage the tool reports like this: above 80% the loss is invisible. Below 45% text and fine detail start to degrade. For photos where the face matters, open the result at full size and check that the face is still sharp." },
+
+        { t: "h2", x: "When the target cannot be reached" },
+        { t: "p", x: "A very small target (say 20 KB) combined with a very large photo may need more than lower quality. The tool then says so plainly and hands you the smallest version it achieved; it never quietly gives you a file above the target. Two ways forward:" },
+        { t: "ul", items: [
+          "First lower the pixel dimensions with Resize Photo, then compress. A smaller size takes far fewer KB at the same quality.",
+          "Raise the target slightly, if the form allows it.",
+        ] },
+
+        { t: "h2", x: "Common mistakes" },
+        { t: "ul", items: [
+          "Cropping the photo to make it smaller. Cropping permanently discards part of the picture and is usually unnecessary; target-size mode keeps the whole image.",
+          "Compressing the same photo again and again. Every lossy save costs a little more quality. Always start from the high-quality original.",
+          "Mixing up pixel size and file size. A size such as 300 × 400 and a limit such as 60 KB are separate requirements, and you must meet both.",
+          "Using a screenshot instead of a photo. Screenshots are often larger than needed and the wrong size.",
+        ] },
+        { t: "tip", x: "Crop first, resize second, compress last. That order avoids squashing the face and needless quality loss." },
+      ],
+      faq: [
+        { q: "How do I reduce a photo to 100 KB?", a: "In Compress Photo, upload the photo, switch to «To a target size» and click 100 KB. The tool finds the highest quality that stays under 100 KB." },
+        { q: "Can I get down to very small targets like 20 or 50 KB?", a: "There are one-click buttons for 20 KB and 50 KB too. With a very large photo, quality alone may not be enough; the tool then says so plainly and suggests lowering the pixel dimensions first." },
+        { q: "How many KB is 1 MB?", a: "1 MB is 1024 KB." },
+        { q: "Should I crop the photo to make it smaller?", a: "No. Cropping permanently discards part of the picture. Target-size mode shrinks the file while keeping the whole image." },
+        { q: "What if the target cannot be reached?", a: "The tool says so plainly and gives you the smallest version it achieved. You can then lower the pixel dimensions or raise the target slightly." },
+        { q: "Is my photo uploaded to a server?", a: "No. Compression runs entirely in your browser; your photo is never sent to the internet and no account is needed." },
       ],
     },
   ),

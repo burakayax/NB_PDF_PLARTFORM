@@ -57,6 +57,19 @@ export async function revokeApiKey(userId: string, id: string): Promise<boolean>
   return res.count > 0;
 }
 
+/**
+ * API erişimi yalnız Pro / İşletme (ve yönetici). Paket oturum anahtarından DEĞİL veritabanından
+ * okunur: eski anahtardaki paket, iptalden sonra erişim vermesin. Kullanıcı yoksa null.
+ */
+export async function loadApiUser(userId: string): Promise<{ id: string; plan: string; role: string; apiAccess: boolean } | null> {
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { id: true, plan: true, role: true } });
+  if (!user) return null;
+  const apiAccess = user.role === "ADMIN" || user.plan === "PRO" || user.plan === "BUSINESS";
+  return { id: user.id, plan: user.plan, role: user.role, apiAccess };
+}
+
+export const API_ACCESS_MESSAGE = "API erişimi Pro ve İşletme planlarına özeldir.";
+
 /** Ham anahtardan kullanıcıyı çöz (v1 kimlik doğrulama). İptal edilmişse null. */
 export async function resolveApiKeyUser(rawKey: string): Promise<{ userId: string; keyId: string } | null> {
   if (!rawKey || !rawKey.startsWith("nb_live_")) return null;

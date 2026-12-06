@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AlertTriangle, Check, CheckCheck, ClipboardCheck, Copy, Download, ExternalLink, Eye, Loader2, Pencil, Send, Trash2, X } from "lucide-react";
+import { AlertTriangle, Check, CheckCheck, ClipboardCheck, Copy, Download, ExternalLink, Eye, Ban, Loader2, Pencil, Send, Trash2, X } from "lucide-react";
 import type { SocialPlatformSpec, SocialPostRow } from "../../api/admin";
 import { BRANDS, PlatformBadge } from "./platformBrand";
 import { PostFullPreviewModal } from "./PostFullPreviewModal";
@@ -18,17 +18,17 @@ import { PINTEREST_BOARDS, pinterestBoardName } from "./pinterestBoards";
 type Status = SocialPostRow["status"];
 
 const STATUS_META: Record<Status, { label: string; className: string }> = {
-  DRAFT: { label: "Onay bekliyor", className: "border-amber-500/30 bg-amber-500/10 text-amber-200" },
-  QUEUED: { label: "Sırada", className: "border-slate-600/50 bg-slate-800/70 text-slate-300" },
-  PUBLISHING: { label: "Gönderiliyor", className: "border-cyan-500/30 bg-cyan-500/10 text-cyan-200" },
-  PUBLISHED: { label: "Paylaşıldı", className: "border-emerald-500/30 bg-emerald-500/10 text-emerald-200" },
-  FAILED: { label: "Başarısız", className: "border-rose-500/30 bg-rose-500/10 text-rose-200" },
-  SKIPPED: { label: "Atlandı", className: "border-slate-600/50 bg-slate-800/70 text-slate-400" },
-  MANUAL: { label: "Elle paylaş", className: "border-violet-500/30 bg-violet-500/10 text-violet-200" },
+  DRAFT: { label: "Onay bekliyor", className: "border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] text-[var(--pv-sari)]" },
+  QUEUED: { label: "Sırada", className: "border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)]" },
+  PUBLISHING: { label: "Gönderiliyor", className: "border-[var(--pv-ana)] bg-[var(--pv-ana-z)] text-[var(--pv-ana)]" },
+  PUBLISHED: { label: "Paylaşıldı", className: "border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] text-[var(--pv-yesil)]" },
+  FAILED: { label: "Başarısız", className: "border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] text-[var(--pv-kirmizi)]" },
+  SKIPPED: { label: "Atlandı", className: "border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] text-[var(--pv-soluk)]" },
+  MANUAL: { label: "Elle paylaş", className: "border-[var(--pv-ana)] bg-[var(--pv-ana-z)] text-[var(--pv-ana)]" },
 };
 
 const iconButton =
-  "inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-700/60 bg-slate-900/60 px-2.5 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white disabled:opacity-40";
+  "inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-2.5 text-xs font-medium text-[var(--pv-yazi)] transition hover:border-slate-500 hover:text-[var(--pv-yazi)] disabled:opacity-40";
 
 function formatWhen(value: string): string {
   return new Date(value).toLocaleString("tr-TR", {
@@ -42,13 +42,13 @@ function formatWhen(value: string): string {
 /** Karakter doluluk çubuğu — sınıra yaklaşınca renk değiştirir. */
 function CharMeter({ used, max }: { used: number; max: number }) {
   const ratio = Math.min(1, used / max);
-  const tone = ratio > 1 ? "bg-rose-500" : ratio > 0.92 ? "bg-amber-400" : "bg-cyan-500";
+  const tone = ratio > 1 ? "bg-rose-500" : ratio > 0.92 ? "bg-amber-400" : "bg-[var(--pv-dugme)]";
   return (
     <div className="flex items-center gap-2">
-      <div className="h-1 w-20 overflow-hidden rounded-full bg-slate-700/70">
+      <div className="h-1 w-20 overflow-hidden rounded-full bg-[var(--pv-yuzey2)]">
         <div className={`h-full rounded-full transition-all ${tone}`} style={{ width: `${ratio * 100}%` }} />
       </div>
-      <span className={`tabular-nums text-[11px] ${used > max ? "text-rose-300" : "text-slate-400"}`}>
+      <span className={`tabular-nums text-[11px] ${used > max ? "text-[var(--pv-kirmizi)]" : "text-[var(--pv-soluk)]"}`}>
         {used}/{max}
       </span>
     </div>
@@ -61,6 +61,7 @@ export function PostPreviewCard({
   busyId,
   onPublish,
   onDelete,
+  onExclude,
   onSaveBody,
   onMarkShared,
   onChangeBoard,
@@ -72,6 +73,8 @@ export function PostPreviewCard({
   busyId: string | null;
   onPublish: (id: string) => void;
   onDelete: (id: string) => void;
+  /** "Bir daha önerme": silmekten farklı olarak içerik kalıcı olarak sıradan çıkar. Verilmezse düğme görünmez. */
+  onExclude?: (id: string) => void;
   onSaveBody: (id: string, body: string) => void;
   /** Bu ağın hesabı bağlı ve açık mı? Öyleyse “Elle paylaş” kaydı da panelden doğrudan yayınlanabilir. */
   accountReady?: boolean;
@@ -129,17 +132,17 @@ export function PostPreviewCard({
 
   return (
     <article
-      className="group relative overflow-hidden rounded-2xl border border-slate-700/50 bg-slate-900/40 transition hover:border-slate-600"
+      className="group relative overflow-hidden rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] transition hover:border-[var(--pv-cizgi)]"
       style={{ boxShadow: "0 1px 0 0 rgba(255,255,255,0.03) inset" }}
     >
       {/* Platform rengi: kartın sol kenarında ince bir şerit. */}
       <span aria-hidden className="absolute inset-y-0 left-0 w-1" style={{ background: brand.background }} />
 
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-700/40 px-4 py-3 pl-5">
+      <div className="flex flex-wrap items-center gap-3 border-b border-[var(--pv-cizgi)] px-4 py-3 pl-5">
         <PlatformBadge platform={post.platform} size={34} />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-white">{brand.label}</p>
-          <p className="truncate text-[11px] text-slate-400">{post.title}</p>
+          <p className="truncate text-sm font-semibold text-[var(--pv-yazi)]">{brand.label}</p>
+          <p className="truncate text-[11px] text-[var(--pv-soluk)]">{post.title}</p>
         </div>
         <span className={`rounded-lg border px-2 py-0.5 text-[11px] font-medium ${status.className}`}>
           {post.status === "PUBLISHING" ? (
@@ -159,7 +162,7 @@ export function PostPreviewCard({
             <div className="space-y-2">
               <textarea
                 autoFocus
-                className="min-h-[150px] w-full resize-y rounded-xl border border-cyan-500/40 bg-slate-950/60 px-3.5 py-3 text-sm leading-relaxed text-slate-100 outline-none ring-2 ring-cyan-500/15"
+                className="min-h-[150px] w-full resize-y rounded-xl border border-[var(--pv-ana)] bg-[var(--pv-yuzey)] px-3.5 py-3 text-sm leading-relaxed text-[var(--pv-yazi)] outline-none ring-2 ring-cyan-500/15"
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
               />
@@ -172,7 +175,7 @@ export function PostPreviewCard({
                   </button>
                   <button
                     type="button"
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-cyan-600 px-3 text-xs font-semibold text-white transition hover:bg-cyan-500 disabled:opacity-40"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--pv-dugme)] px-3 text-xs font-semibold text-white transition hover:bg-[var(--pv-dugme)] disabled:opacity-40"
                     disabled={busy || !draft.trim()}
                     onClick={() => { onSaveBody(post.id, draft); setEditing(false); }}
                   >
@@ -184,16 +187,16 @@ export function PostPreviewCard({
             </div>
           ) : (
             <>
-              <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-200">{post.body}</p>
+              <p className="whitespace-pre-wrap text-sm leading-relaxed text-[var(--pv-yazi)]">{post.body}</p>
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
                 <CharMeter used={post.body.length} max={maxChars} />
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-[var(--pv-soluk)]">
                   {post.publishedAt
                     ? `Paylaşıldı · ${formatWhen(post.publishedAt)}`
                     : `Planlandı · ${formatWhen(post.scheduledAt)}`}
                 </span>
                 {post.attempts > 1 ? (
-                  <span className="text-[11px] text-slate-400">{post.attempts}. deneme</span>
+                  <span className="text-[11px] text-[var(--pv-soluk)]">{post.attempts}. deneme</span>
                 ) : null}
               </div>
             </>
@@ -206,14 +209,14 @@ export function PostPreviewCard({
       </div>
 
       {post.platform === "PINTEREST" && post.boardKey ? (
-        <div className="mx-4 mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-700/50 bg-slate-950/30 px-3 py-2 text-[11px] text-slate-300">
+        <div className="mx-4 mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-3 py-2 text-[11px] text-[var(--pv-yazi)]">
           <span>
-            Pano: <strong className="text-slate-100">{pinterestBoardName(post.boardKey)}</strong>
-            {post.boardReason ? <span className="text-slate-500"> · neden: {post.boardReason}</span> : null}
+            Pano: <strong className="text-[var(--pv-yazi)]">{pinterestBoardName(post.boardKey)}</strong>
+            {post.boardReason ? <span className="text-[var(--pv-soluk)]"> · neden: {post.boardReason}</span> : null}
           </span>
           {onChangeBoard && post.status !== "PUBLISHED" && post.status !== "PUBLISHING" ? (
             <select
-              className="ml-auto rounded-lg border border-slate-700/60 bg-slate-950/60 px-2 py-1 text-[11px] text-slate-200"
+              className="ml-auto rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-2 py-1 text-[11px] text-[var(--pv-yazi)]"
               value={post.boardKey}
               disabled={busy}
               onChange={(e) => onChangeBoard(post.id, e.target.value)}
@@ -230,19 +233,19 @@ export function PostPreviewCard({
       ) : null}
 
       {post.lastError ? (
-        <p className="mx-4 mb-3 flex items-start gap-1.5 rounded-lg border border-rose-500/25 bg-rose-500/10 px-3 py-2 text-[11px] leading-relaxed text-rose-200">
+        <p className="mx-4 mb-3 flex items-start gap-1.5 rounded-lg border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-3 py-2 text-[11px] leading-relaxed text-[var(--pv-kirmizi)]">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>{post.lastError}</span>
         </p>
       ) : null}
 
       {!editing ? (
-        <div className="flex flex-wrap items-center gap-2 border-t border-slate-700/40 px-4 py-2.5 pl-5">
+        <div className="flex flex-wrap items-center gap-2 border-t border-[var(--pv-cizgi)] px-4 py-2.5 pl-5">
           {/* Kopyalama ve indirme HER durumda açık: paylaşılmış bir gönderinin
               metnini/görselini başka bir ağa elle taşımak en sık yapılan iş. */}
           <button type="button" className={iconButton} onClick={() => void copyBody()}>
             {copied ? (
-              <ClipboardCheck className="h-3.5 w-3.5 text-emerald-300" />
+              <ClipboardCheck className="h-3.5 w-3.5 text-[var(--pv-yesil)]" />
             ) : (
               <Copy className="h-3.5 w-3.5" />
             )}
@@ -268,7 +271,7 @@ export function PostPreviewCard({
               {accountReady ? (
                 <button
                   type="button"
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-cyan-600/90 px-3 text-xs font-semibold text-white transition hover:bg-cyan-500 disabled:opacity-40"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-cyan-600/90 px-3 text-xs font-semibold text-white transition hover:bg-[var(--pv-dugme)] disabled:opacity-40"
                   disabled={busy}
                   onClick={() => onPublish(post.id)}
                 >
@@ -283,7 +286,7 @@ export function PostPreviewCard({
               {onMarkShared ? (
                 <button
                   type="button"
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/20 disabled:opacity-40"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] px-3 text-xs font-semibold text-[var(--pv-yesil)] transition hover:bg-[var(--pv-yesil-z)] disabled:opacity-40"
                   disabled={busy}
                   onClick={() => onMarkShared(post.id)}
                 >
@@ -296,7 +299,7 @@ export function PostPreviewCard({
             <>
               <button
                 type="button"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-cyan-600/90 px-3 text-xs font-semibold text-white transition hover:bg-cyan-500 disabled:opacity-40"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-cyan-600/90 px-3 text-xs font-semibold text-white transition hover:bg-[var(--pv-dugme)] disabled:opacity-40"
                 disabled={busy}
                 onClick={() => onPublish(post.id)}
               >
@@ -315,18 +318,41 @@ export function PostPreviewCard({
             </a>
           ) : null}
 
+          {editable && onExclude ? (
+            <button
+              type="button"
+              className={`${iconButton} ml-auto text-[var(--pv-sari)] hover:border-[var(--pv-sari)] hover:text-[var(--pv-sari)]`}
+              disabled={busy}
+              title="Silinen gönderi bir sonraki turda yeniden önerilebilir. Bu düğme içeriği listeden kalıcı çıkarır; geri alma yolu “Bir daha önerilmeyenler” bölümünde."
+              onClick={() => {
+                if (
+                  window.confirm(
+                    `“${post.title}” bir daha önerilmesin mi?
+
+Bu içeriğin bekleyen tüm gönderileri silinir ve otomasyon onu bir daha seçmez. Yayınlanmış gönderilere dokunulmaz. Fikrini değiştirirsen “Bir daha önerilmeyenler” bölümünden geri alabilirsin.`,
+                  )
+                ) {
+                  onExclude(post.id);
+                }
+              }}
+            >
+              <Ban className="h-3.5 w-3.5" />
+              Bir daha önerme
+            </button>
+          ) : null}
           {editable ? (
             <button
               type="button"
-              className={`${iconButton} ml-auto text-rose-300 hover:border-rose-500/50 hover:text-rose-200`}
+              className={`${iconButton} ${onExclude ? "" : "ml-auto "}text-[var(--pv-kirmizi)] hover:border-[var(--pv-kirmizi)] hover:text-[var(--pv-kirmizi)]`}
               disabled={busy}
+              title={onExclude ? "Yalnız bu gönderiyi siler; aynı içerik sonraki turda yeniden önerilebilir." : undefined}
               onClick={() => onDelete(post.id)}
             >
               <Trash2 className="h-3.5 w-3.5" />
               Sil
             </button>
           ) : (
-            <span className="ml-auto text-[11px] text-slate-400">Yayınlanmış gönderi düzenlenemez.</span>
+            <span className="ml-auto text-[11px] text-[var(--pv-soluk)]">Yayınlanmış gönderi düzenlenemez.</span>
           )}
         </div>
       ) : null}

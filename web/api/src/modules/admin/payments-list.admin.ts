@@ -117,6 +117,7 @@ export async function adminListPaymentsController(request: Request, response: Re
           user: { id: c.user.id, email: c.user.email, name: fullName(c.user) },
           refundable: c.status === "completed",
           withinRefundWindow: now - paidAt.getTime() <= REFUND_WINDOW_DAYS * DAY_MS,
+          aiFullAccessAt: c.aiFullAccessAt?.toISOString() ?? null,
         },
       };
     })

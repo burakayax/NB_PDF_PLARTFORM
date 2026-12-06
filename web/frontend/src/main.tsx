@@ -3,20 +3,26 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { BackToTopButton } from "./components/common/BackToTopButton";
+import { CookieConsentGate } from "./components/common/CookieConsentGate";
 import { PwaPrompts } from "./components/common/PwaPrompts";
 import { GlobalErrorBoundary } from "./components/common/GlobalErrorBoundary";
 import { SettingsProvider } from "./contexts/SettingsContext";
 import { installProductionGuards, installChunkReloadGuard } from "./lib/productionGuards";
 import { getCountryCode } from "./lib/geoCountry";
 import { NotFoundPage } from "./components/common/NotFoundPage";
-import { SignDocumentPage } from "./components/tools/SignDocumentPage";
 import { GoogleSignupPage } from "./components/auth/GoogleSignupPage";
-import { TOOL_SLUGS } from "./seo/seoContent.mjs";
+import { TOOL_SLUGS } from "./seo/seoLight.mjs";
+import { isLandingPath, loadToolSeo } from "./seo/toolSeoRuntime";
 import { toolSlugToTr } from "./seo/enSlugs.mjs";
 import { getExplicitLanguage, isEnglishPath, isPublicSeoPath } from "./hooks/usePreferredLanguage";
 import { getSaasApiBase } from "./api/saasBase";
 import { isKnownAppPath } from "./lib/appNavigation";
 import "./styles/app.css";
+
+// İmza sayfası yalnız imza bağlantısında gerekir; yasal metinleri (~100 KB) ana sayfaya yüklememek için tembel.
+const SignDocumentPage = React.lazy(() =>
+  import("./components/tools/SignDocumentPage").then((m) => ({ default: m.SignDocumentPage })),
+);
 
 // PayTR ödeme sayfası iframe içinde açılır; ödeme bitince PayTR bizim dönüş adresimizi (/workspace?payment=...)
 // aynı iframe'in İÇİNDE yükler. Uygulama iframe içinde kalmasın diye üst pencereyi o adrese götür.
@@ -29,6 +35,7 @@ try {
 }
 import "./styles/readability.css";
 import "./styles/theme-light.css";
+import "./styles/canlandirma.css";
 
 // Eski e-postalardaki doğrulama bağlantısı SPA'nın kendi alanına (/api/auth/verify-email) düşüyordu
 // ve ana sayfaya atıyordu. API adresi biliniyorsa isteği API'ye ilet; API doğrular ve
@@ -137,7 +144,9 @@ if (googleKayitSayfasi) {
   kok.render(
     <React.StrictMode>
       <GlobalErrorBoundary>
-        <SignDocumentPage token={imzaToken} />
+        <React.Suspense fallback={null}>
+          <SignDocumentPage token={imzaToken} />
+        </React.Suspense>
       </GlobalErrorBoundary>
     </React.StrictMode>,
   );
@@ -155,17 +164,36 @@ if (googleKayitSayfasi) {
     </React.StrictMode>,
   );
 } else {
-  kok.render(
-  <React.StrictMode>
-    <GlobalErrorBoundary>
-      <BrowserRouter>
-        <SettingsProvider>
-          <App />
-          <BackToTopButton />
-          <PwaPrompts />
-        </SettingsProvider>
-      </BrowserRouter>
-    </GlobalErrorBoundary>
-  </React.StrictMode>,
-  );
+  const uygulamayiCiz = () =>
+    kok.render(
+      <React.StrictMode>
+        <GlobalErrorBoundary>
+          <BrowserRouter>
+            <SettingsProvider>
+              <App />
+              <BackToTopButton />
+              <PwaPrompts />
+              <CookieConsentGate />
+            </SettingsProvider>
+          </BrowserRouter>
+        </GlobalErrorBoundary>
+      </React.StrictMode>,
+    );
+
+  if (isLandingPath(window.location.pathname)) {
+    // Ana sayfa: ağır araç metinleri açılışı geciktirmesin; çizimden sonra arka planda, ya da ziyaretçi
+    // ilk etkileşimi yaptığında (hangisi önce) indirilir.
+    uygulamayiCiz();
+    const arkaPlandaYukle = () => void loadToolSeo().catch(() => undefined);
+    window.addEventListener("load", () => window.setTimeout(arkaPlandaYukle, 800), { once: true });
+    for (const olay of ["pointerdown", "keydown", "touchstart"] as const) {
+      window.addEventListener(olay, arkaPlandaYukle, { once: true, passive: true, capture: true });
+    }
+  } else {
+    // Araç sayfası / çalışma alanı: "bu araç var mı" kontrolleri boş veriyle çalışmasın diye önce veri gelir.
+    // Hazır HTML (ön-çizim) bu sırada görünmeye devam eder. İndirme başarısız olsa bile uygulama açılır.
+    void loadToolSeo()
+      .catch(() => undefined)
+      .then(uygulamayiCiz);
+  }
 }

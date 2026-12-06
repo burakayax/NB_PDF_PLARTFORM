@@ -20,6 +20,8 @@ export function RuntimeBootstrapSplash() {
     <div
       className="fixed inset-0 z-[9999] flex min-h-[100dvh] flex-col items-center justify-center gap-7 bg-gradient-to-b from-[#070b14] via-[#05080f] to-[#040609] font-sans text-slate-300 antialiased"
       role="status"
+      // Açık temada da koyu kalır: logodaki beyaz yazı açık zeminde okunmaz.
+      data-theme="dark"
       aria-live="polite"
       aria-busy="true"
       aria-label={t.loading}
@@ -31,7 +33,10 @@ export function RuntimeBootstrapSplash() {
           aria-hidden="true"
         />
         <img
-          src="/navbar-logo.png"
+          src="/navbar-logo.webp"
+          width={187}
+          height={64}
+          fetchPriority="high"
           alt="PDF Platform"
           className="relative h-16 w-auto object-contain drop-shadow-[0_8px_28px_rgba(34,211,238,0.25)]"
         />

@@ -39,6 +39,10 @@ export interface BillingInfoModalProps {
   accessToken: string;
   onClose: () => void;
   onComplete: () => void;
+  /** Yönetici, paket sahibi adına alırken: fatura alanları sorulmaz, yalnız satın alma onayları alınır. */
+  consentOnly?: boolean;
+  /** Yalnız ek koltuk alımı: paket iade garantisi kutusu yerine koltuk iade kuralı gösterilir. */
+  seatsOnly?: boolean;
 }
 
 // FIX 2: Tam ISO 3166-1 ülke listesi — Türkiye en başta
@@ -306,6 +310,22 @@ function parseApiError(raw: string, tr: boolean): string {
     : "An error occurred. Please try again.";
 }
 
+/** Yalnız satın alma onayları (yönetici alımı). */
+async function savePurchaseConsentApi(accessToken: string, tr: boolean): Promise<void> {
+  const res = await fetch(`${getSaasApiBase()}/api/billing/consent`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}` },
+    credentials: "include",
+    body: JSON.stringify({
+      distanceSalesConsented: true,
+      withdrawalWaived: true,
+      guardianDeclared: true,
+      documentVersion: DISTANCE_SALES_DOCS_VERSION,
+    }),
+  });
+  if (!res.ok) throw new Error(tr ? "Onay kaydedilemedi. Lütfen tekrar deneyin." : "Couldn't save your consent. Please try again.");
+}
+
 async function saveBillingInfoApi(
   token: string,
   data: Omit<
@@ -341,6 +361,8 @@ export function BillingInfoModal({
   accessToken,
   onClose,
   onComplete,
+  consentOnly = false,
+  seatsOnly = false,
 }: BillingInfoModalProps) {
   const tr = language === "tr";
   const [loading, setLoading] = useState(false);
@@ -437,6 +459,9 @@ export function BillingInfoModal({
   }, [form, tr]);
 
   const isValid = useCallback(() => {
+    if (consentOnly) {
+      return form.onBilgilendirmeAccepted && form.contractAccepted && form.withdrawalWaived && form.guardianDeclared;
+    }
     if (!form.firstName.trim() || !form.lastName.trim()) return false;
     if (!form.billingAddressLine.trim()) return false;
     if (!form.city.trim()) return false;
@@ -465,7 +490,7 @@ export function BillingInfoModal({
       if (!/^\d{11}$/.test(tc) || tc[0] === "0") return false;
     }
     return true;
-  }, [form, isTurkish]);
+  }, [form, isTurkish, consentOnly]);
 
   const handleSubmit = useCallback(async () => {
     if (!isValid()) {
@@ -507,6 +532,11 @@ export function BillingInfoModal({
     setError(null);
     setFieldErrors({});
     try {
+      if (consentOnly) {
+        await savePurchaseConsentApi(accessToken, tr);
+        onComplete();
+        return;
+      }
       await saveBillingInfoApi(
         accessToken,
         {
@@ -570,7 +600,7 @@ export function BillingInfoModal({
     } finally {
       setSaving(false);
     }
-  }, [form, isValid, accessToken, tr, onComplete]);
+  }, [form, isValid, accessToken, tr, onComplete, consentOnly]);
 
   if (!open) return null;
 
@@ -662,8 +692,15 @@ export function BillingInfoModal({
             </div>
           ) : (
             <>
-              <div className="grid items-start gap-x-12 gap-y-6 lg:grid-cols-2">
-              <div className="space-y-4">
+              {consentOnly && (
+                <p className="rounded-xl border border-amber-400/30 bg-amber-500/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-amber-200">
+                  {tr
+                    ? "Yönetici olarak paket sahibi adına alım yapıyorsunuz. Fatura, paket sahibinin kayıtlı fatura bilgilerine kesilir; sizden yalnız satın alma onayı istenir."
+                    : "You are buying on behalf of the package owner. The invoice uses the owner's saved billing details; we only need your purchase consent."}
+                </p>
+              )}
+              <div className={`grid items-start gap-x-12 gap-y-6 ${consentOnly ? "" : "lg:grid-cols-2"}`}>
+              <div className={consentOnly ? "hidden" : "space-y-4"}>
               {sec(<ReceiptText className="h-3.5 w-3.5" aria-hidden />, tr ? "Fatura türü ve kimlik" : "Invoice type & identity")}
               <div className="grid gap-4 sm:grid-cols-2">
               {/* FIX 2: Tam ülke listesi */}
@@ -1069,6 +1106,13 @@ export function BillingInfoModal({
                 </div>
 
                 {/* Blok B: Gönüllü iade garantisi — öne çıkan kutu */}
+                {seatsOnly ? (
+                  <p role="note" className="rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-2.5 text-[12px] leading-relaxed text-amber-200">
+                    {tr
+                      ? "Ek koltuk ücreti tek başına iade edilmez. Yalnız paketiniz 7 günlük iade süresinde iade edilirse koltuk ücreti de birlikte iade edilir."
+                      : "Extra seat fees are not refunded on their own. They are refunded only together with your plan, if the plan is refunded within its 7-day window."}
+                  </p>
+                ) : (
                 <div className="relative overflow-hidden rounded-2xl border border-emerald-400/35 bg-gradient-to-br from-emerald-500/[0.16] via-emerald-500/[0.07] to-transparent p-4 shadow-[0_10px_30px_-18px_rgba(16,185,129,0.6)]">
                   <div className="flex items-start gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/20 text-xl ring-1 ring-emerald-300/30" aria-hidden>🛡️</span>
@@ -1083,8 +1127,13 @@ export function BillingInfoModal({
                   </div>
                   <p className="mt-2.5 text-[12px] leading-relaxed text-slate-300">
                     {tr
-                      ? "Memnun kalmazsanız ilk 7 gün içinde kimseyle iletişime geçmenize gerek kalmadan, hesabınızdaki \"İptal Et ve Tam İade Al\" düğmesiyle ücretin tamamını geri alabilirsiniz. Bu, gönüllü taahhüdümüzdür."
-                      : "If you are not satisfied, within the first 7 days you can get your money back in full without contacting anyone, using the \"Cancel & Get Full Refund\" button in your account. This is our voluntary commitment."}
+                      ? "Memnun kalmazsanız ilk 7 gün içinde kimseyle iletişime geçmenize gerek kalmadan, hesabınızdaki \"İptal Et ve Tam İade Al\" düğmesiyle ücretin tamamını geri alabilirsiniz. Bu, gönüllü taahhüdümüzdür. Paket bu süre içinde iade edilirse sonradan aldığınız ek koltukların ücreti de iade edilir; sonradan alınan koltuk tek başına iade edilmez. Yapay zekâ kredi paketi hemen yüklendiği için iade edilmez (bizden kaynaklanan hatalar hariç)."
+                      : "If you are not satisfied, within the first 7 days you can get your money back in full without contacting anyone, using the \"Cancel & Get Full Refund\" button in your account. This is our voluntary commitment. If the plan is refunded in this window, extra seats you bought later are refunded too; a later seat is not refunded on its own. AI credit packs are added immediately and are not refundable (except for errors on our side)."}
+                  </p>
+                  <p className="mt-2 rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-[12px] leading-relaxed text-amber-200">
+                    {tr
+                      ? "Pro ve İşletme paketlerinde, paket ödemesinden sonraki ilk 7 gün aylık yapay zekâ hakkının bir kısmı açıktır (Pro: 10, İşletme: 40); kalanı 8. gün açılır. Dilerseniz tamamını hemen açabilirsiniz; bu durumda o ödeme için 7 günlük iade garantisinden vazgeçmiş olursunuz."
+                      : "On Pro and Business, only part of the monthly AI allowance is open during the first 7 days after a plan payment (Pro: 10, Business: 40); the rest opens on day 8. You may open all of it immediately, in which case you give up the 7-day refund guarantee for that payment."}
                   </p>
                   <p className="mt-1.5 text-[10.5px] leading-snug text-slate-500">
                     {tr
@@ -1092,6 +1141,7 @@ export function BillingInfoModal({
                       : "To prevent abuse, limits may apply to repeated refund requests."}
                   </p>
                 </div>
+                )}
 
                 {/* Ön bilgilendirme onayı */}
                 <label className="flex cursor-pointer gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-3 text-left text-[12px] leading-relaxed text-slate-400 transition duration-150 hover:border-white/[0.16] has-[:checked]:border-indigo-400/40 has-[:checked]:bg-indigo-500/[0.07]">

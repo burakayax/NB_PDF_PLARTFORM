@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { legalDocuments } from "../../content/legal";
+import { cookieNoticeCopy } from "../../content/cookieNoticeCopy.mjs";
 import type { Language } from "../../i18n/landing";
+import "../../styles/cookie-space.css";
 
 const COPY = {
   tr: {
@@ -74,9 +75,27 @@ export function CookieNotice({
     }
   }, [visible, showCustomize]);
 
+  // Kısa kutunun yüksekliği sayfaya bildirilir (bkz. styles/cookie-space.css).
+  const boxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!visible || showCustomize || !box) return;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty("--nb-cookie-h", `${box.offsetHeight}px`);
+    measure();
+    root.classList.add("nb-cookie-open");
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
+    observer?.observe(box);
+    return () => {
+      observer?.disconnect();
+      root.classList.remove("nb-cookie-open");
+      root.style.removeProperty("--nb-cookie-h");
+    };
+  }, [visible, showCustomize]);
+
   if (!visible) return null;
 
-  const copy = legalDocuments[language].cookieNotice;
+  const copy = cookieNoticeCopy[language];
   const t = COPY[language];
 
   const handleAcceptAll = () => { onAcceptAll(); onAccept?.(); };
@@ -92,7 +111,7 @@ export function CookieNotice({
       <div
         role="dialog" aria-modal="true" aria-label={copy.title}
         aria-describedby="cookie-customize-description"
-        className="fixed inset-x-0 bottom-0 z-50 px-4 pb-4 sm:px-6"
+        className="fixed inset-x-0 bottom-0 z-50 max-h-[100dvh] overflow-y-auto px-4 pb-4 sm:px-6"
       >
         <div className="mx-auto w-full max-w-2xl rounded-[24px] border border-white/[0.08] bg-nb-bg/95 p-6 shadow-[0_32px_80px_-12px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.04)_inset] backdrop-blur-xl">
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-nb-accent">{copy.title}</p>
@@ -167,12 +186,13 @@ export function CookieNotice({
     <div
       role="dialog" aria-modal="true" aria-label={copy.title}
       aria-describedby="cookie-notice-description"
-      className="fixed inset-x-0 bottom-0 z-50 px-3 pb-3 sm:px-6"
+      ref={boxRef}
+      className="fixed inset-x-0 bottom-0 z-[45] px-3 pb-3 sm:px-6"
     >
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-3 rounded-[20px] border border-white/[0.08] bg-nb-bg/95 p-4 shadow-[0_32px_80px_-12px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.04)_inset] backdrop-blur-xl sm:max-w-4xl sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:rounded-[24px] sm:p-6">
         <div className="flex-1 flex flex-col">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-nb-accent sm:text-sm">{copy.title}</p>
-          <div id="cookie-notice-description" className="mt-2 max-h-[84px] overflow-y-auto sm:max-h-none sm:overflow-y-visible">
+          <div id="cookie-notice-description" className="mt-2 max-h-[84px] overflow-y-auto [mask-image:linear-gradient(to_bottom,#000_70%,transparent)] sm:max-h-none sm:overflow-y-visible sm:[mask-image:none]">
             <p className="text-xs leading-relaxed text-nb-muted sm:text-sm sm:leading-7">{copy.description}</p>
           </div>
         </div>

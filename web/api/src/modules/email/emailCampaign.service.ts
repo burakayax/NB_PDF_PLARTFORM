@@ -217,11 +217,11 @@ export function buildDefaultCampaigns(): CampaignSeed[] {
       bodyTr:
         "**Taranmış PDF → Metin (OCR)** — Fotoğraf ya da taramadaki yazıyı metne çevirir. Cihazında çalışır; ücretsiz hesapla kullanılır.\n" +
         "**Sayfa Sil / Sırala** — İstemediğin sayfaları at, sırayı düzelt. Cihazında çalışır; üyeliksiz de kullanılır.\n" +
-        "**PDF Düzenle** — Metin, imza ve damga ekleyip çıkarırsın. Sunucuda işlenir; kaydetme ve indirme günlük sınırlıdır: ücretsiz hesapta günde 2, Başlangıç'ta 10, Plus ve üzerinde sınırsız.",
+        "**PDF Düzenle** — Metin, imza ve damga ekleyip çıkarırsın. Sunucuda işlenir; kaydetme ve indirme günlük sınırlıdır: ücretsiz hesapta günde 2, Başlangıç'ta 5, Plus ve üzerinde sınırsız.",
       bodyEn:
         "**Scanned PDF → Text (OCR)** — Turns the text in a photo or scan into real text. Runs on your device; works with a free account.\n" +
         "**Delete / Reorder pages** — Drop unwanted pages, fix the order. Runs on your device; works without an account too.\n" +
-        "**Edit PDF** — Add or remove text, signatures and stamps. Processed on our server; saving and downloading is limited per day: 2 on a free account, 10 on Starter, unlimited on Plus and above.",
+        "**Edit PDF** — Add or remove text, signatures and stamps. Processed on our server; saving and downloading is limited per day: 2 on a free account, 5 on Starter, unlimited on Plus and above.",
       ctaLabelTr: "Araçları keşfet", ctaLabelEn: "Explore tools",
       ctaUrl: "",
     },

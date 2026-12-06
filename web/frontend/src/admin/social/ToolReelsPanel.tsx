@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { Download, Loader2, RefreshCw, Trash2, Wand2 } from "lucide-react";
+import { Ban, Download, Loader2, RefreshCw, Trash2, Wand2 } from "lucide-react";
 import {
   discardSocialToolReel,
+  excludeSocialToolReel,
   fetchSocialToolReels,
   queueSocialToolReel,
   type SocialPlatformId,
@@ -29,9 +30,9 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 const ghostButton =
-  "inline-flex h-9 items-center gap-2 rounded-xl border border-slate-700/60 bg-slate-900/50 px-3.5 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white disabled:opacity-40";
+  "inline-flex h-9 items-center gap-2 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-3.5 text-xs font-medium text-[var(--pv-yazi)] transition hover:border-slate-500 hover:text-[var(--pv-yazi)] disabled:opacity-40";
 const primaryButton =
-  "inline-flex h-9 items-center gap-2 rounded-xl bg-cyan-600 px-4 text-xs font-semibold text-white shadow-lg shadow-cyan-950/40 transition hover:bg-cyan-500 disabled:opacity-40";
+  "inline-flex h-9 items-center gap-2 rounded-xl bg-[var(--pv-dugme)] px-4 text-xs font-semibold text-white shadow-lg shadow-cyan-950/40 transition hover:bg-[var(--pv-dugme)] disabled:opacity-40";
 
 type VariantKey = "profile" | "caption" | "comment";
 
@@ -181,10 +182,24 @@ export function ToolReelsPanel({
     }
   }
 
+  async function exclude(reel: SocialToolReel) {
+    if (!window.confirm(`“${reel.tr.title}” bir daha önerilmesin mi? Bekleyen taslakları ve videosu silinir, otomasyon bu aracı bir daha seçmez. “Bir daha önerilmeyenler” bölümünden geri alınabilir.`)) return;
+    setBusyId(reel.id);
+    setErr(null);
+    try {
+      await excludeSocialToolReel(accessToken, reel.id);
+      await load();
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "İşlem tamamlanamadı");
+    } finally {
+      setBusyId(null);
+    }
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-2xl text-xs leading-relaxed text-slate-400">
+        <p className="max-w-2xl text-xs leading-relaxed text-[var(--pv-soluk)]">
           Araç videoları önceden hazır tutulmaz: paylaşım zamanı yaklaşınca aracın gerçek kullanımı kaydedilerek
           üretilir, paylaşıldıktan sonra silinir. Video hazırsa burada izleyip taslağını hazırlayabilirsin (Instagram, Facebook, YouTube ve TikTok); “Gönderi
           akışı”nda onaylamadan hiçbir yere gitmez.
@@ -195,17 +210,17 @@ export function ToolReelsPanel({
         </button>
       </div>
 
-      {err ? <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-200">{err}</p> : null}
+      {err ? <p className="rounded-xl border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-3.5 py-2 text-xs text-[var(--pv-kirmizi)]">{err}</p> : null}
 
       {reels === null && !err ? (
-        <p className="flex items-center gap-2 text-xs text-slate-400">
+        <p className="flex items-center gap-2 text-xs text-[var(--pv-soluk)]">
           <Loader2 className="h-3.5 w-3.5 animate-spin" /> Videolar yükleniyor…
         </p>
       ) : null}
 
       {/* Yalnızca videosu hazır olan araçlar listelenir; hazır olmayanlar gösterilmez. */}
       {reels !== null && readyReels.length === 0 && !err ? (
-        <p className="rounded-xl border border-dashed border-slate-700/60 px-4 py-6 text-center text-xs text-slate-400">
+        <p className="rounded-xl border border-dashed border-[var(--pv-cizgi)] px-4 py-6 text-center text-xs text-[var(--pv-soluk)]">
           Şu an hazır araç videosu yok. Paylaşım zamanı yaklaşınca sıradaki araç için video kendiliğinden
           üretilir ve burada görünür.
         </p>
@@ -213,7 +228,7 @@ export function ToolReelsPanel({
 
       <div className="grid gap-4 md:grid-cols-2">
         {readyReels.map((reel) => (
-          <article key={reel.id} className="overflow-hidden rounded-2xl border border-slate-700/50 bg-slate-900/40">
+          <article key={reel.id} className="overflow-hidden rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)]">
             {(() => {
               const chosen = variantById[reel.id];
               const variant: VariantKey =
@@ -223,14 +238,14 @@ export function ToolReelsPanel({
               return (
                 <>
                   {reel.captionVideo || reel.commentVideo ? (
-                    <div className="flex gap-1 bg-slate-950/60 p-2">
+                    <div className="flex gap-1 bg-[var(--pv-yuzey)] p-2">
                       {(Object.keys(VARIANT_INFO) as VariantKey[]).filter((k) => k === "profile" || (k === "caption" ? reel.captionVideo : reel.commentVideo)).map((k) => (
                         <button
                           key={k}
                           type="button"
                           onClick={() => setVariantById((m) => ({ ...m, [reel.id]: k }))}
                           className={`flex-1 rounded-lg px-2 py-1.5 text-[11px] font-semibold transition ${
-                            variant === k ? "bg-cyan-600 text-white" : "bg-slate-800/60 text-slate-300 hover:text-white"
+                            variant === k ? "bg-[var(--pv-dugme)] text-white" : "bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)] hover:text-white"
                           }`}
                         >
                           {VARIANT_INFO[k].label}
@@ -253,9 +268,9 @@ export function ToolReelsPanel({
                     ) : null}
                   </div>
                   {shown ? (
-                    <div className="space-y-2 border-t border-slate-800/70 bg-slate-950/40 px-4 py-3">
-                      <p className="text-[11px] leading-snug text-slate-400">
-                        <span className="font-semibold text-slate-200">{info.platforms}.</span> {info.note}
+                    <div className="space-y-2 border-t border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-4 py-3">
+                      <p className="text-[11px] leading-snug text-[var(--pv-soluk)]">
+                        <span className="font-semibold text-[var(--pv-yazi)]">{info.platforms}.</span> {info.note}
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {variant === "profile" ? (
@@ -294,10 +309,10 @@ export function ToolReelsPanel({
             })()}
             <div className="space-y-3 p-4">
               <div>
-                <h3 className="text-sm font-semibold text-white">{reel.tr.title}</h3>
-                <p className="mt-1 text-xs leading-relaxed text-slate-400">{reel.tr.summary}</p>
+                <h3 className="text-sm font-semibold text-[var(--pv-yazi)]">{reel.tr.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--pv-soluk)]">{reel.tr.summary}</p>
                 {reel.video && reel.video.seconds > 0 ? (
-                  <p className="mt-1 text-[11px] text-slate-500">
+                  <p className="mt-1 text-[11px] text-[var(--pv-soluk)]">
                     {reel.video.seconds} saniye · {new Date(reel.video.createdAt).toLocaleString("tr-TR")} tarihinde üretildi
                   </p>
                 ) : null}
@@ -306,15 +321,15 @@ export function ToolReelsPanel({
               {reel.posts.length > 0 ? (
                 <ul className="space-y-1.5">
                   {reel.posts.slice(0, 4).map((p, i) => (
-                    <li key={`${p.platform}-${p.createdAt}-${i}`} className="flex items-center gap-2 text-xs text-slate-300">
+                    <li key={`${p.platform}-${p.createdAt}-${i}`} className="flex items-center gap-2 text-xs text-[var(--pv-yazi)]">
                       <PlatformBadge platform={p.platform} size={22} />
                       <span className="font-medium">{STATUS_LABEL[p.status] ?? p.status}</span>
-                      <span className="text-slate-500">{new Date(p.createdAt).toLocaleDateString("tr-TR")}</span>
+                      <span className="text-[var(--pv-soluk)]">{new Date(p.createdAt).toLocaleDateString("tr-TR")}</span>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs text-slate-500">Henüz paylaşım için hazırlanmadı.</p>
+                <p className="text-xs text-[var(--pv-soluk)]">Henüz paylaşım için hazırlanmadı.</p>
               )}
 
               <div className="flex flex-wrap gap-2">
@@ -369,7 +384,7 @@ export function ToolReelsPanel({
                 </button>
                 <button
                   type="button"
-                  className={`${ghostButton} border-rose-500/40 text-rose-300 hover:border-rose-400 hover:text-rose-200`}
+                  className={`${ghostButton} border-[var(--pv-kirmizi)] text-[var(--pv-kirmizi)] hover:border-[var(--pv-kirmizi)] hover:text-[var(--pv-kirmizi)]`}
                   disabled={busyId !== null || !reel.video}
                   onClick={() => void discard(reel)}
                   title="Beğenmediysen videoyu kaldır; yeni video üretilebilir"
@@ -377,8 +392,18 @@ export function ToolReelsPanel({
                   <Trash2 className="h-3.5 w-3.5" />
                   Videoyu kaldır
                 </button>
+                <button
+                  type="button"
+                  className={`${ghostButton} border-amber-500/40 text-amber-300 hover:border-amber-400 hover:text-amber-200`}
+                  disabled={busyId !== null}
+                  onClick={() => void exclude(reel)}
+                  title="Silinen yine gelebilir; bu araç listeden kalıcı çıkar"
+                >
+                  <Ban className="h-3.5 w-3.5" />
+                  Bir daha önerme
+                </button>
               </div>
-              <p className="text-[11px] leading-snug text-slate-500">
+              <p className="text-[11px] leading-snug text-[var(--pv-soluk)]">
                 Daha önce paylaşılmış bir gönderiyi yeniden yayınlamak için de bunları kullanabilirsin; aynı gün ikinci
                 taslak açılır (ilk gönderiyi ağın kendisinden silmen gerekebilir).
               </p>

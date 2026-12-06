@@ -1,3 +1,5 @@
+import { assertDemoMay } from "../demo/demo.guard.js";
+import { withoutInviteToken } from "./invite-proof.js";
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import { requireAuth } from "../../middleware/auth.middleware.js";
@@ -10,10 +12,11 @@ import {
   acceptTeamInvite,
   revokeTeamMember,
   getTeamDashboard,
-  logMemberActivity,
   setMemberRole,
 } from "./team.service.js";
 import { generateCSVReport, generateExcelReport } from "./report.generator.js";
+import { getSeatQuote, monthSeatQuote } from "../../lib/seat-pricing.js";
+import { memberSeatCapacity, syncTeamSafely } from "../../lib/team-entitlement.js";
 
 const teamRouter = Router();
 
@@ -73,8 +76,12 @@ teamRouter.get("/dashboard", async (req, res) => {
         res.status(404).json({ message: "Ekip bulunamadı." });
         return;
       }
-      const data = await getTeamDashboard(ownerTeam.id, ownerTeam.ownerId);
-      res.json(data);
+      await syncTeamSafely(ownerTeam.ownerId);
+      const [data, seatPurchase] = await Promise.all([
+        getTeamDashboard(ownerTeam.id, ownerTeam.ownerId),
+        getSeatQuote(ownerTeam.ownerId),
+      ]);
+      res.json({ ...data, seatPurchase, seatPurchaseMonth: monthSeatQuote(seatPurchase) });
       return;
     }
 
@@ -83,18 +90,21 @@ teamRouter.get("/dashboard", async (req, res) => {
     if (!team) {
       const user = dbUser;
       if (user?.plan !== "BUSINESS") {
-        res.status(403).json({ message: "Ekip özelliği sadece Business planına dahildir." });
+        res.status(403).json({ message: "Ekip özelliği sadece İşletme planına dahildir." });
         return;
       }
       const ownerName =
         [user.firstName, user.lastName].filter(Boolean).join(" ") ||
         user.email?.split("@")[0] ||
-        "Business";
+        "İşletme";
       team = await createTeamForOwner(userId, ownerName);
     }
 
-    const data = await getTeamDashboard(team.id, userId);
-    res.json(data);
+    await syncTeamSafely(userId);
+    const [data, seatPurchase] = await Promise.all([getTeamDashboard(team.id, userId), getSeatQuote(userId)]);
+    // seatPurchase: paket bitimine kadar koltuk fiyatı (null → şu an kendiliğinden satılamaz).
+    // seatPurchaseMonth: 1 aylık koltuk fiyatı (null → pakette 30 günden az kaldı).
+    res.json({ ...data, seatPurchase, seatPurchaseMonth: monthSeatQuote(seatPurchase) });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Sunucu hatası.";
     res.status(500).json({ message: msg });
@@ -104,6 +114,7 @@ teamRouter.get("/dashboard", async (req, res) => {
 teamRouter.post("/invite", async (req, res) => {
   try {
     const userId = req.authUser!.id;
+    await assertDemoMay(userId, "teamInvite");
     const { email } = req.body as { email: string };
     const user = await prisma.user.findUnique({
       where: { id: userId },
@@ -119,26 +130,26 @@ teamRouter.post("/invite", async (req, res) => {
       }
       const managerName = [user.firstName, user.lastName].filter(Boolean).join(" ") || (user.email ?? "Yönetici");
       const member = await inviteTeamMember(ownerTeam.id, email, managerName, ownerTeam.name);
-      res.status(201).json(member);
+      res.status(201).json(withoutInviteToken(member));
       return;
     }
 
     let team = await prisma.team.findUnique({ where: { ownerId: userId } });
     if (!team) {
       if (user?.plan !== "BUSINESS") {
-        res.status(403).json({ message: "Ekip özelliği sadece Business planına dahildir." });
+        res.status(403).json({ message: "Ekip özelliği sadece İşletme planına dahildir." });
         return;
       }
       const ownerName =
         [user?.firstName, user?.lastName].filter(Boolean).join(" ") ||
         user?.email?.split("@")[0] ||
-        "Business";
+        "İşletme";
       team = await createTeamForOwner(userId, ownerName);
     }
     const patronName =
       [user?.firstName, user?.lastName].filter(Boolean).join(" ") || (user?.email ?? "Patron");
     const member = await inviteTeamMember(team.id, email, patronName, team.name);
-    res.status(201).json(member);
+    res.status(201).json(withoutInviteToken(member));
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Davet gönderilemedi.";
     if (msg === "SEAT_LIMIT_REACHED") {
@@ -153,6 +164,7 @@ teamRouter.post("/invite/accept", async (req, res) => {
   try {
     const userId = req.authUser!.id;
     const { token } = req.body as { token: string };
+    await assertDemoMay(userId, "teamInvite");
     const member = await acceptTeamInvite(token, userId);
     res.json(member);
   } catch (err: unknown) {
@@ -222,11 +234,11 @@ teamRouter.get("/report", async (req, res) => {
       return;
     }
 
-    const data = await getTeamDashboard(team.id, userId);
+    const data = await getTeamDashboard(team.id, userId, { from: startDate, to: endDate });
     const ts = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
 
     if (format === "csv") {
-      const csv = generateCSVReport(data, startDate, endDate);
+      const csv = generateCSVReport(data);
       res.setHeader("Content-Type", "text/csv; charset=utf-8");
       res.setHeader("Content-Disposition", `attachment; filename="team-report-${ts}.csv"`);
       res.send(csv);
@@ -246,99 +258,13 @@ teamRouter.get("/report", async (req, res) => {
   }
 });
 
-teamRouter.post("/activity", async (req, res) => {
-  try {
-    const userId = req.authUser!.id;
-    const {
-      toolId,
-      toolName,
-      pageCount,
-      fileSizeMB,
-      durationMs,
-      status,
-      compressionResult,
-    } = req.body as {
-      toolId: string;
-      toolName: string;
-      pageCount?: number | null;
-      fileSizeMB?: number | null;
-      durationMs?: number | null;
-      status?: "SUCCESS" | "FAILED";
-      compressionResult?: {
-        originalSizeMB: number;
-        compressedSizeMB: number;
-        compressionRatio: number;
-      };
-    };
-    const ip = (req.headers["x-forwarded-for"] as string)?.split(",")[0]?.trim() ?? req.socket?.remoteAddress ?? null;
-    await logMemberActivity(
-      userId,
-      toolId,
-      toolName,
-      pageCount ?? null,
-      fileSizeMB ?? null,
-      durationMs ?? null,
-      status ?? "SUCCESS",
-      ip,
-      compressionResult,
-    );
-    res.json({ ok: true });
-  } catch {
-    res.json({ ok: false });
-  }
-});
-
-// PATCH /api/team/seats — koltuk sayısını azalt (sonraki dönemde devreye girer)
-teamRouter.patch("/seats", async (req, res) => {
-  try {
-    const userId = req.authUser!.id;
-    const { extraSeats } = req.body as { extraSeats: number };
-
-    if (!Number.isInteger(extraSeats) || extraSeats < 0 || extraSeats > BUSINESS_TEAM.maxExtraSeats) {
-      res.status(400).json({ message: "Geçersiz koltuk sayısı." });
-      return;
-    }
-
-    const team = await prisma.team.findUnique({
-      where: { ownerId: userId },
-      include: { members: { where: { inviteStatus: "ACCEPTED" } } },
-    });
-    if (!team) {
-      res.status(404).json({ message: "Ekip bulunamadı." });
-      return;
-    }
-
-    // Bu uç YALNIZCA koltuk AZALTMAK içindir. Koltuk eklemek ödeme gerektirir (ödeme akışı sayıyı
-    // ödeme onaylanınca artırır); buradan artırmak ücretsiz koltuk vermek olurdu.
-    if (extraSeats > team.extraSeats) {
-      res.status(400).json({ message: "Koltuk eklemek için ödeme gerekir. Bu işlem yalnızca koltuk azaltmak içindir." });
-      return;
-    }
-
-    const newTotal = team.maxSeats + extraSeats;
-    if (team.members.length > newTotal) {
-      res.status(400).json({
-        message: `Aktif ${team.members.length} üye var. Koltuk sayısını en az ${Math.max(0, team.members.length - team.maxSeats)} ekstra olarak ayarlayın.`,
-      });
-      return;
-    }
-
-    await prisma.team.update({
-      where: { id: team.id },
-      data: { extraSeats },
-    });
-
-    res.json({
-      ok: true,
-      totalSeats: newTotal,
-      message: extraSeats < team.extraSeats
-        ? `Koltuk sayısı azaltıldı. Çıkardığınız koltukların erişimi bu fatura döneminin sonuna kadar devam edecektir. Gelecek ay faturanız ${5 + extraSeats} kişi üzerinden güncellenecektir.`
-        : null,
-    });
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Sunucu hatası.";
-    res.status(500).json({ message: msg });
-  }
+// PATCH /api/team/seats — KAPALI. Ek koltuk ücreti iade edilmez; koltuk, alınan sürenin sonuna kadar kullanılır.
+// Daha az koltuk isteyen yenilerken daha az seçer. (Eskiden bu uç ödenmiş koltuğu hemen siliyordu.)
+teamRouter.patch("/seats", (_req, res) => {
+  res.status(410).json({
+    message:
+      "Ek koltuklar alındıkları sürenin sonuna kadar kullanılır ve ücreti tek başına iade edilmez. Daha az koltuk için yenilerken daha az koltuk seçin.",
+  });
 });
 
 export default teamRouter;

@@ -26,10 +26,11 @@ pdfminer.six
 # NOT: docling / easyocr / onnxruntime (torch + CUDA, ~5 GB) buradan ÇIKARILDI.
 # Ücretsiz/küçük planlara sığmaz. Yapay zeka tabanlı OCR gerektiğinde (büyük
 # planda) requirements-ocr.txt dosyasını da kurun: pip install -r requirements-ocr.txt
-pypdf>=6
+# Güvenlik alt sınırları (Dependabot, 2026-12): eski sürümlerde dosya işlerken çökme/bellek açıkları var.
+pypdf>=6.21.4
 python-docx
-Pillow
-lxml
+Pillow>=13.0.0
+lxml>=6.1.0
 openpyxl
 reportlab
 pdfplumber

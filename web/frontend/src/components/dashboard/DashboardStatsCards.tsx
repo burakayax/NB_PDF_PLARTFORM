@@ -37,7 +37,7 @@ export function DashboardStatsCards({
     if (!plan) return tr ? "Ücretsiz" : "Free";
     if (plan === "FREE") return tr ? "Ücretsiz" : "Free";
     if (plan === "PRO") return "Pro";
-    if (plan === "BUSINESS") return "Business";
+    if (plan === "BUSINESS") return tr ? "İşletme" : "Business";
     return plan;
   };
 

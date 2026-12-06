@@ -243,7 +243,7 @@ export function CvAiPanel({ data, templateId, onChange, onNewCv, tr, language, a
     <fieldset disabled={disabled} className="min-w-0 space-y-3 border-0 p-0">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-emerald-300"><ShieldCheck className="h-4 w-4" />{tr ? "Adınız, e-postanız, telefonunuz ve adresiniz yapay zekâya GÖNDERİLMEZ" : "Your name, email, phone and address are NOT sent to the AI"}</p>
-        {quota ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} /> : null}
+        {quota ? <AiCreditBadge quota={quota} language={language} onTopUp={() => setTopUpOpen(true)} accessToken={accessToken} onUnlocked={setQuota} /> : null}
       </div>
 
       <details className="rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2 text-[12px] text-slate-300">

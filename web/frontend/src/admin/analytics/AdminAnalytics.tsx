@@ -106,30 +106,30 @@ export function OlcuKarti({
   const DeltaSimge = artis ? ArrowUpRight : azalis ? ArrowDownRight : Minus;
   const deltaRenk =
     degisimYuzde === null || degisimYuzde === undefined || degisimYuzde === 0
-      ? "text-slate-400"
+      ? "text-[var(--pv-soluk)]"
       : iyi
-        ? "text-emerald-300"
-        : "text-rose-300";
+        ? "text-[var(--pv-yesil)]"
+        : "text-[var(--pv-kirmizi)]";
 
   const cerceve =
     vurgu === "basari"
-      ? "border-emerald-400/25 bg-emerald-500/[0.05]"
+      ? "border-[var(--pv-yesil)] bg-emerald-500/[0.05]"
       : vurgu === "uyari"
-        ? "border-amber-400/25 bg-amber-500/[0.05]"
-        : "border-white/[0.08] bg-white/[0.025]";
+        ? "border-[var(--pv-sari-c)] bg-amber-500/[0.05]"
+        : "border-[var(--pv-cizgi)] bg-white/[0.025]";
 
   const egilimVerisi = (egilim ?? []).slice(-12).map((v, i) => ({ i, v }));
 
   return (
     <div className={`relative overflow-hidden rounded-2xl border p-4 ${cerceve}`}>
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-soluk)]">
           {etiket}
         </p>
-        {Simge && <Simge className="h-4 w-4 shrink-0 text-slate-400" />}
+        {Simge && <Simge className="h-4 w-4 shrink-0 text-[var(--pv-soluk)]" />}
       </div>
 
-      <p className="mt-2 text-[30px] font-bold leading-none tracking-tight text-white">
+      <p className="mt-2 text-[30px] font-bold leading-none tracking-tight text-[var(--pv-yazi)]">
         {typeof deger === "number" ? sayi(deger) : deger}
       </p>
 
@@ -140,7 +140,7 @@ export function OlcuKarti({
             ? "karşılaştırma için yeterli geçmiş yok"
             : `%${Math.abs(degisimYuzde)}`}
           {degisimYuzde !== null && karsilastirmaMetni && (
-            <span className="font-normal text-slate-400">{karsilastirmaMetni}</span>
+            <span className="font-normal text-[var(--pv-soluk)]">{karsilastirmaMetni}</span>
           )}
         </p>
       )}
@@ -169,7 +169,7 @@ export function OlcuKarti({
           </ResponsiveContainer>
         </div>
       ) : !veriVar && bosMetin ? (
-        <p className="mt-3 text-[11px] leading-relaxed text-slate-400">{bosMetin}</p>
+        <p className="mt-3 text-[11px] leading-relaxed text-[var(--pv-soluk)]">{bosMetin}</p>
       ) : null}
     </div>
   );
@@ -194,17 +194,17 @@ export type HuniBasamagi = {
  */
 export function Huni({ basamaklar, toplamOran }: { basamaklar: HuniBasamagi[]; toplamOran: number }) {
   const enBuyuk = Math.max(1, ...basamaklar.map((b) => b.deger));
-  const renkler = ["bg-slate-500/70", "bg-sky-500/70", "bg-amber-500/70", "bg-emerald-500/70"];
+  const renkler = ["bg-slate-500/70", "bg-[var(--pv-ana-z)]", "bg-[var(--pv-sari-z)]", "bg-[var(--pv-yesil-z)]"];
 
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
+    <div className="rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-[13px] font-bold uppercase tracking-[0.14em] text-slate-200">
+        <h3 className="text-[13px] font-bold uppercase tracking-[0.14em] text-[var(--pv-yazi)]">
           Dönüşüm hunisi
         </h3>
-        <p className="text-[12px] text-slate-400">
+        <p className="text-[12px] text-[var(--pv-soluk)]">
           Kayıttan ödemeye:{" "}
-          <span className="text-lg font-bold text-emerald-300">
+          <span className="text-lg font-bold text-[var(--pv-yesil)]">
             {toplamOran > 0 ? `%${toplamOran}` : "—"}
           </span>
         </p>
@@ -214,23 +214,23 @@ export function Huni({ basamaklar, toplamOran }: { basamaklar: HuniBasamagi[]; t
         {basamaklar.map((b, i) => (
           <div key={b.ad}>
             <div className="flex items-baseline justify-between gap-3">
-              <p className="text-[13px] font-semibold text-slate-200">{b.ad}</p>
+              <p className="text-[13px] font-semibold text-[var(--pv-yazi)]">{b.ad}</p>
               <div className="flex items-baseline gap-2">
                 {typeof b.oran === "number" && (
-                  <span className="text-[11px] font-semibold text-slate-400">
+                  <span className="text-[11px] font-semibold text-[var(--pv-soluk)]">
                     {b.oran > 0 ? `%${b.oran}` : "—"}
                   </span>
                 )}
-                <span className="text-[15px] font-bold text-white">{sayi(b.deger)}</span>
+                <span className="text-[15px] font-bold text-[var(--pv-yazi)]">{sayi(b.deger)}</span>
               </div>
             </div>
-            <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-white/[0.05]">
+            <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-[var(--pv-yuzey2)]">
               <div
                 className={`h-full rounded-full ${renkler[i] ?? renkler[0]}`}
                 style={{ width: `${Math.max(2, (b.deger / enBuyuk) * 100)}%` }}
               />
             </div>
-            <p className="mt-1 text-[11px] text-slate-400">{b.aciklama}</p>
+            <p className="mt-1 text-[11px] text-[var(--pv-soluk)]">{b.aciklama}</p>
           </div>
         ))}
       </div>
@@ -273,19 +273,19 @@ export function EgilimGrafigi({
   const veriVar = gosterilen.some((g) => Number(g[aktif.id] ?? 0) > 0);
 
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
+    <div className="rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-[13px] font-bold uppercase tracking-[0.14em] text-slate-200">{baslik}</h3>
+        <h3 className="text-[13px] font-bold uppercase tracking-[0.14em] text-[var(--pv-yazi)]">{baslik}</h3>
         <div className="flex flex-wrap items-center gap-2">
           {/* Seri seçimi */}
-          <div className="flex rounded-xl border border-white/[0.08] bg-black/30 p-1">
+          <div className="flex rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-1">
             {seriler.map((s) => (
               <button
                 key={s.id}
                 type="button"
                 onClick={() => onSeriDegis(s.id)}
                 className={`rounded-lg px-3 py-1.5 text-[12px] font-semibold transition ${
-                  s.id === seciliSeri ? "bg-white/10 text-white" : "text-slate-400 hover:text-slate-200"
+                  s.id === seciliSeri ? "bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)]" : "text-[var(--pv-soluk)] hover:text-[var(--pv-yazi)]"
                 }`}
               >
                 {s.etiket}
@@ -293,14 +293,14 @@ export function EgilimGrafigi({
             ))}
           </div>
           {/* Zaman aralığı */}
-          <div className="flex rounded-xl border border-white/[0.08] bg-black/30 p-1">
+          <div className="flex rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-1">
             {[7, 14, 30].map((g) => (
               <button
                 key={g}
                 type="button"
                 onClick={() => onPencereDegis(g)}
                 className={`rounded-lg px-2.5 py-1.5 text-[12px] font-semibold transition ${
-                  g === pencere ? "bg-white/10 text-white" : "text-slate-400 hover:text-slate-200"
+                  g === pencere ? "bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)]" : "text-[var(--pv-soluk)] hover:text-[var(--pv-yazi)]"
                 }`}
               >
                 {g}g
@@ -382,8 +382,8 @@ export function KirilimGrafigi({
 }) {
   const sirali = [...veri].sort((a, b) => b.deger - a.deger).slice(0, 8);
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
-      <h3 className="text-[13px] font-bold uppercase tracking-[0.14em] text-slate-200">{baslik}</h3>
+    <div className="rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-5">
+      <h3 className="text-[13px] font-bold uppercase tracking-[0.14em] text-[var(--pv-yazi)]">{baslik}</h3>
       <div className="mt-4" style={{ height: Math.max(120, sirali.length * 34) }}>
         {sirali.length > 0 ? (
           <ResponsiveContainer width="100%" height="100%">
@@ -427,8 +427,8 @@ export function KirilimGrafigi({
 /** Boş kutu arıza izlenimi verir; ne olduğu ve ne zaman dolacağı yazılır. */
 export function BosDurum({ metin }: { metin: string }) {
   return (
-    <div className="flex h-full min-h-[120px] items-center justify-center rounded-xl border border-dashed border-white/[0.08] px-6">
-      <p className="max-w-sm text-center text-[12px] leading-relaxed text-slate-400">{metin}</p>
+    <div className="flex h-full min-h-[120px] items-center justify-center rounded-xl border border-dashed border-[var(--pv-cizgi)] px-6">
+      <p className="max-w-sm text-center text-[12px] leading-relaxed text-[var(--pv-soluk)]">{metin}</p>
     </div>
   );
 }
@@ -438,8 +438,8 @@ export function BosDurum({ metin }: { metin: string }) {
 export function BolumBasligi({ ustBaslik, baslik }: { ustBaslik: string; baslik: string }) {
   return (
     <div className="mb-3">
-      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300/90">{ustBaslik}</p>
-      <h2 className="mt-0.5 text-lg font-bold tracking-tight text-white">{baslik}</h2>
+      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--pv-ana)]">{ustBaslik}</p>
+      <h2 className="mt-0.5 text-lg font-bold tracking-tight text-[var(--pv-yazi)]">{baslik}</h2>
     </div>
   );
 }
@@ -461,23 +461,23 @@ export function Katlanir({
 }) {
   const [acik, setAcik] = useState(varsayilanAcik);
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02]">
+    <div className="rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)]">
       <button
         type="button"
         onClick={() => setAcik((v) => !v)}
         className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left"
       >
         <span>
-          <span className="block text-[13px] font-bold uppercase tracking-[0.14em] text-slate-200">
+          <span className="block text-[13px] font-bold uppercase tracking-[0.14em] text-[var(--pv-yazi)]">
             {baslik}
           </span>
-          {aciklama && <span className="mt-0.5 block text-[11px] text-slate-400">{aciklama}</span>}
+          {aciklama && <span className="mt-0.5 block text-[11px] text-[var(--pv-soluk)]">{aciklama}</span>}
         </span>
-        <span className="shrink-0 text-[12px] font-semibold text-cyan-300">
+        <span className="shrink-0 text-[12px] font-semibold text-[var(--pv-ana)]">
           {acik ? "Gizle" : "Göster"}
         </span>
       </button>
-      {acik && <div className="border-t border-white/[0.06] p-5">{children}</div>}
+      {acik && <div className="border-t border-[var(--pv-cizgi)] p-5">{children}</div>}
     </div>
   );
 }

@@ -206,7 +206,7 @@ export function ws(lang: Language) {
     splitModeLabel: tr ? "Ayırma modu" : "Split mode",
     splitModeSingle: tr ? "Tek PDF'de birleştir" : "Single merged PDF",
     splitModeSeparate: tr ? "Ayrı ayrı kaydet (ZIP)" : "Separate files (ZIP)",
-    splitPickerOpen: tr ? "Görsel seçici" : "Visual picker",
+    splitPickerOpen: tr ? "Düzenle" : "Edit",
     splitPickerWaitHint: tr
       ? "PDF yükleyip sayfa bilgisinin gelmesini bekleyin."
       : "Upload a PDF and wait for page metadata to load.",
@@ -371,6 +371,15 @@ export function ws(lang: Language) {
     toolProgressPhaseHandoff: tr
       ? "İşlem sunucuda başlatılıyor…"
       : "Starting work on the server…",
+    toolProgressPhaseUploading: tr
+      ? "Dosya yükleniyor…"
+      : "Uploading file…",
+    inspectingSlowHint: tr
+      ? "Dosya büyük olduğu için kontrol uzun sürüyor, lütfen bekleyin."
+      : "The file is large, so checking takes a while. Please wait.",
+    inspectFailedBadge: tr
+      ? "Dosya kontrol edilemedi; yine de deneyebilirsiniz"
+      : "File could not be checked; you can still try",
     toolProgressPhaseAnalyzing: tr
       ? "Dosya analiz ediliyor…"
       : "Analyzing file…",

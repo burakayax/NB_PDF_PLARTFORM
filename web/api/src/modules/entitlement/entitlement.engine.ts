@@ -23,7 +23,7 @@ export async function canExecute(
 
   // 1. Admin bypass
   if (user.role === "ADMIN") {
-    return { allowed: true, reason: "admin_bypass" };
+    return { allowed: true, reason: "admin_bypass", plan: "BUSINESS" };
   }
 
   // 2. Plan tabanlı kota. Aktif Business ekibinin üyesi de buradan geçer: kota ekip HAVUZUNDAN

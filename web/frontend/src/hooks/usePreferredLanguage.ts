@@ -21,7 +21,7 @@ const EXPLICIT_KEY = "nbpdf-language-explicit";
  */
 export function isPublicSeoPath(pathname: string): boolean {
   const bare = stripLangPrefix(pathname).replace(/\/$/, "") || "/";
-  return /^\/(pricing|terms|privacy|kvkk|blog(\/.*)?|tools\/.*|pdf-api(\/.*)?)?$/.test(bare);
+  return /^\/(pricing|about|terms|privacy|kvkk|legal\/.*|blog(\/.*)?|tools\/.*|pdf-api(\/.*)?)?$/.test(bare);
 }
 
 /** Kullanıcı dili elle seçtiyse seçimi döndürür; yoksa null. */
@@ -32,6 +32,16 @@ export function getExplicitLanguage(): Language | null {
     return stored === "tr" || stored === "en" ? stored : null;
   } catch {
     return null;
+  }
+}
+
+/** Kullanıcının elle yaptığı dil seçimini saklar (sayfa yenilense de geçerli olur). */
+export function rememberLanguageChoice(next: Language): void {
+  try {
+    window.localStorage.setItem(EXPLICIT_KEY, "1");
+    window.localStorage.setItem(STORAGE_KEY, next);
+  } catch {
+    /* ignore */
   }
 }
 

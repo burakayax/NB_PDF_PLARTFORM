@@ -50,6 +50,7 @@ async function initializePlanPayment(
   _extraSeats = 0,
   _seatsOnly = false,
   applyExitIntentDiscount = false,
+  seatTerm: "MONTH" | "PERIOD" = "PERIOD",
 ): Promise<PlanCheckoutResponse> {
   const token = readToken(accessToken);
   const response = await saasAuthorizedFetch(token, (t) =>
@@ -60,7 +61,7 @@ async function initializePlanPayment(
         "Content-Type": "application/json",
       },
       credentials: "include",
-      body: JSON.stringify({ planId, currency, billingCycle, couponCode: couponCode || undefined, extraSeats: _extraSeats, seatsOnly: _seatsOnly, applyExitIntentDiscount }),
+      body: JSON.stringify({ planId, currency, billingCycle, couponCode: couponCode || undefined, extraSeats: _extraSeats, seatsOnly: _seatsOnly, seatTerm, applyExitIntentDiscount }),
     }),
   );
   if (!response.ok) {
@@ -126,6 +127,10 @@ type Props = {
   extraSeats?: number;
   /** Sadece ek koltuk satın alımı — mevcut Business sahipleri için. Plan fiyatı eklenmez. */
   seatsOnly?: boolean;
+  /** Ek koltuk alımında kalan döneme göre fiyat katsayısı. */
+  seatPeriod?: SeatPeriod | null;
+  /** Ek koltuk süresi: 1 ay ya da paket bitimine kadar. */
+  seatTerm?: "MONTH" | "PERIOD";
   accessToken: string;
   language: Language;
   onClose: () => void;
@@ -138,12 +143,17 @@ type Props = {
   initialCoupon?: string | null;
 };
 
+/** Dönem içi ek koltuk alımının süresi (ekip panosundan gelir). */
+export type SeatPeriod = { factor: number; billedDays: number; periodEndsAt: string };
+
 export function PaymentSummaryModal({
   open,
   planId,
   billingCycle = "MONTHLY",
   extraSeats = 0,
   seatsOnly = false,
+  seatPeriod = null,
+  seatTerm = "PERIOD",
   accessToken,
   language,
   onClose,
@@ -221,7 +231,7 @@ export function PaymentSummaryModal({
 
   // ÖDENECEK TUTAR — sunucudaki hesabın birebir aynısı (lib/checkoutQuote.ts). TL fiyatlar
   // KDV DAHİLDİR: net = fiyat / 1,20; iskonto netten düşer; KDV indirimli net üzerine eklenir.
-  // Ek koltuklar (Business) ve yıllık koltuk indirimi de dahildir.
+  // Ek koltuklar (Business) de dahildir.
   const quote = buildCheckoutQuote({
     plan,
     planId,
@@ -232,6 +242,7 @@ export function PaymentSummaryModal({
     discountPercent: promoApplied?.discountPercent ?? null,
     exportExemption,
     seatUnit: seatUnits,
+    seatFactor: seatPeriod?.factor ?? null,
   });
   const fmtMoney = (n: number) =>
     n.toLocaleString(isTry ? "tr-TR" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -373,7 +384,7 @@ export function PaymentSummaryModal({
       // Exit-intent indirimi yalnızca manuel kupon girilmediyse uygulanır (stacking yok).
       const useExitIntent = exitIntentActive && !promoInput.trim();
       const couponToSend = useExitIntent ? null : (promoApplied ? promoInput.trim() : null);
-      const session = await initializePlanPayment(accessToken, planId, checkoutCurrency, billingCycle, couponToSend, extraSeats, seatsOnly, useExitIntent);
+      const session = await initializePlanPayment(accessToken, planId, checkoutCurrency, billingCycle, couponToSend, extraSeats, seatsOnly, useExitIntent, seatTerm);
       if (session.mode === "fake") {
         onBeforeExternalCheckout?.();
         const result = await confirmFakeCheckout(accessToken, session.sessionId);
@@ -402,7 +413,7 @@ export function PaymentSummaryModal({
         msg || (tr ? "Ödeme başlatılamadı. Daha sonra tekrar deneyin." : "Payment could not start. Please try again later."),
       );
     }
-  }, [legalAccepted, tr, accessToken, planId, checkoutCurrency, billingCycle, promoApplied, promoInput, exitIntentActive, extraSeats, seatsOnly, onBeforeExternalCheckout, onPurchaseSuccess]);
+  }, [legalAccepted, tr, accessToken, planId, checkoutCurrency, billingCycle, promoApplied, promoInput, exitIntentActive, extraSeats, seatsOnly, seatTerm, onBeforeExternalCheckout, onPurchaseSuccess]);
 
   const handleBackdropMouseDown = useCallback(
     (event: MouseEvent) => {
@@ -424,7 +435,7 @@ export function PaymentSummaryModal({
   const accent = planAccent[planId] ?? planAccent["PLUS"]!;
   const features = seatsOnly
     ? (tr
-        ? [`${extraSeats} ekstra koltuk`, "Business planı kapsamında", "Hemen aktif", `Koltuk başı ${seatSym}${isTry ? Math.round(seatUnit) : seatUnit}/ay`]
+        ? [`${extraSeats} ekstra koltuk`, "İşletme planı kapsamında", "Hemen aktif", `Koltuk başı ${seatSym}${isTry ? Math.round(seatUnit) : seatUnit}/ay`]
         : [`${extraSeats} extra seat${extraSeats !== 1 ? "s" : ""}`, "Within Business plan", "Active immediately", `${seatSym}${isTry ? Math.round(seatUnit) : seatUnit}/seat/mo`])
     : (plan ? softenGiftLines((tr ? plan.featuresTr : plan.featuresEn).map((f) => fillEditorTokens(f, editorLimits)), tr, aiNotOpen).slice(0, 5) : []);
 
@@ -543,7 +554,11 @@ export function PaymentSummaryModal({
                         ) : null}
                         <h4 className="mt-2 text-2xl font-black tracking-tight text-white">{planName}</h4>
                         <p className="mt-1 text-[13px] text-slate-400">
-                          {billingCycle === "YEARLY"
+                          {seatsOnly && seatPeriod
+                            ? (tr
+                              ? `Ek koltuk — ${new Date(seatPeriod.periodEndsAt).toLocaleDateString("tr-TR")} tarihine kadar (${seatPeriod.billedDays} gün)`
+                              : `Extra seats — until ${new Date(seatPeriod.periodEndsAt).toLocaleDateString("en-GB")} (${seatPeriod.billedDays} days)`)
+                            : billingCycle === "YEARLY"
                             ? (tr ? "Yıllık abonelik — istediğiniz zaman iptal" : "Yearly subscription — cancel anytime")
                             : (tr ? "Aylık abonelik — istediğiniz zaman iptal" : "Monthly subscription — cancel anytime")}
                         </p>

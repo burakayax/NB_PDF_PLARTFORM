@@ -38,8 +38,10 @@ import {
 } from "../src/seo/seoContent.mjs";
 import { BLOG_POSTS, getBlogPostsSorted } from "../src/blog/blogContent.mjs";
 import { localizedPath } from "../src/seo/enSlugs.mjs";
+import { AUDIENCE_TAGS, audiencePath } from "../src/content/audienceTags.mjs";
 import { BRAND_SOCIAL_LINKS } from "../src/seo/brandSocialLinks.mjs";
 import { relatedBlogPosts } from "../src/seo/relatedPosts.mjs";
+import { PUBLIC_RATINGS_ENABLED } from "../src/seo/ratingsPublic.mjs";
 import { RATING_BEST, RATING_WORST, TOOL_RATINGS } from "../src/seo/toolRatings.mjs";
 import { writeRssFeeds, rssDiscoveryLink } from "./generate-rss.mjs";
 import { writeBlogCovers } from "./generate-covers.mjs";
@@ -419,11 +421,11 @@ function pageMetaForRoute(routePath, lang) {
     }
   }
 
-  for (const key of ["terms", "privacy", "kvkk"]) {
+  for (const key of YASAL_ANAHTARLAR) {
     if (routePath === `/${key}`) {
       const c = LEGAL_SEO[key][lang];
       // legalKey: gövdeyi üretirken tam metni okumak için (aşağıda renderVisibleBody)
-      return { ...c, kind: "legal", legalKey: key, index: true, follow: true };
+      return { ...c, kind: "legal", legalKey: key.replace(/^legal\//, ""), index: true, follow: true };
     }
   }
 
@@ -466,9 +468,9 @@ function renderStructuredData(baseUrl, routePath, meta, lang) {
     url: baseUrl,
     logo: {
       "@type": "ImageObject",
-      url: `${baseUrl}/logo.png`,
-      width: 192,
-      height: 192,
+      url: `${baseUrl}/icons/icon-512.png`,
+      width: 512,
+      height: 512,
     },
     description: t.orgDescription,
     contactPoint: {
@@ -507,7 +509,7 @@ function renderStructuredData(baseUrl, routePath, meta, lang) {
       // Yıldızlar — YALNIZCA eşiği geçmiş gerçek oylar. Uydurma ortalama yok:
       // kayıt yoksa alan hiç eklenmez. Uygulama tarafı (src/seo/jsonLd.ts) aynı
       // dosyayı okur; ikisi ayrışırsa sayfa açılınca yıldızlar kaybolurdu.
-      ...(meta.slug && TOOL_RATINGS[meta.slug]
+      ...(PUBLIC_RATINGS_ENABLED && meta.slug && TOOL_RATINGS[meta.slug]
         ? {
             aggregateRating: {
               "@type": "AggregateRating",
@@ -725,7 +727,7 @@ function renderVisibleBody(baseUrl, meta, lang) {
 
   // Yayınlanmış (≥10 gerçek oy) araç puanı: JSON-LD'deki aggregateRating'in sayfada GÖRÜNÜR karşılığı.
   // Google yalnızca ziyaretçiye görünen puanın işaretlenmesine izin veriyor. Puan yoksa hiçbir şey basılmaz.
-  if (meta.kind === "tool" && meta.slug && TOOL_RATINGS[meta.slug]) {
+  if (PUBLIC_RATINGS_ENABLED && meta.kind === "tool" && meta.slug && TOOL_RATINGS[meta.slug]) {
     const r = TOOL_RATINGS[meta.slug];
     const sayi = String(r.ratingValue).replace(".", lang === "tr" ? "," : ".");
     parts.push(
@@ -819,6 +821,18 @@ function renderVisibleBody(baseUrl, meta, lang) {
       })
       .join("");
     parts.push(`<nav aria-label="${t.ariaBlogPosts}" class="seo-posts"><h2>${t.allPosts}</h2><ul>${links}</ul></nav>`);
+  }
+
+  // Ana sayfa — hedef kitle şeridi. React şeridiyle aynı kaynak ve aynı bağlantılar (audienceTags.mjs).
+  if (routePathOf(meta) === "/") {
+    const kitle = AUDIENCE_TAGS[lang]
+      .map((e) =>
+        (e.blog || e.tool) && routeHasLang(audiencePath(e), lang)
+          ? `<li><a href="${href(audiencePath(e), lang)}">${escapeHtml(e.label)}</a></li>`
+          : `<li>${escapeHtml(e.label)}</li>`,
+      )
+      .join("");
+    parts.push(`<ul class="seo-audience">${kitle}</ul>`);
   }
 
   // Araç ve landing sayfalarında tüm araçlara iç bağlantı
@@ -1055,6 +1069,14 @@ Sitemap: ${base}/sitemap.xml
 }
 
 // Mantıksal route listesi (dil-öneksiz). Her biri sitemap'te TR + EN olarak çıkar.
+/**
+ * Alt dizindeki yasal sayfalar (/legal/...). Önceden prerender EDİLMİYORDU: sunucu bu adreslere ana sayfanın
+ * kopyasını (aynı başlık + canonical=ana sayfa) döndürüyor, Google da bunları ana sayfa kopyası olarak
+ * dizine alıyordu. Anahtar = LEGAL_SEO anahtarı = URL yolu; metin legalContent.mjs'teki aynı adlı belgeden gelir.
+ */
+const YASAL_ALT_SAYFALAR = ["legal/on-bilgilendirme", "legal/mesafeli-satis", "legal/iptal-iade", "legal/cerez-politikasi"];
+const YASAL_ANAHTARLAR = ["terms", "privacy", "kvkk", ...YASAL_ALT_SAYFALAR];
+
 const LOGICAL_ROUTES = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/pricing", changefreq: "weekly", priority: "0.8" },
@@ -1062,6 +1084,7 @@ const LOGICAL_ROUTES = [
   { path: "/terms", changefreq: "monthly", priority: "0.4" },
   { path: "/privacy", changefreq: "monthly", priority: "0.4" },
   { path: "/kvkk", changefreq: "monthly", priority: "0.4" },
+  ...YASAL_ALT_SAYFALAR.map((k) => ({ path: `/${k}`, changefreq: "monthly", priority: "0.3" })),
   ...TOOL_SLUGS.map((slug) => ({ path: `/tools/${slug}`, changefreq: "weekly", priority: "0.9" })),
   { path: "/pdf-api", changefreq: "monthly", priority: "0.7" },
   { path: "/pdf-api/docs", changefreq: "monthly", priority: "0.7" },
@@ -1117,6 +1140,7 @@ const prerenderRoutes = [
   "/terms",
   "/privacy",
   "/kvkk",
+  ...YASAL_ALT_SAYFALAR.map((k) => `/${k}`),
   ...TOOL_SLUGS.map((slug) => `/tools/${slug}`),
   "/pdf-api",
   "/pdf-api/docs",
@@ -1198,7 +1222,7 @@ function pruneOrphanPrerenders(dir) {
     }
   }
 }
-for (const sub of ["en", "blog", "tools", "pricing", "about", "terms", "privacy", "kvkk", "pdf-api"]) {
+for (const sub of ["en", "blog", "tools", "pricing", "about", "terms", "privacy", "kvkk", "legal", "pdf-api"]) {
   pruneOrphanPrerenders(join(publicDir, sub));
 }
 

@@ -11,14 +11,18 @@ import {
   Loader2,
   Lock,
   Trash2,
+  MonitorSmartphone,
+  ShieldCheck,
+  FileCheck2,
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { ToolUploadPanel } from "../common/ToolUploadPanel";
 import { ToolResultPanel } from "../common/ToolResultPanel";
 import { ValueMomentNudge } from "./ValueMomentNudge";
+import { TotalSizeWarning } from "../common/TotalSizeWarning";
+import { sizeLimitMessage, totalSizeLimitMessage, useFileLimitMB } from "../../lib/uploadLimits";
 import { savePendingTool } from "../../lib/appNavigation";
 import { filesToImageInputs, isTiffFile } from "../../lib/tiffPages";
-import { localizedPath } from "../../seo/enSlugs.mjs";
 import {
   mergePdfs,
   imagesToPdf,
@@ -28,8 +32,6 @@ import {
 } from "../../lib/clientPdfWorker";
 
 export type GuestToolId = "merge" | "image-to-pdf";
-
-const MAX_BYTES = 80 * 1024 * 1024; // 80 MB
 
 /** Dosya durumu — kullanıcıya net geri bildirim için. */
 type FileStatus = "checking" | "ok" | "empty" | "corrupt" | "locked" | "toobig";
@@ -42,9 +44,9 @@ function humanSize(b: number): string {
 }
 
 /** Bir PDF'i cihazda denetler: boş / bozuk / şifreli / kaç sayfa. */
-async function inspectPdf(file: File): Promise<{ status: FileStatus; pages?: number }> {
+async function inspectPdf(file: File, maxBytes: number): Promise<{ status: FileStatus; pages?: number }> {
   if (file.size === 0) return { status: "empty" };
-  if (file.size > MAX_BYTES) return { status: "toobig" };
+  if (file.size > maxBytes) return { status: "toobig" };
   try {
     const buf = await file.arrayBuffer();
     const pages = await getPdfPageCount(new Uint8Array(buf));
@@ -85,6 +87,7 @@ function FileRow({
   i,
   isImages,
   filesLength,
+  limitMB,
   tr,
   onMove,
   onRemove,
@@ -93,6 +96,7 @@ function FileRow({
   i: number;
   isImages: boolean;
   filesLength: number;
+  limitMB: number;
   tr: boolean;
   onMove: (i: number, dir: -1 | 1) => void;
   onRemove: (id: string) => void;
@@ -104,7 +108,7 @@ function FileRow({
     : f.status === "ok" ? (f.pages ? `${f.pages} ${tr ? "sayfa" : "pages"} · ${humanSize(f.file.size)}` : humanSize(f.file.size))
     : f.status === "empty" ? (tr ? "Boş dosya (0 KB) — kullanılamaz" : "Empty file (0 KB) — unusable")
     : f.status === "corrupt" ? (tr ? "Bozuk/okunamayan PDF" : "Corrupt/unreadable PDF")
-    : f.status === "toobig" ? (tr ? "80 MB sınırını aşıyor" : "Exceeds 80 MB limit")
+    : f.status === "toobig" ? `${humanSize(f.file.size)} · ${sizeLimitMessage(f.file.size, limitMB, tr ? "tr" : "en") ?? ""}`
     : (tr ? "Şifre korumalı — cihazda açılamıyor" : "Password-protected — can't open on device");
 
   return (
@@ -205,6 +209,8 @@ function FileRow({
  */
 export function GuestToolCore({ tool, language, autoDetect, onRegister, filesState }: Props) {
   const tr = language === "tr";
+  const limitMB = useFileLimitMB();
+  const maxBytes = limitMB >= 999999 ? Infinity : limitMB * 1024 * 1024;
   const [activeTool, setActiveTool] = useState<GuestToolId>(tool);
   const internalFiles = useState<Picked[]>([]);
   const [files, setFiles] = filesState ?? internalFiles;
@@ -229,8 +235,8 @@ export function GuestToolCore({ tool, language, autoDetect, onRegister, filesSta
   const minFiles = isImages ? 1 : 2;
   const ctaLabel = isImages
     ? tr ? "PDF'e Çevir" : "Convert to PDF"
-    : tr ? "Birleştir" : "Merge";
-  const outName = isImages ? "gorseller.pdf" : "birlestirilmis.pdf";
+    : tr ? "PDF'i Birleştir" : "Merge PDF";
+  const outName = isImages ? (tr ? "Görseller.pdf" : "Images.pdf") : tr ? "Birleştirilmiş.pdf" : "Merged.pdf";
 
   // Zengin özet — kullanıcıya her şeyi anlat: kaç dosya, kaçı geçerli, toplam sayfa/boyut,
   // sonuçta ne oluşacak.
@@ -238,7 +244,10 @@ export function GuestToolCore({ tool, language, autoDetect, onRegister, filesSta
   const badCount = files.filter((f) => f.status !== "ok" && f.status !== "checking").length;
   const checkingCount = files.filter((f) => f.status === "checking").length;
   const totalPages = okList.reduce((s, f) => s + (f.pages ?? 0), 0);
-  const totalSize = okList.reduce((s, f) => s + f.file.size, 0);
+  // Boyutu aşan dosya da toplama girer: kullanıcı uyarıdaki rakamı listeyle tutturabilsin.
+  const sizeCounted = files.filter((f) => f.status === "ok" || f.status === "checking" || f.status === "toobig");
+  const totalSize = sizeCounted.reduce((s, f) => s + f.file.size, 0);
+  const totalSizeError = totalSizeLimitMessage(sizeCounted.map((f) => f.file), limitMB, language);
 
   const addFiles = useCallback(
     (incoming: FileList | File[]) => {
@@ -290,13 +299,13 @@ export function GuestToolCore({ tool, language, autoDetect, onRegister, filesSta
       if (!wantImages) {
         for (const p of fresh) {
           if (p.status !== "checking") continue;
-          void inspectPdf(p.file).then((res) => {
+          void inspectPdf(p.file, maxBytes).then((res) => {
             setFiles((prev) => prev.map((x) => (x.id === p.id ? { ...x, status: res.status, pages: res.pages } : x)));
           });
         }
       }
     },
-    [activeTool, autoDetect, files.length, tr, setFiles],
+    [activeTool, autoDetect, files.length, tr, setFiles, maxBytes],
   );
 
   const move = (i: number, dir: -1 | 1) =>
@@ -322,6 +331,7 @@ export function GuestToolCore({ tool, language, autoDetect, onRegister, filesSta
     // Yalnız GEÇERLİ (ok) dosyalarla işle; kusurluları net anlat.
     const okFiles = files.filter((f) => f.status === "ok");
     const bad = files.filter((f) => f.status !== "ok" && f.status !== "checking");
+    if (totalSizeError) return;
     if (files.some((f) => f.status === "checking")) {
       setError(tr ? "Dosyalar denetleniyor, birkaç saniye…" : "Checking files, a moment…");
       return;
@@ -337,14 +347,6 @@ export function GuestToolCore({ tool, language, autoDetect, onRegister, filesSta
         tr
           ? isImages ? "En az 1 görsel ekleyin." : "Birleştirmek için en az 2 geçerli PDF gerekli."
           : isImages ? "Add at least 1 image." : "Add at least 2 valid PDFs to merge.",
-      );
-      return;
-    }
-    if (okFiles.reduce((s, f) => s + f.file.size, 0) > MAX_BYTES) {
-      setError(
-        tr
-          ? "Toplam boyut 80 MB'ı aşıyor. Daha büyüğü için ücretsiz üye olun."
-          : "Total exceeds 80 MB. Sign up free for larger files.",
       );
       return;
     }
@@ -424,27 +426,18 @@ export function GuestToolCore({ tool, language, autoDetect, onRegister, filesSta
             ? isImages ? "Görselleri buraya sürükle" : "PDF'leri buraya sürükle"
             : isImages ? "Drag your images here" : "Drag your PDFs here"
         }
-        hint={
-          tr
-            ? `ya da tıklayıp seç · ${autoDetect ? "PDF, JPG, PNG" : isImages ? "JPG, PNG" : "PDF"} · 80 MB'a kadar`
-            : `or click to choose · ${autoDetect ? "PDF, JPG, PNG" : isImages ? "JPG, PNG" : "PDF"} · up to 80 MB`
-        }
+        hint={[
+          tr ? "ya da tıklayıp seç" : "or click to choose",
+          autoDetect ? "PDF, JPG, PNG" : isImages ? "JPG, PNG" : null,
+        ].filter(Boolean).join(" · ")}
+        limitMB={limitMB}
       />
-
-      {activeTool === "merge" && !isImages && (
-        <p className="mt-2 text-center text-[12.5px] text-slate-400">
-          {tr ? "İçindekiler sayfası da eklemek ister misiniz? " : "Want a contents page too? "}
-          <a href={localizedPath("/tools/pdf-birlestir-icindekiler", tr ? "tr" : "en")} className="font-semibold text-cyan-300 underline-offset-2 hover:underline">
-            {tr ? "Birleştir + İçindekiler aracını dene →" : "Try Merge + Table of Contents →"}
-          </a>
-        </p>
-      )}
 
       {files.length > 0 && (
         <>
         <div className="mt-4 mb-2 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px]">
+          <div className="grid grid-cols-1 items-center justify-items-center gap-2 sm:grid-cols-[1fr_auto_1fr]">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12px] sm:justify-start sm:justify-self-start">
               <span className="font-bold text-white">{files.length} {tr ? "dosya" : "files"}</span>
               {okList.length > 0 && (
                 <span className="inline-flex items-center gap-1 text-emerald-300"><Check className="h-3.5 w-3.5" />{okList.length} {tr ? "geçerli" : "valid"}</span>
@@ -455,23 +448,38 @@ export function GuestToolCore({ tool, language, autoDetect, onRegister, filesSta
               {checkingCount > 0 && (
                 <span className="inline-flex items-center gap-1 text-cyan-300"><Loader2 className="h-3.5 w-3.5 animate-spin" />{tr ? "denetleniyor" : "checking"}</span>
               )}
-              {!isImages && totalPages > 0 && (
-                <span className="text-slate-400">{totalPages} {tr ? "sayfa" : "pages"}</span>
+              {totalSize > 0 && (
+                <span className={`basis-full text-center sm:text-left ${totalSizeError ? "font-semibold text-amber-300" : "text-slate-400"}`}>
+                  {tr ? "Eklenen dosyaların toplam boyutu" : "Total size of added files"}: {humanSize(totalSize)}
+                  {limitMB < 999999 && ` / ${limitMB} MB`}
+                </span>
               )}
-              {totalSize > 0 && <span className="text-slate-400">{humanSize(totalSize)}</span>}
             </div>
+            {/* Ana vaadimiz: düz yazıda kaybolmasın. Düğme görünümünde ama tıklanmaz; güven versin diye yavaşça yanıp söner. */}
+            {okList.length >= minFiles && !isImages && !totalSizeError && (
+              <motion.div
+                className="flex items-center justify-center gap-2 sm:col-start-2"
+                animate={{ opacity: [1, 0.45, 1] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-400/50 bg-emerald-500/15 px-3 py-1.5 text-[12.5px] font-bold text-emerald-300">
+                  <MonitorSmartphone className="h-4 w-4" aria-hidden="true" />{tr ? "Cihazında işlenir" : "Processed on your device"}
+                </span>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-400/50 bg-emerald-500/15 px-3 py-1.5 text-[12.5px] font-bold text-emerald-300">
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />{tr ? "Gizli" : "Private"}
+                </span>
+              </motion.div>
+            )}
             <button type="button" onClick={clearAll}
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[12px] font-semibold text-slate-400 transition hover:bg-red-500/10 hover:text-red-300">
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[12px] font-semibold text-slate-400 transition sm:col-start-3 sm:justify-self-end hover:bg-red-500/10 hover:text-red-300">
               <Trash2 className="h-3.5 w-3.5" />{tr ? "Tümünü sil" : "Clear all"}
             </button>
           </div>
           {/* Sonuç önizlemesi — ne oluşacağını önceden söyle */}
-          {okList.length >= minFiles && (
+          {okList.length >= minFiles && isImages && !totalSizeError && (
             <p className="mt-1.5 flex items-center gap-1.5 border-t border-white/[0.05] pt-1.5 text-[12px] text-slate-400">
               <ArrowDown className="h-3.5 w-3.5 -rotate-90 text-cyan-400" />
-              {isImages
-                ? tr ? `${okList.length} görsel tek PDF'e dönüşecek (${okList.length} sayfa)` : `${okList.length} images → one PDF (${okList.length} pages)`
-                : tr ? `Birleşince ${totalPages || "?"} sayfalık tek PDF oluşacak · cihazında işlenir, gizli` : `Merges into one ${totalPages || "?"}-page PDF · processed on-device, private`}
+              {tr ? `${okList.length} görsel tek PDF'e dönüşecek (${okList.length} sayfa)` : `${okList.length} images → one PDF (${okList.length} pages)`}
             </p>
           )}
         </div>
@@ -490,6 +498,7 @@ export function GuestToolCore({ tool, language, autoDetect, onRegister, filesSta
               i={i}
               isImages={isImages}
               filesLength={files.length}
+              limitMB={limitMB}
               tr={tr}
               onMove={move}
               onRemove={remove}
@@ -505,10 +514,12 @@ export function GuestToolCore({ tool, language, autoDetect, onRegister, filesSta
         </p>
       )}
 
+      <TotalSizeWarning message={totalSizeError} className="mt-3" />
+
       <button
         type="button"
         onClick={() => void run()}
-        disabled={busy || files.filter((f) => f.status === "ok").length < minFiles}
+        disabled={busy || totalSizeError !== null || files.filter((f) => f.status === "ok").length < minFiles}
         className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-4 text-[16px] font-bold text-white shadow-[0_18px_44px_-12px_rgba(79,70,229,0.7)] ring-1 ring-white/10 transition hover:from-blue-500 hover:to-indigo-500 disabled:pointer-events-none disabled:opacity-70 disabled:saturate-50"
       >
         {busy ? (
@@ -520,6 +531,28 @@ export function GuestToolCore({ tool, language, autoDetect, onRegister, filesSta
           <>{ctaLabel} →</>
         )}
       </button>
+
+      {/* Sonuç önizlemesi: düğmeye basınca ne oluşacağı, hemen altında. */}
+      {!isImages && okList.length >= minFiles && !totalSizeError && (
+        <div className="mt-4 flex justify-center">
+          <p className="inline-flex items-center gap-3 rounded-2xl border border-indigo-400/35 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-indigo-500/15 py-2.5 pl-2.5 pr-5 shadow-[0_12px_32px_-16px_rgba(79,70,229,0.8)]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600">
+              <FileCheck2 className="h-5 w-5 text-white" aria-hidden="true" />
+            </span>
+            <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[15px] font-semibold tracking-tight text-white">
+              {tr ? (
+                <>
+                  Birleşince <span className="rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-2.5 py-0.5 text-[15px] font-extrabold text-white shadow-sm">{totalPages || "?"} sayfalık</span> tek PDF oluşacak
+                </>
+              ) : (
+                <>
+                  Merges into one <span className="rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-2.5 py-0.5 text-[15px] font-extrabold text-white shadow-sm">{totalPages || "?"}-page</span> PDF
+                </>
+              )}
+            </span>
+          </p>
+        </div>
+      )}
     </div>
   );
 }

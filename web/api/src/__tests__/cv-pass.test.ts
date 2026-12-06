@@ -71,7 +71,7 @@ vi.mock("../lib/prisma.js", () => ({
     $transaction: async (fn: (tx: unknown) => unknown) =>
       fn({
         paymentCheckout: { update: (...a: unknown[]) => checkoutUpdate(...a) },
-        user: { update: (...a: unknown[]) => userUpdate(...a) },
+        user: { update: (...a: unknown[]) => userUpdate(...a), findUnique: async () => null },
         organization: { update: (...a: unknown[]) => orgUpdate(...a) },
       }),
   },

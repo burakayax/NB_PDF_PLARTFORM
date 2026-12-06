@@ -20,6 +20,7 @@ import { getGoogleOAuthStartUrl } from "../../api/auth";
 import { TURKISH_PROVINCES } from "../../lib/trCities";
 import { authTranslations, getAuthCopy } from "../../i18n/auth";
 import type { Language } from "../../i18n/landing";
+import { ResendVerification } from "./ResendVerification";
 import { validateNewPasswordPolicy } from "../../lib/passwordPolicy";
 import {
   SESSION_POST_OAUTH_ADMIN_VALUE,
@@ -332,6 +333,14 @@ export function AuthPage({
       url.searchParams.delete("email_verified");
       changed = true;
     }
+    // Demo davet e-postasındaki bağlantı: yalnız e-posta kutusunu doldurur (şifre bağlantıda taşınmaz).
+    const prefill = url.searchParams.get("email");
+    if (prefill !== null) {
+      const value = prefill.trim();
+      if (value.length <= 254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value)) setEmail(value);
+      url.searchParams.delete("email");
+      changed = true;
+    }
     if (changed) {
       const qs = url.searchParams.toString();
       window.history.replaceState(
@@ -605,6 +614,7 @@ export function AuthPage({
                   </button>
                 ) : null}
               </div>
+              <ResendVerification language={language} defaultEmail={email} />
             </div>
           ) : null}
 
@@ -700,6 +710,9 @@ export function AuthPage({
                 </span>
               </label>
               <FieldError msg={emailErr || serverEmailErr} />
+              {mode === "login" && !registrationSuccessBanner && /doğrulay|verify your email/i.test(serverEmailErr) ? (
+                <ResendVerification language={language} defaultEmail={email} />
+              ) : null}
             </div>
 
             <div>

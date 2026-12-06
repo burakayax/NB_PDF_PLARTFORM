@@ -27,7 +27,7 @@ const T = {
   cancelRefundBtn:       { tr: "İptal Et ve Tam İade Al",        en: "Cancel & Get Full Refund" },
   cancelConfirmRefund:   { tr: "Aboneliğinizi iptal edip tam iade almak istediğinize emin misiniz?", en: "Are you sure you want to cancel and get a full refund?" },
   cancelConfirmNoRefund: { tr: "Aboneliğinizi iptal etmek istediğinize emin misiniz?",              en: "Are you sure you want to cancel your subscription?" },
-  cancelNoteRefund:      { tr: "Ücretiniz iade edilecek ve planınız hemen Ücretsiz plana düşürülecektir.",     en: "Your payment will be refunded and your plan will immediately downgrade to Free." },
+  cancelNoteRefund:      { tr: "Paket ücretiniz iade edilecek. Önceden ödenmiş süreniz yoksa planınız hemen Ücretsiz plana düşer ve sonradan aldığınız ek koltukların ücreti de iade edilir. Kredi paketi bu işlemle iade edilmez.", en: "Your plan payment will be refunded. If you have no earlier paid time left, your plan downgrades to Free immediately and extra seats you bought later are refunded too. Credit packs are not refunded by this action." },
   cancelNoteNoRefund:    { tr: "Mevcut dönem sonunda planınız Ücretsiz plana düşürülecektir.",                 en: "Your plan will downgrade to Free at the end of the current period." },
   btnProcessing:         { tr: "İşleniyor…", en: "Processing…" },
   btnYesCancel:          { tr: "Evet, İptal Et", en: "Yes, Cancel" },
@@ -37,7 +37,7 @@ const T = {
   teamMemberLabel:         { tr: "Ekip Üyesi",   en: "Team Member" },
   teamRoleManager:         { tr: "Yönetici rolüyle ekibe dahilsiniz.", en: "You are a manager in this team." },
   teamRoleMember:          { tr: "Üye olarak ekibe dahilsiniz.",       en: "You are a member of this team." },
-  teamManagedByOwner:      { tr: "Bu hesabınız bir Business ekibine dahil edilmiştir. Abonelik yönetimi (yenileme, iptal, plan değişikliği) ekip sahibinin sorumluluğundadır.", en: "This account is part of a Business team. Subscription management (renewal, cancellation, plan changes) is handled by the team owner." },
+  teamManagedByOwner:      { tr: "Bu hesabınız bir İşletme ekibine dahil edilmiştir. Abonelik yönetimi (yenileme, iptal, plan değişikliği) ekip sahibinin sorumluluğundadır.", en: "This account is part of a Business team. Subscription management (renewal, cancellation, plan changes) is handled by the team owner." },
 
   // ─── Password ────────────────────────────────────────────────────────────
   headChangePassword: { tr: "Şifre değiştir",  en: "Change password" },

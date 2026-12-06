@@ -7,10 +7,14 @@ export type AiQuota = {
   /** Yalnızca plandan gelen AYLIK hakkın kalanı (kredi hariç); admin → null. */
   monthlyRemaining?: number | null;
   bonus?: number; // satın alınan kredi (kalıcı; ağır araçlar yalnız bunu kullanır)
+  /** Yalnız demo hesabında: detaylı sözleşme denetimi için ayrılan kalan hak. */
+  demo?: { deepRemaining: number };
   unlimited: boolean;
   resetAt: string;
   /** Bu ay araç bazında istek sayıları: { summarize: 5, chat: 3, ... } */
   byOp?: Record<string, number>;
+  /** İlk 7 gün sınırı sürüyorsa: açılacağı an ve şu an kilitli duran aylık hak. */
+  hold?: { openUnits: number; lockedUnits: number; unlocksAt: string } | null;
   /** Sözleşme Denetçisi bu kullanıcıya açık mı? (kapalıyken yalnızca admin) */
   contractReviewOpen?: boolean;
   /** Kapalı araçların kimlikleri ve admin'in yazdığı notlar. */
@@ -98,6 +102,23 @@ export async function fetchAiQuota(token: string | null): Promise<AiQuota | null
   }
 }
 
+/** Yapay zekâ hakkı değiştiğinde üst çubuğun beklemeden yenilenmesi için. */
+export const AI_QUOTA_CHANGED_EVENT = "nb:ai-quota-changed";
+
+/** İlk 7 gün sınırını kaldırır; o paket ödemesinin 7 günlük iade garantisi sona erer. */
+export async function unlockAiRefundHold(token: string | null): Promise<AiQuota> {
+  const res = await fetch(`${getSaasApiBase()}/api/ai/refund-hold/unlock`, {
+    method: "POST",
+    headers: { ...authHeaders(token), "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({ accept: true }),
+  });
+  const data = (await res.json().catch(() => ({}))) as { quota?: AiQuota; message?: string; error?: string };
+  if (!res.ok || !data.quota) throw new Error(data.message ?? data.error ?? "İşlem tamamlanamadı.");
+  window.dispatchEvent(new Event(AI_QUOTA_CHANGED_EVENT));
+  return data.quota;
+}
+
 /** PDF metnini özetler (Pro/Business/Admin). */
 export async function aiSummarize(
   text: string,
@@ -176,8 +197,10 @@ export async function aiDetectSensitive(
   text: string,
   lang: "tr" | "en",
   token: string | null,
+  /** Belgenin parmak izi: bu aramanın hakkı, aynı belgenin bir kez gizlenmesini de kapsar. */
+  docSha256?: string,
 ): Promise<{ items: SensitiveItem[]; quota?: AiQuota }> {
-  const d = await postAi<{ items?: SensitiveItem[]; quota?: AiQuota }>("detect-sensitive", { text, lang }, token);
+  const d = await postAi<{ items?: SensitiveItem[]; quota?: AiQuota }>("detect-sensitive", { text, lang, docSha256 }, token);
   return { items: Array.isArray(d.items) ? d.items : [], quota: d.quota };
 }
 

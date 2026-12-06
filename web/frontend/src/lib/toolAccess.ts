@@ -71,13 +71,13 @@ const SPECIAL: Record<string, Special> = {
       en: "Limited daily allowance without an account (default 1). Free account: shared daily pool (3 operations). Paid plans use their own allowance.",
     },
   },
-  // Kaynak: backend/app/core/editor_daily_limit.py (misafir 1, ücretsiz üye 2, Başlangıç 10; Plus/Pro/Business sınırsız).
+  // Kaynak: backend/app/core/editor_daily_limit.py (misafir 1, ücretsiz üye 2, Başlangıç 5; Plus/Pro/Business sınırsız).
   "pdf-duzenle": {
     tone: "guest",
     suffix: { tr: "sınırlı hak", en: "limited" },
     detail: {
-      tr: "Kaydetme/indirme: üyeliksiz günde 1, ücretsiz üye günde 2, Başlangıç günde 10. Plus ve üzeri sınırsız.",
-      en: "Saving/downloading: 1/day without an account, 2/day for free members, 10/day for Starter. Unlimited on Plus and above.",
+      tr: "Kaydetme/indirme: üyeliksiz günde 1, ücretsiz üye günde 2, Başlangıç günde 5. Plus ve üzeri sınırsız.",
+      en: "Saving/downloading: 1/day without an account, 2/day for free members, 5/day for Starter. Unlimited on Plus and above.",
     },
   },
   // Kaynak: api/src/modules/signature/signature.service.ts → AYLIK_KONTENJAN.
@@ -85,8 +85,8 @@ const SPECIAL: Record<string, Special> = {
     tone: "account",
     suffix: { tr: "ayda 1 istek", en: "1 request/mo" },
     detail: {
-      tr: "Aylık imza isteği kontenjanı: ücretsiz üye 1, Başlangıç 3, Plus 10, Pro 20, Business ayda 300 (ekip havuzu, ek koltuk başına +60).",
-      en: "Monthly signature-request quota: Free 1, Starter 3, Plus 10, Pro 20, Business 300/month (team pool, +60 per extra seat).",
+      tr: "Aylık imza isteği kontenjanı: ücretsiz üye 1, Başlangıç 3, Plus 10, Pro 20, İşletme ayda 300 (ekip havuzu, ek koltuk başına +20).",
+      en: "Monthly signature-request quota: Free 1, Starter 3, Plus 10, Pro 20, Business 300/month (team pool, +20 per extra seat).",
     },
   },
   // Kaynak: components/tools/AiRedactTool.tsx → gate (giriş + Başlangıç+ plan), ai.middleware.ts.

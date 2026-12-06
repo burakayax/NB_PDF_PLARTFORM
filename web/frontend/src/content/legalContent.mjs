@@ -10,6 +10,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { toolProcessingTableLines } from "./toolProcessing.mjs";
+import { cookieNoticeCopy } from "./cookieNoticeCopy.mjs";
 
 export const legalDocuments = {
   en: {
@@ -121,10 +122,10 @@ export const legalDocuments = {
             "Invoice details: the name or company name, billing address, city, country, mobile number and email address you provide at checkout; for a corporate invoice, your tax identification number and tax office; for an individual invoice, your Turkish ID number (only if you provide it). Our invoicing provider BirFatura issues the invoice; these details are sent to it so that the legal invoice can be issued. Turkish ID and tax numbers are stored encrypted in your account and are never written to logs or error records.",
             "Usage and product data: feature usage, operational logs needed for security and reliability, and—if you opt in—basic analytics events from the web client (such as page or screen identifiers and session context).",
             "Support and communications: content you send via contact or support channels, including your email address and message text.",
-            "Tool ratings and feedback: when you rate a tool, your star rating and (for low ratings) the short comment you write are stored. This record is not linked to your identity: your name, email or account details are not stored. To stop the same person rating the same tool repeatedly, an irreversible signature is derived from your IP address and browser information; the raw IP is not stored. As a result we cannot trace a rating back to the person who left it, and for the same reason a request to delete one specific rating cannot be fulfilled. Please do not type personal information into the comment box.",
+            "Tool ratings and feedback: when you rate a tool, your star rating and the optional short comment you write are stored. By default this record is not linked to your identity: your name, email or account details are not stored. To stop the same person rating the same tool repeatedly, an irreversible signature is derived from your IP address and browser information; the raw IP is not stored. Only if you choose to — by typing your email under the comment, or, when signed in, ticking \"email me at my account address when it is fixed\" — your comment is linked to that address (or account) so we can reply to it with an individual, manually sent email. That address is used only to reply to that feedback, never for marketing or bulk email. The address and our reply text are deleted together with the comment after at most 180 days; if you delete your account the account link and address are removed immediately. If you leave no address, we cannot trace a rating back to you. Please avoid unnecessary personal information in the comment box.",
             "Technical data: IP address, browser type, device or OS hints, and error reports you allow us to collect (which may include a short stack trace or diagnostic text).",
             "File processing (on your device vs. on our servers): tools that run on your device (for example merge, split, rotate, delete and reorder pages, image to PDF, document scanning and OCR) do not upload your file — it never leaves your browser. Tools that run on our servers (for example Word/Excel/PowerPoint conversion, compression and Edit PDF) upload the file for processing and delete it according to the retention periods in this policy.",
-            "AI feature content: when you use AI-powered tools (for example summarize, chat, translate, extract data, compare, redact), text extracted from your document on your device is sent to our AI provider to generate the result. That text may contain personal data if such data is present in your file. Structural tools (merge, split, rotate, sign, annotate, etc.) run in your browser and your file is not sent for those.",
+            "AI feature content: when you use AI-powered tools (for example summarize, chat, translate, extract data, compare, redact), text extracted from your document on your device is sent to our AI provider to generate the result. That text may contain personal data if such data is present in your file. For translation, the PDF file itself is also uploaded to our server to keep the page layout, and is deleted when processing ends. Structural tools (merge, split, rotate, sign, annotate, etc.) run in your browser and your file is not sent for those.",
             "We do not use this policy to describe the full contents of documents you process; processing of file content is governed by how the product works technically and by these disclosures only to the extent personal data appears inside files you choose to upload.",
           ],
         },
@@ -133,7 +134,7 @@ export const legalDocuments = {
           paragraphs: [
             "The table below shows, for every tool, whether your file is processed on your device or on our servers and how long anything is kept. For tools that run on our servers, the file you upload is deleted as soon as processing ends; the output file we produce is kept for at most 24 hours so you can download it, then deleted automatically. For tools that run on your device, your file never reaches our servers.",
             ...toolProcessingTableLines("en"),
-            "For AI tools the file itself is not uploaded; text extracted on your device is sent to our server and our AI provider (Anthropic) only to produce your result, and is not stored. For server-side tools we keep non-content records such as the output's SHA-256 fingerprint and size (section 6).",
+            "For AI tools other than translation the file itself is not uploaded; text extracted on your device is sent to our server and our AI provider (Anthropic) only to produce your result, and is not stored. In addition, to keep the page layout, the translation tool uploads the PDF file itself to our server and deletes it when processing ends; only the text is sent to the AI provider. For server-side tools we keep non-content records such as the output's SHA-256 fingerprint and size (section 6).",
           ],
         },
         {
@@ -199,7 +200,7 @@ export const legalDocuments = {
             "Card evidence (for payments in a foreign currency: the first 6 digits of the card — encrypted — and the result “domestic / foreign / undetermined”): kept for the same period as the related payment and invoice record (10 years) to prove the VAT treatment applied; after that period the 6 digits are deleted. It is decrypted only for an authorised administrator when needed to answer an audit or a dispute.",
             "Analytics data: 13 months (aligned with Google Analytics 4 default retention).",
             "Error and diagnostic logs: 30 days.",
-            "Comment text attached to tool ratings: 180 days. After that the comment is deleted; the star rating itself is kept because it forms the average.",
+            "Comment text attached to tool ratings (and any email, account link and reply text kept for follow-up): 180 days. After that the comment and that information are deleted; the star rating itself is kept because it forms the average.",
             "Pre-payment consent records (Pre-Purchase Information and Distance Sales Agreement approval, withdrawal-right waiver, age / legal guardian declaration; time and text version): kept as part of the related payment record as evidence in refund and invoice disputes, and retained for 10 years like payment records.",
             "Commercial electronic message consent records: 3 years after the consent ceases to be valid, as required by Turkish regulations on commercial electronic messages.",
             "Uploaded files: on server-side tools the file you upload is deleted as soon as processing ends; the output file we produce is kept for at most 24 hours so you can download it, then deleted automatically (see the table in section 2a). Two features keep documents until you delete them or your account is deleted: scans you choose to \"save to my account\" in Document Scanner (older scans are removed automatically beyond your plan's scan limit), and documents sent through Signature Requests together with their signed copies (the signing link itself is valid for 14 days).",
@@ -316,6 +317,8 @@ export const legalDocuments = {
             "The subscription period is monthly or yearly, depending on the plan you choose. The subscription does not renew automatically: a reminder is sent before the period ends, and a new payment is taken only if you confirm the renewal.",
             "The service is delivered electronically. Once the payment is approved, the subscription is activated in your account immediately; there is no delivery or shipping. The total price including VAT is shown separately in the order summary on the payment screen.",
             "While there is no statutory refund obligation for the remaining period once the subscription term has commenced, the SELLER honours, under its own commercial guarantee, any refund request made within 7 days of the first payment, with no reason required. Outside that window, access continues until the end of the paid period.",
+            "The 7-day refund guarantee covers the subscription plan payment (including extra seats bought in the same payment). If the plan is refunded within those 7 days and the account moves to the Free plan, extra seats bought separately after the plan are refunded too. Otherwise a separately bought seat is not refunded on its own; it stays usable until the end of the period it was bought for. An extra AI credit pack is added to the account as soon as payment is confirmed; because performance starts immediately with your approval, it is not refundable, even if unused. If the error is ours (for example a double charge or credits not being added), the amount is refunded or the credits are added.",
+            "On Pro and Business, only part of the monthly AI allowance is open during the first 7 days after a plan payment (Pro: 10, Business: 40); the rest opens on day 8. You may open all of it immediately, in which case you give up the 7-day refund guarantee for that payment.",
           ],
         },
         {
@@ -393,6 +396,8 @@ export const legalDocuments = {
             "Under the Distance Sales Regulation a consumer may withdraw within 14 days without giving a reason. However, under the exceptions in Article 15 of the Regulation, this right cannot be exercised for services performed instantly in electronic form, or for services whose performance has begun with the consumer's consent before the withdrawal period ends (Article 15/1(ğ) and 15/1(h)).",
             "At the payment step the BUYER has expressly declared that they request performance of the Service to begin immediately upon payment, that they were informed in advance that they lose the statutory right of withdrawal once performance begins, and that they waive that right.",
             "Nevertheless, under its commercial guarantee the SELLER honours refund requests made within 7 days of the first payment, with no reason required. After those 7 days there is no statutory refund obligation; if the subscription is cancelled, access continues until the end of the paid period.",
+            "The 7-day refund guarantee covers the subscription plan payment (including extra seats bought in the same payment). If the plan is refunded within those 7 days and the account moves to the Free plan, extra seats bought separately after the plan are refunded too. Otherwise a separately bought seat is not refunded on its own; it stays usable until the end of the period it was bought for. An extra AI credit pack is added to the account as soon as payment is confirmed; because performance starts immediately with your approval, it is not refundable, even if unused. If the error is ours (for example a double charge or credits not being added), the amount is refunded or the credits are added.",
+            "On Pro and Business, only part of the monthly AI allowance is open during the first 7 days after a plan payment (Pro: 10, Business: 40); the rest opens on day 8. You may open all of it immediately, in which case you give up the 7-day refund guarantee for that payment.",
             "If the Service is completely unavailable, the situation will be evaluated upon contact with the SELLER. Refunds may be refused where the BUYER has deliberately abused the Service.",
           ],
         },
@@ -461,6 +466,8 @@ export const legalDocuments = {
           title: "3. 7-day commercial refund guarantee",
           paragraphs: [
             "Independently of the statutory rule, PDF Platform honours refund requests made within 7 days of the first payment, with no reason required. Reasonable limits apply to repeated or abusive requests.",
+            "The 7-day refund guarantee covers the subscription plan payment (including extra seats bought in the same payment). If the plan is refunded within those 7 days and the account moves to the Free plan, extra seats bought separately after the plan are refunded too. Otherwise a separately bought seat is not refunded on its own; it stays usable until the end of the period it was bought for. An extra AI credit pack is added to the account as soon as payment is confirmed; because performance starts immediately with your approval, it is not refundable, even if unused. If the error is ours (for example a double charge or credits not being added), the amount is refunded or the credits are added.",
+            "On Pro and Business, only part of the monthly AI allowance is open during the first 7 days after a plan payment (Pro: 10, Business: 40); the rest opens on day 8. You may open all of it immediately, in which case you give up the 7-day refund guarantee for that payment.",
             "After the 7 days there is no statutory refund obligation. If you cancel, you keep full access until the end of the period you paid for.",
           ],
         },
@@ -545,13 +552,7 @@ export const legalDocuments = {
         },
       ],
     },
-    cookieNotice: {
-      title: "Cookie Notice",
-      description:
-        "We use cookies and similar technologies. Under GDPR Article 7, we require your separate consent for each category. Essential and Payment Processing cookies are mandatory for the service to function. Analytics and Error Monitoring are optional — you can accept or reject each independently.\n\n• Essential (always on): login session, language preference, consent record.\n• Analytics (Google Analytics GA4): page views and feature usage to improve the product.\n• Error Monitoring (Sentry): diagnostic reports to fix bugs faster — only active with your consent.\n• Payment Processing (PayTR, always on): required to process subscription payments securely.",
-      accept: "Accept All",
-      learnMore: "Privacy Policy",
-    },
+    cookieNotice: cookieNoticeCopy.en,
   },
   tr: {
     terms: {
@@ -662,10 +663,10 @@ export const legalDocuments = {
             "Fatura bilgileri: ödeme sırasında verdiğiniz ad, soyad veya unvan, fatura adresi, şehir, ülke, cep telefonu ve e-posta adresiniz; kurumsal fatura için vergi kimlik numarası ve vergi dairesi, bireysel fatura için (yalnızca bildirmeniz hâlinde) T.C. kimlik numaranız. Faturayı fatura entegratörümüz BirFatura düzenler; bu bilgiler yasal faturanın düzenlenebilmesi için ona iletilir. T.C. kimlik ve vergi numaraları hesabınızda şifrelenmiş olarak saklanır ve günlük/hata kayıtlarına yazılmaz.",
             "Kullanım ve ürün verileri: güvenlik ve güvenilirlik için gerekli operasyon günlükleri; açık rızanızla web istemcisinden temel analitik olayları (örneğin sayfa veya ekran tanımlayıcıları ve oturum bağlamı).",
             "Destek ve iletişim: iletişim veya destek kanalları aracılığıyla gönderdiğiniz içerik, e-posta adresiniz ve mesaj metni.",
-            "Araç puanları ve geri bildirim: Bir araca yıldız verdiğinizde puanınız ve (düşük puanlarda) yazdığınız kısa açıklama kaydedilir. Bu kayıt kimliğinizle ilişkilendirilmez: adınız, e-postanız veya hesap bilginiz saklanmaz. Aynı aracın aynı kişi tarafından tekrar tekrar puanlanmasını önlemek için IP adresiniz ve tarayıcı bilginizden geri döndürülemez bir imza üretilir; ham IP adresi saklanmaz. Bu nedenle belirli bir puanı geri izleyip sahibine ulaşmamız teknik olarak mümkün değildir; tek bir puanın silinmesi talebi de aynı sebeple karşılanamaz. Lütfen açıklama kutusuna kişisel bilgi yazmayınız.",
+            "Araç puanları ve geri bildirim: Bir araca yıldız verdiğinizde puanınız ve isteğe bağlı olarak yazdığınız kısa yorum kaydedilir. Varsayılan olarak bu kayıt kimliğinizle ilişkilendirilmez: adınız, e-postanız veya hesap bilginiz saklanmaz. Aynı aracın aynı kişi tarafından tekrar tekrar puanlanmasını önlemek için IP adresiniz ve tarayıcı bilginizden geri döndürülemez bir imza üretilir; ham IP adresi saklanmaz. Yalnızca siz isterseniz — yorumun altındaki kutuya e-posta adresinizi yazarsanız ya da giriş yapmışken «düzelince hesabımdaki e-postaya haber verin» seçeneğini işaretlerseniz — yorumunuz bu adresle (veya hesabınızla) ilişkilendirilir ve yorumunuza yanıt vermek için tek tek, elle e-posta gönderilebilir. Bu adres yalnızca o geri bildirime yanıt için kullanılır; pazarlama veya toplu ileti için kullanılmaz. Adres ve yanıt metni, yorumla birlikte en geç 180 gün sonra silinir; hesabınızı silerseniz hesap bağlantısı ve adres hemen koparılır. Adres bırakmadıysanız belirli bir puanı geri izleyip size ulaşmamız teknik olarak mümkün değildir. Lütfen yorum kutusuna gereksiz kişisel bilgi yazmayınız.",
             "Teknik veriler: IP adresi, tarayıcı türü, cihaz veya işletim sistemi ipuçları ve izin verdiğiniz hata raporları (kısa yığın izi veya tanı metni içerebilir).",
             "Dosya işleme (cihazda ve sunucuda): Cihazda çalışan araçlarda (ör. birleştirme, bölme, döndürme, sayfa silme ve sıralama, görselden PDF, belge tarama ve OCR) dosyanız tarayıcınızdan çıkmaz, sunucumuza yüklenmez. Word/Excel/PowerPoint dönüştürme, sıkıştırma ve PDF Düzenle gibi sunucuda çalışan araçlarda dosya işlem için sunucumuza yüklenir ve bu metindeki saklama sürelerine göre silinir.",
-            "Yapay zekâ araç içeriği: Yapay zekâ destekli araçları (örneğin özetleme, sohbet, çeviri, veri çıkarma, karşılaştırma, gizleme) kullandığınızda, belgenizden cihazınızda çıkarılan metin sonucu üretmek üzere yapay zekâ sağlayıcımıza gönderilir. Bu metin, dosyanızda mevcutsa kişisel veri içerebilir. Yapısal araçlar (birleştirme, bölme, döndürme, imzalama, işaretleme vb.) tarayıcınızda çalışır ve dosyanız bunlar için gönderilmez; parola korumalı veya 80 MB'tan büyük dosyalar bu araçlarda işlenmek üzere sunucuya gönderilebilir.",
+            "Yapay zekâ araç içeriği: Yapay zekâ destekli araçları (örneğin özetleme, sohbet, çeviri, veri çıkarma, karşılaştırma, gizleme) kullandığınızda, belgenizden cihazınızda çıkarılan metin sonucu üretmek üzere yapay zekâ sağlayıcımıza gönderilir. Bu metin, dosyanızda mevcutsa kişisel veri içerebilir. Çeviride, sayfa düzenini korumak için PDF dosyasının kendisi de sunucumuza yüklenir ve işlem bitince silinir. Yapısal araçlar (birleştirme, bölme, döndürme, imzalama, işaretleme vb.) tarayıcınızda çalışır ve dosyanız bunlar için gönderilmez; parola korumalı veya 80 MB'tan büyük dosyalar bu araçlarda işlenmek üzere sunucuya gönderilebilir.",
             "İşlediğiniz dosyaların tam içeriğini bu politika ayrıntılı olarak listelemez; dosya içeriği ürünün teknik işleyişi kapsamında işlenir ve yalnızca kişisel veri içermesi hâlinde bu açıklamalarla ilişkilidir.",
           ],
         },
@@ -674,7 +675,7 @@ export const legalDocuments = {
           paragraphs: [
             "Aşağıdaki tablo her aracımız için dosyanızın cihazınızda mı yoksa sunucumuzda mı işlendiğini ve ne kadar süre tutulduğunu gösterir. Sunucuda işlenen araçlarda yüklediğiniz dosya işlem biter bitmez geçici alandan silinir; ürettiğimiz çıktı dosyası indirebilmeniz için en fazla 24 saat tutulur ve otomatik silinir. Cihazda çalışan araçlarda dosyanız sunucumuza hiç ulaşmaz.",
             ...toolProcessingTableLines("tr"),
-            "Yapay zekâ araçlarında dosyanın kendisi yüklenmez; cihazınızda çıkarılan metin sonucu üretmek için sunucumuza ve yapay zekâ sağlayıcımıza (Anthropic) gönderilir, saklanmaz. Sunucuda işlenen araçlarda çıktı için SHA-256 parmak izi ve boyut gibi içerik taşımayan kayıtlar tutulur (6. bölüm).",
+            "Çeviri dışındaki yapay zekâ araçlarında dosyanın kendisi yüklenmez; cihazınızda çıkarılan metin sonucu üretmek için sunucumuza ve yapay zekâ sağlayıcımıza (Anthropic) gönderilir, saklanmaz. Çeviri aracında ayrıca, sayfa düzenini korumak için PDF dosyasının kendisi sunucumuza yüklenir ve işlem bitince silinir; yapay zekâ sağlayıcısına yalnızca metin gönderilir. Sunucuda işlenen araçlarda çıktı için SHA-256 parmak izi ve boyut gibi içerik taşımayan kayıtlar tutulur (6. bölüm).",
           ],
         },
         {
@@ -742,7 +743,7 @@ export const legalDocuments = {
             "Kart kanıtı (yabancı para birimli ödemelerde kartın ilk 6 hanesi — şifreli — ve “yurt içi / yurt dışı / belirlenemedi” sonucu): vergi uygulamasının ispatı için ilgili ödeme ve fatura kaydıyla aynı süre (10 yıl); süre dolduğunda ilk 6 hane silinir. Bu bilgi yalnızca yetkili yönetici tarafından, bir incelemeye veya uyuşmazlığa yanıt vermek gerektiğinde şifresi çözülerek görüntülenir.",
             "Analitik veriler: 13 ay (Google Analytics 4 varsayılan saklama süresiyle uyumlu).",
             "Hata ve tanı günlükleri: 30 gün.",
-            "Araç puanlarındaki açıklama metinleri: 180 gün. Bu sürenin sonunda açıklama silinir; puanın kendisi (yıldız) ortalamayı oluşturduğu için kalır.",
+            "Araç puanlarındaki açıklama metinleri (ve geri dönüş için bırakılan e-posta, hesap bağlantısı ile yanıt metni): 180 gün. Bu sürenin sonunda açıklama ve bu bilgiler silinir; puanın kendisi (yıldız) ortalamayı oluşturduğu için kalır.",
             "Ticari elektronik ileti onay kayıtları: Ticari İletişim ve Ticari Elektronik İletiler Hakkında Yönetmelik gereği, onayın geçerliliği sona erdikten sonra 3 yıl.",
             "Yüklenen dosyalar: Sunucuda işlenen araçlarda yüklediğiniz dosya işlem biter bitmez geçici alandan silinir; ürettiğimiz çıktı dosyası indirebilmeniz için en fazla 24 saat tutulur ve otomatik olarak silinir (araç bazında ayrıntı için 2a. bölümdeki tabloya bakın). İki özellik bunun istisnasıdır ve belgeleri siz silene veya hesabınız silinene kadar saklar: Belge Tarayıcı'da «Hesabıma kaydet» ile sakladığınız taramalar (planınızın tarama sınırını aşan eski taramalar otomatik silinir) ve «İmza İste» ile gönderdiğiniz belgeler ile imzalı kopyaları (imza bağlantısı 14 gün geçerlidir).",
           ],
@@ -921,6 +922,8 @@ export const legalDocuments = {
             "Abonelik süresi seçtiğiniz plana göre aylıktır veya yıllıktır. Abonelik kendiliğinden yenilenmez: dönem bitmeden size hatırlatma gönderilir ve yeni ödeme yalnızca yenilemeyi onaylarsanız alınır.",
             "Hizmet elektronik ortamda sunulur. Ödemenin onaylanmasının ardından abonelik hemen hesabınızda etkinleştirilir; teslimat veya kargo yoktur. KDV dahil toplam bedel, ödeme ekranında sipariş özetinde ayrıca gösterilir.",
             "Abonelik süresi başladıktan sonra kalan süre için kanuni bir iade yükümlülüğü bulunmamakla birlikte, SATICI kendi ticari garantisi kapsamında ilk ödeme tarihinden itibaren 7 gün içinde yapılan iade taleplerini gerekçe aranmaksızın karşılar (tekrarlayan veya kötüye kullanıma dayalı taleplerde makul sınırlar saklıdır) (aşağıda «Ticari İade Garantisi»). Bu süre dışındaki iptallerde, ödenmiş dönem sonuna kadar hizmete erişim devam eder.",
+            "7 günlük iade garantisi abonelik paketi ücretini kapsar (paketle aynı ödemede alınan ek koltuklar dahil). Paket bu 7 gün içinde iade edilir ve hesap Ücretsiz plana geçerse, paketten sonra ayrıca satın alınan ek koltukların ücreti de iade edilir. Bunun dışında sonradan alınan koltuk tek başına iade edilmez; alındığı sürenin sonuna kadar kullanılır. Ek yapay zekâ kredi paketi ödeme onaylanır onaylanmaz hesaba yüklenir; hizmetin ifasına onayınızla hemen başlandığı için kullanılmamış olsa da iade edilmez. Çift çekim ya da kredinin hesaba yüklenmemesi gibi bizden kaynaklanan hatalarda ücret iade edilir veya kredi yüklenir.",
+            "Pro ve İşletme paketlerinde, paket ödemesinden sonraki ilk 7 gün aylık yapay zekâ hakkının bir kısmı açıktır (Pro: 10, İşletme: 40); kalanı 8. gün açılır. Dilerseniz tamamını hemen açabilirsiniz; bu durumda o ödeme için 7 günlük iade garantisinden vazgeçmiş olursunuz.",
           ],
         },
         {
@@ -999,6 +1002,8 @@ export const legalDocuments = {
             "Mesafeli Sözleşmeler Yönetmeliği uyarınca tüketici, 14 gün içinde gerekçe göstermeden cayma hakkına sahiptir. Ancak bu hak; Yönetmeliğin 15. maddesindeki istisnalar kapsamında, elektronik ortamda anında ifa edilen hizmetler ile cayma süresi sona ermeden tüketicinin onayıyla ifasına başlanan hizmetler için kullanılamaz (15/1-ğ ve 15/1-h).",
             "ALICI, ödeme adımında; hizmetin ödeme anında derhal ifasına başlanmasını talep ettiğini, ifaya başlanması halinde kanuni cayma hakkını kaybedeceği konusunda önceden bilgilendirildiğini ve bu hakkından feragat ettiğini açıkça beyan etmiştir.",
             "Bununla birlikte SATICI, ticari garantisi kapsamında ilk ödeme tarihinden itibaren 7 gün içinde iletilen iade taleplerini gerekçe aranmaksızın karşılar. 7 günlük süre dolduktan sonra kanuni bir iade yükümlülüğü doğmaz; abonelik iptal edilse dahi ödenmiş dönem sonuna kadar hizmete erişim sürer.",
+            "7 günlük iade garantisi abonelik paketi ücretini kapsar (paketle aynı ödemede alınan ek koltuklar dahil). Paket bu 7 gün içinde iade edilir ve hesap Ücretsiz plana geçerse, paketten sonra ayrıca satın alınan ek koltukların ücreti de iade edilir. Bunun dışında sonradan alınan koltuk tek başına iade edilmez; alındığı sürenin sonuna kadar kullanılır. Ek yapay zekâ kredi paketi ödeme onaylanır onaylanmaz hesaba yüklenir; hizmetin ifasına onayınızla hemen başlandığı için kullanılmamış olsa da iade edilmez. Çift çekim ya da kredinin hesaba yüklenmemesi gibi bizden kaynaklanan hatalarda ücret iade edilir veya kredi yüklenir.",
+            "Pro ve İşletme paketlerinde, paket ödemesinden sonraki ilk 7 gün aylık yapay zekâ hakkının bir kısmı açıktır (Pro: 10, İşletme: 40); kalanı 8. gün açılır. Dilerseniz tamamını hemen açabilirsiniz; bu durumda o ödeme için 7 günlük iade garantisinden vazgeçmiş olursunuz.",
             "Hizmetin tamamen kullanılamaması durumunda SATICI ile iletişime geçilmesi halinde değerlendirme yapılacaktır. ALICI'nın hizmeti kasten kötüye kullanması halinde iade yapılmayabilir.",
           ],
         },
@@ -1067,6 +1072,8 @@ export const legalDocuments = {
           title: "3. 7 günlük ticari iade garantisi",
           paragraphs: [
             "Kanuni kuraldan bağımsız olarak PDF Platform, ilk ödeme tarihinden itibaren 7 gün içinde iletilen iade taleplerini gerekçe aranmaksızın karşılar. Tekrarlayan veya kötüye kullanıma dayalı taleplerde makul sınırlar uygulanır.",
+            "7 günlük iade garantisi abonelik paketi ücretini kapsar (paketle aynı ödemede alınan ek koltuklar dahil). Paket bu 7 gün içinde iade edilir ve hesap Ücretsiz plana geçerse, paketten sonra ayrıca satın alınan ek koltukların ücreti de iade edilir. Bunun dışında sonradan alınan koltuk tek başına iade edilmez; alındığı sürenin sonuna kadar kullanılır. Ek yapay zekâ kredi paketi ödeme onaylanır onaylanmaz hesaba yüklenir; hizmetin ifasına onayınızla hemen başlandığı için kullanılmamış olsa da iade edilmez. Çift çekim ya da kredinin hesaba yüklenmemesi gibi bizden kaynaklanan hatalarda ücret iade edilir veya kredi yüklenir.",
+            "Pro ve İşletme paketlerinde, paket ödemesinden sonraki ilk 7 gün aylık yapay zekâ hakkının bir kısmı açıktır (Pro: 10, İşletme: 40); kalanı 8. gün açılır. Dilerseniz tamamını hemen açabilirsiniz; bu durumda o ödeme için 7 günlük iade garantisinden vazgeçmiş olursunuz.",
             "7 günün ardından kanuni bir iade yükümlülüğü doğmaz. İptal etseniz de ödediğiniz dönemin sonuna kadar tüm özelliklere erişiminiz sürer.",
           ],
         },
@@ -1152,12 +1159,6 @@ export const legalDocuments = {
         },
       ],
     },
-    cookieNotice: {
-      title: "Çerez Bildirimi",
-      description:
-        "Çerezler ve benzer teknolojiler kullanıyoruz. Her kategori için ayrı onayınız gereklidir. Zorunlu ve Ödeme İşleme çerezleri hizmetin çalışması için zorunludur. Analitik ve Hata İzleme isteğe bağlıdır — her birini bağımsız olarak kabul veya reddedebilirsiniz.\n\n• Zorunlu (her zaman aktif): giriş oturumu, dil tercihi, onay kaydı.\n• Analitik (Google Analytics GA4): ürünü iyileştirmek için sayfa görüntüleme ve özellik kullanım verileri.\n• Hata İzleme (Sentry): hataları daha hızlı çözmek için tanı raporları — yalnızca onayınızla aktif olur.\n• Ödeme İşleme (PayTR, her zaman aktif): abonelik ödemelerini güvenli şekilde işlemek için zorunludur.",
-      accept: "Tümünü kabul et",
-      learnMore: "Gizlilik Politikası",
-    },
+    cookieNotice: cookieNoticeCopy.tr,
   },
 };

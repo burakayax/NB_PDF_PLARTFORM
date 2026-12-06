@@ -249,13 +249,38 @@ export async function analyzePdf(
     let msg = "PDF analizi başarısız oldu.";
     try {
       const j = await response.json();
+      // 429 hız sınırından da gelebilir → yalnız «daily_limit» gövdesi hak hatasıdır.
+      if (j?.error === "daily_limit") {
+        throw new EditDailyLimitError(Number(j.used ?? 0), Number(j.limit ?? 0), j.resetAt ? String(j.resetAt) : null, !!j.guest);
+      }
       if (j?.detail) msg = String(j.detail);
-    } catch {
-      /* ignore */
+    } catch (e) {
+      if (e instanceof EditDailyLimitError) throw e;
+      /* JSON değilse varsayılan mesaj */
     }
     throw new Error(msg);
   }
   return response.json();
+}
+
+export type EditQuotaStatus =
+  | { unlimited: true; allowed: true }
+  | { unlimited: false; allowed: boolean; used: number; limit: number; resetAt: string | null; guest: boolean };
+
+/** PDF Düzenle hak durumu — dosya GÖNDERMEDEN sorulur. Sorulamazsa null (asıl kontrol analizde sunucuda). */
+export async function fetchEditQuota(accessToken?: string | null): Promise<EditQuotaStatus | null> {
+  try {
+    const response = await pdfFetch(`${API_BASE}/api/edit-text/quota`, {
+      method: "GET",
+      cache: "no-store",
+      headers: saasAuthHeaders(accessToken),
+    });
+    if (!response.ok) return null;
+    const j = await response.json();
+    return typeof j?.unlimited === "boolean" ? (j as EditQuotaStatus) : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Günlük limit dolunca fırlatılan özel hata — çağıran dostça mesaj + sıfırlama saati gösterir. */
@@ -275,7 +300,7 @@ export class EditDailyLimitError extends Error {
 }
 
 /** PDF Düzenle — HAZIRLAMA adımı. Dosya SUNUCUYA yüklenir; sonuç sunucuda saklanır ve
- * `{ resultId, dl, quota }` döner (bytes DÖNMEZ). Günlük hak (misafir 1, ücretsiz/Başlangıç 2)
+ * `{ resultId, dl, quota }` döner (bytes DÖNMEZ). Günlük hak (misafir 1, ücretsiz 2, Başlangıç 5)
  * BU adımda düşer; dolmuşsa `EditDailyLimitError` fırlatır. İndirme (`downloadEditedPdf`) hak düşmez. */
 /** Hazırlama yanıtındaki günlük hak durumu (hak bu adımda düşer). */
 export type EditQuota =
@@ -405,7 +430,7 @@ export async function redactPdf(
       const j = await response.json();
       if (j?.detail) msg = String(j.detail);
     } catch { /* JSON değilse varsayılan */ }
-    throw new Error(msg);
+    throw Object.assign(new Error(msg), { status: response.status });
   }
   return response.blob();
 }
@@ -1170,6 +1195,20 @@ export async function fetchCapabilities() {
   return response.json();
 }
 
+let pageLimitsCache: Record<string, number> | null = null;
+
+/** Araç başına sayfa sınırları (cihazda kontrol edilen büyük dosyalarda uyarı için). */
+export async function fetchPageLimits(): Promise<Record<string, number> | null> {
+  if (pageLimitsCache) return pageLimitsCache;
+  try {
+    const caps = (await fetchCapabilities()) as { page_limits?: Record<string, number> };
+    pageLimitsCache = caps.page_limits ?? null;
+  } catch {
+    pageLimitsCache = null;
+  }
+  return pageLimitsCache;
+}
+
 export async function inspectPdf(
   file: File,
   password?: string,
@@ -1183,6 +1222,7 @@ export async function inspectPdf(
   const PER_ATTEMPT_TIMEOUT_MS = 60000;
   const MAX_ATTEMPTS = 3;
   let lastErr: unknown;
+  let lastTimeoutDuringUpload = false;
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const formData = new FormData();
@@ -1193,10 +1233,17 @@ export async function inspectPdf(
     appendSaasAccessToken(formData, accessToken);
 
     const timeoutCtrl = new AbortController();
-    const timer = setTimeout(
-      () => timeoutCtrl.abort(),
-      PER_ATTEMPT_TIMEOUT_MS,
-    );
+    // Süre YÜKLEME ilerledikçe yenilenir: ilerleyen bir yükleme (büyük dosya,
+    // yavaş hat) 60 sn'de kesilmesin; yalnızca ilerleme durunca ya da sunucu
+    // yüklemeden sonra 60 sn cevap vermezse kesilir.
+    let uploadDone = false;
+    let stalledDuringUpload = false;
+    const arm = () =>
+      setTimeout(() => {
+        stalledDuringUpload = !uploadDone;
+        timeoutCtrl.abort();
+      }, PER_ATTEMPT_TIMEOUT_MS);
+    let timer = arm();
     // Dış sinyal (kullanıcı iptali) ile zaman aşımı sinyalini birleştir.
     const onExternalAbort = () => timeoutCtrl.abort();
     if (options?.signal) {
@@ -1210,12 +1257,17 @@ export async function inspectPdf(
     }
 
     try {
-      const response = await pdfFetch(`${API_BASE}/api/inspect-pdf`, {
-        method: "POST",
-        body: formData,
-        headers: saasAuthHeaders(accessToken),
-        signal: timeoutCtrl.signal,
-      });
+      const response = await postWithUploadProgress(
+        `${API_BASE}/api/inspect-pdf`,
+        formData,
+        saasAuthHeaders(accessToken),
+        (loaded, total) => {
+          clearTimeout(timer);
+          uploadDone = loaded >= total;
+          timer = arm();
+        },
+        timeoutCtrl.signal,
+      );
       if (!response.ok) {
         // 4xx (sayfa limiti aşıldı, bozuk dosya vb.) kalıcı bir reddir; yeniden
         // denemek sunucuyu boşuna meşgul eder ve gerçek hata mesajını geciktirir.
@@ -1227,6 +1279,7 @@ export async function inspectPdf(
         } catch (err) {
           if (permanent && err instanceof Error) {
             (err as Error & { permanent?: boolean }).permanent = true;
+            (err as Error & { status?: number }).status = s;
           }
           throw err;
         }
@@ -1260,6 +1313,7 @@ export async function inspectPdf(
       return data;
     } catch (e) {
       lastErr = e;
+      lastTimeoutDuringUpload = stalledDuringUpload;
       // Kullanıcı gerçekten iptal ettiyse (dış sinyal) yeniden deneme.
       if (options?.signal?.aborted) {
         throw e;
@@ -1279,7 +1333,9 @@ export async function inspectPdf(
 
   if (lastErr instanceof DOMException && lastErr.name === "AbortError") {
     throw new Error(
-      "PDF kontrolü zaman aşımına uğradı. Sunucu meşgul veya uykuda olabilir; birkaç saniye sonra tekrar deneyin.",
+      lastTimeoutDuringUpload
+        ? "Dosya yüklenirken bağlantı durdu. İnternet bağlantınızı kontrol edip yeniden deneyin."
+        : "Dosya sunucuya ulaştı ama kontrol beklenenden uzun sürdü. Sunucu yoğun olabilir; biraz sonra yeniden deneyin.",
     );
   }
   throw lastErr instanceof Error
@@ -1342,25 +1398,74 @@ export async function fetchMergeJob(
  * yapılan iş boşa gidiyor ve kullanıcı ilerleme çubuğunun sonunda takılı
  * kalıyordu. Arka plan işinde istek anında yanıtlanır, işlem sunucuda sürer.
  */
+/** Yükleme yüzdesini bildiren POST (fetch yükleme ilerlemesi vermez). Sonucu Response olarak döner. */
+function postWithUploadProgress(
+  url: string,
+  body: FormData,
+  headers: HeadersInit | undefined,
+  onProgress: (loaded: number, total: number) => void,
+  signal?: AbortSignal,
+): Promise<Response> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", url);
+    new Headers(headers ?? {}).forEach((v, k) => xhr.setRequestHeader(k, v));
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgress(e.loaded, e.total);
+    };
+    xhr.onload = () =>
+      resolve(
+        new Response(xhr.responseText, {
+          status: xhr.status,
+          headers: { "content-type": xhr.getResponseHeader("content-type") ?? "application/json" },
+        }),
+      );
+    xhr.onerror = () => reject(new Error("PDF sunucusuna ulaşılamadı. Bağlantıyı kontrol edip yeniden deneyin."));
+    const onAbort = () => xhr.abort();
+    xhr.onabort = () => reject(new DOMException("Aborted", "AbortError"));
+    if (signal) {
+      if (signal.aborted) {
+        reject(new DOMException("Aborted", "AbortError"));
+        return;
+      }
+      signal.addEventListener("abort", onAbort, { once: true });
+    }
+    xhr.send(body);
+  });
+}
+
 export async function startToolJob(
   endpoint: string,
   formData: FormData,
   accessToken?: string | null,
-  options?: { signal?: AbortSignal; errorMessage?: string },
+  options?: {
+    signal?: AbortSignal;
+    errorMessage?: string;
+    /** Yükleme ilerledikçe çağrılır (gönderilen / toplam bayt). */
+    onUploadProgress?: (loaded: number, total: number) => void;
+  },
 ): Promise<{ job_id: string; saasGating: SaaSGating | null }> {
   const path = endpoint.replace(/^\//, "");
   appendSaasAccessToken(formData, accessToken);
   // Tek deneme: yükleme tekrarlanırsa sunucuda ikinci bir iş başlar.
-  const response = await pdfFetchWithRetry(
-    `${API_BASE}/api/${path}`,
-    {
-      method: "POST",
-      body: formData,
-      headers: saasAuthHeaders(accessToken),
-      signal: options?.signal,
-    },
-    1,
-  );
+  const response = options?.onUploadProgress
+    ? await postWithUploadProgress(
+        `${API_BASE}/api/${path}`,
+        formData,
+        saasAuthHeaders(accessToken),
+        options.onUploadProgress,
+        options.signal,
+      )
+    : await pdfFetchWithRetry(
+        `${API_BASE}/api/${path}`,
+        {
+          method: "POST",
+          body: formData,
+          headers: saasAuthHeaders(accessToken),
+          signal: options?.signal,
+        },
+        1,
+      );
   await ensureOk(response, options?.errorMessage ?? "İşlem başlatılamadı.");
   const raw = (await response.json()) as { job_id: string; saasGating?: unknown };
   return { job_id: raw.job_id, saasGating: normaliseSaasGating(raw.saasGating) };
@@ -1380,6 +1485,9 @@ export async function waitForToolJob(
     signal?: AbortSignal;
     onProgress?: (status: MergeJobStatus) => void;
     intervalMs?: number;
+    /** Her sorguda GÜNCEL erişim anahtarı: uzun işte (15 dk'yı aşan) anahtar sessizce yenilenir; başlangıçtaki
+     *  eski anahtarla sormaya devam etmek 401 verip işi "koptu" gösteriyordu (canlı, 2026-12-02). */
+    getAccessToken?: () => string | null | undefined;
   },
 ): Promise<MergeJobStatus> {
   const interval = options?.intervalMs ?? 1500;
@@ -1387,7 +1495,9 @@ export async function waitForToolJob(
     if (options?.signal?.aborted) {
       throw new DOMException("Aborted", "AbortError");
     }
-    const status = await fetchMergeJob(jobId, accessToken, { signal: options?.signal });
+    const status = await fetchMergeJob(jobId, options?.getAccessToken?.() ?? accessToken, {
+      signal: options?.signal,
+    });
     options?.onProgress?.(status);
     if (status.status === "completed") {
       return status;

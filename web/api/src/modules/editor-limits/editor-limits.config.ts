@@ -25,7 +25,7 @@ function envInt(name: string, fallback: number): number {
 export const EDITOR_LIMITS_DEFAULTS: EditorLimitsConfig = {
   guest: envInt("EDITOR_GUEST_DAILY_LIMIT", 1),
   free: envInt("EDITOR_FREE_DAILY_LIMIT", 2),
-  starter: envInt("EDITOR_STARTER_DAILY_LIMIT", 10),
+  starter: envInt("EDITOR_STARTER_DAILY_LIMIT", 5),
 };
 
 /** Panelde yanlış bir değer (ör. 9999) kapıyı fiilen açmasın. */

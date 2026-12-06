@@ -110,6 +110,78 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://www.pdfplatform.app/legal/on-bilgilendirme</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/legal/on-bilgilendirme"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/legal/on-bilgilendirme"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/legal/on-bilgilendirme"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.pdfplatform.app/en/legal/on-bilgilendirme</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/legal/on-bilgilendirme"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/legal/on-bilgilendirme"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/legal/on-bilgilendirme"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.pdfplatform.app/legal/mesafeli-satis</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/legal/mesafeli-satis"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/legal/mesafeli-satis"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/legal/mesafeli-satis"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.pdfplatform.app/en/legal/mesafeli-satis</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/legal/mesafeli-satis"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/legal/mesafeli-satis"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/legal/mesafeli-satis"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.pdfplatform.app/legal/iptal-iade</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/legal/iptal-iade"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/legal/iptal-iade"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/legal/iptal-iade"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.pdfplatform.app/en/legal/iptal-iade</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/legal/iptal-iade"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/legal/iptal-iade"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/legal/iptal-iade"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.pdfplatform.app/legal/cerez-politikasi</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/legal/cerez-politikasi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/legal/cerez-politikasi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/legal/cerez-politikasi"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.pdfplatform.app/en/legal/cerez-politikasi</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/legal/cerez-politikasi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/legal/cerez-politikasi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/legal/cerez-politikasi"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://www.pdfplatform.app/tools/split-pdf</loc>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/tools/split-pdf"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/tools/split-pdf"/>
@@ -2828,6 +2900,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.pdfplatform.app/blog/pdf-1-mb-alti-kucultme-hedef-boyut</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/pdf-1-mb-alti-kucultme-hedef-boyut"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/compress-pdf-under-1-mb-target-size"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/pdf-1-mb-alti-kucultme-hedef-boyut"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.pdfplatform.app/en/blog/compress-pdf-under-1-mb-target-size</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/pdf-1-mb-alti-kucultme-hedef-boyut"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/compress-pdf-under-1-mb-target-size"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/pdf-1-mb-alti-kucultme-hedef-boyut"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.pdfplatform.app/blog/sozlesme-imzalamadan-once-kontrol-listesi</loc>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/sozlesme-imzalamadan-once-kontrol-listesi"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/12-things-to-check-before-signing-a-contract"/>
@@ -4065,6 +4155,24 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/osym-sinav-basvurusu-fotograf-boyutu"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/exam-application-photo-size"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/osym-sinav-basvurusu-fotograf-boyutu"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.pdfplatform.app/blog/fotograf-kb-kucultme-20-50-100-kb</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/fotograf-kb-kucultme-20-50-100-kb"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/reduce-photo-size-kb-application-form"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/fotograf-kb-kucultme-20-50-100-kb"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.pdfplatform.app/en/blog/reduce-photo-size-kb-application-form</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/fotograf-kb-kucultme-20-50-100-kb"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/reduce-photo-size-kb-application-form"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/fotograf-kb-kucultme-20-50-100-kb"/>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

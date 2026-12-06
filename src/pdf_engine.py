@@ -152,6 +152,20 @@ def _apply_output_pdf_password(output_path: str, output_password: Optional[str])
 
 
 def classify_pdf_password_requirement(pdf_path: str) -> Tuple[bool, Dict[str, Any]]:
+    """Dosyayı belleğe tümüyle ALMADAN (eskiden 248 MB'lık dosya +248 MB bellek tutuyordu)
+    açık bir dosya tutamacı üzerinden sınıflandırır."""
+    try:
+        fh = open(pdf_path, "rb")
+    except OSError:
+        fh = None
+    try:
+        return _classify_pdf_password_requirement(pdf_path, fh)
+    finally:
+        if fh is not None:
+            fh.close()
+
+
+def _classify_pdf_password_requirement(pdf_path: str, fh) -> Tuple[bool, Dict[str, Any]]:
     """
     (requires_non_empty_password, diagnostics)
 
@@ -188,11 +202,10 @@ def classify_pdf_password_requirement(pdf_path: str) -> Tuple[bool, Dict[str, An
 
     reader: Optional[PyPDF2.PdfReader] = None
     try:
-        # reader `with` bloğundan SONRA (is_encrypted/decrypt) kullanılıyor →
-        # dosyayı kapatmadan önce belleğe al (pypdf tembel okur; kapalı dosya hatası).
-        with open(pdf_path, "rb") as fh:
-            _pdf_bytes = fh.read()
-        reader = PyPDF2.PdfReader(io.BytesIO(_pdf_bytes), strict=False)
+        # pypdf tembel okur: tutamaç, işlev dönene kadar açık kalır (dış sarmalayıcı kapatır).
+        if fh is None:
+            raise OSError("dosya açılamadı")
+        reader = PyPDF2.PdfReader(fh, strict=False)
     except _PdfReadError as e:
         diagnostics["engines"]["pypdf"] = {
             "open_ok": False,
@@ -331,6 +344,19 @@ def is_pdf_encrypted(pdf_path: str) -> bool:
     return req
 
 
+def ensure_pdf_openable(pdf_path: str, password: Optional[str] = None, context: str = "Bu işlem") -> None:
+    """Belge bu parolayla açılabiliyor mu? Açılamıyorsa açıklamalı hata verir.
+
+    pypdf okuyucusu dosyanın TAMAMINI belleğe kopyalar (büyük taranmış belgede yüzlerce MB); yalnız
+    "açılıyor mu" sorusu için kullanılmaz. PDFium açamazsa hata iletisi yine pypdf yolundan üretilir.
+    """
+    try:
+        _pdfium_page_count(pdf_path, password=password)
+        return
+    except Exception:
+        _open_pdf_reader(pdf_path, password=password, context=context)
+
+
 def validate_pdf_password(pdf_path: str, password: str) -> bool:
     """Parola PDF'i açabiliyorsa True döndürür; şifresiz dosyada her zaman True.
     Şifreli dosyada yalnızca verilen parola denenir (yanlış girişte boş parolaya düşülmez)."""
@@ -348,7 +374,11 @@ def validate_pdf_password(pdf_path: str, password: str) -> bool:
 def get_num_pages(pdf_path: str, password: Optional[str] = None) -> int:
     """PDF içindeki sayfa sayısını döndürür; şifreliyse parola ile açar.
     Bölme ve önizleme akışları sayfa sınırı bilmek zorundadır.
-    pypdf başarısız olursa PDFium ile sayfa sayısı denenir."""
+    Önce PDFium (dosyayı belleğe kopyalamaz); o açamazsa pypdf ve ayrıntılı hata iletisi."""
+    try:
+        return _pdfium_page_count(pdf_path, password=password)
+    except Exception:
+        pass
     try:
         reader = _open_pdf_reader(pdf_path, password=password, context="Sayfa bilgisi okuma")
         return len(reader.pages)
@@ -439,7 +469,7 @@ def gotenberg_convert_to_pdf(src_path: str, pdf_path: str) -> bool:
         return False
 
 
-def _libreoffice_convert_to_pdf(src_path: str, pdf_path: str) -> bool:
+def _libreoffice_convert_to_pdf(src_path: str, pdf_path: str, number_locale: Optional[str] = None) -> bool:
     """LibreOffice (soffice --headless) ile ofis belgesini PDF'e çevirir.
     Sunucu (Linux) tarafında Word/PowerPoint/Excel → PDF dönüşümlerinin ortak yolu.
     Önce Gotenberg denenir (bkz. gotenberg_convert_to_pdf); yalnız kurulu/erişilebilir
@@ -459,6 +489,10 @@ def _libreoffice_convert_to_pdf(src_path: str, pdf_path: str) -> bool:
     # İzole kullanıcı profili: eşzamanlı dönüşümlerde profil kilidi ("soffice already
     # running") ve konteynerde ilk-çalıştırma sorunlarını önler. Her çağrı ayrı profil.
     profile_dir = tempfile.mkdtemp(prefix="lo_profile_")
+    if number_locale:
+        from src.office_locale import write_locale_profile
+
+        write_locale_profile(profile_dir, number_locale)
     # İzole ÇIKTI dizini: LibreOffice çıktıyı kaynak basename'iyle üretir
     # (ör. in.xlsx → in.pdf). Doğrudan hedef dizine yazarsak aynı isimli mevcut bir
     # dosyayı (ör. kaynak in.pdf) ezebilir. Ayrı dizine üretip sonra taşırız.
@@ -645,11 +679,26 @@ def ocr_image_text(img: "Image.Image", lang: str = "tur+eng") -> str:
 
 def ocr_page_text(reader, index: int, lang: str = "tur+eng", dpi: int = 200) -> str:
     """PdfiumReader'ın `index`. sayfasını dpi ile görüntüleyip OCR'layarak DÜZ METİN döndürür.
-    Taranmış/görüntü sayfalar için. Hata olursa boş string."""
+    Taranmış/görüntü sayfalar için. Yan/ters, eğik ve gölgeli taramalar önce düzeltilir. Hata olursa boş string."""
     try:
-        return ocr_image_text(reader.render(index, dpi=dpi), lang=lang)
+        from src.pdfcore.ocr_prep import prepare_for_ocr
+
+        return ocr_image_text(prepare_for_ocr(reader.render(index, dpi=dpi, grayscale=True)), lang=lang)
     except Exception:
         return ""
+
+
+def page_text_with_ocr(reader, index: int) -> str:
+    """Sayfanın yazı katmanı; katman yoksa ya da sayfa bir taramanın üstüne eklenmiş birkaç satırdan
+    (tarayıcı uygulaması damgası, sayfa numarası) ibaretse OCR sonucu."""
+    metin = reader.text(index).strip()
+    if metin and not (len("".join(metin.split())) < 200 and reader.image_coverage(index) >= 0.5):
+        return metin
+    ocr = ocr_page_text(reader, index).strip()
+    # Katman varsa OCR yalnız belirgin biçimde daha fazlasını okuyorsa tercih edilir.
+    if metin and len(ocr) < 2 * len(metin) + 40:
+        return metin
+    return ocr
 
 
 def _preprocess_ocr_image(img: "Image.Image") -> "Image.Image":
@@ -1384,6 +1433,14 @@ def pdf_to_word(
         if is_pdf_encrypted(pdf_path) and not password:
             raise Exception(f"PDF’ten Word’e dönüşüm için şifre gerekli: {os.path.basename(pdf_path)}")
 
+        # Yan / ters görünen sayfalar düz okunmazsa Word'de her harf ayrı satıra düşer.
+        from src.pdfcore.orientation import upright_copy
+
+        with tempfile.TemporaryDirectory() as yon_dir:
+            duz = upright_copy(pdf_path, yon_dir, password)
+            if duz != pdf_path:
+                return pdf_to_word(duz, docx_path, progress_callback, None, reduced_quality=reduced_quality)
+
         # TARANMIŞ (görüntü) PDF ise: pdf2docx sayfayı DÜZENLENEMEZ FOTOĞRAF olarak gömerdi.
         # Bunun yerine OCR ile GERÇEK düzenlenebilir metin çıkar (EasyOCR kuruluysa o, yoksa
         # Tesseract — starter planda Tesseract). Dijital PDF'ler aşağıdaki normal zincire düşer.
@@ -2072,9 +2129,13 @@ def _merge_pdfs_pikepdf(
         finally:
             doc.close()
 
+    from src.pdfcore import pages as _pc
+
     merged = pikepdf.Pdf.new()
     total = max(1, total_pages + 1)
     current_page = 0
+    form_defaults: Dict[str, Any] = {}
+    toc: list = []  # her dosyanın yer imleri, birleşik sayfa numarasıyla
 
     try:
         for pdf in pdf_list:
@@ -2087,6 +2148,9 @@ def _merge_pdfs_pikepdf(
                 base_name = os.path.basename(pdf)
                 n = len(src.pages)
                 pages = src.pages
+                offset = len(merged.pages)
+                toc.extend((lvl, title, page_no + offset)
+                           for lvl, title, page_no in _pc.fill_headings(_pc.get_toc(src)))
                 for start in range(0, n, page_chunk):
                     end = min(start + page_chunk, n)
                     merged.pages.extend(pages[start:end])
@@ -2099,12 +2163,15 @@ def _merge_pdfs_pikepdf(
                         )
                         if res is False:
                             raise Exception("İşlem iptal edildi.")
+                _pc.collect_form_defaults(merged, src, form_defaults)
             finally:
                 src.close()
                 gc.collect()
 
         if progress_callback:
             progress_callback(total, total, "PDF yazılıyor...")
+        _pc.rebuild_acroform(merged, form_defaults)
+        _pc.set_toc(merged, toc)
         merged.save(
             output_path,
             compress_streams=True,
@@ -2258,131 +2325,6 @@ def _sanitize_sheet_title(title: str) -> str:
     return (cleaned or "Sayfa")[:31]
 
 
-def _extract_table_by_word_gaps(page) -> list[list[list[str]]]:
-    """
-    PDF'de görsel çizgi olmadığında kelimeler arası boşlukları kullanarak
-    satır ve sütunları tespit eder. Döndürür: list[tablo] → list[satır] → list[hücre_metni]
-    """
-    words = page.extract_words(x_tolerance=2, y_tolerance=3, keep_blank_chars=False)
-    if not words:
-        return []
-
-    # 1. Satırları y-koordinatına göre grupla
-    rows_by_y: dict[float, list] = {}
-    for w in words:
-        mid_y = (w["top"] + w["bottom"]) / 2
-        # Yakın y değerlerini aynı satıra ata
-        matched = None
-        for key in rows_by_y:
-            if abs(key - mid_y) < 4:
-                matched = key
-                break
-        if matched is None:
-            rows_by_y[mid_y] = []
-            matched = mid_y
-        rows_by_y[matched].append(w)
-
-    sorted_rows = [rows_by_y[k] for k in sorted(rows_by_y.keys())]
-    for r in sorted_rows:
-        r.sort(key=lambda w: w["x0"])
-
-    # 2. Tüm satırlardaki gap pozisyonlarını topla.
-    # Her satırda "büyük gap" olan x bölgeleri gerçek sütun sınırlarını verir.
-    # Histogram: her x bölgesinde kaç satırda gap var → çok satırda tekrarlayan = gerçek sınır.
-    if not sorted_rows:
-        return []
-
-    # Tüm gapleri topla (pozisyon + büyüklük)
-    all_row_gaps: list[tuple[float, float]] = []  # (gap_midpoint_x, gap_size)
-    for row in sorted_rows:
-        for i in range(1, len(row)):
-            gap = row[i]["x0"] - row[i - 1]["x1"]
-            if gap > 0:
-                mid_x = (row[i - 1]["x1"] + row[i]["x0"]) / 2
-                all_row_gaps.append((mid_x, gap))
-
-    if not all_row_gaps:
-        return []
-
-    # Tüm gap büyüklüklerinden eşik belirle (başlık satırı ağırlıklı)
-    header_row = sorted_rows[0]
-    header_gap_sizes: list[float] = []
-    for i in range(1, len(header_row)):
-        g = header_row[i]["x0"] - header_row[i - 1]["x1"]
-        if g > 0:
-            header_gap_sizes.append(g)
-
-    unique_hg = sorted(set(round(g, 1) for g in header_gap_sizes))
-    col_gap_threshold = unique_hg[-1] if unique_hg else 4.0
-    best_ratio = 0.0
-    for idx in range(1, len(unique_hg)):
-        if unique_hg[idx - 1] > 0:
-            ratio = unique_hg[idx] / unique_hg[idx - 1]
-            if ratio > best_ratio:
-                best_ratio = ratio
-                col_gap_threshold = (unique_hg[idx - 1] + unique_hg[idx]) / 2
-    col_gap_threshold = max(col_gap_threshold, 2.0)
-
-    # 3. Sütun sınırlarını başlık satırının SÜTUN GRUBU sağ kenarlarından belirle.
-    # Header kelimeleri aynı threshold ile gruplara ayrılır; her grubun son kelimesinin
-    # x1'i (+ küçük padding) sınır olarak kullanılır. Bu sayede data x0 değerleri
-    # midpoint yanılgısı olmadan doğru sütuna atanır.
-    header_row = sorted_rows[0]
-    col_boundaries: set[float] = set()
-    group_x1 = header_row[0]["x1"]
-    for i in range(1, len(header_row)):
-        gap = header_row[i]["x0"] - header_row[i - 1]["x1"]
-        if gap >= col_gap_threshold:
-            # Bu noktada yeni sütun başlıyor; sınır = önceki grubun son x1 + 1pt buffer
-            col_boundaries.add(round(group_x1 + 1.0, 2))
-        group_x1 = header_row[i]["x1"]
-
-    # Çok yakın sınırları birleştir
-    sorted_bounds = sorted(col_boundaries)
-    merged_bounds: list[float] = []
-    for b in sorted_bounds:
-        if not merged_bounds or b - merged_bounds[-1] > 5:
-            merged_bounds.append(b)
-
-    # 4. Her satırı sütunlara ata.
-    # Kelimeyi x0'ına göre ata; ancak önceki kelimeyle arası küçükse (< col_gap_threshold)
-    # sütun sınırını geçse bile aynı sütunda tut — verinin sütun başlığından taşmasını önler.
-    def col_for_x(x: float) -> int:
-        col = 0
-        for idx, bound in enumerate(merged_bounds):
-            if x >= bound:
-                col = idx + 1
-        return col
-
-    num_cols = len(merged_bounds) + 1
-    table: list[list[str]] = []
-    for row in sorted_rows:
-        cells = [""] * num_cols
-        current_col = 0
-        prev_x1 = -9999.0
-        for w in row:
-            gap_from_prev = w["x0"] - prev_x1
-            new_col = current_col
-
-            if gap_from_prev >= col_gap_threshold:
-                # Büyük boşluk: x0'a göre sütun seç
-                new_col = col_for_x(w["x0"])
-            else:
-                # Küçük boşluk: önceki x1 ile bu x0 arasında sınır geçiliyorsa sütun değiştir
-                for bound in merged_bounds:
-                    if prev_x1 < bound <= w["x0"]:
-                        new_col = col_for_x(w["x0"])
-                        break
-
-            current_col = new_col
-            cells[current_col] = (cells[current_col] + " " + w["text"]).strip()
-            prev_x1 = w["x1"]
-        if any(cells):
-            table.append(cells)
-
-    return [table] if table else []
-
-
 def _excel_hucre_degeri(ham: str):
     """Hücre metnini uygunsa SAYIYA çevirir; değilse metni olduğu gibi döndürür.
 
@@ -2414,6 +2356,14 @@ def _excel_hucre_degeri(ham: str):
         return metin, False
 
     aday = temiz.replace(" ", "")
+    # KOD, SAYI DEĞİL: "00123" (stok/müşteri kodu, telefon) sayıya çevrilirse baştaki sıfırlar
+    # silinir; 15 haneden uzun diziler (kart/hesap no) Excel'de son hanelerini kaybeder.
+    rakamlar = aday.lstrip("+-")
+    if re.match(r"^0\d", rakamlar) or (rakamlar.isdigit() and len(rakamlar) > 15):
+        return metin, False
+    # Yalnız nokta ve üçlü gruplar: Türkçe binlik ayracı ("1.250" = bin iki yüz elli, 1,25 değil).
+    if re.match(r"^[1-9]\d{0,2}(\.\d{3})+$", rakamlar):
+        aday = aday.replace(".", "")
     son_nokta = aday.rfind(".")
     son_virgul = aday.rfind(",")
     if son_virgul > son_nokta:
@@ -2441,6 +2391,10 @@ def _excel_hucre_degeri(ham: str):
     return sayi, True
 
 
+class _OkunacakMetinYok(Exception):
+    """PDF'te aktarılacak metin yok; iletisi kullanıcıya olduğu gibi gösterilir."""
+
+
 def _pdf_tables_to_excel(pdf_path: str, xlsx_path: str, progress_callback=None, password: Optional[str] = None) -> bool:
     """PDF'teki tabloları Excel'e aktarır.
 
@@ -2460,6 +2414,8 @@ def _pdf_tables_to_excel(pdf_path: str, xlsx_path: str, progress_callback=None, 
         import pdfplumber
         from openpyxl import Workbook
         from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+
+        from src.pdfcore.borderless import extract_borderless_tables
         from openpyxl.utils import get_column_letter
     except ImportError as e:
         raise Exception(
@@ -2489,7 +2445,12 @@ def _pdf_tables_to_excel(pdf_path: str, xlsx_path: str, progress_callback=None, 
                 if progress_callback:
                     progress_callback(i, max(1, total_pages), f"Tablo aranıyor: Sayfa {i}/{total_pages}")
 
-                found_tables = page.find_tables(table_settings=TABLE_SETTINGS)
+                # Tek hücrelik çerçeve (sayfa kenarlığı, kutu içindeki not) tablo değildir; sayılırsa
+                # sayfanın geri kalanı kaybolur.
+                found_tables = [
+                    t for t in page.find_tables(table_settings=TABLE_SETTINGS)
+                    if len(t.rows) > 1 and max(len(r.cells) for r in t.rows) > 1
+                ]
                 cleaned_tables: list[list[list[str]]] = []
 
                 if found_tables:
@@ -2515,14 +2476,19 @@ def _pdf_tables_to_excel(pdf_path: str, xlsx_path: str, progress_callback=None, 
                             cleaned_tables.append(table_rows)
                 else:
                     # Çizgi yok: kelimeler arası boşluk analizi ile sütunları tespit et
-                    cleaned_tables = _extract_table_by_word_gaps(page)
+                    cleaned_tables = extract_borderless_tables(page)
 
                 if cleaned_tables:
                     for table_rows in cleaned_tables:
                         cols = max(len(r) for r in table_rows)
                         # Aynı sütun sayısına sahip bir tablo hemen önce geldiyse
                         # bu, önceki tablonun DEVAMIDIR (sayfa kırılması).
-                        if collected and headers and cols == max(len(r) for r in collected[-1]):
+                        # Sayfa altı notu araya girse de başlığı yinelenen tablo kaldığı yerden sürer.
+                        if (len(collected) > 1 and cols > 1 and headers[-2] is not None
+                                and max(len(r) for r in collected[-1]) == 1
+                                and _rows_match(table_rows[0], headers[-2])):
+                            collected[-2].extend(table_rows[1:])
+                        elif collected and headers and cols == max(len(r) for r in collected[-1]):
                             head = headers[-1]
                             body = table_rows
                             # Sayfa başında tekrarlanan başlık satırını atla.
@@ -2635,10 +2601,15 @@ def _pdf_tables_to_excel(pdf_path: str, xlsx_path: str, progress_callback=None, 
             tws.freeze_panes = "A2"
 
         if current_row == 1 and not text_pages:
-            ws.cell(row=1, column=1, value="İçerik bulunamadı.")
+            # Boş dosya teslim edip hak düşürmek yerine sebebi söyle.
+            raise _OkunacakMetinYok(
+                "Bu PDF'te okunacak metin yok (taranmış sayfa olabilir). Excel'e aktarılacak veri bulunamadı."
+            )
 
         wb.save(xlsx_path)
         return True
+    except _OkunacakMetinYok:
+        raise
     except Exception as e:
         raise Exception(f"PDF tablo -> Excel Hatası: {e}") from e
 
@@ -2665,9 +2636,19 @@ def pdf_text_to_excel(
     preserve_tables=True ise önce tablo yapısını korumaya çalışır.
     Aksi halde sayfa/satır bazlı metin aktarımı yapar.
     """
+    # Yan / ters görünen sayfalar düz okunmazsa hücreler tersten yazılır.
+    from src.pdfcore.orientation import upright_copy
+
+    with tempfile.TemporaryDirectory() as yon_dir:
+        duz = upright_copy(pdf_path, yon_dir, password)
+        if duz != pdf_path:
+            return pdf_text_to_excel(duz, xlsx_path, progress_callback, preserve_tables, None)
+
     if preserve_tables:
         try:
             return _pdf_tables_to_excel(pdf_path, xlsx_path, progress_callback=progress_callback, password=password)
+        except _OkunacakMetinYok:
+            raise
         except Exception as e:
             raise Exception(f"PDF -> Excel (tablo koruma) Hatası: {e}") from e
 
@@ -2771,6 +2752,55 @@ def _excel_to_pdf_win32com(xlsx_path: str, pdf_path: str) -> None:
             pass
 
 
+def _unicode_pdf_fonts() -> Tuple[str, str]:
+    """reportlab için Türkçe harfleri (ş ğ İ ı ₺ …) çizebilen (normal, kalın) yazı tipi adları.
+
+    reportlab'in yerleşik Helvetica'sı Türkçe harfleri kutu (■) olarak çizer. Önce depoda
+    taşınan Liberation Sans, sonra sistem yazı tipleri aranır; hiçbiri yoksa Helvetica'ya düşülür.
+    """
+    try:
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.ttfonts import TTFont
+    except Exception:
+        return "Helvetica", "Helvetica-Bold"
+    if "NBUni" in pdfmetrics.getRegisteredFontNames():
+        return "NBUni", "NBUni-Bold"
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    windir = os.environ.get("WINDIR", r"C:\Windows")
+    pairs = [
+        (os.path.join(root, "web", "backend", "app", "assets", "editfonts", "LiberationSans-Regular.ttf"),
+         os.path.join(root, "web", "backend", "app", "assets", "editfonts", "LiberationSans-Bold.ttf")),
+        ("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
+        ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+        (os.path.join(windir, "Fonts", "arial.ttf"), os.path.join(windir, "Fonts", "arialbd.ttf")),
+    ]
+    for reg, bold in pairs:
+        if os.path.isfile(reg) and os.path.isfile(bold):
+            try:
+                pdfmetrics.registerFont(TTFont("NBUni", reg))
+                pdfmetrics.registerFont(TTFont("NBUni-Bold", bold))
+                return "NBUni", "NBUni-Bold"
+            except Exception:
+                continue
+    return "Helvetica", "Helvetica-Bold"
+
+
+def _excel_cell_text(c: Any) -> str:
+    """Hücre değerini okunur metne çevirir (tarih gg.aa.yyyy; tam sayı gibi float'ta '.0' yok)."""
+    import datetime as _dt
+
+    if c is None:
+        return ""
+    if isinstance(c, _dt.datetime):
+        return c.strftime("%d.%m.%Y") if (c.hour, c.minute, c.second) == (0, 0, 0) else c.strftime("%d.%m.%Y %H:%M")
+    if isinstance(c, _dt.date):
+        return c.strftime("%d.%m.%Y")
+    if isinstance(c, float) and c.is_integer():
+        return str(int(c))
+    return str(c)
+
+
 def _excel_to_pdf_reportlab(xlsx_path: str, pdf_path: str) -> None:
     try:
         from openpyxl import load_workbook
@@ -2786,7 +2816,7 @@ def _excel_to_pdf_reportlab(xlsx_path: str, pdf_path: str) -> None:
     rows: List[List[str]] = []
     max_cols = 0
     for row in ws.iter_rows(values_only=True):
-        cells = ["" if c is None else str(c) for c in row]
+        cells = [_excel_cell_text(c) for c in row]
         while cells and cells[-1] == "":
             cells.pop()
         if cells:
@@ -2834,12 +2864,14 @@ def _excel_to_pdf_reportlab(xlsx_path: str, pdf_path: str) -> None:
         bottomMargin=MARGIN,
     )
     t = Table(rows, colWidths=[col_w] * max_cols, repeatRows=1 if len(rows) > 1 else 0)
+    font_reg, font_bold = _unicode_pdf_fonts()
     t.setStyle(
         TableStyle(
             [
                 ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#3a86ff")),
                 ("TEXTCOLOR", (0, 0), (-1, 0), colors.whitesmoke),
-                ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                ("FONTNAME", (0, 0), (-1, -1), font_reg),
+                ("FONTNAME", (0, 0), (-1, 0), font_bold),
                 ("FONTSIZE", (0, 0), (-1, -1), 8),
                 ("GRID", (0, 0), (-1, -1), 0.25, colors.grey),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -2851,7 +2883,7 @@ def _excel_to_pdf_reportlab(xlsx_path: str, pdf_path: str) -> None:
 
 
 # --- 6. EXCEL -> PDF ---
-def excel_to_pdf(xlsx_path: str, pdf_path: str, progress_callback=None) -> bool:
+def excel_to_pdf(xlsx_path: str, pdf_path: str, progress_callback=None, number_locale: Optional[str] = None) -> bool:
     """
     Excel'i PDF yapar.
     Windows: Excel COM (Office). Diğer / yedek: openpyxl + reportlab (ilk sayfa, tablo görünümü).
@@ -2885,7 +2917,7 @@ def excel_to_pdf(xlsx_path: str, pdf_path: str, progress_callback=None) -> bool:
     else:
         # Linux sunucu: yüksek-sadakat için LibreOffice; yoksa reportlab yedeği.
         try:
-            _libreoffice_convert_to_pdf(xlsx_path, pdf_path)
+            _libreoffice_convert_to_pdf(xlsx_path, pdf_path, number_locale=number_locale)
         except Exception:
             try:
                 _excel_to_pdf_reportlab(xlsx_path, pdf_path)
