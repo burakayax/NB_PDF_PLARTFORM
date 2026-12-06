@@ -86,6 +86,7 @@ export type DemoForm = {
   password: string;
   forcePasswordChange: boolean;
   sendEmail: boolean;
+  emailLanguage: "tr" | "en";
   startMode: DemoStartMode;
   startsAt: string;
   endMode: "duration" | "date";
@@ -108,6 +109,7 @@ export function emptyForm(meta: DemoMeta): DemoForm {
     password: "",
     forcePasswordChange: false,
     sendEmail: true,
+    emailLanguage: "tr",
     startMode: "FIRST_LOGIN",
     startsAt: "",
     endMode: "duration",
@@ -189,6 +191,7 @@ export function toDraftInput(form: DemoForm): DemoDraftInput {
     firstLoginDeadline: form.startMode === "FIRST_LOGIN" ? localToIso(form.firstLoginDeadline) : null,
     forcePasswordChange: form.forcePasswordChange,
     password: form.passwordMode === "manual" ? form.password : null,
+    emailLanguage: form.emailLanguage,
     config: form.config,
   };
 }

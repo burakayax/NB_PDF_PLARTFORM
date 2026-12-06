@@ -49,6 +49,8 @@ const baseFields = {
   forcePasswordChange: z.boolean().default(false),
   /** Boşsa güçlü bir şifre üretilir. */
   password: z.string().max(128).nullish(),
+  /** E-posta ve kullanıcı dili. Varsayılan Türkçe. */
+  emailLanguage: z.enum(["tr", "en"]).default("tr"),
 };
 
 export const createDemoSchema = z.object({
@@ -151,8 +153,10 @@ async function emailInputFor(args: {
   schedule: DemoSchedule;
   forcePasswordChange: boolean;
   config: DemoConfig;
+  lang?: "tr" | "en";
 }): Promise<DemoEmailInput> {
   return {
+    lang: args.lang ?? "tr",
     fullName: args.fullName,
     email: args.email,
     password: args.password,
@@ -181,6 +185,7 @@ export async function previewDemoEmail(input: PreviewDemoInput) {
       schedule,
       forcePasswordChange: input.forcePasswordChange,
       config: input.config,
+      lang: input.emailLanguage,
     }),
   );
 }
@@ -230,7 +235,7 @@ export async function createDemo(input: CreateDemoInput, actor: AdminActor) {
       isVerified: true,
       verifiedAt: new Date(),
       plan: input.plan,
-      preferredLanguage: "tr",
+      preferredLanguage: input.emailLanguage,
       marketingConsent: false,
     },
   })
@@ -275,6 +280,7 @@ export async function createDemo(input: CreateDemoInput, actor: AdminActor) {
     schedule,
     forcePasswordChange: input.forcePasswordChange,
     config: input.config,
+    lang: input.emailLanguage,
   });
   const delivery = input.sendEmail ? await deliver(account.id, email, mailInput) : { status: "NOT_SENT" as const, error: null };
   // Şifre YALNIZ bu yanıtta döner; sunucuda düz metin saklanmaz.
@@ -574,6 +580,7 @@ export async function resetDemoPassword(id: string, input: z.infer<typeof resetP
     schedule: { startsAt: a.startsAt, endsAt: a.endsAt, durationHours: a.durationHours, firstLoginDeadline: a.firstLoginDeadline },
     forcePasswordChange: input.forcePasswordChange,
     config: readDemoConfig(a.config),
+    lang: (await prisma.user.findUnique({ where: { id: a.userId }, select: { preferredLanguage: true } }))?.preferredLanguage === "en" ? "en" : "tr",
   });
   const delivery = input.sendEmail ? await deliver(id, a.emailSnapshot, mailInput) : { status: "NOT_SENT" as const, error: null };
   return { id, email: a.emailSnapshot, password, inviteText: renderDemoInviteText(mailInput), email_status: delivery.status, email_error: delivery.error };

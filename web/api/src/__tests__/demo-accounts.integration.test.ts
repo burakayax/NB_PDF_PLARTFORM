@@ -52,7 +52,7 @@ const { createUserForAdmin, updateUserForAdmin, deleteUserForAdmin, getAdminOver
 const grants = await import("../modules/admin/admin.controller.js");
 
 const { PLAN_LIMITS } = await import("../lib/plan-catalogue.js");
-const { renderDemoEmail } = await import("../modules/demo/demo.email.js");
+const { renderDemoEmail, renderDemoReminderEmail } = await import("../modules/demo/demo.email.js");
 const { setSetting, SITE_SETTING_KEYS } = await import("../lib/site-config.service.js");
 const { acceptDemoConsent, markDemoNoticeSeen } = await import("../modules/demo/demo.consent.js");
 const { sendDueDemoReminders, demoReminderDueAt } = await import("../modules/demo/demo.reminder.js");
@@ -997,5 +997,70 @@ describe("yönetici listesi: kaydı kaldırma ve biten kayıt sınırı", () => 
     expect(out.endedAt).not.toBeNull();
     expect(JSON.stringify(out).toLowerCase()).not.toMatch(/hash|secret|token/);
     await expect(demo.exportDemoRecord("yok-boyle-id", actor)).rejects.toMatchObject({ statusCode: 404 });
+  });
+});
+
+describe("e-posta dili", () => {
+  const input = {
+    fullName: "Jane Doe",
+    email: "jane@example.test",
+    password: "Sifre1234!x",
+    plan: "PRO",
+    startMode: "NOW" as const,
+    startsAt: new Date("2026-12-06T10:00:00Z"),
+    endsAt: new Date("2026-12-13T10:00:00Z"),
+    durationHours: 168,
+    firstLoginDeadline: null,
+    forcePasswordChange: true,
+  };
+
+  it("varsayılan ve 'tr' Türkçe, birbirinin aynısıdır", () => {
+    const a = renderDemoEmail({ ...input, paymentsOpen: true });
+    const b = renderDemoEmail({ ...input, lang: "tr", paymentsOpen: true });
+    expect(a).toEqual(b);
+    expect(a.subject).toBe("PDF PLATFORM demo hesabınız hazır");
+    expect(a.html).toContain('<html lang="tr">');
+    expect(a.text).toContain("Bitiş: 13 Aralık 2026");
+  });
+
+  it("İngilizce davet: konu, adımlar, tarih, plan, ödeme açık/kapalı", () => {
+    const open = renderDemoEmail({ ...input, lang: "en", paymentsOpen: true });
+    const closed = renderDemoEmail({ ...input, lang: "en", paymentsOpen: false });
+    expect(open.subject).toBe("Your PDF PLATFORM demo account is ready");
+    expect(open.html).toContain('<html lang="en">');
+    expect(open.text).toContain("Hello Jane Doe,");
+    expect(open.text).toContain("Open pdfplatform.app in your web browser.");
+    expect(open.text).toContain("Click the “Log in” button");
+    expect(open.text).toContain("choose your new password");
+    expect(open.text).toContain("Starts: 6 Dec 2026, 13:00");
+    expect(open.text).toContain("Ends: 13 Dec 2026, 13:00");
+    expect(open.text).toContain("Plan: Pro");
+    expect(open.text).toContain("use the “Upgrade” button");
+    expect(closed.text).toContain("please get in touch with us");
+    expect(closed.text).not.toContain("“Upgrade” button");
+    expect(open.text).not.toMatch(/Merhaba|Giriş|Şifre/);
+    expect(open.html).toContain("Log in to my demo account");
+  });
+
+  it("İngilizce hatırlatma", () => {
+    const m = renderDemoReminderEmail({ fullName: "Jane", endsAt: input.endsAt, paymentsOpen: false, lang: "en" });
+    expect(m.subject).toBe("Your PDF PLATFORM demo ends soon");
+    expect(m.text).toContain("End date: 13 Dec 2026, 13:00 (Istanbul time)");
+    expect(m.text).toContain("not deleted");
+  });
+
+  it("uçtan uca: İngilizce seçilen demo İngilizce davet gönderir, kullanıcı dilini ve hatırlatmayı İngilizce yapar", async () => {
+    const d = await makeDemo({ emailLanguage: "en" } as CreateOverrides);
+    const invite = sentMails.find((m) => m.to === d.email)!;
+    expect(invite.subject).toBe("Your PDF PLATFORM demo account is ready");
+    expect(d.inviteText).toContain("How to get started");
+    const user = await prisma.user.findUnique({ where: { id: d.userId } });
+    expect(user?.preferredLanguage).toBe("en");
+    const end = d.account.endsAt!.getTime();
+    await sendDueDemoReminders(new Date(end - HOUR));
+    expect(sentMails.some((m) => m.to === d.email && m.subject === "Your PDF PLATFORM demo ends soon")).toBe(true);
+    const tr = await makeDemo();
+    expect(sentMails.find((m) => m.to === tr.email)!.subject).toBe("PDF PLATFORM demo hesabınız hazır");
+    expect((await prisma.user.findUnique({ where: { id: tr.userId } }))?.preferredLanguage).toBe("tr");
   });
 });

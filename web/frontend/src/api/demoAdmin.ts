@@ -117,6 +117,8 @@ export type DemoDraftInput = DemoScheduleInput & {
   plan: DemoPlanName;
   forcePasswordChange: boolean;
   password?: string | null;
+  /** E-posta ve kullanıcı dili. */
+  emailLanguage?: "tr" | "en";
   config: DemoConfig;
 };
 

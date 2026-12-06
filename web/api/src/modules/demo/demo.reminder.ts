@@ -48,7 +48,9 @@ async function sendOne(row: DemoAccount, now: Date): Promise<boolean> {
   });
   if (claim.count === 0) return false;
   try {
+    const owner = row.userId ? await prisma.user.findUnique({ where: { id: row.userId }, select: { preferredLanguage: true } }) : null;
     const mail = renderDemoReminderEmail({
+      lang: owner?.preferredLanguage === "en" ? "en" : "tr",
       fullName: row.nameSnapshot ?? "",
       endsAt,
       paymentsOpen: config.payments.enabled && (await arePaymentsEnabled()),

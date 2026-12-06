@@ -84,7 +84,19 @@ const DATE_TR = new Intl.DateTimeFormat("tr-TR", {
   minute: "2-digit",
 });
 
-export function formatDemoDate(d: Date): string {
+const DATE_EN = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Istanbul",
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+});
+
+/** İngilizce: "6 Dec 2026, 14:30 (Istanbul time)". */
+export function formatDemoDate(d: Date, lang: "tr" | "en" = "tr"): string {
+  if (lang === "en") return `${DATE_EN.format(d).replace(/^(\d+ \w+ \d{4}) /, "$1, ")} (Istanbul time)`;
   return DATE_TR.format(d);
 }
 
