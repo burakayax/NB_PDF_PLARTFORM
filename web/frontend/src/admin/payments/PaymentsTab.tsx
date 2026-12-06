@@ -237,13 +237,13 @@ export function PaymentsTab({ accessToken }: { accessToken: string }) {
 
       <PvCard className="overflow-hidden">
         <div className="hidden items-center gap-3 border-b border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-4 py-3 text-xs font-semibold text-[var(--pv-soluk)] xl:flex">
-          <div className="w-36 shrink-0">Tarih</div>
+          <div className="w-28 shrink-0">Tarih</div>
           <div className="min-w-0 flex-1">Müşteri</div>
-          <div className="w-28 shrink-0">Ürün</div>
+          <div className="w-24 shrink-0">Ürün</div>
           <div className="w-24 shrink-0 text-right">Tutar</div>
           <div className="w-28 shrink-0">Ödeme</div>
-          <div className="w-48 shrink-0">Fatura</div>
-          <div className="w-32 shrink-0 text-right">İşlem</div>
+          <div className="w-72 shrink-0">Fatura</div>
+          <div className="w-28 shrink-0 text-right">İşlem</div>
         </div>
         {loading && !data && <SkeletonRows n={6} />}
         {data && data.rows.length === 0 && (
@@ -255,18 +255,18 @@ export function PaymentsTab({ accessToken }: { accessToken: string }) {
         )}
         {data?.rows.map((r) => (
           <div key={r.conversationId} className="flex flex-wrap items-start gap-x-3 gap-y-2 border-b border-[var(--pv-cizgi)] px-4 py-3 last:border-0 hover:bg-[var(--pv-yuzey2)]/40 xl:flex-nowrap">
-            <div className="w-full shrink-0 text-xs tabular-nums text-[var(--pv-soluk)] xl:w-36 xl:text-sm xl:text-[var(--pv-yazi)]">
+            <div className="w-full shrink-0 text-xs tabular-nums text-[var(--pv-soluk)] xl:w-28 xl:text-sm xl:text-[var(--pv-yazi)]">
               {dateTime(r.completedAt ?? r.createdAt)}
               {r.refundedAt && <div className="text-xs text-[var(--pv-soluk)]">İade: {dateTime(r.refundedAt)}</div>}
             </div>
             <div className="flex min-w-0 flex-1 basis-[200px] items-center gap-3">
               <Avatar name={r.user.name || r.user.email} />
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-[var(--pv-yazi)]">{r.user.name || "—"}</p>
-                <p className="truncate text-xs text-[var(--pv-soluk)]">{r.user.email}</p>
+                <p className="truncate text-sm font-semibold text-[var(--pv-yazi)]" title={r.user.name || undefined}>{r.user.name || "—"}</p>
+                <p className="truncate text-xs text-[var(--pv-soluk)]" title={r.user.email}>{r.user.email}</p>
               </div>
             </div>
-            <div className="w-28 shrink-0 text-sm text-[var(--pv-yazi)]">
+            <div className="w-24 shrink-0 text-sm text-[var(--pv-yazi)]">
               {KIND_LABEL[r.kind] ?? r.kind}
               {r.kind === "plan" && (
                 <div className="text-xs text-[var(--pv-soluk)]">
@@ -283,10 +283,10 @@ export function PaymentsTab({ accessToken }: { accessToken: string }) {
               <Pill tone={STATUS_TONE[r.status] ?? "gray"}>{STATUS_LABEL[r.status] ?? r.status}</Pill>
               <div className="mt-1 text-[11px] text-[var(--pv-soluk)]">{r.provider === "paytr" ? "PayTR" : "Diğer sağlayıcı"}</div>
             </div>
-            <div className="min-w-0 basis-full text-[var(--pv-soluk)] xl:w-48 xl:shrink-0 xl:basis-auto">
+            <div className="min-w-0 basis-full text-[var(--pv-soluk)] xl:w-72 xl:shrink-0 xl:basis-auto">
               <InvoiceCell accessToken={accessToken} row={r} onChanged={() => void load()} />
             </div>
-            <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2 xl:w-32">
+            <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2 xl:w-28">
               {r.provider === "paytr" && (
                 <PvBtn className="!h-9" onClick={() => setStatusRow(r)}>PayTR durumunu sorgula</PvBtn>
               )}
@@ -372,7 +372,7 @@ function InvoiceCell({ accessToken, row, onChanged }: { accessToken: string; row
   };
 
   const btnBase =
-    "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition disabled:opacity-50";
+    "!min-h-0 !h-7 inline-flex items-center gap-1 rounded-full border !px-2 !py-0 !text-[11px] font-semibold leading-none transition disabled:opacity-50";
   const btnNeutral = `${btnBase} border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)] hover:opacity-80`;
   const btnPrimary = `${btnBase} border-[var(--pv-ana)]/40 bg-[var(--pv-ana-z)] text-[var(--pv-ana)] hover:opacity-80`;
   const btnDanger = `${btnBase} border-[var(--pv-kirmizi)]/40 bg-[var(--pv-kirmizi-z)] text-[var(--pv-kirmizi)] hover:opacity-80`;
@@ -411,7 +411,7 @@ function InvoiceCell({ accessToken, row, onChanged }: { accessToken: string; row
       : "Fatura yok";
 
   return (
-    <div className="min-w-[210px] space-y-1.5">
+    <div className="min-w-0 space-y-1.5 xl:min-w-[210px]">
       <Pill tone={cancelled ? "gray" : "amber"}>{headline}</Pill>
       {card && <div className="text-[11px] text-[var(--pv-soluk)]">{card}</div>}
       <div className="flex flex-wrap gap-1.5">
