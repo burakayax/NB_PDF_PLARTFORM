@@ -28,6 +28,7 @@ import {
 import type { Language } from "../../i18n/landing";
 import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
 import { Collapsible } from "../common/Collapsible";
+import { DropMenu } from "./photo/fields";
 import { PickerButton, PickerDialog, type PickerGroup, type PickerItem } from "../common/PickerDialog";
 import { useToolPageContext } from "../common/toolPageContext";
 import { ToolResultPanel } from "../common/ToolResultPanel";
@@ -86,6 +87,12 @@ const TRUST_STYLE: Record<Trust, { dot: string; chip: string; tr: string; en: st
   official: { dot: "bg-emerald-400", chip: "border-emerald-400/30 bg-emerald-400/10 text-emerald-200", tr: "Resmî kural", en: "Official rule" },
   standard: { dot: "bg-sky-400", chip: "border-sky-400/30 bg-sky-400/10 text-sky-200", tr: "Yaygın ölçü", en: "Common size" },
   screen: { dot: "bg-amber-400", chip: "border-amber-400/30 bg-amber-400/10 text-amber-200", tr: "Boyut sınırını siz girersiniz", en: "You enter the size limit" },
+};
+
+const PICK_HINT: Record<Trust, { tr: string; en: string }> = {
+  official: { tr: "Ölçüler hazır (resmî kural)", en: "Sizes ready (official rule)" },
+  standard: { tr: "Ölçüler hazır (yaygın ölçü)", en: "Sizes ready (common size)" },
+  screen: { tr: "Sınırı başvuru sayfasından siz yazarsınız", en: "You type the limit from the application page" },
 };
 
 const BG_CHOICES = [
@@ -304,9 +311,9 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
         id: r.id,
         groupId: r.group,
         name: r[lang].name,
-        desc: r[lang].desc,
+        // Seçim penceresinde tek ve sade bir cümle; ayrıntılı ölçüler seçince görünür.
+        desc: PICK_HINT[r.trust][lang],
         Icon: GROUP_ICON[r.group],
-        badge: <TrustBadge trust={r.trust} lang={lang} />,
       })),
     [lang],
   );
@@ -334,13 +341,13 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
       {/* 1) Nereye başvuruyorsunuz? — seçenekler açılır pencerede, gruplara ayrılmış */}
       <section className="field--full space-y-2" aria-labelledby="ap-where">
         <h2 id="ap-where" className="flex items-center text-[17px] font-extrabold tracking-tight text-white">
-          <span className="mr-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-indigo-600 text-[13px] font-extrabold text-white shadow-md ring-1 ring-white/20">1</span>
+          <span className="ph-step">1</span>
           {tr ? "Fotoğrafı nerede kullanacaksınız?" : "Where will you use the photo?"}
         </h2>
         <p className="text-[13px] text-slate-400">
           {tr
-            ? "Listeden seçin (örneğin ÖSYM, vize, kimlik, CV). Ölçü ve dosya boyutu ona göre otomatik ayarlanır."
-            : "Pick from the list (for example an exam, visa, ID or CV). Size and file size are set for you."}
+            ? "Listeden birini seçin (ÖSYM, vize, kimlik, CV…). Ölçüyü biz ayarlarız."
+            : "Pick one from the list (exam, visa, ID, CV…). We set the size for you."}
         </p>
         <PickerButton
           label=""
@@ -365,7 +372,7 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
           locale={tr ? "tr-TR" : "en-US"}
           labels={{
             title: tr ? "Fotoğrafı nerede kullanacaksınız?" : "Where will you use the photo?",
-            subtitle: tr ? "Bir grup seçebilir ya da arama yapabilirsiniz." : "Pick a group or search.",
+            subtitle: tr ? "Bir başlık seçin ya da yazarak arayın." : "Pick a heading or type to search.",
             searchPlaceholder: tr ? "Ara: ÖSYM, vize, LinkedIn…" : "Search: visa, LinkedIn…",
             all: tr ? "Tümü" : "All",
             empty: tr ? "Eşleşen seçenek yok. «Kendi sınırım» seçeneğini deneyin." : "No match. Try «My own limit».",
@@ -377,11 +384,11 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
       {rule && spec && (
         <>
           {/* 2) Kural özeti ve sınırlar */}
-          <section className="field--full space-y-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5" aria-labelledby="ap-rule">
+          <section className="field--full ph-card space-y-4" aria-labelledby="ap-rule">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <h2 id="ap-rule" className="flex items-center text-[16px] font-extrabold text-white">
-                  <span className="mr-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-indigo-600 text-[13px] font-extrabold text-white shadow-md ring-1 ring-white/20">2</span>
+                  <span className="ph-step">2</span>
                   {rule[lang].name}
                 </h2>
                 <p className="mt-1 text-[13px] text-slate-400">{rule[lang].desc}</p>
@@ -443,7 +450,7 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
           {/* 3) Fotoğraf */}
           <section className="field--full space-y-4" aria-labelledby="ap-photo">
             <h2 id="ap-photo" className="text-[16px] font-extrabold text-white">
-              <span className="mr-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-indigo-600 text-[13px] font-extrabold text-white shadow-md ring-1 ring-white/20">3</span>
+              <span className="ph-step">3</span>
               {tr ? "Fotoğrafınızı yükleyin ve ayarlayın" : "Upload and adjust your photo"}
             </h2>
 
@@ -459,10 +466,10 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
                 onFiles={onFiles}
               />
             )}
-            {loadErr && <p role="alert" className="rounded-xl border border-red-500/25 bg-red-500/[0.07] px-4 py-2.5 text-[13px] text-red-300">{loadErr}</p>}
+            {loadErr && <p role="alert" className="ph-alert ph-alert--error">{loadErr}</p>}
 
             {file && src && spec && (
-              <div className="grid gap-5 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
                 <CropStage
                   tr={tr}
                   src={src}
@@ -488,7 +495,7 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
           </section>
 
           {limitsMissing && file && (
-            <p className="field--full rounded-xl border border-amber-400/25 bg-amber-400/[0.07] px-4 py-2.5 text-[13px] text-amber-200" role="status">
+            <p className="field--full ph-alert ph-alert--warn" role="status">
               {tr
                 ? "«Sınırı biliyorum» dediniz ama rakam girmediniz. Fotoğraf şimdilik genel ölçüde hazırlanıyor; rakamı yukarıya yazarsanız ona göre hazırlanır."
                 : "You chose «I know the limit» but entered no number. The photo is prepared at a general size for now; type the number above to match it."}
@@ -498,6 +505,7 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
           <button
             type="button"
             className="primary-action"
+            data-busy={working ? "true" : undefined}
             disabled={!file || !src || !prepared || working}
             onClick={() => {
               if (!prepared || !rule) return;
@@ -510,7 +518,7 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
             ) : status === "fail" ? (
               tr ? "Yine de devam et (uymayan madde var)" : "Continue anyway (a check failed)"
             ) : (
-              tr ? "Fotoğrafı hazırla" : "Prepare the photo"
+              <span className="inline-flex items-center justify-center gap-2">{tr ? "Fotoğrafı hazırla" : "Prepare the photo"}<ArrowRight className="ph-cta-arrow h-4 w-4" aria-hidden /></span>
             )}
           </button>
         </>
@@ -614,8 +622,6 @@ function LimitsForm(p: {
 }) {
   const { tr, knows, setKnows } = p;
   const inp = "min-h-[40px] w-full rounded-lg border border-white/10 bg-white/[0.04] px-2.5 text-[13px] text-white placeholder:text-slate-500 focus:border-teal-400/60 focus:outline-none";
-  const choice = (on: boolean) =>
-    `flex-1 rounded-xl border p-3 text-left transition ${on ? "border-teal-400/60 bg-teal-400/[0.1]" : "border-white/10 bg-white/[0.03] hover:border-white/25"}`;
   const limitSummary = !knows
     ? tr ? "Bilmiyorum — güvenli varsayılan (600 piksel)" : "I don't know — safe default (600 px)"
     : p.kbMax ? `${tr ? "En fazla" : "At most"} ${p.kbMax} KB` : tr ? "Sınırı biliyorum — rakam girilmedi" : "I know the limit — no number entered";
@@ -629,20 +635,14 @@ function LimitsForm(p: {
             : "The page where you upload the photo usually says something like “max 200 KB” or “600×800 pixels”. This institution doesn't publish the size in advance, so it's up to you to check. If you can't see one, that's fine."}
         </p>
       </div>
-      <div className="flex flex-col gap-2 sm:flex-row" role="radiogroup" aria-label={tr ? "Sınır bilgisi" : "Limit info"}>
-        <button type="button" role="radio" aria-checked={!knows} onClick={() => setKnows(false)} className={choice(!knows)}>
-          <span className="block text-[14px] font-bold text-white">{tr ? "Bilmiyorum / göremiyorum" : "I don't know / can't see it"}</span>
-          <span className="mt-0.5 block text-[12.5px] leading-snug text-slate-400">
-            {tr ? "Sorun değil. Fotoğraf yaygın ve güvenli bir ölçüde hazırlanır (600 piksel genişlik)." : "No problem. The photo is prepared at a common, safe size (600 px wide)."}
-          </span>
-        </button>
-        <button type="button" role="radio" aria-checked={knows} onClick={() => setKnows(true)} className={choice(knows)}>
-          <span className="block text-[14px] font-bold text-white">{tr ? "Evet, sınırı biliyorum" : "Yes, I know the limit"}</span>
-          <span className="mt-0.5 block text-[12.5px] leading-snug text-slate-400">
-            {tr ? "Rakamı yazın; fotoğraf tam o sınıra göre hazırlanır." : "Type the number; the photo is prepared to match it."}
-          </span>
-        </button>
-      </div>
+      <DropMenu
+        value={knows ? "yes" : "no"}
+        onChange={(v) => setKnows(v === "yes")}
+        options={[
+          { id: "no", text: tr ? "Bilmiyorum / göremiyorum" : "I don't know / can't see it", hint: tr ? "Sorun değil; güvenli ölçüde (600 piksel) hazırlanır" : "No problem; prepared at a safe size (600 px)" },
+          { id: "yes", text: tr ? "Evet, sınırı biliyorum" : "Yes, I know the limit", hint: tr ? "Rakamı yazın; tam o sınıra göre hazırlanır" : "Type the number; prepared to match it" },
+        ]}
+      />
       {knows && (
         <div className="space-y-4 rounded-xl border border-teal-400/20 bg-teal-400/[0.04] p-3.5">
           <div>
@@ -727,7 +727,7 @@ function CropStage(p: {
       // ve kişi çerçevenin görünmeyen kısmını bilmeden yüzünü hizalar.
       const card = (el.firstElementChild as HTMLElement | null) ?? el;
       const cs = window.getComputedStyle(card);
-      const avail = Math.floor(card.clientWidth - parseFloat(cs.paddingLeft || "0") - parseFloat(cs.paddingRight || "0"));
+      const avail = Math.floor(el.clientWidth - 2 - parseFloat(cs.paddingLeft || "0") - parseFloat(cs.paddingRight || "0"));
       setCssW(Math.max(200, Math.min(avail, Math.round(460 * aspect), 380)));
     });
     ro.observe(el);
@@ -821,11 +821,11 @@ function CropStage(p: {
     e.preventDefault();
   };
 
-  const btn = "inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 text-[12px] font-semibold text-slate-200 transition hover:border-white/30 hover:bg-white/[0.08]";
+  const btn = "ph-btn";
 
   return (
-    <div className="space-y-3" ref={wrapRef}>
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950/60 p-3 shadow-[0_18px_44px_-24px_rgba(0,0,0,0.8)]">
+    <div className="min-w-0 space-y-3" ref={wrapRef}>
+      <div className="ph-stage">
         <canvas
           ref={canvasRef}
           style={{ width: cssW, height: cssH, touchAction: "none" }}
@@ -855,7 +855,7 @@ function CropStage(p: {
           value={view.zoom}
           onChange={(e) => setZoom(Number(e.target.value))}
           aria-label={tr ? "Yakınlaştırma" : "Zoom"}
-          className="h-2 w-full cursor-pointer accent-teal-400"
+          className="ph-range" style={{ ["--pct" as string]: `${((view.zoom - 0.5) / 3.5) * 100}%` }}
         />
         <ZoomIn className="h-4 w-4 shrink-0 text-slate-400" aria-hidden />
       </div>
@@ -865,11 +865,11 @@ function CropStage(p: {
         <button type="button" className={btn} onClick={() => p.onRotate(90)}><RotateCw className="h-4 w-4" aria-hidden />{tr ? "Sağa çevir" : "Rotate right"}</button>
         <button type="button" className={btn} onClick={p.onReset}>{tr ? "Ortala" : "Reset"}</button>
         {p.showGuideToggle && (
-          <button type="button" className={`${btn} ${p.guidesOn ? "border-teal-400/50 text-teal-100" : ""}`} aria-pressed={p.guidesOn} onClick={() => p.onGuides(!p.guidesOn)}>
+          <button type="button" className={`${btn} ${p.guidesOn ? "ph-btn--on" : ""}`} aria-pressed={p.guidesOn} onClick={() => p.onGuides(!p.guidesOn)}>
             {tr ? "Yüz çerçevesini göster" : "Show face frame"}
           </button>
         )}
-        <button type="button" className={`${btn} hover:border-red-400/40 hover:text-red-300`} onClick={p.onRemove} aria-label={tr ? "Fotoğrafı kaldır" : "Remove photo"}>
+        <button type="button" className={`${btn} ph-btn--danger`} onClick={p.onRemove} aria-label={tr ? "Fotoğrafı kaldır" : "Remove photo"}>
           <Trash2 className="h-4 w-4" aria-hidden />
         </button>
       </div>
@@ -882,7 +882,7 @@ function CropStage(p: {
             type="button"
             aria-pressed={p.bgChoice === c.id}
             onClick={() => p.onBg(c.id)}
-            className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border px-2.5 text-[12px] font-semibold ${p.bgChoice === c.id ? "border-teal-400/60 text-teal-100" : "border-white/10 text-slate-300"}`}
+            className="ph-pill"
           >
             <span className="h-3.5 w-3.5 rounded-sm ring-1 ring-white/30" style={{ background: c.id }} aria-hidden />
             {tr ? c.tr : c.en}
@@ -1088,12 +1088,12 @@ function DoneView({ language, rule, prepared, backToCv, onEdit, onClose }: { lan
           })}
         </div>
         {sentToTab && (
-          <p role="status" className="mt-2.5 rounded-lg border border-emerald-400/30 bg-emerald-400/[0.08] px-3 py-2 text-[12px] font-semibold text-emerald-200">
+          <p role="status" className="ph-alert ph-alert--ok mt-2.5">
             {tr ? "Fotoğraf açık CV sekmenize eklendi. Bu sekmeyi kapatıp CV'nize dönebilirsiniz." : "The photo was added to your open CV tab. You can close this tab and return to your CV."}
           </p>
         )}
         {handoffErr && (
-          <p role="alert" className="mt-2.5 rounded-lg border border-amber-400/25 bg-amber-400/[0.07] px-3 py-2 text-[12px] text-amber-200">
+          <p role="alert" className="ph-alert ph-alert--warn mt-2.5">
             {tr ? "Fotoğraf CV'ye otomatik aktarılamadı. Önce «İndir» ile kaydedin, sonra CV Oluştur'da fotoğraf alanından ekleyin." : "The photo couldn't be passed to the CV automatically. Download it first, then add it from the CV photo slot."}
           </p>
         )}

@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Loader2, Trash2 } from "lucide-react";
+import { ArrowRight, Loader2, SlidersHorizontal, Trash2 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { Collapsible } from "../common/Collapsible";
+import { DropMenu, Slider } from "./photo/fields";
 import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
 import { useToolPageContext } from "../common/toolPageContext";
+import { PhotoFileCard, PhotoResultSummary, SizeGainTiles } from "./photo/photoKit";
 import { ToolResultPanel } from "../common/ToolResultPanel";
 import { ValueMomentNudge } from "./ValueMomentNudge";
 import { zipStore } from "../../lib/zipStore";
@@ -255,19 +257,19 @@ export function ImageCompressTool({ language }: { language: Language }) {
         processedOnDevice
         onClose={() => setResult(null)}
       >
-        {saved > 0 ? (
-          <p className="mt-5 text-[13px] font-semibold text-emerald-200">
-            {humanSize(result.inBytes)} → {humanSize(result.outBytes)}{" "}
-            <span className="text-emerald-300">({tr ? `%${pct} küçüldü` : `${pct}% smaller`})</span>
-          </p>
-        ) : saved < 0 ? (
-          <p className="mt-5 rounded-lg border border-amber-500/25 bg-amber-500/[0.07] px-3 py-2 text-left text-[13px] font-semibold text-amber-200">
+        {files.length === 1 && result.blob.type.startsWith("image/") ? (
+          <PhotoResultSummary tr={tr} beforeUrl={files[0]!.previewUrl} afterBlob={result.blob} beforeBytes={result.inBytes} />
+        ) : (
+          <div className="ph-result"><SizeGainTiles tr={tr} beforeBytes={result.inBytes} afterBytes={result.outBytes} /></div>
+        )}
+        {saved > 0 ? null : saved < 0 ? (
+          <p className="ph-alert ph-alert--warn mt-4 text-left">
             {tr
               ? `Dosya küçülmedi, büyüdü: ${humanSize(result.inBytes)} → ${humanSize(result.outBytes)}. Seçtiğiniz biçim bu görsel için daha büyük dosya üretiyor. Daha küçük sonuç için biçimi «Yüklenenle aynı biçim» seçip tekrar deneyin.`
               : `The file did not shrink, it grew: ${humanSize(result.inBytes)} → ${humanSize(result.outBytes)}. The chosen format makes a larger file for this image. For a smaller result, choose “Same format as uploaded” and try again.`}
           </p>
         ) : (
-          <p className="mt-5 text-[13px] font-semibold text-slate-300">
+          <p className="mt-4 text-[13px] font-semibold text-slate-300">
             {tr
               ? `Görselleriniz zaten optimize — ${humanSize(result.inBytes)} olarak korundu.`
               : `Your images were already optimized — kept at ${humanSize(result.inBytes)}.`}
@@ -343,29 +345,17 @@ export function ImageCompressTool({ language }: { language: Language }) {
               <span>
                 {tr ? "Seçilen görseller" : "Selected images"} — {files.length} {tr ? "görsel" : "images"} · {humanSize(totalIn)}
               </span>
-              <ul ref={listRef} className="space-y-2">
+              <ul ref={listRef} className="space-y-2.5">
                 {files.map((f) => (
-                  <li key={f.id} className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5">
-                    <img src={f.previewUrl} alt="" className="h-9 w-9 shrink-0 rounded-lg object-cover" />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-[13px] font-medium text-slate-100">{f.file.name}</p>
-                      <p className="text-[12px] text-slate-400">{humanSize(f.file.size)}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => remove(f.id)}
-                      aria-label={tr ? "Kaldır" : "Remove"}
-                      className="shrink-0 rounded-md p-1.5 text-slate-400 transition hover:bg-red-500/10 hover:text-red-400"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
+                  <li key={f.id}>
+                    <PhotoFileCard tr={tr} previewUrl={f.previewUrl} name={f.file.name} bytes={f.file.size} onRemove={() => remove(f.id)} />
                   </li>
                 ))}
               </ul>
               <button
                 type="button"
                 onClick={reset}
-                className="mt-1 inline-flex w-fit items-center gap-1 rounded-lg px-2 py-1 text-[12px] font-semibold text-slate-400 transition hover:bg-red-500/10 hover:text-red-300"
+                className="ph-chip mt-1 w-fit cursor-pointer transition hover:border-red-400/60 hover:text-red-300"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 {tr ? "Tümünü sil" : "Clear all"}
@@ -377,26 +367,14 @@ export function ImageCompressTool({ language }: { language: Language }) {
                 aranan şeydir; ama varsayılanı değiştirmiyoruz. */}
             <div className="field field--full">
               <span>{tr ? "Nasıl küçültelim?" : "How should we shrink it?"}</span>
-              <div className="grid grid-cols-2 gap-2">
-                {([
-                  { id: "quality" as Mode, tr: "Kaliteyi ben seçeyim", en: "I'll pick the quality" },
-                  { id: "target" as Mode, tr: "Dosya şu boyutun altına insin", en: "Keep the file under a size" },
-                ]).map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setMode(m.id)}
-                    aria-pressed={mode === m.id}
-                    className={`rounded-xl border px-3 py-2.5 text-[13px] font-semibold transition ${
-                      mode === m.id
-                        ? "border-cyan-400/50 bg-cyan-400/10 text-cyan-200"
-                        : "border-white/[0.08] bg-white/[0.02] text-slate-300 hover:border-white/20"
-                    }`}
-                  >
-                    {tr ? m.tr : m.en}
-                  </button>
-                ))}
-              </div>
+              <DropMenu
+                value={mode}
+                onChange={setMode}
+                options={[
+                  { id: "quality" as Mode, text: tr ? "Kaliteyi ben seçeyim" : "I'll pick the quality" },
+                  { id: "target" as Mode, text: tr ? "Dosya şu boyutun altına insin" : "Keep the file under a size" },
+                ]}
+              />
               <span className="field-hint">
                 {mode === "target"
                   ? tr
@@ -411,23 +389,14 @@ export function ImageCompressTool({ language }: { language: Language }) {
             {mode === "target" && (
               <div className="field field--full">
                 <span>{tr ? "Dosya en fazla kaç KB olsun?" : "How many KB at most?"}</span>
-                <div className="flex flex-wrap gap-2">
-                  {TARGET_PRESETS_KB.map((kb) => (
-                    <button
-                      key={kb}
-                      type="button"
-                      onClick={() => setTargetKb(kb)}
-                      aria-pressed={targetKb === kb}
-                      className={`rounded-lg border px-3 py-1.5 text-[12px] font-semibold transition ${
-                        targetKb === kb
-                          ? "border-cyan-400/50 bg-cyan-400/10 text-cyan-200"
-                          : "border-white/[0.08] bg-white/[0.02] text-slate-300 hover:border-white/20"
-                      }`}
-                    >
-                      {kb >= 1024 ? `${kb / 1024} MB` : `${kb} KB`}
-                    </button>
-                  ))}
-                </div>
+                <DropMenu
+                  value={TARGET_PRESETS_KB.includes(targetKb) ? targetKb : -1}
+                  onChange={(v) => { if (v > 0) setTargetKb(v); }}
+                  options={[
+                    ...TARGET_PRESETS_KB.map((kb) => ({ id: kb, text: kb >= 1024 ? `${kb / 1024} MB` : `${kb} KB` })),
+                    ...(TARGET_PRESETS_KB.includes(targetKb) ? [] : [{ id: -1, text: `${targetKb} KB`, hint: tr ? "Kendi yazdığınız değer" : "Your own value" }]),
+                  ]}
+                />
                 <input
                   type="number"
                   min={5}
@@ -446,66 +415,68 @@ export function ImageCompressTool({ language }: { language: Language }) {
             )}
 
             {mode === "quality" && (
-            <label className="field field--full">
-              <span>
-                {tr ? "Görüntü kalitesi" : "Picture quality"}: <span className="text-nb-accent">%{quality}</span>
-              </span>
-              <input
-                type="range"
+            <div className="field--full">
+              <Slider
+                label={tr ? "Görüntü kalitesi" : "Picture quality"}
+                value={quality}
                 min={20}
                 max={95}
                 step={5}
-                value={quality}
+                unit="%"
                 disabled={format === "image/png"}
-                onChange={(e) => setQuality(Number(e.target.value))}
-                className="accent-cyan-500 disabled:opacity-40"
-                style={{ padding: 0, border: 0, background: "transparent" }}
+                onChange={setQuality}
+                hint={format === "image/png"
+                  ? tr
+                    ? "PNG dosyalarında bu çubuk çalışmaz. Daha çok küçülsün istiyorsanız aşağıdan dosya türünü JPEG veya WebP yapın."
+                    : "PNG is lossless — the quality slider has no effect. Pick WebP or JPEG as the format for the biggest savings."
+                  : tr
+                    ? "Yüksek kalite = daha net ama büyük dosya. Çoğu fotoğrafta %70 civarı gözle fark edilmez, dosyayı ciddi küçültür. Çok düşürürseniz yazılar bozulur."
+                    : "Around 70% gives a big size reduction with loss that's usually invisible for photos. Below that, text and fine detail degrade first."}
               />
-              <span className="field-hint">
-                {format === "image/png"
-                    ? tr
-                      ? "PNG dosyalarında bu çubuk çalışmaz. Daha çok küçülsün istiyorsanız aşağıdan dosya türünü JPEG veya WebP yapın."
-                      : "PNG is lossless — the quality slider has no effect. Pick WebP or JPEG as the format for the biggest savings."
-                    : tr
-                      ? "Yüksek kalite = daha net ama büyük dosya. Çoğu fotoğrafta %70 civarı gözle fark edilmez, dosyayı ciddi küçültür. Çok düşürürseniz yazılar bozulur."
-                      : "Around 70% gives a big size reduction with loss that's usually invisible for photos. Below that, text and fine detail degrade first."}
-              </span>
-            </label>
+            </div>
             )}
 
             <div className="field--full">
-              <Collapsible title={tr ? "Dosya türü ve fotoğraf küçültme (çoğu kişi dokunmaz)" : "File type and photo shrinking (most people skip this)"} summary={`${format === "auto" ? (tr ? "Aynı tür" : "Same format") : format.replace("image/", "").toUpperCase()} · ${maxDim ? tr ? "küçültülür" : "shrunk" : tr ? "küçültme yok" : "no shrinking"}${mode === "quality" && format !== "image/png" ? " · %" + quality : ""}`}>
+              <Collapsible icon={<SlidersHorizontal className="h-4 w-4" />} title={tr ? "Dosya türü ve fotoğraf küçültme (çoğu kişi dokunmaz)" : "File type and photo shrinking (most people skip this)"} summary={`${format === "auto" ? (tr ? "Aynı tür" : "Same format") : format.replace("image/", "").toUpperCase()} · ${maxDim ? tr ? "küçültülür" : "shrunk" : tr ? "küçültme yok" : "no shrinking"}${mode === "quality" && format !== "image/png" ? " · %" + quality : ""}`}>
                 <div className="grid gap-4 sm:grid-cols-2">
-            <label className="field">
+            <div className="field">
               <span>{tr ? "Dosya türü" : "File type"}</span>
-              <select value={format} onChange={(e) => setFormat(e.target.value as Format)}>
-                <option value="auto">{tr ? "Yüklediğinizle aynı (önerilen)" : "Same as uploaded (recommended)"}</option>
-                <option value="image/webp">{tr ? "WebP — en küçük dosya (.webp)" : "WebP — smallest file (.webp)"}</option>
-                <option value="image/jpeg">{tr ? "JPEG — her yerde açılır (.jpg)" : "JPEG — opens everywhere (.jpg)"}</option>
-                <option value="image/png">{tr ? "PNG — kayıpsız, dosya büyük olur (.png)" : "PNG — lossless, larger file (.png)"}</option>
-              </select>
+<DropMenu
+                value={format}
+                onChange={setFormat}
+                options={[
+                  { id: "auto" as Format, text: tr ? "Yüklediğinizle aynı (önerilen)" : "Same as uploaded (recommended)" },
+                  { id: "image/webp" as Format, text: "WebP", hint: tr ? "En küçük dosya (.webp)" : "Smallest file (.webp)" },
+                  { id: "image/jpeg" as Format, text: "JPEG", hint: tr ? "Her yerde açılır (.jpg)" : "Opens everywhere (.jpg)" },
+                  { id: "image/png" as Format, text: "PNG", hint: tr ? "Kayıpsız, dosya büyük (.png)" : "Lossless, larger file (.png)" },
+                ]}
+              />
               <span className="field-hint">
                 {tr
                   ? "Emin değilseniz «Yüklediğinizle aynı» bırakın. Sonuç orijinalden büyük çıkarsa dosyanız olduğu gibi korunur."
                   : "If the result would be larger than the original, your file is kept as-is — nothing ever grows."}
               </span>
-            </label>
+            </div>
 
-            <label className="field">
+            <div className="field">
               <span>{tr ? "Fotoğraf ne kadar küçülsün?" : "How much should the photo shrink?"}</span>
-              <select value={maxDim} onChange={(e) => setMaxDim(Number(e.target.value))}>
-                <option value={0}>{tr ? "Hiç küçültme (olduğu gibi kalsın)" : "Don't shrink (keep as is)"}</option>
-                <option value={2560}>{tr ? "Az küçült — çok net kalır" : "Shrink a little — stays very sharp"}</option>
-                <option value={1920}>{tr ? "Orta — ekranda ve e-postada rahat" : "Medium — fine on screen and email"}</option>
-                <option value={1280}>{tr ? "Çok küçült — hızlı gönderim" : "Shrink a lot — quick to send"}</option>
-                <option value={800}>{tr ? "En küçük — küçük önizleme için" : "Smallest — for small previews"}</option>
-              </select>
+<DropMenu
+                value={maxDim}
+                onChange={setMaxDim}
+                options={[
+                  { id: 0, text: tr ? "Hiç küçültme" : "Don't shrink", hint: tr ? "Olduğu gibi kalsın" : "Keep as is" },
+                  { id: 2560, text: tr ? "Az küçült" : "A little", hint: tr ? "Çok net kalır" : "Stays very sharp" },
+                  { id: 1920, text: tr ? "Orta" : "Medium", hint: tr ? "Ekranda ve e-postada rahat" : "Fine on screen and email" },
+                  { id: 1280, text: tr ? "Çok küçült" : "A lot", hint: tr ? "Hızlı gönderim" : "Quick to send" },
+                  { id: 800, text: tr ? "En küçük" : "Smallest", hint: tr ? "Küçük önizleme için" : "For small previews" },
+                ]}
+              />
               <span className="field-hint">
                 {tr
                   ? "Fotoğrafı küçültmek dosya boyutunu en çok azaltan ayardır. Başvuru için net kalması gerekiyorsa «Hiç küçültme» deyin."
                   : "Reducing the dimensions is what shrinks the file size the most."}
               </span>
-            </label>
+            </div>
 
 
                 </div>
@@ -515,19 +486,22 @@ export function ImageCompressTool({ language }: { language: Language }) {
         )}
 
         {error && (
-          <p className="field--full rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300">
+          <p role="alert" className="field--full ph-alert ph-alert--error">
             {error}
           </p>
         )}
 
-        <button type="button" className="primary-action" onClick={() => void run()} disabled={busy || files.length === 0}>
+        <button type="button" className="primary-action" data-busy={busy ? "true" : undefined} onClick={() => void run()} disabled={busy || files.length === 0}>
           {busy ? (
             <span className="inline-flex items-center gap-2">
               <Loader2 className="h-4 w-4 animate-spin" />
               {tr ? "İşleniyor…" : "Processing…"}
             </span>
           ) : (
-            tr ? "Sıkıştır" : "Compress"
+            <span className="inline-flex items-center justify-center gap-2">
+              {tr ? "Sıkıştır" : "Compress"}
+              <ArrowRight className="ph-cta-arrow h-4 w-4" aria-hidden />
+            </span>
           )}
         </button>
       </div>

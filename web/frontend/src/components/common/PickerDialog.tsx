@@ -155,9 +155,11 @@ export function PickerDialog(p: {
               className="min-h-[44px] w-full rounded-xl border border-white/15 bg-white/10 pl-9 pr-3 text-[14px] text-white placeholder:text-slate-400 focus:border-teal-300/60 focus:outline-none"
             />
           </label>
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label={labels.title}>
+          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible" role="tablist" aria-label={labels.title}>
             {[{ id: "all", label: labels.all } as PickerGroup, ...groups].map((g) => {
               const on = group === g.id;
+              const count = g.id === "all" ? items.length : items.filter((it) => it.groupId === g.id).length;
+              const GIcon = g.Icon;
               return (
                 <button
                   key={g.id}
@@ -165,11 +167,15 @@ export function PickerDialog(p: {
                   role="tab"
                   aria-selected={on}
                   onClick={() => setGroup(g.id)}
-                  className={`min-h-[36px] rounded-full border px-3.5 text-[13px] font-semibold transition ${
-                    on ? "border-teal-300/70 bg-teal-400/25 text-white" : "border-white/15 bg-white/[0.06] text-slate-200 hover:border-white/35"
+                  className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl border px-3.5 text-[13.5px] font-bold transition ${
+                    on
+                      ? "border-transparent bg-gradient-to-br from-teal-300 to-sky-500 text-slate-950 shadow-[0_8px_20px_-8px_rgba(45,212,191,0.8)]"
+                      : "border-white/15 bg-white/[0.06] text-slate-100 hover:border-white/35 hover:bg-white/[0.12]"
                   }`}
                 >
-                  {g.label}
+                  {GIcon ? <GIcon className="h-4 w-4 shrink-0" aria-hidden /> : null}
+                  <span className="whitespace-nowrap">{g.label}</span>
+                  <span className={`rounded-md px-1.5 py-0.5 text-[11px] font-extrabold ${on ? "bg-slate-950/15 text-slate-900" : "bg-white/10 text-slate-300"}`}>{count}</span>
                 </button>
               );
             })}
@@ -199,24 +205,24 @@ export function PickerButton(p: {
   const { label, value, placeholder, Icon, badge, onOpen, hint } = p;
   return (
     <div className="photo-skin">
-      <p className="mb-1.5 text-[13px] font-semibold text-slate-300">{label}</p>
+      {label ? <p className="mb-1.5 text-[13px] font-bold text-slate-300">{label}</p> : null}
       <button
         type="button"
         onClick={onOpen}
         aria-haspopup="dialog"
-        className="group flex min-h-[60px] w-full items-center gap-3 rounded-2xl border border-teal-300/40 bg-gradient-to-r from-teal-400/[0.12] to-indigo-400/[0.10] px-5 py-3 text-left transition hover:border-teal-400/50 hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-400"
+        className="ph-pick group"
       >
         {Icon && (
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-300 to-sky-500 text-slate-950 shadow-lg">
+          <span className="ph-pick__icon">
             <Icon className="h-5 w-5" aria-hidden />
           </span>
         )}
         <span className="min-w-0 flex-1">
-          <span className={`block truncate text-[15px] font-bold ${value ? "text-white" : "text-slate-100"}`}>{value || placeholder}</span>
-          {hint && <span className="mt-0.5 block truncate text-[12px] text-slate-300">{hint}</span>}
+          <span className="ph-pick__value" data-empty={value ? undefined : "true"}>{value || placeholder}</span>
+          {hint && <span className="ph-pick__hint">{hint}</span>}
         </span>
         {badge}
-        <ChevronDown className="h-5 w-5 shrink-0 text-slate-400 transition group-hover:text-teal-300" aria-hidden />
+        <span className="ph-menu__chev"><ChevronDown className="h-4 w-4" aria-hidden /></span>
       </button>
     </div>
   );

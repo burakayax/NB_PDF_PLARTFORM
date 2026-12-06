@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Loader2, Ruler, Trash2 } from "lucide-react";
+import { ArrowRight, Loader2, Ruler, SlidersHorizontal } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { Collapsible } from "../common/Collapsible";
+import { DropMenu } from "./photo/fields";
 import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
 import { PickerButton, PickerDialog, type PickerGroup, type PickerItem } from "../common/PickerDialog";
 import { useToolPageContext } from "../common/toolPageContext";
+import { PhotoFileCard, PhotoResultSummary } from "./photo/photoKit";
 import { ToolResultPanel } from "../common/ToolResultPanel";
 import { ValueMomentNudge } from "./ValueMomentNudge";
 import { extForFormat, type OutputFormat } from "../../lib/imageCompress";
@@ -74,7 +76,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
   const [fit, setFit] = useState<FitMode>("cover");
   const [background, setBackground] = useState("#ffffff");
   const [format, setFormat] = useState<Format>("auto");
-  const [quality, setQuality] = useState(85);
+  const quality = 100; // kullanıcıya sorulmaz: her zaman en iyi kalite
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
@@ -213,16 +215,9 @@ export function ImageResizeTool({ language }: { language: Language }) {
         processedOnDevice
         onClose={() => setResult(null)}
       >
-        <p className="mt-5 text-[13px] font-semibold text-emerald-200">
-          {result.width} × {result.height} px · {humanSize(result.outBytes)}
-          {result.outBytes < result.inBytes ? (
-            <span className="text-emerald-300">
-              {" "}({tr ? "önce" : "was"} {humanSize(result.inBytes)})
-            </span>
-          ) : null}
-        </p>
+        <PhotoResultSummary tr={tr} beforeUrl={previewUrl} afterBlob={result.blob} beforeBytes={result.inBytes} beforeDims={srcDims} />
         {result.upscaled && (
-          <p className="mt-1 text-[12px] text-amber-300/90">
+          <p className="ph-alert ph-alert--warn mt-4 text-left">
             {tr
               ? "Görsel kaynağından büyütüldü — kayıp detay geri getirilemez, en iyi netlik için işlendi."
               : "The image was enlarged beyond its source — lost detail cannot be recreated; it was sharpened for the best result."}
@@ -264,51 +259,10 @@ export function ImageResizeTool({ language }: { language: Language }) {
                   fotoğrafın doğru fotoğraf olup olmadığı görülemiyordu. Önizleme
                   seçilen hedef ORANINDA gösterilir; kullanıcı daha düğmeye basmadan
                   çıktının biçimini görür. */}
-              <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-3">
-                <div className="flex items-start gap-3">
-                  {previewUrl && (
-                    <div
-                      className="shrink-0 overflow-hidden rounded-lg bg-[#0b0f1a] ring-1 ring-white/10"
-                      style={{
-                        width: 112,
-                        height: Math.round((112 * Math.max(1, height)) / Math.max(1, width)),
-                        maxHeight: 190,
-                      }}
-                    >
-                      <img
-                        src={previewUrl}
-                        alt={tr ? "Seçilen görselin önizlemesi" : "Preview of the selected image"}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13px] font-medium text-slate-100">{file.name}</p>
-                    <p className="mt-0.5 text-[12px] text-slate-400">
-                      {srcDims ? `${srcDims.w} × ${srcDims.h} px · ` : ""}
-                      {humanSize(file.size)}
-                    </p>
-                    <p className="mt-2 text-[12px] text-slate-400">
-                      {tr ? "Çıkacak ölçü" : "Output size"}:{" "}
-                      <span className="font-semibold text-nb-accent">
-                        {width} × {height} px
-                      </span>
-                    </p>
-                    <p className="mt-1 text-[12px] text-slate-500">
-                      {tr
-                        ? "Önizleme seçtiğiniz oranda gösterilir."
-                        : "The preview is shown at the ratio you selected."}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={reset}
-                      className="mt-2 inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[12px] font-semibold text-slate-400 transition hover:bg-red-500/10 hover:text-red-300"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                      {tr ? "Kaldır" : "Remove"}
-                    </button>
-                  </div>
-                </div>
+              <PhotoFileCard tr={tr} previewUrl={previewUrl} name={file.name} dims={srcDims} bytes={file.size} onRemove={reset} />
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[12.5px] font-semibold text-slate-300">{tr ? "Çıkacak ölçü" : "Output size"}</span>
+                <span className="ph-chip ph-chip--accent">{width} × {height} px</span>
               </div>
             </div>
 
@@ -385,17 +339,21 @@ export function ImageResizeTool({ language }: { language: Language }) {
             </div>
 
             <div className="field--full">
-              <Collapsible title={tr ? "Fotoğrafın oturuşu, dosya türü, kalite (çoğu kişi dokunmaz)" : "Fit, file type, quality (most people skip this)"} summary={`${tr ? { cover: "Fazlası kırpılır", contain: "Boşluk eklenir", stretch: "Esnetilir" }[fit] : { cover: "Excess cropped", contain: "Padding added", stretch: "Stretched" }[fit]} · ${format === "auto" ? (tr ? "aynı tür" : "same format") : format.replace("image/", "").toUpperCase()}${format !== "image/png" ? " · %" + quality : ""}`}>
+              <Collapsible icon={<SlidersHorizontal className="h-4 w-4" />} title={tr ? "Fotoğrafın oturuşu ve dosya türü (çoğu kişi dokunmaz)" : "Fit and file type (most people skip this)"} summary={`${tr ? { cover: "Fazlası kırpılır", contain: "Boşluk eklenir", stretch: "Esnetilir" }[fit] : { cover: "Excess cropped", contain: "Padding added", stretch: "Stretched" }[fit]} · ${format === "auto" ? (tr ? "aynı tür" : "same format") : format.replace("image/", "").toUpperCase()}`}>
                 <div className="grid gap-4 sm:grid-cols-2">
-            <label className="field">
+            <div className="field field--full">
               <span>{tr ? "Fotoğraf bu ölçüye nasıl otursun?" : "How should the photo fit this size?"}</span>
-              <select value={fit} onChange={(e) => setFit(e.target.value as FitMode)}>
-                <option value="cover">{tr ? "Tam doldursun, taşan kenarlar kesilsin (önerilen)" : "Fill fully, trim the overflow (recommended)"}</option>
-                <option value="contain">{tr ? "Fotoğrafın tamamı görünsün, kenarlara boşluk eklensin" : "Show the whole photo, add empty bands"}</option>
-                <option value="stretch">{tr ? "Esnet (görüntü bozulabilir)" : "Stretch (may distort)"}</option>
-              </select>
+              <DropMenu
+                value={fit}
+                onChange={setFit}
+                options={[
+                  { id: "cover" as FitMode, text: tr ? "Tam doldursun, taşan kenarlar kesilsin" : "Fill fully, trim the overflow", hint: tr ? "Önerilen" : "Recommended" },
+                  { id: "contain" as FitMode, text: tr ? "Tamamı görünsün, kenarlara boşluk eklensin" : "Show the whole photo, add empty bands" },
+                  { id: "stretch" as FitMode, text: tr ? "Esnet" : "Stretch", hint: tr ? "Görüntü bozulabilir" : "May distort" },
+                ]}
+              />
               <span className="field-hint">{tr ? fitHint[fit].tr : fitHint[fit].en}</span>
-            </label>
+            </div>
 
             {fit === "contain" ? (
               <label className="field">
@@ -404,44 +362,26 @@ export function ImageResizeTool({ language }: { language: Language }) {
               </label>
             ) : null}
 
-            <label className="field">
+            <div className="field">
               <span>{tr ? "Dosya türü" : "File type"}</span>
-              <select value={format} onChange={(e) => setFormat(e.target.value as Format)}>
-                <option value="auto">{tr ? "Yüklediğinizle aynı (önerilen)" : "Same as uploaded (recommended)"}</option>
-                <option value="image/webp">{tr ? "WebP — küçük dosya (.webp)" : "WebP — small file (.webp)"}</option>
-                <option value="image/jpeg">{tr ? "JPEG — her yerde açılır (.jpg)" : "JPEG — opens everywhere (.jpg)"}</option>
-                <option value="image/png">{tr ? "PNG — kayıpsız, dosya büyük (.png)" : "PNG — lossless, larger file (.png)"}</option>
-              </select>
-            </label>
-
-            <label className="field">
-              <span>
-                {tr ? "Görüntü kalitesi" : "Picture quality"}: <span className="text-nb-accent">%{quality}</span>
-              </span>
-              <input
-                type="range"
-                min={40}
-                max={95}
-                step={5}
-                value={quality}
-                disabled={format === "image/png"}
-                onChange={(e) => setQuality(Number(e.target.value))}
-                className="accent-cyan-500 disabled:opacity-40"
-                style={{ padding: 0, border: 0, background: "transparent" }}
+              <DropMenu
+                value={format}
+                onChange={setFormat}
+                options={[
+                  { id: "auto" as Format, text: tr ? "Yüklediğinizle aynı (önerilen)" : "Same as uploaded (recommended)" },
+                  { id: "image/webp" as Format, text: "WebP", hint: tr ? "Küçük dosya (.webp)" : "Small file (.webp)" },
+                  { id: "image/jpeg" as Format, text: "JPEG", hint: tr ? "Her yerde açılır (.jpg)" : "Opens everywhere (.jpg)" },
+                  { id: "image/png" as Format, text: "PNG", hint: tr ? "Kayıpsız, dosya büyük (.png)" : "Lossless, larger file (.png)" },
+                ]}
               />
-              <span className="field-hint">
-                {format === "image/png"
-                  ? tr ? "PNG her zaman en yüksek kalitededir; bu ayar çalışmaz." : "PNG is lossless — the quality slider has no effect."
-                  : tr ? "Yüksek kalite daha net ama daha büyük dosya demektir. Emin değilseniz olduğu gibi bırakın." : "Scaling uses a Lanczos filter — sharper than the browser's built-in scaling."}
-              </span>
-            </label>
+            </div>
 
                 </div>
               </Collapsible>
             </div>
 
             {srcDims && (width > srcDims.w || height > srcDims.h) ? (
-              <p className="field--full text-[12px] font-medium text-amber-300/90">
+              <p role="note" className="field--full ph-alert ph-alert--warn">
                 {tr
                   ? `Kaynak ${srcDims.w} × ${srcDims.h} piksel — istediğiniz ölçü daha büyük. Büyütme yeni detay yaratmaz.`
                   : `Source is ${srcDims.w} × ${srcDims.h} px — your target is larger. Enlarging cannot create new detail.`}
@@ -451,19 +391,22 @@ export function ImageResizeTool({ language }: { language: Language }) {
         )}
 
         {error && (
-          <p className="field--full rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300">
+          <p role="alert" className="field--full ph-alert ph-alert--error">
             {error}
           </p>
         )}
 
-        <button type="button" className="primary-action" onClick={() => void run()} disabled={busy || !file}>
+        <button type="button" className="primary-action" data-busy={busy ? "true" : undefined} onClick={() => void run()} disabled={busy || !file}>
           {busy ? (
             <span className="inline-flex items-center gap-2">
               <Loader2 className="h-4 w-4 animate-spin" />
               {tr ? "Boyutlandırılıyor…" : "Resizing…"}
             </span>
           ) : (
-            tr ? "Boyutlandır" : "Resize"
+            <span className="inline-flex items-center justify-center gap-2">
+              {tr ? "Boyutlandır" : "Resize"}
+              <ArrowRight className="ph-cta-arrow h-4 w-4" aria-hidden />
+            </span>
           )}
         </button>
       </div>
