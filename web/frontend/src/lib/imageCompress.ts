@@ -87,7 +87,41 @@ export type Decoded = {
  * Görseli çöz. `createImageBitmap` tercih edilir: <img>'den hızlıdır ve
  * `imageOrientation` ile EXIF dönüşünü uygular (yan yatmış fotoğraf sorunu).
  */
+export class ImageDamagedError extends Error {
+  constructor() {
+    super("Image file is damaged or incomplete.");
+    this.name = "ImageDamagedError";
+  }
+}
+
+/** EXIF küçük resmi en çok ~64 KB olur; bunun ötesindeki bir bitiş işareti ana görüntüye aittir. */
+const JPEG_THUMB_ZONE = 70_000;
+
+/**
+ * Yarım inmiş (kesik) JPEG mi? Tarayıcı kesik JPEG'i hata vermeden "kısmen" çizer; sonuç
+ * gri/boş bir görsel olur ve kullanıcı bunu başarılı işlem sanır. Sağlam JPEG'de bitiş işareti
+ * (FFD9) ya dosyanın sonundadır ya da (Android "hareketli fotoğraf" gibi sonuna video eklenmiş
+ * dosyalarda) küçük resim bölgesinin ötesinde bir yerdedir. İkisi de yoksa dosya kesiktir.
+ */
+export async function isTruncatedJpeg(file: Blob): Promise<boolean> {
+  if (file.size < 4) return false;
+  const head = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+  if (head[0] !== 0xff || head[1] !== 0xd8) return false; // JPEG değil
+  const tailStart = Math.max(0, file.size - 2048);
+  const tail = new Uint8Array(await file.slice(tailStart).arrayBuffer());
+  for (let i = tail.length - 2; i >= 0; i--) {
+    if (tail[i] === 0xff && tail[i + 1] === 0xd9) return false;
+  }
+  if (tailStart <= JPEG_THUMB_ZONE) return true;
+  const mid = new Uint8Array(await file.slice(JPEG_THUMB_ZONE, tailStart).arrayBuffer());
+  for (let i = 0; i < mid.length - 1; i++) {
+    if (mid[i] === 0xff && mid[i + 1] === 0xd9) return false;
+  }
+  return true;
+}
+
 export async function decodeImage(file: File): Promise<Decoded> {
+  if (await isTruncatedJpeg(file)) throw new ImageDamagedError();
   if (typeof createImageBitmap === "function") {
     try {
       const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
