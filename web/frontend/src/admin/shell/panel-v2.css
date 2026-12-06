@@ -1,0 +1,42 @@
+/* Yönetim paneli v2 renkleri. Koyu varsayılan; açık tema [data-theme="light"] ile. */
+.pv2 {
+  --pv-zemin: #0a0e1a;
+  --pv-yan: #0d1220;
+  --pv-yuzey: #121829;
+  --pv-yuzey2: #19213a;
+  --pv-cizgi: #222b45;
+  --pv-yazi: #edf1fa;
+  --pv-soluk: #96a2bd;
+  --pv-ana: #5b93ff;
+  --pv-ana-z: rgba(91, 147, 255, 0.14);
+  --pv-yesil: #4ad3a0;
+  --pv-yesil-z: rgba(74, 211, 160, 0.12);
+  --pv-kirmizi: #ff8089;
+  --pv-sari: #f4bc50;
+  --pv-sari-z: rgba(244, 188, 80, 0.1);
+  --pv-sari-c: rgba(244, 188, 80, 0.3);
+  color-scheme: dark;
+}
+[data-theme="light"] .pv2 {
+  --pv-zemin: #f5f6fa;
+  --pv-yan: #ffffff;
+  --pv-yuzey: #ffffff;
+  --pv-yuzey2: #f1f3f8;
+  --pv-cizgi: #e6e9f1;
+  --pv-yazi: #101828;
+  --pv-soluk: #5b667c;
+  --pv-ana: #1c5fd6;
+  --pv-ana-z: rgba(28, 95, 214, 0.09);
+  --pv-yesil: #07734f;
+  --pv-yesil-z: #e4f6ee;
+  --pv-kirmizi: #bb2536;
+  --pv-sari: #855600;
+  --pv-sari-z: #fff7e2;
+  --pv-sari-c: #f0d58d;
+  color-scheme: light;
+}
+.pv2 { background: var(--pv-zemin); color: var(--pv-yazi); }
+.pv2 select { color-scheme: dark; }
+[data-theme="light"] .pv2 select { color-scheme: light; }
+.pv2 select option { background: #0f172a; color: #f1f5f9; }
+[data-theme="light"] .pv2 select option { background: #fff; color: #101828; }

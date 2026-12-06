@@ -91,7 +91,18 @@ import {
   adminInputClass,
   type AdminSaveStripState,
 } from "./mosaic/adminPrimitives";
-import { MosaicLayout, withNavIcon, type MosaicNavGroup } from "./mosaic/MosaicLayout";
+import { PanelShell } from "./shell/PanelShell";
+import { SubTabs, BackToSettings } from "./shell/SubTabs";
+import { SettingsHub } from "./shell/SettingsHub";
+import { TodayHome } from "./dashboard/TodayHome";
+import {
+  firstTabOfPage,
+  pageById,
+  pageOfTab,
+  settingsEntryOfTab,
+  type AdminTabId,
+  type PanelPageId,
+} from "./shell/panelNav";
 import { ToolRatingsTab } from "./ratings/ToolRatingsTab";
 import { UserJourneyTab } from "./journey/UserJourneyTab";
 import { ConsentLogTab } from "./compliance/ConsentLogTab";
@@ -102,27 +113,6 @@ import { PackagesTab } from "./packages/PackagesTab";
 import { AdminToaster } from "./AdminToaster";
 import { DemoAccountsTab } from "./demo/DemoAccountsTab";
 import { readAccessToken } from "../lib/accessTokenStore";
-
-type AdminTabId =
-  | "dashboard"
-  | "users"
-  | "payments"
-  | "demo"
-  | "cmd-mkt"
-  | "cmd-coupons"
-  | "cmd-emails"
-  | "cmd-social"
-  | "packages"
-  | "TOOLS"
-  | "content"
-  | "media"
-  | "settings"
-  | "analytics"
-  | "ratings"
-  | "journeys"
-  | "consents"
-  | "autoheal"
-  | "audit";
 
 const ADMIN_UI_MODE_STORAGE_KEY = "nb-admin-ui-mode";
 
@@ -135,53 +125,6 @@ function readStoredAdminUiMode(): AdminUiMode {
   } catch {
     return "simple";
   }
-}
-
-const NAV_GROUPS: MosaicNavGroup[] = withNavIcon([
-  {
-    title: "Genel",
-    items: [
-      { id: "dashboard", label: "Kontrol paneli" },
-      { id: "users", label: "Kullanıcılar" },
-      { id: "payments", label: "Ödemeler ve iade" },
-      { id: "demo", label: "Demo hesapları" },
-    ],
-  },
-  {
-    title: "Büyüme",
-    items: [
-      { id: "cmd-mkt", label: "Pazarlama" },
-      { id: "cmd-coupons", label: "Kuponlar" },
-      { id: "cmd-emails", label: "E-postalar" },
-      { id: "cmd-social", label: "Sosyal medya" },
-      { id: "ratings", label: "Araç puanları" },
-      { id: "journeys", label: "Ziyaretçiler ve satışlar" },
-    ],
-  },
-  {
-    title: "Platform",
-    items: [
-      { id: "packages", label: "Paket & fiyat" },
-      { id: "TOOLS", label: "Araçlar" },
-      { id: "content", label: "İçerik" },
-      { id: "media", label: "Medya" },
-      { id: "settings", label: "Ayarlar" },
-      { id: "analytics", label: "Analitik" },
-      { id: "consents", label: "Onay kayıtları" },
-      { id: "autoheal", label: "Hata izleme" },
-      { id: "audit", label: "İşlem günlüğü" },
-    ],
-  },
-]);
-
-function adminTabLabel(id: AdminTabId): string {
-  for (const g of NAV_GROUPS) {
-    const f = g.items.find((i) => i.id === id);
-    if (f) {
-      return f.label;
-    }
-  }
-  return id;
 }
 
 function readToken(fallback: string) {
@@ -310,6 +253,11 @@ export function AdminPanel({
 }: AdminPanelProps) {
   const [tab, setTab] = useState<AdminTabId>("dashboard");
   const uiMode: AdminUiMode = "advanced";
+  const activePage = pageOfTab(tab);
+  const page = pageById(activePage);
+  const settingsEntry = settingsEntryOfTab(tab);
+  const subTabs = activePage === "ayarlar" ? (settingsEntry?.tabs ?? []) : page.tabs;
+  const goPage = useCallback((id: PanelPageId) => setTab(firstTabOfPage(id)), []);
   const [overview, setOverview] = useState<AdminOverview | null>(null);
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [pendingCmsMediaBind, setPendingCmsMediaBind] = useState<{
@@ -386,20 +334,21 @@ export function AdminPanel({
   }, [tab, accessToken]);
 
   return (
-    <MosaicLayout
-      navGroups={NAV_GROUPS}
-      activeId={tab}
-      onNavigate={(id) => setTab(id as AdminTabId)}
-      pageTitle={adminTabLabel(tab)}
-      pageSubtitle="NB PDF · yönetici konsolu"
+    <PanelShell
+      activePage={activePage}
+      onNavigate={goPage}
+      title={activePage === "ayarlar" && settingsEntry ? settingsEntry.label : page.label}
+      subtitle={activePage === "ayarlar" && settingsEntry ? undefined : page.subtitle}
       userEmail={userEmail}
       onExit={onExit}
       onLogout={onLogout}
-      simpleMode={false}
-      onSimpleMode={() => undefined}
     >
+      {activePage === "ayarlar" && tab !== "settings-hub" ? (
+        <BackToSettings label={settingsEntry?.label ?? ""} onBack={() => setTab("settings-hub")} />
+      ) : null}
+      <SubTabs tabs={subTabs} active={tab} onChange={setTab} />
       <div className="px-4 py-6 md:px-8">
-        <SectionIntro tab={tab} />
+        {tab !== "dashboard" && tab !== "settings-hub" ? <SectionIntro tab={tab} /> : null}
         {cmdErr && ["cmd-mkt", "cmd-coupons"].includes(tab) ? (
           <p className="mb-4 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-200">{cmdErr}</p>
         ) : null}
@@ -409,11 +358,17 @@ export function AdminPanel({
 
         {tab === "dashboard" ? (
           overview ? (
-            <AdminDashboardHome overview={overview} uiMode={uiMode} />
+            <TodayHome
+              overview={overview}
+              accessToken={accessToken}
+              onGo={setTab}
+              legacy={<AdminDashboardHome overview={overview} uiMode={uiMode} />}
+            />
           ) : (
-            <p className="text-slate-400">Özet yükleniyor…</p>
+            <p className="text-[var(--pv-soluk)]">Özet yükleniyor…</p>
           )
         ) : null}
+        {tab === "settings-hub" ? <SettingsHub onOpen={setTab} /> : null}
         {tab === "users" ? <AdminUserManagement accessToken={accessToken} uiMode={uiMode} /> : null}
         {tab === "payments" ? <PaymentsTab accessToken={accessToken} /> : null}
         {tab === "demo" ? <DemoAccountsTab accessToken={accessToken} /> : null}
@@ -565,7 +520,7 @@ export function AdminPanel({
         {tab === "audit" ? <AuditLogTab accessToken={accessToken} /> : null}
       </div>
       <AdminToaster />
-    </MosaicLayout>
+    </PanelShell>
   );
 }
 
