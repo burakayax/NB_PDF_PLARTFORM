@@ -1,13 +1,13 @@
 import { describe, it, expect } from "vitest";
 import { PDFDocument, degrees, PDFRawStream, PDFArray, decodePDFRawStream } from "pdf-lib";
 import UTIF from "utif2";
-import { applyAnnotations, applySignatures, imagesToPdf, type AnnotationItem } from "../lib/clientPdf";
+import { applyAnnotations, applySignatures, imagesToPdf, cropPdf, type AnnotationItem } from "../lib/clientPdf";
 import { pageFrame, uprightPlacement } from "../lib/pdfPageFrame";
 import { planGeometry, SIZE_PRESETS } from "../lib/imageResize";
 import { isTruncatedJpeg } from "../lib/imageCompress";
 import { tiffDpi, pageDataComplete } from "../lib/tiffPages";
 import { orderColumns, pageSpeechText, endParagraph } from "../lib/pdfSpeechText";
-import type { TextItem } from "../lib/pdfToUdf";
+import { itemsToParagraphs, type TextItem } from "../lib/pdfToUdf";
 
 // ─── Yardımcılar ──────────────────────────────────────────────────────────────
 const PNG2 = Uint8Array.from(
@@ -301,5 +301,40 @@ describe("Sesli okuma metni", () => {
       items.push(line(`${i * 10} TL`, 400, 780 - i * 14));
     }
     expect(orderColumns(items)).toHaveLength(1);
+  });
+});
+
+describe("cropPdf — döndürülmüş / kırpılmış sayfa", () => {
+  const r = { xNorm: 0, yNorm: 0, wNorm: 0.5, hNorm: 0.25 }; // görünen sol-üst çeyrek-yarım
+  const box = async (bytes: Uint8Array) => {
+    const b = (await PDFDocument.load(bytes)).getPage(0).getCropBox();
+    return [b.x, b.y, b.width, b.height];
+  };
+  it("döndürmesiz: sol-üst köşe", async () => {
+    expect(await box(await cropPdf(await pdfWith(0), r))).toEqual([0, 300, 150, 100]);
+  });
+  it("90 derece: görünen sol-üst, sayfada sol-alta karşılık gelir", async () => {
+    // görünen alan 400x300; kutu 200x75 → sayfa koordinatında 75 genişlik, 200 yükseklik
+    expect(await box(await cropPdf(await pdfWith(90), r))).toEqual([0, 0, 75, 200]);
+  });
+  it("180 ve 270 derece görünen alanın sol-üstünü alır", async () => {
+    expect(await box(await cropPdf(await pdfWith(180), r))).toEqual([150, 0, 150, 100]);
+    expect(await box(await cropPdf(await pdfWith(270), r))).toEqual([225, 200, 75, 200]);
+  });
+  it("önceden kırpılmış sayfada kırpma CropBox içine göre yapılır", async () => {
+    expect(await box(await cropPdf(await pdfWith(0, [50, 100, 200, 250]), r))).toEqual([50, 287.5, 100, 62.5]);
+  });
+});
+
+describe("PDF→UDF/Word metin sırası — iki sütun", () => {
+  it("itemsToParagraphs önce sol sütunu, sonra sağ sütunu verir", () => {
+    const mk = (str: string, x: number, y: number): TextItem => ({ str, x, y, w: str.length * 5.5, h: 11 });
+    const items: TextItem[] = [];
+    for (let i = 0; i < 8; i++) {
+      items.push(mk(`Sol sütun satırı ${i} uzun bir cümlenin devamı`, 60, 780 - i * 14));
+      items.push(mk(`Sağ sütun satırı ${i} uzun bir cümlenin devamı`, 320, 780 - i * 14));
+    }
+    const text = itemsToParagraphs(items).join(" ");
+    expect(text.indexOf("Sol sütun satırı 7")).toBeLessThan(text.indexOf("Sağ sütun satırı 0"));
   });
 });

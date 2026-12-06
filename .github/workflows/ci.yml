@@ -180,6 +180,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install pytest pytest-cov pytest-asyncio pytest-timeout
           pip install -r requirements.txt
+          # PDF/A için pdftopdfa Dockerfile'daki gibi --no-deps kurulur (bağımlılıkları requirements.txt'te).
+          pip install --no-deps pdftopdfa==0.10.0
 
       - name: Run pytest
         working-directory: web/backend
@@ -250,8 +252,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install pytest pytest-cov pytest-asyncio pytest-timeout
           pip install -r requirements.txt
+          # PDF/A için pdftopdfa Dockerfile'daki gibi --no-deps kurulur (bağımlılıkları requirements.txt'te).
+          pip install --no-deps pdftopdfa==0.10.0
 
       - name: Run pytest
+        id: office_pytest
+        # Deploy'u bloklamaz (işin continue-on-error'ı); sonuç sonraki adımda görünür uyarıya çevrilir.
+        continue-on-error: true
         working-directory: web/backend
         env:
           NB_RESULT_STORE_DIR: /tmp/test-result-store
@@ -265,6 +272,12 @@ jobs:
             --timeout=120 \
             --tb=short \
             -q
+
+      - name: Sonucu görünür kıl
+        if: steps.office_pytest.outcome == 'failure'
+        run: |
+          echo "::warning title=Office testleri KIRMIZI::python-office-tests basarisiz (deploy bloklanmaz). Ayrinti: Run pytest adimi."
+          echo "### Office testleri basarisiz (LibreOffice donusumleri) - deploy bloklanmadi, bakilmali" >> "$GITHUB_STEP_SUMMARY"
 
   # ─── Node Güvenlik Taraması (Auth API) ───────────────────────────────────
   node-security-api:

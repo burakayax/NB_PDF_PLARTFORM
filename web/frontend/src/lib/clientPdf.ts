@@ -600,12 +600,11 @@ function setPageCrop(page: ReturnType<PDFDocument["getPage"]>, crop: CropRect): 
   const wN = clamp01(crop.wNorm);
   const hN = clamp01(crop.hNorm);
   if (wN <= 0.001 || hN <= 0.001) throw new Error("Crop area is empty.");
-  const mb = page.getMediaBox();
-  const w = wN * mb.width;
-  const h = hN * mb.height;
-  const x = mb.x + xN * mb.width;
-  const y = mb.y + mb.height - yN * mb.height - h; // yNorm üst-tabanlı → pdf-lib alt-sol origin
-  page.setCropBox(x, y, w, h);
+  // Dikdörtgen okuyucuda GÖRÜNEN alana oranlıdır (sayfa döndürülmüş/önceden kırpılmış olabilir).
+  const fr = pageFrame(page);
+  const p1 = fr.toPdf(xN * fr.visW, yN * fr.visH);
+  const p2 = fr.toPdf((xN + wN) * fr.visW, (yN + hN) * fr.visH);
+  page.setCropBox(Math.min(p1.x, p2.x), Math.min(p1.y, p2.y), Math.abs(p2.x - p1.x), Math.abs(p2.y - p1.y));
 }
 
 /** KIRP — sayfaların görünür alanını (CropBox) daraltır. İçerik SİLİNMEZ (standart,
