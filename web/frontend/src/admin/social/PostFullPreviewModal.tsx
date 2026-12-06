@@ -40,30 +40,30 @@ export function PostFullPreviewModal({
   const current = slides.length > 0 ? slides[index] : post.imageUrl;
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-start justify-center overflow-y-auto bg-slate-950/90 p-4 sm:p-8" onClick={onClose} role="presentation">
+    <div className="fixed inset-0 z-[120] flex items-start justify-center overflow-y-auto bg-[var(--pv-yuzey)] p-4 sm:p-8" onClick={onClose} role="presentation">
       <div
-        className="relative w-full max-w-md overflow-hidden rounded-3xl border border-slate-700/60 bg-slate-900 shadow-2xl"
+        className="relative w-full max-w-md overflow-hidden rounded-3xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-label="Tam önizleme"
       >
         {/* Başlık satırı: platform + hesap. */}
-        <div className="flex items-center gap-3 border-b border-slate-700/50 px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-[var(--pv-cizgi)] px-4 py-3">
           <PlatformBadge platform={post.platform} size={36} />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-white">{accountLabel || brand.label}</p>
-            <p className="text-[11px] text-slate-400">
+            <p className="truncate text-sm font-semibold text-[var(--pv-yazi)]">{accountLabel || brand.label}</p>
+            <p className="text-[11px] text-[var(--pv-soluk)]">
               {brand.label}
               {slides.length > 0 ? ` · kaydırmalı gönderi (${slides.length} slayt)` : video ? " · Reels" : ""}
             </p>
           </div>
-          <button type="button" onClick={onClose} className="rounded-full p-2 text-slate-300 transition hover:bg-slate-800 hover:text-white" aria-label="Kapat">
+          <button type="button" onClick={onClose} className="rounded-full p-2 text-[var(--pv-yazi)] transition hover:bg-[var(--pv-yuzey2)] hover:text-[var(--pv-yazi)]" aria-label="Kapat">
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Medya */}
-        <div className="bg-slate-950 p-3">
+        <div className="bg-[var(--pv-yuzey)] p-3">
           {slides.length > 0 ? (
             <SlideViewer slides={slides} ratio={previewRatio(post)} index={index} onIndex={setIndex} large />
           ) : post.imageUrl && video ? (
@@ -72,11 +72,11 @@ export function PostFullPreviewModal({
             <img
               src={post.imageUrl}
               alt=""
-              className="w-full rounded-xl border border-slate-700/60 object-cover"
+              className="w-full rounded-xl border border-[var(--pv-cizgi)] object-cover"
               style={{ aspectRatio: brand.ratio }}
             />
           ) : (
-            <p className="rounded-xl border border-dashed border-amber-500/30 bg-amber-500/5 px-4 py-8 text-center text-xs text-amber-300/80">
+            <p className="rounded-xl border border-dashed border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] px-4 py-8 text-center text-xs text-[var(--pv-sari)]">
               Bu gönderide görsel yok; yalnızca metin paylaşılır.
             </p>
           )}
@@ -84,8 +84,8 @@ export function PostFullPreviewModal({
 
         {/* Metnin TAMAMI */}
         <div className="space-y-3 px-4 py-4">
-          <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-100">{post.body}</p>
-          <p className="text-[11px] text-slate-400">
+          <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-[var(--pv-yazi)]">{post.body}</p>
+          <p className="text-[11px] text-[var(--pv-soluk)]">
             {post.body.length} karakter
             {post.publishedAt ? ` · paylaşıldı ${new Date(post.publishedAt).toLocaleString("tr-TR")}` : ""}
           </p>
@@ -97,12 +97,12 @@ export function PostFullPreviewModal({
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 border-t border-slate-700/50 px-4 py-3">
+        <div className="flex flex-wrap items-center gap-2 border-t border-[var(--pv-cizgi)] px-4 py-3">
           {current ? (
             <button
               type="button"
               onClick={() => void downloadMedia(current, `${post.platform.toLowerCase()}-${slides.length > 0 ? `slayt-${index + 1}` : "gonderi"}.${(current.split("?")[0].split(".").pop() ?? "jpg").slice(0, 4)}`)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-700/60 bg-slate-900/60 px-2.5 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-2.5 text-xs font-medium text-[var(--pv-yazi)] transition hover:border-slate-500 hover:text-[var(--pv-yazi)]"
             >
               <Download className="h-3.5 w-3.5" />
               {slides.length > 0 ? `Slayt ${index + 1}'i indir` : video ? "Videoyu indir" : "Görseli indir"}
@@ -113,7 +113,7 @@ export function PostFullPreviewModal({
               href={post.externalUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-700/60 bg-slate-900/60 px-2.5 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-2.5 text-xs font-medium text-[var(--pv-yazi)] transition hover:border-slate-500 hover:text-[var(--pv-yazi)]"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               Gerçek gönderiyi aç

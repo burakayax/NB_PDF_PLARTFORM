@@ -45,17 +45,17 @@ export function AdminCouponManager({ accessToken, items, onUpdateList, onError, 
         actions={null}
       />
 
-      <div className="rounded-2xl border border-slate-800/50 bg-slate-900/30 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+      <div className="rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-cyan-400/80" />
-          <h2 className="text-sm font-semibold text-white">Yeni kupon</h2>
+          <Sparkles className="h-4 w-4 text-[var(--pv-ana)]" />
+          <h2 className="text-sm font-semibold text-[var(--pv-yazi)]">Yeni kupon</h2>
         </div>
-        <p className="mt-0.5 text-xs text-slate-400">
+        <p className="mt-0.5 text-xs text-[var(--pv-soluk)]">
           Kod, indirim oranı, kişi başı tavan, toplam kontenjan ve son kullanma tarihi
         </p>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
           <div className="min-w-[120px] flex-1">
-            <span className="text-xs text-slate-400">Kod</span>
+            <span className="text-xs text-[var(--pv-soluk)]">Kod</span>
             <input
               className={adminInputClass}
               value={newCode}
@@ -63,7 +63,7 @@ export function AdminCouponManager({ accessToken, items, onUpdateList, onError, 
             />
           </div>
           <div className="w-24">
-            <span className="text-xs text-slate-400">%</span>
+            <span className="text-xs text-[var(--pv-soluk)]">%</span>
             <input
               className={adminInputClass}
               type="number"
@@ -74,7 +74,7 @@ export function AdminCouponManager({ accessToken, items, onUpdateList, onError, 
             />
           </div>
           <div className="w-32">
-            <span className="text-xs text-slate-400">Kişi başı hak</span>
+            <span className="text-xs text-[var(--pv-soluk)]">Kişi başı hak</span>
             <input
               className={adminInputClass}
               type="number"
@@ -82,12 +82,12 @@ export function AdminCouponManager({ accessToken, items, onUpdateList, onError, 
               value={newLimit}
               onChange={(e) => setNewLimit(Math.min(1000, Math.max(1, Number(e.target.value) || 1)))}
             />
-            <p className="mt-1 text-[10px] leading-tight text-slate-400">
+            <p className="mt-1 text-[10px] leading-tight text-[var(--pv-soluk)]">
               Aynı kişi kaç kez kullanabilir
             </p>
           </div>
           <div className="w-36">
-            <span className="text-xs text-slate-400">Toplam kontenjan</span>
+            <span className="text-xs text-[var(--pv-soluk)]">Toplam kontenjan</span>
             <input
               className={adminInputClass}
               type="number"
@@ -96,12 +96,12 @@ export function AdminCouponManager({ accessToken, items, onUpdateList, onError, 
               value={newTotal}
               onChange={(e) => setNewTotal(e.target.value.replace(/[^0-9]/g, ""))}
             />
-            <p className="mt-1 text-[10px] leading-tight text-slate-400">
+            <p className="mt-1 text-[10px] leading-tight text-[var(--pv-soluk)]">
               Kaç kişi yararlanabilir · boş = sınırsız
             </p>
           </div>
           <div className="w-40">
-            <span className="text-xs text-slate-400">Son kullanma (opsiyonel)</span>
+            <span className="text-xs text-[var(--pv-soluk)]">Son kullanma (opsiyonel)</span>
             <input
               className={adminInputClass}
               type="date"
@@ -112,7 +112,7 @@ export function AdminCouponManager({ accessToken, items, onUpdateList, onError, 
           <button
             type="button"
             disabled={busy || newCode.trim().length < 2}
-            className="rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-500 disabled:opacity-40"
+            className="rounded-xl bg-[var(--pv-dugme)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--pv-dugme)] disabled:opacity-40"
             onClick={() => {
               onBusy(true);
               onError(null);
@@ -140,7 +140,7 @@ export function AdminCouponManager({ accessToken, items, onUpdateList, onError, 
       </div>
 
       {items === null ? (
-        <p className="text-sm text-slate-400">Yükleniyor…</p>
+        <p className="text-sm text-[var(--pv-soluk)]">Yükleniyor…</p>
       ) : filtered && filtered.length === 0 ? (
         <EmptyState
           title="Eşleşen kupon yok"
@@ -157,23 +157,23 @@ export function AdminCouponManager({ accessToken, items, onUpdateList, onError, 
             return (
               <li
                 key={c.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-800/50 bg-gradient-to-b from-slate-900/80 to-slate-950/50 shadow-lg ring-1 ring-white/[0.04] transition hover:border-cyan-500/25"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--pv-cizgi)] bg-gradient-to-b from-slate-900/80 to-slate-950/50 shadow-lg ring-1 ring-white/[0.04] transition hover:border-[var(--pv-ana)]"
               >
-                <div className="flex items-start justify-between gap-2 border-b border-slate-800/50 px-4 py-3">
+                <div className="flex items-start justify-between gap-2 border-b border-[var(--pv-cizgi)] px-4 py-3">
                   <div className="flex min-w-0 items-center gap-2">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-200 ring-1 ring-cyan-500/25">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--pv-ana-z)] text-[var(--pv-ana)] ring-1 ring-cyan-500/25">
                       <Tag className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-mono text-sm font-bold tracking-wide text-cyan-200">{c.code}</p>
-                      <p className="text-[10px] text-slate-400">Oluşturuldu · {formatDate(c.createdAt)}</p>
+                      <p className="font-mono text-sm font-bold tracking-wide text-[var(--pv-ana)]">{c.code}</p>
+                      <p className="text-[10px] text-[var(--pv-soluk)]">Oluşturuldu · {formatDate(c.createdAt)}</p>
                     </div>
                   </div>
                   <span
                     className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${
                       c.isActive
-                        ? "bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-500/30"
-                        : "bg-rose-500/15 text-rose-200 ring-1 ring-rose-500/30"
+                        ? "bg-[var(--pv-yesil-z)] text-[var(--pv-yesil)] ring-1 ring-emerald-500/30"
+                        : "bg-[var(--pv-kirmizi-z)] text-[var(--pv-kirmizi)] ring-1 ring-rose-500/30"
                     }`}
                   >
                     {c.isActive ? "Aktif" : "Kapalı"}
@@ -182,27 +182,27 @@ export function AdminCouponManager({ accessToken, items, onUpdateList, onError, 
                 <div className="flex flex-1 flex-col gap-3 px-4 py-4">
                   <div className="flex items-end justify-between gap-2">
                     <div>
-                      <p className="text-[10px] font-medium uppercase text-slate-400">İndirim</p>
-                      <p className="flex items-baseline gap-0.5 text-3xl font-bold tabular-nums text-white">
+                      <p className="text-[10px] font-medium uppercase text-[var(--pv-soluk)]">İndirim</p>
+                      <p className="flex items-baseline gap-0.5 text-3xl font-bold tabular-nums text-[var(--pv-yazi)]">
                         {c.discountPercent}
-                        <span className="text-lg text-slate-400">
+                        <span className="text-lg text-[var(--pv-soluk)]">
                           <Percent className="inline h-4 w-4" />
                         </span>
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-[10px] text-slate-400">Toplam kullanım</p>
-                      <p className="font-mono text-lg font-semibold text-slate-200">{c.totalUses}</p>
+                      <p className="text-[10px] text-[var(--pv-soluk)]">Toplam kullanım</p>
+                      <p className="font-mono text-lg font-semibold text-[var(--pv-yazi)]">{c.totalUses}</p>
                     </div>
                   </div>
                   <div>
-                    <div className="mb-1 flex justify-between text-[10px] text-slate-400">
+                    <div className="mb-1 flex justify-between text-[10px] text-[var(--pv-soluk)]">
                       <span>{totalCap ? "Kontenjan doluluğu" : "Toplam kontenjan: sınırsız"}</span>
                       <span className="font-mono">
                         {totalCap ? `${c.totalUses} / ${totalCap}` : `${c.totalUses} kullanım`}
                       </span>
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--pv-yuzey2)]">
                       <div
                         className={`h-full rounded-full transition-[width] ${
                           capExhausted
@@ -212,16 +212,16 @@ export function AdminCouponManager({ accessToken, items, onUpdateList, onError, 
                         style={{ width: `${Math.round(usageHint * 100)}%` }}
                       />
                     </div>
-                    <p className="mt-1 text-[10px] text-slate-400">
+                    <p className="mt-1 text-[10px] text-[var(--pv-soluk)]">
                       Kişi başı hak: {c.usageLimitPerUser}
                       {capExhausted ? " · kontenjan doldu" : ""}
                     </p>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                  <div className="flex items-center gap-1.5 text-[11px] text-[var(--pv-soluk)]">
                     <Calendar className="h-3.5 w-3.5 shrink-0" />
                     {c.expiresAt ? (
                       new Date(c.expiresAt).getTime() < Date.now() ? (
-                        <span className="font-semibold text-rose-300">Süresi doldu · {formatDate(c.expiresAt)}</span>
+                        <span className="font-semibold text-[var(--pv-kirmizi)]">Süresi doldu · {formatDate(c.expiresAt)}</span>
                       ) : (
                         <span>Bitiş: {formatDate(c.expiresAt)}</span>
                       )
@@ -229,7 +229,7 @@ export function AdminCouponManager({ accessToken, items, onUpdateList, onError, 
                       <span>Süresiz kupon</span>
                     )}
                   </div>
-                  <div className="border-t border-slate-800/50 pt-3">
+                  <div className="border-t border-[var(--pv-cizgi)] pt-3">
                     <AdminToggle
                       id={`c-${c.id}`}
                       label="Aktif"

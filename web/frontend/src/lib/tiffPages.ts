@@ -48,11 +48,11 @@ async function imageToPng(file: Blob): Promise<ArrayBuffer> {
  * JPG/PNG olduğu gibi, çok sayfalı TIFF sayfa sayfa PNG, WebP vb. PNG olarak.
  * Hem ziyaretçi kutusu hem çalışma alanı bunu kullanır (ikisi ayrışmasın diye tek yer).
  */
-export async function filesToImageInputs(files: File[]): Promise<{ bytes: ArrayBuffer; mime: string }[]> {
-  const out: { bytes: ArrayBuffer; mime: string }[] = [];
+export async function filesToImageInputs(files: File[]): Promise<{ bytes: ArrayBuffer; mime: string; dpi?: number }[]> {
+  const out: { bytes: ArrayBuffer; mime: string; dpi?: number }[] = [];
   for (const f of files) {
     if (isTiffFile(f)) {
-      for (const page of await tiffToPngPages(await f.arrayBuffer())) out.push({ bytes: page, mime: "image/png" });
+      for (const page of await tiffToPages(await f.arrayBuffer())) out.push({ bytes: page.png, mime: "image/png", dpi: page.dpi });
     } else if (/^image\/(png|jpe?g)$/i.test(f.type)) {
       out.push({ bytes: await f.arrayBuffer(), mime: f.type });
     } else {
@@ -62,16 +62,59 @@ export async function filesToImageInputs(files: File[]): Promise<{ bytes: ArrayB
   return out;
 }
 
+/** Sayfanın şerit/karo verilerinin hepsi dosyanın içinde mi? (kesik dosyayı yakalar) */
+export function pageDataComplete(ifdLike: object, fileLength: number): boolean {
+  const ifd = ifdLike as { t273?: number[]; t279?: number[]; t324?: number[]; t325?: number[] };
+  const check = (offs?: number[], counts?: number[]) => {
+    if (!offs || !counts) return true;
+    for (let i = 0; i < offs.length; i++) {
+      if ((offs[i] ?? 0) + (counts[i] ?? 0) > fileLength) return false;
+    }
+    return true;
+  };
+  return check(ifd.t273, ifd.t279) && check(ifd.t324, ifd.t325);
+}
+
+type Rational = number | [number, number] | undefined;
+const rat = (v: Rational | Rational[]): number | undefined => {
+  const x = Array.isArray(v) && Array.isArray(v[0]) ? (v[0] as [number, number]) : Array.isArray(v) ? (v[0] as Rational) : v;
+  if (Array.isArray(x)) return x[1] ? x[0] / x[1] : undefined;
+  return typeof x === "number" ? x : undefined;
+};
+
+/**
+ * Sayfanın çözünürlüğü (inç başına nokta). Taranmış belgede (ör. 300 dpi A4) PDF sayfasının gerçek
+ * kâğıt ölçüsünde çıkması için gerekir; yoksa ya da anlamsızsa `undefined` döner.
+ */
+export function tiffDpi(ifd: Record<string, unknown>): number | undefined {
+  const x = rat(ifd.t282 as Rational[]);
+  const y = rat(ifd.t283 as Rational[]);
+  const unitRaw = (ifd.t296 as number[] | undefined)?.[0];
+  const unit = unitRaw ?? 2; // 1 = birimsiz, 2 = inç (varsayılan), 3 = santimetre
+  if (unit === 1) return undefined;
+  const v = x && y ? Math.min(x, y) : (x ?? y);
+  if (!v || !isFinite(v)) return undefined;
+  const dpi = unit === 3 ? v * 2.54 : v;
+  return dpi >= 50 && dpi <= 1200 ? dpi : undefined;
+}
+
 /** TIFF dosyasının tüm sayfalarını sırayla PNG olarak döndürür. */
 export async function tiffToPngPages(bytes: ArrayBuffer): Promise<ArrayBuffer[]> {
+  return (await tiffToPages(bytes)).map((p) => p.png);
+}
+
+/** Sayfalar PNG + (varsa) çözünürlük bilgisiyle. */
+export async function tiffToPages(bytes: ArrayBuffer): Promise<{ png: ArrayBuffer; dpi?: number }[]> {
   const UTIF = (await import("utif2")).default ?? (await import("utif2"));
   const ifds = UTIF.decode(bytes);
-  const pages: ArrayBuffer[] = [];
+  const pages: { png: ArrayBuffer; dpi?: number }[] = [];
   for (const ifd of ifds) {
     // Küçük resim/alt görüntü kayıtlarında boyut yoktur; yalnız gerçek sayfalar alınır.
     UTIF.decodeImage(bytes, ifd);
     if (!ifd.width || !ifd.height) continue;
-    pages.push(await rgbaToPng(UTIF.toRGBA8(ifd), ifd.width, ifd.height));
+    // Yarım inmiş dosya: çözücü eksik verileri sıfır sayıp SİYAH sayfa üretir ve hata vermez.
+    if (!pageDataComplete(ifd, bytes.byteLength)) throw new Error("TIFF dosyası eksik ya da bozuk.");
+    pages.push({ png: await rgbaToPng(UTIF.toRGBA8(ifd), ifd.width, ifd.height), dpi: tiffDpi(ifd) });
   }
   if (pages.length === 0) throw new Error("TIFF dosyasında okunabilir sayfa yok.");
   return pages;

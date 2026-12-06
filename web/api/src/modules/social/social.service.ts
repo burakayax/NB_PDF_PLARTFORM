@@ -10,6 +10,7 @@
  * sunucu örneği aynı anda çalışsa bile veritabanı ikinciyi reddeder.
  */
 
+import { canonicalLink } from "./social-link.js";
 import { chooseBoard } from "./pinterest-board.js";
 import { PIN_BOARD_KEYS, type PinBoardKey } from "./pinterest-boards.config.js";
 import { env } from "../../config/env.js";
@@ -31,6 +32,7 @@ import {
   MANUAL_MAX_AGE_MS,
   TOOL_REEL_PREFIX,
   cleanupToolVideos,
+  discardToolVideos,
   findCatalogEntry,
   latestVideoFor,
   loadToolReels,
@@ -43,6 +45,8 @@ import {
   variantForPlatform,
 } from "./tool-reels.service.js";
 import type { ToolReel, ToolReelVideoInfo } from "./tool-reels.service.js";
+import { addExclusion, isExcludedItem, loadExcluded } from "./social-exclusions.js";
+import { toolIdFromGuid } from "./platforms/reel-cover.js";
 import { dispatchReelProduction } from "./reel-dispatch.js";
 import { PUBLISHERS, VERIFIERS } from "./platforms/index.js";
 import { parseTags } from "./instagram-tags.js";
@@ -552,15 +556,7 @@ export function calendarDayKey(at: Date, timeZone: string): string {
   }
 }
 
-/** Kampanya etiketi (?utm_…), parça ve sondaki eğik çizgi olmadan adres: kopya karşılaştırması için. */
-export function canonicalLink(url: string): string {
-  try {
-    const u = new URL(url);
-    return `${u.host.replace(/^www\./, "")}${u.pathname.replace(/\/+$/, "")}`.toLowerCase();
-  } catch {
-    return url.split(/[?#]/)[0]?.replace(/\/+$/, "").toLowerCase() ?? url;
-  }
-}
+export { canonicalLink };
 
 /** Görsel seçimi: platformun istediği kesim yoksa elde olana düşülür. */
 /** Pinterest kayıtlarına pano anahtarı + nedeni yazılır (yayın anında kategori/özet bilinmediği için kuyruğa alırken seçilir). */
@@ -585,11 +581,14 @@ function pickImage(item: FeedItem, platform: SocialPlatform): string | null {
  * dönüşüm açıksa, en uzun süredir paylaşılmayan yazı yeniden gündeme getirilir
  * (yeni içerik olmayan günlerde hesap sessiz kalmasın).
  */
-async function pickNextItem(
+export async function pickNextItem(
   items: FeedItem[],
   platform: SocialPlatform,
   recycle: boolean,
 ): Promise<FeedItem | null> {
+  // "Bir daha önerme" listesindeki yazılar hiçbir durumda (geri dönüşüm dahil) seçilmez.
+  const excluded = await loadExcluded();
+  items = items.filter((i) => !isExcludedItem(excluded, i));
   if (items.length === 0) return null;
 
   // Kopya kontrolü yalnız kimliğe (guid) değil ADRESE de bakar: aynı yazı Türkçe ve İngilizce
@@ -849,6 +848,7 @@ async function queueXPost(scheduledAt: Date, hold: boolean, result: QueueResult)
     postUrls: items.map((i) => i.link),
     recycle: config.recycleOldPosts,
     siteOrigin: env.FRONTEND_ORIGIN.replace(/\/$/, ""),
+    excluded: (await loadExcluded()).guids,
   });
   if (!pick) {
     result.skipped.push({ platform: "X", reason: "X için uygun içerik bulunamadı" });
@@ -940,6 +940,13 @@ export async function queueToolReel(
   const entry = findCatalogEntry(toolId);
   if (!entry) {
     result.skipped.push({ platform: null, reason: "Bu araç için video tanımlı değil" });
+    return result;
+  }
+  if ((await loadExcluded()).guids.has(toolReelGuid(toolId))) {
+    result.skipped.push({
+      platform: null,
+      reason: `Bu araç "Bir daha önerme" listesinde; önce listeden geri al (${toolId})`,
+    });
     return result;
   }
   const usable = video ?? (await latestVideoFor(toolId, MANUAL_MAX_AGE_MS, scheduledAt));
@@ -1449,6 +1456,51 @@ export async function deletePost(postId: string): Promise<void> {
  * NEDEN: Paylaşım sırası (pickNextItem) PUBLISHED/SKIPPED kayıtlara bakar; gönderi ağda silinse bile kayıt duruyorsa o yazı
  * "paylaşıldı" sayılır ve diğer ağlarda çıkan yazı bu ağda atlanır. Yalnız geçmiş kayıtlar silinir; bekleyenler deletePost ile gider.
  */
+/**
+ * "Bir daha önerme": içeriği kalıcı olarak dışlar. Silmekten farkı: Sil yalnız taslağı kaldırır, sıra o içeriği
+ * yeniden seçebilir; bu ise içeriği listeye yazar, sıra onu bir daha seçmez.
+ *
+ * - Aynı içeriğin (aynı kimlik) HENÜZ YAYINLANMAMIŞ tüm gönderileri silinir (diğer ağlardaki taslaklar dahil).
+ * - Araç videosuysa hazır videolar da kaldırılır; sıra ve sıklık hesabı bozulmaz.
+ * - Yayınlanmış / yayınlanmakta olan gönderiye dokunulmaz. Bu iki durumdaki gönderi için dışlama reddedilir.
+ * Geri alma: `removeExclusion`.
+ */
+export async function excludePostPermanently(
+  postId: string,
+): Promise<{ guid: string; title: string; removedPosts: number; videos: number } | null> {
+  const post = await prisma.socialPost.findUnique({
+    where: { id: postId },
+    select: { guid: true, title: true, linkUrl: true, status: true },
+  });
+  if (!post) return null;
+  if (post.status === "PUBLISHED" || post.status === "PUBLISHING") {
+    throw new Error("Yayınlanmış gönderi listeden çıkarılamaz.");
+  }
+  await addExclusion({ guid: post.guid, title: post.title, linkUrl: post.linkUrl });
+  const removed = await prisma.socialPost.deleteMany({
+    where: { guid: post.guid, status: { in: ["DRAFT", "QUEUED", "MANUAL", "FAILED", "SKIPPED"] } },
+  });
+  let videos = 0;
+  const toolId = toolIdFromGuid(post.guid);
+  if (toolId) videos = (await discardToolVideos(toolId)).videos;
+  await cleanupToolVideosSafely();
+  return { guid: post.guid, title: post.title, removedPosts: removed.count, videos };
+}
+
+/** Bir araç videosunu (kimliğiyle) panelden doğrudan dışlar; bekleyen gönderileri ve videoları kaldırılır. */
+export async function excludeToolReel(toolId: string): Promise<{ removedPosts: number; videos: number } | null> {
+  const entry = findCatalogEntry(toolId);
+  if (!entry) return null;
+  const guid = toolReelGuid(toolId);
+  await addExclusion({ guid, title: entry.tr.title, linkUrl: entry.tr.link });
+  const removed = await prisma.socialPost.deleteMany({
+    where: { guid, status: { in: ["DRAFT", "QUEUED", "MANUAL", "FAILED", "SKIPPED"] } },
+  });
+  const { videos } = await discardToolVideos(toolId);
+  await cleanupToolVideosSafely();
+  return { removedPosts: removed.count, videos };
+}
+
 export async function unsharePost(postId: string): Promise<boolean> {
   const r = await prisma.socialPost.deleteMany({ where: { id: postId, status: { in: ["PUBLISHED", "SKIPPED"] } } });
   await cleanupToolVideosSafely();

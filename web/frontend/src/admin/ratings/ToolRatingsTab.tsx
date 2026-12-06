@@ -83,12 +83,12 @@ function DeleteComment({ id, accessToken, onDone }: { id: string; accessToken: s
   return (
     <span className="inline-flex flex-wrap items-center gap-2 text-[11px]">
       {!confirm ? (
-        <button type="button" onClick={() => setConfirm(true)} className="text-slate-400 underline hover:text-rose-300">
+        <button type="button" onClick={() => setConfirm(true)} className="text-[var(--pv-soluk)] underline hover:text-[var(--pv-kirmizi)]">
           Yorumu sil
         </button>
       ) : (
         <>
-          <span className="text-amber-300">Yorum silinecek, yıldız kalacak. Emin misiniz?</span>
+          <span className="text-[var(--pv-sari)]">Yorum silinecek, yıldız kalacak. Emin misiniz?</span>
           <button
             type="button"
             disabled={busy}
@@ -97,12 +97,12 @@ function DeleteComment({ id, accessToken, onDone }: { id: string; accessToken: s
           >
             {busy ? "Siliniyor…" : "Evet, sil"}
           </button>
-          <button type="button" onClick={() => setConfirm(false)} className="text-slate-300 hover:text-white">
+          <button type="button" onClick={() => setConfirm(false)} className="text-[var(--pv-yazi)] hover:text-[var(--pv-yazi)]">
             Vazgeç
           </button>
         </>
       )}
-      {err ? <span className="text-rose-300">{err}</span> : null}
+      {err ? <span className="text-[var(--pv-kirmizi)]">{err}</span> : null}
     </span>
   );
 }
@@ -124,7 +124,7 @@ function ReplyBox({
   const [err, setErr] = useState<string | null>(null);
 
   if (!comment.canReply) {
-    return <p className="mt-1.5 text-[11px] text-slate-500">Yanıt adresi bırakılmamış.</p>;
+    return <p className="mt-1.5 text-[11px] text-[var(--pv-soluk)]">Yanıt adresi bırakılmamış.</p>;
   }
 
   const send = async () => {
@@ -151,9 +151,9 @@ function ReplyBox({
   return (
     <div className="mt-2">
       <div className="flex flex-wrap items-center gap-2 text-[11px]">
-        <span className="text-slate-400">Yanıt adresi: <span className="text-slate-200">{comment.replyTo}</span></span>
+        <span className="text-[var(--pv-soluk)]">Yanıt adresi: <span className="text-[var(--pv-yazi)]">{comment.replyTo}</span></span>
         {comment.repliedAt ? (
-          <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-300">
+          <span className="rounded-full bg-[var(--pv-yesil-z)] px-2 py-0.5 font-semibold text-[var(--pv-yesil)]">
             Yanıtlandı · {formatDate(comment.repliedAt)}
           </span>
         ) : null}
@@ -161,14 +161,14 @@ function ReplyBox({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="rounded-lg border border-cyan-400/40 px-2.5 py-1 font-semibold text-cyan-200 hover:bg-cyan-500/10"
+            className="rounded-lg border border-[var(--pv-ana)] px-2.5 py-1 font-semibold text-[var(--pv-ana)] hover:bg-[var(--pv-ana-z)]"
           >
             {comment.repliedAt ? "Tekrar yanıtla" : "Yanıtla"}
           </button>
         ) : null}
       </div>
       {comment.replyText ? (
-        <p className="mt-1.5 whitespace-pre-wrap rounded-lg bg-white/[0.04] px-3 py-2 text-[12px] text-slate-300">
+        <p className="mt-1.5 whitespace-pre-wrap rounded-lg bg-[var(--pv-yuzey2)] px-3 py-2 text-[12px] text-[var(--pv-yazi)]">
           {comment.replyText}
         </p>
       ) : null}
@@ -183,9 +183,9 @@ function ReplyBox({
             rows={5}
             maxLength={3000}
             placeholder="Örn: Merhaba, yazdığınız eksiği düzelttik. Tekrar denemenizi rica ederiz."
-            className="w-full rounded-lg border border-white/[0.15] bg-black/30 px-3 py-2 text-[13px] text-slate-100 outline-none placeholder:text-slate-500 focus:border-cyan-400/60"
+            className="w-full rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-3 py-2 text-[13px] text-[var(--pv-yazi)] outline-none placeholder:text-[var(--pv-soluk)] focus:border-[var(--pv-ana)]"
           />
-          {err ? <p className="text-[12px] text-rose-300">{err}</p> : null}
+          {err ? <p className="text-[12px] text-[var(--pv-kirmizi)]">{err}</p> : null}
           <div className="flex flex-wrap items-center gap-2">
             {!confirm ? (
               <button
@@ -198,7 +198,7 @@ function ReplyBox({
               </button>
             ) : (
               <>
-                <span className="text-[12px] text-amber-300">{comment.replyTo} adresine gidecek. Emin misiniz?</span>
+                <span className="text-[12px] text-[var(--pv-sari)]">{comment.replyTo} adresine gidecek. Emin misiniz?</span>
                 <button
                   type="button"
                   disabled={busy}
@@ -215,7 +215,7 @@ function ReplyBox({
                 setOpen(false);
                 setConfirm(false);
               }}
-              className="rounded-lg px-3 py-1.5 text-[12px] text-slate-300 hover:text-white"
+              className="rounded-lg px-3 py-1.5 text-[12px] text-[var(--pv-yazi)] hover:text-[var(--pv-yazi)]"
             >
               Vazgeç
             </button>
@@ -226,7 +226,7 @@ function ReplyBox({
   );
 }
 
-const CARD = "rounded-2xl border border-white/[0.08] bg-white/[0.02]";
+const CARD = "rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)]";
 
 /** "Yeni" yorum: son 7 gün. */
 const NEW_DAYS = 7;
@@ -264,8 +264,8 @@ function matchesStatus(c: Complaint, status: StatusFilter, now: number): boolean
 function chipClass(active: boolean): string {
   return `rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
     active
-      ? "border-cyan-400/60 bg-cyan-500/15 text-cyan-100"
-      : "border-white/[0.12] text-slate-300 hover:bg-white/[0.05]"
+      ? "border-[var(--pv-ana)] bg-[var(--pv-ana-z)] text-[var(--pv-ana)]"
+      : "border-[var(--pv-cizgi)] text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]"
   }`;
 }
 
@@ -280,9 +280,9 @@ function formatDate(iso: string | null): string {
 
 /** Ortalamaya göre renk: kırmızı uyarı, kehribar izle, yeşil iyi. */
 function toneFor(value: number): { text: string; bar: string; ring: string } {
-  if (value < 3) return { text: "text-rose-300", bar: "bg-rose-400", ring: "border-rose-400/25" };
-  if (value < 4) return { text: "text-amber-300", bar: "bg-amber-400", ring: "border-amber-400/25" };
-  return { text: "text-emerald-300", bar: "bg-emerald-400", ring: "border-emerald-400/25" };
+  if (value < 3) return { text: "text-[var(--pv-kirmizi)]", bar: "bg-rose-400", ring: "border-[var(--pv-kirmizi)]" };
+  if (value < 4) return { text: "text-[var(--pv-sari)]", bar: "bg-amber-400", ring: "border-[var(--pv-sari-c)]" };
+  return { text: "text-[var(--pv-yesil)]", bar: "bg-emerald-400", ring: "border-[var(--pv-yesil)]" };
 }
 
 function Stars({ value, size = 14 }: { value: number; size?: number }) {
@@ -292,7 +292,7 @@ function Stars({ value, size = 14 }: { value: number; size?: number }) {
         <Star
           key={n}
           style={{ width: size, height: size }}
-          className={n <= Math.round(value) ? "fill-amber-400 text-amber-400" : "text-slate-400"}
+          className={n <= Math.round(value) ? "fill-amber-400 text-[var(--pv-sari)]" : "text-[var(--pv-soluk)]"}
         />
       ))}
     </span>
@@ -308,14 +308,14 @@ function DistributionBars({ distribution, total }: { distribution: Distribution;
         const pct = total > 0 ? Math.round((n / total) * 100) : 0;
         return (
           <div key={k} className="flex items-center gap-2">
-            <span className="w-3 text-right text-[10px] text-slate-400">{k}</span>
-            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.05]">
+            <span className="w-3 text-right text-[10px] text-[var(--pv-soluk)]">{k}</span>
+            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--pv-yuzey2)]">
               <div
-                className={`h-full rounded-full ${Number(k) >= 4 ? "bg-emerald-400/70" : Number(k) === 3 ? "bg-amber-400/70" : "bg-rose-400/70"}`}
+                className={`h-full rounded-full ${Number(k) >= 4 ? "bg-[var(--pv-yesil-z)]" : Number(k) === 3 ? "bg-[var(--pv-sari-z)]" : "bg-[var(--pv-kirmizi-z)]"}`}
                 style={{ width: `${pct}%` }}
               />
             </div>
-            <span className="w-6 text-right text-[10px] tabular-nums text-slate-400">{n}</span>
+            <span className="w-6 text-right text-[10px] tabular-nums text-[var(--pv-soluk)]">{n}</span>
           </div>
         );
       })}
@@ -355,7 +355,7 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
 
   if (loading && !data) {
     return (
-      <div className="flex items-center justify-center py-24 text-slate-400">
+      <div className="flex items-center justify-center py-24 text-[var(--pv-soluk)]">
         <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Yükleniyor…
       </div>
     );
@@ -364,9 +364,9 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
   if (error) {
     return (
       <div className={`${CARD} mx-6 my-6 p-6 text-center`}>
-        <AlertTriangle className="mx-auto h-6 w-6 text-amber-400" />
-        <p className="mt-2 text-sm text-slate-300">{error}</p>
-        <button type="button" onClick={() => void load()} className="mt-3 text-sm text-cyan-300 underline">
+        <AlertTriangle className="mx-auto h-6 w-6 text-[var(--pv-sari)]" />
+        <p className="mt-2 text-sm text-[var(--pv-yazi)]">{error}</p>
+        <button type="button" onClick={() => void load()} className="mt-3 text-sm text-[var(--pv-ana)] underline">
           Yeniden dene
         </button>
       </div>
@@ -411,16 +411,16 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
   };
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-xl font-black tracking-tight text-white">Araç puanları</h2>
-          <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-slate-300">
+          <h2 className="text-xl font-black tracking-tight text-[var(--pv-yazi)]">Araç puanları</h2>
+          <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-[var(--pv-yazi)]">
             Kullanıcılar işlem biter bitmez puan veriyor. 4 yıldızın altında «ne olmadı?» sorusu
             açılıyor; yazdıkları aşağıda.
           </p>
           {data?.publicRatings ? null : (
-            <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-amber-300">
+            <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-[var(--pv-sari)]">
               Puanlar herkese kapalı: ortalama ve oy sayısı ne ziyaretçiye ne Google'a gösterilir. Yalnız burada görünür.
             </p>
           )}
@@ -428,7 +428,7 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
         <button
           type="button"
           onClick={() => void load()}
-          className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/[0.1] px-3 py-2 text-[13px] text-slate-300 transition hover:bg-white/[0.05]"
+          className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[var(--pv-cizgi)] px-3 py-2 text-[13px] text-[var(--pv-yazi)] transition hover:bg-[var(--pv-yuzey2)]"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} /> Yenile
         </button>
@@ -443,8 +443,8 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
           { label: "Genel ortalama", value: data?.totals.average ?? 0, stars: true },
         ].map((k) => (
           <div key={k.label} className={`${CARD} p-4`}>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{k.label}</p>
-            <p className="mt-1 text-2xl font-black tabular-nums text-white">{k.value}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--pv-soluk)]">{k.label}</p>
+            <p className="mt-1 text-2xl font-black tabular-nums text-[var(--pv-yazi)]">{k.value}</p>
             {k.stars && typeof k.value === "number" && k.value > 0 ? (
               <div className="mt-1">
                 <Stars value={k.value} />
@@ -455,10 +455,10 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
       </div>
 
       {empty ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/[0.1] px-6 py-16 text-center">
-          <Star className="h-8 w-8 text-slate-400" />
-          <p className="mt-3 text-sm font-semibold text-slate-300">Henüz puan yok</p>
-          <p className="mt-1 max-w-md text-[13px] text-slate-300">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--pv-cizgi)] px-6 py-16 text-center">
+          <Star className="h-8 w-8 text-[var(--pv-soluk)]" />
+          <p className="mt-3 text-sm font-semibold text-[var(--pv-yazi)]">Henüz puan yok</p>
+          <p className="mt-1 max-w-md text-[13px] text-[var(--pv-yazi)]">
             Kullanıcılar araçları kullanıp sonuç ekranına ulaştıkça puanlar burada birikecek.
           </p>
         </div>
@@ -466,25 +466,25 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           {/* Araç tablosu */}
           <div className={CARD}>
-            <div className="border-b border-white/[0.06] px-5 py-3">
-              <p className="text-[13px] font-bold text-white">Araçlar</p>
-              <p className="text-[11px] text-slate-400">En düşük ortalama üstte — düzeltilecek yer orası.</p>
+            <div className="border-b border-[var(--pv-cizgi)] px-5 py-3">
+              <p className="text-[13px] font-bold text-[var(--pv-yazi)]">Araçlar</p>
+              <p className="text-[11px] text-[var(--pv-soluk)]">En düşük ortalama üstte — düzeltilecek yer orası.</p>
             </div>
-            <div className="divide-y divide-white/[0.05]">
+            <div className="divide-y divide-[var(--pv-cizgi)]">
               {data?.tools.map((t) => {
                 const tone = toneFor(t.ratingValue);
                 return (
                   <div key={t.toolSlug} className="grid grid-cols-[minmax(0,1fr)_120px] items-center gap-4 px-5 py-4">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="truncate text-[13px] font-semibold text-slate-100">{toolName(t.toolSlug)}</span>
-                        <span className="truncate font-mono text-[11px] text-slate-400">{t.toolSlug}</span>
+                        <span className="truncate text-[13px] font-semibold text-[var(--pv-yazi)]">{toolName(t.toolSlug)}</span>
+                        <span className="truncate font-mono text-[11px] text-[var(--pv-soluk)]">{t.toolSlug}</span>
                         {!data?.publicRatings ? null : t.publishable ? (
-                          <span className="rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                          <span className="rounded-full border border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] px-2 py-0.5 text-[10px] font-semibold text-[var(--pv-yesil)]">
                             yıldız yayında
                           </span>
                         ) : (
-                          <span className="rounded-full border border-white/[0.12] px-2 py-0.5 text-[10px] text-slate-300">
+                          <span className="rounded-full border border-[var(--pv-cizgi)] px-2 py-0.5 text-[10px] text-[var(--pv-yazi)]">
                             {(data?.minRatingsToPublish ?? 10) - t.ratingCount} puan kaldı
                           </span>
                         )}
@@ -494,7 +494,7 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
                           {t.ratingValue.toFixed(1)}
                         </span>
                         <Stars value={t.ratingValue} />
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-[var(--pv-soluk)]">
                           {t.ratingCount} puan · son {formatDate(t.lastAt)}
                         </span>
                       </div>
@@ -508,16 +508,16 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
 
           {/* Şikâyetler */}
           <div className={CARD}>
-            <div className="border-b border-white/[0.06] px-5 py-3">
-              <p className="flex items-center gap-2 text-[13px] font-bold text-white">
-                <MessageSquareWarning className="h-4 w-4 text-amber-400" /> Ne ters gitti?
+            <div className="border-b border-[var(--pv-cizgi)] px-5 py-3">
+              <p className="flex items-center gap-2 text-[13px] font-bold text-[var(--pv-yazi)]">
+                <MessageSquareWarning className="h-4 w-4 text-[var(--pv-sari)]" /> Ne ters gitti?
               </p>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-[var(--pv-soluk)]">
                 Her puanda yazılan yorumlar, en yeniden eskiye. E-posta bırakanlara buradan elle yanıt verebilirsiniz.
               </p>
             </div>
             {allComments.length > 0 ? (
-              <div className="space-y-2.5 border-b border-white/[0.06] px-5 py-3">
+              <div className="space-y-2.5 border-b border-[var(--pv-cizgi)] px-5 py-3">
                 <div className="flex flex-wrap gap-1.5" role="group" aria-label="Durum süzgeci">
                   {(Object.keys(STATUS_LABELS) as StatusFilter[]).map((k) => (
                     <button key={k} type="button" onClick={() => setStatus(k)} className={chipClass(status === k)}>
@@ -545,22 +545,22 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
                     value={toolFilter}
                     onChange={(e) => setToolFilter(e.target.value)}
                     aria-label="Araç süzgeci"
-                    className="max-w-[200px] rounded-lg border border-white/[0.15] bg-black/30 px-2 py-1.5 text-[12px] text-slate-100 [color-scheme:dark]"
+                    className="max-w-[200px] rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-2 py-1.5 text-[12px] text-[var(--pv-yazi)] [color-scheme:dark]"
                   >
-                    <option value="" className="bg-slate-900">Tüm araçlar</option>
+                    <option value="" className="bg-[var(--pv-yuzey)]">Tüm araçlar</option>
                     {commentTools.map((s) => (
-                      <option key={s} value={s} className="bg-slate-900">{toolName(s)}</option>
+                      <option key={s} value={s} className="bg-[var(--pv-yuzey)]">{toolName(s)}</option>
                     ))}
                   </select>
                   <select
                     value={sort}
                     onChange={(e) => setSort(e.target.value as SortKey)}
                     aria-label="Sıralama"
-                    className="rounded-lg border border-white/[0.15] bg-black/30 px-2 py-1.5 text-[12px] text-slate-100 [color-scheme:dark]"
+                    className="rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-2 py-1.5 text-[12px] text-[var(--pv-yazi)] [color-scheme:dark]"
                   >
-                    <option value="newest" className="bg-slate-900">En yeni</option>
-                    <option value="oldest" className="bg-slate-900">En eski</option>
-                    <option value="lowest" className="bg-slate-900">En düşük puan</option>
+                    <option value="newest" className="bg-[var(--pv-yuzey)]">En yeni</option>
+                    <option value="oldest" className="bg-[var(--pv-yuzey)]">En eski</option>
+                    <option value="lowest" className="bg-[var(--pv-yuzey)]">En düşük puan</option>
                   </select>
                   <input
                     type="search"
@@ -568,15 +568,15 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Yorumda ara…"
                     aria-label="Yorumda ara"
-                    className="min-w-[140px] flex-1 rounded-lg border border-white/[0.15] bg-black/30 px-3 py-1.5 text-[12px] text-slate-100 outline-none placeholder:text-slate-500 focus:border-cyan-400/60"
+                    className="min-w-[140px] flex-1 rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-3 py-1.5 text-[12px] text-[var(--pv-yazi)] outline-none placeholder:text-[var(--pv-soluk)] focus:border-[var(--pv-ana)]"
                   />
                   {filtersActive ? (
-                    <button type="button" onClick={resetFilters} className="text-[12px] text-cyan-300 underline">
+                    <button type="button" onClick={resetFilters} className="text-[12px] text-[var(--pv-ana)] underline">
                       Süzgeçleri temizle
                     </button>
                   ) : null}
                 </div>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[var(--pv-soluk)]">
                   {visible.length} yorum gösteriliyor · toplam {data?.totals.ratings ?? 0} puan,{" "}
                   {data?.totals.comments ?? 0} yorum. Yorum sayısı {data?.totals.maxComments ?? 200}'e ulaşınca en eski
                   yorum silinir; yıldızı kalır.
@@ -585,30 +585,30 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
             ) : null}
             {allComments.length > 0 && visible.length === 0 ? (
               <div className="px-5 py-10 text-center">
-                <p className="text-[13px] text-slate-300">Bu süzgece uyan yorum yok.</p>
-                <button type="button" onClick={resetFilters} className="mt-2 text-[12px] text-cyan-300 underline">
+                <p className="text-[13px] text-[var(--pv-yazi)]">Bu süzgece uyan yorum yok.</p>
+                <button type="button" onClick={resetFilters} className="mt-2 text-[12px] text-[var(--pv-ana)] underline">
                   Süzgeçleri temizle
                 </button>
               </div>
             ) : allComments.length > 0 ? (
-              <div className="max-h-[560px] divide-y divide-white/[0.05] overflow-y-auto">
+              <div className="max-h-[560px] divide-y divide-[var(--pv-cizgi)] overflow-y-auto">
                 {visible.map((c) => (
                   <div key={c.id} className="px-5 py-3.5">
                     <div className="flex items-center justify-between gap-3">
                       <span className="flex min-w-0 items-center gap-2">
-                        <span className="truncate text-[12px] font-semibold text-slate-300">{toolName(c.toolSlug)}</span>
+                        <span className="truncate text-[12px] font-semibold text-[var(--pv-yazi)]">{toolName(c.toolSlug)}</span>
                         {isNew(c, now) ? (
-                          <span className="shrink-0 rounded-full bg-cyan-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-200">
+                          <span className="shrink-0 rounded-full bg-[var(--pv-ana-z)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--pv-ana)]">
                             yeni
                           </span>
                         ) : null}
                       </span>
                       <span className="flex shrink-0 items-center gap-2">
                         <Stars value={c.value} size={12} />
-                        <span className="text-[11px] text-slate-400">{formatDate(c.createdAt)}</span>
+                        <span className="text-[11px] text-[var(--pv-soluk)]">{formatDate(c.createdAt)}</span>
                       </span>
                     </div>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-slate-200">{c.comment}</p>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--pv-yazi)]">{c.comment}</p>
                     <ReplyBox comment={c} accessToken={accessToken} onSent={() => void load()} />
                     <div className="mt-2">
                       <DeleteComment id={c.id} accessToken={accessToken} onDone={() => void load()} />
@@ -618,8 +618,8 @@ export function ToolRatingsTab({ accessToken }: { accessToken: string }) {
               </div>
             ) : (
               <div className="px-5 py-12 text-center">
-                <p className="text-[13px] text-slate-300">Henüz açıklama yazılmamış.</p>
-                <p className="mt-1 text-[12px] text-slate-400">
+                <p className="text-[13px] text-[var(--pv-yazi)]">Henüz açıklama yazılmamış.</p>
+                <p className="mt-1 text-[12px] text-[var(--pv-soluk)]">
                   Bu iyi haber — düşük puan veren olmamış ya da yazmamış.
                 </p>
               </div>

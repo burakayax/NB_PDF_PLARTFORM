@@ -84,7 +84,7 @@ export function EditorLimitsSettings({ accessToken }: Props) {
       </div>
 
       {!ordered ? (
-        <p className="rounded-xl border border-amber-500/30 bg-amber-500/[0.08] px-4 py-2.5 text-xs text-amber-200">
+        <p className="rounded-xl border border-[var(--pv-sari-c)] bg-amber-500/[0.08] px-4 py-2.5 text-xs text-[var(--pv-sari)]">
           Dikkat: hak sırası mantıklı değil. Üyeliksiz ≤ Ücretsiz üye ≤ Başlangıç olmalı; yoksa üyeliğin ya da planın avantajı kalmaz.
         </p>
       ) : null}
@@ -99,12 +99,12 @@ export function EditorLimitsSettings({ accessToken }: Props) {
           Kaydet
         </button>
         {dirty ? (
-          <button type="button" className="text-xs text-slate-400 underline" onClick={() => setForm(state.config)}>
+          <button type="button" className="text-xs text-[var(--pv-soluk)] underline" onClick={() => setForm(state.config)}>
             Vazgeç
           </button>
         ) : null}
         {msg ? (
-          <span role="status" className={`text-xs ${msg.tone === "ok" ? "text-emerald-300" : "text-rose-300"}`}>
+          <span role="status" className={`text-xs ${msg.tone === "ok" ? "text-[var(--pv-yesil)]" : "text-[var(--pv-kirmizi)]"}`}>
             {msg.text}
           </span>
         ) : null}

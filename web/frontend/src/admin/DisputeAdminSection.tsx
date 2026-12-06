@@ -50,13 +50,13 @@ export function DisputeAdminSection({ accessToken }: { accessToken: string }) {
   }
 
   const btn =
-    "rounded-lg border border-white/[0.1] px-3 py-1.5 text-[12px] font-semibold text-slate-200 transition hover:border-cyan-400/40 hover:text-cyan-200 disabled:opacity-50";
+    "rounded-lg border border-[var(--pv-cizgi)] px-3 py-1.5 text-[12px] font-semibold text-[var(--pv-yazi)] transition hover:border-[var(--pv-ana)] hover:text-[var(--pv-ana)] disabled:opacity-50";
 
   return (
     <Katlanir baslik="İtiraz ve dosya doğrulama" aciklama="Müşteri “dosya bozuk / ücret iadesi” dediğinde veya resmi kurum belge istediğinde">
-      <div className="mb-4 rounded-xl border border-white/[0.08] bg-black/20 p-4">
-        <p className="text-[12px] font-bold text-slate-200">Müşterinin dosyasını doğrula</p>
-        <p className="mt-1 text-[11.5px] leading-relaxed text-slate-400">
+      <div className="mb-4 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-4">
+        <p className="text-[12px] font-bold text-[var(--pv-yazi)]">Müşterinin dosyasını doğrula</p>
+        <p className="mt-1 text-[11.5px] leading-relaxed text-[var(--pv-soluk)]">
           Müşterinin gönderdiği dosyayı yükleyin. Dosya SAKLANMAZ; yalnızca parmak izi (SHA-256) hesaplanıp sunucumuzdan çıkan çıktılarla
           karşılaştırılır. Eşleşirse dosya bizden çıktığı hâliyle duruyor demektir; eşleşmezse sonradan değiştirilmiş, bizden çıkmamış veya
           cihazda (tarayıcıda) işlenmiş olabilir.
@@ -66,14 +66,14 @@ export function DisputeAdminSection({ accessToken }: { accessToken: string }) {
           {busy ? "Kontrol ediliyor…" : "Dosya seç ve doğrula"}
         </button>
         {verify && (
-          <div className="mt-3 space-y-1 rounded-lg border border-white/[0.06] bg-black/30 p-3 text-[12px]">
-            <p className={`font-bold ${verify.matched ? "text-emerald-300" : "text-amber-300"}`}>
+          <div className="mt-3 space-y-1 rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-3 text-[12px]">
+            <p className={`font-bold ${verify.matched ? "text-[var(--pv-yesil)]" : "text-[var(--pv-sari)]"}`}>
               {verify.matched ? "EŞLEŞTİ" : "EŞLEŞME YOK"}
             </p>
-            <p className="text-slate-300">{verify.explanation}</p>
-            <p className="break-all font-mono text-[10.5px] text-slate-500">SHA-256: {verify.sha256}</p>
+            <p className="text-[var(--pv-yazi)]">{verify.explanation}</p>
+            <p className="break-all font-mono text-[10.5px] text-[var(--pv-soluk)]">SHA-256: {verify.sha256}</p>
             {verify.records.map((r, i) => (
-              <p key={i} className="text-slate-400">
+              <p key={i} className="text-[var(--pv-soluk)]">
                 {r.userEmail} · {r.tool} · {ts(r.producedAt)} UTC{r.planAtTime ? ` · o günkü plan ${r.planAtTime}` : ""}
               </p>
             ))}
@@ -81,9 +81,9 @@ export function DisputeAdminSection({ accessToken }: { accessToken: string }) {
         )}
       </div>
 
-      <div className="rounded-xl border border-white/[0.08] bg-black/20 p-4">
-        <p className="text-[12px] font-bold text-slate-200">İtiraz dosyası oluştur</p>
-        <p className="mt-1 text-[11.5px] leading-relaxed text-slate-400">
+      <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-4">
+        <p className="text-[12px] font-bold text-[var(--pv-yazi)]">İtiraz dosyası oluştur</p>
+        <p className="mt-1 text-[11.5px] leading-relaxed text-[var(--pv-soluk)]">
           Kullanıcının e-postasını veya numarasını yazın. Ödemeler, abonelik, faturalar, işlem/indirme kayıtları, dosya parmak izleri ve
           onay tarihleri tek belgede indirilir. TC kimlik no, telefon ve kart bilgisi belgeye konmaz. Her indirme denetim kaydına yazılır.
           Resmi kurum talebinde belgeyi göndermeden önce avukatınıza gösterin.
@@ -93,22 +93,22 @@ export function DisputeAdminSection({ accessToken }: { accessToken: string }) {
             value={who}
             onChange={(e) => setWho(e.target.value)}
             placeholder="E-posta veya kullanıcı no"
-            className="min-w-[220px] flex-1 rounded-xl border border-white/[0.1] bg-black/40 px-3 py-2 text-[12px] text-slate-100"
+            className="min-w-[220px] flex-1 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-3 py-2 text-[12px] text-[var(--pv-yazi)]"
           />
           <button type="button" disabled={busy || !who.trim()} onClick={() => void onDossier()} className={btn}>
             Dosyayı indir
           </button>
         </div>
-        <div className="mt-2 flex flex-wrap items-center gap-2 text-[11.5px] text-slate-400">
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-[11.5px] text-[var(--pv-soluk)]">
           <span>Hizmet durumu aralığı (itiraz tarihi, isteğe bağlı):</span>
-          <input type="date" value={winFrom} onChange={(e) => setWinFrom(e.target.value)} className="rounded-lg border border-white/[0.1] bg-black/40 px-2 py-1 text-[12px] text-slate-100" />
+          <input type="date" value={winFrom} onChange={(e) => setWinFrom(e.target.value)} className="rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-2 py-1 text-[12px] text-[var(--pv-yazi)]" />
           <span>→</span>
-          <input type="date" value={winTo} onChange={(e) => setWinTo(e.target.value)} className="rounded-lg border border-white/[0.1] bg-black/40 px-2 py-1 text-[12px] text-slate-100" />
+          <input type="date" value={winTo} onChange={(e) => setWinTo(e.target.value)} className="rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-2 py-1 text-[12px] text-[var(--pv-yazi)]" />
         </div>
       </div>
-      <div className="mt-4 rounded-xl border border-white/[0.08] bg-black/20 p-4">
-        <p className="text-[12px] font-bold text-slate-200">Muhasebe dökümü (yıllık)</p>
-        <p className="mt-1 text-[11.5px] leading-relaxed text-slate-400">
+      <div className="mt-4 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-4">
+        <p className="text-[12px] font-bold text-[var(--pv-yazi)]">Muhasebe dökümü (yıllık)</p>
+        <p className="mt-1 text-[11.5px] leading-relaxed text-[var(--pv-soluk)]">
           Seçilen yılın tüm ödeme ve fatura kayıtlarını (hesabını silen kullanıcıların arşivlenmiş kayıtları dahil) tek CSV dosyasında indirir.
           Veritabanı dışında da bir kopyanız olsun diye her yıl sonunda (tercihen her ay) indirip muhasebecinizle paylaşın veya kendi diskinize kaydedin.
           Kart bilgisi içermez.
@@ -118,7 +118,7 @@ export function DisputeAdminSection({ accessToken }: { accessToken: string }) {
             value={year}
             onChange={(e) => setYear(e.target.value.replace(/[^0-9]/g, "").slice(0, 4))}
             inputMode="numeric"
-            className="w-24 rounded-xl border border-white/[0.1] bg-black/40 px-3 py-2 text-[12px] text-slate-100"
+            className="w-24 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-3 py-2 text-[12px] text-[var(--pv-yazi)]"
           />
           <button
             type="button"
@@ -140,7 +140,7 @@ export function DisputeAdminSection({ accessToken }: { accessToken: string }) {
           </button>
         </div>
       </div>
-      {err && <p className="mt-3 text-[12px] text-rose-300">{err}</p>}
+      {err && <p className="mt-3 text-[12px] text-[var(--pv-kirmizi)]">{err}</p>}
     </Katlanir>
   );
 }

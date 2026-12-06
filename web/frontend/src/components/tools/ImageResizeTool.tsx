@@ -5,7 +5,7 @@ import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
 import { useToolPageContext } from "../common/toolPageContext";
 import { ToolResultPanel } from "../common/ToolResultPanel";
 import { ValueMomentNudge } from "./ValueMomentNudge";
-import { extForFormat, type OutputFormat } from "../../lib/imageCompress";
+import { extForFormat, ImageDamagedError, type OutputFormat } from "../../lib/imageCompress";
 import { resizeImage, SIZE_PRESETS, type FitMode } from "../../lib/imageResize";
 
 /**
@@ -164,8 +164,16 @@ export function ImageResizeTool({ language }: { language: Language }) {
         outBytes: out.blob.size,
         upscaled: out.upscaled,
       });
-    } catch {
-      setError(tr ? "İşlem sırasında bir hata oluştu." : "Something went wrong.");
+    } catch (e) {
+      if (e instanceof ImageDamagedError) {
+        setError(
+          tr
+            ? "Görsel dosyası bozuk ya da yarım inmiş. Dosyayı yeniden indirip tekrar deneyin."
+            : "The image file is damaged or incomplete. Download it again and retry.",
+        );
+      } else {
+        setError(tr ? "İşlem sırasında bir hata oluştu." : "Something went wrong.");
+      }
     } finally {
       setBusy(false);
     }

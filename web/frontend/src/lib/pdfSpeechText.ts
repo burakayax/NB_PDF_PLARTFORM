@@ -4,6 +4,8 @@
  */
 import { itemsToParagraphs, type TextItem } from "./pdfToUdf";
 
+export { orderColumns } from "./pdfToUdf";
+
 /** Bir paragrafı konuşma için bitirir: sonunda nokta/ünlem/soru yoksa nokta ekler. */
 export function endParagraph(p: string): string {
   const t = p.trim();
@@ -13,7 +15,10 @@ export function endParagraph(p: string): string {
 
 /** Sayfanın metin parçalarından okunacak metin. */
 export function pageSpeechText(items: TextItem[]): string {
-  return itemsToParagraphs(items).map(endParagraph).filter(Boolean).join(" ");
+  return itemsToParagraphs(items) // sütun sırası itemsToParagraphs içinde uygulanır
+    .map(endParagraph)
+    .filter(Boolean)
+    .join(" ");
 }
 
 export async function readPdfPageTexts(file: File): Promise<string[]> {

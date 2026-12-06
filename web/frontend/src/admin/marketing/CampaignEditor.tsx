@@ -42,14 +42,14 @@ function RichTextEditor({
   const isEmpty = html.trim() === "" || html === "<br>";
 
   return (
-    <div className="overflow-hidden rounded-xl border border-white/[0.12] bg-black/20">
-      <div className="flex items-center gap-1 border-b border-white/[0.08] bg-white/[0.03] px-2 py-1.5">
+    <div className="overflow-hidden rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)]">
+      <div className="flex items-center gap-1 border-b border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-2 py-1.5">
         <button
           type="button"
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => exec("bold")}
           title="Kalın"
-          className="rounded-lg p-1.5 text-slate-300 transition hover:bg-white/[0.08] hover:text-white"
+          className="rounded-lg p-1.5 text-[var(--pv-yazi)] transition hover:bg-[var(--pv-yuzey2)] hover:text-[var(--pv-yazi)]"
         >
           <Bold className="h-3.5 w-3.5" />
         </button>
@@ -58,7 +58,7 @@ function RichTextEditor({
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => exec("italic")}
           title="İtalik"
-          className="rounded-lg p-1.5 text-slate-300 transition hover:bg-white/[0.08] hover:text-white"
+          className="rounded-lg p-1.5 text-[var(--pv-yazi)] transition hover:bg-[var(--pv-yuzey2)] hover:text-[var(--pv-yazi)]"
         >
           <Italic className="h-3.5 w-3.5" />
         </button>
@@ -67,15 +67,15 @@ function RichTextEditor({
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => exec("underline")}
           title="Altı çizili"
-          className="rounded-lg p-1.5 text-slate-300 transition hover:bg-white/[0.08] hover:text-white"
+          className="rounded-lg p-1.5 text-[var(--pv-yazi)] transition hover:bg-[var(--pv-yuzey2)] hover:text-[var(--pv-yazi)]"
         >
           <Underline className="h-3.5 w-3.5" />
         </button>
-        <span className="ml-2 text-[10.5px] text-slate-500">Metni seçip düğmelere basarak biçimlendir</span>
+        <span className="ml-2 text-[10.5px] text-[var(--pv-soluk)]">Metni seçip düğmelere basarak biçimlendir</span>
       </div>
       <div className="relative">
         {isEmpty ? (
-          <p className="pointer-events-none absolute left-4 top-3 text-sm text-slate-500">
+          <p className="pointer-events-none absolute left-4 top-3 text-sm text-[var(--pv-soluk)]">
             Kampanya metnini buraya yaz, ya da aşağıdan hazır bir şablon seç…
           </p>
         ) : null}
@@ -84,7 +84,7 @@ function RichTextEditor({
           contentEditable
           suppressContentEditableWarning
           onInput={() => ref.current && onChange(ref.current.innerHTML)}
-          className="min-h-[160px] px-4 py-3 text-sm leading-relaxed text-slate-100 outline-none [&_a]:text-violet-300"
+          className="min-h-[160px] px-4 py-3 text-sm leading-relaxed text-[var(--pv-yazi)] outline-none [&_a]:text-[var(--pv-ana)]"
         />
       </div>
     </div>
@@ -129,8 +129,8 @@ export function CampaignEditor({
   return (
     <div className="space-y-3">
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Hazır şablonlar</p>
-        <p className="mt-0.5 text-[11px] text-slate-500">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--pv-soluk)]">Hazır şablonlar</p>
+        <p className="mt-0.5 text-[11px] text-[var(--pv-soluk)]">
           Birine tıkla — konu ve metin otomatik dolar, dilediğin gibi değiştirebilirsin.
         </p>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -139,19 +139,19 @@ export function CampaignEditor({
               key={tpl.id}
               type="button"
               onClick={() => applyTemplate(tpl.id)}
-              className="rounded-xl border border-white/[0.08] bg-white/[0.02] px-3 py-2.5 text-left transition hover:border-violet-400/40 hover:bg-violet-500/[0.06]"
+              className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-3 py-2.5 text-left transition hover:border-[var(--pv-ana)] hover:bg-violet-500/[0.06]"
             >
-              <span className="block text-[12.5px] font-semibold text-slate-100">{tpl.title}</span>
-              <span className="mt-0.5 block text-[10.5px] leading-snug text-slate-500">{tpl.useCase}</span>
+              <span className="block text-[12.5px] font-semibold text-[var(--pv-yazi)]">{tpl.title}</span>
+              <span className="mt-0.5 block text-[10.5px] leading-snug text-[var(--pv-soluk)]">{tpl.useCase}</span>
             </button>
           ))}
         </div>
       </div>
 
       <div>
-        <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Konu</p>
+        <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--pv-soluk)]">Konu</p>
         <input
-          className="w-full rounded-xl border border-white/[0.12] bg-black/20 px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-violet-400/50 focus:outline-none"
+          className="w-full rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-3 py-2.5 text-sm text-[var(--pv-yazi)] placeholder:text-[var(--pv-soluk)] focus:border-[var(--pv-ana)] focus:outline-none"
           value={subject}
           onChange={(e) => onSubjectChange(e.target.value)}
           placeholder="Örn. Yeni: PDF'den Word'e artık tek tıkla"
@@ -159,7 +159,7 @@ export function CampaignEditor({
       </div>
 
       <div>
-        <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Metin</p>
+        <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--pv-soluk)]">Metin</p>
         <RichTextEditor html={html} onChange={onHtmlChange} syncKey={syncKey} />
       </div>
     </div>

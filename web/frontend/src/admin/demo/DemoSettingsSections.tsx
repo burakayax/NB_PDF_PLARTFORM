@@ -14,7 +14,7 @@ import {
 } from "./demoAdminModel";
 
 export const selectClass = `${adminInputClass} [color-scheme:dark]`;
-export const optionClass = "bg-slate-900 text-slate-100";
+export const optionClass = "bg-[var(--pv-yuzey)] text-[var(--pv-yazi)]";
 
 type Props = {
   meta: DemoMeta;
@@ -111,7 +111,7 @@ export function ToolsSection({ meta, config, onChange }: Props) {
     onChange({ ...config, tools: { ...config.tools, perToolLimits } });
   };
 
-  const small = "rounded-lg border border-slate-600/60 px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800";
+  const small = "rounded-lg border border-[var(--pv-cizgi)] px-2.5 py-1.5 text-xs font-semibold text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]";
 
   return (
     <AdminSection title="Araçlar" description={`${openCount} / ${usable.length} araç açık. Herkese kapalı araçlar demoda da açılmaz.`}>
@@ -127,9 +127,9 @@ export function ToolsSection({ meta, config, onChange }: Props) {
       </div>
 
       {[...byCategory.entries()].map(([cat, list]) => (
-        <div key={cat} className="overflow-hidden rounded-xl border border-slate-700/50">
-          <div className="flex items-center justify-between gap-2 bg-slate-800/50 px-3 py-2">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-300">{CATEGORY_LABELS[cat]}</p>
+        <div key={cat} className="overflow-hidden rounded-xl border border-[var(--pv-cizgi)]">
+          <div className="flex items-center justify-between gap-2 bg-[var(--pv-yuzey2)] px-3 py-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--pv-yazi)]">{CATEGORY_LABELS[cat]}</p>
             <div className="flex gap-1.5">
               <button type="button" className={small} onClick={() => setAll(list, true)}>Tümünü aç</button>
               <button type="button" className={small} onClick={() => setAll(list, false)}>Tümünü kapat</button>
@@ -142,17 +142,17 @@ export function ToolsSection({ meta, config, onChange }: Props) {
                 <li key={row.key} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2">
                   <label className={`flex min-w-0 flex-1 items-center gap-2.5 ${row.closed ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}>
                     <input type="checkbox" className="h-4 w-4 shrink-0 accent-cyan-500" checked={open} disabled={row.closed} onChange={(e) => onChange(setRowsOpen(config, [row], e.target.checked))} />
-                    <span className="min-w-0 text-sm text-slate-100">{row.label}</span>
+                    <span className="min-w-0 text-sm text-[var(--pv-yazi)]">{row.label}</span>
                   </label>
                   {row.closed ? (
-                    <span className="rounded-full border border-amber-400/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-200">Herkese kapalı</span>
+                    <span className="rounded-full border border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] px-2 py-0.5 text-[11px] font-semibold text-[var(--pv-sari)]">Herkese kapalı</span>
                   ) : !row.server ? (
-                    <span className="text-[11px] text-slate-400" title="Bu araç kullanıcının tarayıcısında çalışır; dosya sunucuya gitmediği için kilit yalnız ekrandadır ve işlem sayılmaz.">Cihazda çalışır</span>
+                    <span className="text-[11px] text-[var(--pv-soluk)]" title="Bu araç kullanıcının tarayıcısında çalışır; dosya sunucuya gitmediği için kilit yalnız ekrandadır ve işlem sayılmaz.">Cihazda çalışır</span>
                   ) : open && row.ids.length === 1 && row.ids[0] !== "pdf-duzenle" ? (
                     <input
                       type="number"
                       min={1}
-                      className="w-28 rounded-lg border border-slate-600/50 bg-slate-900/60 px-2 py-1 text-xs text-slate-100 placeholder:text-slate-400"
+                      className="w-28 rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-2 py-1 text-xs text-[var(--pv-yazi)] placeholder:text-[var(--pv-soluk)]"
                       placeholder="Sınır yok"
                       aria-label={`${row.label} için işlem sınırı`}
                       value={config.tools.perToolLimits[row.ids[0]!] ?? ""}
@@ -165,9 +165,9 @@ export function ToolsSection({ meta, config, onChange }: Props) {
           </ul>
         </div>
       ))}
-      {visible.length === 0 ? <p className="text-sm text-slate-400">Aramaya uyan araç yok.</p> : null}
+      {visible.length === 0 ? <p className="text-sm text-[var(--pv-soluk)]">Aramaya uyan araç yok.</p> : null}
 
-      <p className="rounded-xl border border-amber-500/30 bg-amber-500/[0.08] px-3 py-2 text-xs leading-relaxed text-amber-100">
+      <p className="rounded-xl border border-[var(--pv-sari-c)] bg-amber-500/[0.08] px-3 py-2 text-xs leading-relaxed text-[var(--pv-sari)]">
         "Cihazda çalışır" yazan araçlar kullanıcının tarayıcısında işlem yapar: kilit yalnız ekrandadır ve bu işlemler işlem hakkından düşmez.
       </p>
 
@@ -205,12 +205,12 @@ export function AiSection({ meta, config, onChange }: Props) {
 
   return (
     <AdminSection title="Yapay zekâ" description="Her yapay zekâ kullanımı size maliyet yazar; hakları buradan sınırlarsınız. Haklar ay başında yenilenmez.">
-      <p className="rounded-xl border border-sky-500/30 bg-sky-500/[0.08] px-3 py-2 text-xs leading-relaxed text-sky-100">
+      <p className="rounded-xl border border-[var(--pv-ana)] bg-sky-500/[0.08] px-3 py-2 text-xs leading-relaxed text-[var(--pv-ana)]">
         Bu demoda yapay zekâyı yalnız buradaki ayar belirler: sitede herkese kapalı olsa bile burada açtığınız araç bu kullanıcıda çalışır, burada kapattığınız araç sitede açık olsa bile çalışmaz.
         {meta.aiDisabledSitewide ? " Şu an yapay zekâ site genelinde kapalı." : ""}
       </p>
       {!meta.aiConfigured ? (
-        <p className="rounded-xl border border-amber-500/30 bg-amber-500/[0.08] px-3 py-2 text-xs text-amber-100">Sunucuda yapay zekâ anahtarı tanımlı değil: bu ortamda hiçbir yapay zekâ aracı çalışmaz.</p>
+        <p className="rounded-xl border border-[var(--pv-sari-c)] bg-amber-500/[0.08] px-3 py-2 text-xs text-[var(--pv-sari)]">Sunucuda yapay zekâ anahtarı tanımlı değil: bu ortamda hiçbir yapay zekâ aracı çalışmaz.</p>
       ) : null}
       <AdminToggle id="demo-ai-enabled" label="Yapay zekâ araçları kullanılabilsin" checked={ai.enabled} onChange={(enabled) => set({ enabled })} />
       {ai.enabled ? (
@@ -218,26 +218,26 @@ export function AiSection({ meta, config, onChange }: Props) {
           <AdminField label="Toplam yapay zekâ hakkı" description="Demo boyunca tüm yapay zekâ araçlarının ortak hakkı." htmlFor="demo-ai-total">
             <input id="demo-ai-total" type="number" min={0} className={`${adminInputClass} sm:max-w-[12rem]`} value={ai.totalCredits} onChange={(e) => set({ totalCredits: toInt(e.target.value, 0, 100000) })} />
           </AdminField>
-          <ul className="divide-y divide-slate-800 overflow-hidden rounded-xl border border-slate-700/50">
+          <ul className="divide-y divide-slate-800 overflow-hidden rounded-xl border border-[var(--pv-cizgi)]">
             {meta.aiTools.map((tool) => {
               const on = ai.tools.includes(tool.id);
               return (
                 <li key={tool.id} className="flex items-center gap-3 px-3 py-2">
                   <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5">
                     <input type="checkbox" className="h-4 w-4 shrink-0 accent-cyan-500" checked={on} onChange={(e) => toggleTool(tool.id, e.target.checked)} />
-                    <span className="text-sm text-slate-100">{tool.label}</span>
-                    {tool.closedSitewide ? <span className="shrink-0 rounded-full border border-slate-600 px-2 py-0.5 text-[10px] font-bold text-slate-300">sitede kapalı</span> : null}
+                    <span className="text-sm text-[var(--pv-yazi)]">{tool.label}</span>
+                    {tool.closedSitewide ? <span className="shrink-0 rounded-full border border-[var(--pv-cizgi)] px-2 py-0.5 text-[10px] font-bold text-[var(--pv-yazi)]">sitede kapalı</span> : null}
                   </label>
                   {on ? (
-                    <input type="number" min={1} className="w-28 rounded-lg border border-slate-600/50 bg-slate-900/60 px-2 py-1 text-xs text-slate-100 placeholder:text-slate-400" placeholder="Ortak haktan" aria-label={`${tool.label} için hak sınırı`} value={ai.perToolLimits[tool.id] ?? ""} onChange={(e) => setLimit(tool.id, e.target.value)} />
+                    <input type="number" min={1} className="w-28 rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-2 py-1 text-xs text-[var(--pv-yazi)] placeholder:text-[var(--pv-soluk)]" placeholder="Ortak haktan" aria-label={`${tool.label} için hak sınırı`} value={ai.perToolLimits[tool.id] ?? ""} onChange={(e) => setLimit(tool.id, e.target.value)} />
                   ) : null}
                 </li>
               );
             })}
           </ul>
           {contract ? (
-            <div className="space-y-3 rounded-xl border border-amber-500/30 bg-amber-500/[0.08] p-4">
-              <p className="text-xs leading-relaxed text-amber-100">
+            <div className="space-y-3 rounded-xl border border-[var(--pv-sari-c)] bg-amber-500/[0.08] p-4">
+              <p className="text-xs leading-relaxed text-[var(--pv-sari)]">
                 Sözleşme Denetçisi en pahalı araçtır. Açılması için aşağıdaki iki denetim türünden en az biri açık olmalı.
               </p>
               <AdminToggle id="demo-ai-quick" label="Hızlı tarama" description="Ortak yapay zekâ hakkından düşer." checked={ai.contractQuick} onChange={(contractQuick) => set({ contractQuick })} />
@@ -263,13 +263,13 @@ export function PaymentSection({ meta, config, onChange }: Props) {
     <AdminSection title="Ödeme" description="Yükselt düğmesi her demoda görünür. Ödeme tamamlanınca demo biter ve satın alınan paket hemen başlar.">
       <AdminToggle id="demo-pay" label="Bu kullanıcı çevrim içi ödeme yapabilsin" description={pay.enabled ? undefined : "Yükselt düğmesi \"bize ulaşın\" penceresini açar."} checked={pay.enabled} onChange={(enabled) => set({ enabled })} />
       {!meta.paymentsEnabledSitewide ? (
-        <p className="rounded-xl border border-amber-500/30 bg-amber-500/[0.08] px-3 py-2 text-xs text-amber-100">Site genelinde ödemeler şu an kapalı: açık seçseniz de kullanıcı ödeme yapamaz.</p>
+        <p className="rounded-xl border border-[var(--pv-sari-c)] bg-amber-500/[0.08] px-3 py-2 text-xs text-[var(--pv-sari)]">Site genelinde ödemeler şu an kapalı: açık seçseniz de kullanıcı ödeme yapamaz.</p>
       ) : null}
       {pay.enabled ? (
         <AdminField label="Satın alabileceği paketler" description="Hiçbirini işaretlemezseniz tüm paketleri alabilir.">
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {paid.map((p) => (
-              <label key={p} className="flex cursor-pointer items-center gap-2 text-sm text-slate-100">
+              <label key={p} className="flex cursor-pointer items-center gap-2 text-sm text-[var(--pv-yazi)]">
                 <input type="checkbox" className="h-4 w-4 accent-cyan-500" checked={pay.plans.includes(p)} onChange={(e) => set({ plans: e.target.checked ? [...pay.plans, p] : pay.plans.filter((x) => x !== p) })} />
                 {PLAN_LABELS[p]}
               </label>

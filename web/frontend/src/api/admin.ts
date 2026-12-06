@@ -1565,6 +1565,44 @@ export async function deleteSocialPost(accessToken: string, id: string): Promise
   if (!r.ok) throw new Error(await r.text());
 }
 
+/** "Bir daha önerme" listesindeki içerik (silinen yine gelebilir; bu gelmez). */
+export type SocialExclusion = {
+  guid: string;
+  kind: "blog" | "tool-reel";
+  title: string;
+  linkUrl: string;
+  createdAt: string;
+};
+
+/** İçeriği kalıcı dışlar: bekleyen gönderileri (ve araç videosunu) kaldırır, sıra bir daha seçmez. Yayınlanana dokunmaz. */
+export async function excludeSocialPost(
+  accessToken: string,
+  id: string,
+): Promise<{ guid: string; title: string; removedPosts: number; videos: number }> {
+  const r = await adminFetch(accessToken, `/social/posts/${encodeURIComponent(id)}/exclude`, { method: "POST" });
+  if (!r.ok) throw new Error(await r.text());
+  return r.json() as Promise<{ guid: string; title: string; removedPosts: number; videos: number }>;
+}
+
+/** Araç videosunu doğrudan "bir daha önerme" listesine alır. */
+export async function excludeSocialToolReel(accessToken: string, id: string): Promise<{ removedPosts: number; videos: number }> {
+  const r = await adminFetch(accessToken, `/social/tool-reels/${encodeURIComponent(id)}/exclude`, { method: "POST" });
+  if (!r.ok) throw new Error(await r.text());
+  return r.json() as Promise<{ removedPosts: number; videos: number }>;
+}
+
+export async function fetchSocialExclusions(accessToken: string): Promise<SocialExclusion[]> {
+  const r = await adminFetch(accessToken, "/social/exclusions");
+  if (!r.ok) throw new Error(await r.text());
+  return ((await r.json()) as { exclusions: SocialExclusion[] }).exclusions;
+}
+
+/** Geri al: içerik yeniden paylaşım sırasına girer. */
+export async function restoreSocialExclusion(accessToken: string, guid: string): Promise<void> {
+  const r = await adminFetch(accessToken, "/social/exclusions/restore", { method: "POST", body: JSON.stringify({ guid }) });
+  if (!r.ok) throw new Error(await r.text());
+}
+
 
 // ─── İtiraz / anlaşmazlık dosyası ve çıktı dosyası doğrulama ───────────────────
 export type AdminOutputVerifyResult = {
@@ -1897,4 +1935,27 @@ export async function refundAdminPayment(
   });
   if (!res.ok) throw new Error(readAdminErrorMessage(await res.text()) || "İade yapılamadı.");
   return (await res.json()) as AdminRefundResult;
+}
+
+/* ───────────── Bugün ekranı özeti (salt okunur) ───────────── */
+
+export type AdminToday = {
+  days: number;
+  visitors: { current: number; previous: number };
+  newUsers: { current: number; previous: number };
+  pending: { invoices: number; socialDrafts: number; unansweredFeedback: number; checkouts: number };
+};
+
+export async function fetchAdminToday(accessToken: string, days: 1 | 7 | 30): Promise<AdminToday> {
+  const res = await adminFetch(accessToken, `/today?days=${days}`);
+  if (!res.ok) throw new Error(readAdminErrorMessage(await res.text()) || "Bugün özeti okunamadı.");
+  return (await res.json()) as AdminToday;
+}
+
+export type AdminMarketingStats = { members: number; consented: number; unsubscribed30d: number; couponUses30d: number; activeCoupons: number };
+
+export async function fetchAdminMarketingStats(accessToken: string): Promise<AdminMarketingStats> {
+  const res = await adminFetch(accessToken, "/marketing-stats");
+  if (!res.ok) throw new Error(readAdminErrorMessage(await res.text()) || "Pazarlama özeti okunamadı.");
+  return (await res.json()) as AdminMarketingStats;
 }

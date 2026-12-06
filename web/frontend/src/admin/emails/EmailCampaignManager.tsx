@@ -25,7 +25,7 @@ type Editing = { id: string | null; draft: AdminCampaignInput } | null;
 function Field({ label, value, onChange, area, ph }: { label: string; value: string; onChange: (v: string) => void; area?: boolean; ph?: string }) {
   return (
     <label className="block">
-      <span className="text-xs text-slate-400">{label}</span>
+      <span className="text-xs text-[var(--pv-soluk)]">{label}</span>
       {area ? (
         <textarea className={`${adminInputClass} min-h-[90px]`} value={value} placeholder={ph} onChange={(e) => onChange(e.target.value)} />
       ) : (
@@ -104,22 +104,22 @@ export function EmailCampaignManager({ accessToken }: { accessToken: string }) {
     return (
       <div className="space-y-5">
         <div className="flex items-center gap-2">
-          <Mail className="h-4 w-4 text-cyan-400/80" />
-          <h2 className="text-sm font-semibold text-white">{editing.id ? "E-postayı düzenle" : "Yeni e-posta"}</h2>
+          <Mail className="h-4 w-4 text-[var(--pv-ana)]" />
+          <h2 className="text-sm font-semibold text-[var(--pv-yazi)]">{editing.id ? "E-postayı düzenle" : "Yeni e-posta"}</h2>
         </div>
-        {err && <p className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">{err}</p>}
+        {err && <p className="rounded-lg border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-3 py-2 text-xs text-[var(--pv-kirmizi)]">{err}</p>}
 
         <div className="grid gap-3 sm:grid-cols-2">
           <F label="Ad (iç etiket)" value={d.name} onChange={(v) => set("name", v)} ph="Yükseltme / AI" />
           <label className="block">
-            <span className="text-xs text-slate-400">Kayıttan kaç gün sonra</span>
+            <span className="text-xs text-[var(--pv-soluk)]">Kayıttan kaç gün sonra</span>
             <input type="number" min={0} max={365} className={adminInputClass} value={d.triggerDays}
               onChange={(e) => set("triggerDays", Math.max(0, Math.min(365, Number(e.target.value) || 0)))} />
           </label>
         </div>
 
-        <div className="rounded-xl border border-slate-800/60 p-3">
-          <p className="mb-2 text-xs font-semibold text-cyan-300">🇹🇷 Türkçe</p>
+        <div className="rounded-xl border border-[var(--pv-cizgi)] p-3">
+          <p className="mb-2 text-xs font-semibold text-[var(--pv-ana)]">🇹🇷 Türkçe</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <F label="Konu (subject)" value={d.subjectTr} onChange={(v) => set("subjectTr", v)} />
             <F label="Üst etiket (eyebrow)" value={d.eyebrowTr} onChange={(v) => set("eyebrowTr", v)} ph="Yükseltme" />
@@ -130,8 +130,8 @@ export function EmailCampaignManager({ accessToken }: { accessToken: string }) {
           <div className="mt-3"><F label="Buton yazısı" value={d.ctaLabelTr} onChange={(v) => set("ctaLabelTr", v)} ph="Planları gör" /></div>
         </div>
 
-        <div className="rounded-xl border border-slate-800/60 p-3">
-          <p className="mb-2 text-xs font-semibold text-slate-400">🇬🇧 English</p>
+        <div className="rounded-xl border border-[var(--pv-cizgi)] p-3">
+          <p className="mb-2 text-xs font-semibold text-[var(--pv-soluk)]">🇬🇧 English</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <F label="Subject" value={d.subjectEn} onChange={(v) => set("subjectEn", v)} />
             <F label="Eyebrow" value={d.eyebrowEn} onChange={(v) => set("eyebrowEn", v)} />
@@ -147,18 +147,18 @@ export function EmailCampaignManager({ accessToken }: { accessToken: string }) {
           <F label="İndirim kupon kodu (opsiyonel)" value={d.couponCode ?? ""} onChange={(v) => set("couponCode", v.trim() ? v.trim().toUpperCase() : null)} ph="HOSGELDIN20" />
         </div>
 
-        <label className="flex items-center gap-2 text-sm text-slate-300">
+        <label className="flex items-center gap-2 text-sm text-[var(--pv-yazi)]">
           <input type="checkbox" checked={d.enabled} onChange={(e) => set("enabled", e.target.checked)} className="h-4 w-4 accent-cyan-500" />
           Etkin (zamanlayıcı gönderir)
         </label>
 
         <div className="flex gap-2">
           <button type="button" disabled={busy} onClick={() => void save()}
-            className="rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-500 disabled:opacity-40">
+            className="rounded-xl bg-[var(--pv-dugme)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--pv-dugme)] disabled:opacity-40">
             {busy ? "Kaydediliyor…" : "Kaydet"}
           </button>
           <button type="button" onClick={() => setEditing(null)}
-            className="rounded-xl border border-slate-700 px-5 py-2.5 text-sm font-semibold text-slate-300 hover:bg-white/5">İptal</button>
+            className="rounded-xl border border-[var(--pv-cizgi)] px-5 py-2.5 text-sm font-semibold text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]">İptal</button>
         </div>
       </div>
     );
@@ -173,47 +173,47 @@ export function EmailCampaignManager({ accessToken }: { accessToken: string }) {
 
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Mail className="h-4 w-4 text-cyan-400/80" />
-          <h2 className="text-sm font-semibold text-white">Pazarlama e-postaları</h2>
+          <Mail className="h-4 w-4 text-[var(--pv-ana)]" />
+          <h2 className="text-sm font-semibold text-[var(--pv-yazi)]">Pazarlama e-postaları</h2>
         </div>
         <button type="button" onClick={startNew}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-cyan-500">
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pv-dugme)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--pv-dugme)]">
           <Plus className="h-4 w-4" /> Yeni e-posta
         </button>
       </div>
-      <p className="text-xs text-slate-400">Kayıttan N gün sonra, izin veren ücretsiz kullanıcılara otomatik gönderilir. Test kendine gider.</p>
-      {err && <p className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">{err}</p>}
-      {note && <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200">{note}</p>}
+      <p className="text-xs text-[var(--pv-soluk)]">Kayıttan N gün sonra, izin veren ücretsiz kullanıcılara otomatik gönderilir. Test kendine gider.</p>
+      {err && <p className="rounded-lg border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-3 py-2 text-xs text-[var(--pv-kirmizi)]">{err}</p>}
+      {note && <p className="rounded-lg border border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] px-3 py-2 text-xs text-[var(--pv-yesil)]">{note}</p>}
 
       {items === null ? (
-        <p className="text-sm text-slate-400">Yükleniyor…</p>
+        <p className="text-sm text-[var(--pv-soluk)]">Yükleniyor…</p>
       ) : items.length === 0 ? (
-        <p className="rounded-xl border border-slate-800/60 px-4 py-6 text-center text-sm text-slate-400">Henüz e-posta yok. "Yeni e-posta" ile ekleyin.</p>
+        <p className="rounded-xl border border-[var(--pv-cizgi)] px-4 py-6 text-center text-sm text-[var(--pv-soluk)]">Henüz e-posta yok. "Yeni e-posta" ile ekleyin.</p>
       ) : (
         <ul className="space-y-3">
           {items.map((c) => (
-            <li key={c.id} className="rounded-2xl border border-slate-800/50 bg-slate-900/40 p-4">
+            <li key={c.id} className="rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <span className={`h-2 w-2 rounded-full ${c.enabled ? "bg-emerald-400" : "bg-slate-600"}`} />
-                    <p className="truncate text-sm font-bold text-white">{c.name}</p>
-                    {c.couponCode && <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-200"><Tag className="h-3 w-3" />{c.couponCode}</span>}
+                    <p className="truncate text-sm font-bold text-[var(--pv-yazi)]">{c.name}</p>
+                    {c.couponCode && <span className="inline-flex items-center gap-1 rounded-md bg-[var(--pv-yesil-z)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--pv-yesil)]"><Tag className="h-3 w-3" />{c.couponCode}</span>}
                   </div>
-                  <p className="mt-1 truncate text-xs text-slate-400">{c.subjectTr}</p>
-                  <p className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-400"><Clock className="h-3 w-3" />Kayıttan {c.triggerDays}. gün</p>
+                  <p className="mt-1 truncate text-xs text-[var(--pv-soluk)]">{c.subjectTr}</p>
+                  <p className="mt-1 flex items-center gap-1.5 text-[11px] text-[var(--pv-soluk)]"><Clock className="h-3 w-3" />Kayıttan {c.triggerDays}. gün</p>
                 </div>
                 <div className="flex shrink-0 flex-wrap items-center gap-1.5">
                   <button type="button" onClick={() => void toggle(c)}
-                    className={`rounded-lg px-2.5 py-1.5 text-[11px] font-bold ${c.enabled ? "bg-emerald-500/15 text-emerald-200" : "bg-slate-700/40 text-slate-400"}`}>
+                    className={`rounded-lg px-2.5 py-1.5 text-[11px] font-bold ${c.enabled ? "bg-[var(--pv-yesil-z)] text-[var(--pv-yesil)]" : "bg-[var(--pv-yuzey2)] text-[var(--pv-soluk)]"}`}>
                     {c.enabled ? "Etkin" : "Kapalı"}
                   </button>
                   <button type="button" onClick={() => void test(c.id, "tr")} title="Kendine test gönder"
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1.5 text-[11px] text-slate-300 hover:bg-white/5"><Send className="h-3.5 w-3.5" />Test</button>
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--pv-cizgi)] px-2.5 py-1.5 text-[11px] text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]"><Send className="h-3.5 w-3.5" />Test</button>
                   <button type="button" onClick={() => startEdit(c)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1.5 text-[11px] text-slate-300 hover:bg-white/5"><Pencil className="h-3.5 w-3.5" />Düzenle</button>
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--pv-cizgi)] px-2.5 py-1.5 text-[11px] text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]"><Pencil className="h-3.5 w-3.5" />Düzenle</button>
                   <button type="button" onClick={() => void remove(c.id)} title="Sil"
-                    className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-500/10 hover:text-rose-400"><Trash2 className="h-4 w-4" /></button>
+                    className="rounded-lg p-1.5 text-[var(--pv-soluk)] hover:bg-[var(--pv-kirmizi-z)] hover:text-[var(--pv-kirmizi)]"><Trash2 className="h-4 w-4" /></button>
                 </div>
               </div>
             </li>

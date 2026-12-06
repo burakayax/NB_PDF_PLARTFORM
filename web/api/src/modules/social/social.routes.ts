@@ -62,8 +62,11 @@ import { isReelUrl } from "./reels.service.js";
 import { TOOL_REEL_CATALOG } from "./tool-reel-catalog.js";
 import { toolReelGuid } from "./tool-reels.service.js";
 import { clearHistory, listPanelPosts, recentPublishedByPlatform } from "./social.history.js";
+import { listExclusions, removeExclusion } from "./social-exclusions.js";
 import {
   deletePost,
+  excludePostPermanently,
+  excludeToolReel,
   unsharePost,
   disconnectAccount,
   listAccounts,
@@ -865,6 +868,66 @@ socialRouter.delete(
   "/posts/:id",
   asyncHandler(async (request, response) => {
     await deletePost(String(request.params.id));
+    response.json({ ok: true });
+  }),
+);
+
+/**
+ * "Bir daha önerme": Sil'den farklı olarak içerik kalıcı olarak sıradan çıkar (silinen yine gelebilir, bu gelmez).
+ * Yayınlanmış gönderi için reddedilir (409).
+ */
+socialRouter.post(
+  "/posts/:id/exclude",
+  asyncHandler(async (request, response) => {
+    let result: Awaited<ReturnType<typeof excludePostPermanently>>;
+    try {
+      result = await excludePostPermanently(String(request.params.id));
+    } catch (err) {
+      throw new HttpError(409, err instanceof Error ? err.message : "Gönderi listeden çıkarılamadı.");
+    }
+    if (!result) throw new HttpError(404, "Gönderi bulunamadı.");
+    await logAdminAudit(
+      actorOf(request),
+      "social.exclude",
+      result.guid,
+      `Bir daha önerme: "${result.title}" (${result.removedPosts} taslak, ${result.videos} video kaldırıldı)`,
+    );
+    response.json(result);
+  }),
+);
+
+/** Araç videosunu doğrudan "bir daha önerme" listesine alır. */
+socialRouter.post(
+  "/tool-reels/:id/exclude",
+  asyncHandler(async (request, response) => {
+    const toolId = String(request.params.id);
+    const result = await excludeToolReel(toolId);
+    if (!result) throw new HttpError(404, "Bilinmeyen araç.");
+    await logAdminAudit(
+      actorOf(request),
+      "social.exclude",
+      toolReelGuid(toolId),
+      `Bir daha önerme (araç videosu ${toolId}): ${result.removedPosts} taslak, ${result.videos} video kaldırıldı`,
+    );
+    response.json(result);
+  }),
+);
+
+socialRouter.get(
+  "/exclusions",
+  asyncHandler(async (_request, response) => {
+    response.json({ exclusions: await listExclusions() });
+  }),
+);
+
+/** Geri al: içerik yeniden paylaşım sırasına girer. Kimlik adres olabildiği için gövdeden alınır. */
+socialRouter.post(
+  "/exclusions/restore",
+  asyncHandler(async (request, response) => {
+    const { guid } = z.object({ guid: z.string().min(1).max(600) }).parse(request.body);
+    const ok = await removeExclusion(guid);
+    if (!ok) throw new HttpError(404, "Bu içerik listede yok.");
+    await logAdminAudit(actorOf(request), "social.exclude", guid, "Bir daha önerme listesinden geri alındı");
     response.json({ ok: true });
   }),
 );
