@@ -2,9 +2,11 @@
 // FOTOĞRAF ARAÇLARI REHBERLERİ — Uzantı Değiştir, Resimden Yazıya Çevir,
 // Fotoğrafları Birleştir, Konum ve Kamera Bilgisini Sil, Baskıda Net Çıkar mı?, Fotoğrafı Büyüt.
 // Yalnızca aracın GERÇEK özelliklerine ve yaygın olarak bilinen biçim bilgisine dayanır;
-// TR ve EN metinler ayrı kurguyla yazılmıştır (çeviri değil). Kurum/platform sınırı için
+// EN metinler blogContentFotoEn.mjs içinde, TR'den bağımsız ve özgün yazılmıştır (çeviri değil). Kurum/platform sınırı için
 // kesin rakam verilmez: bunlar değişir, kullanıcı kendi ekranındaki şartı esas almalıdır.
 // ────────────────────────────────────────────────────────────────────────
+
+import { FOTO_EN } from "./blogContentFotoEn.mjs";
 
 const post = (meta, tr, en) => ({ ...meta, tr, en });
 
@@ -72,48 +74,7 @@ export const FOTO_POSTS = [
         { q: "Dosyam sunucuya yükleniyor mu?", a: "Hayır. Uzantı Değiştir aracı dönüştürmeyi tarayıcınızda, cihazınızda yapar; fotoğraf internete gönderilmez." },
       ],
     },
-    {
-      title: "Which Image Format to Use: JPG, PNG, WebP, AVIF or HEIC",
-      description:
-        "A plain-language guide to photo file types: what JPG, PNG, WebP, AVIF, HEIC and GIF are good for, and a quick way to pick the right one.",
-      excerpt:
-        "The same picture can be saved in many file types and still look identical, yet the size and where it opens differ a lot. Here is how to choose without any technical background.",
-      blocks: [
-        { t: "lead", x: "Look at a photo's ending: .jpg, .png, .webp, .avif or .heic. They can all show the same picture, but one fits in an email and another does not, one opens on every phone and another is refused by an application form. This guide explains what each type is for and gives you a short way to choose." },
-        { t: "h2", x: "The one difference that matters: lossy or lossless" },
-        { t: "p", x: "JPG, WebP, AVIF and HEIC make a photo smaller by throwing away a little detail (lossy compression). Normally you cannot see it, but every re-save loses a bit more. PNG, TIFF and BMP keep every detail exactly; the price is a big file." },
-        { t: "h2", x: "What each type is good for" },
-        { t: "ul", items: [
-          "JPG: the everyday choice for photos. Phones, computers, email and almost every form understand it. No transparency. When in doubt, choose JPG.",
-          "PNG: best for screenshots, logos, images with text and transparent backgrounds. It never blurs detail, but photos saved as PNG are much larger than JPG.",
-          "WebP: made for websites and usually smaller than JPG; it can also keep transparency. Most current browsers open it, while some older programs and forms do not.",
-          "AVIF: a newer type that often gives the smallest file. Interesting for speeding up a website; older software may not open it.",
-          "HEIC: the default photo type on iPhones. The files are small, but Windows and many forms can struggle with them, so converting to JPG before sharing is the safe move.",
-          "GIF: at most 256 colours. Fine for simple animations and very plain graphics.",
-          "TIFF and BMP: large files. TIFF shows up in printing and archives, BMP in very old programs.",
-          "ICO: the format for Windows and website icons.",
-        ] },
-        { t: "h2", x: "Three questions that settle it" },
-        { t: "steps", items: [
-          { title: "Where is the file going?", x: "To an organisation's form, an email or another person? Pick JPG or PNG; they are accepted most widely. For your own website, WebP or AVIF are worth considering." },
-          { title: "Do you need a transparent background?", x: "If yes, PNG, WebP, AVIF or GIF. JPG cannot store transparency, so transparent areas become white." },
-          { title: "Does the file need to be small?", x: "For photos use JPG, WebP or AVIF. For screenshots and logos PNG usually stays small enough and keeps text crisp." },
-        ] },
-        { t: "cta", title: "Change Photo Format", x: "Save a photo as JPG, PNG, WebP, AVIF, GIF, BMP, TIFF or ICO. Several files download as one ZIP, and the work happens on your device.", btn: "Open the tool", tool: "/tools/gorsel-cevir" },
-        { t: "h2", x: "Renaming the file does not convert it" },
-        { t: "p", x: "A common mistake is renaming photo.png to photo.jpg. The inside is still PNG. Some programs cope, others and many upload forms fail. A real conversion re-saves the picture in the new type." },
-        { t: "tip", x: "Avoid converting back and forth between lossy types, for example JPG to WebP and back to JPG. Quality slips a little each time. Convert once, from the best source you have, ideally the original." },
-        { t: "h2", x: "What happens to transparency in JPG" },
-        { t: "p", x: "JPG cannot store transparency, so transparent areas turn white. If your logo must sit on a coloured background, keep it as PNG." },
-      ],
-      faq: [
-        { q: "Which image type is best overall?", a: "There is no single winner. Use JPG when it must open everywhere, PNG for transparency or sharp text, and WebP or AVIF when a small file for a website matters most." },
-        { q: "Is JPG the same as JPEG?", a: "Yes, it is the same type. The shorter .jpg ending became common because older systems limited extensions to three letters." },
-        { q: "Does converting PNG to JPG reduce quality?", a: "JPG is lossy, so a little detail is discarded. In a photo you will not notice, but thin text and sharp edges can look slightly softer. For images with text, staying with PNG is better." },
-        { q: "Do WebP and AVIF open everywhere?", a: "Most current browsers open them. Older programs, some print shops and upload forms may not; for files you share, JPG or PNG is safer." },
-        { q: "Is my file uploaded to a server?", a: "No. The Change Photo Format tool converts in your browser on your device; the photo is not sent over the internet." },
-      ],
-    },
+    FOTO_EN["jpg-png-webp-avif-heic-farki-hangisi-secilmeli"],
   ),
 
   // ── 2. HEIC ────────────────────────────────────────────────────────────
@@ -165,44 +126,7 @@ export const FOTO_POSTS = [
         { q: "Fotoğrafım sunucuya yükleniyor mu?", a: "Hayır. Dönüştürme tarayıcınızda, cihazınızda yapılır; fotoğraf internete gönderilmez." },
       ],
     },
-    {
-      title: "Can't Open a HEIC File? How to Convert It to JPG",
-      description:
-        "Why iPhone photos arrive as HEIC, why they fail on some computers and forms, and how to get a JPG without installing anything.",
-      excerpt:
-        "The photo you moved from your iPhone will not open, or a form refuses the .heic file. Here is why it happens and the quickest ways around it.",
-      blocks: [
-        { t: "lead", x: "You moved a photo from your iPhone to a computer and it will not open, or an upload page says the file type is not supported. Check the ending of the file name: it is most likely .heic. This is not a fault; it is simply what iPhones save by default. Below is why, and three short fixes." },
-        { t: "h2", x: "What HEIC is and why phones use it" },
-        { t: "p", x: "Apple made HEIC the default photo type starting with iOS 11. At the same quality it gives smaller files than JPG, so the phone's storage lasts longer. The catch is that not every program or upload form recognises it. Windows may need an extra component to open it, and many forms accept only JPG or PNG." },
-        { t: "h2", x: "Fix 1: Convert to JPG in the browser" },
-        { t: "steps", items: [
-          { title: "Add the file", x: "Drop the HEIC photo into the tool. You can add several photos together." },
-          { title: "Leave JPG selected", x: "JPG is already chosen in the «What do you want to convert to?» menu." },
-          { title: "Click Convert", x: "The photo downloads as JPG. With several files, everything arrives in a single ZIP." },
-        ] },
-        { t: "cta", title: "Change Photo Format", x: "Opens the HEIC file in your browser and saves it as JPG; the photo never leaves your device.", btn: "Open the tool", tool: "/tools/gorsel-cevir" },
-        { t: "h2", x: "Fix 2: Make the iPhone save JPG from now on" },
-        { t: "p", x: "To have new photos saved as JPG, open Settings > Camera > Formats on the iPhone and choose «Most Compatible». «High Efficiency» means HEIC. Menu wording can differ slightly between iOS versions. The setting does not change photos you already have; it only affects new ones." },
-        { t: "h2", x: "Fix 3: While copying to a computer" },
-        { t: "p", x: "Depending on how you transfer, the phone may convert the photo to a compatible type on its own, or it may hand over the file as it is. If you still see .heic on the computer, converting with the tool above is the shortest path." },
-        { t: "h2", x: "Things to check after converting" },
-        { t: "ul", items: [
-          "Add all photos at once instead of converting one by one.",
-          "The file name stays the same and only the ending changes; open the JPGs before you delete the original HEIC files.",
-          "If a JPG is larger than a form allows, you may need to shrink it separately.",
-          "Accepted types and size limits vary by organisation, so follow the rule shown on your own screen.",
-        ] },
-        { t: "tip", x: "If you do not want to share where a photo was taken, check it with the location and camera info viewer before sending; if it holds a location, clean it with the location and camera info remover." },
-      ],
-      faq: [
-        { q: "What is a HEIC file?", a: "It is the default photo type on iPhones. It makes smaller files than JPG, but not every program or form recognises it." },
-        { q: "Does converting HEIC to JPG reduce quality?", a: "JPG is lossy, so a small amount of detail is discarded, which normal viewing does not reveal. The tool always saves at its highest quality." },
-        { q: "Why does HEIC not open on Windows?", a: "Windows does not always open this type by itself; an extra component may be needed. Converting to JPG avoids the problem." },
-        { q: "How do I make an iPhone shoot JPG?", a: "Go to Settings > Camera > Formats and choose «Most Compatible»." },
-        { q: "Is my photo uploaded to a server?", a: "No. The conversion runs in your browser on your device; the photo is not sent over the internet." },
-      ],
-    },
+    FOTO_EN["heic-dosyasi-nasil-acilir-jpg-yapma"],
   ),
 
   // ── 4. OCR ─────────────────────────────────────────────────────────────
@@ -255,45 +179,7 @@ export const FOTO_POSTS = [
         { q: "Ücretsiz mi?", a: "Evet, üyelik gerektirmez; telefon, tablet ve bilgisayarda tarayıcıda çalışır." },
       ],
     },
-    {
-      title: "How to Extract Text from an Image (OCR) and Copy It",
-      description:
-        "Turn the text in a photo, screenshot or document picture into text you can copy. Tips for better accuracy, honest limits, and privacy.",
-      excerpt:
-        "You do not have to retype text from a screenshot. Here is how to read it out of the picture, and why the result is sometimes wrong.",
-      blocks: [
-        { t: "lead", x: "Maybe there is a paragraph in a screenshot you want to copy, or you photographed a document and now need the words in a Word file. Instead of typing it all again, OCR (optical character recognition) reads the letters from the picture and gives you text. This guide shows what to watch for to get a clean result." },
-        { t: "h2", x: "What OCR can and cannot do" },
-        { t: "p", x: "OCR recognises the letters in a picture and turns them into text. It works very well on sharp, flat, reasonably large printed text. Blurry, tilted, shadowed or tiny text raises the error rate. Handwriting is not read reliably, and this tool is not built for it." },
-        { t: "h2", x: "Step by step" },
-        { t: "steps", items: [
-          { title: "Add the picture", x: "Drop a photo, screenshot or document picture into the tool." },
-          { title: "Click «Read the text»", x: "Turkish and English are read. The first use can take a few seconds because the language file is downloaded." },
-          { title: "Take the text", x: "Use «Copy text» to put it on the clipboard, or download it as a TXT file." },
-        ] },
-        { t: "cta", title: "Image to Text", x: "Reads the text inside a picture and turns it into text you can copy. Reading happens on your device and the image is not sent to a server.", btn: "Open the tool", tool: "/tools/resimden-yaziya" },
-        { t: "h2", x: "Five tips for better accuracy" },
-        { t: "ul", items: [
-          "Prefer a screenshot when you can; on-screen text reads far cleaner than paper photographed with a camera.",
-          "When photographing paper, hold it flat, avoid casting a shadow and let the text fill the frame.",
-          "Shoot straight on; sideways or tilted text increases mistakes.",
-          "Keep only what you need. If a paragraph is tiny inside a full page, crop to it first.",
-          "Always proofread: o and ö, ı and i, 0 and O, 1 and l can get mixed up.",
-        ] },
-        { t: "tip", x: "After reading IBANs, phone numbers, ID numbers or amounts, compare them with the original picture. A single wrong digit can break a transaction." },
-        { t: "h2", x: "Privacy" },
-        { t: "p", x: "The Image to Text tool reads inside your browser; your image is not sent over the internet. Only the language file is downloaded the first time you use it." },
-        { t: "h2", x: "What if it is a PDF, not a picture?" },
-        { t: "p", x: "If you want a whole scanned PDF to become searchable and selectable, the PDF OCR tool suits better than the picture tool, because it handles every page in one go." },
-      ],
-      faq: [
-        { q: "How do I copy text from an image?", a: "Add the picture to the Image to Text tool, click «Read the text», then use «Copy text» or download the result as TXT." },
-        { q: "Which languages are read?", a: "Turkish and English. Results are best when the text is sharp and large enough; handwriting is not read reliably." },
-        { q: "Will the extracted text contain mistakes?", a: "It can, especially with blurry or tiny text. For important text and numbers, compare the result with the original picture." },
-        { q: "Is my image uploaded to a server?", a: "No. Reading happens in your browser. Only the language file is downloaded the first time." },
-        { q: "Is it free?", a: "Yes, and it needs no account; it works in the browser on phones, tablets and computers." },
-      ],
-    },
+    FOTO_EN["resimden-yazi-cikarma-ocr-nasil-yapilir"],
   ),
 
   // ── 5. Birleştirme ─────────────────────────────────────────────────────
@@ -348,47 +234,7 @@ export const FOTO_POSTS = [
         { q: "Fotoğraflarım sunucuya yükleniyor mu?", a: "Hayır. İşlem tarayıcınızda, cihazınızda yapılır; fotoğraflar internete gönderilmez." },
       ],
     },
-    {
-      title: "Combine Photos Side by Side or Stacked into One Image",
-      description:
-        "Join several photos or screenshots into one picture: before-and-after comparisons, long screenshots, the right file type and order.",
-      excerpt:
-        "Sending three screenshots as one image or placing two photos next to each other does not need an app. Here is the method and how it differs from a collage.",
-      blocks: [
-        { t: "lead", x: "Showing three screenshots at once, putting two photos side by side as a «before and after», or gathering the pieces of a chat into one tall picture: these are everyday jobs, and none of them needs a separate app." },
-        { t: "h2", x: "Which direction for what" },
-        { t: "ul", items: [
-          "Top to bottom: turns several screenshots into one long picture. Good for showing a chat, an article or the steps of a form.",
-          "Side by side: good for before-and-after comparisons and for showing two products in one frame.",
-        ] },
-        { t: "h2", x: "Step by step" },
-        { t: "steps", items: [
-          { title: "Add the photos", x: "At least two pictures are needed. You can drop them all in at once." },
-          { title: "Set the order", x: "Use the arrows next to each picture to move it up or down. The merged image follows that order." },
-          { title: "Choose the direction", x: "«Top to bottom» or «Side by side». Sizes are matched automatically." },
-          { title: "Click Merge", x: "The result downloads as JPG. For screenshots with text, open «Spacing and file type» and pick PNG to keep the letters crisp." },
-        ] },
-        { t: "cta", title: "Merge Photos", x: "Join several photos side by side or top to bottom into one image. You choose the order, and it runs on your device.", btn: "Open the tool", tool: "/tools/gorsel-birlestir" },
-        { t: "h2", x: "Spacing and file type" },
-        { t: "p", x: "By default the pictures join edge to edge. If you like, add a small or medium gap and choose its colour. JPG keeps photo files small; for screenshots with text, PNG is lossless and the letters stay sharper." },
-        { t: "h2", x: "Pictures of different sizes" },
-        { t: "p", x: "When the pictures are not the same size, the tool brings them to a common measurement. With similar sizes quality does not drop. With very different sizes it uses the median size, so very large pictures shrink and very small ones grow. For the best result start with pictures of similar size." },
-        { t: "h2", x: "Merge, collage or PDF: which one?" },
-        { t: "ul", items: [
-          "A plain single picture from a few photos: Merge Photos.",
-          "A collage with ready layouts, rounded corners or a background colour: the collage maker.",
-          "If the result should be a PDF: the image-to-PDF tool turns photos into one PDF, page by page.",
-        ] },
-        { t: "tip", x: "If screenshots contain personal details (names, numbers, accounts), blur them before merging. Once combined and shared, everything is visible together." },
-      ],
-      faq: [
-        { q: "How do I put two photos side by side?", a: "Add the photos, choose «Side by side» and click «Merge». You can change the order with the arrows." },
-        { q: "How do I join screenshots top to bottom?", a: "Add the screenshots, keep «Top to bottom» selected and click «Merge». Widths are matched automatically." },
-        { q: "Does quality drop?", a: "Not when the pictures are of similar size. Very different sizes are matched to the median size." },
-        { q: "How many photos can I merge?", a: "At least 2 are needed. The upper limit depends on your device's memory." },
-        { q: "Are my photos uploaded to a server?", a: "No. Everything runs in your browser on your device; the photos are not sent over the internet." },
-      ],
-    },
+    FOTO_EN["fotograflari-birlestirme-yan-yana-alt-alta"],
   ),
 
   // ── 6. EXIF ────────────────────────────────────────────────────────────
@@ -442,46 +288,7 @@ export const FOTO_POSTS = [
         { q: "Fotoğrafım sunucuya yükleniyor mu?", a: "Hayır. İşlem tarayıcınızda, cihazınızda yapılır; fotoğraf internete gönderilmez." },
       ],
     },
-    {
-      title: "Remove Location Data from a Photo (EXIF Cleaner)",
-      description:
-        "A phone photo can carry its location, device name and time. See what is hidden inside before you share, and how to remove it.",
-      excerpt:
-        "Checking whether a photo contains the coordinates of where it was taken is a good habit before sending it. Here is what to look for and how to clean it.",
-      blocks: [
-        { t: "lead", x: "A photo from your phone carries more than the picture: it can hold invisible extra details such as where it was taken, which phone took it, and the date and time. This is called EXIF data. Depending on who gets the photo, that can matter; you might be giving away the location of your home or workplace without meaning to." },
-        { t: "h2", x: "What can be inside a photo" },
-        { t: "ul", items: [
-          "The shooting location (latitude and longitude), if recorded.",
-          "The device make and model.",
-          "The date and time it was taken.",
-          "Camera details such as lens, exposure, aperture and ISO.",
-          "The name of editing software, if the photo was edited.",
-        ] },
-        { t: "p", x: "Not every photo has all of it. Your phone records location only when location tagging is on for the camera. Screenshots usually carry no location." },
-        { t: "h2", x: "Is it removed automatically when you share?" },
-        { t: "p", x: "Many social platforms strip this data when you upload, but not everywhere. Email, some forums and classified sites, and sending the file directly often pass the photo along as it is. If you are unsure, remove the data yourself before sending." },
-        { t: "h2", x: "Step by step: look first, then remove" },
-        { t: "steps", items: [
-          { title: "Add the photo", x: "Drop the photo you plan to share into the tool." },
-          { title: "See what is inside", x: "Before anything is removed, the tool shows whether the photo carries location, device and time information." },
-          { title: "Click «Remove the data»", x: "The clean photo downloads. For JPG and PNG the picture itself is untouched, so there is no quality loss." },
-        ] },
-        { t: "cta", title: "Remove Location & Camera Info", x: "Remove location, device and time details before you share a photo. The work happens on your device.", btn: "Open the tool", tool: "/tools/exif-temizle" },
-        { t: "h2", x: "Stop it at the source" },
-        { t: "p", x: "You can turn off location tagging in your phone's camera settings; the menu name and place vary by phone model. On an iPhone you can also switch location off for a single share from the «Options» section of the share sheet." },
-        { t: "tip", x: "Removing the data cleans only the copy you send. The original stays on your phone with its details, which can still help when searching or organising albums." },
-        { t: "h2", x: "Just looking at a photo's details" },
-        { t: "p", x: "If you only want to see the details without removing anything, the location and camera info viewer lists them and lets you download a report. You can also use it to check a photo someone sent you, though the information is not always there." },
-      ],
-      faq: [
-        { q: "Does sharing a photo show my location?", a: "Many platforms strip it on upload, but not all do; email and some sites pass the file along unchanged. Remove it first to be sure." },
-        { q: "Does removing EXIF reduce photo quality?", a: "For JPG and PNG the pixel data is untouched, so there is no quality loss." },
-        { q: "Do screenshots contain location?", a: "Usually not. You can still confirm by looking at what the tool shows." },
-        { q: "Will location data come back to the cleaned copy?", a: "No. The cleaned copy has none; the original file stays on your phone." },
-        { q: "Is my photo uploaded to a server?", a: "No. Everything runs in your browser on your device; the photo is not sent over the internet." },
-      ],
-    },
+    FOTO_EN["fotograftan-konum-bilgisi-silme-exif"],
   ),
 
   // ── 7. DPI / baskı ─────────────────────────────────────────────────────
@@ -539,50 +346,7 @@ export const FOTO_POSTS = [
         { q: "Fotoğrafım sunucuya yükleniyor mu?", a: "Hayır. Kontrol tarayıcınızda, cihazınızda yapılır; fotoğraf internete gönderilmez." },
       ],
     },
-    {
-      title: "Photo Resolution for Printing: What 300 DPI Means",
-      description:
-        "Will your photo print sharp? How DPI relates to pixels, the pixel counts for 10×15, 13×18 and A4, and what to check before you print.",
-      excerpt:
-        "Everybody hears «it must be 300 DPI», yet few know what it means. Changing DPI does not sharpen a photo; the number of pixels is what counts.",
-      blocks: [
-        { t: "lead", x: "You are about to send a photo to a print shop and they say it needs to be 300 DPI. It looks like there should be a button for that, but the real question is elsewhere: does the photo contain enough pixels? This guide explains how the two relate and what to check before printing." },
-        { t: "h2", x: "DPI and pixels in plain words" },
-        { t: "p", x: "A pixel is one dot of the picture. DPI is a label saying how many of those dots should be squeezed into each inch of paper. Raising a photo's DPI from 72 to 300 does not change its pixel count; it only says «print this picture at this size». Quality does not improve. What gives a sharp print is having enough pixels in the first place." },
-        { t: "h2", x: "How many pixels per print size" },
-        { t: "p", x: "At 300 DPI the approximate numbers are:" },
-        { t: "ul", items: [
-          "10×15 cm: about 1181×1772 pixels.",
-          "13×18 cm: about 1535×2126 pixels.",
-          "A4 (21×29.7 cm): about 2480×3508 pixels.",
-        ] },
-        { t: "p", x: "For example, a 4000×3000 pixel phone photo is enough for roughly a 34×25 cm print at 300 DPI. So most modern phone photos easily cover A4. Trouble usually comes from shrunken copies received through messaging apps and small pictures saved from websites." },
-        { t: "h2", x: "Sharp, good, fair: a rough guide" },
-        { t: "ul", items: [
-          "300 DPI and above: considered very sharp.",
-          "200 DPI: good.",
-          "150 DPI: fair; looks slightly soft when viewed up close.",
-          "Lower: will look soft. For big posters viewed from afar, lower values can be fine.",
-        ] },
-        { t: "h2", x: "Check before you print" },
-        { t: "steps", items: [
-          { title: "Add the photo", x: "Drop the file you want to print into the «Will It Print Sharp?» tool." },
-          { title: "Read the table", x: "It shows whether the photo prints sharp, good, fair or soft from 10×15 up to 30×40, along with its pixel size, DPI and colour mode." },
-          { title: "Download the report if you like", x: "Save it as a text file to give to the print shop or keep for yourself." },
-        ] },
-        { t: "cta", title: "Will It Print Sharp?", x: "See at which sizes a photo will print sharp, based on its pixel count, before you print. The check runs on your device.", btn: "Open the tool", tool: "/tools/baski-kontrol" },
-        { t: "h2", x: "RGB or CMYK?" },
-        { t: "p", x: "Screens work in RGB while print ink works in CMYK. In a CMYK file, colours can look different on screen and in many programs; the tool warns you in that case. Ask your print shop which colour mode they want." },
-        { t: "tip", x: "If there are not enough pixels, enlarging the photo artificially does not add detail. Find the original large file when you can; use the real photo on your phone instead of a copy that came through a messaging app." },
-      ],
-      faq: [
-        { q: "What does 300 DPI mean?", a: "That 300 dots go into every inch of the print, which print shops usually ask for to get a sharp result. What matters is the total pixel count." },
-        { q: "Does changing DPI make a photo sharper?", a: "No. DPI is only information; the pixel count stays the same." },
-        { q: "How many pixels does a 10×15 print need?", a: "About 1181×1772 pixels at 300 DPI." },
-        { q: "Is a phone photo enough for A4?", a: "The full-size photo from most modern phones is, but shrunken copies from messaging apps may not be." },
-        { q: "Is my photo uploaded to a server?", a: "No. The check runs in your browser on your device; the photo is not sent over the internet." },
-      ],
-    },
+    FOTO_EN["baski-icin-fotograf-cozunurlugu-dpi"],
   ),
 
   // ── 8. Büyütme ─────────────────────────────────────────────────────────
@@ -636,46 +400,7 @@ export const FOTO_POSTS = [
         { q: "Fotoğrafım sunucuya yükleniyor mu?", a: "Hayır. İşlem tarayıcınızda, cihazınızda yapılır; fotoğraf internete gönderilmez." },
       ],
     },
-    {
-      title: "Enlarging a Small Photo: What It Can and Cannot Do",
-      description:
-        "What happens when you enlarge a small photo 2, 3 or 4 times, when it helps, and better options. Honest expectations, no miracles promised.",
-      excerpt:
-        "Why does a photo go soft when you enlarge it, and when does enlarging actually help? A straight answer without miracle claims.",
-      blocks: [
-        { t: "lead", x: "You have a small photo but need a bigger one, for a form, a presentation or a print. When you enlarge it, it usually goes soft. Knowing why tells you what to expect." },
-        { t: "h2", x: "Why enlarged photos turn soft" },
-        { t: "p", x: "A photo is stored as pixels. Making it twice as large means the computer has to guess and insert pixels that were never there. Guessed pixels are not real detail; you end up with a larger picture at the same level of detail. That is why no ordinary enlarger can sharpen a small photo." },
-        { t: "h2", x: "When enlarging is useful" },
-        { t: "ul", items: [
-          "When a form only asks for a minimum pixel size and fine detail does not matter.",
-          "To show a small logo or icon somewhat larger on screen.",
-          "To keep edges crisp instead of smearing them: filters such as Lanczos hold edges sharper than a browser's default scaling.",
-        ] },
-        { t: "h2", x: "Step by step" },
-        { t: "steps", items: [
-          { title: "Add the photo", x: "Drop the picture you want to enlarge into the tool." },
-          { title: "Pick the factor", x: "2×, 3× or 4×. No edge may exceed 12,000 pixels." },
-          { title: "Click Enlarge", x: "The result downloads at the new size; your original file is not changed." },
-        ] },
-        { t: "cta", title: "Enlarge Photo", x: "Enlarge a small photo 2, 3 or 4 times with edges kept sharp. It is not AI and does not add missing detail. The work happens on your device.", btn: "Open the tool", tool: "/tools/gorsel-buyut" },
-        { t: "h2", x: "Better options first" },
-        { t: "ul", items: [
-          "Find the original. A copy that came through a messaging app has been shrunk; the real photo on the phone, or in the sender's hands, is much larger.",
-          "If you can, shoot or download it again; a bigger version may exist.",
-          "For printing, first check with the «Will It Print Sharp?» tool what size the photo can acceptably reach.",
-          "Plan for the size you need: if it is for a form, read the required dimensions first.",
-        ] },
-        { t: "tip", x: "Enlarge as the last step. Finish cropping, rotating and other edits first and enlarge at the end; working on an already enlarged image lowers quality further." },
-      ],
-      faq: [
-        { q: "Does enlarging improve quality?", a: "No. Enlarging does not create new detail; it only keeps edges clean while making a bigger file. Do not expect miracles from a very small photo." },
-        { q: "How far can I enlarge?", a: "There are 2×, 3× and 4× options, and no edge goes beyond 12,000 pixels." },
-        { q: "Is this an AI tool?", a: "No. It scales with a Lanczos filter and cannot bring back detail that is not in the picture." },
-        { q: "Will a blurry photo become sharp?", a: "No. Enlarging does not fix a photo that was out of focus." },
-        { q: "Is my photo uploaded to a server?", a: "No. Everything runs in your browser on your device; the photo is not sent over the internet." },
-      ],
-    },
+    FOTO_EN["kucuk-fotografi-buyutme-bulanik-olmasin"],
   ),
 ];
 

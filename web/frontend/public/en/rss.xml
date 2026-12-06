@@ -20,245 +20,213 @@
       <link>https://www.pdfplatform.app/en/blog</link>
     </image>
     <item>
-      <title>Remove Location Data from a Photo (EXIF Cleaner)</title>
+      <title>Remove Location Data from Photos Before You Share</title>
       <link>https://www.pdfplatform.app/en/blog/remove-location-from-a-photo-exif</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/remove-location-from-a-photo-exif</guid>
       <pubDate>Sun, 06 Dec 2026 19:12:00 GMT</pubDate>
       <dc:creator>PDF Platform</dc:creator>
       <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/fotograftan-konum-bilgisi-silme-exif" />
-      <description><![CDATA[Checking whether a photo contains the coordinates of where it was taken is a good habit before sending it. Here is what to look for and how to clean it.]]></description>
-      <content:encoded><![CDATA[<p>A photo from your phone carries more than the picture: it can hold invisible extra details such as where it was taken, which phone took it, and the date and time. This is called EXIF data. Depending on who gets the photo, that can matter; you might be giving away the location of your home or workplace without meaning to.</p>
-<h2>What can be inside a photo</h2>
-<ul><li>The shooting location (latitude and longitude), if recorded.</li><li>The device make and model.</li><li>The date and time it was taken.</li><li>Camera details such as lens, exposure, aperture and ISO.</li><li>The name of editing software, if the photo was edited.</li></ul>
-<p>Not every photo has all of it. Your phone records location only when location tagging is on for the camera. Screenshots usually carry no location.</p>
-<h2>Is it removed automatically when you share?</h2>
-<p>Many social platforms strip this data when you upload, but not everywhere. Email, some forums and classified sites, and sending the file directly often pass the photo along as it is. If you are unsure, remove the data yourself before sending.</p>
-<h2>Step by step: look first, then remove</h2>
-<ol><li><strong>Add the photo</strong> — Drop the photo you plan to share into the tool.</li><li><strong>See what is inside</strong> — Before anything is removed, the tool shows whether the photo carries location, device and time information.</li><li><strong>Click «Remove the data»</strong> — The clean photo downloads. For JPG and PNG the picture itself is untouched, so there is no quality loss.</li></ol>
-<p><strong>Remove Location &amp; Camera Info</strong> — Remove location, device and time details before you share a photo. The work happens on your device. <a href="https://www.pdfplatform.app/en/tools/remove-photo-metadata">Open the tool</a></p>
-<h2>Stop it at the source</h2>
-<p>You can turn off location tagging in your phone's camera settings; the menu name and place vary by phone model. On an iPhone you can also switch location off for a single share from the «Options» section of the share sheet.</p>
-<blockquote><p>Removing the data cleans only the copy you send. The original stays on your phone with its details, which can still help when searching or organising albums.</p></blockquote>
-<h2>Just looking at a photo's details</h2>
-<p>If you only want to see the details without removing anything, the location and camera info viewer lists them and lets you download a report. You can also use it to check a photo someone sent you, though the information is not always there.</p>]]></content:encoded>
+      <description><![CDATA[Start with the risk, not the jargon: when a photo gives away more than you meant, and the quickest way to share a clean copy.]]></description>
+      <content:encoded><![CDATA[<p>Every phone picture can include a hidden label called EXIF data. Depending on your settings, it can name the exact place the photo was taken, the phone model and the time. That is harmless for family albums and risky in a few specific situations.</p>
+<h2>When it actually matters</h2>
+<ul><li>Selling something from home. A picture taken in your living room can point to your address.</li><li>Sending a photo to someone you do not know well, by email or in a chat that sends the original file.</li><li>Posting pictures of children, a workplace or a regular routine.</li><li>Sharing evidence or documents where the time and device are not meant to be public.</li></ul>
+<h2>Isn’t it removed automatically?</h2>
+<p>Some social platforms strip it when you post, but many other routes do not, for example email attachments and some messaging or file-sharing options. If you are not sure how a particular route behaves, remove it yourself before sending.</p>
+<h2>Check first, then clean</h2>
+<ol><li><strong>Add the photo</strong> — Drop the picture you plan to share onto the tool.</li><li><strong>Read what it finds</strong> — Before anything is removed, you see whether the picture holds location, device or time details.</li><li><strong>Press “Remove the data”</strong> — A clean copy downloads. For JPG and PNG the picture itself is not touched, so quality is unchanged.</li></ol>
+<p><strong>Remove Location &amp; Camera Info</strong> — Clear the location, device and time details from a photo before you share it. Everything happens on your device. <a href="https://www.pdfplatform.app/en/tools/remove-photo-metadata">Open the tool</a></p>
+<h2>Make it a habit: switch it off at the source</h2>
+<p>Phones let you deny the camera access to location, so new pictures are not tagged at all. The setting lives in the privacy or app permissions area and is named a bit differently on each system.</p>
+<h2>Want to look without cleaning?</h2>
+<p>The companion tool, “See Location &amp; Camera Info”, only shows what a photo contains and changes nothing. It is a good way to check a picture someone sent you.</p>
+<blockquote><p>Cleaning affects only the copy you send. The original on your phone keeps its details, which can still help when you search or organise albums.</p></blockquote>]]></content:encoded>
       <category>Privacy</category>
       <category>EXIF</category>
       <category>Photos</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/remove-location-from-a-photo-exif.png" type="image/png" length="107266" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/remove-location-from-a-photo-exif.png" type="image/png" length="66671" />
       <media:content url="https://www.pdfplatform.app/en/covers/remove-location-from-a-photo-exif.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/remove-location-from-a-photo-exif.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/remove-location-from-a-photo-exif.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/en/covers/remove-location-from-a-photo-exif.png" />
     </item>
     <item>
-      <title>Enlarging a Small Photo: What It Can and Cannot Do</title>
+      <title>Can You Enlarge a Small Photo Without Blur?</title>
       <link>https://www.pdfplatform.app/en/blog/enlarge-a-small-photo-without-expecting-miracles</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/enlarge-a-small-photo-without-expecting-miracles</guid>
       <pubDate>Sun, 06 Dec 2026 16:08:00 GMT</pubDate>
       <dc:creator>PDF Platform</dc:creator>
       <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/kucuk-fotografi-buyutme-bulanik-olmasin" />
-      <description><![CDATA[Why does a photo go soft when you enlarge it, and when does enlarging actually help? A straight answer without miracle claims.]]></description>
-      <content:encoded><![CDATA[<p>You have a small photo but need a bigger one, for a form, a presentation or a print. When you enlarge it, it usually goes soft. Knowing why tells you what to expect.</p>
-<h2>Why enlarged photos turn soft</h2>
-<p>A photo is stored as pixels. Making it twice as large means the computer has to guess and insert pixels that were never there. Guessed pixels are not real detail; you end up with a larger picture at the same level of detail. That is why no ordinary enlarger can sharpen a small photo.</p>
-<h2>When enlarging is useful</h2>
-<ul><li>When a form only asks for a minimum pixel size and fine detail does not matter.</li><li>To show a small logo or icon somewhat larger on screen.</li><li>To keep edges crisp instead of smearing them: filters such as Lanczos hold edges sharper than a browser's default scaling.</li></ul>
-<h2>Step by step</h2>
-<ol><li><strong>Add the photo</strong> — Drop the picture you want to enlarge into the tool.</li><li><strong>Pick the factor</strong> — 2×, 3× or 4×. No edge may exceed 12,000 pixels.</li><li><strong>Click Enlarge</strong> — The result downloads at the new size; your original file is not changed.</li></ol>
-<p><strong>Enlarge Image</strong> — Enlarge a small photo 2, 3 or 4 times with edges kept sharp. It is not AI and does not add missing detail. The work happens on your device. <a href="https://www.pdfplatform.app/en/tools/enlarge-image">Open the tool</a></p>
-<h2>Better options first</h2>
-<ul><li>Find the original. A copy that came through a messaging app has been shrunk; the real photo on the phone, or in the sender's hands, is much larger.</li><li>If you can, shoot or download it again; a bigger version may exist.</li><li>For printing, first check with the «Will It Print Sharp?» tool what size the photo can acceptably reach.</li><li>Plan for the size you need: if it is for a form, read the required dimensions first.</li></ul>
-<blockquote><p>Enlarge as the last step. Finish cropping, rotating and other edits first and enlarge at the end; working on an already enlarged image lowers quality further.</p></blockquote>]]></content:encoded>
+      <description><![CDATA[A straight answer to the “enlarge without losing quality” question, a few cases where upscaling is worth it, and the options to try before you enlarge.]]></description>
+      <content:encoded><![CDATA[<p>Short answer: you can make a picture bigger, but you cannot make it more detailed. Anyone promising otherwise is guessing at pixels. Here is what to expect and how to get the best out of it.</p>
+<h2>What enlarging really does</h2>
+<p>A photo is a grid of pixels. Doubling its size means the computer must invent the extra pixels in between, using their neighbours as a guide. The result is a bigger picture with the same level of detail, which looks soft when you view it close.</p>
+<h2>Three cases where it is still worth doing</h2>
+<ul><li>A form needs a minimum pixel size and fine detail does not matter.</li><li>You want a small logo or icon a bit larger on screen.</li><li>You want edges kept crisp instead of smeared; a good scaling filter does better than a browser’s default stretching.</li></ul>
+<h2>Do it in three steps</h2>
+<ol><li><strong>Add the photo</strong> — Drop the small picture in.</li><li><strong>Choose “Enlarge by”</strong> — 2×, 3× or 4×. Neither side may go past 12,000 pixels, and the new size is shown under the menu.</li><li><strong>Press Enlarge</strong> — The enlarged copy downloads. Your original is untouched.</li></ol>
+<p><strong>Enlarge Photo</strong> — Make a small photo 2, 3 or 4 times larger with sharp edges. It is not AI and does not add missing detail. It runs on your device. <a href="https://www.pdfplatform.app/en/tools/enlarge-image">Open the tool</a></p>
+<h2>Try these before you enlarge</h2>
+<ul><li>Find the original. A copy that came through a messaging app has usually been shrunk; the real file on the phone is far bigger.</li><li>Ask the sender, or download the picture again from its source, because a larger version may exist.</li><li>For printing, first see how big the photo can go with the “Will It Print Sharp?” tool.</li><li>If it is for a form that wants an exact pixel size, resizing may be all you need.</li></ul>
+<blockquote><p>Enlarge last. Do your cropping, rotating and other edits first; editing an already enlarged picture loses a little more quality each time.</p></blockquote>]]></content:encoded>
       <category>Photos</category>
       <category>Enlarging</category>
       <category>Resolution</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/enlarge-a-small-photo-without-expecting-miracles.png" type="image/png" length="66048" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/enlarge-a-small-photo-without-expecting-miracles.png" type="image/png" length="61927" />
       <media:content url="https://www.pdfplatform.app/en/covers/enlarge-a-small-photo-without-expecting-miracles.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/enlarge-a-small-photo-without-expecting-miracles.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/enlarge-a-small-photo-without-expecting-miracles.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/en/covers/enlarge-a-small-photo-without-expecting-miracles.png" />
     </item>
     <item>
-      <title>Photo Resolution for Printing: What 300 DPI Means</title>
+      <title>300 DPI Explained: Pixels Needed to Print a Photo</title>
       <link>https://www.pdfplatform.app/en/blog/photo-resolution-and-dpi-for-printing</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/photo-resolution-and-dpi-for-printing</guid>
       <pubDate>Sun, 06 Dec 2026 15:17:00 GMT</pubDate>
       <dc:creator>PDF Platform</dc:creator>
       <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/baski-icin-fotograf-cozunurlugu-dpi" />
-      <description><![CDATA[Everybody hears «it must be 300 DPI», yet few know what it means. Changing DPI does not sharpen a photo; the number of pixels is what counts.]]></description>
-      <content:encoded><![CDATA[<p>You are about to send a photo to a print shop and they say it needs to be 300 DPI. It looks like there should be a button for that, but the real question is elsewhere: does the photo contain enough pixels? This guide explains how the two relate and what to check before printing.</p>
-<h2>DPI and pixels in plain words</h2>
-<p>A pixel is one dot of the picture. DPI is a label saying how many of those dots should be squeezed into each inch of paper. Raising a photo's DPI from 72 to 300 does not change its pixel count; it only says «print this picture at this size». Quality does not improve. What gives a sharp print is having enough pixels in the first place.</p>
-<h2>How many pixels per print size</h2>
-<p>At 300 DPI the approximate numbers are:</p>
-<ul><li>10×15 cm: about 1181×1772 pixels.</li><li>13×18 cm: about 1535×2126 pixels.</li><li>A4 (21×29.7 cm): about 2480×3508 pixels.</li></ul>
-<p>For example, a 4000×3000 pixel phone photo is enough for roughly a 34×25 cm print at 300 DPI. So most modern phone photos easily cover A4. Trouble usually comes from shrunken copies received through messaging apps and small pictures saved from websites.</p>
-<h2>Sharp, good, fair: a rough guide</h2>
-<ul><li>300 DPI and above: considered very sharp.</li><li>200 DPI: good.</li><li>150 DPI: fair; looks slightly soft when viewed up close.</li><li>Lower: will look soft. For big posters viewed from afar, lower values can be fine.</li></ul>
-<h2>Check before you print</h2>
-<ol><li><strong>Add the photo</strong> — Drop the file you want to print into the «Will It Print Sharp?» tool.</li><li><strong>Read the table</strong> — It shows whether the photo prints sharp, good, fair or soft from 10×15 up to 30×40, along with its pixel size, DPI and colour mode.</li><li><strong>Download the report if you like</strong> — Save it as a text file to give to the print shop or keep for yourself.</li></ol>
-<p><strong>Will It Print Sharp?</strong> — See at which sizes a photo will print sharp, based on its pixel count, before you print. The check runs on your device. <a href="https://www.pdfplatform.app/en/tools/print-quality-check">Open the tool</a></p>
-<h2>RGB or CMYK?</h2>
-<p>Screens work in RGB while print ink works in CMYK. In a CMYK file, colours can look different on screen and in many programs; the tool warns you in that case. Ask your print shop which colour mode they want.</p>
-<blockquote><p>If there are not enough pixels, enlarging the photo artificially does not add detail. Find the original large file when you can; use the real photo on your phone instead of a copy that came through a messaging app.</p></blockquote>]]></content:encoded>
+      <description><![CDATA[The one formula that settles every “is it 300 DPI?” conversation, with the numbers for common print sizes.]]></description>
+      <content:encoded><![CDATA[<p>A print shop says the file must be 300 DPI. You search for a way to change the DPI and find that it does not make the photo any sharper. That is because print quality is decided by the number of pixels, and DPI just describes how tightly they are packed.</p>
+<h2>The only formula you need</h2>
+<p>Pixels needed = print size in inches × DPI. A 4 × 6 inch print at 300 DPI needs 1,200 × 1,800 pixels. If you start from centimetres, divide by 2.54 first.</p>
+<h2>Pixel counts at 300 DPI for common sizes</h2>
+<ul><li>10 × 15 cm: about 1,181 × 1,772 pixels.</li><li>13 × 18 cm: about 1,535 × 2,126 pixels.</li><li>A4 (21 × 29.7 cm): about 2,480 × 3,508 pixels.</li></ul>
+<p>A 4,000 × 3,000 pixel phone photo covers roughly 34 × 25 cm at 300 DPI, so a modern phone photo is fine for A4. Problems usually come from copies that went through a messaging app, or small pictures saved from a website.</p>
+<h2>A rough quality guide</h2>
+<ul><li>300 DPI or more: very sharp.</li><li>About 200 DPI: good.</li><li>About 150 DPI: acceptable, a little soft up close.</li><li>Lower: visibly soft. Big posters seen from far away are the exception.</li></ul>
+<h2>Check a photo before you pay for printing</h2>
+<ol><li><strong>Add the photo</strong> — Drop the file onto “Will It Print Sharp?”.</li><li><strong>Read the table</strong> — It rates each size from 10×15 up to 30×40 as sharp, good, fair or soft, and lists the pixel size, DPI and colour mode.</li><li><strong>Save the report</strong> — Use “Download report (.txt)” to keep it or send it to the print shop.</li></ol>
+<p><strong>Will It Print Sharp?</strong> — See which print sizes your photo can handle, based on its real pixel count. The check runs on your device. <a href="https://www.pdfplatform.app/en/tools/print-quality-check">Open the tool</a></p>
+<h2>Do I need to change the DPI value?</h2>
+<p>Only if the print shop literally asks for it. Changing the number rewrites a label inside the file without adding detail; a separate tool exists for that. The photo itself either has enough pixels or it does not.</p>
+<h2>RGB versus CMYK</h2>
+<p>Screens use RGB. Professional presses often work in CMYK, so colours can shift slightly on paper, especially very bright ones. If colour accuracy matters, ask the print shop which they prefer.</p>
+<blockquote><p>If there are not enough pixels, enlarging the picture will not create detail. Look for the original, larger file instead, for example the real photo on the phone rather than a copy from a chat.</p></blockquote>]]></content:encoded>
       <category>Printing</category>
       <category>DPI</category>
       <category>Photos</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/photo-resolution-and-dpi-for-printing.png" type="image/png" length="41697" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/photo-resolution-and-dpi-for-printing.png" type="image/png" length="35924" />
       <media:content url="https://www.pdfplatform.app/en/covers/photo-resolution-and-dpi-for-printing.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/photo-resolution-and-dpi-for-printing.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/photo-resolution-and-dpi-for-printing.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/en/covers/photo-resolution-and-dpi-for-printing.png" />
     </item>
     <item>
-      <title>Can&apos;t Open a HEIC File? How to Convert It to JPG</title>
+      <title>HEIC to JPG: Open iPhone Photos on Windows, Mac, Online</title>
       <link>https://www.pdfplatform.app/en/blog/how-to-open-heic-files-and-convert-to-jpg</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/how-to-open-heic-files-and-convert-to-jpg</guid>
       <pubDate>Sun, 06 Dec 2026 13:12:00 GMT</pubDate>
       <dc:creator>PDF Platform</dc:creator>
       <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/heic-dosyasi-nasil-acilir-jpg-yapma" />
-      <description><![CDATA[The photo you moved from your iPhone will not open, or a form refuses the .heic file. Here is why it happens and the quickest ways around it.]]></description>
-      <content:encoded><![CDATA[<p>You moved a photo from your iPhone to a computer and it will not open, or an upload page says the file type is not supported. Check the ending of the file name: it is most likely .heic. This is not a fault; it is simply what iPhones save by default. Below is why, and three short fixes.</p>
-<h2>What HEIC is and why phones use it</h2>
-<p>Apple made HEIC the default photo type starting with iOS 11. At the same quality it gives smaller files than JPG, so the phone's storage lasts longer. The catch is that not every program or upload form recognises it. Windows may need an extra component to open it, and many forms accept only JPG or PNG.</p>
-<h2>Fix 1: Convert to JPG in the browser</h2>
-<ol><li><strong>Add the file</strong> — Drop the HEIC photo into the tool. You can add several photos together.</li><li><strong>Leave JPG selected</strong> — JPG is already chosen in the «What do you want to convert to?» menu.</li><li><strong>Click Convert</strong> — The photo downloads as JPG. With several files, everything arrives in a single ZIP.</li></ol>
-<p><strong>Change Image Format</strong> — Opens the HEIC file in your browser and saves it as JPG; the photo never leaves your device. <a href="https://www.pdfplatform.app/en/tools/convert-image">Open the tool</a></p>
-<h2>Fix 2: Make the iPhone save JPG from now on</h2>
-<p>To have new photos saved as JPG, open Settings &gt; Camera &gt; Formats on the iPhone and choose «Most Compatible». «High Efficiency» means HEIC. Menu wording can differ slightly between iOS versions. The setting does not change photos you already have; it only affects new ones.</p>
-<h2>Fix 3: While copying to a computer</h2>
-<p>Depending on how you transfer, the phone may convert the photo to a compatible type on its own, or it may hand over the file as it is. If you still see .heic on the computer, converting with the tool above is the shortest path.</p>
-<h2>Things to check after converting</h2>
-<ul><li>Add all photos at once instead of converting one by one.</li><li>The file name stays the same and only the ending changes; open the JPGs before you delete the original HEIC files.</li><li>If a JPG is larger than a form allows, you may need to shrink it separately.</li><li>Accepted types and size limits vary by organisation, so follow the rule shown on your own screen.</li></ul>
-<blockquote><p>If you do not want to share where a photo was taken, check it with the location and camera info viewer before sending; if it holds a location, clean it with the location and camera info remover.</p></blockquote>]]></content:encoded>
+      <description><![CDATA[A quick answer first, then the options for Windows, Mac and the iPhone itself, with what each one is good and bad at.]]></description>
+      <content:encoded><![CDATA[<p>Short answer: a .heic file is a normal iPhone photo saved in Apple's compact format. If a computer or a form cannot read it, turn it into a JPG. Pick the method below that matches your situation.</p>
+<h2>Option 1: Convert in the browser (any computer, nothing to install)</h2>
+<ol><li><strong>Add the HEIC files</strong> — Drop them onto the tool. Up to five HEIC files at once are free; converting more in one go is part of Pro.</li><li><strong>Leave JPG selected</strong> — JPG is already chosen in “What do you want to convert to?”.</li><li><strong>Press Convert</strong> — You get a JPG for one file, or a ZIP of JPGs for several.</li></ol>
+<p><strong>Change Photo Format</strong> — Opens HEIC in your browser and saves JPG. The photo is not uploaded anywhere. <a href="https://www.pdfplatform.app/en/tools/convert-image">Open the tool</a></p>
+<h2>Option 2: Open it on a Mac</h2>
+<p>A Mac can open HEIC natively, and Preview can export a copy as JPG from its File menu. That is fine for a handful of pictures; it gets slow when you have dozens.</p>
+<h2>Option 3: Windows, the built-in route</h2>
+<p>Windows may need an extra codec from the Microsoft Store before the Photos app shows HEIC, and it does not always install on every PC. If you would rather not set that up, converting to JPG removes the problem for every program at once.</p>
+<h2>Option 4: Stop getting HEIC in the first place</h2>
+<p>On the iPhone open Settings &gt; Camera &gt; Formats and choose “Most Compatible”. New photos are then saved as JPG. Menu names can differ slightly between iOS versions, and photos you already took stay HEIC. When copying to a PC, the Photos settings for transferring to a Mac or PC can also convert automatically.</p>
+<h2>After converting</h2>
+<ul><li>Open a couple of the JPGs before deleting any original HEIC file.</li><li>The file name stays; only the ending changes.</li><li>If a form has a size limit, the JPG may still need to be shrunk afterwards.</li></ul>
+<blockquote><p>Phone photos can carry the place they were taken. Before posting a picture publicly, look at what it holds with the location and camera info tool, and clear it if needed.</p></blockquote>]]></content:encoded>
       <category>HEIC</category>
       <category>iPhone</category>
       <category>Photos</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-open-heic-files-and-convert-to-jpg.png" type="image/png" length="102477" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-open-heic-files-and-convert-to-jpg.png" type="image/png" length="105424" />
       <media:content url="https://www.pdfplatform.app/en/covers/how-to-open-heic-files-and-convert-to-jpg.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/how-to-open-heic-files-and-convert-to-jpg.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/how-to-open-heic-files-and-convert-to-jpg.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/en/covers/how-to-open-heic-files-and-convert-to-jpg.png" />
     </item>
     <item>
-      <title>How to Extract Text from an Image (OCR) and Copy It</title>
+      <title>Image to Text: Copy Text from a Photo or Screenshot</title>
       <link>https://www.pdfplatform.app/en/blog/extract-text-from-an-image-ocr</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/extract-text-from-an-image-ocr</guid>
       <pubDate>Sun, 06 Dec 2026 12:49:00 GMT</pubDate>
       <dc:creator>PDF Platform</dc:creator>
       <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir" />
-      <description><![CDATA[You do not have to retype text from a screenshot. Here is how to read it out of the picture, and why the result is sometimes wrong.]]></description>
-      <content:encoded><![CDATA[<p>Maybe there is a paragraph in a screenshot you want to copy, or you photographed a document and now need the words in a Word file. Instead of typing it all again, OCR (optical character recognition) reads the letters from the picture and gives you text. This guide shows what to watch for to get a clean result.</p>
-<h2>What OCR can and cannot do</h2>
-<p>OCR recognises the letters in a picture and turns them into text. It works very well on sharp, flat, reasonably large printed text. Blurry, tilted, shadowed or tiny text raises the error rate. Handwriting is not read reliably, and this tool is not built for it.</p>
-<h2>Step by step</h2>
-<ol><li><strong>Add the picture</strong> — Drop a photo, screenshot or document picture into the tool.</li><li><strong>Click «Read the text»</strong> — Turkish and English are read. The first use can take a few seconds because the language file is downloaded.</li><li><strong>Take the text</strong> — Use «Copy text» to put it on the clipboard, or download it as a TXT file.</li></ol>
-<p><strong>Image to Text</strong> — Reads the text inside a picture and turns it into text you can copy. Reading happens on your device and the image is not sent to a server. <a href="https://www.pdfplatform.app/en/tools/image-to-text">Open the tool</a></p>
-<h2>Five tips for better accuracy</h2>
-<ul><li>Prefer a screenshot when you can; on-screen text reads far cleaner than paper photographed with a camera.</li><li>When photographing paper, hold it flat, avoid casting a shadow and let the text fill the frame.</li><li>Shoot straight on; sideways or tilted text increases mistakes.</li><li>Keep only what you need. If a paragraph is tiny inside a full page, crop to it first.</li><li>Always proofread: o and ö, ı and i, 0 and O, 1 and l can get mixed up.</li></ul>
-<blockquote><p>After reading IBANs, phone numbers, ID numbers or amounts, compare them with the original picture. A single wrong digit can break a transaction.</p></blockquote>
-<h2>Privacy</h2>
-<p>The Image to Text tool reads inside your browser; your image is not sent over the internet. Only the language file is downloaded the first time you use it.</p>
-<h2>What if it is a PDF, not a picture?</h2>
-<p>If you want a whole scanned PDF to become searchable and selectable, the PDF OCR tool suits better than the picture tool, because it handles every page in one go.</p>]]></content:encoded>
+      <description><![CDATA[A practical workflow for getting text out of pictures, plus a troubleshooting list for when the result comes out garbled.]]></description>
+      <content:encoded><![CDATA[<p>Text locked inside a picture cannot be selected, searched or pasted. Optical character recognition (OCR) reads the letters and gives you plain text back. Here is the fastest way to do it, and what to do when the result is messy.</p>
+<h2>Will it work on my picture? A 20-second check</h2>
+<ul><li>Printed or typed text in a sharp image: yes, usually very well.</li><li>Screenshots: the best case, because the letters are clean and straight.</li><li>A page photographed at an angle, in shadow or out of focus: possible, with more mistakes.</li><li>Handwriting: not read reliably. Please do not count on it.</li><li>Languages: Turkish and English are read.</li></ul>
+<h2>Do it in three clicks</h2>
+<ol><li><strong>Add the picture</strong> — Drop one or more pictures in. Several are read in order and joined into one text.</li><li><strong>Press “Read the text”</strong> — The first run takes a few extra seconds because the language data is downloaded once.</li><li><strong>Copy it or keep it</strong> — Use “Copy text”, or download the result as a TXT file.</li></ol>
+<p><strong>Image to Text</strong> — Reads the text in a photo or screenshot and gives you copyable text. Reading happens on your device and the image is not sent to a server. <a href="https://www.pdfplatform.app/en/tools/image-to-text">Open the tool</a></p>
+<h2>When the result is garbled: what to try</h2>
+<ul><li>Retake it flat and straight, with the text filling most of the frame and no shadow across the page.</li><li>Crop to just the part you need; a small paragraph inside a big page reads worse.</li><li>Use a screenshot instead of a camera photo whenever the text is on a screen.</li><li>Zoom in before taking the screenshot so the letters are larger.</li><li>Proofread. Similar shapes get swapped: o and ö, ı and i, 0 and O, 1 and l.</li></ul>
+<blockquote><p>Numbers deserve a second look. After reading an IBAN, a phone number or an amount, compare it with the original picture; one wrong digit is enough to break a payment.</p></blockquote>
+<h2>Privacy and scanned PDFs</h2>
+<p>The picture is read in your browser and is not uploaded. If what you have is a whole scanned PDF rather than a picture, the dedicated PDF OCR tool is the better choice because it handles every page and keeps the document searchable.</p>]]></content:encoded>
       <category>OCR</category>
       <category>Photos</category>
       <category>Text</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/extract-text-from-an-image-ocr.png" type="image/png" length="41713" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/extract-text-from-an-image-ocr.png" type="image/png" length="60701" />
       <media:content url="https://www.pdfplatform.app/en/covers/extract-text-from-an-image-ocr.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/extract-text-from-an-image-ocr.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/extract-text-from-an-image-ocr.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/en/covers/extract-text-from-an-image-ocr.png" />
     </item>
     <item>
-      <title>Combine Photos Side by Side or Stacked into One Image</title>
+      <title>How to Combine Multiple Photos into One Image</title>
       <link>https://www.pdfplatform.app/en/blog/combine-photos-side-by-side-or-stacked</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/combine-photos-side-by-side-or-stacked</guid>
       <pubDate>Sun, 06 Dec 2026 12:39:00 GMT</pubDate>
       <dc:creator>PDF Platform</dc:creator>
       <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/fotograflari-birlestirme-yan-yana-alt-alta" />
-      <description><![CDATA[Sending three screenshots as one image or placing two photos next to each other does not need an app. Here is the method and how it differs from a collage.]]></description>
-      <content:encoded><![CDATA[<p>Showing three screenshots at once, putting two photos side by side as a «before and after», or gathering the pieces of a chat into one tall picture: these are everyday jobs, and none of them needs a separate app.</p>
-<h2>Which direction for what</h2>
-<ul><li>Top to bottom: turns several screenshots into one long picture. Good for showing a chat, an article or the steps of a form.</li><li>Side by side: good for before-and-after comparisons and for showing two products in one frame.</li></ul>
-<h2>Step by step</h2>
-<ol><li><strong>Add the photos</strong> — At least two pictures are needed. You can drop them all in at once.</li><li><strong>Set the order</strong> — Use the arrows next to each picture to move it up or down. The merged image follows that order.</li><li><strong>Choose the direction</strong> — «Top to bottom» or «Side by side». Sizes are matched automatically.</li><li><strong>Click Merge</strong> — The result downloads as JPG. For screenshots with text, open «Spacing and file type» and pick PNG to keep the letters crisp.</li></ol>
-<p><strong>Merge Photos</strong> — Join several photos side by side or top to bottom into one image. You choose the order, and it runs on your device. <a href="https://www.pdfplatform.app/en/tools/merge-images">Open the tool</a></p>
-<h2>Spacing and file type</h2>
-<p>By default the pictures join edge to edge. If you like, add a small or medium gap and choose its colour. JPG keeps photo files small; for screenshots with text, PNG is lossless and the letters stay sharper.</p>
-<h2>Pictures of different sizes</h2>
-<p>When the pictures are not the same size, the tool brings them to a common measurement. With similar sizes quality does not drop. With very different sizes it uses the median size, so very large pictures shrink and very small ones grow. For the best result start with pictures of similar size.</p>
-<h2>Merge, collage or PDF: which one?</h2>
-<ul><li>A plain single picture from a few photos: Merge Photos.</li><li>A collage with ready layouts, rounded corners or a background colour: the collage maker.</li><li>If the result should be a PDF: the image-to-PDF tool turns photos into one PDF, page by page.</li></ul>
-<blockquote><p>If screenshots contain personal details (names, numbers, accounts), blur them before merging. Once combined and shared, everything is visible together.</p></blockquote>]]></content:encoded>
+      <description><![CDATA[Three common jobs with exact settings for each: a long screenshot, a before-and-after pair, and a set of receipts.]]></description>
+      <content:encoded><![CDATA[<p>You do not need an editing app to put several pictures into one. Here are the three jobs people do most, and the setting to pick for each.</p>
+<h2>Job 1: Turn several screenshots into one long image</h2>
+<p>Choose “Top to bottom”. Drop the screenshots in, move any that are in the wrong place with the arrow buttons, and press Merge. Because the tool matches their widths, the seams line up, which suits chats, articles and form steps.</p>
+<h2>Job 2: A before-and-after pair</h2>
+<p>Choose “Side by side”. The two pictures are brought to the same height so the comparison is fair. Put the “before” first in the list.</p>
+<h2>Job 3: Several receipts or pages in one file</h2>
+<p>Top to bottom works for receipts too. If the end goal is a document, remember that a photo-to-PDF tool keeps each picture on its own page, which is often tidier than one very tall image.</p>
+<h2>The click path</h2>
+<ol><li><strong>Add at least two pictures</strong> — Drop them all in at once; you can add more later.</li><li><strong>Pick “How should they join?”</strong> — Top to bottom, or Side by side.</li><li><strong>Fix the order</strong> — Use the up and down arrows on each row.</li><li><strong>Press Merge</strong> — The result downloads as JPG.</li></ol>
+<p><strong>Merge Photos</strong> — Join several photos side by side or top to bottom in one image, in the order you choose. Everything runs on your device. <a href="https://www.pdfplatform.app/en/tools/merge-images">Open the tool</a></p>
+<h2>Settings most people skip</h2>
+<p>Open “Spacing and file type (most people skip this)” if you want a small or medium gap between the pictures and a colour for it. For screenshots with text, choose PNG there; letters stay sharper than in JPG.</p>
+<h2>What if the pictures are different sizes?</h2>
+<p>They are matched to a common width (top to bottom) or height (side by side), using the median size. Large pictures shrink a little and small ones grow a little, so for the cleanest result start with pictures of a similar size. Very large totals are scaled down to stay within what a browser can handle.</p>
+<blockquote><p>Blur names, numbers and account details in your screenshots before merging. Once they are in one picture, everything gets shared together.</p></blockquote>]]></content:encoded>
       <category>Photos</category>
       <category>Merging</category>
       <category>Screenshots</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/combine-photos-side-by-side-or-stacked.png" type="image/png" length="60295" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/combine-photos-side-by-side-or-stacked.png" type="image/png" length="54297" />
       <media:content url="https://www.pdfplatform.app/en/covers/combine-photos-side-by-side-or-stacked.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/combine-photos-side-by-side-or-stacked.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/combine-photos-side-by-side-or-stacked.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/en/covers/combine-photos-side-by-side-or-stacked.png" />
     </item>
     <item>
-      <title>Which Image Format to Use: JPG, PNG, WebP, AVIF or HEIC</title>
+      <title>Image File Formats Explained: Which One Should You Save As?</title>
       <link>https://www.pdfplatform.app/en/blog/jpg-png-webp-avif-heic-which-to-choose</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/jpg-png-webp-avif-heic-which-to-choose</guid>
       <pubDate>Sun, 06 Dec 2026 11:56:00 GMT</pubDate>
       <dc:creator>PDF Platform</dc:creator>
       <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/jpg-png-webp-avif-heic-farki-hangisi-secilmeli" />
-      <description><![CDATA[The same picture can be saved in many file types and still look identical, yet the size and where it opens differ a lot. Here is how to choose without any technical background.]]></description>
-      <content:encoded><![CDATA[<p>Look at a photo's ending: .jpg, .png, .webp, .avif or .heic. They can all show the same picture, but one fits in an email and another does not, one opens on every phone and another is refused by an application form. This guide explains what each type is for and gives you a short way to choose.</p>
-<h2>The one difference that matters: lossy or lossless</h2>
-<p>JPG, WebP, AVIF and HEIC make a photo smaller by throwing away a little detail (lossy compression). Normally you cannot see it, but every re-save loses a bit more. PNG, TIFF and BMP keep every detail exactly; the price is a big file.</p>
-<h2>What each type is good for</h2>
-<ul><li>JPG: the everyday choice for photos. Phones, computers, email and almost every form understand it. No transparency. When in doubt, choose JPG.</li><li>PNG: best for screenshots, logos, images with text and transparent backgrounds. It never blurs detail, but photos saved as PNG are much larger than JPG.</li><li>WebP: made for websites and usually smaller than JPG; it can also keep transparency. Most current browsers open it, while some older programs and forms do not.</li><li>AVIF: a newer type that often gives the smallest file. Interesting for speeding up a website; older software may not open it.</li><li>HEIC: the default photo type on iPhones. The files are small, but Windows and many forms can struggle with them, so converting to JPG before sharing is the safe move.</li><li>GIF: at most 256 colours. Fine for simple animations and very plain graphics.</li><li>TIFF and BMP: large files. TIFF shows up in printing and archives, BMP in very old programs.</li><li>ICO: the format for Windows and website icons.</li></ul>
-<h2>Three questions that settle it</h2>
-<ol><li><strong>Where is the file going?</strong> — To an organisation's form, an email or another person? Pick JPG or PNG; they are accepted most widely. For your own website, WebP or AVIF are worth considering.</li><li><strong>Do you need a transparent background?</strong> — If yes, PNG, WebP, AVIF or GIF. JPG cannot store transparency, so transparent areas become white.</li><li><strong>Does the file need to be small?</strong> — For photos use JPG, WebP or AVIF. For screenshots and logos PNG usually stays small enough and keeps text crisp.</li></ol>
-<p><strong>Change Image Format</strong> — Save a photo as JPG, PNG, WebP, AVIF, GIF, BMP, TIFF or ICO. Several files download as one ZIP, and the work happens on your device. <a href="https://www.pdfplatform.app/en/tools/convert-image">Open the tool</a></p>
-<h2>Renaming the file does not convert it</h2>
-<p>A common mistake is renaming photo.png to photo.jpg. The inside is still PNG. Some programs cope, others and many upload forms fail. A real conversion re-saves the picture in the new type.</p>
-<blockquote><p>Avoid converting back and forth between lossy types, for example JPG to WebP and back to JPG. Quality slips a little each time. Convert once, from the best source you have, ideally the original.</p></blockquote>
-<h2>What happens to transparency in JPG</h2>
-<p>JPG cannot store transparency, so transparent areas turn white. If your logo must sit on a coloured background, keep it as PNG.</p>]]></content:encoded>
+      <description><![CDATA[Skip the theory: tell us what the picture is for and we tell you the file type. Plus why renaming a file never converts it.]]></description>
+      <content:encoded><![CDATA[<p>Most people only need one answer: which file type should this picture be? Below you will find the answer by situation first, and the reasons afterwards, so you can stop reading as soon as you have what you need.</p>
+<h2>Quick lookup: pick by what you are doing</h2>
+<ul><li>Sending a photo to a form, an employer, a school or a friend: JPG. It opens on practically everything.</li><li>A screenshot, a logo or anything with sharp text: PNG. Letters stay crisp.</li><li>A logo that must sit on a coloured background: PNG (or WebP/AVIF). Transparency is kept.</li><li>Photos on your own website: WebP or AVIF for smaller files, JPG as the safe fallback.</li><li>A photo straight from an iPhone that will not open elsewhere: it is probably HEIC, so convert it to JPG.</li><li>A tiny animation or very plain graphic: GIF, which holds at most 256 colours.</li><li>A file for a print shop or an archive: TIFF, which is big but loses nothing.</li><li>A Windows or website icon: ICO.</li></ul>
+<h2>Why the sizes differ so much</h2>
+<p>Some types shrink a picture by quietly discarding fine detail you are unlikely to notice. JPG, WebP, AVIF and HEIC work this way and are called lossy. PNG, TIFF and BMP keep every pixel exactly, which is why they come out larger. Each time you re-save a lossy file a little more detail disappears, so convert once from the best copy you have rather than hopping between types.</p>
+<h2>Convert it in your browser</h2>
+<ol><li><strong>Drop the picture in</strong> — Add one file, or several if you have a batch.</li><li><strong>Choose the target in “What do you want to convert to?”</strong> — JPG, PNG, WebP, AVIF, GIF, BMP, TIFF and ICO are offered, each with a one-line hint. HEIC and SVG can be used as the source.</li><li><strong>Press Convert</strong> — The new file downloads. Several files arrive as one ZIP.</li></ol>
+<p><strong>Change Photo Format</strong> — Save a picture as JPG, PNG, WebP, AVIF, GIF, BMP, TIFF or ICO. It runs in your browser, so the file does not leave your device. <a href="https://www.pdfplatform.app/en/tools/convert-image">Open the tool</a></p>
+<h2>Three mistakes that cost people time</h2>
+<ul><li>Renaming photo.png to photo.jpg. The content is still PNG, so some programs and upload forms refuse it. Only a real conversion helps.</li><li>Saving a screenshot with text as JPG. Thin letters can look slightly smudged; PNG avoids that.</li><li>Expecting transparency from JPG. It cannot store it, and transparent areas turn white.</li></ul>
+<blockquote><p>Rule of thumb: when you do not know where a file will end up, JPG for photos and PNG for graphics will almost never let you down.</p></blockquote>]]></content:encoded>
       <category>Photos</category>
       <category>File Types</category>
       <category>JPG</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/jpg-png-webp-avif-heic-which-to-choose.png" type="image/png" length="41032" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/jpg-png-webp-avif-heic-which-to-choose.png" type="image/png" length="48885" />
       <media:content url="https://www.pdfplatform.app/en/covers/jpg-png-webp-avif-heic-which-to-choose.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/jpg-png-webp-avif-heic-which-to-choose.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/jpg-png-webp-avif-heic-which-to-choose.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/en/covers/jpg-png-webp-avif-heic-which-to-choose.png" />
-    </item>
-    <item>
-      <title>Shrink a Photo&apos;s File Size for Email, WhatsApp, Forms</title>
-      <link>https://www.pdfplatform.app/en/blog/reduce-photo-file-size-for-email-and-forms</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/reduce-photo-file-size-for-email-and-forms</guid>
-      <pubDate>Sun, 06 Dec 2026 09:39:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru" />
-      <description><![CDATA[The form says the file is too big. The answer is not cropping; it is balancing quality and pixel size. We also explain the difference between KB and pixels.]]></description>
-      <content:encoded><![CDATA[<p>The upload page says the file must be at most 100 KB, and your phone photo is a few MB. Most people crop the picture first. That barely reduces the size and permanently throws part of the picture away. Here is what works instead.</p>
-<h2>KB and pixels are two different things</h2>
-<p>File size (KB, MB) is the space the file takes on a disk. Pixel size is the picture's width and height, for instance 4000×3000. They are related but not the same. If a form asks for 300×400 pixels it means the dimensions; if it asks for at most 100 KB it means the file size. Some forms ask for both. Reading which one is needed is half the job.</p>
-<h2>Two levers that shrink a file</h2>
-<ul><li>Quality: the picture gets smaller by discarding a little more detail. The tool shows the quality it used as a percentage on the result screen; above 80% the loss is hard to see, below 45% text and fine detail start to break up.</li><li>Pixel size: saving the photo with fewer pixels shrinks the file far more. A phone photo does not need to be that large for a screen or an upload form.</li></ul>
-<h2>Step by step: reach a target size</h2>
-<ol><li><strong>Add the photo</strong> — Drop the picture you want to shrink into the tool.</li><li><strong>Choose «By target size»</strong> — You do not have to play with quality percentages; you just type the limit.</li><li><strong>Pick the target</strong> — There are ready buttons for 20 KB, 50 KB, 100 KB, 200 KB, 500 KB and 1 MB. For another number, type it in KB.</li><li><strong>Check the result</strong> — The tool finds the highest quality that stays under the limit and tells you which one it used. If the target cannot be reached, it says so plainly and gives you the smallest result it managed.</li></ol>
-<p><strong>Compress Image</strong> — Type the target size and the tool finds the best quality under it. The photo stays on your device. <a href="https://www.pdfplatform.app/en/tools/compress-image">Open the tool</a></p>
-<h2>When the target is out of reach</h2>
-<p>Pushing a very large photo down to something like 20 KB may not be possible with quality alone. First reduce the pixel size with the resize tool (for example, the long side to 1000 pixels), then set the target size. A readable result always matters more than the number.</p>
-<h2>Email and WhatsApp</h2>
-<ul><li>Email: attachment limits depend on the provider. If you are sending several photos together, bringing each to roughly 500 KB to 1 MB makes it easier.</li><li>WhatsApp: the app already shrinks pictures sent as photos. If you want to send the file untouched, you can send it as a document, so the recipient gets the full-size file.</li><li>Application forms: they may limit both pixels and KB. Read both rules from the description on your own screen.</li></ul>
-<blockquote><p>Use cropping only to show the part of the picture you want, not to cut file size. Quality and pixel size are what solve a size problem.</p></blockquote>]]></content:encoded>
-      <category>Photos</category>
-      <category>Reduce Size</category>
-      <category>Applications</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/reduce-photo-file-size-for-email-and-forms.png" type="image/png" length="63203" />
-      <media:content url="https://www.pdfplatform.app/en/covers/reduce-photo-file-size-for-email-and-forms.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/en/covers/square/reduce-photo-file-size-for-email-and-forms.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/en/covers/tall/reduce-photo-file-size-for-email-and-forms.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/en/covers/reduce-photo-file-size-for-email-and-forms.png" />
     </item>
     <item>
       <title>Wide Table Tiny on a Portrait PDF Page? Make It Readable</title>
@@ -283,7 +251,7 @@
       <category>Tables</category>
       <category>Scanning</category>
       <category>PDF to Landscape</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/wide-table-tiny-in-portrait-pdf.png" type="image/png" length="77850" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/wide-table-tiny-in-portrait-pdf.png" type="image/png" length="76332" />
       <media:content url="https://www.pdfplatform.app/en/covers/wide-table-tiny-in-portrait-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/wide-table-tiny-in-portrait-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/wide-table-tiny-in-portrait-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -313,7 +281,7 @@
       <category>PDF to Landscape</category>
       <category>Page Orientation</category>
       <category>PDF Tools</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/make-pdf-landscape-without-rotating.png" type="image/png" length="102122" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/make-pdf-landscape-without-rotating.png" type="image/png" length="102164" />
       <media:content url="https://www.pdfplatform.app/en/covers/make-pdf-landscape-without-rotating.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/make-pdf-landscape-without-rotating.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/make-pdf-landscape-without-rotating.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -340,7 +308,7 @@
       <category>Page Orientation</category>
       <category>PDF Editing</category>
       <category>PDF to Landscape</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/fix-mixed-orientation-pdf-pages.png" type="image/png" length="56290" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/fix-mixed-orientation-pdf-pages.png" type="image/png" length="51787" />
       <media:content url="https://www.pdfplatform.app/en/covers/fix-mixed-orientation-pdf-pages.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/fix-mixed-orientation-pdf-pages.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/fix-mixed-orientation-pdf-pages.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -372,7 +340,7 @@
       <category>TIFF</category>
       <category>Scanning</category>
       <category>PDF Tools</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/convert-multi-page-tiff-to-pdf.png" type="image/png" length="33243" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/convert-multi-page-tiff-to-pdf.png" type="image/png" length="31754" />
       <media:content url="https://www.pdfplatform.app/en/covers/convert-multi-page-tiff-to-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/convert-multi-page-tiff-to-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/convert-multi-page-tiff-to-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -402,7 +370,7 @@
       <category>Table of Contents</category>
       <category>Merge PDF</category>
       <category>Bookmarks</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/case-file-tender-table-of-contents-bookmarks.png" type="image/png" length="54904" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/case-file-tender-table-of-contents-bookmarks.png" type="image/png" length="49668" />
       <media:content url="https://www.pdfplatform.app/en/covers/case-file-tender-table-of-contents-bookmarks.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/case-file-tender-table-of-contents-bookmarks.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/case-file-tender-table-of-contents-bookmarks.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -433,7 +401,7 @@
 <p>When the content is a web address, the area under the QR also becomes a clickable link inside the PDF. Someone reading on screen can click it; someone holding a printout can point a phone at it.</p>]]></content:encoded>
       <category>QR Code</category>
       <category>PDF Tools</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/add-qr-code-to-pdf-guide.png" type="image/png" length="70266" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/add-qr-code-to-pdf-guide.png" type="image/png" length="67283" />
       <media:content url="https://www.pdfplatform.app/en/covers/add-qr-code-to-pdf-guide.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/add-qr-code-to-pdf-guide.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/add-qr-code-to-pdf-guide.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -463,7 +431,7 @@
       <category>QR Code</category>
       <category>Business Card</category>
       <category>vCard</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/business-card-vcard-qr-code.png" type="image/png" length="36089" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/business-card-vcard-qr-code.png" type="image/png" length="39843" />
       <media:content url="https://www.pdfplatform.app/en/covers/business-card-vcard-qr-code.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/business-card-vcard-qr-code.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/business-card-vcard-qr-code.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -497,7 +465,7 @@
       <category>CV Example</category>
       <category>Sales Representative</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/sales-representative-cv-example.png" type="image/png" length="69212" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/sales-representative-cv-example.png" type="image/png" length="65923" />
       <media:content url="https://www.pdfplatform.app/en/covers/sales-representative-cv-example.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/sales-representative-cv-example.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/sales-representative-cv-example.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -531,7 +499,7 @@
       <category>CV Example</category>
       <category>Warehouse &amp; Logistics Associate</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/warehouse-logistics-cv-example.png" type="image/png" length="78956" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/warehouse-logistics-cv-example.png" type="image/png" length="79637" />
       <media:content url="https://www.pdfplatform.app/en/covers/warehouse-logistics-cv-example.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/warehouse-logistics-cv-example.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/warehouse-logistics-cv-example.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -565,7 +533,7 @@
       <category>CV Example</category>
       <category>Teacher</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/teacher-cv-example.png" type="image/png" length="102106" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/teacher-cv-example.png" type="image/png" length="99912" />
       <media:content url="https://www.pdfplatform.app/en/covers/teacher-cv-example.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/teacher-cv-example.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/teacher-cv-example.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -599,7 +567,7 @@
       <category>CV Example</category>
       <category>Manager</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/manager-cv-example.png" type="image/png" length="68827" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/manager-cv-example.png" type="image/png" length="64199" />
       <media:content url="https://www.pdfplatform.app/en/covers/manager-cv-example.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/manager-cv-example.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/manager-cv-example.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -633,7 +601,7 @@
       <category>CV Example</category>
       <category>Engineer</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/engineer-cv-example.png" type="image/png" length="91018" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/engineer-cv-example.png" type="image/png" length="89669" />
       <media:content url="https://www.pdfplatform.app/en/covers/engineer-cv-example.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/engineer-cv-example.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/engineer-cv-example.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -667,7 +635,7 @@
       <category>CV Example</category>
       <category>Software Developer</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/software-developer-cv-example.png" type="image/png" length="46475" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/software-developer-cv-example.png" type="image/png" length="45154" />
       <media:content url="https://www.pdfplatform.app/en/covers/software-developer-cv-example.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/software-developer-cv-example.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/software-developer-cv-example.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -701,7 +669,7 @@
       <category>CV Example</category>
       <category>Office Administrator</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/office-administrator-cv-example.png" type="image/png" length="46283" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/office-administrator-cv-example.png" type="image/png" length="44220" />
       <media:content url="https://www.pdfplatform.app/en/covers/office-administrator-cv-example.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/office-administrator-cv-example.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/office-administrator-cv-example.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -735,7 +703,7 @@
       <category>CV Example</category>
       <category>Nurse</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/nurse-cv-example.png" type="image/png" length="43938" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/nurse-cv-example.png" type="image/png" length="41294" />
       <media:content url="https://www.pdfplatform.app/en/covers/nurse-cv-example.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/nurse-cv-example.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/nurse-cv-example.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -769,7 +737,7 @@
       <category>CV Example</category>
       <category>Customer Service Representative</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/customer-service-cv-example.png" type="image/png" length="87544" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/customer-service-cv-example.png" type="image/png" length="85024" />
       <media:content url="https://www.pdfplatform.app/en/covers/customer-service-cv-example.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/customer-service-cv-example.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/customer-service-cv-example.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -803,7 +771,7 @@
       <category>CV Example</category>
       <category>Hospitality &amp; Restaurant Worker</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/hospitality-server-cv-example.png" type="image/png" length="64616" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/hospitality-server-cv-example.png" type="image/png" length="63137" />
       <media:content url="https://www.pdfplatform.app/en/covers/hospitality-server-cv-example.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/hospitality-server-cv-example.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/hospitality-server-cv-example.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -837,7 +805,7 @@
       <category>CV Example</category>
       <category>Accountant</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/accountant-cv-example.png" type="image/png" length="71847" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/accountant-cv-example.png" type="image/png" length="70752" />
       <media:content url="https://www.pdfplatform.app/en/covers/accountant-cv-example.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/accountant-cv-example.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/accountant-cv-example.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -871,7 +839,7 @@
       <category>CV Example</category>
       <category>HR Specialist</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/hr-specialist-cv-example.png" type="image/png" length="73636" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/hr-specialist-cv-example.png" type="image/png" length="73447" />
       <media:content url="https://www.pdfplatform.app/en/covers/hr-specialist-cv-example.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/hr-specialist-cv-example.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/hr-specialist-cv-example.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -905,7 +873,7 @@
       <category>CV Example</category>
       <category>Digital Marketing Specialist</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/digital-marketing-cv-example.png" type="image/png" length="64329" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/digital-marketing-cv-example.png" type="image/png" length="62781" />
       <media:content url="https://www.pdfplatform.app/en/covers/digital-marketing-cv-example.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/digital-marketing-cv-example.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/digital-marketing-cv-example.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -939,7 +907,7 @@
       <category>CV Example</category>
       <category>Graphic Designer</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/graphic-designer-cv-example.png" type="image/png" length="77127" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/graphic-designer-cv-example.png" type="image/png" length="73612" />
       <media:content url="https://www.pdfplatform.app/en/covers/graphic-designer-cv-example.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/graphic-designer-cv-example.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/graphic-designer-cv-example.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -974,7 +942,7 @@
       <category>CV</category>
       <category>Job Ad</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/tailor-cv-to-job-ad.png" type="image/png" length="60738" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/tailor-cv-to-job-ad.png" type="image/png" length="53399" />
       <media:content url="https://www.pdfplatform.app/en/covers/tailor-cv-to-job-ad.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/tailor-cv-to-job-ad.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/tailor-cv-to-job-ad.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1005,7 +973,7 @@
       <category>CV</category>
       <category>Europass</category>
       <category>International</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/europass-style-cv.png" type="image/png" length="47380" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/europass-style-cv.png" type="image/png" length="42220" />
       <media:content url="https://www.pdfplatform.app/en/covers/europass-style-cv.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/europass-style-cv.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/europass-style-cv.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1036,7 +1004,7 @@
       <category>Cover Letter</category>
       <category>CV</category>
       <category>Job Application</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-write-a-cover-letter.png" type="image/png" length="103962" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-write-a-cover-letter.png" type="image/png" length="107124" />
       <media:content url="https://www.pdfplatform.app/en/covers/how-to-write-a-cover-letter.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/how-to-write-a-cover-letter.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/how-to-write-a-cover-letter.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1060,7 +1028,7 @@
       <category>ID Photo</category>
       <category>Photography</category>
       <category>Phone</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/take-id-photo-at-home.png" type="image/png" length="33390" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/take-id-photo-at-home.png" type="image/png" length="31090" />
       <media:content url="https://www.pdfplatform.app/en/covers/take-id-photo-at-home.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/take-id-photo-at-home.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/take-id-photo-at-home.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1093,7 +1061,7 @@
       <category>CV</category>
       <category>Resume</category>
       <category>Job Application</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-write-a-cv.png" type="image/png" length="77454" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-write-a-cv.png" type="image/png" length="70557" />
       <media:content url="https://www.pdfplatform.app/en/covers/how-to-write-a-cv.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/how-to-write-a-cv.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/how-to-write-a-cv.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1119,7 +1087,7 @@
       <category>LinkedIn</category>
       <category>Profile Photo</category>
       <category>Career</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/linkedin-profile-photo-tips.png" type="image/png" length="66933" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/linkedin-profile-photo-tips.png" type="image/png" length="65423" />
       <media:content url="https://www.pdfplatform.app/en/covers/linkedin-profile-photo-tips.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/linkedin-profile-photo-tips.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/linkedin-profile-photo-tips.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1146,7 +1114,7 @@
       <category>CV Photo</category>
       <category>Professional Photo</category>
       <category>Job Application</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/cv-photo-guide.png" type="image/png" length="65930" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/cv-photo-guide.png" type="image/png" length="64261" />
       <media:content url="https://www.pdfplatform.app/en/covers/cv-photo-guide.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/cv-photo-guide.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/cv-photo-guide.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1174,7 +1142,7 @@
       <category>ATS</category>
       <category>CV</category>
       <category>Hiring</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/ats-friendly-cv.png" type="image/png" length="46813" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/ats-friendly-cv.png" type="image/png" length="42943" />
       <media:content url="https://www.pdfplatform.app/en/covers/ats-friendly-cv.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/ats-friendly-cv.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/ats-friendly-cv.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1202,7 +1170,7 @@
       <category>Biometric Photo</category>
       <category>Passport</category>
       <category>Visa</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/biometric-photo-sizes-and-rules.png" type="image/png" length="65180" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/biometric-photo-sizes-and-rules.png" type="image/png" length="58076" />
       <media:content url="https://www.pdfplatform.app/en/covers/biometric-photo-sizes-and-rules.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/biometric-photo-sizes-and-rules.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/biometric-photo-sizes-and-rules.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1231,7 +1199,7 @@
       <category>AI</category>
       <category>Contract Analysis</category>
       <category>Reliability</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/ai-contract-review-how-it-works.png" type="image/png" length="99874" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/ai-contract-review-how-it-works.png" type="image/png" length="99072" />
       <media:content url="https://www.pdfplatform.app/en/covers/ai-contract-review-how-it-works.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/ai-contract-review-how-it-works.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/ai-contract-review-how-it-works.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1259,7 +1227,7 @@
       <category>Penalty Clause</category>
       <category>Late Penalty</category>
       <category>Calculation</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-calculate-a-late-delivery-penalty.png" type="image/png" length="35865" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-calculate-a-late-delivery-penalty.png" type="image/png" length="34297" />
       <media:content url="https://www.pdfplatform.app/en/covers/how-to-calculate-a-late-delivery-penalty.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/how-to-calculate-a-late-delivery-penalty.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/how-to-calculate-a-late-delivery-penalty.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1288,7 +1256,7 @@
       <category>Contracts</category>
       <category>Checklist</category>
       <category>Risk</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/12-things-to-check-before-signing-a-contract.png" type="image/png" length="65167" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/12-things-to-check-before-signing-a-contract.png" type="image/png" length="65285" />
       <media:content url="https://www.pdfplatform.app/en/covers/12-things-to-check-before-signing-a-contract.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/12-things-to-check-before-signing-a-contract.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/12-things-to-check-before-signing-a-contract.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1316,7 +1284,7 @@
       <category>Tender</category>
       <category>Specification</category>
       <category>Draft Contract</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/tender-specification-risk-check.png" type="image/png" length="81120" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/tender-specification-risk-check.png" type="image/png" length="78652" />
       <media:content url="https://www.pdfplatform.app/en/covers/tender-specification-risk-check.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/tender-specification-risk-check.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/tender-specification-risk-check.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1345,7 +1313,7 @@
       <category>Contracts</category>
       <category>Conflict</category>
       <category>Annexes</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/annex-vs-clause-conflict-which-prevails.png" type="image/png" length="52981" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/annex-vs-clause-conflict-which-prevails.png" type="image/png" length="49256" />
       <media:content url="https://www.pdfplatform.app/en/covers/annex-vs-clause-conflict-which-prevails.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/annex-vs-clause-conflict-which-prevails.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/annex-vs-clause-conflict-which-prevails.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1381,7 +1349,7 @@
       <category>UYAP</category>
       <category>UDF</category>
       <category>Word</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/court-decision-from-uyap-into-word.png" type="image/png" length="59922" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/court-decision-from-uyap-into-word.png" type="image/png" length="57029" />
       <media:content url="https://www.pdfplatform.app/en/covers/court-decision-from-uyap-into-word.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/court-decision-from-uyap-into-word.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/court-decision-from-uyap-into-word.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1416,7 +1384,7 @@
       <category>Privacy</category>
       <category>Redaction</category>
       <category>Official Documents</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/hide-id-numbers-in-documents.png" type="image/png" length="73863" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/hide-id-numbers-in-documents.png" type="image/png" length="78216" />
       <media:content url="https://www.pdfplatform.app/en/covers/hide-id-numbers-in-documents.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/hide-id-numbers-in-documents.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/hide-id-numbers-in-documents.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1454,7 +1422,7 @@
       <category>UYAP</category>
       <category>Official Documents</category>
       <category>Compression</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/uyap-upload-size-error.png" type="image/png" length="55210" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/uyap-upload-size-error.png" type="image/png" length="56685" />
       <media:content url="https://www.pdfplatform.app/en/covers/uyap-upload-size-error.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/uyap-upload-size-error.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/uyap-upload-size-error.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1479,7 +1447,7 @@
 <p>The biometric photo is the most frequently rejected item. In Turkey the common size for ID cards, passports and driving licences is 50 x 60 mm, while Schengen and many other visa applications ask for 35 x 45 mm.</p>
 <p>Where a system wants a digital upload, both the pixel dimensions and the file size have to fit. You can resize the photo to hit the dimensions and compress it separately if the file is too large.</p>
 <p>To be clear, bringing a photo to the right pixel size does not make it biometrically compliant. A plain white background, a centred and correctly proportioned face, open eyes and a neutral expression all depend on how the photo was taken. A resizing tool only sets the size.</p>
-<p><strong>Resize Image</strong> — Bring a photo to the pixel dimensions visa and biometric applications ask for, using ready-made sizes. <a href="https://www.pdfplatform.app/en/tools/resize-image">Open the tool</a></p>
+<p><strong>Resize Photo</strong> — Bring a photo to the pixel dimensions visa and biometric applications ask for, using ready-made sizes. <a href="https://www.pdfplatform.app/en/tools/resize-image">Open the tool</a></p>
 <h2>Combining into one PDF</h2>
 <p>Some application centres want each document separately and others want a single file. If one file is wanted, order matters, so arrange the documents in the order given on the list.</p>
 <ol><li><strong>Add the documents in order</strong> — Application form, passport, photo, travel insurance, flights and accommodation, employment and financial documents. The consulate's own order is the safest.</li><li><strong>Check the order</strong> — Drag to rearrange in the list. A wrong order means the officer cannot find the document they are looking for.</li><li><strong>Merge and download</strong> — You get one PDF, and your files never leave your device.</li><li><strong>Check the size limit</strong> — If the upload screen states a limit and you are over it, compress; scanned pages give the biggest gain.</li></ol>
@@ -1489,7 +1457,7 @@
       <category>Visa</category>
       <category>Applications</category>
       <category>Official Documents</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/prepare-visa-application-documents.png" type="image/png" length="39621" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/prepare-visa-application-documents.png" type="image/png" length="37799" />
       <media:content url="https://www.pdfplatform.app/en/covers/prepare-visa-application-documents.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/prepare-visa-application-documents.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/prepare-visa-application-documents.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1521,7 +1489,7 @@
       <category>HR</category>
       <category>Split</category>
       <category>Privacy</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/split-payslips-per-employee.png" type="image/png" length="54940" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/split-payslips-per-employee.png" type="image/png" length="54148" />
       <media:content url="https://www.pdfplatform.app/en/covers/split-payslips-per-employee.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/split-payslips-per-employee.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/split-payslips-per-employee.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1545,7 +1513,7 @@
 <p>A photo can be exactly 300 x 400 pixels and still weigh 400 KB, and the reverse is possible too. Satisfy the two conditions separately: set the dimensions first, then compress if the size is still high.</p>
 <h2>Four steps</h2>
 <ol><li><strong>Set the right dimensions</strong> — In the resize tool, pick the exam application entry from the ready-made sizes, which gives 300 x 400. You can also type the numbers in.</li><li><strong>Check the file size</strong> — Look at the size of the downloaded file. Under 60 KB and you are done.</li><li><strong>Compress if needed</strong> — If it is still large, put it through the image compressor and lower the quality gradually. At passport-photo dimensions, 70% quality usually drops under 60 KB while keeping the face sharp.</li><li><strong>Check by eye</strong> — Open the photo at full size and make sure the face is sharp. Over-compression distorts facial features and the photo may be rejected.</li></ol>
-<p><strong>Resize Image</strong> — Bring a photo to the pixel dimensions exam and official applications require, with ready-made sizes and on your device. <a href="https://www.pdfplatform.app/en/tools/resize-image">Open the tool</a></p>
+<p><strong>Resize Photo</strong> — Bring a photo to the pixel dimensions exam and official applications require, with ready-made sizes and on your device. <a href="https://www.pdfplatform.app/en/tools/resize-image">Open the tool</a></p>
 <blockquote><p>Crop before you resize. First crop to a 3:4 ratio with the face centred, then set 300 x 400. Do it the other way round and the face gets squashed out of proportion.</p></blockquote>
 <h2>Common mistakes</h2>
 <ul><li>Uploading an ordinary phone photo without cropping. Camera photos are 4:3 or 16:9, while a passport photo is 3:4, so crop to that ratio first.</li><li>Using a screenshot. Screenshots come out as PNG and are usually both the wrong size and heavier than needed.</li><li>Enlarging a small photo. Taking a 150 x 200 image up to 300 x 400 gives a blurry result, because lost detail does not come back.</li><li>Assuming the background is white. If the wall is light grey or cream, the system or a reviewer may reject it.</li></ul>
@@ -1555,7 +1523,7 @@
       <category>Applications</category>
       <category>Images</category>
       <category>Resize</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/exam-application-photo-size.png" type="image/png" length="98354" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/exam-application-photo-size.png" type="image/png" length="91558" />
       <media:content url="https://www.pdfplatform.app/en/covers/exam-application-photo-size.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/exam-application-photo-size.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/exam-application-photo-size.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1592,7 +1560,7 @@
       <category>Tenders</category>
       <category>Official Documents</category>
       <category>Merge</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/prepare-a-tender-submission-as-pdf.png" type="image/png" length="83613" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/prepare-a-tender-submission-as-pdf.png" type="image/png" length="77735" />
       <media:content url="https://www.pdfplatform.app/en/covers/prepare-a-tender-submission-as-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/prepare-a-tender-submission-as-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/prepare-a-tender-submission-as-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1628,7 +1596,7 @@
       <category>Students</category>
       <category>Applications</category>
       <category>Scanning</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/prepare-university-enrolment-documents.png" type="image/png" length="68526" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/prepare-university-enrolment-documents.png" type="image/png" length="63847" />
       <media:content url="https://www.pdfplatform.app/en/covers/prepare-university-enrolment-documents.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/prepare-university-enrolment-documents.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/prepare-university-enrolment-documents.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1663,7 +1631,7 @@
       <category>UYAP</category>
       <category>UDF</category>
       <category>Official Documents</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-open-udf-files.png" type="image/png" length="48113" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-open-udf-files.png" type="image/png" length="44478" />
       <media:content url="https://www.pdfplatform.app/en/covers/how-to-open-udf-files.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/how-to-open-udf-files.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/how-to-open-udf-files.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1697,7 +1665,7 @@
       <category>e-Government</category>
       <category>Official Documents</category>
       <category>Merge</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/combine-government-documents-into-one-pdf.png" type="image/png" length="64701" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/combine-government-documents-into-one-pdf.png" type="image/png" length="60218" />
       <media:content url="https://www.pdfplatform.app/en/covers/combine-government-documents-into-one-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/combine-government-documents-into-one-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/combine-government-documents-into-one-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1733,7 +1701,7 @@
       <category>Comparison</category>
       <category>PDF Tools</category>
       <category>Privacy</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/sejda-alternative.png" type="image/png" length="39556" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/sejda-alternative.png" type="image/png" length="37399" />
       <media:content url="https://www.pdfplatform.app/en/covers/sejda-alternative.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/sejda-alternative.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/sejda-alternative.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1772,7 +1740,7 @@
       <category>Comparison</category>
       <category>Scanning</category>
       <category>Mobile</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/microsoft-lens-alternative.png" type="image/png" length="111975" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/microsoft-lens-alternative.png" type="image/png" length="108192" />
       <media:content url="https://www.pdfplatform.app/en/covers/microsoft-lens-alternative.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/microsoft-lens-alternative.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/microsoft-lens-alternative.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1810,7 +1778,7 @@
       <category>Comparison</category>
       <category>Privacy</category>
       <category>PDF Tools</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/pdf24-alternative-mac-linux.png" type="image/png" length="61605" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/pdf24-alternative-mac-linux.png" type="image/png" length="60642" />
       <media:content url="https://www.pdfplatform.app/en/covers/pdf24-alternative-mac-linux.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/pdf24-alternative-mac-linux.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/pdf24-alternative-mac-linux.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1852,7 +1820,7 @@
       <category>Comparison</category>
       <category>Signatures</category>
       <category>Contracts</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/docusign-alternatives.png" type="image/png" length="83106" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/docusign-alternatives.png" type="image/png" length="79187" />
       <media:content url="https://www.pdfplatform.app/en/covers/docusign-alternatives.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/docusign-alternatives.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/docusign-alternatives.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1889,7 +1857,7 @@
       <category>PDF Tools</category>
       <category>Images</category>
       <category>Snipping</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/snip-images-from-a-pdf.png" type="image/png" length="66746" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/snip-images-from-a-pdf.png" type="image/png" length="64212" />
       <media:content url="https://www.pdfplatform.app/en/covers/snip-images-from-a-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/snip-images-from-a-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/snip-images-from-a-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1912,20 +1880,20 @@
 <h2>When the ratio does not match: Fill, Fit or Stretch</h2>
 <ul><li>Fill (crop): fills the size exactly and crops overflowing edges from the centre. The natural choice for photos.</li><li>Fit (add padding): keeps the whole image visible and fills the gaps with a colour you choose. Best for product shots, logos and posters where nothing may be cut.</li><li>Stretch: pulls the image to the exact size and ignores the ratio. Avoid it for faces and text, because everything looks squashed.</li></ul>
 <h2>How sharpness is preserved</h2>
-<p>Resizing is really resampling, and the filter decides the result. A browser's built-in scaling is fast but crude, so thin lines get jagged and text goes soft. The Resize Image tool uses the mks2013 filter from the Lanczos family, which scales and sharpens in one pass so fine detail survives.</p>
+<p>Resizing is really resampling, and the filter decides the result. A browser's built-in scaling is fast but crude, so thin lines get jagged and text goes soft. The Resize Photo tool uses the mks2013 filter from the Lanczos family, which scales and sharpens in one pass so fine detail survives.</p>
 <ul><li>The larger your source, the better the downscale, so crop first and then resize.</li><li>Enlarging cannot create detail. Blowing a 600 px wide image up to 1920 px will not sharpen it, and the tool warns you when that happens.</li><li>Use JPEG or WebP for photos, and PNG or WebP for logos that need transparency. WebP usually gives the smallest file at the same quality.</li></ul>
 <h2>Resize in four steps</h2>
 <ol><li><strong>Add your image</strong> — Drop in a JPG, PNG or WebP file. It never leaves your device.</li><li><strong>Choose the size</strong> — Pick a ready-made social size or type a width and height yourself. With Keep aspect ratio on, one side is enough.</li><li><strong>Pick how it fits</strong> — Fill, Fit or Stretch. In Fit mode you can also choose the padding colour.</li><li><strong>Resize and download</strong> — Set the format and quality, click Resize, and the result downloads instantly.</li></ol>
-<p><strong>Resize Image</strong> — Upload an image and get it at exactly the pixel size you need, sharp. <a href="https://www.pdfplatform.app/en/tools/resize-image">Open the tool</a></p>
+<p><strong>Resize Photo</strong> — Upload an image and get it at exactly the pixel size you need, sharp. <a href="https://www.pdfplatform.app/en/tools/resize-image">Open the tool</a></p>
 <h2>Resizing is not compressing</h2>
 <p>These are two different jobs that often get mixed up. Resizing changes the pixel dimensions of an image, such as 1920 x 1080. Compressing keeps the dimensions and reduces the file size in MB. Getting the dimensions right usually cuts the file size a lot on its own, and if it is still too big, run it through the compressor next.</p>
-<p><strong>Compress Image</strong> — Keep the dimensions, shrink the file size. <a href="https://www.pdfplatform.app/en/tools/compress-image">Open the tool</a></p>
+<p><strong>Compress Photo</strong> — Keep the dimensions, shrink the file size. <a href="https://www.pdfplatform.app/en/tools/compress-image">Open the tool</a></p>
 <h2>Privacy</h2>
 <p>Resizing runs entirely in your browser. Your image is never uploaded and never reaches the internet, because the work happens on your computer or phone.</p>]]></content:encoded>
       <category>Images</category>
       <category>Social Media</category>
       <category>Resizing</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/resize-images-for-social-media.png" type="image/png" length="53490" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/resize-images-for-social-media.png" type="image/png" length="58343" />
       <media:content url="https://www.pdfplatform.app/en/covers/resize-images-for-social-media.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/resize-images-for-social-media.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/resize-images-for-social-media.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1959,7 +1927,7 @@
       <category>PDF Tools</category>
       <category>Images</category>
       <category>Extraction</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/extract-images-from-pdf.png" type="image/png" length="31704" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/extract-images-from-pdf.png" type="image/png" length="29600" />
       <media:content url="https://www.pdfplatform.app/en/covers/extract-images-from-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/extract-images-from-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/extract-images-from-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1989,7 +1957,7 @@
 <blockquote><p>A quick test: open the tool, pick a file and watch how fast it finishes. If you get an instant result with no upload bar, the operation is probably running on your device. To be sure, switch off your connection and try again.</p></blockquote>]]></content:encoded>
       <category>Guide</category>
       <category>Privacy</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-choose-a-free-pdf-tool.png" type="image/png" length="45721" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-choose-a-free-pdf-tool.png" type="image/png" length="45795" />
       <media:content url="https://www.pdfplatform.app/en/covers/how-to-choose-a-free-pdf-tool.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/how-to-choose-a-free-pdf-tool.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/how-to-choose-a-free-pdf-tool.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2026,7 +1994,7 @@
 <ul><li>Scan text documents at 300 DPI, because 600 DPI inflates the file for no benefit.</li><li>Scan black-and-white paperwork in greyscale rather than colour.</li><li>Run phone photos through the Document Scanner instead of converting straight to PDF.</li><li>Review the page count before sharing, since that is where the easiest gains are.</li></ul>]]></content:encoded>
       <category>How-to</category>
       <category>Compress</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/shrink-a-pdf-for-email.png" type="image/png" length="67666" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/shrink-a-pdf-for-email.png" type="image/png" length="63420" />
       <media:content url="https://www.pdfplatform.app/en/covers/shrink-a-pdf-for-email.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/shrink-a-pdf-for-email.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/shrink-a-pdf-for-email.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2062,7 +2030,7 @@
 <p>On a phone, documents often get opened on public transport or in an office where others can see the screen. With sensitive documents, check your surroundings and delete intermediate copies from downloads when you finish. Page operations run on the device so the document does not travel, and the remaining risk is physical.</p>]]></content:encoded>
       <category>How-to</category>
       <category>Mobile</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/edit-a-pdf-on-your-phone.png" type="image/png" length="80222" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/edit-a-pdf-on-your-phone.png" type="image/png" length="84579" />
       <media:content url="https://www.pdfplatform.app/en/covers/edit-a-pdf-on-your-phone.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/edit-a-pdf-on-your-phone.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/edit-a-pdf-on-your-phone.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2094,7 +2062,7 @@
 <p>Three things matter when moving to an alternative: does it cover everything you actually do, is the output quality what you expect, and where do your documents go? The first two become clear after trying a few files. The third has a simple test. Run the operation with your connection off, and if it completes, the file never left your device.</p>]]></content:encoded>
       <category>Comparison</category>
       <category>Free</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/adobe-acrobat-alternative.png" type="image/png" length="109541" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/adobe-acrobat-alternative.png" type="image/png" length="105163" />
       <media:content url="https://www.pdfplatform.app/en/covers/adobe-acrobat-alternative.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/adobe-acrobat-alternative.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/adobe-acrobat-alternative.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2125,7 +2093,7 @@
 <p>It works in a phone browser with nothing to install. Drag with a finger and adjust from the corners, and zoom in when you need a precise edge.</p>]]></content:encoded>
       <category>How-to</category>
       <category>Crop</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/crop-a-pdf-trim-margins.png" type="image/png" length="35253" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/crop-a-pdf-trim-margins.png" type="image/png" length="32670" />
       <media:content url="https://www.pdfplatform.app/en/covers/crop-a-pdf-trim-margins.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/crop-a-pdf-trim-margins.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/crop-a-pdf-trim-margins.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2158,7 +2126,7 @@
 <ul><li>Do fonts and alignment look the same as in Word?</li><li>Are links such as LinkedIn and your portfolio clickable and pointing at the right address?</li><li>Is the file size reasonable? Compress it if a photo inflated it.</li><li>Is there an old employer name or a draft note left in that you did not want shown?</li><li>Open it on a phone once, because many recruiters take their first look there.</li></ul>]]></content:encoded>
       <category>How-to</category>
       <category>Conversion</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/convert-cv-from-word-to-pdf.png" type="image/png" length="45131" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/convert-cv-from-word-to-pdf.png" type="image/png" length="37689" />
       <media:content url="https://www.pdfplatform.app/en/covers/convert-cv-from-word-to-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/convert-cv-from-word-to-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/convert-cv-from-word-to-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2192,7 +2160,7 @@
 <p>Are all required fields filled, is the date in the requested format, and are the requested attachments included? Those three questions prevent most applications from coming back. Keep a copy of the completed form too, which removes the later question of what you wrote.</p>]]></content:encoded>
       <category>How-to</category>
       <category>Forms</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/fill-out-a-pdf-form-online.png" type="image/png" length="85698" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/fill-out-a-pdf-form-online.png" type="image/png" length="87902" />
       <media:content url="https://www.pdfplatform.app/en/covers/fill-out-a-pdf-form-online.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/fill-out-a-pdf-form-online.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/fill-out-a-pdf-form-online.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2231,7 +2199,7 @@
       <category>Comparison</category>
       <category>Privacy</category>
       <category>PDF Tools</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/ilovepdf-alternative.png" type="image/png" length="57105" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/ilovepdf-alternative.png" type="image/png" length="57134" />
       <media:content url="https://www.pdfplatform.app/en/covers/ilovepdf-alternative.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/ilovepdf-alternative.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/ilovepdf-alternative.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2263,7 +2231,7 @@
 <p>Rather than reading claims, test them. Open the merge tool, switch off your connection and run the operation. If it completes, the file never left your device and there is no server work to count. You can run the same test on any other tool you use, and the result is clearer than either side's privacy page.</p>]]></content:encoded>
       <category>Comparison</category>
       <category>Free</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/smallpdf-alternative.png" type="image/png" length="61159" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/smallpdf-alternative.png" type="image/png" length="57154" />
       <media:content url="https://www.pdfplatform.app/en/covers/smallpdf-alternative.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/smallpdf-alternative.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/smallpdf-alternative.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2301,7 +2269,7 @@
 <p>Text in a PDF does not flow, so replacing a word with a longer one does not reflow the line. For small corrections that is no problem, but if paragraphs will be rewritten, producing the document from its source or converting to Word is less work. A few words means edit directly, and pages of rewriting means convert.</p>]]></content:encoded>
       <category>How-to</category>
       <category>Editing</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/free-pdf-editor.png" type="image/png" length="74144" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/free-pdf-editor.png" type="image/png" length="71257" />
       <media:content url="https://www.pdfplatform.app/en/covers/free-pdf-editor.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/free-pdf-editor.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/free-pdf-editor.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2337,7 +2305,7 @@
       <category>Convert</category>
       <category>Word</category>
       <category>PDF</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/convert-word-to-pdf.png" type="image/png" length="82003" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/convert-word-to-pdf.png" type="image/png" length="79462" />
       <media:content url="https://www.pdfplatform.app/en/covers/convert-word-to-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/convert-word-to-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/convert-word-to-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2370,7 +2338,7 @@
       <category>Guide</category>
       <category>PDF Tools</category>
       <category>Free</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/best-free-pdf-tools.png" type="image/png" length="77531" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/best-free-pdf-tools.png" type="image/png" length="76750" />
       <media:content url="https://www.pdfplatform.app/en/covers/best-free-pdf-tools.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/best-free-pdf-tools.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/best-free-pdf-tools.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2408,7 +2376,7 @@
       <category>Convert</category>
       <category>Excel</category>
       <category>PDF</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/convert-excel-to-pdf.png" type="image/png" length="63154" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/convert-excel-to-pdf.png" type="image/png" length="66263" />
       <media:content url="https://www.pdfplatform.app/en/covers/convert-excel-to-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/convert-excel-to-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/convert-excel-to-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2448,7 +2416,7 @@
       <category>Convert</category>
       <category>Image</category>
       <category>JPG</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/convert-pdf-to-jpg.png" type="image/png" length="108248" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/convert-pdf-to-jpg.png" type="image/png" length="103185" />
       <media:content url="https://www.pdfplatform.app/en/covers/convert-pdf-to-jpg.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/convert-pdf-to-jpg.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/convert-pdf-to-jpg.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2485,7 +2453,7 @@
       <category>Privacy</category>
       <category>On-device</category>
       <category>PDF Tools</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/process-pdf-without-uploading.png" type="image/png" length="45468" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/process-pdf-without-uploading.png" type="image/png" length="48174" />
       <media:content url="https://www.pdfplatform.app/en/covers/process-pdf-without-uploading.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/process-pdf-without-uploading.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/process-pdf-without-uploading.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2522,7 +2490,7 @@
       <category>Troubleshooting</category>
       <category>PDF</category>
       <category>Repair</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/repair-a-corrupt-pdf.png" type="image/png" length="52591" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/repair-a-corrupt-pdf.png" type="image/png" length="50782" />
       <media:content url="https://www.pdfplatform.app/en/covers/repair-a-corrupt-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/repair-a-corrupt-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/repair-a-corrupt-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2556,7 +2524,7 @@
       <category>Convert</category>
       <category>Excel</category>
       <category>Table</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/convert-pdf-to-excel.png" type="image/png" length="32937" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/convert-pdf-to-excel.png" type="image/png" length="30642" />
       <media:content url="https://www.pdfplatform.app/en/covers/convert-pdf-to-excel.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/convert-pdf-to-excel.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/convert-pdf-to-excel.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2592,7 +2560,7 @@
       <category>Mobile</category>
       <category>On-device</category>
       <category>PDF Tools</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/pdf-tools-on-your-phone-no-app.png" type="image/png" length="72580" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/pdf-tools-on-your-phone-no-app.png" type="image/png" length="68863" />
       <media:content url="https://www.pdfplatform.app/en/covers/pdf-tools-on-your-phone-no-app.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/pdf-tools-on-your-phone-no-app.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/pdf-tools-on-your-phone-no-app.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2628,7 +2596,7 @@
       <category>Convert</category>
       <category>PowerPoint</category>
       <category>Slides</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/convert-powerpoint-to-pdf.png" type="image/png" length="77706" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/convert-powerpoint-to-pdf.png" type="image/png" length="70122" />
       <media:content url="https://www.pdfplatform.app/en/covers/convert-powerpoint-to-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/convert-powerpoint-to-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/convert-powerpoint-to-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2666,7 +2634,7 @@
       <category>AI</category>
       <category>Compare</category>
       <category>Contract</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/compare-two-pdfs.png" type="image/png" length="65889" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/compare-two-pdfs.png" type="image/png" length="67329" />
       <media:content url="https://www.pdfplatform.app/en/covers/compare-two-pdfs.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/compare-two-pdfs.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/compare-two-pdfs.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2704,7 +2672,7 @@
       <category>Privacy</category>
       <category>Redaction</category>
       <category>GDPR</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/redact-sensitive-data-in-a-pdf.png" type="image/png" length="43613" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/redact-sensitive-data-in-a-pdf.png" type="image/png" length="41373" />
       <media:content url="https://www.pdfplatform.app/en/covers/redact-sensitive-data-in-a-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/redact-sensitive-data-in-a-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/redact-sensitive-data-in-a-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2741,7 +2709,7 @@
       <category>Editing</category>
       <category>PDF</category>
       <category>Text</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/edit-pdf-text.png" type="image/png" length="37741" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/edit-pdf-text.png" type="image/png" length="46020" />
       <media:content url="https://www.pdfplatform.app/en/covers/edit-pdf-text.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/edit-pdf-text.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/edit-pdf-text.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2778,7 +2746,7 @@
       <category>Editing</category>
       <category>PDF</category>
       <category>Page Numbers</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/add-page-numbers-to-pdf.png" type="image/png" length="104881" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/add-page-numbers-to-pdf.png" type="image/png" length="97892" />
       <media:content url="https://www.pdfplatform.app/en/covers/add-page-numbers-to-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/add-page-numbers-to-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/add-page-numbers-to-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2809,7 +2777,7 @@
       <category>Scanning</category>
       <category>Alternative</category>
       <category>Privacy</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/camscanner-alternative.png" type="image/png" length="38133" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/camscanner-alternative.png" type="image/png" length="34889" />
       <media:content url="https://www.pdfplatform.app/en/covers/camscanner-alternative.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/camscanner-alternative.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/camscanner-alternative.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2837,7 +2805,7 @@
       <category>Scanning</category>
       <category>Mobile</category>
       <category>PDF</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/scan-documents-with-your-phone.png" type="image/png" length="92108" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/scan-documents-with-your-phone.png" type="image/png" length="81866" />
       <media:content url="https://www.pdfplatform.app/en/covers/scan-documents-with-your-phone.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/scan-documents-with-your-phone.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/scan-documents-with-your-phone.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2865,7 +2833,7 @@
       <category>Scanning</category>
       <category>Quality</category>
       <category>PDF</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/document-photo-to-pdf.png" type="image/png" length="53385" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/document-photo-to-pdf.png" type="image/png" length="46913" />
       <media:content url="https://www.pdfplatform.app/en/covers/document-photo-to-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/document-photo-to-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/document-photo-to-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2893,7 +2861,7 @@
       <category>OCR</category>
       <category>Searchable PDF</category>
       <category>Scanning</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/create-a-searchable-pdf-ocr.png" type="image/png" length="72642" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/create-a-searchable-pdf-ocr.png" type="image/png" length="63070" />
       <media:content url="https://www.pdfplatform.app/en/covers/create-a-searchable-pdf-ocr.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/create-a-searchable-pdf-ocr.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/create-a-searchable-pdf-ocr.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2929,7 +2897,7 @@
       <category>Watermark</category>
       <category>Branding</category>
       <category>Document</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/add-watermark-to-pdf.png" type="image/png" length="90266" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/add-watermark-to-pdf.png" type="image/png" length="92032" />
       <media:content url="https://www.pdfplatform.app/en/covers/add-watermark-to-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/add-watermark-to-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/add-watermark-to-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2959,7 +2927,7 @@
       <category>Signature</category>
       <category>E-sign</category>
       <category>No sign-up</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-sign-a-pdf.png" type="image/png" length="58487" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-sign-a-pdf.png" type="image/png" length="56316" />
       <media:content url="https://www.pdfplatform.app/en/covers/how-to-sign-a-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/how-to-sign-a-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/how-to-sign-a-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2995,7 +2963,7 @@
       <category>Markup</category>
       <category>Highlight</category>
       <category>Notes</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/write-and-mark-up-a-pdf.png" type="image/png" length="67680" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/write-and-mark-up-a-pdf.png" type="image/png" length="65993" />
       <media:content url="https://www.pdfplatform.app/en/covers/write-and-mark-up-a-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/write-and-mark-up-a-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/write-and-mark-up-a-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3032,7 +3000,7 @@
       <category>Edit PDF</category>
       <category>Organize</category>
       <category>Free</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/reorder-pdf-pages.png" type="image/png" length="61523" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/reorder-pdf-pages.png" type="image/png" length="55759" />
       <media:content url="https://www.pdfplatform.app/en/covers/reorder-pdf-pages.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/reorder-pdf-pages.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/reorder-pdf-pages.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3067,7 +3035,7 @@
       <category>Edit PDF</category>
       <category>Rotate</category>
       <category>Free</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/rotate-pdf-and-save.png" type="image/png" length="47436" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/rotate-pdf-and-save.png" type="image/png" length="44051" />
       <media:content url="https://www.pdfplatform.app/en/covers/rotate-pdf-and-save.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/rotate-pdf-and-save.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/rotate-pdf-and-save.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3105,7 +3073,7 @@
       <category>Edit PDF</category>
       <category>Delete Pages</category>
       <category>Free</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/delete-pages-from-pdf.png" type="image/png" length="73948" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/delete-pages-from-pdf.png" type="image/png" length="67092" />
       <media:content url="https://www.pdfplatform.app/en/covers/delete-pages-from-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/delete-pages-from-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/delete-pages-from-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3143,7 +3111,7 @@
       <category>Edit PDF</category>
       <category>Split</category>
       <category>Free</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/split-pdf-into-pages.png" type="image/png" length="57176" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/split-pdf-into-pages.png" type="image/png" length="54856" />
       <media:content url="https://www.pdfplatform.app/en/covers/split-pdf-into-pages.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/split-pdf-into-pages.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/split-pdf-into-pages.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3177,7 +3145,7 @@
 <p>A statement carries your account number and a picture of how you spend. Before sending it to an accountant or a third party, remove what they do not need, such as part of the account number, your address or unrelated periods, using the redaction tool. Covering text with a box is not enough, because the text underneath can still be copied.</p>]]></content:encoded>
       <category>Accounting</category>
       <category>Data</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/bank-statement-to-excel.png" type="image/png" length="35817" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/bank-statement-to-excel.png" type="image/png" length="39065" />
       <media:content url="https://www.pdfplatform.app/en/covers/bank-statement-to-excel.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/bank-statement-to-excel.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/bank-statement-to-excel.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3212,7 +3180,7 @@
 <p>Putting a landscape table into an A4 contract leaves a file with mixed sizes. It is not an error and looks fine on screen, but a printer may scale pages differently. If you will print it, bring the pages to the same orientation before merging.</p>]]></content:encoded>
       <category>PDF Tools</category>
       <category>Merge</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/merge-two-pdfs-free.png" type="image/png" length="63027" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/merge-two-pdfs-free.png" type="image/png" length="58327" />
       <media:content url="https://www.pdfplatform.app/en/covers/merge-two-pdfs-free.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/merge-two-pdfs-free.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/merge-two-pdfs-free.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3247,7 +3215,7 @@
 <p>Tender processes can be audited later. Keep the version you downloaded, every addendum and all correspondence, with dates, in one folder, and you can answer which version you bid against in minutes. Merging the documents into one PDF and adding page numbers keeps that archive tidy.</p>]]></content:encoded>
       <category>Tenders</category>
       <category>AI</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-read-a-tender-document.png" type="image/png" length="35976" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/how-to-read-a-tender-document.png" type="image/png" length="33944" />
       <media:content url="https://www.pdfplatform.app/en/covers/how-to-read-a-tender-document.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/how-to-read-a-tender-document.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/how-to-read-a-tender-document.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3283,7 +3251,7 @@
       <category>AI</category>
       <category>Data Extraction</category>
       <category>Invoice</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/invoice-data-to-excel.png" type="image/png" length="77713" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/invoice-data-to-excel.png" type="image/png" length="85733" />
       <media:content url="https://www.pdfplatform.app/en/covers/invoice-data-to-excel.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/invoice-data-to-excel.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/invoice-data-to-excel.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3317,7 +3285,7 @@
 <p>A summary gives the overall picture, but usually one concrete question remains, such as the cancellation fee or whether a clause binds you. Asking the document directly is quicker, because the answer rests on its own text and points to the relevant section.</p>]]></content:encoded>
       <category>AI</category>
       <category>Summarize</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/summarize-long-documents-with-ai.png" type="image/png" length="56276" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/summarize-long-documents-with-ai.png" type="image/png" length="55262" />
       <media:content url="https://www.pdfplatform.app/en/covers/summarize-long-documents-with-ai.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/summarize-long-documents-with-ai.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/summarize-long-documents-with-ai.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3354,11 +3322,45 @@
 <ul><li>Summarize a long document for its key points.</li><li>Ask the document directly about a clause you do not follow.</li><li>Extract the differences if you have two versions.</li><li>Remove unnecessary personal data before sharing the translation.</li></ul>]]></content:encoded>
       <category>AI</category>
       <category>Translation</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/translate-pdf-online.png" type="image/png" length="80180" />
+      <enclosure url="https://www.pdfplatform.app/en/covers/translate-pdf-online.png" type="image/png" length="72120" />
       <media:content url="https://www.pdfplatform.app/en/covers/translate-pdf-online.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/en/covers/square/translate-pdf-online.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/translate-pdf-online.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/en/covers/translate-pdf-online.png" />
+    </item>
+    <item>
+      <title>Screening Research Papers Faster for Literature Reviews</title>
+      <link>https://www.pdfplatform.app/en/blog/summarize-academic-papers</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/summarize-academic-papers</guid>
+      <pubDate>Fri, 03 Jul 2026 14:28:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/akademik-makale-ozetleme-literatur" />
+      <description><![CDATA[The skill in a literature review is not reading everything. It is deciding quickly what deserves a full read. A staged method plus structured summaries gets you there.]]></description>
+      <content:encoded><![CDATA[<p>For a thesis, assignment or research project, reading dozens of papers in full is nearly impossible. The real skill is screening quickly for the papers that will actually enter your review.</p>
+<h2>Four things to find fast</h2>
+<ul><li>Research question or hypothesis: what does it ask?</li><li>Method: what kind of study is it, such as an experiment, survey or meta-analysis?</li><li>Findings: what did it find?</li><li>Conclusion and contribution: what does it add, and what are its limits?</li></ul>
+<h2>Screening in three stages</h2>
+<p>Experienced researchers do not begin by reading a paper end to end. They screen in stages, spending more time on fewer papers each time.</p>
+<ol><li>Title and abstract. Papers unrelated to your question drop out here, usually about half of a hundred.</li><li>Structured summary. Look at research question, method and findings. Most of the remainder drops out here.</li><li>Full read. Read end to end and take notes only on papers that will genuinely enter your review.</li></ol>
+<h2>Let AI do the middle stage</h2>
+<p>The AI Summarize tool recognizes academic text and gives a structured summary around research question, method, findings and conclusion. You can see whether a paper fits your review without reading it.</p>
+<p><strong>AI Summarize</strong> — See in seconds whether a paper is useful to you. <a href="https://www.pdfplatform.app/en/tools/summarize-pdf">Open the tool</a></p>
+<blockquote><p>With many papers, use AI Batch to summarize them all and gather the results in one document. Mind plagiarism and citation rules: a summary is not a substitute for reading the source and citing it correctly.</p></blockquote>
+<h2>Do not skip the method section</h2>
+<p>However striking a finding looks, the method determines how strong it is. Treating a survey of fifty people and a longitudinal study of thousands as equally weighty is among the most criticized flaws in literature reviews. Check sample size, study design and data collection while reading the summary, and you avoid a hard defence later.</p>
+<h2>Limitations and conflicting findings</h2>
+<p>A good review does not just line up studies that agree. It also shows conflicting findings. A paper's own limitations section is the most valuable part for this, because it states the boundary the authors set around their work. Note it separately while summarizing and your discussion section becomes much easier to write.</p>
+<h2>Tie every note to its source</h2>
+<p>If you do not record which paper a sentence came from, you will hunt for the source again while writing. A practical layout is a one-line citation per paper, three or four summary bullets, and direct quotes with page numbers. Gathering batch output into one document makes this easy to maintain.</p>
+<h2>What a summary cannot do</h2>
+<p>A summary conveys what the paper claims, not whether the claim holds. Catching a statistical error, an unsuitable control group or an overreaching generalization is still the reader's job. Use summaries to speed up screening, but citing a paper you have not read is not academically defensible.</p>]]></content:encoded>
+      <category>Academic</category>
+      <category>Summarize</category>
+      <enclosure url="https://www.pdfplatform.app/en/covers/summarize-academic-papers.png" type="image/png" length="59264" />
+      <media:content url="https://www.pdfplatform.app/en/covers/summarize-academic-papers.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/en/covers/square/summarize-academic-papers.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/en/covers/tall/summarize-academic-papers.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/en/covers/summarize-academic-papers.png" />
     </item>
   </channel>
 </rss>

@@ -229,66 +229,6 @@
     ],
     "tool": "/tools/resimden-yaziya"
   },
-  "https://www.pdfplatform.app/blog/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru": {
-    "tr": [
-      "Fotoğraf",
-      "Boyut Küçültme",
-      "Başvuru",
-      "fotoğraf boyutu küçültme",
-      "resim boyutu küçültme kb",
-      "resim kb düşürme",
-      "fotoğraf kb düşürme",
-      "100 kb resim yapma",
-      "50 kb fotoğraf",
-      "resim mb düşürme",
-      "görsel sıkıştırma",
-      "jpg sıkıştırma"
-    ],
-    "en": [
-      "Photos",
-      "Reduce Size",
-      "Applications",
-      "reduce image size in kb",
-      "compress image to 100kb",
-      "reduce photo size kb",
-      "image compressor",
-      "compress image to target size",
-      "reduce image size",
-      "compress jpg",
-      "online image compressor"
-    ],
-    "tool": "/tools/gorsel-sikistir"
-  },
-  "https://www.pdfplatform.app/en/blog/reduce-photo-file-size-for-email-and-forms": {
-    "tr": [
-      "Fotoğraf",
-      "Boyut Küçültme",
-      "Başvuru",
-      "fotoğraf boyutu küçültme",
-      "resim boyutu küçültme kb",
-      "resim kb düşürme",
-      "fotoğraf kb düşürme",
-      "100 kb resim yapma",
-      "50 kb fotoğraf",
-      "resim mb düşürme",
-      "görsel sıkıştırma",
-      "jpg sıkıştırma"
-    ],
-    "en": [
-      "Photos",
-      "Reduce Size",
-      "Applications",
-      "reduce image size in kb",
-      "compress image to 100kb",
-      "reduce photo size kb",
-      "image compressor",
-      "compress image to target size",
-      "reduce image size",
-      "compress jpg",
-      "online image compressor"
-    ],
-    "tool": "/tools/gorsel-sikistir"
-  },
   "https://www.pdfplatform.app/blog/heic-dosyasi-nasil-acilir-jpg-yapma": {
     "tr": [
       "HEIC",

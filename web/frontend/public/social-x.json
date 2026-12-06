@@ -2061,7 +2061,7 @@
       "tags": [
         "#PDF"
       ],
-      "hook": "Görsel Boyutlandırma",
+      "hook": "Fotoğraf Boyutlandırma",
       "tips": [
         {
           "title": "Neden kırpılıyor?",
@@ -4203,45 +4203,6 @@
       "factCards": [
         "/x-cards/fact/heic-dosyasi-nasil-acilir-jpg-yapma-1.png",
         "/x-cards/fact/heic-dosyasi-nasil-acilir-jpg-yapma-2.png"
-      ]
-    },
-    "https://www.pdfplatform.app/blog/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru": {
-      "slug": "fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru",
-      "topic": "foto",
-      "tags": [
-        "#Fotoğraf"
-      ],
-      "hook": "Fotoğrafın KB Boyutunu Küçültme (E-posta, WhatsApp, Form)",
-      "tips": [
-        {
-          "title": "KB ile piksel farklı",
-          "text": "KB dosyanın kapladığı yerdir, piksel görüntünün ölçüsüdür. Formun hangisini istediğini okuyun"
-        },
-        {
-          "title": "Kırpmak çözüm değil",
-          "text": "Kırpmak görüntüyü atar ve boyutu pek düşürmez. Kalite ve piksel ölçüsü daha etkilidir"
-        },
-        {
-          "title": "Hedef boyutu yazın",
-          "text": "20 KB'dan 1 MB'a hazır düğmeler var. Araç sınırın altındaki en iyi kaliteyi bulur"
-        },
-        {
-          "title": "Sürpriz yok",
-          "text": "Hangi kalite kullanıldığı yazılır. Hedefe inilemezse bunu açıkça söyler"
-        },
-        {
-          "title": "Hâlâ büyükse",
-          "text": "Önce piksel ölçüsünü küçültün, sonra hedef boyuta getirin. Fotoğraf cihazınızdan çıkmaz"
-        }
-      ],
-      "card": "/x-cards/tip/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru.png",
-      "factTips": [
-        1,
-        2
-      ],
-      "factCards": [
-        "/x-cards/fact/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru-1.png",
-        "/x-cards/fact/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru-2.png"
       ]
     },
     "https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir": {

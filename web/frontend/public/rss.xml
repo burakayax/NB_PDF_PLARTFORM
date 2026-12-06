@@ -44,7 +44,7 @@
       <category>Gizlilik</category>
       <category>EXIF</category>
       <category>Fotoğraf</category>
-      <enclosure url="https://www.pdfplatform.app/covers/fotograftan-konum-bilgisi-silme-exif.png" type="image/png" length="106034" />
+      <enclosure url="https://www.pdfplatform.app/covers/fotograftan-konum-bilgisi-silme-exif.png" type="image/png" length="64506" />
       <media:content url="https://www.pdfplatform.app/covers/fotograftan-konum-bilgisi-silme-exif.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/fotograftan-konum-bilgisi-silme-exif.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/fotograftan-konum-bilgisi-silme-exif.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -65,14 +65,14 @@
 <ul><li>Bir formun yalnızca asgari piksel ölçüsünü aradığı ve ayrıntının önemli olmadığı durumlar.</li><li>Küçük bir logo ya da simgeyi ekranda biraz daha büyük göstermek.</li><li>Kenarları sert bırakarak, yumuşatmadan büyütmek: Lanczos gibi süzgeçler kenarları tarayıcının varsayılan ölçeklemesinden daha keskin tutar.</li></ul>
 <h2>Adım adım</h2>
 <ol><li><strong>Fotoğrafı ekleyin</strong> — Büyütmek istediğiniz görseli araca bırakın.</li><li><strong>Katı seçin</strong> — 2×, 3× ya da 4×. Her kenar 12.000 pikseli aşmayacak şekilde sınırlıdır.</li><li><strong>Büyüt'e basın</strong> — Sonuç yeni ölçüde iner; özgün dosyanız değişmez.</li></ol>
-<p><strong>Görseli Büyüt</strong> — Küçük bir fotoğrafı 2, 3 ya da 4 kat büyütün; kenarlar keskin kalır. Yapay zekâ değildir, olmayan ayrıntıyı eklemez. İşlem cihazınızda yapılır. <a href="https://www.pdfplatform.app/tools/gorsel-buyut">Aracı aç</a></p>
+<p><strong>Fotoğrafı Büyüt</strong> — Küçük bir fotoğrafı 2, 3 ya da 4 kat büyütün; kenarlar keskin kalır. Yapay zekâ değildir, olmayan ayrıntıyı eklemez. İşlem cihazınızda yapılır. <a href="https://www.pdfplatform.app/tools/gorsel-buyut">Aracı aç</a></p>
 <h2>Daha iyi sonuç için alternatifler</h2>
 <ul><li>Özgün dosyayı bulun. Mesajlaşma uygulamasından gelen kopya küçültülmüştür; telefondaki ya da gönderenin elindeki asıl fotoğraf çok daha büyüktür.</li><li>Mümkünse yeniden çekin ya da yeniden indirin; daha büyük bir sürümü olabilir.</li><li>Baskı için önce «Baskıda Net Çıkar mı?» aracıyla fotoğrafın hangi boyutta kabul edilebilir çıkacağına bakın.</li><li>Küçültmek yerine ihtiyaç duyduğunuz boyuta göre planlayın: bir forma yüklüyorsanız önce istenen ölçüyü okuyun.</li></ul>
 <blockquote><p>Büyütmeyi son adım olarak yapın. Önce kırpma, döndürme gibi düzenlemeleri bitirin; en son büyütün. Aksi hâlde büyütülmüş görüntüyü tekrar işlemek kaliteyi daha da düşürür.</p></blockquote>]]></content:encoded>
       <category>Fotoğraf</category>
       <category>Büyütme</category>
       <category>Çözünürlük</category>
-      <enclosure url="https://www.pdfplatform.app/covers/kucuk-fotografi-buyutme-bulanik-olmasin.png" type="image/png" length="70242" />
+      <enclosure url="https://www.pdfplatform.app/covers/kucuk-fotografi-buyutme-bulanik-olmasin.png" type="image/png" length="61066" />
       <media:content url="https://www.pdfplatform.app/covers/kucuk-fotografi-buyutme-bulanik-olmasin.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/kucuk-fotografi-buyutme-bulanik-olmasin.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/kucuk-fotografi-buyutme-bulanik-olmasin.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -104,7 +104,7 @@
       <category>Baskı</category>
       <category>DPI</category>
       <category>Fotoğraf</category>
-      <enclosure url="https://www.pdfplatform.app/covers/baski-icin-fotograf-cozunurlugu-dpi.png" type="image/png" length="43660" />
+      <enclosure url="https://www.pdfplatform.app/covers/baski-icin-fotograf-cozunurlugu-dpi.png" type="image/png" length="42463" />
       <media:content url="https://www.pdfplatform.app/covers/baski-icin-fotograf-cozunurlugu-dpi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/baski-icin-fotograf-cozunurlugu-dpi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/baski-icin-fotograf-cozunurlugu-dpi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -134,7 +134,7 @@
       <category>HEIC</category>
       <category>iPhone</category>
       <category>Fotoğraf</category>
-      <enclosure url="https://www.pdfplatform.app/covers/heic-dosyasi-nasil-acilir-jpg-yapma.png" type="image/png" length="104059" />
+      <enclosure url="https://www.pdfplatform.app/covers/heic-dosyasi-nasil-acilir-jpg-yapma.png" type="image/png" length="102351" />
       <media:content url="https://www.pdfplatform.app/covers/heic-dosyasi-nasil-acilir-jpg-yapma.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/heic-dosyasi-nasil-acilir-jpg-yapma.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/heic-dosyasi-nasil-acilir-jpg-yapma.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -164,7 +164,7 @@
       <category>OCR</category>
       <category>Fotoğraf</category>
       <category>Metin</category>
-      <enclosure url="https://www.pdfplatform.app/covers/resimden-yazi-cikarma-ocr-nasil-yapilir.png" type="image/png" length="44593" />
+      <enclosure url="https://www.pdfplatform.app/covers/resimden-yazi-cikarma-ocr-nasil-yapilir.png" type="image/png" length="67027" />
       <media:content url="https://www.pdfplatform.app/covers/resimden-yazi-cikarma-ocr-nasil-yapilir.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/resimden-yazi-cikarma-ocr-nasil-yapilir.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/resimden-yazi-cikarma-ocr-nasil-yapilir.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -194,7 +194,7 @@
       <category>Fotoğraf</category>
       <category>Birleştirme</category>
       <category>Ekran Görüntüsü</category>
-      <enclosure url="https://www.pdfplatform.app/covers/fotograflari-birlestirme-yan-yana-alt-alta.png" type="image/png" length="62486" />
+      <enclosure url="https://www.pdfplatform.app/covers/fotograflari-birlestirme-yan-yana-alt-alta.png" type="image/png" length="55319" />
       <media:content url="https://www.pdfplatform.app/covers/fotograflari-birlestirme-yan-yana-alt-alta.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/fotograflari-birlestirme-yan-yana-alt-alta.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/fotograflari-birlestirme-yan-yana-alt-alta.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -224,41 +224,11 @@
       <category>Fotoğraf</category>
       <category>Dosya Türü</category>
       <category>JPG</category>
-      <enclosure url="https://www.pdfplatform.app/covers/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png" type="image/png" length="45220" />
+      <enclosure url="https://www.pdfplatform.app/covers/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png" type="image/png" length="39313" />
       <media:content url="https://www.pdfplatform.app/covers/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/covers/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png" />
-    </item>
-    <item>
-      <title>Fotoğrafın KB Boyutunu Küçültme (E-posta, WhatsApp, Form)</title>
-      <link>https://www.pdfplatform.app/blog/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/blog/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru</guid>
-      <pubDate>Sun, 06 Dec 2026 09:39:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/reduce-photo-file-size-for-email-and-forms" />
-      <description><![CDATA[Form «dosya çok büyük» diyor. Çözüm fotoğrafı kırpmak değil; kalite ve ölçüyü doğru dengelemek. KB ile piksel arasındaki farkı da açıklıyoruz.]]></description>
-      <content:encoded><![CDATA[<p>Yükleme ekranı «dosya boyutu en fazla 100 KB olmalı» diyor, telefonla çektiğiniz fotoğraf birkaç MB. Çoğu kişi ilk iş olarak fotoğrafı kırpıyor; oysa kırpmak boyutu pek düşürmez, üstelik görüntünün bir kısmını kalıcı olarak atar. Aşağıda doğru yolu bulacaksınız.</p>
-<h2>KB ve piksel aynı şey değil</h2>
-<p>Dosya boyutu (KB, MB) dosyanın diskte kapladığı yerdir. Piksel ölçüsü ise görüntünün genişlik ve yüksekliğidir, örneğin 4000×3000. İkisi ilişkilidir ama aynı değildir: bir form «300×400 piksel» istiyorsa ölçüyü, «en fazla 100 KB» istiyorsa dosya boyutunu kasteder. Bazı formlar ikisini birden ister. Hangisini istediğini okumak işin yarısıdır.</p>
-<h2>Boyutu düşüren iki kaldıraç</h2>
-<ul><li>Kalite: Görüntü ayrıntıyı biraz daha atarak küçülür. Aracın sonuç ekranında kullanılan kalite yüzde olarak yazar; %80 üzeri kayıp gözle fark edilmez, %45 altında yazılar ve ince ayrıntılar bozulmaya başlar.</li><li>Ölçü (piksel): Fotoğrafı daha küçük pikselle kaydetmek dosyayı çok daha fazla küçültür. Telefon fotoğrafı ekranda ya da forma yükleme için bu kadar büyük olmak zorunda değildir.</li></ul>
-<h2>Adım adım: hedef boyuta getirme</h2>
-<ol><li><strong>Fotoğrafı ekleyin</strong> — Küçültmek istediğiniz görseli araca bırakın.</li><li><strong>«Hedef boyuta göre»yi seçin</strong> — Kalite yüzdesiyle uğraşmanıza gerek yok; sınırı kendiniz yazarsınız.</li><li><strong>Hedefi seçin</strong> — 20 KB, 50 KB, 100 KB, 200 KB, 500 KB ve 1 MB için hazır düğmeler var. Başka bir rakam gerekiyorsa KB cinsinden yazabilirsiniz.</li><li><strong>Sonuca bakın</strong> — Araç sınırın altında kalan en yüksek kaliteyi bulur ve hangi kaliteyi kullandığını yazar. Hedefe inilemezse bunu açıkça söyler ve elde ettiği en küçük hâli verir.</li></ol>
-<p><strong>Görsel Sıkıştır</strong> — Hedef boyutu yazın, sınırın altındaki en iyi kaliteyi araç bulsun. Fotoğraf cihazınızdan çıkmaz. <a href="https://www.pdfplatform.app/tools/gorsel-sikistir">Aracı aç</a></p>
-<h2>Hedefe inilemiyorsa</h2>
-<p>Çok büyük bir fotoğrafı 20 KB gibi küçük bir sınıra indirmek, yalnızca kaliteyle mümkün olmayabilir. Önce «Görsel Boyutlandır» aracıyla piksel ölçüsünü küçültün (örneğin uzun kenarı 1000 piksele), sonra boyutu hedefe göre ayarlayın. Çıktının okunaklı kalması her zaman sayıdan önemlidir.</p>
-<h2>E-posta ve WhatsApp için</h2>
-<ul><li>E-posta: Ek sınırı sağlayıcıya göre değişir; birkaç fotoğrafı birlikte gönderecekseniz her birini 500 KB – 1 MB civarına indirmek işleri kolaylaştırır.</li><li>WhatsApp: Fotoğraf olarak gönderdiğinizde uygulama zaten küçültür. Özgün dosyayı bozmadan göndermek istiyorsanız «belge» olarak göndermek mümkündür; alıcı büyük dosyayı almış olur.</li><li>Başvuru formları: Hem ölçü hem KB sınırı olabilir; her ikisini de kendi ekranınızdaki açıklamadan okuyun.</li></ul>
-<blockquote><p>Kırpmayı yalnızca görüntünün istediğiniz kısmını göstermek için kullanın, boyut düşürmek için değil. Boyut sorununun çözümü kalite ve piksel ölçüsüdür.</p></blockquote>]]></content:encoded>
-      <category>Fotoğraf</category>
-      <category>Boyut Küçültme</category>
-      <category>Başvuru</category>
-      <enclosure url="https://www.pdfplatform.app/covers/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru.png" type="image/png" length="66219" />
-      <media:content url="https://www.pdfplatform.app/covers/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/covers/square/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/covers/tall/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/covers/fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru.png" />
     </item>
     <item>
       <title>Dikey Sayfada Küçük Kalan Tablo Nasıl Okunur Hâle Gelir?</title>
@@ -283,7 +253,7 @@
       <category>Tablo</category>
       <category>Tarama</category>
       <category>PDF Yatay Yap</category>
-      <enclosure url="https://www.pdfplatform.app/covers/dikey-sayfada-kucuk-kalan-tablo-yatay-pdf.png" type="image/png" length="88548" />
+      <enclosure url="https://www.pdfplatform.app/covers/dikey-sayfada-kucuk-kalan-tablo-yatay-pdf.png" type="image/png" length="79457" />
       <media:content url="https://www.pdfplatform.app/covers/dikey-sayfada-kucuk-kalan-tablo-yatay-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/dikey-sayfada-kucuk-kalan-tablo-yatay-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/dikey-sayfada-kucuk-kalan-tablo-yatay-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -313,7 +283,7 @@
       <category>PDF Yatay Yap</category>
       <category>Sayfa Yönü</category>
       <category>PDF Araçları</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-yatay-yapma-dikey-pdf-yatay-sayfa.png" type="image/png" length="103139" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-yatay-yapma-dikey-pdf-yatay-sayfa.png" type="image/png" length="103760" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-yatay-yapma-dikey-pdf-yatay-sayfa.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-yatay-yapma-dikey-pdf-yatay-sayfa.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-yatay-yapma-dikey-pdf-yatay-sayfa.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -340,7 +310,7 @@
       <category>Sayfa Yönü</category>
       <category>PDF Düzenleme</category>
       <category>PDF Yatay Yap</category>
-      <enclosure url="https://www.pdfplatform.app/covers/dikey-yatay-karisik-pdf-sayfa-yonu.png" type="image/png" length="58893" />
+      <enclosure url="https://www.pdfplatform.app/covers/dikey-yatay-karisik-pdf-sayfa-yonu.png" type="image/png" length="50478" />
       <media:content url="https://www.pdfplatform.app/covers/dikey-yatay-karisik-pdf-sayfa-yonu.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/dikey-yatay-karisik-pdf-sayfa-yonu.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/dikey-yatay-karisik-pdf-sayfa-yonu.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -372,7 +342,7 @@
       <category>TIFF</category>
       <category>Tarama</category>
       <category>PDF Araçları</category>
-      <enclosure url="https://www.pdfplatform.app/covers/tiff-pdf-cevirme-cok-sayfali-tif.png" type="image/png" length="32931" />
+      <enclosure url="https://www.pdfplatform.app/covers/tiff-pdf-cevirme-cok-sayfali-tif.png" type="image/png" length="30467" />
       <media:content url="https://www.pdfplatform.app/covers/tiff-pdf-cevirme-cok-sayfali-tif.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/tiff-pdf-cevirme-cok-sayfali-tif.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/tiff-pdf-cevirme-cok-sayfali-tif.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -402,7 +372,7 @@
       <category>İçindekiler</category>
       <category>PDF Birleştirme</category>
       <category>Yer İmi</category>
-      <enclosure url="https://www.pdfplatform.app/covers/dava-dosyasi-ihale-icindekiler-yer-imi.png" type="image/png" length="54497" />
+      <enclosure url="https://www.pdfplatform.app/covers/dava-dosyasi-ihale-icindekiler-yer-imi.png" type="image/png" length="50809" />
       <media:content url="https://www.pdfplatform.app/covers/dava-dosyasi-ihale-icindekiler-yer-imi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/dava-dosyasi-ihale-icindekiler-yer-imi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/dava-dosyasi-ihale-icindekiler-yer-imi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -433,7 +403,7 @@
 <p>İçerik bir web adresiyse, QR'ın bulunduğu alan PDF içinde tıklanabilir bağlantı da olur. Yani belgeyi ekranda okuyan biri koda tıklayarak, çıktısını alan biri telefonunu tutarak aynı yere ulaşır.</p>]]></content:encoded>
       <category>QR Kod</category>
       <category>PDF Araçları</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-ye-qr-kod-ekleme-rehberi.png" type="image/png" length="64387" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-ye-qr-kod-ekleme-rehberi.png" type="image/png" length="64607" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-ye-qr-kod-ekleme-rehberi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-ye-qr-kod-ekleme-rehberi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-ye-qr-kod-ekleme-rehberi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -463,7 +433,7 @@
       <category>QR Kod</category>
       <category>Kartvizit</category>
       <category>vCard</category>
-      <enclosure url="https://www.pdfplatform.app/covers/kartvizit-qr-kod-vcard-nasil-yapilir.png" type="image/png" length="44946" />
+      <enclosure url="https://www.pdfplatform.app/covers/kartvizit-qr-kod-vcard-nasil-yapilir.png" type="image/png" length="37314" />
       <media:content url="https://www.pdfplatform.app/covers/kartvizit-qr-kod-vcard-nasil-yapilir.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/kartvizit-qr-kod-vcard-nasil-yapilir.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/kartvizit-qr-kod-vcard-nasil-yapilir.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -497,7 +467,7 @@
       <category>CV Örneği</category>
       <category>Satış Danışmanı</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/satis-danismani-cv-ornegi.png" type="image/png" length="68091" />
+      <enclosure url="https://www.pdfplatform.app/covers/satis-danismani-cv-ornegi.png" type="image/png" length="62449" />
       <media:content url="https://www.pdfplatform.app/covers/satis-danismani-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/satis-danismani-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/satis-danismani-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -531,7 +501,7 @@
       <category>CV Örneği</category>
       <category>Lojistik ve Depo Çalışanı</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/depo-lojistik-cv-ornegi.png" type="image/png" length="70770" />
+      <enclosure url="https://www.pdfplatform.app/covers/depo-lojistik-cv-ornegi.png" type="image/png" length="68965" />
       <media:content url="https://www.pdfplatform.app/covers/depo-lojistik-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/depo-lojistik-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/depo-lojistik-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -565,7 +535,7 @@
       <category>CV Örneği</category>
       <category>Öğretmen</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/ogretmen-cv-ornegi.png" type="image/png" length="98671" />
+      <enclosure url="https://www.pdfplatform.app/covers/ogretmen-cv-ornegi.png" type="image/png" length="96985" />
       <media:content url="https://www.pdfplatform.app/covers/ogretmen-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/ogretmen-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/ogretmen-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -599,7 +569,7 @@
       <category>CV Örneği</category>
       <category>Yönetici</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/yonetici-cv-ornegi.png" type="image/png" length="69217" />
+      <enclosure url="https://www.pdfplatform.app/covers/yonetici-cv-ornegi.png" type="image/png" length="62924" />
       <media:content url="https://www.pdfplatform.app/covers/yonetici-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/yonetici-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/yonetici-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -633,7 +603,7 @@
       <category>CV Örneği</category>
       <category>Mühendis</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/muhendis-cv-ornegi.png" type="image/png" length="84923" />
+      <enclosure url="https://www.pdfplatform.app/covers/muhendis-cv-ornegi.png" type="image/png" length="84736" />
       <media:content url="https://www.pdfplatform.app/covers/muhendis-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/muhendis-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/muhendis-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -667,7 +637,7 @@
       <category>CV Örneği</category>
       <category>Yazılımcı</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/yazilim-gelistirici-cv-ornegi.png" type="image/png" length="45356" />
+      <enclosure url="https://www.pdfplatform.app/covers/yazilim-gelistirici-cv-ornegi.png" type="image/png" length="42148" />
       <media:content url="https://www.pdfplatform.app/covers/yazilim-gelistirici-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/yazilim-gelistirici-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/yazilim-gelistirici-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -701,7 +671,7 @@
       <category>CV Örneği</category>
       <category>Ofis Asistanı / Sekreter</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/ofis-asistani-cv-ornegi.png" type="image/png" length="40784" />
+      <enclosure url="https://www.pdfplatform.app/covers/ofis-asistani-cv-ornegi.png" type="image/png" length="39372" />
       <media:content url="https://www.pdfplatform.app/covers/ofis-asistani-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/ofis-asistani-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/ofis-asistani-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -735,7 +705,7 @@
       <category>CV Örneği</category>
       <category>Hemşire</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/hemsire-cv-ornegi.png" type="image/png" length="52351" />
+      <enclosure url="https://www.pdfplatform.app/covers/hemsire-cv-ornegi.png" type="image/png" length="53775" />
       <media:content url="https://www.pdfplatform.app/covers/hemsire-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/hemsire-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/hemsire-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -769,7 +739,7 @@
       <category>CV Örneği</category>
       <category>Müşteri Temsilcisi</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/musteri-temsilcisi-cv-ornegi.png" type="image/png" length="80694" />
+      <enclosure url="https://www.pdfplatform.app/covers/musteri-temsilcisi-cv-ornegi.png" type="image/png" length="87258" />
       <media:content url="https://www.pdfplatform.app/covers/musteri-temsilcisi-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/musteri-temsilcisi-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/musteri-temsilcisi-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -803,7 +773,7 @@
       <category>CV Örneği</category>
       <category>Garson / Otel / Restoran Çalışanı</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/garson-otel-restoran-cv-ornegi.png" type="image/png" length="71825" />
+      <enclosure url="https://www.pdfplatform.app/covers/garson-otel-restoran-cv-ornegi.png" type="image/png" length="65654" />
       <media:content url="https://www.pdfplatform.app/covers/garson-otel-restoran-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/garson-otel-restoran-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/garson-otel-restoran-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -837,7 +807,7 @@
       <category>CV Örneği</category>
       <category>Muhasebeci</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/muhasebeci-cv-ornegi.png" type="image/png" length="79571" />
+      <enclosure url="https://www.pdfplatform.app/covers/muhasebeci-cv-ornegi.png" type="image/png" length="75911" />
       <media:content url="https://www.pdfplatform.app/covers/muhasebeci-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/muhasebeci-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/muhasebeci-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -871,7 +841,7 @@
       <category>CV Örneği</category>
       <category>İnsan Kaynakları Uzmanı</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/insan-kaynaklari-uzmani-cv-ornegi.png" type="image/png" length="76464" />
+      <enclosure url="https://www.pdfplatform.app/covers/insan-kaynaklari-uzmani-cv-ornegi.png" type="image/png" length="71921" />
       <media:content url="https://www.pdfplatform.app/covers/insan-kaynaklari-uzmani-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/insan-kaynaklari-uzmani-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/insan-kaynaklari-uzmani-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -905,7 +875,7 @@
       <category>CV Örneği</category>
       <category>Dijital Pazarlama Uzmanı</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/dijital-pazarlama-uzmani-cv-ornegi.png" type="image/png" length="65348" />
+      <enclosure url="https://www.pdfplatform.app/covers/dijital-pazarlama-uzmani-cv-ornegi.png" type="image/png" length="61737" />
       <media:content url="https://www.pdfplatform.app/covers/dijital-pazarlama-uzmani-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/dijital-pazarlama-uzmani-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/dijital-pazarlama-uzmani-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -939,7 +909,7 @@
       <category>CV Örneği</category>
       <category>Grafik Tasarımcı</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/grafik-tasarimci-cv-ornegi.png" type="image/png" length="75308" />
+      <enclosure url="https://www.pdfplatform.app/covers/grafik-tasarimci-cv-ornegi.png" type="image/png" length="75764" />
       <media:content url="https://www.pdfplatform.app/covers/grafik-tasarimci-cv-ornegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/grafik-tasarimci-cv-ornegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/grafik-tasarimci-cv-ornegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -974,7 +944,7 @@
       <category>CV</category>
       <category>İş İlanı</category>
       <category>ATS</category>
-      <enclosure url="https://www.pdfplatform.app/covers/cv-is-ilanina-gore-nasil-uyarlanir.png" type="image/png" length="61320" />
+      <enclosure url="https://www.pdfplatform.app/covers/cv-is-ilanina-gore-nasil-uyarlanir.png" type="image/png" length="52702" />
       <media:content url="https://www.pdfplatform.app/covers/cv-is-ilanina-gore-nasil-uyarlanir.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/cv-is-ilanina-gore-nasil-uyarlanir.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/cv-is-ilanina-gore-nasil-uyarlanir.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1005,7 +975,7 @@
       <category>CV</category>
       <category>Europass</category>
       <category>Yurt Dışı Başvuru</category>
-      <enclosure url="https://www.pdfplatform.app/covers/europass-tarzi-cv-nasil-hazirlanir.png" type="image/png" length="44151" />
+      <enclosure url="https://www.pdfplatform.app/covers/europass-tarzi-cv-nasil-hazirlanir.png" type="image/png" length="37172" />
       <media:content url="https://www.pdfplatform.app/covers/europass-tarzi-cv-nasil-hazirlanir.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/europass-tarzi-cv-nasil-hazirlanir.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/europass-tarzi-cv-nasil-hazirlanir.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1036,7 +1006,7 @@
       <category>Ön Yazı</category>
       <category>CV</category>
       <category>İş Başvurusu</category>
-      <enclosure url="https://www.pdfplatform.app/covers/cv-on-yazi-nasil-yazilir.png" type="image/png" length="105845" />
+      <enclosure url="https://www.pdfplatform.app/covers/cv-on-yazi-nasil-yazilir.png" type="image/png" length="103636" />
       <media:content url="https://www.pdfplatform.app/covers/cv-on-yazi-nasil-yazilir.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/cv-on-yazi-nasil-yazilir.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/cv-on-yazi-nasil-yazilir.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1060,7 +1030,7 @@
       <category>Vesikalık</category>
       <category>Fotoğraf</category>
       <category>Telefon</category>
-      <enclosure url="https://www.pdfplatform.app/covers/vesikalik-fotograf-evde-nasil-cekilir.png" type="image/png" length="34725" />
+      <enclosure url="https://www.pdfplatform.app/covers/vesikalik-fotograf-evde-nasil-cekilir.png" type="image/png" length="32711" />
       <media:content url="https://www.pdfplatform.app/covers/vesikalik-fotograf-evde-nasil-cekilir.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/vesikalik-fotograf-evde-nasil-cekilir.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/vesikalik-fotograf-evde-nasil-cekilir.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1093,7 +1063,7 @@
       <category>CV</category>
       <category>Özgeçmiş</category>
       <category>İş Başvurusu</category>
-      <enclosure url="https://www.pdfplatform.app/covers/cv-nasil-hazirlanir.png" type="image/png" length="68174" />
+      <enclosure url="https://www.pdfplatform.app/covers/cv-nasil-hazirlanir.png" type="image/png" length="69155" />
       <media:content url="https://www.pdfplatform.app/covers/cv-nasil-hazirlanir.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/cv-nasil-hazirlanir.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/cv-nasil-hazirlanir.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1119,7 +1089,7 @@
       <category>LinkedIn</category>
       <category>Profil Fotoğrafı</category>
       <category>Kariyer</category>
-      <enclosure url="https://www.pdfplatform.app/covers/linkedin-profil-fotografi-ipuclari.png" type="image/png" length="64616" />
+      <enclosure url="https://www.pdfplatform.app/covers/linkedin-profil-fotografi-ipuclari.png" type="image/png" length="66496" />
       <media:content url="https://www.pdfplatform.app/covers/linkedin-profil-fotografi-ipuclari.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/linkedin-profil-fotografi-ipuclari.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/linkedin-profil-fotografi-ipuclari.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1146,7 +1116,7 @@
       <category>CV Fotoğrafı</category>
       <category>Profesyonel Fotoğraf</category>
       <category>İş Başvurusu</category>
-      <enclosure url="https://www.pdfplatform.app/covers/cv-fotografi-nasil-olmali.png" type="image/png" length="62024" />
+      <enclosure url="https://www.pdfplatform.app/covers/cv-fotografi-nasil-olmali.png" type="image/png" length="60742" />
       <media:content url="https://www.pdfplatform.app/covers/cv-fotografi-nasil-olmali.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/cv-fotografi-nasil-olmali.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/cv-fotografi-nasil-olmali.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1174,7 +1144,7 @@
       <category>ATS</category>
       <category>CV</category>
       <category>İşe Alım</category>
-      <enclosure url="https://www.pdfplatform.app/covers/ats-uyumlu-cv-nasil-yazilir.png" type="image/png" length="41465" />
+      <enclosure url="https://www.pdfplatform.app/covers/ats-uyumlu-cv-nasil-yazilir.png" type="image/png" length="34575" />
       <media:content url="https://www.pdfplatform.app/covers/ats-uyumlu-cv-nasil-yazilir.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/ats-uyumlu-cv-nasil-yazilir.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/ats-uyumlu-cv-nasil-yazilir.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1202,7 +1172,7 @@
       <category>Biyometrik Fotoğraf</category>
       <category>Pasaport</category>
       <category>Vize</category>
-      <enclosure url="https://www.pdfplatform.app/covers/biyometrik-fotograf-olculeri-ve-kurallari.png" type="image/png" length="62888" />
+      <enclosure url="https://www.pdfplatform.app/covers/biyometrik-fotograf-olculeri-ve-kurallari.png" type="image/png" length="58074" />
       <media:content url="https://www.pdfplatform.app/covers/biyometrik-fotograf-olculeri-ve-kurallari.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/biyometrik-fotograf-olculeri-ve-kurallari.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/biyometrik-fotograf-olculeri-ve-kurallari.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1231,7 +1201,7 @@
       <category>Yapay Zekâ</category>
       <category>Sözleşme Analizi</category>
       <category>Güvenilirlik</category>
-      <enclosure url="https://www.pdfplatform.app/covers/yapay-zeka-ile-sozlesme-inceleme-nasil-calisir.png" type="image/png" length="101365" />
+      <enclosure url="https://www.pdfplatform.app/covers/yapay-zeka-ile-sozlesme-inceleme-nasil-calisir.png" type="image/png" length="97176" />
       <media:content url="https://www.pdfplatform.app/covers/yapay-zeka-ile-sozlesme-inceleme-nasil-calisir.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/yapay-zeka-ile-sozlesme-inceleme-nasil-calisir.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/yapay-zeka-ile-sozlesme-inceleme-nasil-calisir.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1262,7 +1232,7 @@
       <category>Cezai Şart</category>
       <category>Gecikme Cezası</category>
       <category>Hesaplama</category>
-      <enclosure url="https://www.pdfplatform.app/covers/gecikme-cezasi-cezai-sart-hesaplama.png" type="image/png" length="33526" />
+      <enclosure url="https://www.pdfplatform.app/covers/gecikme-cezasi-cezai-sart-hesaplama.png" type="image/png" length="32066" />
       <media:content url="https://www.pdfplatform.app/covers/gecikme-cezasi-cezai-sart-hesaplama.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/gecikme-cezasi-cezai-sart-hesaplama.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/gecikme-cezasi-cezai-sart-hesaplama.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1291,7 +1261,7 @@
       <category>Sözleşme</category>
       <category>Kontrol Listesi</category>
       <category>Risk</category>
-      <enclosure url="https://www.pdfplatform.app/covers/sozlesme-imzalamadan-once-kontrol-listesi.png" type="image/png" length="67228" />
+      <enclosure url="https://www.pdfplatform.app/covers/sozlesme-imzalamadan-once-kontrol-listesi.png" type="image/png" length="62392" />
       <media:content url="https://www.pdfplatform.app/covers/sozlesme-imzalamadan-once-kontrol-listesi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/sozlesme-imzalamadan-once-kontrol-listesi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/sozlesme-imzalamadan-once-kontrol-listesi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1319,7 +1289,7 @@
       <category>İhale</category>
       <category>Şartname</category>
       <category>Sözleşme Tasarısı</category>
-      <enclosure url="https://www.pdfplatform.app/covers/ihale-sartnamesi-sozlesme-tasarisi-risk-kontrolu.png" type="image/png" length="83349" />
+      <enclosure url="https://www.pdfplatform.app/covers/ihale-sartnamesi-sozlesme-tasarisi-risk-kontrolu.png" type="image/png" length="81672" />
       <media:content url="https://www.pdfplatform.app/covers/ihale-sartnamesi-sozlesme-tasarisi-risk-kontrolu.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/ihale-sartnamesi-sozlesme-tasarisi-risk-kontrolu.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/ihale-sartnamesi-sozlesme-tasarisi-risk-kontrolu.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1348,7 +1318,7 @@
       <category>Sözleşme</category>
       <category>Çelişki</category>
       <category>Ekler</category>
-      <enclosure url="https://www.pdfplatform.app/covers/sozlesmede-ek-madde-celiski-oncelik.png" type="image/png" length="57871" />
+      <enclosure url="https://www.pdfplatform.app/covers/sozlesmede-ek-madde-celiski-oncelik.png" type="image/png" length="48918" />
       <media:content url="https://www.pdfplatform.app/covers/sozlesmede-ek-madde-celiski-oncelik.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/sozlesmede-ek-madde-celiski-oncelik.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/sozlesmede-ek-madde-celiski-oncelik.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1386,7 +1356,7 @@
       <category>UYAP</category>
       <category>UDF</category>
       <category>Word</category>
-      <enclosure url="https://www.pdfplatform.app/covers/uyap-karari-word-e-aktarma.png" type="image/png" length="55056" />
+      <enclosure url="https://www.pdfplatform.app/covers/uyap-karari-word-e-aktarma.png" type="image/png" length="52103" />
       <media:content url="https://www.pdfplatform.app/covers/uyap-karari-word-e-aktarma.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/uyap-karari-word-e-aktarma.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/uyap-karari-word-e-aktarma.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1422,7 +1392,7 @@
       <category>KVKK</category>
       <category>Gizlilik</category>
       <category>Resmî Evrak</category>
-      <enclosure url="https://www.pdfplatform.app/covers/tc-kimlik-numarasi-gizleme-belge.png" type="image/png" length="71644" />
+      <enclosure url="https://www.pdfplatform.app/covers/tc-kimlik-numarasi-gizleme-belge.png" type="image/png" length="72143" />
       <media:content url="https://www.pdfplatform.app/covers/tc-kimlik-numarasi-gizleme-belge.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/tc-kimlik-numarasi-gizleme-belge.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/tc-kimlik-numarasi-gizleme-belge.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1465,7 +1435,7 @@
       <category>UYAP</category>
       <category>Resmî Evrak</category>
       <category>Sıkıştırma</category>
-      <enclosure url="https://www.pdfplatform.app/covers/uyap-belge-yukleme-boyut-hatasi.png" type="image/png" length="58627" />
+      <enclosure url="https://www.pdfplatform.app/covers/uyap-belge-yukleme-boyut-hatasi.png" type="image/png" length="56242" />
       <media:content url="https://www.pdfplatform.app/covers/uyap-belge-yukleme-boyut-hatasi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/uyap-belge-yukleme-boyut-hatasi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/uyap-belge-yukleme-boyut-hatasi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1490,7 +1460,7 @@
 <p>Biyometrik fotoğraf, başvurularda en sık reddedilen kalemdir. Türkiye'de kimlik, pasaport ve ehliyet için yaygın ölçü 50×60 mm'dir; Schengen ve pek çok vize başvurusu ise 35×45 mm ister.</p>
 <p>Dijital yükleme isteyen sistemlerde fotoğrafın hem piksel ölçüsü hem dosya boyutu tutmalıdır. Ölçüyü tutturmak için fotoğrafı yeniden boyutlandırabilir, dosya fazla büyükse ayrıca sıkıştırabilirsiniz.</p>
 <p>Şunu net söyleyelim: bir aracın fotoğrafı doğru piksel ölçüsüne getirmesi, fotoğrafın biyometrik şartları karşıladığı anlamına gelmez. Arka planın düz beyaz olması, yüzün merkezde ve belirli oranda olması, gözlerin açık ve ifadenin nötr olması gibi şartlar fotoğrafın çekimiyle ilgilidir. Ölçü aracı yalnızca ölçüyü ayarlar.</p>
-<p><strong>Görsel Boyutlandır</strong> — Fotoğrafı vize ve biyometrik başvuruların istediği piksel ölçüsüne getirin — hazır ölçülerle. <a href="https://www.pdfplatform.app/tools/gorsel-boyutlandir">Aracı aç</a></p>
+<p><strong>Fotoğraf Boyutlandır</strong> — Fotoğrafı vize ve biyometrik başvuruların istediği piksel ölçüsüne getirin — hazır ölçülerle. <a href="https://www.pdfplatform.app/tools/gorsel-boyutlandir">Aracı aç</a></p>
 <h2>Dosyayı tek PDF olarak toplama</h2>
 <p>Bazı başvuru merkezleri her belgeyi ayrı ister, bazıları tek dosya ister. Tek dosya isteniyorsa sıralama önemlidir; belgeleri listedeki sırayla dizin.</p>
 <ol><li><strong>Belgeleri sırayla ekleyin</strong> — Başvuru formu, pasaport, fotoğraf, seyahat sağlık sigortası, uçuş ve konaklama, çalışma ve gelir belgeleri — konsolosluğun listesindeki sıra en güvenlisidir.</li><li><strong>Sırayı kontrol edin</strong> — Listede sürükleyerek düzenleyin. Yanlış sıra, memurun aradığı belgeyi bulamaması demektir.</li><li><strong>Birleştirip indirin</strong> — Tek PDF olarak iner ve dosyanız cihazınızdan çıkmaz.</li><li><strong>Boyut sınırını kontrol edin</strong> — Yükleme ekranında bir sınır varsa ve dosyanız üzerindeyse sıkıştırın; taranmış sayfalarda kazanç yüksektir.</li></ol>
@@ -1500,7 +1470,7 @@
       <category>Vize</category>
       <category>Başvuru</category>
       <category>Resmî Evrak</category>
-      <enclosure url="https://www.pdfplatform.app/covers/vize-basvurusu-evrak-hazirlama.png" type="image/png" length="36894" />
+      <enclosure url="https://www.pdfplatform.app/covers/vize-basvurusu-evrak-hazirlama.png" type="image/png" length="34871" />
       <media:content url="https://www.pdfplatform.app/covers/vize-basvurusu-evrak-hazirlama.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/vize-basvurusu-evrak-hazirlama.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/vize-basvurusu-evrak-hazirlama.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1533,7 +1503,7 @@
       <category>İnsan Kaynakları</category>
       <category>Bölme</category>
       <category>Gizlilik</category>
-      <enclosure url="https://www.pdfplatform.app/covers/bordro-sayfalarini-ayirma.png" type="image/png" length="59526" />
+      <enclosure url="https://www.pdfplatform.app/covers/bordro-sayfalarini-ayirma.png" type="image/png" length="51615" />
       <media:content url="https://www.pdfplatform.app/covers/bordro-sayfalarini-ayirma.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/bordro-sayfalarini-ayirma.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/bordro-sayfalarini-ayirma.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1556,8 +1526,8 @@
 <p>Bu ayrım kafa karışıklığının asıl kaynağıdır. Piksel ölçüsü fotoğrafın eni ve boyudur — 300 × 400 gibi. Dosya boyutu ise fotoğrafın diskte kapladığı yerdir — 60 KB gibi.</p>
 <p>Bir fotoğraf tam olarak 300 × 400 piksel olabilir ama yine de 400 KB tutabilir. Tersi de mümkündür. Bu yüzden iki şartı ayrı ayrı sağlamanız gerekir: önce ölçüyü ayarlayın, boyut hâlâ yüksekse ayrıca sıkıştırın.</p>
 <h2>Adım adım çözüm</h2>
-<ol><li><strong>Fotoğrafı doğru ölçüye getirin</strong> — Görsel Boyutlandır aracında hazır ölçülerden sınav başvurusu seçeneğini seçin; genişlik ve yükseklik 300 × 400 olarak gelir. İsterseniz elle de girebilirsiniz.</li><li><strong>Dosya boyutunu kontrol edin</strong> — İnen dosyanın boyutuna bakın. 60 KB'ın altındaysa işiniz bitti.</li><li><strong>Gerekirse sıkıştırın</strong> — Hâlâ büyükse Görsel Sıkıştır aracına verin ve kaliteyi kademeli düşürün. Vesikalık boyutundaki bir fotoğrafta %70 kalite genellikle hem 60 KB'ın altına iner hem de yüz net kalır.</li><li><strong>Son kontrolü gözle yapın</strong> — Fotoğrafı tam boyutta açıp yüzün net göründüğünden emin olun. Aşırı sıkıştırma yüz hatlarını bozar ve fotoğraf geri çevrilebilir.</li></ol>
-<p><strong>Görsel Boyutlandır</strong> — Fotoğrafı sınav ve resmî başvuruların istediği piksel ölçüsüne getirin — hazır ölçülerle, cihazınızda. <a href="https://www.pdfplatform.app/tools/gorsel-boyutlandir">Aracı aç</a></p>
+<ol><li><strong>Fotoğrafı doğru ölçüye getirin</strong> — Fotoğraf Boyutlandır aracında hazır ölçülerden sınav başvurusu seçeneğini seçin; genişlik ve yükseklik 300 × 400 olarak gelir. İsterseniz elle de girebilirsiniz.</li><li><strong>Dosya boyutunu kontrol edin</strong> — İnen dosyanın boyutuna bakın. 60 KB'ın altındaysa işiniz bitti.</li><li><strong>Gerekirse sıkıştırın</strong> — Hâlâ büyükse Fotoğraf Sıkıştır aracına verin ve kaliteyi kademeli düşürün. Vesikalık boyutundaki bir fotoğrafta %70 kalite genellikle hem 60 KB'ın altına iner hem de yüz net kalır.</li><li><strong>Son kontrolü gözle yapın</strong> — Fotoğrafı tam boyutta açıp yüzün net göründüğünden emin olun. Aşırı sıkıştırma yüz hatlarını bozar ve fotoğraf geri çevrilebilir.</li></ol>
+<p><strong>Fotoğraf Boyutlandır</strong> — Fotoğrafı sınav ve resmî başvuruların istediği piksel ölçüsüne getirin — hazır ölçülerle, cihazınızda. <a href="https://www.pdfplatform.app/tools/gorsel-boyutlandir">Aracı aç</a></p>
 <h2>Sık yapılan hatalar</h2>
 <ul><li>Telefonla çekilmiş normal bir fotoğrafı kırpmadan yüklemeye çalışmak. Kamera fotoğrafı 4:3 ya da 16:9 orandadır; vesikalık oranı 3:4'tür. Önce vesikalık oranında kırpmanız gerekir.</li><li>Ekran görüntüsü kullanmak. Ekran görüntüsü PNG olur ve genelde hem yanlış ölçüde hem gereğinden büyüktür.</li><li>Küçük bir fotoğrafı büyütmek. 150 × 200 bir fotoğrafı 300 × 400'e çıkarmak bulanık bir sonuç verir; kaybolan ayrıntı geri gelmez.</li><li>Arka planı beyaz sanmak. Duvar açık gri ya da kremse sistem ya da görevli bunu reddedebilir.</li></ul>
 <blockquote><p>Kırpmayı boyutlandırmadan ÖNCE yapın. Önce fotoğrafı 3:4 oranında, yüz merkezde olacak şekilde kırpın; sonra 300 × 400'e getirin. Ters sırada yaparsanız yüz orantısız biçimde ezilir.</p></blockquote>
@@ -1567,7 +1537,7 @@
       <category>Başvuru</category>
       <category>Görsel</category>
       <category>Boyutlandırma</category>
-      <enclosure url="https://www.pdfplatform.app/covers/osym-sinav-basvurusu-fotograf-boyutu.png" type="image/png" length="98532" />
+      <enclosure url="https://www.pdfplatform.app/covers/osym-sinav-basvurusu-fotograf-boyutu.png" type="image/png" length="90507" />
       <media:content url="https://www.pdfplatform.app/covers/osym-sinav-basvurusu-fotograf-boyutu.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/osym-sinav-basvurusu-fotograf-boyutu.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/osym-sinav-basvurusu-fotograf-boyutu.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1605,7 +1575,7 @@
       <category>İhale</category>
       <category>Resmî Evrak</category>
       <category>Birleştirme</category>
-      <enclosure url="https://www.pdfplatform.app/covers/ihale-dosyasi-pdf-hazirlama.png" type="image/png" length="92293" />
+      <enclosure url="https://www.pdfplatform.app/covers/ihale-dosyasi-pdf-hazirlama.png" type="image/png" length="85802" />
       <media:content url="https://www.pdfplatform.app/covers/ihale-dosyasi-pdf-hazirlama.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/ihale-dosyasi-pdf-hazirlama.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/ihale-dosyasi-pdf-hazirlama.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1643,7 +1613,7 @@
       <category>Öğrenci</category>
       <category>Başvuru</category>
       <category>Belge Tarama</category>
-      <enclosure url="https://www.pdfplatform.app/covers/universite-kayit-evraklarini-hazirlama.png" type="image/png" length="69876" />
+      <enclosure url="https://www.pdfplatform.app/covers/universite-kayit-evraklarini-hazirlama.png" type="image/png" length="69715" />
       <media:content url="https://www.pdfplatform.app/covers/universite-kayit-evraklarini-hazirlama.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/universite-kayit-evraklarini-hazirlama.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/universite-kayit-evraklarini-hazirlama.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1686,7 +1656,7 @@
       <category>UYAP</category>
       <category>UDF</category>
       <category>Resmî Evrak</category>
-      <enclosure url="https://www.pdfplatform.app/covers/udf-dosyasi-nasil-acilir.png" type="image/png" length="42628" />
+      <enclosure url="https://www.pdfplatform.app/covers/udf-dosyasi-nasil-acilir.png" type="image/png" length="46763" />
       <media:content url="https://www.pdfplatform.app/covers/udf-dosyasi-nasil-acilir.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/udf-dosyasi-nasil-acilir.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/udf-dosyasi-nasil-acilir.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1720,7 +1690,7 @@
       <category>e-Devlet</category>
       <category>Resmî Evrak</category>
       <category>Birleştirme</category>
-      <enclosure url="https://www.pdfplatform.app/covers/edevlet-belgelerini-tek-pdf-yapma.png" type="image/png" length="58834" />
+      <enclosure url="https://www.pdfplatform.app/covers/edevlet-belgelerini-tek-pdf-yapma.png" type="image/png" length="55068" />
       <media:content url="https://www.pdfplatform.app/covers/edevlet-belgelerini-tek-pdf-yapma.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/edevlet-belgelerini-tek-pdf-yapma.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/edevlet-belgelerini-tek-pdf-yapma.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1759,7 +1729,7 @@
       <category>Karşılaştırma</category>
       <category>PDF Araçları</category>
       <category>Gizlilik</category>
-      <enclosure url="https://www.pdfplatform.app/covers/sejda-alternatifi-saatlik-limit.png" type="image/png" length="39298" />
+      <enclosure url="https://www.pdfplatform.app/covers/sejda-alternatifi-saatlik-limit.png" type="image/png" length="36954" />
       <media:content url="https://www.pdfplatform.app/covers/sejda-alternatifi-saatlik-limit.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/sejda-alternatifi-saatlik-limit.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/sejda-alternatifi-saatlik-limit.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1801,7 +1771,7 @@
       <category>Karşılaştırma</category>
       <category>Belge Tarama</category>
       <category>Mobil</category>
-      <enclosure url="https://www.pdfplatform.app/covers/microsoft-lens-alternatifi.png" type="image/png" length="108539" />
+      <enclosure url="https://www.pdfplatform.app/covers/microsoft-lens-alternatifi.png" type="image/png" length="106013" />
       <media:content url="https://www.pdfplatform.app/covers/microsoft-lens-alternatifi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/microsoft-lens-alternatifi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/microsoft-lens-alternatifi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1840,7 +1810,7 @@
       <category>Karşılaştırma</category>
       <category>Gizlilik</category>
       <category>PDF Araçları</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf24-alternatifi-mac-linux.png" type="image/png" length="55520" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf24-alternatifi-mac-linux.png" type="image/png" length="60778" />
       <media:content url="https://www.pdfplatform.app/covers/pdf24-alternatifi-mac-linux.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf24-alternatifi-mac-linux.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf24-alternatifi-mac-linux.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1883,7 +1853,7 @@
       <category>Karşılaştırma</category>
       <category>İmza</category>
       <category>Sözleşme</category>
-      <enclosure url="https://www.pdfplatform.app/covers/docusign-alternatifi-imza-istegi.png" type="image/png" length="84951" />
+      <enclosure url="https://www.pdfplatform.app/covers/docusign-alternatifi-imza-istegi.png" type="image/png" length="80062" />
       <media:content url="https://www.pdfplatform.app/covers/docusign-alternatifi-imza-istegi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/docusign-alternatifi-imza-istegi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/docusign-alternatifi-imza-istegi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1920,14 +1890,14 @@
       <category>PDF Araçları</category>
       <category>Görsel</category>
       <category>Kesit Alma</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-ten-kesit-alma-gorsel-kirpma.png" type="image/png" length="65043" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-ten-kesit-alma-gorsel-kirpma.png" type="image/png" length="67126" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-ten-kesit-alma-gorsel-kirpma.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-ten-kesit-alma-gorsel-kirpma.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-ten-kesit-alma-gorsel-kirpma.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/covers/pdf-ten-kesit-alma-gorsel-kirpma.png" />
     </item>
     <item>
-      <title>Görsel Boyutlandırma: Sosyal Medya Piksel Ölçüleri 2026</title>
+      <title>Fotoğraf Boyutlandırma: Sosyal Medya Piksel Ölçüleri 2026</title>
       <link>https://www.pdfplatform.app/blog/gorsel-boyutlandirma-sosyal-medya</link>
       <guid isPermaLink="true">https://www.pdfplatform.app/blog/gorsel-boyutlandirma-sosyal-medya</guid>
       <pubDate>Thu, 10 Sep 2026 11:20:00 GMT</pubDate>
@@ -1944,20 +1914,20 @@
 <p>Görselinizin oranı hedef ölçüyle aynı değilse bir karar vermek gerekir. Üç yol vardır:</p>
 <ul><li>Doldur (kırp): Ölçüyü tam doldurur, taşan kenarlar ortadan kırpılır. Fotoğraflar için en doğal seçim.</li><li>Sığdır (boşluk ekle): Görselin tamamı görünür, artan yerler seçtiğiniz renkle dolar. Ürün görseli, logo ve afiş gibi hiçbir yeri kesilmemesi gerekenler için.</li><li>Esnet: Oranı bozarak tam ölçüye çeker. Yüz ve metin içeren görsellerde kullanmayın — görüntü yayvanlaşır.</li></ul>
 <h2>Kalite nasıl korunur?</h2>
-<p>Bir görseli küçültmek aslında yeniden örnekleme (resampling) işlemidir ve kullanılan süzgeç sonucu doğrudan belirler. Tarayıcıların yerleşik ölçeklemesi hızlıdır ama kabadır: ince çizgiler tırtıklanır, metinler bulanıklaşır. PDF Platform'un Görsel Boyutlandır aracı bunun yerine Lanczos ailesinden mks2013 süzgecini kullanır — ölçekleme ve keskinleştirmeyi birlikte yürütür, ince detaylar korunur.</p>
+<p>Bir görseli küçültmek aslında yeniden örnekleme (resampling) işlemidir ve kullanılan süzgeç sonucu doğrudan belirler. Tarayıcıların yerleşik ölçeklemesi hızlıdır ama kabadır: ince çizgiler tırtıklanır, metinler bulanıklaşır. PDF Platform'un Fotoğraf Boyutlandır aracı bunun yerine Lanczos ailesinden mks2013 süzgecini kullanır — ölçekleme ve keskinleştirmeyi birlikte yürütür, ince detaylar korunur.</p>
 <ul><li>Küçültürken kaynağınız ne kadar büyükse sonuç o kadar iyi olur; önce kırpın, sonra küçültün.</li><li>Büyütme yeni detay yaratmaz. 600 piksel genişliğindeki bir görseli 1920 piksele çıkarmak onu netleştirmez; araç bu durumda sizi uyarır.</li><li>Fotoğraflarda JPEG veya WebP, saydamlık gereken logolarda PNG veya WebP kullanın. WebP çoğu zaman aynı kalitede en küçük dosyayı verir.</li></ul>
 <h2>Adım adım: bir görseli istediğiniz ölçüye getirme</h2>
 <ol><li><strong>Görseli ekleyin</strong> — JPG, PNG veya WebP dosyanızı sürükleyip bırakın. Dosya cihazınızdan çıkmaz.</li><li><strong>Ölçüyü seçin</strong> — Hazır sosyal medya ölçülerinden birini seçin ya da genişlik-yüksekliği kendiniz yazın. Oranı koru açıkken bir kenarı yazmanız yeter.</li><li><strong>Oturtma biçimini belirleyin</strong> — Doldur, Sığdır ya da Esnet. Sığdır'da boşlukların rengini de seçebilirsiniz.</li><li><strong>Boyutlandırın ve indirin</strong> — Biçim ve kaliteyi ayarlayıp Boyutlandır deyin; sonuç anında iner.</li></ol>
-<p><strong>Görsel Boyutlandır</strong> — Bir görsel yükleyin — istediğiniz piksel ölçüsüne net biçimde gelsin. <a href="https://www.pdfplatform.app/tools/gorsel-boyutlandir">Aracı aç</a></p>
+<p><strong>Fotoğraf Boyutlandır</strong> — Bir görsel yükleyin — istediğiniz piksel ölçüsüne net biçimde gelsin. <a href="https://www.pdfplatform.app/tools/gorsel-boyutlandir">Aracı aç</a></p>
 <h2>Boyutlandırma mı, sıkıştırma mı?</h2>
 <p>İkisi farklı işlerdir ve sık karıştırılır. Boyutlandırma görselin piksel ölçüsünü değiştirir (1920 × 1080 gibi); sıkıştırma ise ölçüyü koruyup dosya boyutunu küçültür (MB). Çoğu zaman önce doğru ölçüye getirmek dosya boyutunu da ciddi biçimde düşürür; hâlâ büyükse sıkıştırma aracıyla devam edebilirsiniz.</p>
-<p><strong>Görsel Sıkıştır</strong> — Ölçü aynı kalsın, dosya boyutu küçülsün. <a href="https://www.pdfplatform.app/tools/gorsel-sikistir">Aracı aç</a></p>
+<p><strong>Fotoğraf Sıkıştır</strong> — Ölçü aynı kalsın, dosya boyutu küçülsün. <a href="https://www.pdfplatform.app/tools/gorsel-sikistir">Aracı aç</a></p>
 <h2>Gizlilik notu</h2>
 <p>Görsel boyutlandırma tamamen tarayıcınızda çalışır. Görseliniz sunucuya yüklenmez, internete hiç çıkmaz — işlem bilgisayarınızda ya da telefonunuzda yapılır.</p>]]></content:encoded>
       <category>Görsel</category>
       <category>Sosyal Medya</category>
       <category>Boyutlandırma</category>
-      <enclosure url="https://www.pdfplatform.app/covers/gorsel-boyutlandirma-sosyal-medya.png" type="image/png" length="55391" />
+      <enclosure url="https://www.pdfplatform.app/covers/gorsel-boyutlandirma-sosyal-medya.png" type="image/png" length="53948" />
       <media:content url="https://www.pdfplatform.app/covers/gorsel-boyutlandirma-sosyal-medya.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/gorsel-boyutlandirma-sosyal-medya.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/gorsel-boyutlandirma-sosyal-medya.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -1992,7 +1962,7 @@
       <category>PDF Araçları</category>
       <category>Görsel</category>
       <category>Resim Çıkarma</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdften-gorsel-resim-cikarma.png" type="image/png" length="35399" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdften-gorsel-resim-cikarma.png" type="image/png" length="32746" />
       <media:content url="https://www.pdfplatform.app/covers/pdften-gorsel-resim-cikarma.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdften-gorsel-resim-cikarma.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdften-gorsel-resim-cikarma.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2022,7 +1992,7 @@
 <blockquote><p>Pratik test: Aracı aç, bir dosya seç ve işlemin ne kadar sürede bittiğine bak. Yükleme çubuğu görmeden anında sonuç geliyorsa, işlem büyük olasılıkla cihazında yapılıyordur — yani dosyan internete gitmemiştir.</p></blockquote>]]></content:encoded>
       <category>Rehber</category>
       <category>Gizlilik</category>
-      <enclosure url="https://www.pdfplatform.app/covers/ucretsiz-pdf-araci-nasil-secilir.png" type="image/png" length="44677" />
+      <enclosure url="https://www.pdfplatform.app/covers/ucretsiz-pdf-araci-nasil-secilir.png" type="image/png" length="42135" />
       <media:content url="https://www.pdfplatform.app/covers/ucretsiz-pdf-araci-nasil-secilir.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/ucretsiz-pdf-araci-nasil-secilir.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/ucretsiz-pdf-araci-nasil-secilir.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2059,7 +2029,7 @@
 <ul><li>Metin belgelerini 300 DPI'da tarayın; 600 DPI gereksiz yere dosyayı büyütür.</li><li>Siyah-beyaz evrakı renkli değil, gri tonlamada tarayın.</li><li>Telefon fotoğraflarını doğrudan PDF yapmak yerine Belge Tarayıcı'dan geçirin.</li><li>Belgeyi paylaşmadan önce sayfa sayısını gözden geçirin — en kolay kazanç orada.</li></ul>]]></content:encoded>
       <category>Nasıl Yapılır</category>
       <category>Sıkıştırma</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-kucultme-eposta-whatsapp.png" type="image/png" length="64475" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-kucultme-eposta-whatsapp.png" type="image/png" length="61004" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-kucultme-eposta-whatsapp.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-kucultme-eposta-whatsapp.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-kucultme-eposta-whatsapp.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2095,7 +2065,7 @@
 <p>Telefonda çalışırken belgeler çoğu zaman toplu taşımada ya da ofiste, başkalarının görebileceği bir ekranda açılır. Hassas belgelerle çalışırken ortamı gözden geçirmek ve işiniz bittiğinde indirilenler klasöründeki ara kopyaları silmek iyi bir alışkanlıktır. Sayfa işlemleri cihazda çalıştığı için belge zaten dışarı çıkmaz; kalan risk fiziksel ortamdır.</p>]]></content:encoded>
       <category>Nasıl Yapılır</category>
       <category>Mobil</category>
-      <enclosure url="https://www.pdfplatform.app/covers/telefonda-pdf-duzenleme-uygulamasiz.png" type="image/png" length="76225" />
+      <enclosure url="https://www.pdfplatform.app/covers/telefonda-pdf-duzenleme-uygulamasiz.png" type="image/png" length="74580" />
       <media:content url="https://www.pdfplatform.app/covers/telefonda-pdf-duzenleme-uygulamasiz.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/telefonda-pdf-duzenleme-uygulamasiz.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/telefonda-pdf-duzenleme-uygulamasiz.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2130,7 +2100,7 @@
 <p>Alternatife geçerken kontrol edilecek üç şey vardır: yaptığınız işlerin tamamı karşılanıyor mu, çıktı kalitesi beklediğiniz gibi mi, ve belgeleriniz nereye gidiyor? İlk ikisi birkaç dosya deneyerek anlaşılır. Üçüncüsü için sınama basittir: işlemi bağlantı kesikken deneyin; tamamlanıyorsa dosya cihazınızdan çıkmamıştır.</p>]]></content:encoded>
       <category>Karşılaştırma</category>
       <category>Ücretsiz</category>
-      <enclosure url="https://www.pdfplatform.app/covers/adobe-acrobat-alternatifi-ucretsiz.png" type="image/png" length="109357" />
+      <enclosure url="https://www.pdfplatform.app/covers/adobe-acrobat-alternatifi-ucretsiz.png" type="image/png" length="106832" />
       <media:content url="https://www.pdfplatform.app/covers/adobe-acrobat-alternatifi-ucretsiz.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/adobe-acrobat-alternatifi-ucretsiz.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/adobe-acrobat-alternatifi-ucretsiz.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2163,7 +2133,7 @@
 <p>Evet. Araç tarayıcıda çalıştığı için kurulum gerekmez. Küçük ekranda alanı seçerken parmakla sürükleyip köşelerden ayarlayabilirsiniz; hassas seçim gerekiyorsa sayfayı yakınlaştırın.</p>]]></content:encoded>
       <category>Nasıl Yapılır</category>
       <category>Kırpma</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-kirpma-kenar-boslugu-kesme.png" type="image/png" length="34297" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-kirpma-kenar-boslugu-kesme.png" type="image/png" length="32817" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-kirpma-kenar-boslugu-kesme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-kirpma-kenar-boslugu-kesme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-kirpma-kenar-boslugu-kesme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2198,7 +2168,7 @@
 <ul><li>Yazı tipleri ve hizalama Word'deki gibi mi görünüyor?</li><li>Bağlantılar (LinkedIn, portföy) tıklanabilir mi ve doğru adrese gidiyor mu?</li><li>Dosya boyutu makul mü — fotoğraf yüzünden şişmişse sıkıştırın.</li><li>Belgede görünmesini istemediğiniz eski bir işveren adı ya da taslak notu kalmış mı?</li><li>Telefonda açıp bir kez bakın; birçok işe alımcı ilk bakışı telefonda atar.</li></ul>]]></content:encoded>
       <category>Nasıl Yapılır</category>
       <category>Dönüştürme</category>
-      <enclosure url="https://www.pdfplatform.app/covers/cv-ozgecmis-word-pdf-cevirme.png" type="image/png" length="51364" />
+      <enclosure url="https://www.pdfplatform.app/covers/cv-ozgecmis-word-pdf-cevirme.png" type="image/png" length="42417" />
       <media:content url="https://www.pdfplatform.app/covers/cv-ozgecmis-word-pdf-cevirme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/cv-ozgecmis-word-pdf-cevirme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/cv-ozgecmis-word-pdf-cevirme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2235,7 +2205,7 @@
 <p>Zorunlu alanların hepsi dolu mu, tarih biçimi istenen gibi mi, ekler istenmişse belgeye eklenmiş mi? Bu üç soru, geri dönen başvuruların büyük kısmını önler. Doldurulmuş formun bir kopyasını kendinizde saklamak da işe yarar; sonradan «ne yazmıştım?» sorusunu ortadan kaldırır.</p>]]></content:encoded>
       <category>Nasıl Yapılır</category>
       <category>Form</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-form-doldurma-online-ucretsiz.png" type="image/png" length="74363" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-form-doldurma-online-ucretsiz.png" type="image/png" length="70965" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-form-doldurma-online-ucretsiz.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-form-doldurma-online-ucretsiz.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-form-doldurma-online-ucretsiz.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2274,7 +2244,7 @@
       <category>Karşılaştırma</category>
       <category>Gizlilik</category>
       <category>PDF Araçları</category>
-      <enclosure url="https://www.pdfplatform.app/covers/ilovepdf-alternatifi-cihazda-ucretsiz.png" type="image/png" length="58221" />
+      <enclosure url="https://www.pdfplatform.app/covers/ilovepdf-alternatifi-cihazda-ucretsiz.png" type="image/png" length="54394" />
       <media:content url="https://www.pdfplatform.app/covers/ilovepdf-alternatifi-cihazda-ucretsiz.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/ilovepdf-alternatifi-cihazda-ucretsiz.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/ilovepdf-alternatifi-cihazda-ucretsiz.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2310,7 +2280,7 @@
 <p>İddiaları okumak yerine sınayın: birleştirme aracını açın, internet bağlantınızı kesin ve işlemi çalıştırın. Tamamlanıyorsa dosya cihazınızdan çıkmamıştır ve sayılacak bir sunucu işlemi yoktur. Aynı sınamayı kullandığınız diğer araçlarda da yapabilirsiniz; sonuç, her iki tarafın gizlilik metninden daha açık konuşur.</p>]]></content:encoded>
       <category>Karşılaştırma</category>
       <category>Ücretsiz</category>
-      <enclosure url="https://www.pdfplatform.app/covers/smallpdf-alternatifi-sinirsiz-ucretsiz.png" type="image/png" length="62690" />
+      <enclosure url="https://www.pdfplatform.app/covers/smallpdf-alternatifi-sinirsiz-ucretsiz.png" type="image/png" length="60110" />
       <media:content url="https://www.pdfplatform.app/covers/smallpdf-alternatifi-sinirsiz-ucretsiz.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/smallpdf-alternatifi-sinirsiz-ucretsiz.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/smallpdf-alternatifi-sinirsiz-ucretsiz.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2348,7 +2318,7 @@
 <p>PDF'te metin akışkan değildir; bir kelimeyi uzun bir kelimeyle değiştirdiğinizde satır kendiliğinden yeniden dizilmez. Küçük düzeltmeler için bu bir sorun değildir, ama paragraflar yeniden yazılacaksa belgeyi kaynağından üretmek ya da Word'e çevirip düzenlemek daha az iş çıkarır. Ölçüt basittir: değişiklik birkaç kelimeyse doğrudan düzenleyin, sayfalar yeniden yazılacaksa dönüştürün.</p>]]></content:encoded>
       <category>Nasıl Yapılır</category>
       <category>Düzenleme</category>
-      <enclosure url="https://www.pdfplatform.app/covers/ucretsiz-pdf-duzenleyici-rehberi.png" type="image/png" length="67914" />
+      <enclosure url="https://www.pdfplatform.app/covers/ucretsiz-pdf-duzenleyici-rehberi.png" type="image/png" length="73547" />
       <media:content url="https://www.pdfplatform.app/covers/ucretsiz-pdf-duzenleyici-rehberi.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/ucretsiz-pdf-duzenleyici-rehberi.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/ucretsiz-pdf-duzenleyici-rehberi.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2386,7 +2356,7 @@
       <category>Dönüştürme</category>
       <category>Word</category>
       <category>PDF</category>
-      <enclosure url="https://www.pdfplatform.app/covers/word-pdf-cevirme.png" type="image/png" length="82740" />
+      <enclosure url="https://www.pdfplatform.app/covers/word-pdf-cevirme.png" type="image/png" length="76317" />
       <media:content url="https://www.pdfplatform.app/covers/word-pdf-cevirme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/word-pdf-cevirme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/word-pdf-cevirme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2419,7 +2389,7 @@
       <category>Rehber</category>
       <category>PDF Araçları</category>
       <category>Ücretsiz</category>
-      <enclosure url="https://www.pdfplatform.app/covers/en-iyi-ucretsiz-pdf-araclari.png" type="image/png" length="75518" />
+      <enclosure url="https://www.pdfplatform.app/covers/en-iyi-ucretsiz-pdf-araclari.png" type="image/png" length="78854" />
       <media:content url="https://www.pdfplatform.app/covers/en-iyi-ucretsiz-pdf-araclari.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/en-iyi-ucretsiz-pdf-araclari.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/en-iyi-ucretsiz-pdf-araclari.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2458,7 +2428,7 @@
       <category>Dönüştürme</category>
       <category>Excel</category>
       <category>PDF</category>
-      <enclosure url="https://www.pdfplatform.app/covers/excel-pdf-cevirme.png" type="image/png" length="71946" />
+      <enclosure url="https://www.pdfplatform.app/covers/excel-pdf-cevirme.png" type="image/png" length="74216" />
       <media:content url="https://www.pdfplatform.app/covers/excel-pdf-cevirme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/excel-pdf-cevirme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/excel-pdf-cevirme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2499,7 +2469,7 @@
       <category>Dönüştürme</category>
       <category>Görsel</category>
       <category>JPG</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-jpg-resme-cevirme.png" type="image/png" length="109193" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-jpg-resme-cevirme.png" type="image/png" length="105996" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-jpg-resme-cevirme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-jpg-resme-cevirme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-jpg-resme-cevirme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2536,7 +2506,7 @@
       <category>Gizlilik</category>
       <category>Cihazda İşleme</category>
       <category>PDF Araçları</category>
-      <enclosure url="https://www.pdfplatform.app/covers/dosya-yuklemeden-pdf-isleme-gizlilik.png" type="image/png" length="53282" />
+      <enclosure url="https://www.pdfplatform.app/covers/dosya-yuklemeden-pdf-isleme-gizlilik.png" type="image/png" length="50571" />
       <media:content url="https://www.pdfplatform.app/covers/dosya-yuklemeden-pdf-isleme-gizlilik.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/dosya-yuklemeden-pdf-isleme-gizlilik.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/dosya-yuklemeden-pdf-isleme-gizlilik.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2573,7 +2543,7 @@
       <category>Sorun Giderme</category>
       <category>PDF</category>
       <category>Onarma</category>
-      <enclosure url="https://www.pdfplatform.app/covers/bozuk-pdf-onarma.png" type="image/png" length="53254" />
+      <enclosure url="https://www.pdfplatform.app/covers/bozuk-pdf-onarma.png" type="image/png" length="48734" />
       <media:content url="https://www.pdfplatform.app/covers/bozuk-pdf-onarma.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/bozuk-pdf-onarma.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/bozuk-pdf-onarma.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2609,7 +2579,7 @@
       <category>Dönüştürme</category>
       <category>Excel</category>
       <category>Tablo</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-excel-tablo-cevirme.png" type="image/png" length="35642" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-excel-tablo-cevirme.png" type="image/png" length="31598" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-excel-tablo-cevirme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-excel-tablo-cevirme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-excel-tablo-cevirme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2647,7 +2617,7 @@
       <category>Mobil</category>
       <category>Cihazda İşleme</category>
       <category>PDF Araçları</category>
-      <enclosure url="https://www.pdfplatform.app/covers/telefonda-pdf-islemleri-uygulamasiz.png" type="image/png" length="70681" />
+      <enclosure url="https://www.pdfplatform.app/covers/telefonda-pdf-islemleri-uygulamasiz.png" type="image/png" length="69239" />
       <media:content url="https://www.pdfplatform.app/covers/telefonda-pdf-islemleri-uygulamasiz.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/telefonda-pdf-islemleri-uygulamasiz.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/telefonda-pdf-islemleri-uygulamasiz.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2684,7 +2654,7 @@
       <category>Dönüştürme</category>
       <category>PowerPoint</category>
       <category>Sunum</category>
-      <enclosure url="https://www.pdfplatform.app/covers/powerpoint-pdf-cevirme.png" type="image/png" length="80918" />
+      <enclosure url="https://www.pdfplatform.app/covers/powerpoint-pdf-cevirme.png" type="image/png" length="71243" />
       <media:content url="https://www.pdfplatform.app/covers/powerpoint-pdf-cevirme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/powerpoint-pdf-cevirme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/powerpoint-pdf-cevirme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2722,7 +2692,7 @@
       <category>Yapay Zekâ</category>
       <category>Karşılaştırma</category>
       <category>Sözleşme</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-karsilastirma-farklari-bulma.png" type="image/png" length="59700" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-karsilastirma-farklari-bulma.png" type="image/png" length="62295" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-karsilastirma-farklari-bulma.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-karsilastirma-farklari-bulma.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-karsilastirma-farklari-bulma.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2760,7 +2730,7 @@
       <category>KVKK</category>
       <category>Gizlilik</category>
       <category>Redaction</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-hassas-veri-gizleme-kvkk.png" type="image/png" length="44273" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-hassas-veri-gizleme-kvkk.png" type="image/png" length="41231" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-hassas-veri-gizleme-kvkk.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-hassas-veri-gizleme-kvkk.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-hassas-veri-gizleme-kvkk.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2797,7 +2767,7 @@
       <category>Düzenleme</category>
       <category>PDF</category>
       <category>Metin</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-metin-duzenleme-silme.png" type="image/png" length="42518" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-metin-duzenleme-silme.png" type="image/png" length="47256" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-metin-duzenleme-silme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-metin-duzenleme-silme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-metin-duzenleme-silme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2840,7 +2810,7 @@
       <category>Düzenleme</category>
       <category>PDF</category>
       <category>Sayfa Numarası</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-sayfa-numarasi-ekleme.png" type="image/png" length="103870" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-sayfa-numarasi-ekleme.png" type="image/png" length="99464" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-sayfa-numarasi-ekleme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-sayfa-numarasi-ekleme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-sayfa-numarasi-ekleme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2871,7 +2841,7 @@
       <category>Belge Tarama</category>
       <category>Alternatif</category>
       <category>Gizlilik</category>
-      <enclosure url="https://www.pdfplatform.app/covers/camscanner-ucretsiz-gizli-alternatif.png" type="image/png" length="37366" />
+      <enclosure url="https://www.pdfplatform.app/covers/camscanner-ucretsiz-gizli-alternatif.png" type="image/png" length="35746" />
       <media:content url="https://www.pdfplatform.app/covers/camscanner-ucretsiz-gizli-alternatif.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/camscanner-ucretsiz-gizli-alternatif.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/camscanner-ucretsiz-gizli-alternatif.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2899,7 +2869,7 @@
       <category>Belge Tarama</category>
       <category>Mobil</category>
       <category>PDF</category>
-      <enclosure url="https://www.pdfplatform.app/covers/telefonla-belge-tarama-pdf.png" type="image/png" length="72711" />
+      <enclosure url="https://www.pdfplatform.app/covers/telefonla-belge-tarama-pdf.png" type="image/png" length="77012" />
       <media:content url="https://www.pdfplatform.app/covers/telefonla-belge-tarama-pdf.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/telefonla-belge-tarama-pdf.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/telefonla-belge-tarama-pdf.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2927,7 +2897,7 @@
       <category>Belge Tarama</category>
       <category>Kalite</category>
       <category>PDF</category>
-      <enclosure url="https://www.pdfplatform.app/covers/belge-fotografini-kaliteli-pdf-yapma.png" type="image/png" length="56984" />
+      <enclosure url="https://www.pdfplatform.app/covers/belge-fotografini-kaliteli-pdf-yapma.png" type="image/png" length="54242" />
       <media:content url="https://www.pdfplatform.app/covers/belge-fotografini-kaliteli-pdf-yapma.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/belge-fotografini-kaliteli-pdf-yapma.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/belge-fotografini-kaliteli-pdf-yapma.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2955,7 +2925,7 @@
       <category>OCR</category>
       <category>Aranabilir PDF</category>
       <category>Tarama</category>
-      <enclosure url="https://www.pdfplatform.app/covers/aranabilir-pdf-olusturma-ocr.png" type="image/png" length="68230" />
+      <enclosure url="https://www.pdfplatform.app/covers/aranabilir-pdf-olusturma-ocr.png" type="image/png" length="62214" />
       <media:content url="https://www.pdfplatform.app/covers/aranabilir-pdf-olusturma-ocr.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/aranabilir-pdf-olusturma-ocr.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/aranabilir-pdf-olusturma-ocr.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -2993,7 +2963,7 @@
       <category>Filigran</category>
       <category>Watermark</category>
       <category>Belge</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-filigran-ekleme.png" type="image/png" length="87216" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-filigran-ekleme.png" type="image/png" length="86629" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-filigran-ekleme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-filigran-ekleme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-filigran-ekleme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3024,7 +2994,7 @@
       <category>İmza</category>
       <category>E-İmza</category>
       <category>Üyeliksiz</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-e-imza-atma-nasil-yapilir.png" type="image/png" length="55803" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-e-imza-atma-nasil-yapilir.png" type="image/png" length="53676" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-e-imza-atma-nasil-yapilir.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-e-imza-atma-nasil-yapilir.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-e-imza-atma-nasil-yapilir.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3061,7 +3031,7 @@
       <category>İşaretleme</category>
       <category>Vurgu</category>
       <category>Not</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-uzerine-yazma-isaretleme.png" type="image/png" length="71804" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-uzerine-yazma-isaretleme.png" type="image/png" length="71870" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-uzerine-yazma-isaretleme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-uzerine-yazma-isaretleme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-uzerine-yazma-isaretleme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3101,7 +3071,7 @@
       <category>PDF Düzenle</category>
       <category>Sayfa Sırala</category>
       <category>Ücretsiz</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-sayfa-sirasi-degistirme.png" type="image/png" length="59633" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-sayfa-sirasi-degistirme.png" type="image/png" length="50213" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-sayfa-sirasi-degistirme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-sayfa-sirasi-degistirme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-sayfa-sirasi-degistirme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3141,7 +3111,7 @@
       <category>PDF Düzenle</category>
       <category>Döndürme</category>
       <category>Ücretsiz</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-dondurme-kaydetme.png" type="image/png" length="42682" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-dondurme-kaydetme.png" type="image/png" length="43721" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-dondurme-kaydetme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-dondurme-kaydetme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-dondurme-kaydetme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3182,7 +3152,7 @@
       <category>PDF Düzenle</category>
       <category>Sayfa Sil</category>
       <category>Ücretsiz</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-sayfa-silme.png" type="image/png" length="74843" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-sayfa-silme.png" type="image/png" length="69408" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-sayfa-silme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-sayfa-silme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-sayfa-silme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3223,7 +3193,7 @@
       <category>PDF Düzenle</category>
       <category>Böl</category>
       <category>Ücretsiz</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-bolme-sayfalara-ayirma.png" type="image/png" length="58464" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-bolme-sayfalara-ayirma.png" type="image/png" length="47707" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-bolme-sayfalara-ayirma.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-bolme-sayfalara-ayirma.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-bolme-sayfalara-ayirma.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3257,7 +3227,7 @@
 <p>Banka ekstresi, hesap numarası ve harcama alışkanlığınızı gösteren hassas bir belgedir. Muhasebeciye ya da üçüncü bir kişiye göndermeden önce gerekmeyen bilgileri kaldırmak iyi bir alışkanlıktır: hesap numarasının bir kısmını, adresinizi ya da ilgisiz dönemleri hassas veri gizleme aracıyla kalıcı olarak silebilirsiniz. Üzerini kutuyla kapatmak yeterli değildir; altındaki metin hâlâ kopyalanabilir.</p>]]></content:encoded>
       <category>Muhasebe</category>
       <category>Veri Çıkarma</category>
-      <enclosure url="https://www.pdfplatform.app/covers/banka-ekstresi-excele-aktarma.png" type="image/png" length="41033" />
+      <enclosure url="https://www.pdfplatform.app/covers/banka-ekstresi-excele-aktarma.png" type="image/png" length="42122" />
       <media:content url="https://www.pdfplatform.app/covers/banka-ekstresi-excele-aktarma.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/banka-ekstresi-excele-aktarma.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/banka-ekstresi-excele-aktarma.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3292,7 +3262,7 @@
 <p>Birleştirilen dosyalar farklı sayfa ölçülerinde olabilir; A4 bir sözleşmeye yatay bir tablo eklerseniz belge karışık ölçülerde olur. Bu bir hata değildir, ekranda sorun çıkarmaz; ama baskıya gidecekse yazıcı her sayfayı ayrı ölçekleyebilir. Baskı önemliyse, birleştirmeden önce sayfaları aynı yöne getirmek daha derli toplu bir çıktı verir.</p>]]></content:encoded>
       <category>PDF Araçları</category>
       <category>Birleştirme</category>
-      <enclosure url="https://www.pdfplatform.app/covers/iki-pdf-birlestirme-ucretsiz.png" type="image/png" length="66241" />
+      <enclosure url="https://www.pdfplatform.app/covers/iki-pdf-birlestirme-ucretsiz.png" type="image/png" length="56548" />
       <media:content url="https://www.pdfplatform.app/covers/iki-pdf-birlestirme-ucretsiz.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/iki-pdf-birlestirme-ucretsiz.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/iki-pdf-birlestirme-ucretsiz.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3328,7 +3298,7 @@
 <p>İhale süreçleri sonradan denetlenebilir. Şartnamenin indirdiğiniz sürümünü, zeyilnameleri ve yazışmaları tarihleriyle birlikte tek bir klasörde saklamak, ileride «hangi sürüme göre teklif verdik?» sorusuna dakikalar içinde yanıt verebilmenizi sağlar. Belgeleri tek PDF'te birleştirip sayfa numarası eklemek bu arşivi düzenli tutar.</p>]]></content:encoded>
       <category>İhale</category>
       <category>Yapay Zekâ</category>
-      <enclosure url="https://www.pdfplatform.app/covers/ihale-sartnamesi-nasil-okunur.png" type="image/png" length="36196" />
+      <enclosure url="https://www.pdfplatform.app/covers/ihale-sartnamesi-nasil-okunur.png" type="image/png" length="34967" />
       <media:content url="https://www.pdfplatform.app/covers/ihale-sartnamesi-nasil-okunur.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/ihale-sartnamesi-nasil-okunur.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/ihale-sartnamesi-nasil-okunur.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3364,7 +3334,7 @@
       <category>Yapay Zekâ</category>
       <category>Veri Çıkarma</category>
       <category>Fatura</category>
-      <enclosure url="https://www.pdfplatform.app/covers/faturadan-excele-veri-aktarma.png" type="image/png" length="79853" />
+      <enclosure url="https://www.pdfplatform.app/covers/faturadan-excele-veri-aktarma.png" type="image/png" length="74311" />
       <media:content url="https://www.pdfplatform.app/covers/faturadan-excele-veri-aktarma.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/faturadan-excele-veri-aktarma.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/faturadan-excele-veri-aktarma.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3398,7 +3368,7 @@
 <p>Özet genel resmi verir, ama çoğu zaman aklınızda tek bir somut soru kalır: «cayma bedeli ne kadar?», «bu madde bizi bağlıyor mu?». Belgeye doğrudan soru sormak bu noktada özetten daha verimlidir, çünkü yanıt belgenin kendi metnine dayanır ve ilgili bölümü işaret eder. Uzun belgelerde bu, aramakla geçen dakikaları ortadan kaldırır.</p>]]></content:encoded>
       <category>Yapay Zekâ</category>
       <category>Özetleme</category>
-      <enclosure url="https://www.pdfplatform.app/covers/uzun-belgeleri-ai-ile-ozetleme.png" type="image/png" length="56218" />
+      <enclosure url="https://www.pdfplatform.app/covers/uzun-belgeleri-ai-ile-ozetleme.png" type="image/png" length="50514" />
       <media:content url="https://www.pdfplatform.app/covers/uzun-belgeleri-ai-ile-ozetleme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/uzun-belgeleri-ai-ile-ozetleme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/uzun-belgeleri-ai-ile-ozetleme.png" medium="image" type="image/png" width="1000" height="1500" />
@@ -3436,11 +3406,45 @@
 <ul><li>Uzun belgede ana noktaları çıkarmak için özet almak.</li><li>Anlaşılmayan bir maddeyi doğrudan belgeye sormak.</li><li>İki sürüm varsa aralarındaki farkı çıkarmak.</li><li>Çeviriyi paylaşmadan önce gereksiz kişisel verileri kaldırmak.</li></ul>]]></content:encoded>
       <category>Yapay Zekâ</category>
       <category>Çeviri</category>
-      <enclosure url="https://www.pdfplatform.app/covers/pdf-baska-dile-cevirme.png" type="image/png" length="76904" />
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-baska-dile-cevirme.png" type="image/png" length="69551" />
       <media:content url="https://www.pdfplatform.app/covers/pdf-baska-dile-cevirme.png" medium="image" type="image/png" width="1200" height="630" />
       <media:content url="https://www.pdfplatform.app/covers/square/pdf-baska-dile-cevirme.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/pdf-baska-dile-cevirme.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/covers/pdf-baska-dile-cevirme.png" />
+    </item>
+    <item>
+      <title>Akademik Makaleleri Hızlı Özetleme (Literatür Taraması İçin)</title>
+      <link>https://www.pdfplatform.app/blog/akademik-makale-ozetleme-literatur</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/blog/akademik-makale-ozetleme-literatur</guid>
+      <pubDate>Fri, 03 Jul 2026 14:28:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/summarize-academic-papers" />
+      <description><![CDATA[Literatür taramasında en çok zaman, ilgisiz makaleleri elemekle kaybedilir. Yapay zekâ ile bir makalenin işinize yarayıp yaramadığını saniyelerde anlayın.]]></description>
+      <content:encoded><![CDATA[<p>Tez, ödev ya da araştırma için literatür taraması yaparken onlarca makaleyi tek tek okumak imkânsıza yakındır. Asıl beceri, hangi makalenin işinize yaradığını hızlıca ayıklamaktır.</p>
+<h2>Bir makalede hızlıca bakılacaklar</h2>
+<ul><li>Araştırma sorusu / hipotez: ne soruyor?</li><li>Yöntem: nasıl bir çalışma (deney, anket, meta-analiz)?</li><li>Bulgular: ne buldu?</li><li>Sonuç ve katkı: alana ne ekliyor, sınırlılıkları neler?</li></ul>
+<h2>Yapay zekâ ile eleme</h2>
+<p>PDF Platform'un AI Özet aracı akademik metni tanır ve araştırma sorusu, yöntem, bulgular ve sonuç ekseninde yapılandırılmış bir özet verir. Bir makalenin taramanıza uygun olup olmadığını okumadan görürsünüz.</p>
+<p><strong>AI Özet</strong> — Makalenin işinize yarayıp yaramadığını saniyelerde görün. <a href="https://www.pdfplatform.app/tools/pdf-ozetle">Aracı aç</a></p>
+<blockquote><p>Çok sayıda makaleniz varsa AI Toplu İşlem ile hepsini birden özetleyip tek bir belgede toplayabilir, taramanızı hızlandırabilirsiniz. İntihal/atıf kurallarına dikkat edin — özet, kaynağı okumak ve doğru atıf yapmak yerine geçmez.</p></blockquote>
+<h2>Taramayı üç aşamalı yapın</h2>
+<p>Deneyimli araştırmacılar bir makaleyi baştan sona okumaya hemen başlamaz. Yaygın yöntem, elemeyi kademelendirmektir: her aşamada daha az makaleye daha çok zaman ayırırsınız.</p>
+<ul><li>Birinci aşama — başlık ve özet: konuyla ilgisi yoksa burada elenir. Yüz makalenin yarısı genelde bu adımda düşer.</li><li>İkinci aşama — yapılandırılmış özet: araştırma sorusu, yöntem ve bulguları görün. Kalanın çoğu burada elenir.</li><li>Üçüncü aşama — tam okuma: yalnızca taramanıza gerçekten girecek makaleleri baştan sona okuyun ve not alın.</li></ul>
+<h2>Yöntem bölümünü neden atlamamalı?</h2>
+<p>Bulgular çarpıcı görünse bile, o bulgunun ne kadar güçlü olduğunu yöntem belirler. Elli kişilik bir anketle binlerce kişilik boylamsal bir çalışmanın aynı ağırlıkta aktarılması, literatür taramasının en sık eleştirilen yanıdır. Özet okurken örneklem büyüklüğü, çalışma tasarımı ve veri toplama biçimine bakmak, sonradan savunmada zorlanmanızı önler.</p>
+<h2>Sınırlılıklar ve çelişen bulgular</h2>
+<p>İyi bir literatür taraması yalnızca birbirini destekleyen çalışmaları sıralamaz; çelişen bulguları da gösterir. Makalenin kendi «sınırlılıklar» bölümü bu açıdan en değerli kısımdır, çünkü yazarın kendi çalışmasına koyduğu sınırı anlatır. Özetlerken bu bölümü ayrıca not almak, tartışma bölümünü yazarken işinizi kolaylaştırır.</p>
+<h2>Notlarınızı kaynağa bağlı tutun</h2>
+<p>Özetten aldığınız bir cümleyi hangi makaleden aldığınızı kaydetmezseniz, tez yazarken kaynağı yeniden aramak zorunda kalırsınız. Pratik bir düzen: her makale için tek satırlık künye, üç-dört maddelik özet ve sayfa numaralı doğrudan alıntılar. Toplu özetleme yaparken çıktıyı tek belgede toplamak bu düzeni kurmayı kolaylaştırır.</p>
+<h2>Yapay zekâ özetinin sınırı</h2>
+<p>Özet, makalenin iddiasını aktarır; o iddianın doğru olup olmadığını değerlendirmez. İstatistiksel bir hatayı, uygunsuz bir kontrol grubunu ya da abartılı bir genellemeyi yakalamak hâlâ okuyan kişinin işidir. Bu yüzden özet, elemeyi hızlandırmak için kullanılır — atıf vereceğiniz makaleyi okumadan atıf vermek akademik olarak savunulabilir değildir.</p>]]></content:encoded>
+      <category>Akademik</category>
+      <category>Özetleme</category>
+      <enclosure url="https://www.pdfplatform.app/covers/akademik-makale-ozetleme-literatur.png" type="image/png" length="62461" />
+      <media:content url="https://www.pdfplatform.app/covers/akademik-makale-ozetleme-literatur.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/covers/square/akademik-makale-ozetleme-literatur.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/covers/tall/akademik-makale-ozetleme-literatur.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/covers/akademik-makale-ozetleme-literatur.png" />
     </item>
   </channel>
 </rss>
