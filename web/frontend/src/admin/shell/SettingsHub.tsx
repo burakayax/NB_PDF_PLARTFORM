@@ -1,8 +1,8 @@
-import { ChevronRight, CreditCard, Globe, History, Image as ImageIcon, Search, ShieldCheck, Activity, Wrench, AlertTriangle } from "lucide-react";
+import { ChevronRight, CreditCard, Code2, Globe, History, Image as ImageIcon, Search, ShieldCheck, Activity, Wrench, AlertTriangle } from "lucide-react";
 import { useMemo, useState } from "react";
 import { SETTINGS_ENTRIES, type AdminTabId, type SettingsEntry } from "./panelNav";
 
-const ICONS = { globe: Globe, image: ImageIcon, wrench: Wrench, card: CreditCard, shield: ShieldCheck, pulse: Activity, history: History } as const;
+const ICONS = { globe: Globe, code: Code2, image: ImageIcon, wrench: Wrench, card: CreditCard, shield: ShieldCheck, pulse: Activity, history: History } as const;
 
 export function SettingsHub({ onOpen }: { onOpen: (tab: AdminTabId) => void }) {
   const [q, setQ] = useState("");

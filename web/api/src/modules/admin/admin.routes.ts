@@ -5,6 +5,7 @@ import { adminPaymentsSummaryController } from "./payments-summary.admin.js";
 import { adminPaytrStatusController } from "./payment-paytr-status.admin.js";
 import { adminCardListStatusController } from "./payment-card-list-status.admin.js";
 import { adminInvoiceActionController } from "./payment-invoice-action.admin.js";
+import { getAdminMarketingStats, getAdminToday } from "./admin-today.service.js";
 import { adminServiceStatusController } from "./service-status.admin.js";
 import { adminToolCallsController } from "./tool-calls.admin.js";
 import express, { Router } from "express";
@@ -96,6 +97,12 @@ export const adminRouter = Router();
 adminRouter.use(requireAdmin);
 
 adminRouter.get("/overview", asyncHandler(adminOverviewController));
+adminRouter.get("/marketing-stats", asyncHandler(async (_req, res) => {
+  res.json(await getAdminMarketingStats());
+}));
+adminRouter.get("/today", asyncHandler(async (req, res) => {
+  res.json(await getAdminToday(Number(req.query.days) || 1));
+}));
 adminRouter.get("/stats", asyncHandler(adminOverviewController));
 
 adminRouter.get("/tool-calls", asyncHandler(adminToolCallsController));

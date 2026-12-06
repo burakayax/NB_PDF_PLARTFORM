@@ -15,20 +15,20 @@ const TABS: Array<{ id: Tab; label: string }> = [
   { id: "account", label: "Hesap işlemleri" },
 ];
 
-const button = "rounded-xl border border-slate-600/60 px-3.5 py-2 text-sm font-semibold text-slate-100 hover:bg-slate-800 disabled:opacity-50";
-const primary = "rounded-xl bg-cyan-600 px-4 py-2 text-sm font-bold text-white hover:bg-cyan-500 disabled:opacity-60";
-const danger = "rounded-xl border border-red-500/40 bg-red-500/10 px-3.5 py-2 text-sm font-semibold text-red-100 hover:bg-red-500/20 disabled:opacity-50";
+const button = "rounded-xl border border-[var(--pv-cizgi)] px-3.5 py-2 text-sm font-semibold text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)] disabled:opacity-50";
+const primary = "rounded-xl bg-[var(--pv-dugme)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--pv-dugme)] disabled:opacity-60";
+const danger = "rounded-xl border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-3.5 py-2 text-sm font-semibold text-red-100 hover:bg-[var(--pv-kirmizi-z)] disabled:opacity-50";
 
 function Meter({ label, used, total }: { label: string; used: number; total: number | null }) {
   const ratio = total ? Math.min(100, Math.round((used / total) * 100)) : 0;
   return (
     <div>
       <div className="flex justify-between text-sm">
-        <span className="text-slate-300">{label}</span>
-        <span className="font-semibold text-white">{used} / {total ?? "sınırsız"}</span>
+        <span className="text-[var(--pv-yazi)]">{label}</span>
+        <span className="font-semibold text-[var(--pv-yazi)]">{used} / {total ?? "sınırsız"}</span>
       </div>
-      <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-800">
-        <div className={`h-full rounded-full ${ratio >= 90 ? "bg-amber-400" : "bg-cyan-500"}`} style={{ width: `${ratio}%` }} />
+      <div className="mt-1 h-2 overflow-hidden rounded-full bg-[var(--pv-yuzey2)]">
+        <div className={`h-full rounded-full ${ratio >= 90 ? "bg-amber-400" : "bg-[var(--pv-dugme)]"}`} style={{ width: `${ratio}%` }} />
       </div>
     </div>
   );
@@ -38,13 +38,13 @@ function Counts({ title, items, empty }: { title: string; items: Array<{ tool: s
   return (
     <AdminSection title={title}>
       {items.length === 0 ? (
-        <p className="text-sm text-slate-400">{empty}</p>
+        <p className="text-sm text-[var(--pv-soluk)]">{empty}</p>
       ) : (
         <ul className="space-y-1">
           {items.map((i) => (
             <li key={i.tool} className="flex justify-between gap-3 text-sm">
-              <span className="text-slate-200">{toolName(i.tool)}</span>
-              <span className="font-semibold text-white">{i.count}</span>
+              <span className="text-[var(--pv-yazi)]">{toolName(i.tool)}</span>
+              <span className="font-semibold text-[var(--pv-yazi)]">{i.count}</span>
             </li>
           ))}
         </ul>
@@ -130,27 +130,27 @@ export function DemoDetailPanel({
 
   return (
     <SlideOver open title={detail?.name || detail?.email || "Demo hesabı"} description={detail ? `${detail.email}${detail.company ? ` · ${detail.company}` : ""}` : undefined} onClose={onClose} widthClassName="max-w-3xl">
-      {error ? <p role="alert" className="mb-3 rounded-lg border border-red-500/35 bg-red-500/10 px-3 py-2 text-sm text-red-100">{error}</p> : null}
+      {error ? <p role="alert" className="mb-3 rounded-lg border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-3 py-2 text-sm text-red-100">{error}</p> : null}
       {!detail || !draft || !badge ? (
-        <p className="text-sm text-slate-400">{error ? "" : "Yükleniyor…"}</p>
+        <p className="text-sm text-[var(--pv-soluk)]">{error ? "" : "Yükleniyor…"}</p>
       ) : (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className={`rounded-full border px-3 py-1 text-xs font-bold ${badge.className}`}>{badge.label}</span>
-            <span className="text-sm text-slate-300">{PLAN_LABELS[detail.plan]}</span>
-            {detail.endingSoon ? <span className="rounded-full border border-amber-400/40 bg-amber-500/12 px-3 py-1 text-xs font-bold text-amber-200">Yakında bitiyor</span> : null}
+            <span className="text-sm text-[var(--pv-yazi)]">{PLAN_LABELS[detail.plan]}</span>
+            {detail.endingSoon ? <span className="rounded-full border border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] px-3 py-1 text-xs font-bold text-[var(--pv-sari)]">Yakında bitiyor</span> : null}
           </div>
 
           {editable ? (
             <nav className="flex flex-wrap gap-1.5" aria-label="Demo bölümleri">
               {TABS.map((t) => (
-                <button key={t.id} type="button" onClick={() => setTab(t.id)} className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${tab === t.id ? "border-cyan-400/60 bg-cyan-500/20 text-white" : "border-slate-700 text-slate-300 hover:bg-slate-800"}`}>
+                <button key={t.id} type="button" onClick={() => setTab(t.id)} className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${tab === t.id ? "border-[var(--pv-ana)] bg-[var(--pv-ana-z)] text-[var(--pv-yazi)]" : "border-[var(--pv-cizgi)] text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]"}`}>
                   {t.label}
                 </button>
               ))}
             </nav>
           ) : (
-            <p className="rounded-xl border border-slate-700/60 bg-slate-800/40 px-4 py-3 text-sm text-slate-300">
+            <p className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-4 py-3 text-sm text-[var(--pv-yazi)]">
               {detail.status === "CONVERTED"
                 ? `Bu kullanıcı ${adminDate(detail.convertedAt)} tarihinde gerçek müşteri oldu (${detail.convertedPlan ? PLAN_LABELS[detail.convertedPlan] : "—"}). Yönetimi "Kullanıcılar" ekranından yapılır.`
                 : "Bu demo hesabı silinmiş. Yasal olarak saklanan kayıtlar “demo” işaretiyle ayrı arşivdedir."}
@@ -177,31 +177,31 @@ export function DemoDetailPanel({
                     ] as Array<[string, string]>
                   ).map(([k, v]) => (
                     <div key={k}>
-                      <dt className="text-xs text-slate-400">{k}</dt>
-                      <dd className="break-words text-slate-100">{v}</dd>
+                      <dt className="text-xs text-[var(--pv-soluk)]">{k}</dt>
+                      <dd className="break-words text-[var(--pv-yazi)]">{v}</dd>
                     </div>
                   ))}
                 </dl>
-                {detail.emailError ? <p className="text-xs text-red-300">{detail.emailError}</p> : null}
+                {detail.emailError ? <p className="text-xs text-[var(--pv-kirmizi)]">{detail.emailError}</p> : null}
               </AdminSection>
 
               <AdminSection title="Onaylar ve izinler">
                 <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
                   <div>
-                    <dt className="text-xs text-slate-400">Şartlar ve KVKK onayı</dt>
-                    <dd className="text-slate-100">{detail.consentAcceptedAt ? adminDate(detail.consentAcceptedAt) : "Henüz verilmedi (ilk girişte istenir)"}</dd>
+                    <dt className="text-xs text-[var(--pv-soluk)]">Şartlar ve KVKK onayı</dt>
+                    <dd className="text-[var(--pv-yazi)]">{detail.consentAcceptedAt ? adminDate(detail.consentAcceptedAt) : "Henüz verilmedi (ilk girişte istenir)"}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-slate-400">Ticari ileti izni ve İYS</dt>
-                    <dd className="text-slate-100">{marketingText(detail.marketing)}</dd>
+                    <dt className="text-xs text-[var(--pv-soluk)]">Ticari ileti izni ve İYS</dt>
+                    <dd className="text-[var(--pv-yazi)]">{marketingText(detail.marketing)}</dd>
                   </div>
                   <div className="sm:col-span-2">
-                    <dt className="text-xs text-slate-400">Çerez seçimi (ilk giriş)</dt>
-                    <dd className="break-words text-slate-100">{detail.cookieChoice ?? "—"}</dd>
+                    <dt className="text-xs text-[var(--pv-soluk)]">Çerez seçimi (ilk giriş)</dt>
+                    <dd className="break-words text-[var(--pv-yazi)]">{detail.cookieChoice ?? "—"}</dd>
                   </div>
                 </dl>
                 {detail.marketing.iys === "pending" ? (
-                  <p className="rounded-lg border border-amber-500/30 bg-amber-500/[0.08] px-3 py-2 text-xs text-amber-100">Bu kayıt İYS yükleme listesinde. Yönetim paneli → "Onay kayıtları" ekranından dosyayı indirip İYS'ye yükleyin.</p>
+                  <p className="rounded-lg border border-[var(--pv-sari-c)] bg-amber-500/[0.08] px-3 py-2 text-xs text-[var(--pv-sari)]">Bu kayıt İYS yükleme listesinde. Yönetim paneli → "Onay kayıtları" ekranından dosyayı indirip İYS'ye yükleyin.</p>
                 ) : null}
               </AdminSection>
 
@@ -241,7 +241,7 @@ export function DemoDetailPanel({
                 <Meter label="İşlem" used={detail.usage.ops} total={detail.usage.opsTotal} />
                 {detail.config.ai.enabled ? <Meter label="Yapay zekâ hakkı" used={detail.usage.ai} total={detail.config.ai.totalCredits} /> : null}
                 {detail.config.ai.contractDeep ? <Meter label="Detaylı denetim kredisi" used={detail.deepUsed} total={detail.config.ai.deepCredits} /> : null}
-                <p className="text-xs text-slate-400">Yalnız sunucuda işlenen araçlar sayılır; cihazda çalışan araçlar bu sayılara girmez.</p>
+                <p className="text-xs text-[var(--pv-soluk)]">Yalnız sunucuda işlenen araçlar sayılır; cihazda çalışan araçlar bu sayılara girmez.</p>
               </AdminSection>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Counts title="Kullandığı araçlar" items={[...detail.toolUsage, ...detail.aiToolUsage]} empty="Henüz sunucu işlemi yok." />
@@ -249,7 +249,7 @@ export function DemoDetailPanel({
               </div>
               {detail.note ? (
                 <AdminSection title="Özel notunuz">
-                  <p className="whitespace-pre-wrap text-sm text-slate-200">{detail.note}</p>
+                  <p className="whitespace-pre-wrap text-sm text-[var(--pv-yazi)]">{detail.note}</p>
                 </AdminSection>
               ) : null}
             </>
@@ -263,13 +263,13 @@ export function DemoDetailPanel({
               <PaymentSection meta={meta} plan={draft.plan} config={draft.config} onChange={(config) => setDraft({ ...draft, config })} />
               <SecuritySection meta={meta} plan={draft.plan} config={draft.config} onChange={(config) => setDraft({ ...draft, config })} />
               <EndSection meta={meta} plan={draft.plan} config={draft.config} onChange={(config) => setDraft({ ...draft, config })} />
-              <div className="sticky -bottom-5 -mx-5 flex justify-end gap-2 border-t border-slate-800 bg-slate-900 px-5 py-3">
+              <div className="sticky -bottom-5 -mx-5 flex justify-end gap-2 border-t border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-5 py-3">
                 <button type="button" className={button} disabled={busy} onClick={() => setDraft(detail)}>Değişiklikleri geri al</button>
                 <button type="button" className={primary} disabled={busy} onClick={() => setConfirm({ title: "Ayarlar kaydedilsin mi?", message: "Yeni paket ve sınırlar kullanıcıda hemen geçerli olur; ekranı en geç 1 dakika içinde yenilenir.", run: async () => accept(await demoAdminApi.update(accessToken, id, { plan: draft.plan, config: draft.config })) })}>
                   Ayarları kaydet
                 </button>
               </div>
-              <p className="text-xs text-slate-400">Kaydettiğiniz ayarlar sunucuda hemen geçerli olur; kullanıcının ekranı en geç 1 dakika içinde yenilenir.</p>
+              <p className="text-xs text-[var(--pv-soluk)]">Kaydettiğiniz ayarlar sunucuda hemen geçerli olur; kullanıcının ekranı en geç 1 dakika içinde yenilenir.</p>
             </>
           ) : null}
 

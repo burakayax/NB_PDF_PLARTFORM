@@ -17,8 +17,10 @@ export type AdminTabId =
   | "media"
   | "settings"
   | "settings-hub"
+  | "settings-advanced"
   | "analytics"
   | "ratings"
+  | "blocked"
   | "journeys"
   | "consents"
   | "autoheal"
@@ -46,6 +48,7 @@ export const PANEL_PAGES: PanelPage[] = [
       { id: "users", label: "Kullanıcılar" },
       { id: "demo", label: "Demo hesapları" },
       { id: "ratings", label: "Puan ve yorumlar" },
+      { id: "blocked", label: "Engellenenler" },
     ],
   },
   {
@@ -90,13 +93,14 @@ export type SettingsEntry = {
   label: string;
   desc: string;
   target: AdminTabId;
-  icon: "globe" | "image" | "wrench" | "card" | "shield" | "pulse" | "history";
+  icon: "globe" | "code" | "image" | "wrench" | "card" | "shield" | "pulse" | "history";
   /** Aynı ayar sayfasında ek sekmeler. */
   tabs?: { id: AdminTabId; label: string }[];
 };
 
 export const SETTINGS_ENTRIES: SettingsEntry[] = [
-  { group: "Site", id: "site", label: "Site ve gelişmiş", desc: "Bakım modu, duyuru şeridi, tema ve dil, özellik anahtarları, sistem kontrolü", target: "settings", icon: "globe" },
+  { group: "Site", id: "site", label: "Site", desc: "Bakım modu, duyuru şeridi, tema ve dil, genel yazılar, iletişim hesapları", target: "settings", icon: "globe" },
+  { group: "Site", id: "gelismis", label: "Gelişmiş", desc: "Özellik anahtarları, beta özellikleri ve sistem kontrolü", target: "settings-advanced", icon: "code" },
   { group: "Site", id: "gorsel", label: "Ana sayfa ve görseller", desc: "Başlıklar, düğmeler, öne çıkanlar, logo, görsel yükleme", target: "content", icon: "image", tabs: [{ id: "content", label: "Ana sayfa yazıları" }, { id: "media", label: "Görseller" }] },
   { group: "Site", id: "arac", label: "Araçlar ve haklar", desc: "Araç kapatma, kredi maliyeti, araç kullanım özeti", target: "TOOLS", icon: "wrench" },
   { group: "Para ve yasal", id: "odeme", label: "Ödeme ve fatura", desc: "Ödeme alma, fatura kesme, yurt dışı anahtarları (Satışlar sayfasında)", target: "payments", icon: "card" },
@@ -110,6 +114,7 @@ const LEAF_TO_PAGE: Record<AdminTabId, PanelPageId> = {
   users: "musteriler",
   demo: "musteriler",
   ratings: "musteriler",
+  blocked: "musteriler",
   payments: "satislar",
   packages: "satislar",
   "cmd-coupons": "satislar",
@@ -120,6 +125,7 @@ const LEAF_TO_PAGE: Record<AdminTabId, PanelPageId> = {
   "cmd-social": "pazarlama",
   "settings-hub": "ayarlar",
   settings: "ayarlar",
+  "settings-advanced": "ayarlar",
   content: "ayarlar",
   media: "ayarlar",
   TOOLS: "ayarlar",

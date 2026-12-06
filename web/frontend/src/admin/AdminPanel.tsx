@@ -91,8 +91,12 @@ import {
   adminInputClass,
   type AdminSaveStripState,
 } from "./mosaic/adminPrimitives";
+import { describeAction } from "./activityText";
+import { ConfirmDialog } from "./payments/ConfirmDialog";
+import { BlockedEmailsTab } from "./users/BlockedEmailsTab";
 import { PanelShell } from "./shell/PanelShell";
 import { SubTabs, BackToSettings } from "./shell/SubTabs";
+import { MarketingKpis } from "./shell/MarketingKpis";
 import { SettingsHub } from "./shell/SettingsHub";
 import { TodayHome } from "./dashboard/TodayHome";
 import {
@@ -156,13 +160,13 @@ function BarTrend({ data, h = 100 }: { data: { date: string; totalOperations: nu
       {data.map((d) => (
         <div key={d.date} className="flex w-7 shrink-0 flex-col items-center gap-1">
           <div
-            className="w-full rounded-t bg-cyan-500/50"
+            className="w-full rounded-t bg-[var(--pv-ana-z)]"
             style={{
               height: `${Math.max(2, (d.totalOperations / max) * h)}px`,
             }}
             title={`${d.date}: ${d.totalOperations} işlem`}
           />
-          <span className="max-w-[4.5rem] rotate-45 whitespace-nowrap origin-top-left translate-y-3 text-[10px] font-semibold tracking-tight text-slate-200">
+          <span className="max-w-[4.5rem] rotate-45 whitespace-nowrap origin-top-left translate-y-3 text-[10px] font-semibold tracking-tight text-[var(--pv-yazi)]">
             {d.date.slice(5)}
           </span>
         </div>
@@ -178,7 +182,7 @@ function PageViewBarTrend({ data, h = 90 }: { data: { date: string; count: numbe
       {data.map((d) => (
         <div key={d.date} className="flex w-7 shrink-0 flex-col items-center gap-1">
           <div
-            className="w-full rounded-t bg-emerald-500/45"
+            className="w-full rounded-t bg-[var(--pv-yesil-z)]"
             style={{ height: `${Math.max(2, (d.count / max) * h)}px` }}
             title={`${d.date}: ${d.count} görüntüleme`}
           />
@@ -198,11 +202,11 @@ function HourBarTrend({ data, h = 72 }: { data: { hour: number; count: number }[
       {data.map((d) => (
         <div key={d.hour} className="flex w-5 shrink-0 flex-col items-center gap-1">
           <div
-            className="w-full rounded-t bg-violet-500/45"
+            className="w-full rounded-t bg-[var(--pv-ana-z)]"
             style={{ height: `${Math.max(2, (d.count / max) * h)}px` }}
             title={`${d.hour}:00 UTC — ${d.count} görüntüleme`}
           />
-          <span className="text-[9px] font-bold tabular-nums text-violet-100/90">{d.hour}</span>
+          <span className="text-[9px] font-bold tabular-nums text-[var(--pv-ana)]">{d.hour}</span>
         </div>
       ))}
     </div>
@@ -270,6 +274,8 @@ export function AdminPanel({
   const [bHtml, setBHtml] = useState("");
   const [bBatch, setBBatch] = useState(40);
   const [bBusy, setBBusy] = useState(false);
+  const [bConfirm, setBConfirm] = useState(false);
+  const [bResult, setBResult] = useState<string | null>(null);
   const [cBusy, setCBusy] = useState(false);
   const [cmdErr, setCmdErr] = useState<string | null>(null);
 
@@ -350,12 +356,13 @@ export function AdminPanel({
       <div className="px-4 py-6 md:px-8">
         {tab !== "dashboard" && tab !== "settings-hub" ? <SectionIntro tab={tab} /> : null}
         {cmdErr && ["cmd-mkt", "cmd-coupons"].includes(tab) ? (
-          <p className="mb-4 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-200">{cmdErr}</p>
+          <p className="mb-4 rounded-lg border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-3 py-2 text-sm text-[var(--pv-kirmizi)]">{cmdErr}</p>
         ) : null}
         {loadErr && tab === "dashboard" ? (
-          <p className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">{loadErr}</p>
+          <p className="mb-4 rounded-lg border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-3 py-2 text-sm text-[var(--pv-kirmizi)]">{loadErr}</p>
         ) : null}
 
+        {activePage === "pazarlama" && tab !== "cmd-social" ? <MarketingKpis accessToken={accessToken} /> : null}
         {tab === "dashboard" ? (
           overview ? (
             <TodayHome
@@ -376,9 +383,9 @@ export function AdminPanel({
         {tab === "cmd-mkt" && cmdMkt ? (
           <div className="max-w-5xl space-y-6">
             <div className="grid gap-4 lg:grid-cols-2">
-              <div className="rounded-2xl border border-slate-800/60 bg-slate-900/40 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-                <h2 className="text-sm font-semibold tracking-tight text-white">E-posta otomasyonu</h2>
-                <p className="mt-1 text-xs text-slate-400">Kullanıcıya kendiliğinden, tetikleyici bir olay üzerine giden e-postalar — siz göndermezsiniz, sistem otomatik gönderir.</p>
+              <div className="rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+                <h2 className="text-sm font-semibold tracking-tight text-[var(--pv-yazi)]">E-posta otomasyonu</h2>
+                <p className="mt-1 text-xs text-[var(--pv-soluk)]">Kullanıcıya kendiliğinden, tetikleyici bir olay üzerine giden e-postalar — siz göndermezsiniz, sistem otomatik gönderir.</p>
                 <div className="mt-5 space-y-4">
                   <AdminToggle
                     id="mkt-welcome"
@@ -421,13 +428,13 @@ export function AdminPanel({
                     />
                   </AdminField>
                 </div>
-                <p className="mt-3 rounded-xl border border-slate-700/60 bg-slate-800/30 px-3 py-2.5 text-[11px] leading-relaxed text-slate-400">
-                  ℹ️ <strong className="text-slate-300">Ödeme ekranından çıkan kullanıcıya gösterilen %15 indirim</strong> bundan tamamen AYRI, kendi başına çalışan bir sistemdir —
+                <p className="mt-3 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-3 py-2.5 text-[11px] leading-relaxed text-[var(--pv-soluk)]">
+                  ℹ️ <strong className="text-[var(--pv-yazi)]">Ödeme ekranından çıkan kullanıcıya gösterilen %15 indirim</strong> bundan tamamen AYRI, kendi başına çalışan bir sistemdir —
                   sabittir, yalnızca ilk satışta geçerlidir, burada değiştirilemez.
                 </p>
                 <button
                   type="button"
-                  className="mt-4 w-full rounded-xl bg-cyan-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-500"
+                  className="mt-4 w-full rounded-xl bg-[var(--pv-dugme)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--pv-dugme)]"
                   onClick={() =>
                     void putAdminEmailAutomation(accessToken, cmdMkt)
                       .then((r) => setCmdMkt(r.automation))
@@ -437,14 +444,14 @@ export function AdminPanel({
                   Otomasyonu kaydet
                 </button>
               </div>
-              <div className="rounded-2xl border border-amber-500/25 bg-gradient-to-b from-amber-950/40 to-slate-900/30 p-5 shadow-[inset_0_1px_0_rgba(252,211,77,0.12)]">
-                <h2 className="text-sm font-semibold text-amber-100">Kampanya yayını</h2>
-                <p className="mt-1 text-xs text-amber-200/90">Sizin elle yazıp gönderdiğiniz, tek seferlik toplu e-posta — dikkatli kullanın, tüm üyelere gider.</p>
+              <div className="rounded-2xl border border-[var(--pv-sari-c)] bg-gradient-to-b from-amber-950/40 to-slate-900/30 p-5 shadow-[inset_0_1px_0_rgba(252,211,77,0.12)]">
+                <h2 className="text-sm font-semibold text-[var(--pv-sari)]">Kampanya yayını</h2>
+                <p className="mt-1 text-xs text-[var(--pv-sari)]">Sizin elle yazıp gönderdiğiniz, tek seferlik toplu e-posta — dikkatli kullanın, tüm üyelere gider.</p>
                 <div className="mt-4">
                   <CampaignEditor subject={bSubj} onSubjectChange={setBSubj} html={bHtml} onHtmlChange={setBHtml} />
                 </div>
                 <div className="mt-3 flex items-center gap-2">
-                  <span className="text-xs text-amber-200/90">Parti boyutu</span>
+                  <span className="text-xs text-[var(--pv-sari)]">Parti boyutu</span>
                   <input
                     className={`${adminInputClass} w-24`}
                     type="number"
@@ -455,26 +462,42 @@ export function AdminPanel({
                 <button
                   type="button"
                   disabled={bBusy || bSubj.trim() === "" || bHtml.trim() === "" || bHtml === "<br>"}
-                  className="mt-4 w-full rounded-xl border border-amber-500/40 bg-amber-500/20 px-4 py-2.5 text-sm font-semibold text-amber-50 shadow-sm transition hover:bg-amber-500/30 disabled:opacity-40"
-                  onClick={() => {
-                    if (!window.confirm("Tüm kullanıcılara gönderilsin mi?")) {
-                      return;
-                    }
-                    setBBusy(true);
-                    setCmdErr(null);
-                    void postAdminMarketingBroadcast(accessToken, { subject: bSubj, html: bHtml, batchSize: bBatch })
-                      .then((r) => window.alert(`Gönderildi: ${r.sent}, hata: ${r.failedCount}`))
-                      .catch((e: Error) => setCmdErr(e.message))
-                      .finally(() => setBBusy(false));
-                  }}
+                  className="mt-4 w-full rounded-xl border border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] px-4 py-2.5 text-sm font-semibold text-amber-50 shadow-sm transition hover:bg-[var(--pv-sari-z)] disabled:opacity-40"
+                  onClick={() => setBConfirm(true)}
                 >
                   {bBusy ? "Gönderiliyor…" : "Gönder"}
                 </button>
+                {bResult ? (
+                  <p role="status" className="mt-3 rounded-lg border border-[var(--pv-yesil)]/40 bg-[var(--pv-yesil-z)] px-3 py-2 text-sm text-[var(--pv-yesil)]">{bResult}</p>
+                ) : null}
+                {bConfirm ? (
+                  <ConfirmDialog
+                    tone="danger"
+                    title="Tüm kullanıcılara gönderilsin mi?"
+                    subtitle={bSubj}
+                    points={["E-posta izin veren tüm üyelere gider.", "Gönderim geri alınamaz."]}
+                    confirmLabel="Evet, gönder"
+                    busy={bBusy}
+                    onCancel={() => setBConfirm(false)}
+                    onConfirm={() => {
+                      setBBusy(true);
+                      setCmdErr(null);
+                      setBResult(null);
+                      void postAdminMarketingBroadcast(accessToken, { subject: bSubj, html: bHtml, batchSize: bBatch })
+                        .then((r) => setBResult(`Gönderildi: ${r.sent}, hata: ${r.failedCount}`))
+                        .catch((e: Error) => setCmdErr(e.message))
+                        .finally(() => {
+                          setBBusy(false);
+                          setBConfirm(false);
+                        });
+                    }}
+                  />
+                ) : null}
               </div>
             </div>
           </div>
         ) : tab === "cmd-mkt" ? (
-          <p className="text-slate-400">Yükleniyor…</p>
+          <p className="text-[var(--pv-soluk)]">Yükleniyor…</p>
         ) : null}
 
         {tab === "cmd-coupons" ? (
@@ -503,9 +526,10 @@ export function AdminPanel({
           />
         ) : null}
         {tab === "media" ? <MediaTab accessToken={accessToken} onBindToCms={queueCmsMediaBind} /> : null}
-        {tab === "settings" ? (
-          <SettingsTab accessToken={accessToken} uiMode={uiMode} showSystemTOOLS={viewerRole === "ADMIN"} />
+        {tab === "settings" || tab === "settings-advanced" ? (
+          <SettingsTab accessToken={accessToken} uiMode={uiMode} part={tab === "settings" ? "site" : "advanced"} showSystemTOOLS={viewerRole === "ADMIN"} />
         ) : null}
+        {tab === "blocked" ? <BlockedEmailsTab accessToken={accessToken} /> : null}
         {tab === "analytics" ? <AnalyticsTab accessToken={accessToken} overview={overview} uiMode={uiMode} /> : null}
         {tab === "ratings" ? <ToolRatingsTab accessToken={accessToken} /> : null}
         {tab === "journeys" ? <UserJourneyTab accessToken={accessToken} /> : null}
@@ -823,8 +847,8 @@ function TOOLSTab({ accessToken, uiMode }: { accessToken: string; uiMode: AdminU
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-white">Araçlar — bakım & istatistik</h2>
-          <p className="mt-1 max-w-2xl text-sm text-slate-400">
+          <h2 className="text-lg font-semibold text-[var(--pv-yazi)]">Araçlar — bakım & istatistik</h2>
+          <p className="mt-1 max-w-2xl text-sm text-[var(--pv-soluk)]">
             {advanced
               ? "Bir aracı geçici KAPATMA (bakım) ve her aracın kullanım istatistiği. Aşağıdaki liste TÜM araçları içerir; kullanım sayısı yalnız kullanılan araçlarda görünür."
               : "Araç kullanım istatistikleri. Araç açma/kapama Gelişmiş moddadır. (Not: günlük kota kaldırıldı — araçlar sınırsız.)"}
@@ -833,35 +857,35 @@ function TOOLSTab({ accessToken, uiMode }: { accessToken: string; uiMode: AdminU
         <button
           type="button"
           onClick={() => void reload()}
-          className="rounded-xl border border-white/[0.12] px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-white/[0.05]"
+          className="rounded-xl border border-[var(--pv-cizgi)] px-3 py-2 text-xs font-semibold text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]"
         >
           Sunucudan yenile
         </button>
       </div>
 
       <AdminMutedBox>
-        Hangi aracın hangi planda açık olduğu <strong className="text-slate-200">Paketler</strong> sekmesindedir; burada bakım için araç kapatma, yükseltme mesajları ve kullanım özeti yönetilir.
+        Hangi aracın hangi planda açık olduğu <strong className="text-[var(--pv-yazi)]">Paketler</strong> sekmesindedir; burada bakım için araç kapatma, yükseltme mesajları ve kullanım özeti yönetilir.
       </AdminMutedBox>
 
-      {loadErr ? <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">{loadErr}</p> : null}
+      {loadErr ? <p className="rounded-lg border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-3 py-2 text-sm text-[var(--pv-kirmizi)]">{loadErr}</p> : null}
 
       {advanced ? (
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-semibold text-white">Araç kullanım özeti</h3>
-            <p className="mt-1 text-[12px] text-slate-400">
-              Yalnız <strong className="text-slate-200">giriş yapmış üyelerin</strong> sunucuya uğrayan işlemleri — misafirin cihazda çalışan araçları (birleştir/böl/döndür/sil/sırala/görsel→PDF) burada yoktur, <strong className="text-slate-200">Kullanıcı yolculuğu</strong> sekmesinde ayrıca gösterilir.
+            <h3 className="text-sm font-semibold text-[var(--pv-yazi)]">Araç kullanım özeti</h3>
+            <p className="mt-1 text-[12px] text-[var(--pv-soluk)]">
+              Yalnız <strong className="text-[var(--pv-yazi)]">giriş yapmış üyelerin</strong> sunucuya uğrayan işlemleri — misafirin cihazda çalışan araçları (birleştir/böl/döndür/sil/sırala/görsel→PDF) burada yoktur, <strong className="text-[var(--pv-yazi)]">Kullanıcı yolculuğu</strong> sekmesinde ayrıca gösterilir.
             </p>
           </div>
-          <div className="flex rounded-xl border border-white/[0.08] bg-black/30 p-1">
+          <div className="flex rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-1">
             {(["today", "week", "allTime"] as UsagePeriod[]).map((p) => (
               <button
                 key={p}
                 type="button"
                 onClick={() => setUsagePeriod(p)}
                 className={`rounded-lg px-3 py-1.5 text-[12px] font-semibold transition ${
-                  usagePeriod === p ? "bg-white/10 text-white" : "text-slate-400 hover:text-slate-300"
+                  usagePeriod === p ? "bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)]" : "text-[var(--pv-soluk)] hover:text-[var(--pv-yazi)]"
                 }`}
               >
                 {p === "today" ? "Bugün" : p === "week" ? "Bu hafta" : "En çok kullanılan"}
@@ -883,30 +907,30 @@ function TOOLSTab({ accessToken, uiMode }: { accessToken: string; uiMode: AdminU
       {advanced && planDefinitions && planDefinitions.length > 0 ? (
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-sm font-semibold text-white">Planlara göre izinli araçlar</h3>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 text-[10.5px] font-semibold text-emerald-300">
+            <h3 className="text-sm font-semibold text-[var(--pv-yazi)]">Planlara göre izinli araçlar</h3>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] px-2.5 py-1 text-[10.5px] font-semibold text-[var(--pv-yesil)]">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Canlı · Paket &amp; fiyat ile aynı kaynak
             </span>
           </div>
-          <p className="text-[12px] text-slate-400">
-            Salt görüntüleme — burada değişiklik yapılmaz. Gösterilen erişim, sitedeki gerçek izin kontrolüyle birebir aynıdır. Bir planın erişimini değiştirmek için <strong className="text-slate-200">Paket &amp; fiyat</strong> sekmesini kullanın.
+          <p className="text-[12px] text-[var(--pv-soluk)]">
+            Salt görüntüleme — burada değişiklik yapılmaz. Gösterilen erişim, sitedeki gerçek izin kontrolüyle birebir aynıdır. Bir planın erişimini değiştirmek için <strong className="text-[var(--pv-yazi)]">Paket &amp; fiyat</strong> sekmesini kullanın.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             {planDefinitions.map((p) => (
-              <div key={p.plan} className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
+              <div key={p.plan} className="rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-white">{p.plan}</span>
-                  <span className="shrink-0 rounded-full bg-cyan-500/10 px-2.5 py-1 text-[10.5px] font-semibold text-cyan-300 ring-1 ring-cyan-400/20">
+                  <span className="text-sm font-bold text-[var(--pv-yazi)]">{p.plan}</span>
+                  <span className="shrink-0 rounded-full bg-[var(--pv-ana-z)] px-2.5 py-1 text-[10.5px] font-semibold text-[var(--pv-ana)] ring-1 ring-cyan-400/20">
                     {p.dailyLimit === null ? "sınırsız" : `${p.dailyLimit}/gün`}
                   </span>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {p.allowedFeatures.length === 0 ? (
-                    <span className="text-[11px] text-slate-500">Bu planda açık araç yok.</span>
+                    <span className="text-[11px] text-[var(--pv-soluk)]">Bu planda açık araç yok.</span>
                   ) : (
                     p.allowedFeatures.map((fk) => (
-                      <span key={fk} className="rounded-lg bg-white/[0.05] px-2 py-1 text-[10.5px] text-slate-300">
+                      <span key={fk} className="rounded-lg bg-[var(--pv-yuzey2)] px-2 py-1 text-[10.5px] text-[var(--pv-yazi)]">
                         {pdfToolLabelTr(fk)}
                       </span>
                     ))
@@ -932,7 +956,7 @@ function TOOLSTab({ accessToken, uiMode }: { accessToken: string; uiMode: AdminU
               <label
                 key={fk}
                 className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-[12px] ${
-                  on ? "border-amber-500/40 bg-amber-500/15 text-amber-100" : "border-white/[0.08] bg-black/25 text-slate-200"
+                  on ? "border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] text-[var(--pv-sari)]" : "border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)]"
                 }`}
               >
                 <input
@@ -944,7 +968,7 @@ function TOOLSTab({ accessToken, uiMode }: { accessToken: string; uiMode: AdminU
                     else set.add(fk);
                     setFull({ ...full, adminOnlyFeatures: [...set] });
                   }}
-                  className="h-3.5 w-3.5 rounded border-white/30"
+                  className="h-3.5 w-3.5 rounded border-[var(--pv-cizgi)]"
                 />
                 {pdfToolLabelTr(fk)}
               </label>
@@ -963,7 +987,7 @@ function TOOLSTab({ accessToken, uiMode }: { accessToken: string; uiMode: AdminU
         <div className="space-y-4">
           {groupFeatureKeysByCategory(catalog).map((group) => (
             <div key={group.cat}>
-              <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-wider text-amber-200/80">{group.label}</p>
+              <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-wider text-[var(--pv-sari)]">{group.label}</p>
               <div className="flex flex-wrap gap-2">
                 {group.keys.map((fk) => {
                   const dis = Array.isArray(full.disabledFeatures) ? full.disabledFeatures : [];
@@ -972,7 +996,7 @@ function TOOLSTab({ accessToken, uiMode }: { accessToken: string; uiMode: AdminU
                     <label
                       key={fk}
                       className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-[12px] ${
-                        off ? "border-amber-500/40 bg-amber-500/15 text-amber-100" : "border-white/[0.08] bg-black/25 text-slate-200"
+                        off ? "border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] text-[var(--pv-sari)]" : "border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)]"
                       }`}
                     >
                       <input
@@ -984,7 +1008,7 @@ function TOOLSTab({ accessToken, uiMode }: { accessToken: string; uiMode: AdminU
                           else set.add(fk);
                           setFull({ ...full, disabledFeatures: [...set] });
                         }}
-                        className="h-3.5 w-3.5 rounded border-white/30"
+                        className="h-3.5 w-3.5 rounded border-[var(--pv-cizgi)]"
                       />
                       {pdfToolLabelTr(fk)}
                     </label>
@@ -1027,7 +1051,7 @@ function TOOLSTab({ accessToken, uiMode }: { accessToken: string; uiMode: AdminU
         <div className="grid gap-5 lg:grid-cols-2">
           <div className="space-y-4">
             {advanced ? (
-              <div className="rounded-xl border border-white/[0.08] bg-black/20 p-3">
+              <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-3">
                 <AdminField
                   label="İç not (yalnız yönetici)"
                   description="Yalnız bu ekranda görünür — hiçbir kullanıcıya, web sitesine veya masaüstü uygulamasına asla gitmez."
@@ -1069,21 +1093,21 @@ function TOOLSTab({ accessToken, uiMode }: { accessToken: string; uiMode: AdminU
                   setBusy(false);
                 }
               }}
-              className="rounded-xl bg-violet-600/70 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-40"
+              className="rounded-xl bg-violet-600/70 px-5 py-2.5 text-sm font-semibold text-[var(--pv-yazi)] disabled:opacity-40"
             >
               {busy ? "Kaydediliyor…" : "Araç ayarlarını kaydet"}
             </button>
           </div>
 
           {/* Canlı önizleme — admin yazarken anlık güncellenir. */}
-          <div className="rounded-2xl border border-violet-400/25 bg-gradient-to-br from-violet-500/[0.10] to-transparent p-5">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-violet-300">Canlı önizleme</p>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-slate-400">
+          <div className="rounded-2xl border border-[var(--pv-ana)] bg-gradient-to-br from-violet-500/[0.10] to-transparent p-5">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--pv-ana)]">Canlı önizleme</p>
+            <p className="mt-1.5 text-[11.5px] leading-relaxed text-[var(--pv-soluk)]">
               Masaüstü uygulamasında bekleme ekranı böyle görünür.{" "}
-              <strong className="text-amber-200">Web sitesinde şu an bu metin hiçbir yerde gösterilmiyor.</strong>
+              <strong className="text-[var(--pv-sari)]">Web sitesinde şu an bu metin hiçbir yerde gösterilmiyor.</strong>
             </p>
-            <div className="mt-4 rounded-2xl border border-white/10 bg-[#0b1220] p-4">
-              <p className="text-[13px] leading-snug text-slate-200">{ctaSubtitle.trim() || DEFAULT_UPGRADE_CTA_SUBTITLE}</p>
+            <div className="mt-4 rounded-2xl border border-[var(--pv-cizgi)] bg-[#0b1220] p-4">
+              <p className="text-[13px] leading-snug text-[var(--pv-yazi)]">{ctaSubtitle.trim() || DEFAULT_UPGRADE_CTA_SUBTITLE}</p>
               <button
                 type="button"
                 disabled
@@ -1093,13 +1117,13 @@ function TOOLSTab({ accessToken, uiMode }: { accessToken: string; uiMode: AdminU
               </button>
             </div>
             {!ctaLabel.trim() && !ctaSubtitle.trim() ? (
-              <p className="mt-2.5 text-[10.5px] text-slate-500">Henüz özelleştirilmedi — varsayılan metin gösteriliyor.</p>
+              <p className="mt-2.5 text-[10.5px] text-[var(--pv-soluk)]">Henüz özelleştirilmedi — varsayılan metin gösteriliyor.</p>
             ) : null}
           </div>
         </div>
       </AdminSection>
 
-      {msg ? <p className="text-sm text-slate-400">{msg}</p> : null}
+      {msg ? <p className="text-sm text-[var(--pv-soluk)]">{msg}</p> : null}
     </div>
   );
 }
@@ -1208,11 +1232,11 @@ function ContentTab({
   if (loadErr && !cms) {
     return (
       <div className="space-y-4">
-        <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">{loadErr}</p>
+        <p className="rounded-xl border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-4 py-3 text-sm text-rose-100">{loadErr}</p>
         <button
           type="button"
           onClick={() => void reload()}
-          className="rounded-xl border border-white/[0.12] px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-white/[0.06]"
+          className="rounded-xl border border-[var(--pv-cizgi)] px-4 py-2 text-sm font-semibold text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]"
         >
           Yeniden dene
         </button>
@@ -1221,23 +1245,23 @@ function ContentTab({
   }
 
   if (!cms) {
-    return <p className="text-slate-400">Sayfa içeriği yükleniyor…</p>;
+    return <p className="text-[var(--pv-soluk)]">Sayfa içeriği yükleniyor…</p>;
   }
 
   return (
     <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(320px,46vw)] xl:items-start">
       <div className="space-y-6">
         {loadErr ? (
-          <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-sm text-amber-100">
+          <p className="rounded-xl border border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] px-4 py-2 text-sm text-[var(--pv-sari)]">
             {loadErr} — formdaki veriler yerel kopyanızdır; kaydetmeden sunucuyu güncellemez.
           </p>
         ) : null}
 
-        <div className="flex flex-col gap-4 rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.08] p-4">
+        <div className="flex flex-col gap-4 rounded-2xl border border-[var(--pv-yesil)] bg-emerald-500/[0.08] p-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-semibold text-emerald-100">Sayfa düzenleyici</p>
-              <p className="mt-1 text-[12px] text-slate-400">
+              <p className="mt-1 text-[12px] text-[var(--pv-soluk)]">
                 {advanced
                   ? "Solda alanları değiştirin; sağda canlı sayfa güncellenir. Odaklandığınız bölüm önizlemede vurgulanır."
                   : "Başlık, düğmeler ve görseller — hızlı düzenleme. Çok dilli metinler ve araç kartları için Gelişmiş moda geçin."}
@@ -1247,7 +1271,7 @@ function ContentTab({
               <button
                 type="button"
                 onClick={() => void reload()}
-                className="rounded-xl border border-white/[0.12] bg-white/[0.04] px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-white/[0.08]"
+                className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-3 py-2 text-xs font-semibold text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]"
               >
                 Canlı veriyi geri yükle
               </button>
@@ -1266,7 +1290,7 @@ function ContentTab({
                   setSaveStrip("idle");
                   setSaveDetail(null);
                 }}
-                className="rounded-xl border border-white/[0.12] px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-white/[0.06] disabled:opacity-35"
+                className="rounded-xl border border-[var(--pv-cizgi)] px-3 py-2 text-xs font-semibold text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)] disabled:opacity-35"
               >
                 Son değişikliği geri al
               </button>
@@ -1274,14 +1298,14 @@ function ContentTab({
               <button
                 type="button"
                 onClick={() => setPreviewKey((k) => k + 1)}
-                className="rounded-xl bg-emerald-500/35 px-4 py-2 text-xs font-semibold text-emerald-50 ring-1 ring-emerald-400/40 hover:bg-emerald-500/45"
+                className="rounded-xl bg-[var(--pv-yesil-z)] px-4 py-2 text-xs font-semibold text-emerald-50 ring-1 ring-emerald-400/40 hover:bg-[var(--pv-yesil-z)]"
               >
                 Önizlemeyi yenile
               </button>
               <button
                 type="button"
                 onClick={() => window.open(previewOpenSrc, "_blank", "noopener,noreferrer")}
-                className="rounded-xl border border-white/[0.12] px-4 py-2 text-xs font-medium text-slate-200 hover:bg-white/[0.06]"
+                className="rounded-xl border border-[var(--pv-cizgi)] px-4 py-2 text-xs font-medium text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]"
               >
                 Sitede aç
               </button>
@@ -1292,7 +1316,7 @@ function ContentTab({
               type="checkbox"
               checked={livePreview}
               onChange={(e) => setLivePreview(e.target.checked)}
-              className="h-4 w-4 rounded border-emerald-400/40 bg-black/40"
+              className="h-4 w-4 rounded border-[var(--pv-yesil)] bg-[var(--pv-yuzey2)]"
             />
             Anlık önizleme (kaydetmeden sağda güncelle)
           </label>
@@ -1301,7 +1325,7 @@ function ContentTab({
         <AdminSaveStrip state={saveStrip} detail={saveDetail} />
 
         <AdminMutedBox>
-          Kutular <strong className="text-slate-200">canlıdaki gerçek metinle dolu</strong> gelir — üzerine yazarak değiştir. Bir kutuyu tamamen boşaltırsan o alan otomatik <strong className="text-slate-200">varsayılana</strong> döner. Her kutunun altında <strong className="text-slate-200">ne değiştirdiği</strong> yazar. Kaydedince ana sayfaya yansır.
+          Kutular <strong className="text-[var(--pv-yazi)]">canlıdaki gerçek metinle dolu</strong> gelir — üzerine yazarak değiştir. Bir kutuyu tamamen boşaltırsan o alan otomatik <strong className="text-[var(--pv-yazi)]">varsayılana</strong> döner. Her kutunun altında <strong className="text-[var(--pv-yazi)]">ne değiştirdiği</strong> yazar. Kaydedince ana sayfaya yansır.
           {!advanced ? " (İngilizce metinler + özellik kartları «Gelişmiş» moddadır.)" : null}
         </AdminMutedBox>
 
@@ -1350,8 +1374,8 @@ function ContentTab({
             </div>
             {advanced
               ? (["tr", "en"] as const).map((lang) => (
-                  <div key={lang} className="mt-6 rounded-xl border border-white/[0.06] bg-black/20 p-4">
-                    <p className="mb-4 text-[11px] font-bold uppercase tracking-wide text-cyan-300/90">
+                  <div key={lang} className="mt-6 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-4">
+                    <p className="mb-4 text-[11px] font-bold uppercase tracking-wide text-[var(--pv-ana)]">
                       {lang === "tr" ? "Türkçe" : "English"} — üst alan
                     </p>
                     <div className="grid gap-5 sm:grid-cols-2">
@@ -1429,13 +1453,13 @@ function ContentTab({
               />
             </AdminField>
             {(["tr", "en"] as const).map((lang) => (
-              <div key={lang} className="mt-4 space-y-4 rounded-xl border border-white/[0.06] bg-black/15 p-4">
-                <p className="text-[11px] font-bold uppercase tracking-wide text-cyan-300/90">
+              <div key={lang} className="mt-4 space-y-4 rounded-xl border border-[var(--pv-cizgi)] bg-black/15 p-4">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--pv-ana)]">
                   {lang === "tr" ? "Türkçe" : "English"} — kartlar
                 </p>
                 {[0, 1, 2].map((i) => (
-                  <div key={i} className="rounded-lg border border-white/[0.05] bg-black/20 p-3">
-                    <p className="mb-3 text-xs font-semibold text-slate-300">Kart {i + 1}</p>
+                  <div key={i} className="rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-3">
+                    <p className="mb-3 text-xs font-semibold text-[var(--pv-yazi)]">Kart {i + 1}</p>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <AdminField label="Kart başlığı" description="Kısa ve net bir başlık.">
                         <input
@@ -1471,12 +1495,12 @@ function ContentTab({
           variant="violet"
         >
           <AdminField label="Şeridi göster" description="Açıkken ziyaretçiler üstte mesajı görür.">
-            <label className="flex cursor-pointer items-center gap-3 text-sm text-slate-200">
+            <label className="flex cursor-pointer items-center gap-3 text-sm text-[var(--pv-yazi)]">
               <input
                 type="checkbox"
                 checked={cmsGetBool(cms, ["banner", "enabled"])}
                 onChange={(e) => patch((p) => cmsSetBool(p, ["banner", "enabled"], e.target.checked))}
-                className="h-4 w-4 rounded border-white/20 bg-black/40"
+                className="h-4 w-4 rounded border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)]"
               />
               Üst şerit aktif
             </label>
@@ -1501,12 +1525,12 @@ function ContentTab({
           variant="amber"
         >
           <AdminField label="Çalışma alanı şeridini göster" description="Araç sayfasının üstünde bilgi çubuğu.">
-            <label className="flex cursor-pointer items-center gap-3 text-sm text-slate-200">
+            <label className="flex cursor-pointer items-center gap-3 text-sm text-[var(--pv-yazi)]">
               <input
                 type="checkbox"
                 checked={cmsGetBool(cms, ["workspace", "bannerEnabled"])}
                 onChange={(e) => patch((p) => cmsSetBool(p, ["workspace", "bannerEnabled"], e.target.checked))}
-                className="h-4 w-4 rounded border-white/20 bg-black/40"
+                className="h-4 w-4 rounded border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)]"
               />
               Şerit gösterilsin
             </label>
@@ -1519,12 +1543,12 @@ function ContentTab({
               onChange={(e) => patch((p) => cmsSetStr(p, ["workspace", "bannerText"], e.target.value))}
             />
           </AdminField>
-          <div className="space-y-5 border-t border-white/[0.06] pt-5">
-            <p className="text-sm font-medium text-slate-200">Araç kartları (uygulama içi)</p>
-            <p className="text-[12px] text-slate-400">Boş bıraktığınız alanlarda varsayılan metinler kullanılır.</p>
+          <div className="space-y-5 border-t border-[var(--pv-cizgi)] pt-5">
+            <p className="text-sm font-medium text-[var(--pv-yazi)]">Araç kartları (uygulama içi)</p>
+            <p className="text-[12px] text-[var(--pv-soluk)]">Boş bıraktığınız alanlarda varsayılan metinler kullanılır.</p>
             {WORKSPACE_TOOL_IDS.map((tid) => (
-              <div key={tid} className="rounded-xl border border-white/[0.06] bg-black/25 p-4">
-                <p className="mb-3 text-xs font-semibold text-amber-100/90">{pdfToolLabelTr(tid)}</p>
+              <div key={tid} className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-4">
+                <p className="mb-3 text-xs font-semibold text-[var(--pv-sari)]">{pdfToolLabelTr(tid)}</p>
                 <div className="grid gap-4 sm:grid-cols-3">
                   <AdminField label="Başlık" description="Kartta görünen isim.">
                     <input
@@ -1592,7 +1616,7 @@ function ContentTab({
                     <button
                       type="button"
                       onClick={() => onOpenMediaLibrary()}
-                      className="shrink-0 rounded-xl border border-emerald-500/35 bg-emerald-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/25"
+                      className="shrink-0 rounded-xl border border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] px-4 py-2.5 text-xs font-semibold text-emerald-100 hover:bg-[var(--pv-yesil-z)]"
                     >
                       Medya kütüphanesi
                     </button>
@@ -1601,7 +1625,7 @@ function ContentTab({
                     <img
                       src={resolved}
                       alt=""
-                      className="mt-3 h-24 max-w-full rounded-lg border border-white/10 object-contain object-left"
+                      className="mt-3 h-24 max-w-full rounded-lg border border-[var(--pv-cizgi)] object-contain object-left"
                     />
                   ) : null}
                 </AdminField>
@@ -1699,24 +1723,24 @@ function ContentTab({
                 setBusy(false);
               }
             }}
-            className="rounded-xl bg-emerald-600/75 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-40"
+            className="rounded-xl bg-emerald-600/75 px-5 py-2.5 text-sm font-semibold text-[var(--pv-yazi)] disabled:opacity-40"
           >
             {busy ? "Kaydediliyor…" : "Değişiklikleri kaydet"}
           </button>
         </div>
       </div>
-      <div className="flex min-h-[min(520px,70vh)] flex-col rounded-2xl border border-white/[0.08] bg-black/30 p-3 xl:sticky xl:top-4 xl:max-h-[calc(100vh-5rem)]">
+      <div className="flex min-h-[min(520px,70vh)] flex-col rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-3 xl:sticky xl:top-4 xl:max-h-[calc(100vh-5rem)]">
         <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-300">Canlı önizleme</p>
-            <p className="mt-0.5 text-[10px] text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--pv-yazi)]">Canlı önizleme</p>
+            <p className="mt-0.5 text-[10px] text-[var(--pv-soluk)]">
               {livePreview ? "Taslak — henüz kaydetmediğiniz değişiklikler" : "Sunucudaki kayıtlı sürüm"}
             </p>
           </div>
           <button
             type="button"
             onClick={() => setPreviewKey((k) => k + 1)}
-            className="rounded-lg border border-emerald-500/35 bg-emerald-500/15 px-3 py-1.5 text-[11px] font-semibold text-emerald-100"
+            className="rounded-lg border border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] px-3 py-1.5 text-[11px] font-semibold text-emerald-100"
           >
             Yenile
           </button>
@@ -1726,7 +1750,7 @@ function ContentTab({
           ref={previewIframeRef}
           title="Sayfa önizlemesi"
           src={previewSrc}
-          className="min-h-[360px] min-w-0 flex-1 w-full rounded-xl border border-white/[0.06] bg-white"
+          className="min-h-[360px] min-w-0 flex-1 w-full rounded-xl border border-[var(--pv-cizgi)] bg-white"
         />
       </div>
     </div>
@@ -1738,8 +1762,11 @@ function SettingsTab({
   accessToken,
   showSystemTOOLS = false,
   uiMode,
+  part,
 }: {
   accessToken: string;
+  /** "site": bakım modu, görünüm, genel metinler. "advanced": hız sınırı ve sistem kontrolü. */
+  part: "site" | "advanced";
   showSystemTOOLS?: boolean;
   uiMode: AdminUiMode;
 }) {
@@ -1854,14 +1881,14 @@ function SettingsTab({
   return (
     <div className="space-y-6">
       {loadErr ? (
-        <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">{loadErr}</p>
+        <p className="rounded-xl border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-4 py-3 text-sm text-rose-100">{loadErr}</p>
       ) : null}
 
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => void reload()}
-          className="rounded-xl border border-white/[0.12] bg-white/[0.04] px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-white/[0.08]"
+          className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-4 py-2 text-xs font-semibold text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]"
         >
           Canlı veriyi geri yükle
         </button>
@@ -1869,26 +1896,28 @@ function SettingsTab({
 
       <AdminSaveStrip state={saveStrip} detail={saveDetail} />
 
+      {part === "site" ? (
+      <>
       {/* Bakım modu — bilinçli olarak toplu kaydetme akışının DIŞINDA:
           bu düğmeye basınca site AYNI ANDA bakıma girer/çıkar, "Ayarları
           kaydet"i beklemez. Acil durum anahtarı budur. */}
-      <div className="rounded-2xl border border-amber-400/25 bg-amber-500/[0.05] p-4">
+      <div className="rounded-2xl border border-[var(--pv-sari-c)] bg-amber-500/[0.05] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span>
-            <span className="font-semibold text-white">Bakım modu</span>
-            <span className="mt-0.5 block text-xs text-slate-400">
+            <span className="font-semibold text-[var(--pv-yazi)]">Bakım modu</span>
+            <span className="mt-0.5 block text-xs text-[var(--pv-soluk)]">
               Değiştirdiğiniz an ziyaretçilere yansır — kaydetmeye gerek yok, anında etkili. Her iki düğme de
               onay ister.
             </span>
           </span>
-          <div className="flex overflow-hidden rounded-xl border border-white/[0.12]">
+          <div className="flex overflow-hidden rounded-xl border border-[var(--pv-cizgi)]">
             <button
               type="button"
               disabled={maintenanceBusy}
               onClick={() => void setMaintenance(true)}
               aria-pressed={maintenanceMode}
               className={`px-4 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-40 ${
-                maintenanceMode ? "bg-amber-500 text-black" : "bg-black/25 text-slate-300 hover:bg-white/[0.06]"
+                maintenanceMode ? "bg-amber-500 text-black" : "bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]"
               }`}
             >
               Bakım Modu Açık
@@ -1899,7 +1928,7 @@ function SettingsTab({
               onClick={() => void setMaintenance(false)}
               aria-pressed={!maintenanceMode}
               className={`px-4 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-40 ${
-                !maintenanceMode ? "bg-emerald-500 text-black" : "bg-black/25 text-slate-300 hover:bg-white/[0.06]"
+                !maintenanceMode ? "bg-emerald-500 text-black" : "bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]"
               }`}
             >
               Bakım Modu Kapalı
@@ -1907,12 +1936,12 @@ function SettingsTab({
           </div>
         </div>
         {maintenanceForcedByEnv ? (
-          <p className="mt-2 rounded bg-amber-500/10 px-2 py-1.5 text-xs text-amber-300">
-            ⚠ Sunucudaki acil-durum anahtarı (<code className="rounded bg-black/40 px-1">MAINTENANCE_MODE</code>) açık —
+          <p className="mt-2 rounded bg-[var(--pv-sari-z)] px-2 py-1.5 text-xs text-[var(--pv-sari)]">
+            ⚠ Sunucudaki acil-durum anahtarı (<code className="rounded bg-[var(--pv-yuzey2)] px-1">MAINTENANCE_MODE</code>) açık —
             bunu kapatsanız bile site bakımda kalır. Normal kullanıma dönmek için bu anahtarı Render panelinden kapatın; bu env yalnızca acil durum içindir.
           </p>
         ) : null}
-        {maintenanceErr ? <p className="mt-2 text-xs text-rose-300">{maintenanceErr}</p> : null}
+        {maintenanceErr ? <p className="mt-2 text-xs text-[var(--pv-kirmizi)]">{maintenanceErr}</p> : null}
       </div>
 
       <AdminMutedBox>
@@ -1936,12 +1965,12 @@ function SettingsTab({
             </select>
           </AdminField>
           <AdminField label="Sayfa analitiği" description="Açıksa oturum açmış kullanıcıların sayfa görüntülemeleri raporlanır (çerez onayı gerekir).">
-            <label className="flex cursor-pointer items-center gap-3 text-sm text-slate-200">
+            <label className="flex cursor-pointer items-center gap-3 text-sm text-[var(--pv-yazi)]">
               <input
                 type="checkbox"
                 checked={analyticsEnabled}
                 onChange={(e) => setAnalyticsEnabled(e.target.checked)}
-                className="h-4 w-4 rounded border-white/20 bg-black/40"
+                className="h-4 w-4 rounded border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)]"
               />
               Analitiği etkinleştir
             </label>
@@ -1970,11 +1999,14 @@ function SettingsTab({
       >
         <p className="text-sm leading-relaxed text-amber-50/95">
           Veritabanındaki eski &quot;Bakım modu&quot; bayrağı kaldırıldı. Üretimde Vercel / barındırıcı panelinde API için{" "}
-          <code className="rounded bg-black/30 px-1.5 py-0.5 text-xs">MAINTENANCE_MODE=true</code> ayarlayıp yeniden dağıtın.
+          <code className="rounded bg-[var(--pv-yuzey2)] px-1.5 py-0.5 text-xs">MAINTENANCE_MODE=true</code> ayarlayıp yeniden dağıtın.
         </p>
       </AdminSection>
 
-      {advanced ? (
+      </>
+      ) : null}
+
+      {advanced && part === "advanced" ? (
       <AdminSection
         title="API güvenliği (hız sınırı)"
         description="Aynı IP’den dakikada izin verilen istek sayısı ve tekrarlı ihlalde geçici engel. Çok düşük değerler normal kullanıcıları etkileyebilir."
@@ -2012,7 +2044,7 @@ function SettingsTab({
       </AdminSection>
       ) : null}
 
-      {advanced ? (
+      {advanced && part === "site" ? (
       <AdminSection
         title="Genel site metinleri"
         description="Üst ve alt bilgide veya ortak bileşenlerde kullanılabilecek kısa metinler (tema destekliyorsa görünür)."
@@ -2092,15 +2124,17 @@ function SettingsTab({
             setBusy(false);
           }
         }}
-        className="rounded-xl bg-violet-700 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-40"
+        className="rounded-xl bg-[var(--pv-dugme)] px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-40"
       >
         {busy ? "Kaydediliyor…" : "Ayarları kaydet"}
       </button>
 
+      {part === "advanced" ? (
+      <>
       {showSystemTOOLS && advanced ? (
-        <div className="space-y-3 border-t border-white/[0.08] pt-8">
-          <h3 className="text-sm font-semibold text-white">Sistem kontrolü</h3>
-          <p className="text-[12px] text-slate-400">Yedek sürümler, denetim kaydı ve teknik bayraklar — yalnız tam yönetici.</p>
+        <div className="space-y-3 border-t border-[var(--pv-cizgi)] pt-8">
+          <h3 className="text-sm font-semibold text-[var(--pv-yazi)]">Sistem kontrolü</h3>
+          <p className="text-[12px] text-[var(--pv-soluk)]">Yedek sürümler, denetim kaydı ve teknik bayraklar — yalnız tam yönetici.</p>
           <SystemControlTab accessToken={accessToken} />
         </div>
       ) : showSystemTOOLS && !advanced ? (
@@ -2108,6 +2142,8 @@ function SettingsTab({
       ) : (
         <AdminMutedBox>Gelişmiş sistem araçları yalnız tam yönetici hesabında gösterilir.</AdminMutedBox>
       )}
+      </>
+      ) : null}
     </div>
   );
 }
@@ -2306,7 +2342,7 @@ function AnalyticsTab({
             <BosDurum metin="Huni verisi yüklenemedi." />
           )}
         </div>
-        <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
+        <p className="mt-2 text-[11px] leading-relaxed text-[var(--pv-soluk)]">
           Ücretsiz→ücretli dönüşüm sektörde genelde %2–5 arasında; sert kullanım
           sınırı olan ürünlerde %15'e kadar çıkabiliyor. Oran düşükse önce hangi
           basamakta kaybettiğimize bakılmalı — ödemeden önceki adımlar zayıfsa
@@ -2373,7 +2409,7 @@ function AnalyticsTab({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-[12px]">
                 <thead>
-                  <tr className="border-b border-white/[0.08] text-[11px] uppercase tracking-wide text-slate-400">
+                  <tr className="border-b border-[var(--pv-cizgi)] text-[11px] uppercase tracking-wide text-[var(--pv-soluk)]">
                     <th className="py-2 pr-3 font-semibold">Zaman</th>
                     <th className="py-2 pr-3 font-semibold">Araç</th>
                     <th className="py-2 pr-3 font-semibold">Kullanıcı</th>
@@ -2383,18 +2419,18 @@ function AnalyticsTab({
                 </thead>
                 <tbody>
                   {downloadLogs.map((row) => (
-                    <tr key={row.id} className="border-b border-white/[0.04] hover:bg-white/[0.02]">
-                      <td className="py-2 pr-3 font-mono text-[11px] text-slate-400">
+                    <tr key={row.id} className="border-b border-[var(--pv-cizgi)] hover:bg-[var(--pv-yuzey)]">
+                      <td className="py-2 pr-3 font-mono text-[11px] text-[var(--pv-soluk)]">
                         {row.createdAt.slice(0, 19).replace("T", " ")}
                       </td>
-                      <td className="py-2 pr-3 text-slate-200">{pdfToolLabelTr(row.toolId)}</td>
-                      <td className="max-w-[200px] truncate py-2 pr-3 text-slate-300">{row.userEmail}</td>
+                      <td className="py-2 pr-3 text-[var(--pv-yazi)]">{pdfToolLabelTr(row.toolId)}</td>
+                      <td className="max-w-[200px] truncate py-2 pr-3 text-[var(--pv-yazi)]">{row.userEmail}</td>
                       <td className="py-2 pr-3">
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                             String(row.status).toUpperCase() === "SUCCESS"
-                              ? "bg-emerald-500/15 text-emerald-300"
-                              : "bg-rose-500/15 text-rose-300"
+                              ? "bg-[var(--pv-yesil-z)] text-[var(--pv-yesil)]"
+                              : "bg-[var(--pv-kirmizi-z)] text-[var(--pv-kirmizi)]"
                           }`}
                         >
                           {row.status}
@@ -2403,7 +2439,7 @@ function AnalyticsTab({
                       <td className="py-2">
                         <button
                           type="button"
-                          className="rounded-lg border border-white/[0.1] px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition hover:border-cyan-400/40 hover:text-cyan-200"
+                          className="rounded-lg border border-[var(--pv-cizgi)] px-2.5 py-1 text-[11px] font-semibold text-[var(--pv-yazi)] transition hover:border-[var(--pv-ana)] hover:text-[var(--pv-ana)]"
                           onClick={() => void downloadAdminDownloadLogProof(accessToken, row.id)}
                         >
                           İndir
@@ -2418,8 +2454,6 @@ function AnalyticsTab({
         </Katlanir>
 
         <ContractReviewAdminSection accessToken={accessToken} />
-        <ServiceStatusSection accessToken={accessToken} />
-        <ToolCallsSection accessToken={accessToken} />
         <DisputeAdminSection accessToken={accessToken} />
 
         {advanced && (
@@ -2429,14 +2463,14 @@ function AnalyticsTab({
                 type="date"
                 value={from}
                 onChange={(e) => setFrom(e.target.value)}
-                className="rounded-xl border border-white/[0.1] bg-black/40 px-3 py-2 text-[12px] font-semibold text-slate-100"
+                className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-3 py-2 text-[12px] font-semibold text-[var(--pv-yazi)]"
               />
-              <span className="text-slate-400">→</span>
+              <span className="text-[var(--pv-soluk)]">→</span>
               <input
                 type="date"
                 value={to}
                 onChange={(e) => setTo(e.target.value)}
-                className="rounded-xl border border-white/[0.1] bg-black/40 px-3 py-2 text-[12px] font-semibold text-slate-100"
+                className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-3 py-2 text-[12px] font-semibold text-[var(--pv-yazi)]"
               />
               <button
                 type="button"
@@ -2448,7 +2482,7 @@ function AnalyticsTab({
                 Kullanım CSV indir
               </button>
             </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
+            <p className="mt-2 text-[11px] leading-relaxed text-[var(--pv-soluk)]">
               Satırlar: kullanıcı başına günlük kullanım, işlem sayıları ve son kullanılan araç.
             </p>
           </Katlanir>
@@ -2478,9 +2512,9 @@ function AnalyticsTab({
       </section>
 
       <AdminMutedBox>
-        Bu sekme <strong className="text-slate-200">salt okunur</strong> raporlardır. Yükseltme
+        Bu sekme <strong className="text-[var(--pv-yazi)]">salt okunur</strong> raporlardır. Yükseltme
         düğmesi ve açıklama metinlerini düzenlemek için{" "}
-        <strong className="text-slate-200">Araçlar</strong> sekmesini kullanın.
+        <strong className="text-[var(--pv-yazi)]">Araçlar</strong> sekmesini kullanın.
         {!advanced ? " Saat grafiği, ham seri ve CSV dışa aktarma Gelişmiş moddadır." : null}
       </AdminMutedBox>
     </div>
@@ -2512,16 +2546,16 @@ function MediaTab({
   return (
     <div className="space-y-6">
       <AdminMutedBox>
-        Dosyalar güvenli depoda saklanır; size kalıcı bir bağlantı verilir. <strong className="text-slate-200">İçerik</strong> sekmesindeki görsel alanlarına bağlamak için satırdaki{" "}
-        <strong className="text-slate-200">CMS’e bağla</strong> düğmesini kullanın (karşılama görseli, logo, iki ekran görüntüsü).
+        Dosyalar güvenli depoda saklanır; size kalıcı bir bağlantı verilir. <strong className="text-[var(--pv-yazi)]">İçerik</strong> sekmesindeki görsel alanlarına bağlamak için satırdaki{" "}
+        <strong className="text-[var(--pv-yazi)]">CMS’e bağla</strong> düğmesini kullanın (karşılama görseli, logo, iki ekran görüntüsü).
       </AdminMutedBox>
-      <div className="rounded-2xl border border-cyan-500/20 bg-cyan-500/[0.06] p-4">
-        <h2 className="text-sm font-semibold text-cyan-100">Dosya yükleme</h2>
-        <p className="mt-1 text-sm text-slate-400">
+      <div className="rounded-2xl border border-[var(--pv-ana)] bg-cyan-500/[0.06] p-4">
+        <h2 className="text-sm font-semibold text-[var(--pv-ana)]">Dosya yükleme</h2>
+        <p className="mt-1 text-sm text-[var(--pv-soluk)]">
           Logo veya ekran görüntüsü yükleyin; liste altında adresi kopyalayabilir veya doğrudan sayfa içeriğine bağlayabilirsiniz.
         </p>
       </div>
-      <label className="flex max-w-md cursor-pointer flex-col gap-2 rounded-xl border border-dashed border-white/20 bg-black/30 px-4 py-6 text-center text-xs text-slate-400">
+      <label className="flex max-w-md cursor-pointer flex-col gap-2 rounded-xl border border-dashed border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-4 py-6 text-center text-xs text-[var(--pv-soluk)]">
         <input
           type="file"
           accept="image/*,application/pdf"
@@ -2544,13 +2578,13 @@ function MediaTab({
             }
           }}
         />
-        <span className="font-semibold text-slate-200">{busy ? "Yükleniyor…" : "Yüklemek için tıklayın"}</span>
+        <span className="font-semibold text-[var(--pv-yazi)]">{busy ? "Yükleniyor…" : "Yüklemek için tıklayın"}</span>
         <span>PNG, JPG, WebP, GIF, SVG, PDF — en fazla 12 MB</span>
       </label>
-      {msg ? <p className="text-xs text-slate-400">{msg}</p> : null}
-      <div className="overflow-x-auto rounded-xl border border-white/[0.08]">
+      {msg ? <p className="text-xs text-[var(--pv-soluk)]">{msg}</p> : null}
+      <div className="overflow-x-auto rounded-xl border border-[var(--pv-cizgi)]">
         <table className="w-full min-w-[560px] text-left text-xs">
-          <thead className="border-b border-white/[0.08] text-slate-400">
+          <thead className="border-b border-[var(--pv-cizgi)] text-[var(--pv-soluk)]">
             <tr>
               <th className="px-3 py-2">Önizleme</th>
               <th className="px-3 py-2">URL</th>
@@ -2563,22 +2597,22 @@ function MediaTab({
               const fullUrl = a.url.startsWith("http") ? a.url : `${base}${a.url}`;
               const isImg = a.mimeType.startsWith("image/");
               return (
-                <tr key={a.id} className="border-b border-white/[0.05]">
+                <tr key={a.id} className="border-b border-[var(--pv-cizgi)]">
                   <td className="px-3 py-2">
                     {isImg ? (
                       <img src={fullUrl} alt="" className="h-12 w-16 rounded object-cover" />
                     ) : (
-                      <span className="text-slate-400">PDF</span>
+                      <span className="text-[var(--pv-soluk)]">PDF</span>
                     )}
                   </td>
-                  <td className="max-w-[min(280px,40vw)] truncate px-3 py-2 font-mono text-[10px] text-slate-400">{fullUrl}</td>
-                  <td className="px-3 py-2 text-slate-400">{Math.round(a.byteSize / 1024)} KB</td>
+                  <td className="max-w-[min(280px,40vw)] truncate px-3 py-2 font-mono text-[10px] text-[var(--pv-soluk)]">{fullUrl}</td>
+                  <td className="px-3 py-2 text-[var(--pv-soluk)]">{Math.round(a.byteSize / 1024)} KB</td>
                   <td className="px-3 py-2">
                     <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap">
                       <button
                         type="button"
                         onClick={() => void navigator.clipboard.writeText(fullUrl)}
-                        className="rounded-lg bg-cyan-500/20 px-2 py-1 text-[11px] font-semibold text-cyan-100"
+                        className="rounded-lg bg-[var(--pv-ana-z)] px-2 py-1 text-[11px] font-semibold text-[var(--pv-ana)]"
                       >
                         URL kopyala
                       </button>
@@ -2587,28 +2621,28 @@ function MediaTab({
                           <button
                             type="button"
                             onClick={() => onBindToCms("hero", fullUrl)}
-                            className="rounded-lg border border-emerald-500/35 bg-emerald-500/15 px-2 py-1 text-[10px] font-semibold text-emerald-100"
+                            className="rounded-lg border border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] px-2 py-1 text-[10px] font-semibold text-emerald-100"
                           >
                             Hero
                           </button>
                           <button
                             type="button"
                             onClick={() => onBindToCms("logo", fullUrl)}
-                            className="rounded-lg border border-emerald-500/35 bg-emerald-500/15 px-2 py-1 text-[10px] font-semibold text-emerald-100"
+                            className="rounded-lg border border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] px-2 py-1 text-[10px] font-semibold text-emerald-100"
                           >
                             Logo
                           </button>
                           <button
                             type="button"
                             onClick={() => onBindToCms("screenshot1", fullUrl)}
-                            className="rounded-lg border border-emerald-500/35 bg-emerald-500/15 px-2 py-1 text-[10px] font-semibold text-emerald-100"
+                            className="rounded-lg border border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] px-2 py-1 text-[10px] font-semibold text-emerald-100"
                           >
                             Görüntü 1
                           </button>
                           <button
                             type="button"
                             onClick={() => onBindToCms("screenshot2", fullUrl)}
-                            className="rounded-lg border border-emerald-500/35 bg-emerald-500/15 px-2 py-1 text-[10px] font-semibold text-emerald-100"
+                            className="rounded-lg border border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] px-2 py-1 text-[10px] font-semibold text-emerald-100"
                           >
                             Görüntü 2
                           </button>
@@ -2621,7 +2655,7 @@ function MediaTab({
             })}
           </tbody>
         </table>
-        {items.length === 0 ? <p className="p-4 text-center text-xs text-slate-400">Henüz dosya yok.</p> : null}
+        {items.length === 0 ? <p className="p-4 text-center text-xs text-[var(--pv-soluk)]">Henüz dosya yok.</p> : null}
       </div>
     </div>
   );
@@ -2649,7 +2683,7 @@ function AuditLogTab({ accessToken }: { accessToken: string }) {
     ? rows.filter(
         (r) =>
           r.userEmail.toLowerCase().includes(q.toLowerCase()) ||
-          r.action.toLowerCase().includes(q.toLowerCase()) ||
+          r.action.toLowerCase().includes(q.toLowerCase()) || describeAction(r.action).toLowerCase().includes(q.toLowerCase()) ||
           r.summary.toLowerCase().includes(q.toLowerCase()),
       )
     : rows;
@@ -2658,11 +2692,11 @@ function AuditLogTab({ accessToken }: { accessToken: string }) {
     new Date(s).toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" });
 
   const actionColor = (action: string) => {
-    if (action.includes("delete") || action.includes("reset")) return "text-rose-300";
-    if (action.includes("create") || action.includes("grant")) return "text-emerald-300";
-    if (action.includes("update") || action.includes("patch") || action.includes("put")) return "text-cyan-300";
-    if (action.includes("block")) return "text-amber-300";
-    return "text-slate-300";
+    if (action.includes("delete") || action.includes("reset")) return "text-[var(--pv-kirmizi)]";
+    if (action.includes("create") || action.includes("grant")) return "text-[var(--pv-yesil)]";
+    if (action.includes("update") || action.includes("patch") || action.includes("put")) return "text-[var(--pv-ana)]";
+    if (action.includes("block")) return "text-[var(--pv-sari)]";
+    return "text-[var(--pv-yazi)]";
   };
 
   return (
@@ -2677,22 +2711,22 @@ function AuditLogTab({ accessToken }: { accessToken: string }) {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="E-posta, işlem veya özet ara…"
-          className="flex-1 rounded-xl border border-slate-700/60 bg-slate-900/50 px-3 py-2 text-sm text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-500/50"
+          className="flex-1 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-3 py-2 text-sm text-[var(--pv-yazi)] placeholder:text-[var(--pv-soluk)] focus:outline-none focus:ring-1 focus:ring-cyan-500/50"
         />
-        <span className="shrink-0 text-xs text-slate-400">{filtered.length} kayıt</span>
+        <span className="shrink-0 text-xs text-[var(--pv-soluk)]">{filtered.length} kayıt</span>
       </div>
 
       {loading ? (
         <div className="flex justify-center py-12">
-          <div className="h-7 w-7 animate-spin rounded-full border-2 border-cyan-500 border-t-transparent" />
+          <div className="h-7 w-7 animate-spin rounded-full border-2 border-[var(--pv-ana)] border-t-transparent" />
         </div>
       ) : filtered.length === 0 ? (
-        <p className="py-10 text-center text-sm text-slate-400">Kayıt bulunamadı.</p>
+        <p className="py-10 text-center text-sm text-[var(--pv-soluk)]">Kayıt bulunamadı.</p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-white/[0.07]">
+        <div className="overflow-x-auto rounded-2xl border border-[var(--pv-cizgi)]">
           <table className="w-full min-w-[700px] text-xs">
             <thead>
-              <tr className="border-b border-white/[0.08] text-left text-slate-400">
+              <tr className="border-b border-[var(--pv-cizgi)] text-left text-[var(--pv-soluk)]">
                 <th className="px-4 py-2.5 font-semibold">Tarih</th>
                 <th className="px-4 py-2.5 font-semibold">Kullanıcı</th>
                 <th className="px-4 py-2.5 font-semibold">İşlem</th>
@@ -2702,12 +2736,12 @@ function AuditLogTab({ accessToken }: { accessToken: string }) {
             </thead>
             <tbody>
               {filtered.map((row) => (
-                <tr key={row.id} className="border-b border-white/[0.04] hover:bg-white/[0.02]">
-                  <td className="px-4 py-2 font-mono text-slate-400 whitespace-nowrap">{fmtDate(row.createdAt)}</td>
-                  <td className="px-4 py-2 text-slate-300 whitespace-nowrap">{row.userEmail}</td>
-                  <td className={`px-4 py-2 font-mono font-semibold whitespace-nowrap ${actionColor(row.action)}`}>{row.action}</td>
-                  <td className="max-w-[140px] truncate px-4 py-2 font-mono text-slate-400">{row.targetKey ?? "—"}</td>
-                  <td className="max-w-[280px] truncate px-4 py-2 text-slate-300">{row.summary}</td>
+                <tr key={row.id} className="border-b border-[var(--pv-cizgi)] hover:bg-[var(--pv-yuzey)]">
+                  <td className="px-4 py-2 font-mono text-[var(--pv-soluk)] whitespace-nowrap">{fmtDate(row.createdAt)}</td>
+                  <td className="px-4 py-2 text-[var(--pv-yazi)] whitespace-nowrap">{row.userEmail}</td>
+                  <td className={`px-4 py-2 font-semibold whitespace-nowrap ${actionColor(row.action)}`} title={row.action}>{describeAction(row.action)}</td>
+                  <td className="max-w-[140px] truncate px-4 py-2 font-mono text-[var(--pv-soluk)]">{row.targetKey ?? "—"}</td>
+                  <td className="max-w-[280px] truncate px-4 py-2 text-[var(--pv-yazi)]">{row.summary}</td>
                 </tr>
               ))}
             </tbody>

@@ -69,7 +69,7 @@ describe("PaymentsTab — ödemeler ve iade", () => {
     render(<PaymentsTab accessToken="t" />);
     expect(await screen.findByText("Ayşe Yılmaz")).toBeTruthy();
     expect(screen.getByText("ayse@ornek.com")).toBeTruthy();
-    expect(screen.getAllByText("Tamamlandı").some((el) => el.tagName === "SPAN")).toBe(true);
+    expect(screen.getAllByText("Ödendi").some((el) => el.tagName === "SPAN")).toBe(true);
     expect(screen.getAllByText(/129,00/).length).toBeGreaterThan(0);
   });
 

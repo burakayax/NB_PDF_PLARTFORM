@@ -35,7 +35,7 @@ function MiniSparkline({ data }: { data: number[] }) {
   });
   const d = `M ${pts.join(" L ")}`;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="h-9 w-full text-slate-400/90" preserveAspectRatio="none">
+    <svg viewBox={`0 0 ${w} ${h}`} className="h-9 w-full text-[var(--pv-soluk)]" preserveAspectRatio="none">
       <defs>
         <linearGradient id="sparkfill" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="currentColor" stopOpacity="0.25" />
@@ -47,7 +47,7 @@ function MiniSparkline({ data }: { data: number[] }) {
         fill="url(#sparkfill)"
         className="text-cyan-500/30"
       />
-      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.5" className="text-cyan-400/80" vectorEffect="non-scaling-stroke" />
+      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.5" className="text-[var(--pv-ana)]" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
@@ -55,7 +55,7 @@ function MiniSparkline({ data }: { data: number[] }) {
 export function MosaicStatCard({ label, value, sub, icon: Icon, spark, trendLabel, accent }: Props) {
   return (
     <div
-      className="group relative overflow-hidden rounded-2xl border border-slate-700/40 bg-slate-800/40 p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04),inset_0_-1px_0_0_rgba(0,0,0,0.2)]"
+      className="group relative overflow-hidden rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04),inset_0_-1px_0_0_rgba(0,0,0,0.2)]"
     >
       <div
         className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${accentGlow[accent]} opacity-90`}
@@ -63,16 +63,16 @@ export function MosaicStatCard({ label, value, sub, icon: Icon, spark, trendLabe
       />
       <div className="relative flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{label}</p>
-          <p className="mt-1.5 text-2xl font-semibold tabular-nums tracking-tight text-white md:text-3xl">{value}</p>
-          {sub ? <p className="mt-1 text-xs text-slate-400">{sub}</p> : null}
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--pv-soluk)]">{label}</p>
+          <p className="mt-1.5 text-2xl font-semibold tabular-nums tracking-tight text-[var(--pv-yazi)] md:text-3xl">{value}</p>
+          {sub ? <p className="mt-1 text-xs text-[var(--pv-soluk)]">{sub}</p> : null}
         </div>
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800/80 text-slate-300 ring-1 ring-white/[0.06]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)] ring-1 ring-white/[0.06]">
           <Icon className="h-5 w-5" />
         </div>
       </div>
-      <div className="relative mt-4 border-t border-slate-700/30 pt-3">
-        <div className="mb-1 flex items-center justify-between text-[10px] font-medium uppercase tracking-wide text-slate-400">
+      <div className="relative mt-4 border-t border-[var(--pv-cizgi)] pt-3">
+        <div className="mb-1 flex items-center justify-between text-[10px] font-medium uppercase tracking-wide text-[var(--pv-soluk)]">
           <span className="flex items-center gap-1">
             <TrendingUp className="h-3 w-3" />
             {trendLabel ?? "7 gün"}

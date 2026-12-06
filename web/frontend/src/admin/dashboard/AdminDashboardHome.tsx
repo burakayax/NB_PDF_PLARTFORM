@@ -46,10 +46,10 @@ function pctDelta(cur: number, prev: number): number | null {
 }
 
 const ACCENT = {
-  violet: { text: "text-violet-300", ring: "ring-violet-400/25", bg: "bg-violet-500/10", bar: "bg-violet-400", stroke: "rgb(167 139 250)" },
-  cyan: { text: "text-cyan-300", ring: "ring-cyan-400/25", bg: "bg-cyan-500/10", bar: "bg-cyan-400", stroke: "rgb(34 211 238)" },
-  emerald: { text: "text-emerald-300", ring: "ring-emerald-400/25", bg: "bg-emerald-500/10", bar: "bg-emerald-400", stroke: "rgb(16 185 129)" },
-  amber: { text: "text-amber-300", ring: "ring-amber-400/25", bg: "bg-amber-500/10", bar: "bg-amber-400", stroke: "rgb(251 191 36)" },
+  violet: { text: "text-[var(--pv-ana)]", ring: "ring-violet-400/25", bg: "bg-[var(--pv-ana-z)]", bar: "bg-violet-400", stroke: "rgb(167 139 250)" },
+  cyan: { text: "text-[var(--pv-ana)]", ring: "ring-cyan-400/25", bg: "bg-[var(--pv-ana-z)]", bar: "bg-cyan-400", stroke: "rgb(34 211 238)" },
+  emerald: { text: "text-[var(--pv-yesil)]", ring: "ring-emerald-400/25", bg: "bg-[var(--pv-yesil-z)]", bar: "bg-emerald-400", stroke: "rgb(16 185 129)" },
+  amber: { text: "text-[var(--pv-sari)]", ring: "ring-amber-400/25", bg: "bg-[var(--pv-sari-z)]", bar: "bg-amber-400", stroke: "rgb(251 191 36)" },
 } as const;
 type Accent = keyof typeof ACCENT;
 
@@ -76,18 +76,18 @@ function KpiCard({ label, value, sub, icon: Icon, accent, delta, deltaLabel, spa
   const a = ACCENT[accent];
   const up = (delta ?? 0) >= 0;
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5 transition hover:border-white/[0.12]">
+    <div className="relative overflow-hidden rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-5 transition hover:border-[var(--pv-cizgi)]">
       <div className="flex items-center justify-between">
         <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${a.bg} ${a.text} ring-1 ${a.ring}`}><Icon className="h-4 w-4" /></span>
         {delta !== undefined && delta !== null ? (
-          <span className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[11px] font-bold ${up ? "bg-emerald-500/12 text-emerald-300" : "bg-rose-500/12 text-rose-300"}`}>
+          <span className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[11px] font-bold ${up ? "bg-[var(--pv-yesil-z)] text-[var(--pv-yesil)]" : "bg-[var(--pv-kirmizi-z)] text-[var(--pv-kirmizi)]"}`}>
             {up ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}{Math.abs(delta)}%
           </span>
         ) : null}
       </div>
-      <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">{label}</p>
-      <p className="mt-1 text-3xl font-bold tabular-nums tracking-tight text-white">{value}</p>
-      <p className="mt-1 min-h-[16px] text-xs text-slate-400">{sub}{delta !== undefined && delta !== null && deltaLabel ? <span className="text-slate-400"> · {deltaLabel}</span> : null}</p>
+      <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-[var(--pv-soluk)]">{label}</p>
+      <p className="mt-1 text-3xl font-bold tabular-nums tracking-tight text-[var(--pv-yazi)]">{value}</p>
+      <p className="mt-1 min-h-[16px] text-xs text-[var(--pv-soluk)]">{sub}{delta !== undefined && delta !== null && deltaLabel ? <span className="text-[var(--pv-soluk)]"> · {deltaLabel}</span> : null}</p>
       {spark && spark.length > 1 ? <div className="mt-3"><Spark data={spark} stroke={a.stroke} /></div> : null}
     </div>
   );
@@ -100,10 +100,10 @@ function DistBar({ label, value, max, accent }: { label: string; value: number; 
   return (
     <li className="space-y-1">
       <div className="flex items-center justify-between gap-2 text-sm">
-        <span className="min-w-0 truncate text-slate-300">{label}</span>
-        <span className="shrink-0 font-mono text-xs text-slate-400">{value}</span>
+        <span className="min-w-0 truncate text-[var(--pv-yazi)]">{label}</span>
+        <span className="shrink-0 font-mono text-xs text-[var(--pv-soluk)]">{value}</span>
       </div>
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.05]">
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--pv-yuzey2)]">
         <div className={`h-full rounded-full ${a.bar}`} style={{ width: `${pct}%`, opacity: 0.8 }} />
       </div>
     </li>
@@ -137,10 +137,10 @@ function aggregateSalesByPeriod(data: { date: string; plan: string; count: numbe
 
 const tooltipStyle = { background: "rgb(15 23 42 / 0.96)", border: "1px solid rgb(51 65 85 / 0.6)", borderRadius: "12px", fontSize: 12, padding: "8px 12px" };
 const PeriodToggle = ({ value, onChange }: { value: Period; onChange: (p: Period) => void }) => (
-  <div className="flex gap-0.5 rounded-lg bg-white/[0.04] p-0.5">
+  <div className="flex gap-0.5 rounded-lg bg-[var(--pv-yuzey2)] p-0.5">
     {(["daily", "weekly", "monthly"] as Period[]).map((p) => (
       <button key={p} type="button" onClick={() => onChange(p)}
-        className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition ${value === p ? "bg-white/10 text-white" : "text-slate-400 hover:text-slate-300"}`}>
+        className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition ${value === p ? "bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)]" : "text-[var(--pv-soluk)] hover:text-[var(--pv-yazi)]"}`}>
         {p === "daily" ? "Günlük" : p === "weekly" ? "Haftalık" : "Aylık"}
       </button>
     ))}
@@ -148,9 +148,9 @@ const PeriodToggle = ({ value, onChange }: { value: Period; onChange: (p: Period
 );
 
 const Panel = ({ title, sub, right, children }: { title: string; sub?: ReactNode; right?: ReactNode; children: ReactNode }) => (
-  <div className="rounded-2xl border border-white/[0.07] bg-white/[0.015] p-5">
+  <div className="rounded-2xl border border-[var(--pv-cizgi)] bg-white/[0.015] p-5">
     <div className="flex flex-wrap items-start justify-between gap-3">
-      <div><h3 className="text-sm font-semibold text-white">{title}</h3>{sub ? <p className="mt-0.5 text-xs text-slate-400">{sub}</p> : null}</div>
+      <div><h3 className="text-sm font-semibold text-[var(--pv-yazi)]">{title}</h3>{sub ? <p className="mt-0.5 text-xs text-[var(--pv-soluk)]">{sub}</p> : null}</div>
       {right}
     </div>
     {children}
@@ -194,11 +194,11 @@ export function AdminDashboardHome({ overview }: Props) {
       {/* Başlık */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-bold text-white">Genel Bakış</h2>
-          <p className="text-xs text-slate-400">Canlı metrikler · otomatik yenilenir</p>
+          <h2 className="text-lg font-bold text-[var(--pv-yazi)]">Genel Bakış</h2>
+          <p className="text-xs text-[var(--pv-soluk)]">Canlı metrikler · otomatik yenilenir</p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />Canlı · {updatedAt}
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] px-3 py-1 text-[11px] font-semibold text-[var(--pv-yesil)]">
+          Son güncelleme: {updatedAt}
         </span>
       </div>
 
@@ -217,7 +217,7 @@ export function AdminDashboardHome({ overview }: Props) {
         <div className="lg:col-span-2">
           <Panel title="Operasyon hacmi (üye)" sub="Son 30 gün (UTC) · sunucuya uğrayan üye işlemleri — misafirin cihazda çalışan araçları (birleştir/böl/döndür/sil/sırala/görsel→PDF) bu grafiğe girmez">
             <div className="mt-4 h-[240px] w-full">
-              {trendData.length < 1 ? <p className="py-16 text-center text-sm text-slate-400">Günlük seri yok</p> : (
+              {trendData.length < 1 ? <p className="py-16 text-center text-sm text-[var(--pv-soluk)]">Günlük seri yok</p> : (
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={trendData} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
                     <defs><linearGradient id="opFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="rgb(34 211 238)" stopOpacity={0.3} /><stop offset="100%" stopColor="rgb(34 211 238)" stopOpacity={0} /></linearGradient></defs>
@@ -233,36 +233,36 @@ export function AdminDashboardHome({ overview }: Props) {
           </Panel>
         </div>
         <Panel title="En çok kullanılan araçlar (üye)" sub="Son 30 gün · sunucu işlemleri">
-          {overview.mostUsedTOOLS.length === 0 ? <p className="mt-4 text-sm text-slate-400">Henüz veri yok</p> : (
+          {overview.mostUsedTOOLS.length === 0 ? <p className="mt-4 text-sm text-[var(--pv-soluk)]">Henüz veri yok</p> : (
             <ul className="mt-4 space-y-3">
               {overview.mostUsedTOOLS.slice(0, 7).map((t) => (
                 <DistBar key={t.featureKey} label={pdfToolLabelTr(t.featureKey)} value={t.operationsAttributed} max={maxTool} accent="cyan" />
               ))}
             </ul>
           )}
-          {overview.mostUsedTOOLSAllTimeFallback ? <p className="mt-3 text-xs text-amber-200/90">Tüm zaman verisi (son 30 gün boş)</p> : null}
+          {overview.mostUsedTOOLSAllTimeFallback ? <p className="mt-3 text-xs text-[var(--pv-sari)]">Tüm zaman verisi (son 30 gün boş)</p> : null}
         </Panel>
       </div>
 
       {/* Yeni kayıtlar — önce büyük özet sayılar, günlük çubuk detay altta */}
       <Panel title="Yeni kayıtlar" right={<PeriodToggle value={regPeriod} onChange={setRegPeriod} />}>
         <div className="mt-4 grid grid-cols-3 gap-3">
-          <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 text-center">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Bugün</p>
-            <p className="mt-1 text-2xl font-bold tabular-nums text-white">{regToday}</p>
+          <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-3 text-center">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--pv-soluk)]">Bugün</p>
+            <p className="mt-1 text-2xl font-bold tabular-nums text-[var(--pv-yazi)]">{regToday}</p>
           </div>
-          <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 text-center">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Bu hafta</p>
-            <p className="mt-1 text-2xl font-bold tabular-nums text-white">{regWeek}</p>
+          <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-3 text-center">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--pv-soluk)]">Bu hafta</p>
+            <p className="mt-1 text-2xl font-bold tabular-nums text-[var(--pv-yazi)]">{regWeek}</p>
           </div>
-          <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 text-center">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Bu ay</p>
-            <p className="mt-1 text-2xl font-bold tabular-nums text-white">{regMonth}</p>
+          <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-3 text-center">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--pv-soluk)]">Bu ay</p>
+            <p className="mt-1 text-2xl font-bold tabular-nums text-[var(--pv-yazi)]">{regMonth}</p>
           </div>
         </div>
-        <p className="mt-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Günlük detay</p>
+        <p className="mt-3 text-[11px] font-semibold uppercase tracking-wider text-[var(--pv-soluk)]">Günlük detay</p>
         <div className="mt-2 h-[150px] w-full">
-          {regChartData.length === 0 ? <p className="py-12 text-center text-sm text-slate-400">Henüz kayıt verisi yok</p> : (
+          {regChartData.length === 0 ? <p className="py-12 text-center text-sm text-[var(--pv-soluk)]">Henüz kayıt verisi yok</p> : (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={regChartData} margin={{ top: 4, right: 4, left: -8, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgb(51 65 85 / 0.35)" />
@@ -279,7 +279,7 @@ export function AdminDashboardHome({ overview }: Props) {
       {/* Abonelik satışları */}
       <Panel title="Abonelik satışları" sub="Tamamlanan ödemeler (plana göre)" right={<PeriodToggle value={salesPeriod} onChange={setSalesPeriod} />}>
         <div className="mt-4 h-[170px] w-full">
-          {salesChartData.length === 0 ? <p className="py-12 text-center text-sm text-slate-400">Henüz satış verisi yok</p> : (
+          {salesChartData.length === 0 ? <p className="py-12 text-center text-sm text-[var(--pv-soluk)]">Henüz satış verisi yok</p> : (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={salesChartData} margin={{ top: 4, right: 4, left: -8, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgb(51 65 85 / 0.35)" />
@@ -293,8 +293,8 @@ export function AdminDashboardHome({ overview }: Props) {
           )}
         </div>
         <div className="mt-3 flex gap-4 text-[11px]">
-          <span className="flex items-center gap-1.5 text-slate-400"><span className="h-2.5 w-2.5 rounded-sm bg-cyan-400" /> PRO</span>
-          <span className="flex items-center gap-1.5 text-slate-400"><span className="h-2.5 w-2.5 rounded-sm bg-emerald-400" /> BUSINESS</span>
+          <span className="flex items-center gap-1.5 text-[var(--pv-soluk)]"><span className="h-2.5 w-2.5 rounded-sm bg-cyan-400" /> PRO</span>
+          <span className="flex items-center gap-1.5 text-[var(--pv-soluk)]"><span className="h-2.5 w-2.5 rounded-sm bg-emerald-400" /> BUSINESS</span>
         </div>
       </Panel>
 
@@ -316,7 +316,7 @@ export function AdminDashboardHome({ overview }: Props) {
           }
         >
           {overview.geo.topCountries.length === 0 ? (
-            <p className="mt-4 text-sm text-slate-400">Konum verisi yok — kayıt olan üye henüz olmadı ya da tarayıcısı IP tespitini engelledi.</p>
+            <p className="mt-4 text-sm text-[var(--pv-soluk)]">Konum verisi yok — kayıt olan üye henüz olmadı ya da tarayıcısı IP tespitini engelledi.</p>
           ) : (
             <ul className="mt-4 space-y-3">
               {overview.geo.topCountries.slice(0, 6).map((c) => (
@@ -325,13 +325,13 @@ export function AdminDashboardHome({ overview }: Props) {
             </ul>
           )}
           {overview.geo.topCities && overview.geo.topCities.length > 0 ? (
-            <div className="mt-4 border-t border-white/[0.05] pt-3">
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">Şehirler</p>
+            <div className="mt-4 border-t border-[var(--pv-cizgi)] pt-3">
+              <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-[var(--pv-soluk)]">Şehirler</p>
               <ul className="space-y-1 text-xs">
                 {overview.geo.topCities.slice(0, 5).map((c) => (
                   <li key={`${c.city}-${c.country}`} className="flex items-center justify-between gap-2">
-                    <span className="truncate text-slate-400">{c.city}{c.country ? ` · ${countryDisplay(c.country)}` : ""}</span>
-                    <span className="shrink-0 font-mono text-slate-400">{c.count}</span>
+                    <span className="truncate text-[var(--pv-soluk)]">{c.city}{c.country ? ` · ${countryDisplay(c.country)}` : ""}</span>
+                    <span className="shrink-0 font-mono text-[var(--pv-soluk)]">{c.count}</span>
                   </li>
                 ))}
               </ul>
@@ -339,7 +339,7 @@ export function AdminDashboardHome({ overview }: Props) {
           ) : null}
         </Panel>
         <Panel title="Araç kullanımı (misafir)" sub="Son 30 gün · cihazda tamamlanan, giriş yapmamış kullanıcılar">
-          {overview.guestToolUsage.byTool.length === 0 ? <p className="mt-4 flex items-center gap-1.5 text-sm text-slate-400"><Wrench className="h-3.5 w-3.5" />Henüz veri yok</p> : (
+          {overview.guestToolUsage.byTool.length === 0 ? <p className="mt-4 flex items-center gap-1.5 text-sm text-[var(--pv-soluk)]"><Wrench className="h-3.5 w-3.5" />Henüz veri yok</p> : (
             <ul className="mt-4 space-y-3">
               {overview.guestToolUsage.byTool.slice(0, 6).map((t) => (
                 <DistBar key={t.toolId} label={guestToolLabelTr(t.toolId)} value={t.count} max={maxGuestTool} accent="amber" />

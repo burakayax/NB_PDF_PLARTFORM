@@ -52,7 +52,7 @@ function PersonSection({ form, set }: { form: DemoForm; set: (patch: Partial<Dem
         {form.passwordMode === "manual" ? (
           <>
             <input className={`${adminInputClass} mt-2 font-mono`} autoComplete="off" aria-label="Şifre" value={form.password} onChange={(e) => set({ password: e.target.value })} />
-            <p className="mt-1 text-xs text-slate-400">En az 10 karakter; büyük harf, küçük harf, rakam ve işaret.</p>
+            <p className="mt-1 text-xs text-[var(--pv-soluk)]">En az 10 karakter; büyük harf, küçük harf, rakam ve işaret.</p>
           </>
         ) : null}
       </AdminField>
@@ -68,13 +68,13 @@ function TimeSection({ form, set }: { form: DemoForm; set: (patch: Partial<DemoF
   return (
     <AdminSection title="Süre" description="Sürenin ne zaman işlemeye başlayacağını siz seçersiniz.">
       <fieldset className="space-y-2">
-        <legend className="mb-1 text-sm font-medium text-slate-200">Başlangıç</legend>
+        <legend className="mb-1 text-sm font-medium text-[var(--pv-yazi)]">Başlangıç</legend>
         {START_MODES.map((m) => (
-          <label key={m.value} className={`flex cursor-pointer gap-3 rounded-xl border p-3 ${form.startMode === m.value ? "border-cyan-500/50 bg-cyan-500/10" : "border-slate-700/60 hover:bg-slate-800/50"}`}>
+          <label key={m.value} className={`flex cursor-pointer gap-3 rounded-xl border p-3 ${form.startMode === m.value ? "border-[var(--pv-ana)] bg-[var(--pv-ana-z)]" : "border-[var(--pv-cizgi)] hover:bg-[var(--pv-yuzey2)]"}`}>
             <input type="radio" name="demo-start" className="mt-0.5 h-4 w-4 accent-cyan-500" checked={form.startMode === m.value} onChange={() => set({ startMode: m.value })} />
             <span>
-              <span className="block text-sm font-semibold text-slate-100">{m.title}</span>
-              <span className="block text-xs text-slate-400">{m.hint}</span>
+              <span className="block text-sm font-semibold text-[var(--pv-yazi)]">{m.title}</span>
+              <span className="block text-xs text-[var(--pv-soluk)]">{m.hint}</span>
             </span>
           </label>
         ))}
@@ -183,22 +183,22 @@ export function DemoCreatePanel({
       : draft.durationHours % 24 === 0
         ? `${draft.durationHours / 24} gün`
         : `${draft.durationHours} saat`;
-  const secondary = "rounded-xl border border-slate-600/60 px-3.5 py-2 text-sm font-semibold text-slate-100 hover:bg-slate-800";
+  const secondary = "rounded-xl border border-[var(--pv-cizgi)] px-3.5 py-2 text-sm font-semibold text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]";
 
   return (
     <SlideOver open title={result ? "Demo hesabı hazır" : "Yeni demo hesabı"} description={result ? result.email : "Bölümleri sırayla ya da istediğiniz sırada doldurabilirsiniz."} onClose={onClose} widthClassName="max-w-3xl">
       {result ? (
         <div className="space-y-4">
           <DemoCredentialsCard result={result} />
-          <button type="button" onClick={onClose} className="rounded-xl bg-cyan-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-cyan-500">Listeye dön</button>
+          <button type="button" onClick={onClose} className="rounded-xl bg-[var(--pv-dugme)] px-4 py-2.5 text-sm font-bold text-white hover:bg-[var(--pv-dugme)]">Listeye dön</button>
         </div>
       ) : (
         <div className="flex min-h-full flex-col gap-4">
-          <div className="rounded-xl border border-slate-700/50 bg-slate-800/30 p-3">
-            <p className="text-xs font-semibold text-slate-300">Hazır şablonlar (bütün ayarları doldurur)</p>
+          <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-3">
+            <p className="text-xs font-semibold text-[var(--pv-yazi)]">Hazır şablonlar (bütün ayarları doldurur)</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {DEMO_PRESETS.map((p) => (
-                <button key={p.key} type="button" title={p.hint} onClick={() => setForm((f) => p.apply(meta, f))} className="rounded-lg border border-cyan-500/35 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-100 hover:bg-cyan-500/20">
+                <button key={p.key} type="button" title={p.hint} onClick={() => setForm((f) => p.apply(meta, f))} className="rounded-lg border border-[var(--pv-ana)] bg-[var(--pv-ana-z)] px-3 py-1.5 text-xs font-semibold text-[var(--pv-ana)] hover:bg-[var(--pv-ana-z)]">
                   {p.label}
                 </button>
               ))}
@@ -206,7 +206,7 @@ export function DemoCreatePanel({
           </div>
           <nav className="flex flex-wrap gap-1.5" aria-label="Form bölümleri">
             {SECTIONS.map((s) => (
-              <button key={s.id} type="button" aria-current={section === s.id ? "step" : undefined} onClick={() => setSection(s.id)} className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${section === s.id ? "border-cyan-400/60 bg-cyan-500/20 text-white" : "border-slate-700 text-slate-300 hover:bg-slate-800"}`}>
+              <button key={s.id} type="button" aria-current={section === s.id ? "step" : undefined} onClick={() => setSection(s.id)} className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${section === s.id ? "border-[var(--pv-ana)] bg-[var(--pv-ana-z)] text-[var(--pv-yazi)]" : "border-[var(--pv-cizgi)] text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]"}`}>
                 {s.label}
               </button>
             ))}
@@ -225,9 +225,9 @@ export function DemoCreatePanel({
           {section === "payment" ? <PaymentSection {...shared} /> : null}
           {section === "security" ? <SecuritySection {...shared} /> : null}
 
-          <div className="sticky -bottom-5 z-10 -mx-5 -mb-5 mt-auto border-t border-slate-800 bg-slate-900 px-5 py-3">
-            {error ? <p role="alert" className="mb-2 rounded-lg border border-red-500/35 bg-red-500/10 px-3 py-2 text-sm text-red-100">{error}</p> : null}
-            <p className="mb-2 text-xs text-slate-400">
+          <div className="sticky -bottom-5 z-10 -mx-5 -mb-5 mt-auto border-t border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-5 py-3">
+            {error ? <p role="alert" className="mb-2 rounded-lg border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-3 py-2 text-sm text-red-100">{error}</p> : null}
+            <p className="mb-2 text-xs text-[var(--pv-soluk)]">
               {PLAN_LABELS[form.plan]} · {durationText} · işlem {form.config.ops.total ?? "sınırsız"} · yapay zekâ {form.config.ai.enabled ? form.config.ai.totalCredits : "kapalı"} · ödeme {form.config.payments.enabled ? "açık" : "kapalı"}
             </p>
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -238,7 +238,7 @@ export function DemoCreatePanel({
                 {index < SECTIONS.length - 1 ? (
                   <button type="button" className={secondary} onClick={() => setSection(SECTIONS[index + 1]!.id)}>Sonraki bölüm</button>
                 ) : null}
-                <button type="button" disabled={busy} onClick={() => void create()} className="rounded-xl bg-cyan-600 px-4 py-2 text-sm font-bold text-white hover:bg-cyan-500 disabled:opacity-60">
+                <button type="button" disabled={busy} onClick={() => void create()} className="rounded-xl bg-[var(--pv-dugme)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--pv-dugme)] disabled:opacity-60">
                   {busy ? "Oluşturuluyor…" : "Demo hesabı oluştur"}
                 </button>
               </div>
@@ -249,11 +249,11 @@ export function DemoCreatePanel({
 
       {preview ? (
         <div className="fixed inset-0 z-[300] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="E-posta önizlemesi">
-          <button type="button" className="absolute inset-0 bg-slate-950/80" aria-label="Önizlemeyi kapat" onClick={() => setPreview(null)} />
-          <div className="relative flex h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-900">
-            <div className="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
-              <p className="min-w-0 text-sm text-slate-300">Konu: <b className="text-white">{preview.subject}</b></p>
-              <button type="button" onClick={() => setPreview(null)} aria-label="Kapat" className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-800"><X className="h-5 w-5" /></button>
+          <button type="button" className="absolute inset-0 bg-[var(--pv-yuzey)]" aria-label="Önizlemeyi kapat" onClick={() => setPreview(null)} />
+          <div className="relative flex h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)]">
+            <div className="flex items-center justify-between gap-3 border-b border-[var(--pv-cizgi)] px-4 py-3">
+              <p className="min-w-0 text-sm text-[var(--pv-yazi)]">Konu: <b className="text-[var(--pv-yazi)]">{preview.subject}</b></p>
+              <button type="button" onClick={() => setPreview(null)} aria-label="Kapat" className="rounded-lg p-1.5 text-[var(--pv-yazi)] hover:bg-[var(--pv-yuzey2)]"><X className="h-5 w-5" /></button>
             </div>
             <iframe title="Davet e-postası" sandbox="" srcDoc={preview.html} className="w-full flex-1 bg-white" />
           </div>

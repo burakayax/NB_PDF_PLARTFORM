@@ -3,6 +3,7 @@ import {
   Package, PenSquare, Image as ImageIcon, Settings, BarChart3, ScrollText, Timer,
   type LucideIcon,
 } from "lucide-react";
+import { InfoHint } from "../shell/ui";
 
 /** Her admin bölümünün ne olduğu + ne işe yaradığı — "hiçbir şey belli değil" sorununu çözer. */
 const INTRO: Record<string, { icon: LucideIcon; title: string; what: string; how?: string }> = {
@@ -88,21 +89,12 @@ const INTRO: Record<string, { icon: LucideIcon; title: string; what: string; how
 export function SectionIntro({ tab }: { tab: string }) {
   const info = INTRO[tab];
   if (!info) return null;
-  const Icon = info.icon;
   return (
-    <div className="mb-5 flex items-start gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] px-4 py-3.5">
-      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-300 ring-1 ring-cyan-400/20">
-        <Icon className="h-4 w-4" />
-      </span>
-      <div className="min-w-0">
-        <p className="text-sm font-bold text-white">{info.title}</p>
-        <p className="mt-0.5 text-[13px] leading-relaxed text-slate-400">{info.what}</p>
-        {info.how ? (
-          <p className="mt-1.5 text-[12px] leading-relaxed text-slate-400">
-            <span className="font-semibold text-slate-400">Nasıl kullanılır: </span>{info.how}
-          </p>
-        ) : null}
-      </div>
+    <div className="mb-3">
+      <InfoHint title={info.title}>
+        <p>{info.what}</p>
+        {info.how ? <p><b>Nasıl kullanılır: </b>{info.how}</p> : null}
+      </InfoHint>
     </div>
   );
 }

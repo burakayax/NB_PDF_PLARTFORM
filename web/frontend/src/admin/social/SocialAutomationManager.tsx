@@ -89,13 +89,13 @@ const TIME_ZONES = [
 ];
 
 const ghostButton =
-  "inline-flex h-9 items-center gap-2 rounded-xl border border-slate-700/60 bg-slate-900/50 px-3.5 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white disabled:opacity-40";
+  "inline-flex h-9 items-center gap-2 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-3.5 text-xs font-medium text-[var(--pv-yazi)] transition hover:border-slate-500 hover:text-[var(--pv-yazi)] disabled:opacity-40";
 
 const primaryButton =
-  "inline-flex h-9 items-center gap-2 rounded-xl bg-cyan-600 px-4 text-xs font-semibold text-white shadow-lg shadow-cyan-950/40 transition hover:bg-cyan-500 disabled:opacity-40";
+  "inline-flex h-9 items-center gap-2 rounded-xl bg-[var(--pv-dugme)] px-4 text-xs font-semibold text-white shadow-lg shadow-cyan-950/40 transition hover:bg-[var(--pv-dugme)] disabled:opacity-40";
 
 const selectClass =
-  "w-full rounded-xl border border-slate-700/60 bg-slate-950/60 px-3.5 py-2.5 text-sm text-slate-100 outline-none transition focus:border-cyan-500/40 focus:ring-2 focus:ring-cyan-500/15";
+  "w-full rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-3.5 py-2.5 text-sm text-[var(--pv-yazi)] outline-none transition focus:border-[var(--pv-ana)] focus:ring-2 focus:ring-cyan-500/15";
 
 function two(n: number): string {
   return String(n).padStart(2, "0");
@@ -126,19 +126,19 @@ function StatTile({
   tone: "slate" | "amber" | "emerald" | "rose" | "violet";
 }) {
   const tones = {
-    slate: "text-slate-300",
-    amber: "text-amber-300",
-    emerald: "text-emerald-300",
-    rose: "text-rose-300",
-    violet: "text-violet-300",
+    slate: "text-[var(--pv-yazi)]",
+    amber: "text-[var(--pv-sari)]",
+    emerald: "text-[var(--pv-yesil)]",
+    rose: "text-[var(--pv-kirmizi)]",
+    violet: "text-[var(--pv-ana)]",
   } as const;
   return (
-    <div className="rounded-2xl border border-slate-700/50 bg-slate-800/30 px-4 py-3">
-      <div className="flex items-center gap-2 text-[11px] text-slate-400">
+    <div className="rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-4 py-3">
+      <div className="flex items-center gap-2 text-[11px] text-[var(--pv-soluk)]">
         <Icon className="h-3.5 w-3.5" />
         {label}
       </div>
-      <p className={`mt-1 text-2xl font-semibold tabular-nums ${value === 0 ? "text-slate-400" : tones[tone]}`}>
+      <p className={`mt-1 text-2xl font-semibold tabular-nums ${value === 0 ? "text-[var(--pv-soluk)]" : tones[tone]}`}>
         {value}
       </p>
     </div>
@@ -155,9 +155,9 @@ function SectionCard({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-slate-700/50 bg-slate-800/25 p-5">
-      <h3 className="text-sm font-semibold text-white">{title}</h3>
-      {description ? <p className="mt-1 text-xs leading-relaxed text-slate-400">{description}</p> : null}
+    <section className="rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-5">
+      <h3 className="text-sm font-semibold text-[var(--pv-yazi)]">{title}</h3>
+      {description ? <p className="mt-1 text-xs leading-relaxed text-[var(--pv-soluk)]">{description}</p> : null}
       <div className="mt-4 space-y-4">{children}</div>
     </section>
   );
@@ -175,12 +175,12 @@ function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-700/60 bg-slate-900/20 px-6 py-14 text-center">
-      <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-700/60 bg-slate-800/60">
-        <Icon className="h-5 w-5 text-slate-400" />
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-6 py-14 text-center">
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)]">
+        <Icon className="h-5 w-5 text-[var(--pv-soluk)]" />
       </span>
-      <p className="mt-4 text-sm font-semibold text-slate-200">{title}</p>
-      <p className="mt-1 max-w-sm text-xs leading-relaxed text-slate-400">{description}</p>
+      <p className="mt-4 text-sm font-semibold text-[var(--pv-yazi)]">{title}</p>
+      <p className="mt-1 max-w-sm text-xs leading-relaxed text-[var(--pv-soluk)]">{description}</p>
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
   );
@@ -283,12 +283,12 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
     return (
       <div className="space-y-4">
         {err ? (
-          <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">{err}</p>
+          <p className="rounded-xl border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-4 py-3 text-sm text-[var(--pv-kirmizi)]">{err}</p>
         ) : null}
-        <div className="h-36 animate-pulse rounded-3xl border border-slate-700/40 bg-slate-800/30" />
+        <div className="h-36 animate-pulse rounded-3xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)]" />
         <div className="grid gap-3 sm:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-20 animate-pulse rounded-2xl border border-slate-700/40 bg-slate-800/20" />
+            <div key={i} className="h-20 animate-pulse rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)]" />
           ))}
         </div>
       </div>
@@ -306,7 +306,7 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
       {/* ── Durum başlığı ─────────────────────────────────────────────────── */}
       <section
         data-theme="dark"
-        className="relative overflow-hidden rounded-3xl border border-slate-700/50 p-6"
+        className="relative overflow-hidden rounded-3xl border border-[var(--pv-cizgi)] p-6"
         style={{
           background:
             "radial-gradient(120% 140% at 88% 0%, rgba(6,182,212,0.16), transparent 58%), linear-gradient(140deg, rgba(15,23,42,0.85), rgba(2,6,23,0.9))",
@@ -320,17 +320,17 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                   config.enabled ? "bg-emerald-400 shadow-[0_0_10px_2px_rgba(52,211,153,0.5)]" : "bg-slate-600"
                 }`}
               />
-              <span className="text-[11px] font-semibold tracking-widest text-slate-400 uppercase">
+              <span className="text-[11px] font-semibold tracking-widest text-[var(--pv-soluk)] uppercase">
                 {config.enabled ? "Otomasyon çalışıyor" : "Otomasyon duraklatıldı"}
               </span>
             </div>
 
-            <h2 className="mt-3 text-2xl font-semibold text-white">
+            <h2 className="mt-3 text-2xl font-semibold text-[var(--pv-yazi)]">
               {config.enabled && nextRun
                 ? `Sonraki paylaşım ${humanizeUntil(nextRun, now)} içinde`
                 : "Günlük paylaşım kapalı"}
             </h2>
-            <p className="mt-1.5 text-sm text-slate-400">
+            <p className="mt-1.5 text-sm text-[var(--pv-soluk)]">
               {config.enabled && nextRun
                 ? `${new Date(nextRun).toLocaleString("tr-TR", { weekday: "long", hour: "2-digit", minute: "2-digit" })} · ${
                     livePlatforms.length
@@ -338,7 +338,7 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                 : "Açtığında site beslemendeki yeni yazı her gün seçtiğin saatte paylaşılır."}
             </p>
             {config.enabled && nextRun ? (
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-[var(--pv-soluk)]">
                 {config.prepareLeadMinutes === 0
                   ? "Gönderiler tam yayın anında hazırlanıyor — öncesinde inceleme şansın olmaz."
                   : prepareAhead
@@ -354,14 +354,14 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                 livePlatforms.map((a) => (
                   <span
                     key={a.platform}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/60 bg-slate-900/60 py-1 pr-3 pl-1"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] py-1 pr-3 pl-1"
                   >
                     <PlatformBadge platform={a.platform} size={20} />
-                    <span className="text-[11px] text-slate-300">{a.label}</span>
+                    <span className="text-[11px] text-[var(--pv-yazi)]">{a.label}</span>
                   </span>
                 ))
               ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] text-amber-200">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] px-3 py-1 text-[11px] text-[var(--pv-sari)]">
                   <TriangleAlert className="h-3 w-3" />
                   Henüz bağlı hesap yok
                 </span>
@@ -378,7 +378,7 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
               disabled={busy}
               onClick={() => patchConfig({ enabled: !config.enabled })}
               className={`relative h-8 w-14 shrink-0 rounded-full border transition disabled:opacity-50 ${
-                config.enabled ? "border-emerald-400/40 bg-emerald-500" : "border-slate-600/60 bg-slate-800"
+                config.enabled ? "border-[var(--pv-yesil)] bg-emerald-500" : "border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)]"
               }`}
             >
               <span
@@ -387,7 +387,7 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                 }`}
               />
             </button>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-[11px] text-[var(--pv-soluk)]">
               Her gün {two(config.hour)}:{two(config.minute)}
             </span>
           </div>
@@ -405,24 +405,24 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
 
       {/* ── Bildirimler ───────────────────────────────────────────────────── */}
       {err ? (
-        <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">{err}</p>
+        <p className="rounded-xl border border-[var(--pv-kirmizi)] bg-[var(--pv-kirmizi-z)] px-4 py-3 text-sm text-[var(--pv-kirmizi)]">{err}</p>
       ) : null}
       {note ? (
-        <p className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+        <p className="rounded-xl border border-[var(--pv-yesil)] bg-[var(--pv-yesil-z)] px-4 py-3 text-sm text-[var(--pv-yesil)]">
           {note}
         </p>
       ) : null}
 
       {/* ── Sekmeler ──────────────────────────────────────────────────────── */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-slate-700/60 bg-slate-900/50 p-1">
+        <div className="inline-flex max-w-full flex-wrap rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-1">
           {TABS.map((t) => (
             <button
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${
-                tab === t.id ? "bg-slate-700/70 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
+                tab === t.id ? "bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)] shadow-sm" : "text-[var(--pv-soluk)] hover:text-[var(--pv-yazi)]"
               }`}
             >
               {t.label}
@@ -431,7 +431,7 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                 // yarışırsa hangi sekmede olduğun okunmaz hâle geliyor.
                 <span
                   className={`ml-1.5 rounded px-1.5 py-px text-[10px] ${
-                    tab === "flow" ? "bg-white/10 text-white" : "bg-slate-700/50 text-slate-400"
+                    tab === "flow" ? "bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)]" : "bg-[var(--pv-yuzey2)] text-[var(--pv-soluk)]"
                   }`}
                 >
                   {pendingPosts.length}
@@ -544,8 +544,8 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
           {pendingPosts.length > 0 ? (
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-semibold text-white">Yayın bekleyenler</h3>
-                <span className="text-[11px] text-slate-400">{pendingPosts.length} gönderi</span>
+                <h3 className="text-sm font-semibold text-[var(--pv-yazi)]">Yayın bekleyenler</h3>
+                <span className="text-[11px] text-[var(--pv-soluk)]">{pendingPosts.length} gönderi</span>
               </div>
               {pendingPosts.map((post) => (
                 <PostPreviewCard
@@ -592,10 +592,10 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
           {manualPosts.length > 0 ? (
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-sm font-semibold text-white">Elle paylaşılacaklar</h3>
-                <span className="text-[11px] text-slate-400">{manualPosts.length} gönderi</span>
+                <h3 className="text-sm font-semibold text-[var(--pv-yazi)]">Elle paylaşılacaklar</h3>
+                <span className="text-[11px] text-[var(--pv-soluk)]">{manualPosts.length} gönderi</span>
               </div>
-              <p className="rounded-xl border border-violet-500/25 bg-violet-500/5 px-4 py-3 text-xs leading-relaxed text-violet-100/80">
+              <p className="rounded-xl border border-[var(--pv-ana)] bg-[var(--pv-ana-z)] px-4 py-3 text-xs leading-relaxed text-[var(--pv-ana)]">
                 Hesabı bağlı olmayan ağlar için hazırlandı: metni kopyala, görseli indir, kendi hesabından paylaş;
                 sonra “Paylaştım” de ki liste temizlensin. Hesabı sonradan bağladıysan kartta “Şimdi paylaş” görünür
                 ve gönderi doğrudan o ağa gider.
@@ -651,11 +651,11 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
           {recentCount > 0 || historyCount > 0 ? (
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-3">
-                <h3 className="text-sm font-semibold text-white">Son paylaşımlar</h3>
-                <span className="text-[11px] text-slate-400">her ağın son 5 gönderisi</span>
+                <h3 className="text-sm font-semibold text-[var(--pv-yazi)]">Son paylaşımlar</h3>
+                <span className="text-[11px] text-[var(--pv-soluk)]">her ağın son 5 gönderisi</span>
                 <button
                   type="button"
-                  className={`${ghostButton} ml-auto text-rose-300 hover:border-rose-500/50 hover:text-rose-200`}
+                  className={`${ghostButton} ml-auto text-[var(--pv-kirmizi)] hover:border-[var(--pv-kirmizi)] hover:text-[var(--pv-kirmizi)]`}
                   disabled={busy || historyCount === 0}
                   onClick={() => {
                     setResetRotation(false);
@@ -694,7 +694,7 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
       {/* ── Hesaplar ──────────────────────────────────────────────────────── */}
       {tab === "accounts" ? (
         <div className="space-y-3">
-          <p className="rounded-xl border border-slate-700/50 bg-slate-800/25 px-4 py-3 text-xs leading-relaxed text-slate-400">
+          <p className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-4 py-3 text-xs leading-relaxed text-[var(--pv-soluk)]">
             Her ağın erişim anahtarını kendi geliştirici panelinden alıp buraya yapıştır. Anahtarlar şifrelenerek
             saklanır, bir daha ekranda gösterilmez ve kayıtlara yazılmaz.
           </p>
@@ -784,7 +784,7 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
           >
             <div className="grid gap-3 sm:grid-cols-3">
               <label className="block">
-                <span className="text-xs font-medium text-slate-300">Saat</span>
+                <span className="text-xs font-medium text-[var(--pv-yazi)]">Saat</span>
                 <select
                   className={`${selectClass} mt-1.5`}
                   value={config.hour}
@@ -798,7 +798,7 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                 </select>
               </label>
               <label className="block">
-                <span className="text-xs font-medium text-slate-300">Dakika</span>
+                <span className="text-xs font-medium text-[var(--pv-yazi)]">Dakika</span>
                 <select
                   className={`${selectClass} mt-1.5`}
                   value={config.minute}
@@ -812,7 +812,7 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                 </select>
               </label>
               <label className="block">
-                <span className="text-xs font-medium text-slate-300">Saat dilimi</span>
+                <span className="text-xs font-medium text-[var(--pv-yazi)]">Saat dilimi</span>
                 <select
                   className={`${selectClass} mt-1.5`}
                   value={config.timeZone}
@@ -828,7 +828,7 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
             </div>
 
             <label className="block">
-              <span className="text-xs font-medium text-slate-300">Gönderiler ne kadar önce hazırlansın?</span>
+              <span className="text-xs font-medium text-[var(--pv-yazi)]">Gönderiler ne kadar önce hazırlansın?</span>
               <select
                 className={`${selectClass} mt-1.5`}
                 value={config.prepareLeadMinutes}
@@ -840,42 +840,42 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                   </option>
                 ))}
               </select>
-              <span className="mt-1.5 block text-xs leading-relaxed text-slate-400">
+              <span className="mt-1.5 block text-xs leading-relaxed text-[var(--pv-soluk)]">
                 Metin ve görsel bu süre kadar önce üretilip “Sırada” olarak ekranda belirir, yayın
                 saatini bekler. Bu aralıkta metni düzeltebilir, gönderiyi silebilir ya da erkenden
                 paylaşabilirsin. “Tam yayın anında” seçilirse inceleme şansın olmaz.
               </span>
             </label>
 
-            <label className="flex items-start gap-3 rounded-xl border border-slate-700/50 bg-slate-900/40 p-3.5">
+            <label className="flex items-start gap-3 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-3.5">
               <input
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-800 accent-cyan-500"
+                className="mt-0.5 h-4 w-4 rounded border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] accent-cyan-500"
                 checked={config.recycleOldPosts}
                 onChange={(e) => patchConfig({ recycleOldPosts: e.target.checked })}
               />
               <span>
-                <span className="block text-sm font-medium text-slate-200">
+                <span className="block text-sm font-medium text-[var(--pv-yazi)]">
                   Yeni yazı yoksa eski yazıları tekrar gündeme getir
                 </span>
-                <span className="mt-0.5 block text-xs text-slate-400">
+                <span className="mt-0.5 block text-xs text-[var(--pv-soluk)]">
                   Kapalıyken yeni içerik üretmediğin günlerde hesaplar sessiz kalır.
                 </span>
               </span>
             </label>
 
-            <label className="flex items-start gap-3 rounded-xl border border-slate-700/50 bg-slate-900/40 p-3.5">
+            <label className="flex items-start gap-3 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-3.5">
               <input
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-800 accent-cyan-500"
+                className="mt-0.5 h-4 w-4 rounded border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] accent-cyan-500"
                 checked={config.researchKeywords}
                 onChange={(e) => patchConfig({ researchKeywords: e.target.checked })}
               />
               <span>
-                <span className="block text-sm font-medium text-slate-200">
+                <span className="block text-sm font-medium text-[var(--pv-yazi)]">
                   Etiketleri internette araştır
                 </span>
-                <span className="mt-0.5 block text-xs leading-relaxed text-slate-400">
+                <span className="mt-0.5 block text-xs leading-relaxed text-[var(--pv-soluk)]">
                   Açıkken yapay zekâ, etiketleri uydurmak yerine o konuda gerçekten aranan
                   terimleri doğrular. Araştırma yazı başına bir kez yapılır ve saklanır; eski
                   yazılar tekrar paylaşıldığında ücret çıkmaz. Kapalıyken yalnızca sitenin
@@ -884,9 +884,9 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
               </span>
             </label>
 
-            <div className="rounded-xl border border-slate-700/50 bg-slate-900/40 p-3.5">
-              <p className="text-sm font-medium text-slate-200">Reels yayın şekli (araç videoları)</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+            <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-3.5">
+              <p className="text-sm font-medium text-[var(--pv-yazi)]">Reels yayın şekli (araç videoları)</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-[var(--pv-soluk)]">
                 Yalnızca araç tanıtım videoları Reels olur; blog yazıları carousel ile gider. Video, paylaşım
                 zamanı yaklaşınca aracın gerçek kullanımı kaydedilerek üretilir ve paylaşıldıktan sonra silinir.
               </p>
@@ -908,31 +908,31 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                       }}
                       className={`rounded-xl border px-3 py-2.5 text-left transition ${
                         active
-                          ? "border-fuchsia-500/60 bg-fuchsia-500/10 text-white"
-                          : "border-slate-700/60 bg-slate-950/30 text-slate-300 hover:border-slate-500"
+                          ? "border-fuchsia-500/60 bg-fuchsia-500/10 text-[var(--pv-yazi)]"
+                          : "border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] text-[var(--pv-yazi)] hover:border-slate-500"
                       }`}
                     >
                       <span className="block text-sm font-semibold">{opt.label}</span>
-                      <span className="mt-0.5 block text-[11px] leading-snug text-slate-400">{opt.hint}</span>
+                      <span className="mt-0.5 block text-[11px] leading-snug text-[var(--pv-soluk)]">{opt.hint}</span>
                     </button>
                   );
                 })}
               </div>
               {config.reelsAutoPublish ? (
-                <p className="mt-2 text-[11px] leading-relaxed text-amber-300/90">
+                <p className="mt-2 text-[11px] leading-relaxed text-[var(--pv-sari)]">
                   Otomatik mod açık: Reels’ler yayınlanmadan önce kontrol edilmez.
                 </p>
               ) : null}
             </div>
 
-            <div className="rounded-xl border border-slate-700/50 bg-slate-900/40 p-3.5">
-              <p className="text-sm font-medium text-slate-200">Pinterest ve TikTok: onaysız otomatik paylaşım</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+            <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-3.5">
+              <p className="text-sm font-medium text-[var(--pv-yazi)]">Pinterest ve TikTok: onaysız otomatik paylaşım</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-[var(--pv-soluk)]">
                 Bu iki ağın video gönderileri de diğerleri gibi önce <strong>taslak</strong> olarak bekler, sen “Şimdi paylaş” dersin.
                 Hesabın onaylandığında ilgili anahtarı aç: o ağın videoları, sen onaylamadan saati gelince kendiliğinden paylaşılır.
                 Her ağın anahtarı ayrıdır ve yukarıdaki genel Reels ayarından bağımsızdır.
               </p>
-              <label className="mt-3 flex items-start gap-2 text-xs text-slate-300">
+              <label className="mt-3 flex items-start gap-2 text-xs text-[var(--pv-yazi)]">
                 <input
                   type="checkbox"
                   className="mt-0.5"
@@ -941,10 +941,10 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                 />
                 <span>
                   Pinterest video pinleri onaysız otomatik paylaşılsın
-                  <span className="block text-[11px] text-amber-300/90">Pinterest hesabın onaylandıktan sonra aç.</span>
+                  <span className="block text-[11px] text-[var(--pv-sari)]">Pinterest hesabın onaylandıktan sonra aç.</span>
                 </span>
               </label>
-              <label className="mt-2 flex items-start gap-2 text-xs text-slate-300">
+              <label className="mt-2 flex items-start gap-2 text-xs text-[var(--pv-yazi)]">
                 <input
                   type="checkbox"
                   className="mt-0.5"
@@ -953,23 +953,23 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                 />
                 <span>
                   TikTok videoları onaysız otomatik paylaşılsın
-                  <span className="block text-[11px] text-amber-300/90">TikTok uygulaman onaylandıktan sonra aç.</span>
+                  <span className="block text-[11px] text-[var(--pv-sari)]">TikTok uygulaman onaylandıktan sonra aç.</span>
                 </span>
               </label>
               {config.pinterestAutoPublish || config.tiktokAutoPublish ? (
-                <p className="mt-2 text-[11px] leading-relaxed text-amber-300/90">
+                <p className="mt-2 text-[11px] leading-relaxed text-[var(--pv-sari)]">
                   Açık olan ağın videoları yayınlanmadan önce kontrol edilmez.
                 </p>
               ) : null}
             </div>
 
-            <div className="rounded-xl border border-slate-700/50 bg-slate-900/40 p-3.5">
-              <p className="text-sm font-medium text-slate-200">TikTok gizlilik ve işaretleme</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+            <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-3.5">
+              <p className="text-sm font-medium text-[var(--pv-yazi)]">TikTok gizlilik ve işaretleme</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-[var(--pv-soluk)]">
                 Otomatik ve onaylı TikTok paylaşımları için. TikTok uygulaması denetimden geçene kadar “herkese açık”ı
                 KAPALI tut: tüm videolar “yalnız ben” gizliliğiyle yüklenir. Onay gelince yalnızca bunu aç.
               </p>
-              <label className="mt-3 flex items-start gap-2 text-xs text-slate-300">
+              <label className="mt-3 flex items-start gap-2 text-xs text-[var(--pv-yazi)]">
                 <input
                   type="checkbox"
                   className="mt-0.5"
@@ -978,10 +978,10 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                 />
                 <span>
                   TikTok videoları herkese açık yüklensin
-                  <span className="block text-[11px] text-amber-300/90">Yalnızca TikTok uygulaman onaylandıktan sonra aç.</span>
+                  <span className="block text-[11px] text-[var(--pv-sari)]">Yalnızca TikTok uygulaman onaylandıktan sonra aç.</span>
                 </span>
               </label>
-              <label className="mt-2 flex items-start gap-2 text-xs text-slate-300">
+              <label className="mt-2 flex items-start gap-2 text-xs text-[var(--pv-yazi)]">
                 <input
                   type="checkbox"
                   className="mt-0.5"
@@ -990,18 +990,18 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                 />
                 <span>
                   Videolara “kendi markamızı tanıtıyor” işareti koy
-                  <span className="block text-[11px] text-slate-500">TikTok videoda “Tanıtım içeriği” etiketi gösterir.</span>
+                  <span className="block text-[11px] text-[var(--pv-soluk)]">TikTok videoda “Tanıtım içeriği” etiketi gösterir.</span>
                 </span>
               </label>
             </div>
 
-            <div className="rounded-xl border border-slate-700/50 bg-slate-900/40 p-3.5">
-              <p className="text-sm font-medium text-slate-200">Pinterest kum havuzu (Trial)</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+            <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-3.5">
+              <p className="text-sm font-medium text-[var(--pv-yazi)]">Pinterest kum havuzu (Trial)</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-[var(--pv-soluk)]">
                 Pinterest uygulaman “Trial” erişimdeyken AÇIK kalmalı: pinler kum havuzuna gider ve yalnızca sen görürsün.
                 Standard onayı gelince yalnızca bunu kapat; pinler gerçek Pinterest’e gider.
               </p>
-              <label className="mt-3 flex items-start gap-2 text-xs text-slate-300">
+              <label className="mt-3 flex items-start gap-2 text-xs text-[var(--pv-yazi)]">
                 <input
                   type="checkbox"
                   className="mt-0.5"
@@ -1013,22 +1013,22 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                 />
                 <span>
                   Pinterest isteklerini kum havuzuna gönder
-                  <span className="block text-[11px] text-amber-300/90">
+                  <span className="block text-[11px] text-[var(--pv-sari)]">
                     Bu kutuyu değiştirirsen Pinterest bağlantısı geçersiz olur: Hesaplar sekmesinde “Pinterest ile bağlan”ı yeniden yapmalısın.
                   </span>
                 </span>
               </label>
             </div>
 
-            <div className="rounded-xl border border-slate-700/50 bg-slate-900/40 p-3.5">
-              <p className="text-sm font-medium text-slate-200">Araç videoları (Instagram + Facebook Reels, YouTube Shorts, TikTok)</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+            <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-3.5">
+              <p className="text-sm font-medium text-[var(--pv-yazi)]">Araç videoları (Instagram + Facebook Reels, YouTube Shorts, TikTok)</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-[var(--pv-soluk)]">
                 Açıkken günlük blog gönderilerine ek olarak, seçtiğin sıklıkta sıradaki araç videosu da hazırlanır.
                 Önce onay / Otomatik seçimi yukarıdaki Reels ayarına göre işler. Videoları “Araç videoları”
                 sekmesinden izleyip tek tek de hazırlayabilirsin.
               </p>
               <label className="mt-3 block">
-                <span className="text-xs font-medium text-slate-300">Sıklık</span>
+                <span className="text-xs font-medium text-[var(--pv-yazi)]">Sıklık</span>
                 <select
                   className={`${selectClass} mt-1.5`}
                   value={config.toolReelEveryDays}
@@ -1048,18 +1048,18 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
             title="İçerik kaynağı"
             description="Paylaşımlar sitenin kendi blog beslemesinden üretilir. Yeni yazı yayınladığında otomatik olarak sıraya girer."
           >
-            <label className="flex items-start gap-3 rounded-xl border border-slate-700/50 bg-slate-900/40 p-3.5">
+            <label className="flex items-start gap-3 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-3.5">
               <input
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-800 accent-cyan-500"
+                className="mt-0.5 h-4 w-4 rounded border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] accent-cyan-500"
                 checked={config.bilingual}
                 onChange={(e) => patchConfig({ bilingual: e.target.checked })}
               />
               <span>
-                <span className="block text-sm font-medium text-slate-200">
+                <span className="block text-sm font-medium text-[var(--pv-yazi)]">
                   Çift dilli paylaş (üstte İngilizce, altta Türkçe)
                 </span>
-                <span className="mt-0.5 block text-xs leading-relaxed text-slate-400">
+                <span className="mt-0.5 block text-xs leading-relaxed text-[var(--pv-soluk)]">
                   Çeviri yapılmaz: her iki metin de yazının sitedeki kendi dilindeki hâlinden
                   üretilir. X&apos;te iki dil sığmadığı için tek dil kullanılır.
                 </span>
@@ -1067,7 +1067,7 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
             </label>
 
             <label className="block">
-              <span className="text-xs font-medium text-slate-300">Paylaşım temposu</span>
+              <span className="text-xs font-medium text-[var(--pv-yazi)]">Paylaşım temposu</span>
               <select
                 className={`${selectClass} mt-1.5`}
                 value={config.cadence}
@@ -1080,7 +1080,7 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                 <option value="alternate">Gün aşırı</option>
                 <option value="thrice">Haftada üç (Pzt · Çar · Cum)</option>
               </select>
-              <span className="mt-1.5 block text-xs leading-relaxed text-slate-400">
+              <span className="mt-1.5 block text-xs leading-relaxed text-[var(--pv-soluk)]">
                 Arşivde sınırlı sayıda yazı var; her gün paylaşınca döngü daha çabuk başa
                 dönüyor ve aynı yazı yeniden geliyor. Seyrek tempo hem tekrarı azaltır hem de
                 yeni bir hesap için daha doğal görünür.
@@ -1088,7 +1088,7 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
             </label>
 
             <label className="block">
-              <span className="text-xs font-medium text-slate-300">X (Twitter) dili</span>
+              <span className="text-xs font-medium text-[var(--pv-yazi)]">X (Twitter) dili</span>
               <select
                 className={`${selectClass} mt-1.5`}
                 value={config.singleLang}
@@ -1097,20 +1097,20 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                 <option value="en">İngilizce</option>
                 <option value="tr">Türkçe</option>
               </select>
-              <span className="mt-1.5 block text-xs leading-relaxed text-slate-400">
+              <span className="mt-1.5 block text-xs leading-relaxed text-[var(--pv-soluk)]">
                 X&apos;te 280 karaktere iki dil sığmadığı için gönderi tek dilli paylaşılır.
                 Yalnızca X için geçerlidir; diğer ağlar çift dilli gider.
               </span>
             </label>
 
-            <div className="flex items-center gap-2.5 rounded-xl border border-slate-700/50 bg-slate-900/40 px-3.5 py-3">
-              <Rss className="h-4 w-4 shrink-0 text-amber-400/80" />
-              <code className="min-w-0 flex-1 truncate font-mono text-[11px] text-slate-400">{overview.feedUrl}</code>
+            <div className="flex items-center gap-2.5 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-3.5 py-3">
+              <Rss className="h-4 w-4 shrink-0 text-[var(--pv-sari)]" />
+              <code className="min-w-0 flex-1 truncate font-mono text-[11px] text-[var(--pv-soluk)]">{overview.feedUrl}</code>
             </div>
 
             {/* Anahtar kelime kaynakları — eksik ayar sessizce zayıf etiket üretir. */}
-            <div className="rounded-xl border border-slate-700/50 bg-slate-900/40 px-3.5 py-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+            <div className="rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-3.5 py-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--pv-soluk)]">
                 Anahtar kelime kaynakları
               </p>
               <div className="mt-2 space-y-1.5">
@@ -1127,8 +1127,8 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                 ].map((row) => (
                   <div key={row.label} className="flex items-center gap-2 text-[12px]">
                     <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${row.ok ? "bg-emerald-400" : "bg-slate-600"}`} />
-                    <span className={row.ok ? "text-slate-300" : "text-slate-400"}>{row.label}</span>
-                    {row.note ? <span className="min-w-0 truncate font-mono text-[10.5px] text-slate-400">{row.note}</span> : null}
+                    <span className={row.ok ? "text-[var(--pv-yazi)]" : "text-[var(--pv-soluk)]"}>{row.label}</span>
+                    {row.note ? <span className="min-w-0 truncate font-mono text-[10.5px] text-[var(--pv-soluk)]">{row.note}</span> : null}
                   </div>
                 ))}
               </div>
@@ -1153,8 +1153,8 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
               Beslemeyi sına
             </button>
 
-            <p className="flex items-start gap-2 rounded-xl border border-slate-700/50 bg-slate-900/30 px-3.5 py-3 text-[11px] leading-relaxed text-slate-400">
-              <Send className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+            <p className="flex items-start gap-2 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-3.5 py-3 text-[11px] leading-relaxed text-[var(--pv-soluk)]">
+              <Send className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--pv-soluk)]" />
               <span>
                 Metin her zaman gönderinin yazı alanına, görsel ise ayrı bir ek olarak gider. Yazı görselin içine
                 gömülmez — bağlantı tıklanabilir kalır, metin aramalarda görünür.
@@ -1165,19 +1165,19 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
       ) : null}
 
       {clearOpen ? (
-        <div className="fixed inset-0 z-[130] flex items-center justify-center bg-slate-950/80 p-4" role="presentation" onClick={() => setClearOpen(false)}>
+        <div className="fixed inset-0 z-[130] flex items-center justify-center bg-[var(--pv-yuzey)] p-4" role="presentation" onClick={() => setClearOpen(false)}>
           <div
-            className="w-full max-w-md space-y-4 rounded-2xl border border-slate-700/60 bg-slate-900 p-5 shadow-2xl"
+            className="w-full max-w-md space-y-4 rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-5 shadow-2xl"
             role="dialog"
             aria-label="Geçmişi temizle"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-base font-semibold text-white">Geçmişi temizle</h3>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <h3 className="text-base font-semibold text-[var(--pv-yazi)]">Geçmişi temizle</h3>
+            <p className="text-sm leading-relaxed text-[var(--pv-yazi)]">
               Panelde görünen <strong>{historyCount}</strong> paylaşım kaydı temizlenecek. Instagram, Facebook ve
               diğer ağlardaki gerçek gönderilere <strong>dokunulmaz</strong>; yalnızca bu paneldeki kayıtlar gider.
             </p>
-            <label className="flex items-start gap-2.5 rounded-xl border border-slate-700/60 bg-slate-950/50 p-3 text-xs leading-relaxed text-slate-300">
+            <label className="flex items-start gap-2.5 rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-3 text-xs leading-relaxed text-[var(--pv-yazi)]">
               <input
                 type="checkbox"
                 className="mt-0.5"
@@ -1185,7 +1185,7 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                 onChange={(e) => setResetRotation(e.target.checked)}
               />
               <span>
-                <strong className="text-white">Paylaşım sırasını da sıfırla.</strong> İşaretlemezsen kayıtlar yalnızca
+                <strong className="text-[var(--pv-yazi)]">Paylaşım sırasını da sıfırla.</strong> İşaretlemezsen kayıtlar yalnızca
                 gizlenir ve sıra kaldığı yerden devam eder (aynı yazılar tekrar paylaşılmaz). İşaretlersen kayıtlar
                 gerçekten silinir ve en baştaki yazılar yeniden paylaşılabilir.
               </span>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Ban, Loader2, Receipt, RefreshCw, RotateCcw, Search, Undo2, X, Zap } from "lucide-react";
+import { Ban, Loader2, Receipt, RefreshCw, RotateCcw, Undo2, X, Zap } from "lucide-react";
 
 import {
   fetchAdminPayments,
@@ -15,6 +15,8 @@ import {
 import { ConfirmDialog, type ConfirmTone } from "./ConfirmDialog";
 import { PaymentsSummary } from "./PaymentsSummary";
 import { PaymentSwitches } from "./PaymentSwitches";
+import { compactNumber } from "../shell/delta";
+import { Avatar, EmptyBox, ErrorBox, Pill, PvBtn, PvCard, PvInput, PvKpi, PvSearch, PvSelect, SkeletonRows, type PillTone } from "../shell/ui";
 
 /**
  * Ödemeler ve iade — yönetim ekranı.
@@ -24,25 +26,24 @@ import { PaymentSwitches } from "./PaymentSwitches";
  * DEĞİŞMEZ (bkz. admin.controller → adminIssueRefundController).
  */
 
-const CARD = "rounded-2xl border border-white/[0.08] bg-white/[0.02]";
 const FIELD =
-  "w-full rounded-lg border border-white/[0.1] bg-black/30 px-3 py-2 text-[13px] text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/50 focus:outline-none [color-scheme:dark]";
-const LABEL = "mb-1 block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400";
+  "w-full rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-3 py-2 text-[13px] text-[var(--pv-yazi)] placeholder:text-[var(--pv-soluk)] focus:border-[var(--pv-ana)] focus:outline-none [color-scheme:dark]";
+const LABEL = "mb-1 block text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--pv-soluk)]";
 const PAGE_SIZE = 25;
 
 const STATUS_LABEL: Record<string, string> = {
-  completed: "Tamamlandı",
+  completed: "Ödendi",
   refunded: "İade edildi",
   pending: "Bekliyor",
   failed: "Başarısız",
   expired: "Süresi doldu",
 };
-const STATUS_STYLE: Record<string, string> = {
-  completed: "bg-emerald-500/15 text-emerald-300",
-  refunded: "bg-violet-500/15 text-violet-300",
-  pending: "bg-amber-500/15 text-amber-300",
-  failed: "bg-rose-500/15 text-rose-300",
-  expired: "bg-slate-500/15 text-slate-300",
+const STATUS_TONE: Record<string, PillTone> = {
+  completed: "green",
+  refunded: "gray",
+  pending: "amber",
+  failed: "red",
+  expired: "gray",
 };
 const KIND_LABEL: Record<string, string> = {
   plan: "Abonelik",
@@ -151,28 +152,25 @@ export function PaymentsTab({ accessToken }: { accessToken: string }) {
     void load();
   };
 
+  const filtersActive = JSON.stringify(applied) !== JSON.stringify(EMPTY);
   const total = data?.total ?? 0;
   const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const page = Math.floor(offset / PAGE_SIZE) + 1;
 
+  const [moreFilters, setMoreFilters] = useState(false);
+  const [showSummary, setShowSummary] = useState(false);
+  const selCls = "!w-auto";
+  const opt = "bg-slate-900 text-slate-100";
+
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-lg font-bold text-white">Ödemeler ve iade</h1>
-        <p className="mt-0.5 text-[12px] text-slate-400">
-          Kişiyi e-posta, ad, tarih ya da tutara göre bulun; satırdaki “İade et” ile iadeyi başlatın.
-        </p>
-      </div>
-
-      <PaymentSwitches accessToken={accessToken} />
-
-
-      <PaymentsSummary accessToken={accessToken} />
+      <PaymentSwitches accessToken={accessToken} collapsible />
 
       {notice && (
         <div
-          className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-[13px] ${
-            notice.ok ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-200" : "border-amber-400/30 bg-amber-500/10 text-amber-200"
+          role="status"
+          className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${
+            notice.ok ? "border-[var(--pv-yesil)]/40 bg-[var(--pv-yesil-z)] text-[var(--pv-yesil)]" : "border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] text-[var(--pv-sari)]"
           }`}
         >
           <span>{notice.text}</span>
@@ -182,224 +180,144 @@ export function PaymentsTab({ accessToken }: { accessToken: string }) {
         </div>
       )}
 
-      {/* Filtreler */}
-      <div className={`${CARD} p-4`}>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="sm:col-span-2">
-            <label className={LABEL}>Ara (e-posta, ad, sipariş no, fatura)</label>
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-              <input className={`${FIELD} pl-9`} value={draft.q} onChange={set("q")} onKeyDown={onEnter} placeholder="ornek@mail.com veya Ayşe Yılmaz" />
-            </div>
-          </div>
-          <div>
-            <label className={LABEL}>Durum</label>
-            <select className={FIELD} value={draft.status} onChange={set("status")}>
-              <option value="all" className="bg-slate-900">Hepsi</option>
-              <option value="completed" className="bg-slate-900">Tamamlandı</option>
-              <option value="refunded" className="bg-slate-900">İade edildi</option>
-              <option value="pending" className="bg-slate-900">Bekliyor</option>
-              <option value="failed" className="bg-slate-900">Başarısız</option>
-              <option value="expired" className="bg-slate-900">Süresi doldu</option>
-            </select>
-          </div>
-          <div>
-            <label className={LABEL}>Plan</label>
-            <select className={FIELD} value={draft.plan} onChange={set("plan")}>
-              <option value="all" className="bg-slate-900">Hepsi</option>
-              {Object.entries(PLAN_LABEL).filter(([k]) => k !== "FREE").map(([k, v]) => (
-                <option key={k} value={k} className="bg-slate-900">{v}</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className={LABEL}>Tür</label>
-            <select className={FIELD} value={draft.kind} onChange={set("kind")}>
-              <option value="all" className="bg-slate-900">Hepsi</option>
-              {Object.entries(KIND_LABEL).map(([k, v]) => (
-                <option key={k} value={k} className="bg-slate-900">{v}</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className={LABEL}>Tarih (başlangıç)</label>
-            <input type="date" className={FIELD} value={draft.from} onChange={set("from")} onKeyDown={onEnter} />
-          </div>
-          <div>
-            <label className={LABEL}>Tarih (bitiş)</label>
-            <input type="date" className={FIELD} value={draft.to} onChange={set("to")} onKeyDown={onEnter} />
-          </div>
-          <div>
-            <label className={LABEL}>En az tutar (₺)</label>
-            <input type="number" min="0" className={FIELD} value={draft.minAmount} onChange={set("minAmount")} onKeyDown={onEnter} />
-          </div>
-          <div>
-            <label className={LABEL}>En çok tutar (₺)</label>
-            <input type="number" min="0" className={FIELD} value={draft.maxAmount} onChange={set("maxAmount")} onKeyDown={onEnter} />
-          </div>
-        </div>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <button type="button" onClick={apply} className="rounded-lg bg-cyan-600 px-4 py-2 text-[13px] font-bold text-white hover:bg-cyan-500">
-            Filtrele
-          </button>
-          <button type="button" onClick={clear} className="rounded-lg border border-white/[0.12] px-4 py-2 text-[13px] font-semibold text-slate-200 hover:bg-white/[0.05]">
-            Temizle
-          </button>
-          <button
-            type="button"
-            onClick={() => void load()}
-            disabled={loading}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-white/[0.12] px-3 py-2 text-[12px] font-semibold text-slate-300 hover:bg-white/[0.05] disabled:opacity-50"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} /> Yenile
-          </button>
-        </div>
-      </div>
-
-      {/* Özet */}
       {data && (
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div className={`${CARD} p-4`}>
-            <p className={LABEL}>Süzülen kayıt</p>
-            <p className="text-2xl font-bold text-white">{data.total}</p>
-          </div>
-          <div className={`${CARD} p-4`}>
-            <p className={LABEL}>Tamamlanan</p>
-            <p className="text-2xl font-bold text-emerald-300">{money(data.totals.completedAmount, "TRY")}</p>
-            <p className="text-[11px] text-slate-500">{data.totals.completedCount} ödeme</p>
-          </div>
-          <div className={`${CARD} p-4`}>
-            <p className={LABEL}>İade edilen</p>
-            <p className="text-2xl font-bold text-violet-300">{money(data.totals.refundedAmount, "TRY")}</p>
-            <p className="text-[11px] text-slate-500">{data.totals.refundedCount} ödeme</p>
-          </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <PvKpi label="Süzülen kayıt" value={compactNumber(data.total)} sub="bu süzgeçle eşleşen ödeme" />
+          <PvKpi label="Tamamlanan" value={money(data.totals.completedAmount, "TRY")} sub={`${data.totals.completedCount.toLocaleString("tr-TR")} ödeme`} />
+          <PvKpi label="İade edilen" value={money(data.totals.refundedAmount, "TRY")} sub={`${data.totals.refundedCount.toLocaleString("tr-TR")} ödeme`} />
         </div>
       )}
+
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <PvSearch value={draft.q} onChange={set("q")} onKeyDown={onEnter} placeholder="ornek@mail.com veya Ayşe Yılmaz" aria-label="Ödeme ara" className="min-w-[200px]" />
+          <PvSelect aria-label="Durum" className={selCls} value={draft.status} onChange={set("status")}>
+            <option value="all" className={opt}>Tüm durumlar</option>
+            <option value="completed" className={opt}>Ödendi</option>
+            <option value="refunded" className={opt}>İade edildi</option>
+            <option value="pending" className={opt}>Bekliyor</option>
+            <option value="failed" className={opt}>Başarısız</option>
+            <option value="expired" className={opt}>Süresi doldu</option>
+          </PvSelect>
+          <PvSelect aria-label="Ürün türü" className={selCls} value={draft.kind} onChange={set("kind")}>
+            <option value="all" className={opt}>Tüm ürünler</option>
+            {Object.entries(KIND_LABEL).map(([k, v]) => (
+              <option key={k} value={k} className={opt}>{v}</option>
+            ))}
+          </PvSelect>
+          <PvSelect aria-label="Paket" className={selCls} value={draft.plan} onChange={set("plan")}>
+            <option value="all" className={opt}>Tüm paketler</option>
+            {Object.entries(PLAN_LABEL).filter(([k]) => k !== "FREE").map(([k, v]) => (
+              <option key={k} value={k} className={opt}>{v}</option>
+            ))}
+          </PvSelect>
+          <PvBtn onClick={() => setMoreFilters((v) => !v)} aria-expanded={moreFilters}>Tarih ve tutar</PvBtn>
+          <PvBtn tone="primary" onClick={apply}>Filtrele</PvBtn>
+          <PvBtn onClick={clear}>Temizle</PvBtn>
+          <PvBtn onClick={() => void load()} disabled={loading} aria-label="Yenile">
+            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} aria-hidden /> Yenile
+          </PvBtn>
+        </div>
+        {moreFilters && (
+          <div className="grid gap-3 rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] p-4 sm:grid-cols-2 lg:grid-cols-4">
+            <label><span className="mb-1 block text-xs font-semibold text-[var(--pv-soluk)]">Tarih (başlangıç)</span><PvInput type="date" value={draft.from} onChange={set("from")} onKeyDown={onEnter} /></label>
+            <label><span className="mb-1 block text-xs font-semibold text-[var(--pv-soluk)]">Tarih (bitiş)</span><PvInput type="date" value={draft.to} onChange={set("to")} onKeyDown={onEnter} /></label>
+            <label><span className="mb-1 block text-xs font-semibold text-[var(--pv-soluk)]">En az tutar (TL)</span><PvInput type="number" min="0" value={draft.minAmount} onChange={set("minAmount")} onKeyDown={onEnter} /></label>
+            <label><span className="mb-1 block text-xs font-semibold text-[var(--pv-soluk)]">En çok tutar (TL)</span><PvInput type="number" min="0" value={draft.maxAmount} onChange={set("maxAmount")} onKeyDown={onEnter} /></label>
+          </div>
+        )}
+      </div>
 
       {data?.truncated && (
-        <p className="rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-200">
-          Çok sayıda kayıt var; yalnızca en yeni 5000 kayıt tarandı. Eski bir ödemeyi bulmak için tarih aralığı daraltın.
+        <p className="rounded-xl border border-[var(--pv-sari-c)] bg-[var(--pv-sari-z)] px-4 py-3 text-sm font-medium text-[var(--pv-sari)]">
+          Çok sayıda kayıt var; yalnızca en yeni 5000 kayıt tarandı. Eski bir ödemeyi bulmak için tarih aralığını daraltın.
         </p>
       )}
-      {error && <p className="rounded-lg border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-[12px] text-rose-200">{error}</p>}
+      {error && <ErrorBox title="Ödemeler alınamadı" text={error} onRetry={() => void load()} />}
 
-      {/* Tablo */}
-      <div className={`${CARD} overflow-x-auto`}>
-        <table className="w-full min-w-[860px] text-left text-[12.5px]">
-          <thead className="border-b border-white/[0.08] text-[11px] uppercase tracking-[0.08em] text-slate-400">
-            <tr>
-              <th className="px-4 py-3">İşlem tarihi</th>
-              <th className="px-4 py-3">Kullanıcı</th>
-              <th className="px-4 py-3">Ürün</th>
-              <th className="px-4 py-3 text-right">Tutar</th>
-              <th className="px-4 py-3">Durum</th>
-              <th className="px-4 py-3">Fatura</th>
-              <th className="px-4 py-3 text-right">İşlem</th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading && !data && (
-              <tr>
-                <td colSpan={7} className="px-4 py-10 text-center text-slate-400">
-                  <Loader2 className="mx-auto h-5 w-5 animate-spin" />
-                </td>
-              </tr>
-            )}
-            {data && data.rows.length === 0 && (
-              <tr>
-                <td colSpan={7} className="px-4 py-10 text-center text-slate-400">
-                  Bu filtreyle eşleşen ödeme yok.
-                </td>
-              </tr>
-            )}
-            {data?.rows.map((r) => (
-              <tr key={r.conversationId} className="border-b border-white/[0.05] last:border-0 hover:bg-white/[0.02]">
-                <td className="whitespace-nowrap px-4 py-3 text-slate-300">
-                  {dateTime(r.completedAt ?? r.createdAt)}
-                  {r.refundedAt && <div className="text-[11px] text-violet-300">İade: {dateTime(r.refundedAt)}</div>}
-                </td>
-                <td className="px-4 py-3">
-                  <div className="font-semibold text-slate-100">{r.user.name || "—"}</div>
-                  <div className="text-[11.5px] text-slate-400">{r.user.email}</div>
-                </td>
-                <td className="px-4 py-3 text-slate-300">
-                  {KIND_LABEL[r.kind] ?? r.kind}
-                  {r.kind === "plan" && (
-                    <div className="text-[11.5px] text-slate-400">
-                      {PLAN_LABEL[r.plan] ?? r.plan} · {r.billingCycle === "YEARLY" ? "yıllık" : "aylık"}
-                    </div>
-                  )}
-                  {r.discountPercent ? <div className="text-[11px] text-amber-300">%{r.discountPercent} indirim</div> : null}
-                </td>
-                <td className="whitespace-nowrap px-4 py-3 text-right font-semibold text-slate-100">
-                  {money(r.amount, r.currency)}
-                  {r.kdvAmount && <div className="text-[11px] font-normal text-slate-500">KDV {r.kdvAmount}</div>}
-                </td>
-                <td className="px-4 py-3">
-                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${STATUS_STYLE[r.status] ?? "bg-white/10 text-slate-300"}`}>
-                    {STATUS_LABEL[r.status] ?? r.status}
-                  </span>
-                  <div className="mt-1 text-[10.5px] text-slate-500">{r.provider === "paytr" ? "PayTR" : "Diğer sağlayıcı"}</div>
-                </td>
-                <td className="px-4 py-3 text-slate-400">
-                  <InvoiceCell accessToken={accessToken} row={r} onChanged={() => void load()} />
-                </td>
-                <td className="px-4 py-3 text-right">
-                  <div className="flex flex-wrap items-center justify-end gap-2">
-                    {r.provider === "paytr" && (
-                      <button
-                        type="button"
-                        onClick={() => setStatusRow(r)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.14] px-3 py-1.5 text-[12px] font-semibold text-slate-100 hover:bg-white/[0.06]"
-                      >
-                        PayTR durumunu sorgula
-                      </button>
-                    )}
-                    {r.refundable ? (
-                      <button
-                        type="button"
-                        onClick={() => setTarget(r)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-rose-400/40 px-3 py-1.5 text-[12px] font-semibold text-rose-200 hover:bg-rose-500/10"
-                      >
-                        <Undo2 className="h-3.5 w-3.5" /> İade et
-                      </button>
-                    ) : r.provider !== "paytr" ? (
-                      <span className="text-[11px] text-slate-600">—</span>
-                    ) : null}
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <PvCard className="overflow-hidden">
+        <div className="hidden items-center gap-3 border-b border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] px-4 py-3 text-xs font-semibold text-[var(--pv-soluk)] xl:flex">
+          <div className="w-36 shrink-0">Tarih</div>
+          <div className="min-w-0 flex-1">Müşteri</div>
+          <div className="w-28 shrink-0">Ürün</div>
+          <div className="w-24 shrink-0 text-right">Tutar</div>
+          <div className="w-28 shrink-0">Ödeme</div>
+          <div className="w-48 shrink-0">Fatura</div>
+          <div className="w-32 shrink-0 text-right">İşlem</div>
+        </div>
+        {loading && !data && <SkeletonRows n={6} />}
+        {data && data.rows.length === 0 && (
+          <EmptyBox
+            title={filtersActive ? "Eşleşen kayıt yok" : "Henüz satış yok"}
+            text={filtersActive ? "Aramayı veya süzgeci değiştirin." : "İlk ödeme geldiğinde burada görünür."}
+            action={filtersActive ? <PvBtn onClick={clear}>Süzgeci temizle</PvBtn> : undefined}
+          />
+        )}
+        {data?.rows.map((r) => (
+          <div key={r.conversationId} className="flex flex-wrap items-start gap-x-3 gap-y-2 border-b border-[var(--pv-cizgi)] px-4 py-3 last:border-0 hover:bg-[var(--pv-yuzey2)]/40 xl:flex-nowrap">
+            <div className="w-full shrink-0 text-xs tabular-nums text-[var(--pv-soluk)] xl:w-36 xl:text-sm xl:text-[var(--pv-yazi)]">
+              {dateTime(r.completedAt ?? r.createdAt)}
+              {r.refundedAt && <div className="text-xs text-[var(--pv-soluk)]">İade: {dateTime(r.refundedAt)}</div>}
+            </div>
+            <div className="flex min-w-0 flex-1 basis-[200px] items-center gap-3">
+              <Avatar name={r.user.name || r.user.email} />
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-[var(--pv-yazi)]">{r.user.name || "—"}</p>
+                <p className="truncate text-xs text-[var(--pv-soluk)]">{r.user.email}</p>
+              </div>
+            </div>
+            <div className="w-28 shrink-0 text-sm text-[var(--pv-yazi)]">
+              {KIND_LABEL[r.kind] ?? r.kind}
+              {r.kind === "plan" && (
+                <div className="text-xs text-[var(--pv-soluk)]">
+                  {PLAN_LABEL[r.plan] ?? r.plan}, {r.billingCycle === "YEARLY" ? "yıllık" : "aylık"}
+                </div>
+              )}
+              {r.discountPercent ? <div className="text-xs text-[var(--pv-sari)]">%{r.discountPercent} indirim</div> : null}
+            </div>
+            <div className="shrink-0 text-right text-sm font-bold tabular-nums text-[var(--pv-yazi)] xl:w-24">
+              {money(r.amount, r.currency)}
+              {r.kdvAmount && <div className="text-xs font-normal text-[var(--pv-soluk)]">KDV {r.kdvAmount}</div>}
+            </div>
+            <div className="w-28 shrink-0">
+              <Pill tone={STATUS_TONE[r.status] ?? "gray"}>{STATUS_LABEL[r.status] ?? r.status}</Pill>
+              <div className="mt-1 text-[11px] text-[var(--pv-soluk)]">{r.provider === "paytr" ? "PayTR" : "Diğer sağlayıcı"}</div>
+            </div>
+            <div className="min-w-0 basis-full text-[var(--pv-soluk)] xl:w-48 xl:shrink-0 xl:basis-auto">
+              <InvoiceCell accessToken={accessToken} row={r} onChanged={() => void load()} />
+            </div>
+            <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2 xl:w-32">
+              {r.provider === "paytr" && (
+                <PvBtn className="!h-9" onClick={() => setStatusRow(r)}>PayTR durumunu sorgula</PvBtn>
+              )}
+              {r.refundable ? (
+                <PvBtn className="!h-9" tone="danger" onClick={() => setTarget(r)}>
+                  <Undo2 className="h-3.5 w-3.5" aria-hidden /> İade et
+                </PvBtn>
+              ) : null}
+            </div>
+          </div>
+        ))}
+      </PvCard>
 
-      {/* Sayfalama */}
       {data && total > PAGE_SIZE && (
-        <div className="flex items-center justify-between text-[12px] text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--pv-soluk)]">
           <span>
-            Sayfa {page} / {pageCount}
+            {offset + 1}-{Math.min(offset + PAGE_SIZE, total)} / {total.toLocaleString("tr-TR")} · sayfa {page} / {pageCount}
           </span>
           <div className="flex gap-2">
-            <button
-              type="button"
-              disabled={offset === 0 || loading}
-              onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}
-              className="rounded-lg border border-white/[0.12] px-3 py-1.5 font-semibold text-slate-200 hover:bg-white/[0.05] disabled:opacity-40"
-            >
-              Önceki
-            </button>
-            <button
-              type="button"
-              disabled={offset + PAGE_SIZE >= total || loading}
-              onClick={() => setOffset(offset + PAGE_SIZE)}
-              className="rounded-lg border border-white/[0.12] px-3 py-1.5 font-semibold text-slate-200 hover:bg-white/[0.05] disabled:opacity-40"
-            >
-              Sonraki
-            </button>
+            <PvBtn className="!h-9" disabled={offset === 0 || loading} onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}>Önceki</PvBtn>
+            <PvBtn className="!h-9" disabled={offset + PAGE_SIZE >= total || loading} onClick={() => setOffset(offset + PAGE_SIZE)}>Sonraki</PvBtn>
           </div>
         </div>
       )}
+
+      <div>
+        <PvBtn onClick={() => setShowSummary((v) => !v)} aria-expanded={showSummary}>
+          {showSummary ? "Gelir ve KDV özetini gizle" : "Gelir ve KDV özetini göster"}
+        </PvBtn>
+        {showSummary ? <div className="mt-3"><PaymentsSummary accessToken={accessToken} /></div> : null}
+      </div>
 
       {statusRow && <StatusDialog accessToken={accessToken} row={statusRow} onClose={() => setStatusRow(null)} />}
 
@@ -455,9 +373,9 @@ function InvoiceCell({ accessToken, row, onChanged }: { accessToken: string; row
 
   const btnBase =
     "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition disabled:opacity-50";
-  const btnNeutral = `${btnBase} border-white/[0.12] bg-white/[0.04] text-slate-100 hover:bg-white/[0.1]`;
-  const btnPrimary = `${btnBase} border-cyan-400/30 bg-cyan-500/10 text-cyan-100 hover:bg-cyan-500/20`;
-  const btnDanger = `${btnBase} border-rose-400/30 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20`;
+  const btnNeutral = `${btnBase} border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] text-[var(--pv-yazi)] hover:opacity-80`;
+  const btnPrimary = `${btnBase} border-[var(--pv-ana)]/40 bg-[var(--pv-ana-z)] text-[var(--pv-ana)] hover:opacity-80`;
+  const btnDanger = `${btnBase} border-[var(--pv-kirmizi)]/40 bg-[var(--pv-kirmizi-z)] text-[var(--pv-kirmizi)] hover:opacity-80`;
   const card = cardNote(row.cardCountry);
 
   const returnNote =
@@ -473,16 +391,16 @@ function InvoiceCell({ accessToken, row, onChanged }: { accessToken: string; row
   if (row.invoiceNo) {
     return (
       <div>
-        <span>{row.invoiceNo}</span>
-        {returnNote && <div className="mt-0.5 text-[11px] font-semibold text-amber-300">{returnNote}</div>}
+        <Pill tone="green">{row.invoiceNo}</Pill>
+        {returnNote && <div className="mt-0.5 text-[11px] font-semibold text-[var(--pv-sari)]">{returnNote}</div>}
       </div>
     );
   }
   if (row.status !== "completed") {
-    return <span>{row.invoiceStatus === "skipped_refunded" ? "İade: fatura kesilmedi" : row.invoiceStatus ?? "—"}</span>;
+    return <Pill tone="gray" dot={false}>{row.invoiceStatus === "skipped_refunded" ? "İade: fatura kesilmedi" : row.invoiceStatus ?? "Yok"}</Pill>;
   }
-  if (row.invoiceStatus === "issued") return <span>Kesildi</span>;
-  if (row.invoiceStatus === "processing") return <span>Kesiliyor…</span>;
+  if (row.invoiceStatus === "issued") return <Pill tone="green">Kesildi</Pill>;
+  if (row.invoiceStatus === "processing") return <Pill tone="amber">Kesiliyor…</Pill>;
 
   const cancelled = row.invoiceStatus === "cancelled";
   const due = row.invoiceDueAt ? dateTime(row.invoiceDueAt) : null;
@@ -494,8 +412,8 @@ function InvoiceCell({ accessToken, row, onChanged }: { accessToken: string; row
 
   return (
     <div className="min-w-[210px] space-y-1.5">
-      <div className="text-[11.5px] text-slate-300">{headline}</div>
-      {card && <div className="text-[11px] text-slate-500">{card}</div>}
+      <Pill tone={cancelled ? "gray" : "amber"}>{headline}</Pill>
+      {card && <div className="text-[11px] text-[var(--pv-soluk)]">{card}</div>}
       <div className="flex flex-wrap gap-1.5">
         {!cancelled && row.invoiceAction !== "VAT" && (
           <button type="button" className={btnNeutral} disabled={busy !== null} onClick={() => setAsking("VAT")}>

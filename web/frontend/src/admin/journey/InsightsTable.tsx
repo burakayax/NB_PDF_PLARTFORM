@@ -1,13 +1,14 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { InfoHint } from "../shell/ui";
 
 /**
  * Ziyaretçiler ve satışlar ekranının ortak yapı taşları: bölüm kutusu, süzgeçler ve tablo.
  * Hepsi sade ve tutarlı: her bölüm bir başlık, tek cümlelik açıklama, kendi süzgeçleri ve bir tablo içerir.
  */
 
-export const CARD = "rounded-2xl border border-white/[0.08] bg-white/[0.02]";
+export const CARD = "rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)]";
 const FIELD =
-  "rounded-lg border border-white/[0.1] bg-white/[0.04] px-2.5 py-1.5 text-[12.5px] text-slate-100 outline-none transition focus:border-cyan-400/40 [color-scheme:dark]";
+  "h-10 rounded-[10px] border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-3 text-sm text-[var(--pv-yazi)] outline-none transition focus:border-[var(--pv-ana)] [color-scheme:dark]";
 
 export function Section({
   id,
@@ -24,9 +25,11 @@ export function Section({
 }) {
   return (
     <section id={id} className={`${CARD} scroll-mt-24`}>
-      <div className="border-b border-white/[0.06] px-5 py-4">
-        <h3 className="text-[15px] font-black tracking-tight text-white">{title}</h3>
-        <p className="mt-1 max-w-3xl text-[12.5px] leading-relaxed text-slate-400">{help}</p>
+      <div className="border-b border-[var(--pv-cizgi)] px-5 py-4">
+        <div className="flex items-center gap-2">
+          <h3 className="min-w-0 text-base font-bold tracking-tight text-[var(--pv-yazi)]">{title}</h3>
+          <InfoHint title={title}><p>{help}</p></InfoHint>
+        </div>
         {filters ? <div className="mt-3 flex flex-wrap items-center gap-2">{filters}</div> : null}
       </div>
       <div className="p-0">{children}</div>
@@ -46,11 +49,11 @@ export function SelectFilter({
   options: Array<{ value: string; label: string }>;
 }) {
   return (
-    <label className="flex items-center gap-1.5 text-[12px] text-slate-400">
+    <label className="flex items-center gap-2 text-sm text-[var(--pv-soluk)]">
       {label}
       <select value={value} onChange={(e) => onChange(e.target.value)} className={FIELD}>
         {options.map((o) => (
-          <option key={o.value} value={o.value} className="bg-slate-900">
+          <option key={o.value} value={o.value} className="bg-slate-900 text-slate-100">
             {o.label}
           </option>
         ))}
@@ -66,7 +69,7 @@ export function SearchFilter({ value, onChange, placeholder }: { value: string; 
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
-      className={`${FIELD} w-52 placeholder:text-slate-500`}
+      className={`${FIELD} w-52 max-w-full placeholder:text-[var(--pv-soluk)]`}
     />
   );
 }
@@ -105,16 +108,16 @@ export function DataTable<T>({
   }, [rows.length, pageSize]);
 
   if (rows.length === 0) {
-    return <p className="px-5 py-8 text-center text-[13px] text-slate-400">{empty}</p>;
+    return <p className="px-5 py-10 text-center text-sm text-[var(--pv-soluk)]">{empty}</p>;
   }
   const visible = rows.slice(0, shown);
 
   return (
     <div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] border-collapse text-left text-[12.5px]">
+        <table className="w-full min-w-[640px] border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-white/[0.06] text-[11px] uppercase tracking-wide text-slate-500">
+            <tr className="border-b border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] text-xs text-[var(--pv-soluk)]">
               {columns.map((c) => (
                 <th key={c.header} className={`px-4 py-2.5 font-semibold ${c.numeric ? "text-right" : ""}`}>
                   {c.header}
@@ -122,14 +125,14 @@ export function DataTable<T>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.04]">
+          <tbody className="divide-y divide-[var(--pv-cizgi)]">
             {visible.map((row) => {
               const key = rowKey(row);
               const isOpen = expanded === key;
               return (
                 <RowGroup key={key} open={isOpen} colSpan={columns.length} extra={isOpen && renderExpanded ? renderExpanded(row) : null}>
                   <tr
-                    className={`align-top text-slate-200 ${onRowClick ? "cursor-pointer hover:bg-white/[0.03]" : ""} ${isOpen ? "bg-white/[0.03]" : ""}`}
+                    className={`align-top text-[var(--pv-yazi)] ${onRowClick ? "cursor-pointer hover:bg-[var(--pv-yuzey2)]" : ""} ${isOpen ? "bg-[var(--pv-yuzey2)]" : ""}`}
                     onClick={onRowClick ? () => onRowClick(row) : undefined}
                   >
                     {columns.map((c) => (
@@ -144,7 +147,7 @@ export function DataTable<T>({
           </tbody>
         </table>
       </div>
-      <div className="flex items-center justify-between gap-3 border-t border-white/[0.06] px-4 py-2.5 text-[12px] text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--pv-cizgi)] px-4 py-3 text-sm text-[var(--pv-soluk)]">
         <span>
           {rows.length} kayıttan {Math.min(shown, rows.length)} tanesi gösteriliyor
         </span>
@@ -152,7 +155,7 @@ export function DataTable<T>({
           <button
             type="button"
             onClick={() => setShown((n) => n + pageSize)}
-            className="rounded-lg border border-white/[0.1] px-3 py-1.5 text-slate-200 transition hover:bg-white/[0.05]"
+            className="h-9 rounded-[10px] border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-3 font-semibold text-[var(--pv-yazi)] transition hover:bg-[var(--pv-yuzey2)]"
           >
             Daha fazla göster
           </button>
@@ -168,7 +171,7 @@ function RowGroup({ children, open, colSpan, extra }: { children: ReactNode; ope
       {children}
       {open && extra ? (
         <tr>
-          <td colSpan={colSpan} className="bg-black/20 px-4 py-3">
+          <td colSpan={colSpan} className="bg-[var(--pv-yuzey2)] px-4 py-3">
             {extra}
           </td>
         </tr>
@@ -179,13 +182,13 @@ function RowGroup({ children, open, colSpan, extra }: { children: ReactNode; ope
 
 export function Pill({ tone = "neutral", children }: { tone?: "neutral" | "good" | "warn" | "bad" | "info"; children: ReactNode }) {
   const cls = {
-    neutral: "border-white/[0.1] text-slate-300",
-    good: "border-emerald-400/30 bg-emerald-500/[0.08] text-emerald-200",
-    warn: "border-amber-400/30 bg-amber-500/[0.08] text-amber-200",
-    bad: "border-rose-400/30 bg-rose-500/[0.08] text-rose-200",
-    info: "border-sky-400/30 bg-sky-500/[0.08] text-sky-200",
+    neutral: "border-transparent bg-[var(--pv-yuzey2)] text-[var(--pv-soluk)]",
+    good: "border-transparent bg-[var(--pv-yesil-z)] text-[var(--pv-yesil)]",
+    warn: "border-transparent bg-[var(--pv-sari-z)] text-[var(--pv-sari)]",
+    bad: "border-transparent bg-[var(--pv-kirmizi-z)] text-[var(--pv-kirmizi)]",
+    info: "border-transparent bg-[var(--pv-ana-z)] text-[var(--pv-ana)]",
   }[tone];
-  return <span className={`inline-block rounded-full border px-2 py-0.5 text-[11.5px] font-medium ${cls}`}>{children}</span>;
+  return <span className={`inline-block max-w-full rounded-full border px-2.5 py-1 text-xs font-semibold ${cls}`}>{children}</span>;
 }
 
 export function Segmented<T extends string>({
@@ -198,14 +201,14 @@ export function Segmented<T extends string>({
   options: Array<{ value: T; label: string }>;
 }) {
   return (
-    <div className="inline-flex rounded-xl border border-white/[0.1] bg-white/[0.03] p-0.5">
+    <div className="inline-flex rounded-[10px] border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey2)] p-1">
       {options.map((o) => (
         <button
           key={o.value}
           type="button"
           onClick={() => onChange(o.value)}
-          className={`rounded-[10px] px-3.5 py-1.5 text-[12.5px] font-semibold transition ${
-            value === o.value ? "bg-cyan-500/20 text-cyan-100" : "text-slate-400 hover:text-slate-200"
+          className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold transition ${
+            value === o.value ? "bg-[var(--pv-yuzey)] text-[var(--pv-yazi)] shadow-sm ring-1 ring-[var(--pv-cizgi)]" : "text-[var(--pv-soluk)] hover:text-[var(--pv-yazi)]"
           }`}
         >
           {o.label}
@@ -226,12 +229,12 @@ export function StatCard({
   hint: string;
   tone?: "neutral" | "good" | "bad";
 }) {
-  const valueCls = tone === "good" ? "text-emerald-300" : tone === "bad" ? "text-rose-300" : "text-white";
+  const valueCls = tone === "good" ? "text-[var(--pv-yesil)]" : tone === "bad" ? "text-[var(--pv-kirmizi)]" : "text-[var(--pv-yazi)]";
   return (
-    <div className={`${CARD} p-4`}>
-      <p className="text-[12px] font-semibold text-slate-400">{label}</p>
-      <p className={`mt-1 text-[28px] font-black leading-none tabular-nums ${valueCls}`}>{value}</p>
-      <p className="mt-2 text-[11.5px] leading-snug text-slate-500">{hint}</p>
+    <div className={`${CARD} min-w-0 p-4 sm:p-5`}>
+      <p className="truncate text-sm text-[var(--pv-soluk)]">{label}</p>
+      <p className={`mt-2 truncate text-2xl font-bold leading-none tabular-nums sm:text-3xl ${valueCls}`}>{value}</p>
+      <p className="mt-2 text-xs leading-snug text-[var(--pv-soluk)]">{hint}</p>
     </div>
   );
 }

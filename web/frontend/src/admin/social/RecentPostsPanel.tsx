@@ -22,20 +22,20 @@ function formatWhen(value: string | null): string {
 function Thumb({ post }: { post: SocialPostRow }) {
   const slides = slidesOf(post);
   const src = slides[0] ?? post.imageUrl;
-  if (!src) return <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-[9px] text-slate-500">yok</span>;
+  if (!src) return <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--pv-yuzey2)] text-[9px] text-[var(--pv-soluk)]">yok</span>;
   if (isVideoUrl(src)) {
     return (
-      <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-slate-950">
+      <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-[var(--pv-yuzey)]">
         <video src={src} poster={reelCoverOf(src)} muted playsInline preload="none" className="h-full w-full object-cover" />
-        <span className="absolute bottom-0 left-0 right-0 bg-fuchsia-700 text-center text-[8px] font-bold text-white">REELS</span>
+        <span className="absolute bottom-0 left-0 right-0 bg-fuchsia-700 text-center text-[8px] font-bold text-[var(--pv-yazi)]">REELS</span>
       </span>
     );
   }
   return (
-    <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-slate-950">
+    <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-[var(--pv-yuzey)]">
       <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
       {slides.length > 0 ? (
-        <span className="absolute bottom-0 right-0 flex items-center gap-0.5 rounded-tl-md bg-slate-950/80 px-1 text-[9px] font-semibold text-white">
+        <span className="absolute bottom-0 right-0 flex items-center gap-0.5 rounded-tl-md bg-[var(--pv-yuzey)] px-1 text-[9px] font-semibold text-[var(--pv-yazi)]">
           <Layers className="h-2.5 w-2.5" />
           {slides.length}
         </span>
@@ -69,15 +69,15 @@ export function RecentPostsPanel({
         const brand = BRANDS[platform];
         const account = accountOf(platform);
         return (
-          <section key={platform} className="rounded-2xl border border-slate-700/50 bg-slate-900/30">
-            <header className="flex items-center gap-3 border-b border-slate-700/40 px-4 py-2.5">
+          <section key={platform} className="rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)]">
+            <header className="flex items-center gap-3 border-b border-[var(--pv-cizgi)] px-4 py-2.5">
               <PlatformBadge platform={platform} size={28} />
-              <h4 className="text-sm font-semibold text-white">{brand.label}</h4>
-              <span className="text-[11px] text-slate-400">
+              <h4 className="text-sm font-semibold text-[var(--pv-yazi)]">{brand.label}</h4>
+              <span className="text-[11px] text-[var(--pv-soluk)]">
                 {posts.length > 0 ? `son ${posts.length} paylaşım` : "henüz paylaşım yok"}
               </span>
               {account && !account.connected ? (
-                <span className="ml-auto text-[11px] text-slate-500">hesap bağlı değil</span>
+                <span className="ml-auto text-[11px] text-[var(--pv-soluk)]">hesap bağlı değil</span>
               ) : null}
             </header>
 
@@ -90,18 +90,18 @@ export function RecentPostsPanel({
                       <button type="button" onClick={() => setOpen(post)} className="flex min-w-0 flex-1 items-center gap-3 text-left" title="Tam önizleme">
                         <Thumb post={post} />
                         <span className="min-w-0">
-                          <span className="block truncate text-sm text-slate-100">{post.title}</span>
-                          <span className="block text-[11px] text-slate-400">
+                          <span className="block truncate text-sm text-[var(--pv-yazi)]">{post.title}</span>
+                          <span className="block text-[11px] text-[var(--pv-soluk)]">
                             {formatWhen(post.publishedAt ?? post.scheduledAt)}
                             {slides.length > 0 ? ` · ${slides.length} slayt` : isVideoUrl(post.imageUrl) ? " · Reels" : ""}
                           </span>
-                          {post.lastError ? <span className="block truncate text-[11px] text-amber-300" title={post.lastError}>⚠ {post.lastError}</span> : null}
+                          {post.lastError ? <span className="block truncate text-[11px] text-[var(--pv-sari)]" title={post.lastError}>⚠ {post.lastError}</span> : null}
                         </span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setOpen(post)}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-700/60 bg-slate-900/60 px-2.5 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-2.5 text-xs font-medium text-[var(--pv-yazi)] transition hover:border-slate-500 hover:text-[var(--pv-yazi)]"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         Önizle
@@ -111,7 +111,7 @@ export function RecentPostsPanel({
                           href={post.externalUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-700/60 bg-slate-900/60 px-2.5 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-2.5 text-xs font-medium text-[var(--pv-yazi)] transition hover:border-slate-500 hover:text-[var(--pv-yazi)]"
                           title="Gerçek gönderiyi aç"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -121,7 +121,7 @@ export function RecentPostsPanel({
                         type="button"
                         disabled={busyId === post.id}
                         onClick={() => onUnshare(post.id)}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-700/60 bg-slate-900/60 px-2.5 text-xs font-medium text-amber-300 transition hover:border-amber-500/50 hover:text-amber-200 disabled:opacity-40"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-2.5 text-xs font-medium text-[var(--pv-sari)] transition hover:border-[var(--pv-sari-c)] hover:text-[var(--pv-sari)] disabled:opacity-40"
                         title="Bu gönderi aslında paylaşılmadı: kaydı sil, yazı yeniden sıraya girsin"
                       >
                         <RotateCcw className="h-3.5 w-3.5" />
@@ -131,7 +131,7 @@ export function RecentPostsPanel({
                         type="button"
                         disabled={busyId === post.id}
                         onClick={() => onRemove(post.id)}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-700/60 bg-slate-900/60 px-2.5 text-xs font-medium text-rose-300 transition hover:border-rose-500/50 hover:text-rose-200 disabled:opacity-40"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)] px-2.5 text-xs font-medium text-[var(--pv-kirmizi)] transition hover:border-[var(--pv-kirmizi)] hover:text-[var(--pv-kirmizi)] disabled:opacity-40"
                         title="Panelden kaldır (ağdaki gönderiye dokunmaz)"
                       >
                         {busyId === post.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}

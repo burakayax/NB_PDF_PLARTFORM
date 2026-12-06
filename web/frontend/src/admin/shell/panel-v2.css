@@ -8,10 +8,12 @@
   --pv-yazi: #edf1fa;
   --pv-soluk: #96a2bd;
   --pv-ana: #5b93ff;
+  --pv-dugme: #2f6ae0;
   --pv-ana-z: rgba(91, 147, 255, 0.14);
   --pv-yesil: #4ad3a0;
   --pv-yesil-z: rgba(74, 211, 160, 0.12);
   --pv-kirmizi: #ff8089;
+  --pv-kirmizi-z: rgba(255, 128, 137, 0.12);
   --pv-sari: #f4bc50;
   --pv-sari-z: rgba(244, 188, 80, 0.1);
   --pv-sari-c: rgba(244, 188, 80, 0.3);
@@ -26,10 +28,12 @@
   --pv-yazi: #101828;
   --pv-soluk: #5b667c;
   --pv-ana: #1c5fd6;
+  --pv-dugme: #1c5fd6;
   --pv-ana-z: rgba(28, 95, 214, 0.09);
   --pv-yesil: #07734f;
   --pv-yesil-z: #e4f6ee;
   --pv-kirmizi: #bb2536;
+  --pv-kirmizi-z: #fdecee;
   --pv-sari: #855600;
   --pv-sari-z: #fff7e2;
   --pv-sari-c: #f0d58d;

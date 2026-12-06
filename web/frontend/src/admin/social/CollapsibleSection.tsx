@@ -37,26 +37,26 @@ export function CollapsibleSection({
     <section
       className={
         nested
-          ? "overflow-hidden rounded-xl border border-slate-700/50 bg-slate-950/30"
-          : "overflow-hidden rounded-2xl border border-slate-700/50 bg-slate-900/40"
+          ? "overflow-hidden rounded-xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)]"
+          : "overflow-hidden rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)]"
       }
     >
       <button
         type="button"
         onClick={toggle}
         aria-expanded={open}
-        className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-slate-800/30"
+        className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-[var(--pv-yuzey2)]"
       >
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-2">
-            <span className={`truncate font-semibold text-white ${nested ? "text-xs" : "text-sm"}`}>{title}</span>
+            <span className={`truncate font-semibold text-[var(--pv-yazi)] ${nested ? "text-xs" : "text-sm"}`}>{title}</span>
             {badge ? <span className="shrink-0">{badge}</span> : null}
           </span>
-          {summary ? <span className="mt-0.5 block truncate text-[11px] text-slate-400">{summary}</span> : null}
+          {summary ? <span className="mt-0.5 block truncate text-[11px] text-[var(--pv-soluk)]">{summary}</span> : null}
         </span>
-        <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${open ? "rotate-180" : ""}`} />
+        <ChevronDown className={`h-4 w-4 shrink-0 text-[var(--pv-soluk)] transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
-      {everOpened ? <div className={`${open ? "" : "hidden"} border-t border-slate-700/40 p-4`}>{children}</div> : null}
+      {everOpened ? <div className={`${open ? "" : "hidden"} border-t border-[var(--pv-cizgi)] p-4`}>{children}</div> : null}
     </section>
   );
 }

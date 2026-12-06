@@ -3,6 +3,7 @@ import { CreditCard, FileText, Globe2, Loader2, Tag } from "lucide-react";
 
 import { fetchAdminCardListStatus, fetchAdminSettings, putAdminSettingsPatches, type AdminCardListStatus } from "../../api/admin";
 import { notifyRuntimeRefresh } from "../../lib/runtimeRefreshEvents";
+import { Pill } from "../shell/ui";
 import { ConfirmDialog, type ConfirmTone } from "./ConfirmDialog";
 
 /**
@@ -14,6 +15,7 @@ import { ConfirmDialog, type ConfirmTone } from "./ConfirmDialog";
 const SWITCHES = [
   {
     key: "paymentsDisabled",
+    shortLabel: "Ödeme alma",
     title: "Ödemeler",
     onText: "KAPALI — kullanıcılar ödeme yapamaz (siz admin olarak deneyebilirsiniz)",
     offText: "AÇIK — kullanıcılar ödeme yapabilir",
@@ -33,6 +35,7 @@ const SWITCHES = [
   },
   {
     key: "pricesHidden",
+    shortLabel: "Fiyat gösterme",
     title: "Fiyatlar (sitede)",
     onText: "GİZLİ — fiyat yerine “Yakında” yazar (ödeme alınamaz)",
     offText: "GÖRÜNÜR — fiyatlar herkese gösterilir",
@@ -52,6 +55,7 @@ const SWITCHES = [
   },
   {
     key: "invoicingPaused",
+    shortLabel: "Fatura kesme",
     title: "Fatura kesme",
     onText: "DURDURULDU — fatura, iade faturası ve fatura e-postası oluşmaz",
     offText: "AÇIK — ödeme sonrası fatura kesilir",
@@ -71,6 +75,7 @@ const SWITCHES = [
   },
   {
     key: "exportExemptionDisabled",
+    shortLabel: "Yurt dışı KDV istisnası",
     title: "Yurt dışı KDV istisnası",
     onText: "KAPALI — yurt dışı adresli müşteriye de KDV'li fatura kesilir",
     offText: "AÇIK — yurt dışı müşteriye KDV %0 (ihracat istisnası) uygulanır",
@@ -90,6 +95,7 @@ const SWITCHES = [
   },
   {
     key: "foreignPaymentsDisabled",
+    shortLabel: "Yurt dışı ödeme",
     title: "Yurt dışı (dolar) ödemesi",
     onText: "KAPALI — yurt dışı adresli müşteri ödeme yapamaz; ödeme ekranında bilgi mesajı görür (Türkiye'den TL ödemesi etkilenmez)",
     offText: "AÇIK — yurt dışı adresli müşteri dolarla ödeyebilir",
@@ -119,7 +125,8 @@ function readFeatureFlags(root: unknown): Record<string, unknown> {
   return {};
 }
 
-export function PaymentSwitches({ accessToken }: { accessToken: string }) {
+export function PaymentSwitches({ accessToken, collapsible = false }: { accessToken: string; collapsible?: boolean }) {
+  const [open, setOpen] = useState(!collapsible);
   const [stopped, setStopped] = useState<Record<FlagKey, boolean> | null>(null);
   const [busyKey, setBusyKey] = useState<FlagKey | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -182,49 +189,37 @@ export function PaymentSwitches({ accessToken }: { accessToken: string }) {
   const pendingDef = SWITCHES.find((x) => x.key === pending) ?? null;
 
   return (
-    <section className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4" aria-label="Ödeme anahtarları">
-      <div className="grid gap-3 md:grid-cols-3">
+    <section className="rounded-2xl border border-[var(--pv-cizgi)] bg-[var(--pv-yuzey)]" aria-label="Ödeme anahtarları">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--pv-cizgi)] px-4 py-3">
+        {SWITCHES.map((s) => {
+          const isStopped = stopped ? stopped[s.key] : null;
+          return (
+            <Pill key={s.key} tone={isStopped === null ? "gray" : isStopped ? "gray" : "green"}>
+              {s.shortLabel} {isStopped === null ? "…" : isStopped ? "kapalı" : "açık"}
+            </Pill>
+          );
+        })}
+        {collapsible ? (
+          <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="ml-auto text-sm font-semibold text-[var(--pv-ana)] hover:underline">
+            {open ? "Gizle" : "Ayarları değiştir"}
+          </button>
+        ) : null}
+      </div>
+      <div className={`grid md:grid-cols-2 ${open ? "" : "hidden"}`}>
         {SWITCHES.map((s) => {
           const isStopped = stopped ? stopped[s.key] : null;
           const busy = busyKey === s.key;
           const live = isStopped === false;
           const Icon = s.Icon;
           return (
-            <div
-              key={s.key}
-              className={`relative overflow-hidden rounded-2xl border p-4 transition-colors ${
-                live
-                  ? "border-emerald-400/30 bg-gradient-to-br from-emerald-500/[0.12] to-emerald-500/[0.02]"
-                  : "border-white/[0.09] bg-gradient-to-br from-white/[0.05] to-white/[0.01]"
-              }`}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <span
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
-                    live ? "border-emerald-400/30 bg-emerald-500/15 text-emerald-300" : "border-white/[0.1] bg-white/[0.05] text-slate-300"
-                  }`}
-                >
-                  <Icon className="h-5 w-5" aria-hidden />
-                </span>
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.08em] ${
-                    isStopped === null
-                      ? "border-white/[0.1] text-slate-400"
-                      : live
-                        ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-200"
-                        : "border-amber-400/30 bg-amber-500/10 text-amber-200"
-                  }`}
-                >
-                  <span className={`h-1.5 w-1.5 rounded-full ${live ? "animate-pulse bg-emerald-400" : "bg-amber-400"}`} aria-hidden />
-                  {isStopped === null ? "…" : live ? "Açık" : "Kapalı"}
-                </span>
+            <div key={s.key} className="flex items-center gap-3 border-b border-[var(--pv-cizgi)] px-4 py-3 last:border-b-0 md:[&:nth-child(odd)]:border-r">
+              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] ${live ? "bg-[var(--pv-yesil-z)] text-[var(--pv-yesil)]" : "bg-[var(--pv-yuzey2)] text-[var(--pv-soluk)]"}`}>
+                <Icon className="h-5 w-5" aria-hidden />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-bold text-[var(--pv-yazi)]">{s.title}</p>
+                <p className="text-xs leading-snug text-[var(--pv-soluk)]">{isStopped === null ? "Yükleniyor…" : isStopped ? s.onText : s.offText}</p>
               </div>
-
-              <p className="mt-3 text-[14px] font-bold tracking-tight text-white">{s.title}</p>
-              <p className="mt-1 min-h-[3.1em] text-[12px] leading-snug text-slate-400">
-                {isStopped === null ? "Yükleniyor…" : isStopped ? s.onText : s.offText}
-              </p>
-
               <button
                 type="button"
                 role="switch"
@@ -232,27 +227,23 @@ export function PaymentSwitches({ accessToken }: { accessToken: string }) {
                 data-testid={`switch-${s.key}`}
                 disabled={isStopped === null || busy}
                 onClick={() => (isStopped ? setPending(s.key) : void toggle(s.key, true))}
-                className={`mt-3 flex w-full items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-left transition disabled:opacity-50 ${
-                  live
-                    ? "border-rose-400/25 bg-rose-500/10 hover:bg-rose-500/20"
-                    : "border-emerald-400/25 bg-emerald-500/10 hover:bg-emerald-500/20"
-                }`}
+                className="flex shrink-0 flex-col items-center gap-1 rounded-lg px-1 py-1 text-center transition disabled:opacity-50"
               >
-                <span className={`inline-flex items-center gap-2 text-[13px] font-semibold ${live ? "text-rose-100" : "text-emerald-100"}`}>
-                  {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                  {isStopped ? s.openLabel : s.closeLabel}
-                </span>
-                <span aria-hidden className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${live ? "bg-emerald-500" : "bg-slate-600"}`}>
+                <span aria-hidden className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${live ? "bg-[var(--pv-yesil)]" : "bg-[var(--pv-soluk)]/50"}`}>
                   <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${live ? "left-[22px]" : "left-0.5"}`} />
+                </span>
+                <span className="inline-flex max-w-[110px] items-center gap-1 text-[11px] font-semibold leading-tight text-[var(--pv-yazi)]">
+                  {busy && <Loader2 className="h-3 w-3 animate-spin" />}
+                  {isStopped ? s.openLabel : s.closeLabel}
                 </span>
               </button>
             </div>
           );
         })}
       </div>
-      {err && <p className="mt-2 text-[12px] text-rose-200">{err}</p>}
+      {err && <p className="px-4 py-2 text-sm text-[var(--pv-kirmizi)]">{err}</p>}
       {binStatus && (
-        <p className={`mt-3 text-[12px] leading-snug ${binStatus.stale ? "text-amber-200" : "text-slate-400"}`} data-testid="bin-status">
+        <p className={`border-t border-[var(--pv-cizgi)] px-4 py-3 text-xs leading-snug ${binStatus.stale ? "text-[var(--pv-sari)]" : "text-[var(--pv-soluk)]"}`} data-testid="bin-status">
           Kart (BIN) listesi: {binStatus.entries.toLocaleString("tr-TR")} kayıt
           {binStatus.generatedAt ? ` · ${binStatus.ageDays ?? "?"} gün önce güncellendi` : " · hiç güncellenmedi"}
           {` · son 30 günde kart ülkesi kaydı alınan ${binStatus.total30d} ödemenin ${binStatus.unknown30d}’i belirlenemedi`}
