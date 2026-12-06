@@ -1025,6 +1025,19 @@ model SocialToolVideo {
   @@map("social_tool_videos")
 }
 
+/// "Bir daha önerme" listesi: panelde kalıcı olarak dışlanan yazı / araç videosu.
+/// NEDEN: Bekleyen gönderi silinince kayıt tamamen düşer; paylaşım sırası o içeriği "hiç paylaşılmamış"
+/// sanıp aynısını yeniden seçerdi. guid blog yazısı için adres, araç videosu için "tool-reel:<araç>".
+model SocialExclusion {
+  guid      String   @id
+  kind      String
+  title     String
+  linkUrl   String   @default("") @map("link_url")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("social_exclusions")
+}
+
 /// Bir yazı için bulunmuş anahtar kelimeler — yazı başına BİR kez araştırılır.
 /// NEDEN ÖNBELLEK: Eski yazılar tekrar gündeme geldiğinde aynı araştırmayı
 /// yeniden yapmak hem para hem de gereksiz gecikme demek. Terimler `ttlDays`

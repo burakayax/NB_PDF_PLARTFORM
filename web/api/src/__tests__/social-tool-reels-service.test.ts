@@ -20,6 +20,7 @@ const deleted: string[] = [];
 
 vi.mock("../lib/prisma.js", () => ({
   prisma: {
+    socialExclusion: { findMany: vi.fn(async () => []) },
     socialToolVideo: {
       findMany: vi.fn(async () => videos),
       findFirst: vi.fn(

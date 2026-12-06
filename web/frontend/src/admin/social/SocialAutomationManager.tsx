@@ -20,6 +20,7 @@ import {
   checkSocialFeed,
   clearSocialHistory,
   deleteSocialPost,
+  excludeSocialPost,
   unshareSocialPost,
   disconnectSocialAccount,
   testSocialAccount,
@@ -43,6 +44,7 @@ import {
 } from "../../api/admin";
 import { AccountConnectCard } from "./AccountConnectCard";
 import { CollapsibleSection } from "./CollapsibleSection";
+import { ExcludedPanel } from "./ExcludedPanel";
 import { TiktokShareCard } from "./TiktokShareCard";
 import { PinterestShareCard } from "./PinterestShareCard";
 import { PostPreviewCard } from "./PostPreviewCard";
@@ -206,6 +208,8 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
   }, [tab, accessToken, pinterestRedirectUri]);
   const [busy, setBusy] = useState(false);
   const [busyPostId, setBusyPostId] = useState<string | null>(null);
+  /** "Bir daha önerilmeyenler" listesini yeniden çektirmek için sayaç. */
+  const [exclusionsKey, setExclusionsKey] = useState(0);
   const [note, setNote] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -570,6 +574,15 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                       await refresh();
                     });
                   }}
+                  onExclude={(id) => {
+                    setBusyPostId(id);
+                    void run(async () => {
+                      const r = await excludeSocialPost(accessToken, id);
+                      setExclusionsKey((k) => k + 1);
+                      await refresh();
+                      setNote(`“${r.title}” bir daha önerilmeyecek (${r.removedPosts} taslak silindi).`);
+                    });
+                  }}
                   onChangeBoard={(id, boardKey) => {
                     setBusyPostId(id);
                     void run(async () => {
@@ -620,6 +633,15 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
                     void run(async () => {
                       await deleteSocialPost(accessToken, id);
                       await refresh();
+                    });
+                  }}
+                  onExclude={(id) => {
+                    setBusyPostId(id);
+                    void run(async () => {
+                      const r = await excludeSocialPost(accessToken, id);
+                      setExclusionsKey((k) => k + 1);
+                      await refresh();
+                      setNote(`“${r.title}” bir daha önerilmeyecek (${r.removedPosts} taslak silindi).`);
                     });
                   }}
                   onChangeBoard={(id, boardKey) => {
@@ -688,6 +710,17 @@ export function SocialAutomationManager({ accessToken }: { accessToken: string }
               />
             </div>
           ) : null}
+        </div>
+      ) : null}
+
+      {tab === "flow" ? (
+        <div className="mt-4">
+          <CollapsibleSection
+            title="Bir daha önerilmeyenler"
+            summary="Panelden “Bir daha önerme” denen yazı ve araç videoları; buradan geri alınır"
+          >
+            <ExcludedPanel accessToken={accessToken} reloadKey={exclusionsKey} />
+          </CollapsibleSection>
         </div>
       ) : null}
 

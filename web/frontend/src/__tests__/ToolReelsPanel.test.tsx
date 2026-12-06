@@ -18,9 +18,11 @@ const REEL: SocialToolReel = {
 
 const fetchReels = vi.fn();
 const queueReel = vi.fn();
+const excludeReel = vi.fn();
 vi.mock("../api/admin", () => ({
   fetchSocialToolReels: (...a: unknown[]) => fetchReels(...a),
   queueSocialToolReel: (...a: unknown[]) => queueReel(...a),
+  excludeSocialToolReel: (...a: unknown[]) => excludeReel(...a),
 }));
 
 import { ToolReelsPanel } from "../admin/social/ToolReelsPanel";
@@ -80,5 +82,27 @@ describe("ToolReelsPanel", () => {
 
     await waitFor(() => expect(onQueued).toHaveBeenCalledWith(result, "PDF Sıkıştır"));
     expect(queueReel).toHaveBeenCalledWith("t", "compress");
+  });
+
+  it("Bir daha önerme: onaydan sonra sunucuya gider ve liste yenilenir", async () => {
+    fetchReels.mockResolvedValue({ reels: [REEL] });
+    excludeReel.mockResolvedValue({ removedPosts: 1, videos: 1 });
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    render(<ToolReelsPanel accessToken="t" onQueued={vi.fn()} />);
+
+    fireEvent.click(await screen.findByRole("button", { name: /Bir daha önerme/ }));
+
+    await waitFor(() => expect(excludeReel).toHaveBeenCalledWith("t", "compress"));
+    await waitFor(() => expect(fetchReels).toHaveBeenCalledTimes(2));
+  });
+
+  it("Bir daha önerme: onay verilmezse çağrılmaz", async () => {
+    fetchReels.mockResolvedValue({ reels: [REEL] });
+    vi.spyOn(window, "confirm").mockReturnValue(false);
+    render(<ToolReelsPanel accessToken="t" onQueued={vi.fn()} />);
+
+    fireEvent.click(await screen.findByRole("button", { name: /Bir daha önerme/ }));
+
+    expect(excludeReel).not.toHaveBeenCalled();
   });
 });

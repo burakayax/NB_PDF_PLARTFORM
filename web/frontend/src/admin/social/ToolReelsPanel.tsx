@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { Download, Loader2, RefreshCw, Trash2, Wand2 } from "lucide-react";
+import { Ban, Download, Loader2, RefreshCw, Trash2, Wand2 } from "lucide-react";
 import {
   discardSocialToolReel,
+  excludeSocialToolReel,
   fetchSocialToolReels,
   queueSocialToolReel,
   type SocialPlatformId,
@@ -176,6 +177,20 @@ export function ToolReelsPanel({
       await load();
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Video kaldırılamadı");
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function exclude(reel: SocialToolReel) {
+    if (!window.confirm(`“${reel.tr.title}” bir daha önerilmesin mi? Bekleyen taslakları ve videosu silinir, otomasyon bu aracı bir daha seçmez. “Bir daha önerilmeyenler” bölümünden geri alınabilir.`)) return;
+    setBusyId(reel.id);
+    setErr(null);
+    try {
+      await excludeSocialToolReel(accessToken, reel.id);
+      await load();
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "İşlem tamamlanamadı");
     } finally {
       setBusyId(null);
     }
@@ -376,6 +391,16 @@ export function ToolReelsPanel({
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Videoyu kaldır
+                </button>
+                <button
+                  type="button"
+                  className={`${ghostButton} border-amber-500/40 text-amber-300 hover:border-amber-400 hover:text-amber-200`}
+                  disabled={busyId !== null}
+                  onClick={() => void exclude(reel)}
+                  title="Silinen yine gelebilir; bu araç listeden kalıcı çıkar"
+                >
+                  <Ban className="h-3.5 w-3.5" />
+                  Bir daha önerme
                 </button>
               </div>
               <p className="text-[11px] leading-snug text-[var(--pv-soluk)]">
