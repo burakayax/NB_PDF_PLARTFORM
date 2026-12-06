@@ -56,6 +56,13 @@ function PersonSection({ form, set }: { form: DemoForm; set: (patch: Partial<Dem
           </>
         ) : null}
       </AdminField>
+      <AdminField label="E-posta dili" htmlFor="demo-email-language">
+        <select id="demo-email-language" className={selectClass} value={form.emailLanguage} onChange={(e) => set({ emailLanguage: e.target.value as DemoForm["emailLanguage"] })}>
+          <option value="tr" className={optionClass}>Türkçe</option>
+          <option value="en" className={optionClass}>English</option>
+        </select>
+        <p className="mt-1 text-xs text-[var(--pv-soluk)]">Davet, hatırlatma e-postaları ve kullanıcının uygulama dili bu dilde olur.</p>
+      </AdminField>
       <AdminToggle id="demo-force-password" label="İlk girişte şifresini değiştirsin" checked={form.forcePasswordChange} onChange={(forcePasswordChange) => set({ forcePasswordChange })} />
       <AdminToggle id="demo-send-email" label="Davet e-postası gönderilsin" description="Giriş bilgileri ve adım adım kullanım anlatımı gider." checked={form.sendEmail} onChange={(sendEmail) => set({ sendEmail })} />
     </AdminSection>
