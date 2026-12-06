@@ -60,6 +60,7 @@ import {
   type UserLimits,
 } from "../../lib/applicationPhoto/engine";
 import { loadSource, makeEncoder, measureBackground, releaseCanvas, type Rot, type SourceImage } from "../../lib/applicationPhoto/render";
+import { PhotoResultSummary } from "./photo/photoKit";
 import { blobToDataUrl, saveCvPhotoHandoff, sendPhotoToOpenCv } from "../../lib/cvPhotoHandoff";
 import { trackFunnelEvent } from "../../lib/analytics";
 
@@ -329,6 +330,8 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
         language={language}
         rule={rule}
         prepared={prepared}
+        original={file}
+        originalDims={src ? { w: src.originalW, h: src.originalH } : null}
         backToCv={initial.back === "cv"}
         onEdit={() => setDone(false)}
         onClose={reset}
@@ -968,10 +971,17 @@ function ChecksPanel({ tr, prepared, working, status, err, limitsMissing }: { tr
 
 // ── Sonuç ───────────────────────────────────────────────────────────────────
 
-function DoneView({ language, rule, prepared, backToCv, onEdit, onClose }: { language: Language; rule: AppPhotoRule; prepared: Prepared; backToCv: boolean; onEdit: () => void; onClose: () => void }) {
+function DoneView({ language, rule, prepared, original, originalDims, backToCv, onEdit, onClose }: { language: Language; rule: AppPhotoRule; prepared: Prepared; original: File | null; originalDims: { w: number; h: number } | null; backToCv: boolean; onEdit: () => void; onClose: () => void }) {
   const tr = language === "tr";
   const lang = tr ? "tr" : "en";
   const status = overallStatus(prepared.checks);
+  const [origUrl, setOrigUrl] = useState<string | null>(null);
+  useEffect(() => {
+    if (!original) return;
+    const u = URL.createObjectURL(original);
+    setOrigUrl(u);
+    return () => URL.revokeObjectURL(u);
+  }, [original]);
   const [handoffBusy, setHandoffBusy] = useState(false);
   const [handoffErr, setHandoffErr] = useState(false);
   const [sentToTab, setSentToTab] = useState(false);
@@ -1039,25 +1049,22 @@ function DoneView({ language, rule, prepared, backToCv, onEdit, onClose }: { lan
       ratingToolSlug="basvuru-fotografi"
       onClose={onClose}
       extraActions={
-        <button type="button" onClick={onEdit} className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-4 text-[13px] font-semibold text-slate-100 hover:bg-white/[0.1]">
+        <button type="button" onClick={onEdit} className="ph-btn !min-h-[44px]">
           {tr ? "Yeniden ayarla" : "Adjust again"}
         </button>
       }
     >
-      <div className="mt-5 grid gap-4 text-left sm:grid-cols-[minmax(0,180px)_minmax(0,1fr)]">
-        <img src={prepared.url} alt={tr ? "Hazırlanan fotoğraf" : "The prepared photo"} className="mx-auto max-h-60 w-auto rounded-xl border border-white/10 bg-white object-contain shadow-lg sm:mx-0" />
-        <div className="min-w-0 space-y-3">
-          <p className="text-[13px] font-semibold text-emerald-100">
-            {rule[lang].name} · {prepared.w}×{prepared.h} px · {fmtBytes(prepared.blob.size)}
-          </p>
-          <p className={`text-[14px] font-extrabold ${status === "fail" ? "text-red-200" : status === "warn" ? "text-amber-200" : "text-emerald-200"}`}>
-            {status === "ok" ? (tr ? "Kontrol edilen maddelere uyuyor" : "Meets the checked items") : status === "warn" ? (tr ? "Dikkat edilecek ya da kontrol edilemeyen madde var" : "Some items need attention or could not be checked") : tr ? "Kurala uymayan madde var" : "A requirement is not met"}
-          </p>
-          <CheckRows checks={prepared.checks} />
-          <p className="text-[12px] leading-snug text-slate-400">
-            {tr ? "Bu denetim bizim ürettiğimiz dosyayı ölçer. Kurumun kendi sistemi son sözü söyler; yükleme ekranındaki mesajı esas alın." : "This check measures the file we produced. The institution's own system has the final say; follow its upload message."}
-          </p>
-        </div>
+      <PhotoResultSummary tr={tr} beforeUrl={origUrl} afterBlob={prepared.blob} beforeBytes={original?.size ?? prepared.blob.size} beforeDims={originalDims}>
+        <p className="ph-result__note">{rule[lang].name}</p>
+      </PhotoResultSummary>
+      <div className="mt-5 min-w-0 space-y-3 text-left">
+        <p className={`text-[14px] font-extrabold ${status === "fail" ? "ph-warn-text" : status === "warn" ? "ph-warn-text" : "text-emerald-200"}`}>
+          {status === "ok" ? (tr ? "Kontrol edilen maddelere uyuyor" : "Meets the checked items") : status === "warn" ? (tr ? "Dikkat edilecek ya da kontrol edilemeyen madde var" : "Some items need attention or could not be checked") : tr ? "Kurala uymayan madde var" : "A requirement is not met"}
+        </p>
+        <CheckRows checks={prepared.checks} />
+        <p className="text-[12px] leading-snug text-slate-400">
+          {tr ? "Bu denetim bizim ürettiğimiz dosyayı ölçer. Kurumun kendi sistemi son sözü söyler; yükleme ekranındaki mesajı esas alın." : "This check measures the file we produced. The institution's own system has the final say; follow its upload message."}
+        </p>
       </div>
 
       <div className="mt-6 text-left">
