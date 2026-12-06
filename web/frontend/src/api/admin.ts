@@ -1565,6 +1565,37 @@ export async function deleteSocialPost(accessToken: string, id: string): Promise
   if (!r.ok) throw new Error(await r.text());
 }
 
+/** "Bir daha önerme" listesindeki içerik (silinen yine gelebilir; bu gelmez). */
+export type SocialExclusion = {
+  guid: string;
+  kind: "blog" | "tool-reel";
+  title: string;
+  linkUrl: string;
+  createdAt: string;
+};
+
+/** İçeriği kalıcı dışlar: bekleyen gönderileri (ve araç videosunu) kaldırır, sıra bir daha seçmez. Yayınlanana dokunmaz. */
+export async function excludeSocialPost(
+  accessToken: string,
+  id: string,
+): Promise<{ guid: string; title: string; removedPosts: number; videos: number }> {
+  const r = await adminFetch(accessToken, `/social/posts/${encodeURIComponent(id)}/exclude`, { method: "POST" });
+  if (!r.ok) throw new Error(await r.text());
+  return r.json() as Promise<{ guid: string; title: string; removedPosts: number; videos: number }>;
+}
+
+export async function fetchSocialExclusions(accessToken: string): Promise<SocialExclusion[]> {
+  const r = await adminFetch(accessToken, "/social/exclusions");
+  if (!r.ok) throw new Error(await r.text());
+  return ((await r.json()) as { exclusions: SocialExclusion[] }).exclusions;
+}
+
+/** Geri al: içerik yeniden paylaşım sırasına girer. */
+export async function restoreSocialExclusion(accessToken: string, guid: string): Promise<void> {
+  const r = await adminFetch(accessToken, "/social/exclusions/restore", { method: "POST", body: JSON.stringify({ guid }) });
+  if (!r.ok) throw new Error(await r.text());
+}
+
 
 // ─── İtiraz / anlaşmazlık dosyası ve çıktı dosyası doğrulama ───────────────────
 export type AdminOutputVerifyResult = {

@@ -27,6 +27,7 @@ let reelsAutoPublish = false;
 
 vi.mock("../lib/prisma.js", () => ({
   prisma: {
+    socialExclusion: { findMany: vi.fn(async () => []) },
     socialAccount: { findMany: vi.fn(async () => []) },
     socialToolVideo: { findMany: vi.fn(async () => []), delete: vi.fn() },
     socialPost: {

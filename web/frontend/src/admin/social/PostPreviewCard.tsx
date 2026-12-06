@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AlertTriangle, Check, CheckCheck, ClipboardCheck, Copy, Download, ExternalLink, Eye, Loader2, Pencil, Send, Trash2, X } from "lucide-react";
+import { AlertTriangle, Check, CheckCheck, ClipboardCheck, Copy, Download, ExternalLink, Eye, Ban, Loader2, Pencil, Send, Trash2, X } from "lucide-react";
 import type { SocialPlatformSpec, SocialPostRow } from "../../api/admin";
 import { BRANDS, PlatformBadge } from "./platformBrand";
 import { PostFullPreviewModal } from "./PostFullPreviewModal";
@@ -61,6 +61,7 @@ export function PostPreviewCard({
   busyId,
   onPublish,
   onDelete,
+  onExclude,
   onSaveBody,
   onMarkShared,
   onChangeBoard,
@@ -72,6 +73,8 @@ export function PostPreviewCard({
   busyId: string | null;
   onPublish: (id: string) => void;
   onDelete: (id: string) => void;
+  /** "Bir daha önerme": silmekten farklı olarak içerik kalıcı olarak sıradan çıkar. Verilmezse düğme görünmez. */
+  onExclude?: (id: string) => void;
   onSaveBody: (id: string, body: string) => void;
   /** Bu ağın hesabı bağlı ve açık mı? Öyleyse “Elle paylaş” kaydı da panelden doğrudan yayınlanabilir. */
   accountReady?: boolean;
@@ -315,11 +318,34 @@ export function PostPreviewCard({
             </a>
           ) : null}
 
+          {editable && onExclude ? (
+            <button
+              type="button"
+              className={`${iconButton} ml-auto text-amber-300 hover:border-amber-500/50 hover:text-amber-200`}
+              disabled={busy}
+              title="Silinen gönderi bir sonraki turda yeniden önerilebilir. Bu düğme içeriği listeden kalıcı çıkarır; geri alma yolu “Bir daha önerilmeyenler” bölümünde."
+              onClick={() => {
+                if (
+                  window.confirm(
+                    `“${post.title}” bir daha önerilmesin mi?
+
+Bu içeriğin bekleyen tüm gönderileri silinir ve otomasyon onu bir daha seçmez. Yayınlanmış gönderilere dokunulmaz. Fikrini değiştirirsen “Bir daha önerilmeyenler” bölümünden geri alabilirsin.`,
+                  )
+                ) {
+                  onExclude(post.id);
+                }
+              }}
+            >
+              <Ban className="h-3.5 w-3.5" />
+              Bir daha önerme
+            </button>
+          ) : null}
           {editable ? (
             <button
               type="button"
-              className={`${iconButton} ml-auto text-rose-300 hover:border-rose-500/50 hover:text-rose-200`}
+              className={`${iconButton} ${onExclude ? "" : "ml-auto "}text-rose-300 hover:border-rose-500/50 hover:text-rose-200`}
               disabled={busy}
+              title={onExclude ? "Yalnız bu gönderiyi siler; aynı içerik sonraki turda yeniden önerilebilir." : undefined}
               onClick={() => onDelete(post.id)}
             >
               <Trash2 className="h-3.5 w-3.5" />

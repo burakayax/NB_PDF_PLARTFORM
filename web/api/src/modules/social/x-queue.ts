@@ -31,7 +31,8 @@ export type XPick = {
 };
 
 /** İlk kullanılmamış; yoksa en eski kullanılan (geri dönüşüm kapalıysa null). */
-function leastUsed<T>(items: T[], guidOf: (t: T) => string, usage: XUsage, recycle: boolean): T | null {
+function leastUsed<T>(items: T[], guidOf: (t: T) => string, usage: XUsage, recycle: boolean, excluded?: Set<string>): T | null {
+  if (excluded && excluded.size > 0) items = items.filter((i) => !excluded.has(guidOf(i)));
   const fresh = items.find((i) => !usage.has(guidOf(i)));
   if (fresh) return fresh;
   if (!recycle || items.length === 0) return null;
@@ -48,12 +49,14 @@ export function pickXPost(input: {
   postUrls: string[];
   recycle: boolean;
   siteOrigin: string;
+  /** "Bir daha önerme" listesindeki kimlikler (blog adresi / x-product:… / x-poll:… / x-fact:…). */
+  excluded?: Set<string>;
 }): XPick | null {
-  const { kind, content, usage, postUrls, recycle } = input;
+  const { kind, content, usage, postUrls, recycle, excluded } = input;
 
   if (kind === "blog" || kind === "blog2") {
     const urls = postUrls.filter((u) => content.posts[u]);
-    const url = leastUsed(urls, (u) => u, usage, recycle);
+    const url = leastUsed(urls, (u) => u, usage, recycle, excluded);
     const post = url ? content.posts[url] : undefined;
     if (!url || !post) return null;
     const plan = composeTipPost({ post, link: url, seed: url });
@@ -61,7 +64,7 @@ export function pickXPost(input: {
   }
 
   if (kind === "product" || kind === "product2") {
-    const product = leastUsed(content.products, (p) => `x-product:${p.id}`, usage, recycle);
+    const product = leastUsed(content.products, (p) => `x-product:${p.id}`, usage, recycle, excluded);
     if (!product) return null;
     const guid = `x-product:${product.id}`;
     const plan = composeProductPost({ product, seed: guid });
@@ -69,7 +72,7 @@ export function pickXPost(input: {
   }
 
   if (kind === "poll") {
-    const poll = leastUsed(content.polls, (p) => `x-poll:${p.id}`, usage, recycle);
+    const poll = leastUsed(content.polls, (p) => `x-poll:${p.id}`, usage, recycle, excluded);
     if (!poll) return null;
     const guid = `x-poll:${poll.id}`;
     const plan = composePoll(poll);
@@ -86,7 +89,7 @@ export function pickXPost(input: {
       if (post.tips[i] && card) combos.push({ url, i, card });
     });
   }
-  const combo = leastUsed(combos, (c) => `x-fact:${c.url}:${c.i}`, usage, recycle);
+  const combo = leastUsed(combos, (c) => `x-fact:${c.url}:${c.i}`, usage, recycle, excluded);
   const post = combo ? content.posts[combo.url] : undefined;
   if (!combo || !post) return null;
   const guid = `x-fact:${combo.url}:${combo.i}`;

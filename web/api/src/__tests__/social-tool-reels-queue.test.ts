@@ -35,6 +35,7 @@ const cleanup = vi.fn(async () => 0);
 
 vi.mock("../lib/prisma.js", () => ({
   prisma: {
+    socialExclusion: { findMany: vi.fn(async () => []) },
     socialAccount: { findMany: vi.fn(async () => []) },
     socialPost: {
       findMany: vi.fn(async () => []),

@@ -19,6 +19,7 @@ import type { ToolReelCatalogEntry } from "./tool-reel-catalog.js";
 import { TOOL_REEL_ABOUT } from "./tool-reel-about.js";
 import { REEL_SCENE_TOOL_IDS } from "./tool-reel-scenes.js";
 import type { FeedItem } from "./social.types.js";
+import { loadExcluded } from "./social-exclusions.js";
 
 /** Araç videosu gönderilerinin `guid` öneki: blog yazılarıyla karışmasın. */
 export const TOOL_REEL_PREFIX = "tool-reel:";
@@ -173,7 +174,7 @@ export async function pickDueToolReel(
   // 6 saat pay: tur her gün aynı saatte çalışır, milisaniye farkı bir günü kaçırmasın.
   if (lastAt && now.getTime() - lastAt < everyDays * 24 * 3600_000 - 6 * 3600_000) return null;
 
-  return rotationOrder(rows)[0] ?? null;
+  return rotationOrder(rows, (await loadExcluded()).guids)[0] ?? null;
 }
 
 /**
@@ -183,12 +184,15 @@ export async function pickDueToolReel(
  *    "üretim gerekli mi?", "video üret" ve "gönderi hazırla" adımları aynı aracı seçer.
  *  - Adaylar dışındakiler en eski paylaşılan önce gelecek şekilde arkadan eklenir.
  */
-function rotationOrder(rows: { guid: string; createdAt: Date }[]): ToolReelCatalogEntry[] {
+function rotationOrder(rows: { guid: string; createdAt: Date }[], excluded: Set<string>): ToolReelCatalogEntry[] {
   const lastByGuid = new Map<string, number>();
   for (const r of rows) lastByGuid.set(r.guid, Math.max(lastByGuid.get(r.guid) ?? 0, r.createdAt.getTime()));
   const lastOf = (t: ToolReelCatalogEntry) => lastByGuid.get(toolReelGuid(t.id)) ?? 0;
 
-  const byAge = producibleTools().sort((a, b) => lastOf(a) - lastOf(b) || a.id.localeCompare(b.id));
+  // "Bir daha önerme" listesindeki araçlar sıraya hiç girmez (silinen taslak kayıttan düştüğü için başka türlü geri gelirdi).
+  const byAge = producibleTools()
+    .filter((t) => !excluded.has(toolReelGuid(t.id)))
+    .sort((a, b) => lastOf(a) - lastOf(b) || a.id.localeCompare(b.id));
   const never = byAge.filter((t) => lastOf(t) === 0);
   const candidates = never.length > 0 ? never : byAge.slice(0, Math.max(1, Math.ceil(byAge.length / 2)));
   const rest = byAge.filter((t) => !candidates.includes(t));
@@ -219,7 +223,7 @@ export async function nextToolInRotation(): Promise<ToolReelCatalogEntry | null>
     where: { guid: { startsWith: TOOL_REEL_PREFIX } },
     select: { guid: true, createdAt: true },
   });
-  return rotationOrder(rows)[0] ?? null;
+  return rotationOrder(rows, (await loadExcluded()).guids)[0] ?? null;
 }
 
 /**
@@ -232,7 +236,7 @@ export async function readyToolReelsInRotation(now = new Date()): Promise<ToolRe
     select: { guid: true, createdAt: true },
   });
   const ready: ToolReelCatalogEntry[] = [];
-  for (const entry of rotationOrder(rows)) {
+  for (const entry of rotationOrder(rows, (await loadExcluded()).guids)) {
     if (await latestVideoFor(entry.id, MANUAL_MAX_AGE_MS, now)) ready.push(entry);
   }
   return ready;
