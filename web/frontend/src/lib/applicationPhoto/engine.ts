@@ -1,3 +1,4 @@
+import { humanSize } from "../imageEdit";
 /**
  * BAŞVURU FOTOĞRAFI — saf (tarayıcıdan bağımsız) hesap çekirdeği.
  *
@@ -287,9 +288,15 @@ export type CheckInput = {
 
 const T = (lang: Lang, tr: string, en: string) => (lang === "tr" ? tr : en);
 
+/** Dosya boyutu: tüm foto araçlarındaki ortak gösterimle aynı (1 KB = 1024 bayt). */
 export function fmtBytes(b: number): string {
-  if (b < 1000 * 1000) return `${(b / 1000).toFixed(b < 10000 ? 1 : 0)} KB`;
-  return `${(b / 1000 / 1000).toFixed(2)} MB`;
+  return humanSize(b);
+}
+
+/** Kurumun yazdığı sınır: üst sınır 1000'lik, alt sınır 1024'lük kabulle saklanır; kurumun yazdığı rakama geri çevrilir. */
+function fmtLimit(bytes: number, base: 1000 | 1024): string {
+  const kb = Math.round(bytes / base);
+  return kb >= 1000 ? `${Number((kb / 1000).toFixed(2))} MB` : `${kb} KB`;
 }
 
 export function runChecks(i: CheckInput): Check[] {
@@ -342,8 +349,8 @@ export function runChecks(i: CheckInput): Check[] {
   // 4) Dosya boyutu
   if (spec.maxBytes != null || spec.minBytes != null) {
     const parts: string[] = [];
-    if (spec.minBytes != null) parts.push(T(lang, `en az ${fmtBytes(spec.minBytes)}`, `at least ${fmtBytes(spec.minBytes)}`));
-    if (spec.maxBytes != null) parts.push(T(lang, `en çok ${fmtBytes(spec.maxBytes)}`, `at most ${fmtBytes(spec.maxBytes)}`));
+    if (spec.minBytes != null) parts.push(T(lang, `en az ${fmtLimit(spec.minBytes, 1024)}`, `at least ${fmtLimit(spec.minBytes, 1024)}`));
+    if (spec.maxBytes != null) parts.push(T(lang, `en çok ${fmtLimit(spec.maxBytes, 1000)}`, `at most ${fmtLimit(spec.maxBytes, 1000)}`));
     const ok = result.metMax && result.metMin;
     out.push({
       id: "bytes",
