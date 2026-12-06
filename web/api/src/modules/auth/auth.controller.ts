@@ -1118,7 +1118,12 @@ export async function verifyEmailController(
         response.redirect(302, loginUrl({ email_verified: "1" }));
         return;
       }
-      response.redirect(302, loginUrl({ oauth_error: error.message }));
+      const linkText: Record<string, string> = {
+        "Verification token is invalid.": "Doğrulama bağlantısı geçersiz. Aynı bilgilerle tekrar kayıt olarak yeni bağlantı isteyebilirsiniz. / Verification link is invalid.",
+        "Verification token has already been used.": "Bu doğrulama bağlantısı daha önce kullanılmış. Giriş yapmayı deneyin. / This verification link was already used.",
+        "Verification token has expired.": "Doğrulama bağlantısının süresi dolmuş. Aynı bilgilerle tekrar kayıt olarak yeni bağlantı isteyebilirsiniz. / The verification link has expired.",
+      };
+      response.redirect(302, loginUrl({ oauth_error: linkText[error.message] ?? error.message }));
       return;
     }
     throw error;
