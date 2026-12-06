@@ -311,7 +311,7 @@ Kodda değişiklik yapıp tekrar yayına almak çok basit:
 
 ## Foto araçları yayına çıkınca: arama motoru işleri (Search Console)
 
-Foto araçları (35 araç sayfası, TR+EN) ve 8 yeni blog yazısı (TR+EN) hazır; canlıya çıkmadan Search Console'a gönderim yapılamaz.
+Foto araçları (35 araç sayfası, TR+EN) ve 7 yeni blog yazısı (TR+EN) hazır; canlıya çıkmadan Search Console'a gönderim yapılamaz.
 Canlıya çıktıktan sonra sırayla:
 
 1. `docs/rehber/foto-indeksleme-adresleri.txt` içindeki **A bölümünü** Search Console'da "URL Denetimi > Dizine eklenmesini iste" ile gönderin (günlük kota küçük; kalanlar B bölümünde, günde ~10 adres).

@@ -133,7 +133,7 @@ export const PDF_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem[
 const PHOTO_EXISTING: Record<string, HeroItem> = {
   "gorsel-sikistir": { k: "free", id: "gorsel-sikistir" },
   "basvuru-fotografi": { k: "page", slug: "basvuru-fotografi", Icon: ScanFace, tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker" },
-  "gorsel-boyutlandir": { k: "page", slug: "gorsel-boyutlandir", Icon: Maximize2, tr: "Görsel Boyutlandır", en: "Resize Image" },
+  "gorsel-boyutlandir": { k: "page", slug: "gorsel-boyutlandir", Icon: Maximize2, tr: "Fotoğraf Boyutlandır", en: "Resize Photo" },
   "kimlik-karti-tek-sayfa": { k: "page", slug: "kimlik-karti-tek-sayfa", Icon: Scale, tr: "Kimlik Ön–Arka Tek Sayfa", en: "ID Front+Back on One Page" },
 };
 const PHOTO_META_BY_SLUG = new Map(PHOTO_TOOL_META.map((m) => [m.slug, m]));

@@ -205,13 +205,13 @@ export const TOOLS: Tool[] = [
   },
   {
     id: "gorsel-sikistir", cat: "photo", Icon: FileImage, free: true,
-    tr: { name: "Görsel Sıkıştır", desc: "Fotoğrafları kaliteyi koruyarak küçültün." },
-    en: { name: "Compress Image", desc: "Make photos smaller while keeping them sharp." },
+    tr: { name: "Fotoğraf Sıkıştır", desc: "Fotoğrafları kaliteyi koruyarak küçültün." },
+    en: { name: "Compress Photo", desc: "Make photos smaller while keeping them sharp." },
   },
   {
     id: "gorsel-boyutlandir", cat: "photo", Icon: Maximize2, free: true,
-    tr: { name: "Görsel Boyutlandır", desc: "Fotoğrafı istediğiniz ölçüye getirin." },
-    en: { name: "Resize Image", desc: "Set a photo to exactly the size you need." },
+    tr: { name: "Fotoğraf Boyutlandır", desc: "Fotoğrafı istediğiniz ölçüye getirin." },
+    en: { name: "Resize Photo", desc: "Set a photo to exactly the size you need." },
   },
   {
     id: "basvuru-fotografi", cat: "photo", Icon: ScanFace, free: true,

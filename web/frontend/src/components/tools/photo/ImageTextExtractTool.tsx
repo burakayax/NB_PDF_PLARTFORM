@@ -63,8 +63,14 @@ export function ImageTextExtractTool({ language }: { language: Language }) {
       extraBelowPreview={<p className="field-hint">{tr ? "Türkçe ve İngilizce okunur. İlk seferde dil dosyası indiği için birkaç saniye sürebilir." : "Turkish and English are read. The first run may take a few seconds while the language file downloads."}</p>}
       run={async (_f, ctx) => {
         const { ocrImagesToLines } = await import("../../../lib/ocr");
-        const canvases = await Promise.all(ctx.files.map((f) => fileToCanvas(f)));
-        const pages = await ocrImagesToLines(canvases);
+        // Sırayla: her görsel okunup bırakılır, hepsi aynı anda bellekte tutulmaz.
+        const pages: OcrLine[][] = [];
+        for (const f of ctx.files) {
+          const c = await fileToCanvas(f);
+          pages.push(...(await ocrImagesToLines([c])));
+          c.width = 0;
+          c.height = 0;
+        }
         const text = pages.map(textFromLines).filter(Boolean).join("\n\n");
         if (!text.trim()) throw new Error(tr ? "user:Bu görselde okunabilir yazı bulunamadı. Daha net ve yazısı daha büyük bir fotoğraf deneyin." : "user:No readable text was found. Try a sharper photo with larger text.");
         const words = text.split(/\s+/).filter(Boolean).length;

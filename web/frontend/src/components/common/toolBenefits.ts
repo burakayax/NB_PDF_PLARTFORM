@@ -58,7 +58,7 @@ const CUSTOM: Record<string, Benefit[]> = {
     { icon: Lock, tr: "Gizli", trDesc: "Cihazında işlenir, gizli kalır.", en: "Private", enDesc: "Processed on your device, stays private." },
   ],
   // Aşağıdaki 7'si önceden jenerik üretim kullanıyordu — ilk kutu aracın adını
-  // olduğu gibi tekrarlıyordu (ör. "Görsel Boyutlandır / Görsel Boyutlandır").
+  // olduğu gibi tekrarlıyordu (ör. "Fotoğraf Boyutlandır / Fotoğraf Boyutlandır").
   // Yalnızca ilk kutu özelleşti; hız+gizlilik kutuları ON_DEVICE_TOOLS'a göre
   // generate()'teki standart metinle aynı tutuldu (ses tutarlılığı için).
   "sayfa-duzeni": [

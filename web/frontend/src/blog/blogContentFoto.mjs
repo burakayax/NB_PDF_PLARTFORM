@@ -1,6 +1,6 @@
 // ────────────────────────────────────────────────────────────────────────
-// FOTOĞRAF ARAÇLARI REHBERLERİ — Uzantı Değiştir, Görsel Sıkıştır, Resimden Yazıya Çevir,
-// Fotoğrafları Birleştir, Konum ve Kamera Bilgisini Sil, Baskıda Net Çıkar mı?, Görseli Büyüt.
+// FOTOĞRAF ARAÇLARI REHBERLERİ — Uzantı Değiştir, Resimden Yazıya Çevir,
+// Fotoğrafları Birleştir, Konum ve Kamera Bilgisini Sil, Baskıda Net Çıkar mı?, Fotoğrafı Büyüt.
 // Yalnızca aracın GERÇEK özelliklerine ve yaygın olarak bilinen biçim bilgisine dayanır;
 // TR ve EN metinler ayrı kurguyla yazılmıştır (çeviri değil). Kurum/platform sınırı için
 // kesin rakam verilmez: bunlar değişir, kullanıcı kendi ekranındaki şartı esas almalıdır.
@@ -11,7 +11,6 @@ const post = (meta, tr, en) => ({ ...meta, tr, en });
 export const FOTO_EN_SLUGS = {
   "jpg-png-webp-avif-heic-farki-hangisi-secilmeli": "jpg-png-webp-avif-heic-which-to-choose",
   "heic-dosyasi-nasil-acilir-jpg-yapma": "how-to-open-heic-files-and-convert-to-jpg",
-  "fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru": "reduce-photo-file-size-for-email-and-forms",
   "resimden-yazi-cikarma-ocr-nasil-yapilir": "extract-text-from-an-image-ocr",
   "fotograflari-birlestirme-yan-yana-alt-alta": "combine-photos-side-by-side-or-stacked",
   "fotograftan-konum-bilgisi-silme-exif": "remove-location-from-a-photo-exif",
@@ -100,7 +99,7 @@ export const FOTO_POSTS = [
           { title: "Do you need a transparent background?", x: "If yes, PNG, WebP, AVIF or GIF. JPG cannot store transparency, so transparent areas become white." },
           { title: "Does the file need to be small?", x: "For photos use JPG, WebP or AVIF. For screenshots and logos PNG usually stays small enough and keeps text crisp." },
         ] },
-        { t: "cta", title: "Change Image Format", x: "Save a photo as JPG, PNG, WebP, AVIF, GIF, BMP, TIFF or ICO. Several files download as one ZIP, and the work happens on your device.", btn: "Open the tool", tool: "/tools/gorsel-cevir" },
+        { t: "cta", title: "Change Photo Format", x: "Save a photo as JPG, PNG, WebP, AVIF, GIF, BMP, TIFF or ICO. Several files download as one ZIP, and the work happens on your device.", btn: "Open the tool", tool: "/tools/gorsel-cevir" },
         { t: "h2", x: "Renaming the file does not convert it" },
         { t: "p", x: "A common mistake is renaming photo.png to photo.jpg. The inside is still PNG. Some programs cope, others and many upload forms fail. A real conversion re-saves the picture in the new type." },
         { t: "tip", x: "Avoid converting back and forth between lossy types, for example JPG to WebP and back to JPG. Quality slips a little each time. Convert once, from the best source you have, ideally the original." },
@@ -112,7 +111,7 @@ export const FOTO_POSTS = [
         { q: "Is JPG the same as JPEG?", a: "Yes, it is the same type. The shorter .jpg ending became common because older systems limited extensions to three letters." },
         { q: "Does converting PNG to JPG reduce quality?", a: "JPG is lossy, so a little detail is discarded. In a photo you will not notice, but thin text and sharp edges can look slightly softer. For images with text, staying with PNG is better." },
         { q: "Do WebP and AVIF open everywhere?", a: "Most current browsers open them. Older programs, some print shops and upload forms may not; for files you share, JPG or PNG is safer." },
-        { q: "Is my file uploaded to a server?", a: "No. The Change Image Format tool converts in your browser on your device; the photo is not sent over the internet." },
+        { q: "Is my file uploaded to a server?", a: "No. The Change Photo Format tool converts in your browser on your device; the photo is not sent over the internet." },
       ],
     },
   ),
@@ -182,7 +181,7 @@ export const FOTO_POSTS = [
           { title: "Leave JPG selected", x: "JPG is already chosen in the «What do you want to convert to?» menu." },
           { title: "Click Convert", x: "The photo downloads as JPG. With several files, everything arrives in a single ZIP." },
         ] },
-        { t: "cta", title: "Change Image Format", x: "Opens the HEIC file in your browser and saves it as JPG; the photo never leaves your device.", btn: "Open the tool", tool: "/tools/gorsel-cevir" },
+        { t: "cta", title: "Change Photo Format", x: "Opens the HEIC file in your browser and saves it as JPG; the photo never leaves your device.", btn: "Open the tool", tool: "/tools/gorsel-cevir" },
         { t: "h2", x: "Fix 2: Make the iPhone save JPG from now on" },
         { t: "p", x: "To have new photos saved as JPG, open Settings > Camera > Formats on the iPhone and choose «Most Compatible». «High Efficiency» means HEIC. Menu wording can differ slightly between iOS versions. The setting does not change photos you already have; it only affects new ones." },
         { t: "h2", x: "Fix 3: While copying to a computer" },
@@ -202,101 +201,6 @@ export const FOTO_POSTS = [
         { q: "Why does HEIC not open on Windows?", a: "Windows does not always open this type by itself; an extra component may be needed. Converting to JPG avoids the problem." },
         { q: "How do I make an iPhone shoot JPG?", a: "Go to Settings > Camera > Formats and choose «Most Compatible»." },
         { q: "Is my photo uploaded to a server?", a: "No. The conversion runs in your browser on your device; the photo is not sent over the internet." },
-      ],
-    },
-  ),
-
-  // ── 3. KB küçültme ─────────────────────────────────────────────────────
-  post(
-    {
-      slug: "fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru",
-      date: "2026-12-06",
-      updated: "2026-12-06",
-      readMinutes: 6,
-      tags: { tr: ["Fotoğraf", "Boyut Küçültme", "Başvuru"], en: ["Photos", "Reduce Size", "Applications"] },
-      accent: "emerald",
-      tool: "/tools/gorsel-sikistir",
-    },
-    {
-      title: "Fotoğrafın KB Boyutunu Küçültme (E-posta, WhatsApp, Form)",
-      description:
-        "«En fazla 100 KB» gibi sınırlara fotoğrafı sığdırmanın doğru yolu: kalite mi ölçü mü azaltılır, KB ile piksel farkı ne, kırpmadan nasıl küçültülür?",
-      excerpt:
-        "Form «dosya çok büyük» diyor. Çözüm fotoğrafı kırpmak değil; kalite ve ölçüyü doğru dengelemek. KB ile piksel arasındaki farkı da açıklıyoruz.",
-      blocks: [
-        { t: "lead", x: "Yükleme ekranı «dosya boyutu en fazla 100 KB olmalı» diyor, telefonla çektiğiniz fotoğraf birkaç MB. Çoğu kişi ilk iş olarak fotoğrafı kırpıyor; oysa kırpmak boyutu pek düşürmez, üstelik görüntünün bir kısmını kalıcı olarak atar. Aşağıda doğru yolu bulacaksınız." },
-        { t: "h2", x: "KB ve piksel aynı şey değil" },
-        { t: "p", x: "Dosya boyutu (KB, MB) dosyanın diskte kapladığı yerdir. Piksel ölçüsü ise görüntünün genişlik ve yüksekliğidir, örneğin 4000×3000. İkisi ilişkilidir ama aynı değildir: bir form «300×400 piksel» istiyorsa ölçüyü, «en fazla 100 KB» istiyorsa dosya boyutunu kasteder. Bazı formlar ikisini birden ister. Hangisini istediğini okumak işin yarısıdır." },
-        { t: "h2", x: "Boyutu düşüren iki kaldıraç" },
-        { t: "ul", items: [
-          "Kalite: Görüntü ayrıntıyı biraz daha atarak küçülür. Aracın sonuç ekranında kullanılan kalite yüzde olarak yazar; %80 üzeri kayıp gözle fark edilmez, %45 altında yazılar ve ince ayrıntılar bozulmaya başlar.",
-          "Ölçü (piksel): Fotoğrafı daha küçük pikselle kaydetmek dosyayı çok daha fazla küçültür. Telefon fotoğrafı ekranda ya da forma yükleme için bu kadar büyük olmak zorunda değildir.",
-        ] },
-        { t: "h2", x: "Adım adım: hedef boyuta getirme" },
-        { t: "steps", items: [
-          { title: "Fotoğrafı ekleyin", x: "Küçültmek istediğiniz görseli araca bırakın." },
-          { title: "«Hedef boyuta göre»yi seçin", x: "Kalite yüzdesiyle uğraşmanıza gerek yok; sınırı kendiniz yazarsınız." },
-          { title: "Hedefi seçin", x: "20 KB, 50 KB, 100 KB, 200 KB, 500 KB ve 1 MB için hazır düğmeler var. Başka bir rakam gerekiyorsa KB cinsinden yazabilirsiniz." },
-          { title: "Sonuca bakın", x: "Araç sınırın altında kalan en yüksek kaliteyi bulur ve hangi kaliteyi kullandığını yazar. Hedefe inilemezse bunu açıkça söyler ve elde ettiği en küçük hâli verir." },
-        ] },
-        { t: "cta", title: "Görsel Sıkıştır", x: "Hedef boyutu yazın, sınırın altındaki en iyi kaliteyi araç bulsun. Fotoğraf cihazınızdan çıkmaz.", btn: "Aracı aç", tool: "/tools/gorsel-sikistir" },
-        { t: "h2", x: "Hedefe inilemiyorsa" },
-        { t: "p", x: "Çok büyük bir fotoğrafı 20 KB gibi küçük bir sınıra indirmek, yalnızca kaliteyle mümkün olmayabilir. Önce «Görsel Boyutlandır» aracıyla piksel ölçüsünü küçültün (örneğin uzun kenarı 1000 piksele), sonra boyutu hedefe göre ayarlayın. Çıktının okunaklı kalması her zaman sayıdan önemlidir." },
-        { t: "h2", x: "E-posta ve WhatsApp için" },
-        { t: "ul", items: [
-          "E-posta: Ek sınırı sağlayıcıya göre değişir; birkaç fotoğrafı birlikte gönderecekseniz her birini 500 KB – 1 MB civarına indirmek işleri kolaylaştırır.",
-          "WhatsApp: Fotoğraf olarak gönderdiğinizde uygulama zaten küçültür. Özgün dosyayı bozmadan göndermek istiyorsanız «belge» olarak göndermek mümkündür; alıcı büyük dosyayı almış olur.",
-          "Başvuru formları: Hem ölçü hem KB sınırı olabilir; her ikisini de kendi ekranınızdaki açıklamadan okuyun.",
-        ] },
-        { t: "tip", x: "Kırpmayı yalnızca görüntünün istediğiniz kısmını göstermek için kullanın, boyut düşürmek için değil. Boyut sorununun çözümü kalite ve piksel ölçüsüdür." },
-      ],
-      faq: [
-        { q: "Fotoğrafı 100 KB'a nasıl düşürürüm?", a: "Görsel Sıkıştır aracında fotoğrafı ekleyin, «Hedef boyuta göre»yi seçin ve 100 KB düğmesine basın. Araç sınırın altında kalan en yüksek kaliteyi kendisi bulur." },
-        { q: "Küçültünce kalite düşer mi?", a: "Biraz düşer; bu kaçınılmazdır. Araç hangi kalitenin kullanıldığını sonuç ekranında yazar. %80 üzeri gözle fark edilmez." },
-        { q: "Boyutu düşürmek için fotoğrafı kırpmalı mıyım?", a: "Hayır. Kırpmak görüntünün bir kısmını kalıcı olarak atar ve boyutu çoğu zaman az düşürür. Kalite ve piksel ölçüsü daha etkilidir." },
-        { q: "1 MB kaç KB eder?", a: "Bilgisayar dünyasında 1 MB = 1024 KB kabul edilir. Bu sitedeki araçlar da böyle hesaplar." },
-        { q: "Fotoğrafım sunucuya yükleniyor mu?", a: "Hayır. Sıkıştırma tarayıcınızda çalışır; fotoğraf internete gönderilmez, üyelik de gerekmez." },
-      ],
-    },
-    {
-      title: "Shrink a Photo's File Size for Email, WhatsApp, Forms",
-      description:
-        "Get a photo under a limit like «100 KB maximum» the right way: quality versus pixel size, KB versus pixels, and why cropping does not help.",
-      excerpt:
-        "The form says the file is too big. The answer is not cropping; it is balancing quality and pixel size. We also explain the difference between KB and pixels.",
-      blocks: [
-        { t: "lead", x: "The upload page says the file must be at most 100 KB, and your phone photo is a few MB. Most people crop the picture first. That barely reduces the size and permanently throws part of the picture away. Here is what works instead." },
-        { t: "h2", x: "KB and pixels are two different things" },
-        { t: "p", x: "File size (KB, MB) is the space the file takes on a disk. Pixel size is the picture's width and height, for instance 4000×3000. They are related but not the same. If a form asks for 300×400 pixels it means the dimensions; if it asks for at most 100 KB it means the file size. Some forms ask for both. Reading which one is needed is half the job." },
-        { t: "h2", x: "Two levers that shrink a file" },
-        { t: "ul", items: [
-          "Quality: the picture gets smaller by discarding a little more detail. The tool shows the quality it used as a percentage on the result screen; above 80% the loss is hard to see, below 45% text and fine detail start to break up.",
-          "Pixel size: saving the photo with fewer pixels shrinks the file far more. A phone photo does not need to be that large for a screen or an upload form.",
-        ] },
-        { t: "h2", x: "Step by step: reach a target size" },
-        { t: "steps", items: [
-          { title: "Add the photo", x: "Drop the picture you want to shrink into the tool." },
-          { title: "Choose «By target size»", x: "You do not have to play with quality percentages; you just type the limit." },
-          { title: "Pick the target", x: "There are ready buttons for 20 KB, 50 KB, 100 KB, 200 KB, 500 KB and 1 MB. For another number, type it in KB." },
-          { title: "Check the result", x: "The tool finds the highest quality that stays under the limit and tells you which one it used. If the target cannot be reached, it says so plainly and gives you the smallest result it managed." },
-        ] },
-        { t: "cta", title: "Compress Image", x: "Type the target size and the tool finds the best quality under it. The photo stays on your device.", btn: "Open the tool", tool: "/tools/gorsel-sikistir" },
-        { t: "h2", x: "When the target is out of reach" },
-        { t: "p", x: "Pushing a very large photo down to something like 20 KB may not be possible with quality alone. First reduce the pixel size with the resize tool (for example, the long side to 1000 pixels), then set the target size. A readable result always matters more than the number." },
-        { t: "h2", x: "Email and WhatsApp" },
-        { t: "ul", items: [
-          "Email: attachment limits depend on the provider. If you are sending several photos together, bringing each to roughly 500 KB to 1 MB makes it easier.",
-          "WhatsApp: the app already shrinks pictures sent as photos. If you want to send the file untouched, you can send it as a document, so the recipient gets the full-size file.",
-          "Application forms: they may limit both pixels and KB. Read both rules from the description on your own screen.",
-        ] },
-        { t: "tip", x: "Use cropping only to show the part of the picture you want, not to cut file size. Quality and pixel size are what solve a size problem." },
-      ],
-      faq: [
-        { q: "How do I get a photo under 100 KB?", a: "In the Compress Image tool add the photo, choose «By target size» and click 100 KB. The tool finds the highest quality that stays below the limit." },
-        { q: "Will quality drop?", a: "A little; that cannot be avoided. The result screen tells you which quality was used. Above 80% you are unlikely to notice." },
-        { q: "Should I crop the photo to make it smaller?", a: "No. Cropping permanently discards part of the picture and often reduces the size only slightly. Quality and pixel size work better." },
-        { q: "How many KB is 1 MB?", a: "In computing, 1 MB counts as 1024 KB, and the tools on this site calculate it the same way." },
-        { q: "Is my photo uploaded to a server?", a: "No. Compression runs in your browser; the photo is not sent over the internet and no account is needed." },
       ],
     },
   ),
@@ -714,7 +618,7 @@ export const FOTO_POSTS = [
           { title: "Katı seçin", x: "2×, 3× ya da 4×. Her kenar 12.000 pikseli aşmayacak şekilde sınırlıdır." },
           { title: "Büyüt'e basın", x: "Sonuç yeni ölçüde iner; özgün dosyanız değişmez." },
         ] },
-        { t: "cta", title: "Görseli Büyüt", x: "Küçük bir fotoğrafı 2, 3 ya da 4 kat büyütün; kenarlar keskin kalır. Yapay zekâ değildir, olmayan ayrıntıyı eklemez. İşlem cihazınızda yapılır.", btn: "Aracı aç", tool: "/tools/gorsel-buyut" },
+        { t: "cta", title: "Fotoğrafı Büyüt", x: "Küçük bir fotoğrafı 2, 3 ya da 4 kat büyütün; kenarlar keskin kalır. Yapay zekâ değildir, olmayan ayrıntıyı eklemez. İşlem cihazınızda yapılır.", btn: "Aracı aç", tool: "/tools/gorsel-buyut" },
         { t: "h2", x: "Daha iyi sonuç için alternatifler" },
         { t: "ul", items: [
           "Özgün dosyayı bulun. Mesajlaşma uygulamasından gelen kopya küçültülmüştür; telefondaki ya da gönderenin elindeki asıl fotoğraf çok daha büyüktür.",
@@ -754,7 +658,7 @@ export const FOTO_POSTS = [
           { title: "Pick the factor", x: "2×, 3× or 4×. No edge may exceed 12,000 pixels." },
           { title: "Click Enlarge", x: "The result downloads at the new size; your original file is not changed." },
         ] },
-        { t: "cta", title: "Enlarge Image", x: "Enlarge a small photo 2, 3 or 4 times with edges kept sharp. It is not AI and does not add missing detail. The work happens on your device.", btn: "Open the tool", tool: "/tools/gorsel-buyut" },
+        { t: "cta", title: "Enlarge Photo", x: "Enlarge a small photo 2, 3 or 4 times with edges kept sharp. It is not AI and does not add missing detail. The work happens on your device.", btn: "Open the tool", tool: "/tools/gorsel-buyut" },
         { t: "h2", x: "Better options first" },
         { t: "ul", items: [
           "Find the original. A copy that came through a messaging app has been shrunk; the real photo on the phone, or in the sender's hands, is much larger.",
@@ -795,16 +699,6 @@ export const FOTO_CAROUSELS = {
       ["Bundan sonrası için", "Ayarlar, Kamera, Formatlar'dan En Uyumlu'yu seçin; yeni fotoğraflar JPG olur."],
       ["Eski fotoğraflar", "Bu ayar eskileri değiştirmez. Onlar için dönüştürme aracını kullanın."],
       ["Silmeden önce kontrol", "JPG'lerin açıldığından emin olmadan özgün HEIC dosyalarını silmeyin."],
-    ],
-  },
-  "fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru": {
-    hook: "Form dosya çok büyük diyor",
-    slides: [
-      ["KB ile piksel farklı", "KB dosyanın kapladığı yerdir, piksel görüntünün ölçüsüdür. Formun hangisini istediğini okuyun."],
-      ["Kırpmak çözüm değil", "Kırpmak görüntüyü atar ve boyutu pek düşürmez. Kalite ve piksel ölçüsü daha etkilidir."],
-      ["Hedef boyutu yazın", "20 KB'dan 1 MB'a hazır düğmeler var. Araç sınırın altındaki en iyi kaliteyi bulur."],
-      ["Sürpriz yok", "Hangi kalite kullanıldığı yazılır. Hedefe inilemezse bunu açıkça söyler."],
-      ["Hâlâ büyükse", "Önce piksel ölçüsünü küçültün, sonra hedef boyuta getirin. Fotoğraf cihazınızdan çıkmaz."],
     ],
   },
   "resimden-yazi-cikarma-ocr-nasil-yapilir": {

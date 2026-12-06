@@ -12,7 +12,7 @@ Durum: HAZIRLIK. Hiçbir platforma paylaşım yapılmadı, hiçbir canlı ayar d
 - Kapaklar: `web/frontend/public/reel-covers/{gorsel-cevir,gorsel-birlestir,resimden-yaziya,exif-temizle}.jpg`
 - Sahneler: `web/frontend/scripts/tool-reels/scenes/<araç>.html`; müzik `scenes/muzik.mjs`; kapak metni `tool-reels/cover-specs.mjs`
 - Paylaşım metinleri (kod): `web/api/src/modules/social/tool-reel-catalog.ts`, `tool-reel-about.ts`, `tool-reel-youtube-titles.ts`
-- Blog yazılarının 5 slaytlık Instagram metni: `web/frontend/src/blog/blogContentFoto.mjs` (`FOTO_CAROUSELS`). 8 yazının hepsi sosyal kuyruğa girer (RSS, anahtar kelime bankası ve kaydırmalı gönderi kaynağında doğrulandı).
+- Blog yazılarının 5 slaytlık Instagram metni: `web/frontend/src/blog/blogContentFoto.mjs` (`FOTO_CAROUSELS`). 7 yazının hepsi sosyal kuyruğa girer (RSS, anahtar kelime bankası ve kaydırmalı gönderi kaynağında doğrulandı).
 
 ## Panelden nasıl yayınlanır
 
@@ -47,6 +47,6 @@ Araç videoları sistemde "sahnesi olan araç" listesiyle döner. Bu dal birleş
 Not: Etiket erişimi belirlemez; erişim biçimden (Reels, kaydırmalı gönderi) gelir. Instagram gönderi başına 5 etiket sayar.
 
 ## Yapılan kayıtlar
-- Pinterest pano tablosuna 36 yeni foto aracı eklendi (ayrı foto panosu yok; mevcut panolara; Patron isterse ayrı pano açılır).
+- Pinterest pano tablosuna 35 foto aracı eklendi (ayrı foto panosu yok; mevcut panolara; Patron isterse ayrı pano açılır).
 - Bu dal sosyal sistemi origin/main ile aynı sürüme getirdi (sahne tabanlı video sistemi eski dalda yoktu) ve SocialExclusion tablosu + göçü eklendi.
 - Kapanış vitrini için 4 yeni yerleşim: pervane, saat, damla, dama.

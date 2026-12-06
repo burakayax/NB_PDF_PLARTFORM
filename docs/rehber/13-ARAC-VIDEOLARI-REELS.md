@@ -61,7 +61,7 @@ Her aracın bir **çekim senaryosu** olması gerekir (aracın hangi adımların�
 
 Şu an hazır senaryolar (31 araç): PDF Sıkıştır, PDF Birleştir, CV Oluştur, Gri Tonlama, Düzleştir, Word/Excel/PowerPoint ↔ PDF,
 PDF → Metin/Görsel/PDF-A, Eğri Tarama Düzeltme, PDF Onarma, Görsel Çıkar, Sayfa Boyutu, Ayna Çevirme, Şifreleme, Şifre Kaldırma,
-Görsel → PDF, Dönüşümlü Birleştirme, HTML → PDF, UDF → PDF, Görsel Sıkıştır/Boyutlandır, Üstveri Temizle, Form Doldur, OCR, Aranabilir PDF.
+Görsel → PDF, Dönüşümlü Birleştirme, HTML → PDF, UDF → PDF, Fotoğraf Sıkıştır/Boyutlandır, Üstveri Temizle, Form Doldur, OCR, Aranabilir PDF.
 **Senaryosu olmayanlar** (yapay zekâ araçları kredi keser; ayrıca): Sayfa Numarası ve Filigran (form çok uzun, tek pencereye sığmıyor),
 Böl / Sayfa Sil / Döndür / Sayfaları Düzenle / Sayfa Düzeni (tam ekran sayfa seçici açılıyor), Kesit Al, İmzala, İşaretle, PDF Düzenle
 (tam ekran editör), İmza İste (karşı tarafa e-posta gönderir), Belge Tara (kamera). Bunlar için kurgu motoruna üçüncü bir pencere

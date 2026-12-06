@@ -514,13 +514,13 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
   {
     id: "gorsel-sikistir",
     tr: {
-      title: "Görsel Sıkıştır: Fotoğrafları küçültün",
+      title: "Fotoğraf Sıkıştır: Fotoğrafları küçültün",
       summary:
         "Fotoğrafları küçültün. Dosyaların cihazında işlenir, sunucuya yüklenmez.",
       link: "https://www.pdfplatform.app/tools/gorsel-sikistir",
     },
     en: {
-      title: "Compress Image: Make photos smaller",
+      title: "Compress Photo: Make photos smaller",
       summary:
         "Make photos smaller. Your files are processed on your device and never uploaded.",
       link: "https://www.pdfplatform.app/en/tools/compress-image",
@@ -541,7 +541,7 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
       link: "https://www.pdfplatform.app/tools/gorsel-cevir",
     },
     en: {
-      title: "Change Image Format: turn HEIC, PNG, WebP, AVIF and more into JPG or another type",
+      title: "Change Photo Format: turn HEIC, PNG, WebP, AVIF and more into JPG or another type",
       summary:
         "Change a photo's file type: turn an iPhone HEIC into JPG, or save a JPG as PNG, WebP, AVIF, GIF, BMP, TIFF or ICO. Your files are processed on your device.",
       link: "https://www.pdfplatform.app/en/tools/convert-image",
@@ -619,13 +619,13 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
   {
     id: "gorsel-boyutlandir",
     tr: {
-      title: "Görsel Boyutlandır: Fotoğrafı istediğiniz ölçüye getirin",
+      title: "Fotoğraf Boyutlandır: Fotoğrafı istediğiniz ölçüye getirin",
       summary:
         "Fotoğrafı istediğiniz ölçüye getirin. Dosyaların cihazında işlenir, sunucuya yüklenmez.",
       link: "https://www.pdfplatform.app/tools/gorsel-boyutlandir",
     },
     en: {
-      title: "Resize Image: Set a photo to exactly the size you need",
+      title: "Resize Photo: Set a photo to exactly the size you need",
       summary:
         "Set a photo to exactly the size you need. Your files are processed on your device and never uploaded.",
       link: "https://www.pdfplatform.app/en/tools/resize-image",

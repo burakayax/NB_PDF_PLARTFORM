@@ -7864,7 +7864,7 @@ function App() {
                           öğreniyordu; sayaç önceden görünürse yükseltmeyi
                           planlayabiliyor. */}
                       {/* Cihazda çalışan araçlar günlük hakka SAYILMAZ (bkz. runClientPdfTool);
-                          "0/3 kullanıldı" göstermek yanıltıcıydı ve Görsel Sıkıştır/Boyutlandır
+                          "0/3 kullanıldı" göstermek yanıltıcıydı ve Fotoğraf Sıkıştır/Boyutlandır
                           ile tutarsızdı. */}
                       {userBalance && !isWorkspaceClientTool(selectedFeature.id) && (
                         <QuotaMeter

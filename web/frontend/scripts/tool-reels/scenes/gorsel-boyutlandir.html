@@ -13,7 +13,7 @@
 const KISI = `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#e2e8f0"/><path d="M40 400q6-130 110-130t110 130z" fill="#334155"/><rect x="124" y="226" width="52" height="60" rx="20" fill="#e0ac85"/><ellipse cx="150" cy="172" rx="74" ry="90" fill="#eab892"/><path d="M74 166q-6-104 76-102t76 102q-24-62-76-58t-76 58z" fill="#3f2a20"/><circle cx="122" cy="176" r="8" fill="#292524"/><circle cx="178" cy="176" r="8" fill="#292524"/><path d="M124 218q26 20 52 0" stroke="#9a3412" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`;
 const FORM = (ic) => `<div style="font-size:30px;font-weight:700;color:#64748b">ÖRNEK BAŞVURU EKRANI</div><div style="font-size:48px;font-weight:900;margin-top:14px">Fotoğraf yükle</div><div style="font-size:34px;margin-top:18px;color:#475569">İstenen ölçü: <b style="color:#1d4ed8">600 × 800 piksel</b></div>${ic}`;
 KIT.kur({
-  ad: "Görsel Boyutlandır",
+  ad: "Fotoğraf Boyutlandır",
   renk: { zemin: "#101a3a", yazi: "#ffffff", vurgu: "#facc15", kotu: "#fb7185", leke: "rgba(250,204,21,.15)", vzemin: "linear-gradient(#fefce8,#fef08a)", vyazi: "#101a3a", vvurgu: "#a16207", vadres: "#101a3a", vadresyazi: "#fff" },
   html: `
   <div class="kart k" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:120px;top:660px;width:840px;height:640px;padding:54px">${FORM(`<div style="margin-top:54px;border:4px dashed #cbd5e1;border-radius:26px;padding:70px;text-align:center;font-size:38px;font-weight:800">＋ Fotoğraf seç</div>`)}</div>
@@ -50,7 +50,7 @@ KIT.kur({
   sonBas: 33.2,
   sonBitis: 37.4,
   son: { baslik: "Ölçü yüzünden<br><em>başvuru bekletme.</em>", rozet: "Fotoğrafın cihazından çıkmaz.", not: "Yalnızca ölçüyü ayarlar, arka planı değiştirmez.<br>Kurumun güncel şartını kontrol et." },
-  vitrin: { bicim: "sarmal", ust: "Boyutlandırmak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "★ Kaydet, başvuru döneminde lazım olur", araclar: ["Görsel Sıkıştır", "Fotoğraf Stüdyosu", "Görselden PDF'e", "CV Oluştur", "E-başvuru Uyumluluk Kontrolü", "Belge Tarayıcı", "Kimlik Ön–Arka Tek Sayfa", "PDF Sıkıştır", "PDF Birleştir", "Görselleri Çıkar"] },
+  vitrin: { bicim: "sarmal", ust: "Boyutlandırmak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "★ Kaydet, başvuru döneminde lazım olur", araclar: ["Fotoğraf Sıkıştır", "Fotoğraf Stüdyosu", "Görselden PDF'e", "CV Oluştur", "E-başvuru Uyumluluk Kontrolü", "Belge Tarayıcı", "Kimlik Ön–Arka Tek Sayfa", "PDF Sıkıştır", "PDF Birleştir", "Görselleri Çıkar"] },
   sesler: [[3.6, "tik"], [6.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [21.0, "tik"], [21.8, "tik"], [22.6, "tik"], [24.0, "tik"], [26.6, "kilit"], [31.8, "basari"]],
   kontrol: [1.8, 7.6, 11.9, 15.1, 20.6, 24.4, 28.4, 32.8, 34.6],
   ciz(t, u) {

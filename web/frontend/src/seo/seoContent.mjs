@@ -167,7 +167,7 @@ const T = (title, description, h1, intro, keywords, faq) => ({
 export const TOOL_SEO = {
   "gorsel-sikistir": {
     tr: T(
-      "Görsel Sıkıştırma — Fotoğraf Boyutu KB Düşürme",
+      "Fotoğraf Sıkıştırma — Fotoğraf Boyutu KB Düşürme",
       "Fotoğrafı 50, 100 veya 200 KB'a düşürün. Hedef boyutu yazın, kaliteyi biz ayarlayalım — görseliniz cihazınızdan çıkmaz, üyeliksiz ve ücretsiz.",
       "Fotoğraf Boyutu Küçültme — KB ve MB Düşürme",
       "Bir kurum «en fazla 100 KB» diyorsa kalite yüzdesiyle uğraşmanıza gerek yok: hedef boyutu yazın, o sınırın altında kalan en yüksek kaliteyi biz buluruz. 20 KB, 50 KB, 100 KB, 200 KB, 500 KB ve 1 MB için hazır düğmeler var; dilediğiniz rakamı da elle girebilirsiniz. Kaç kalite kullanıldığını ve gerekirse ölçünün küçültüldüğünü sonuç ekranında açıkça yazarız — sürpriz olmaz. Boyut düşürmek için görseli KIRPMAYIN; kırpmak görüntünün bir kısmını kaybettirir. Her şey tarayıcınızda çalışır, görseliniz sunucuya yüklenmez.",
@@ -199,9 +199,9 @@ export const TOOL_SEO = {
   },
   "gorsel-boyutlandir": {
     tr: T(
-      "Görsel Boyutlandırma — istediğin piksel ölçüsüne getir",
+      "Fotoğraf Boyutlandırma — istediğin piksel ölçüsüne getir",
       "JPG, PNG ve WebP görselleri istediğiniz piksel ölçüsüne getirin. Instagram, X ve LinkedIn için hazır ölçüler — görseliniz cihazınızdan çıkmaz.",
-      "Görsel Boyutlandırma",
+      "Fotoğraf Boyutlandırma",
       "Bir görseli tam olarak istediğiniz piksel ölçüsüne getirin: genişlik-yükseklik yazın ya da Instagram gönderi, hikâye, Facebook kapak, X başlık, LinkedIn gönderi, YouTube küçük resmi gibi hazır ölçülerden seçin. Oranı koruyabilir, ölçüyü doldurabilir (ortadan kırpma), boşluklu sığdırabilir veya esnetebilirsiniz. Ölçekleme Lanczos (mks2013) süzgeciyle yapılır — tarayıcının kendi ölçeklemesine göre belirgin biçimde daha net sonuç verir. Tüm işlem tarayıcınızda çalışır; görseliniz sunucuya yüklenmez, üyelik ve kurulum gerekmez.",
       ["görsel boyutlandırma", "resim boyutlandırma", "fotoğraf boyutu değiştirme", "instagram görsel boyutu", "sosyal medya görsel ölçüleri", "resim yeniden boyutlandırma", "online resize"],
       [
@@ -214,9 +214,9 @@ export const TOOL_SEO = {
       ],
     ),
     en: T(
-      "Resize Image — set any pixel size, online and free",
+      "Resize Photo — set any pixel size, online and free",
       "Resize JPG, PNG and WebP images to any pixel size. Ready-made sizes for Instagram, X and LinkedIn — your image never leaves your device.",
-      "Resize Image",
+      "Resize Photo",
       "Set an image to exactly the pixel size you need: type a width and height, or pick a ready-made size such as an Instagram post or story, Facebook cover, X header, LinkedIn post or YouTube thumbnail. Keep the aspect ratio, fill the size (centre crop), fit it with padding, or stretch it. Scaling uses a Lanczos (mks2013) filter — noticeably sharper than the browser's built-in scaling. Everything runs in your browser; your image is never uploaded, and no signup or installation is needed.",
       ["resize image", "image resizer", "change image size", "instagram image size", "social media image sizes", "resize photo online", "image dimensions"],
       [
@@ -239,7 +239,7 @@ export const TOOL_SEO = {
       [
         { q: "Başvuru fotoğrafı nasıl hazırlanır?", a: "Başvuracağınız yeri listeden seçin, fotoğrafınızı yükleyin, sürükleyip yakınlaştırarak kadrajı ayarlayın. Araç ölçüyü ve dosya boyutunu kurala göre hazırlar ve sonucu denetler; uymayan madde varsa kırmızı gösterir." },
         { q: "ÖSYM başvurusu için fotoğraf kaç piksel ve kaç KB olmalı?", a: "ÖSYM'nin başvuru kılavuzları piksel veya KB sınırı belirtmez; fotoğrafın adayın fiziksel olarak tanınmasını sağlayacak nitelikte olmasını ister. Yükleme ekranında yazan sınırı araca girin, dosya ona göre hazırlanır." },
-        { q: "Fotoğrafı belirli bir KB sınırına nasıl sığdırırım?", a: "Kuralı seçip ekrandaki KB sınırını girin. Araç önce kaliteyi, gerekirse ölçüyü kademeli azaltır. Sınıra ulaşılamazsa bunu açıkça söyler; kurala uymayan dosyayı uygun göstermez. Yalnızca küçültme için Görsel Sıkıştır aracını da kullanabilirsiniz." },
+        { q: "Fotoğrafı belirli bir KB sınırına nasıl sığdırırım?", a: "Kuralı seçip ekrandaki KB sınırını girin. Araç önce kaliteyi, gerekirse ölçüyü kademeli azaltır. Sınıra ulaşılamazsa bunu açıkça söyler; kurala uymayan dosyayı uygun göstermez. Yalnızca küçültme için Fotoğraf Sıkıştır aracını da kullanabilirsiniz." },
         { q: "Yabancı vize ve pasaport fotoğraflarında hangi ölçüler kullanılır?", a: "Araçta Birleşik Krallık pasaportu ve Hindistan e-vizesi için resmî sayfalarda yayımlanan değerlere göre ön ayarlar vardır. Kurallar değişebildiği için başvuru ekranındaki ve resmî sayfadaki güncel şart esastır; araç her ön ayarın kaynağını ve kontrol tarihini gösterir." },
         { q: "Fotoğrafım sunucuya yüklenir mi?", a: "Hayır. Kırpma, ölçekleme ve sıkıştırma tarayıcınızda yapılır; fotoğrafınız cihazınızdan çıkmaz." },
         { q: "Başvuru fotoğrafı hazırlamak ücretsiz mi?", a: "Tek fotoğraf için üyeliksiz ve ücretsizdir; telefon ve bilgisayarda doğrudan tarayıcıda çalışır." },
@@ -254,7 +254,7 @@ export const TOOL_SEO = {
       [
         { q: "How do I prepare an application photo?", a: "Choose where you are applying, upload your photo and adjust the framing by dragging and zooming. The tool sets the size and file size to the rule and checks the result; any failing item is shown in red." },
         { q: "What size should an ÖSYM application photo be?", a: "ÖSYM's application guides do not state pixel or KB limits; they ask for a photo that allows the candidate to be recognised physically. Enter the limit shown on the upload screen and the file is prepared to match." },
-        { q: "How do I fit a photo under a KB limit?", a: "Pick the rule and enter the KB limit from the screen. The tool lowers quality first and the size in steps if needed. If the limit cannot be met it says so and never presents the file as valid. For shrinking alone you can also use Compress Image." },
+        { q: "How do I fit a photo under a KB limit?", a: "Pick the rule and enter the KB limit from the screen. The tool lowers quality first and the size in steps if needed. If the limit cannot be met it says so and never presents the file as valid. For shrinking alone you can also use Compress Photo." },
         { q: "Which sizes are used for visa and passport photos?", a: "Presets exist for the UK passport and the India e-Visa, based on values published on the official pages. Rules change, so the current requirement on the application screen and official page governs; the tool shows each preset's source and check date." },
         { q: "Is my photo uploaded to a server?", a: "No. Cropping, scaling and compression run in your browser; your photo never leaves your device." },
         { q: "Is it free?", a: "A single photo is free with no signup, and it works directly in the browser on phones and computers." },
@@ -3006,7 +3006,6 @@ export const RELATED_TOOLS = {
 export const BLOG_RELATED_TOOLS = {
   "jpg-png-webp-avif-heic-farki-hangisi-secilmeli": ["gorsel-cevir", "gorsel-sikistir", "gorsel-boyutlandir"],
   "heic-dosyasi-nasil-acilir-jpg-yapma": ["gorsel-cevir", "exif-temizle", "gorsel-sikistir"],
-  "fotografin-kb-boyutunu-kucultme-eposta-whatsapp-basvuru": ["gorsel-sikistir", "gorsel-boyutlandir", "gorsel-cevir"],
   "resimden-yazi-cikarma-ocr-nasil-yapilir": ["resimden-yaziya", "taranmis-pdf-ocr", "gorsel-kirp"],
   "fotograflari-birlestirme-yan-yana-alt-alta": ["gorsel-birlestir", "kolaj-yap", "image-to-pdf"],
   "fotograftan-konum-bilgisi-silme-exif": ["exif-temizle", "exif-goruntule", "gorsel-bulaniklastir"],

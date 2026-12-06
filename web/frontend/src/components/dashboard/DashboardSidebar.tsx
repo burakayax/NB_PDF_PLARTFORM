@@ -164,8 +164,8 @@ const CUSTOM_TOOLS: {
   { key: "tiff", favId: "tiff-to-pdf", group: "convert", tr: "TIFF'ten PDF'e", en: "TIFF to PDF", Icon: FileType2, iconClass: "text-cyan-300" },
   { key: "headerfooter", favId: "pdf-ust-alt-bilgi", group: "organize", tr: "Üst / Alt Bilgi Ekle", en: "Add Header / Footer", Icon: Hash, iconClass: "text-cyan-300" },
   { key: "tts", favId: "pdf-sesli-oku", group: "convert", tr: "Sesli Okuma", en: "Read Aloud", Icon: Scale, iconClass: "text-cyan-300" },
-  { key: "compress-image", favId: "compress-image", group: "optimize", tr: "Görsel Sıkıştır", en: "Compress Image", Icon: ImageDown, iconClass: "text-cyan-300" },
-  { key: "resize-image", favId: "resize-image", group: "optimize", tr: "Görsel Boyutlandır", en: "Resize Image", Icon: Scaling, iconClass: "text-cyan-300" },
+  { key: "compress-image", favId: "compress-image", group: "optimize", tr: "Fotoğraf Sıkıştır", en: "Compress Photo", Icon: ImageDown, iconClass: "text-cyan-300" },
+  { key: "resize-image", favId: "resize-image", group: "optimize", tr: "Fotoğraf Boyutlandır", en: "Resize Photo", Icon: Scaling, iconClass: "text-cyan-300" },
   { key: "application-photo", favId: "application-photo", group: "optimize", tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker", Icon: ScanFace, iconClass: "text-teal-300" },
   { key: "searchable", favId: "searchable-pdf", group: "convert", tr: "Aranabilir PDF", en: "Searchable PDF", Icon: FileSearch, iconClass: "text-cyan-300" },
   { key: "cv", favId: "cv-maker", group: "organize", tr: "CV Oluştur", en: "CV Maker", Icon: FileUser, iconClass: "text-sky-300" },
@@ -209,7 +209,7 @@ type DashboardSidebarProps = {
   /** PDF'ten Kesit Al aracını aç (alan seçip görsel çıkarma). */
   onOpenSnip?: () => void;
   onOpenCompressImage?: () => void;
-  /** Görsel Boyutlandır aracını aç (cihazda ölçekleme). */
+  /** Fotoğraf Boyutlandır aracını aç (cihazda ölçekleme). */
   onOpenResizeImage?: () => void;
   onOpenApplicationPhoto?: () => void;
   onOpenUdf?: () => void;
@@ -320,7 +320,7 @@ export function DashboardSidebar({
     resolveToolLabel ?? ((id: FeatureKey) => sidebarToolLabel(id, language));
   const { favorites, isFavorite, toggleFavorite } = useFavoriteTools();
   const tr = language === "tr";
-  // FeatureKey olmayan araçlar (Düzenle/İmzala/İşaretle/Kırp/Görsel Sıkıştır/AI)
+  // FeatureKey olmayan araçlar (Düzenle/İmzala/İşaretle/Kırp/Fotoğraf Sıkıştır/AI)
   // kendi panelinde açılır; o sırada listedeki araç seçili GÖRÜNMEMELİ.
   const panelId = contentPanel && contentPanel !== "tool" ? contentPanel : null;
   const ACTIVE_ROW_CLASS =
@@ -662,7 +662,7 @@ export function DashboardSidebar({
     );
   };
 
-  // Kendi paneliyle açılan araçlar (Kesit Al / Görsel Sıkıştır / Görsel Boyutlandır / CV / UDF) —
+  // Kendi paneliyle açılan araçlar (Kesit Al / Fotoğraf Sıkıştır / Fotoğraf Boyutlandır / CV / UDF) —
   // favori yıldızlı; kategorisinde ve Favoriler'de kullanılır.
   const renderCustomRow = (t: (typeof CUSTOM_TOOLS)[number], keyPrefix = "") => {
     const onClick = customHandlers[t.key];
@@ -916,7 +916,7 @@ export function DashboardSidebar({
                   {group.id === "organize" ? renderScanRow("organize-") : null}
                   {/* PDF Düzenle — Düzenle grubunda her zaman ilk; Favoriler'de favoriyse */}
                   {group.id === "organize" ? renderEditorRow("organize-") : null}
-                  {/* Panel araçları (Kesit Al, Görsel Sıkıştır/Boyutlandır, CV, UDF) — kendi kategorisinde */}
+                  {/* Panel araçları (Kesit Al, Fotoğraf Sıkıştır/Boyutlandır, CV, UDF) — kendi kategorisinde */}
                   {CUSTOM_TOOLS.filter((t) => t.group === group.id).map((t) => renderCustomRow(t, `${group.id}-`))}
                   {group.id === "favorites" && editorFavorited ? renderEditorRow("fav-") : null}
                   {/* PDF İmzala + Yorumla — İşaretle grubunda önde; Favoriler'de favoriyse */}
@@ -1091,9 +1091,9 @@ export function DashboardSidebarMobileLauncher({
         : contentPanel === "annotate"
           ? tr ? "PDF İşaretle" : "Markup PDF"
           : contentPanel === "compress-image"
-          ? tr ? "Görsel Sıkıştır" : "Compress Image"
+          ? tr ? "Fotoğraf Sıkıştır" : "Compress Photo"
           : contentPanel === "resize-image"
-          ? tr ? "Görsel Boyutlandır" : "Resize Image"
+          ? tr ? "Fotoğraf Boyutlandır" : "Resize Photo"
           : contentPanel === "application-photo"
           ? tr ? "Başvuru Fotoğrafı Hazırla" : "Application Photo Maker"
           : contentPanel === "snip"
@@ -1595,7 +1595,7 @@ export function DashboardSidebarMobileLauncher({
                                 </button>
                               ))
                             : null}
-                          {/* Panel araçları (Kesit Al, Görsel Sıkıştır/Boyutlandır, CV, UDF) — kategorisinde + Favoriler'de */}
+                          {/* Panel araçları (Kesit Al, Fotoğraf Sıkıştır/Boyutlandır, CV, UDF) — kategorisinde + Favoriler'de */}
                           {!query.trim()
                             ? CUSTOM_TOOLS.filter(
                                 (t) =>

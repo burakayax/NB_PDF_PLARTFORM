@@ -7,12 +7,15 @@ import { useToolPageContext } from "../../common/toolPageContext";
 import { ToolResultPanel } from "../../common/ToolResultPanel";
 import { ValueMomentNudge } from "../ValueMomentNudge";
 import { PhotoFileCard, PhotoResultSummary, SizeGainTiles } from "./photoKit";
+import { ProBatchNotice } from "../ProBatchNotice";
+import { canBatchProcess, useCurrentPlan } from "../../../lib/currentPlan";
+import { batchAllowance } from "../../../lib/photoBatch";
 import { humanSize, isImageFile, MAX_INPUT_BYTES, normalizeInput } from "../../../lib/imageEdit";
 
 /**
  * FOTOĞRAF ARAÇLARI ORTAK KABUĞU
  *
- * Görsel Boyutlandır ile AYNI iskelet: standart yükleme alanı, `.photo-skin` +
+ * Fotoğraf Boyutlandır ile AYNI iskelet: standart yükleme alanı, `.photo-skin` +
  * `.tool-form` alanları, `.primary-action` düğmesi, ortak sonuç ekranı.
  * Her araç yalnız (1) kendi ayar alanlarını ve (2) işlemi tanımlar; yükleme,
  * önizleme, hata, toplu işlem (ZIP) ve sonuç ekranı burada.
@@ -93,6 +96,7 @@ export function PhotoToolShell({
 }: Props) {
   const tr = language === "tr";
   const { describesTool } = useToolPageContext();
+  const paid = canBatchProcess(useCurrentPlan());
   const [files, setFiles] = useState<File[]>([]);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [dims, setDims] = useState<{ w: number; h: number } | null>(null);
@@ -171,7 +175,10 @@ export function PhotoToolShell({
     onFileChangeRef.current?.(null, null);
   };
 
-  const ctx: ShellCtx = { files, file: files[0] ?? null, dims, previewUrl, setError };
+  const allow = batchAllowance({ toolId, files, paid, multiple, combine });
+  // Ücretsizde toplu işlem sınırı: yalnız ilk dosya işlenir (engellenmez, önceden söylenir)
+  const active = allow.limited ? files.slice(0, 1) : files;
+  const ctx: ShellCtx = { files: active, file: active[0] ?? null, dims, previewUrl, setError };
 
   const doRun = async () => {
     setError(null);
@@ -183,16 +190,16 @@ export function PhotoToolShell({
       setBusy(true);
       if (noFile || (optionalFile && !files.length)) {
         setResult({ out: await run(null, ctx, 0), ctx });
-      } else if (files.length === 1 || combine) {
-        setResult({ out: await run(files[0]!, ctx, 0), ctx });
+      } else if (active.length === 1 || combine) {
+        setResult({ out: await run(active[0]!, ctx, 0), ctx });
       } else {
         const entries: Record<string, Uint8Array> = {};
         const used = new Set<string>();
-        for (let i = 0; i < files.length; i++) {
-          setProgress({ i: i + 1, n: files.length });
+        for (let i = 0; i < active.length; i++) {
+          setProgress({ i: i + 1, n: active.length });
           // Tarayıcı ekranı yenileyebilsin (ilerleme sayısı görünsün, sayfa donmasın).
           await new Promise((r) => setTimeout(r, 0));
-          const o = await run(files[i]!, ctx, i);
+          const o = await run(active[i]!, ctx, i);
           let name = o.filename;
           let n = 2;
           while (used.has(name)) name = o.filename.replace(/(\.[^.]+)$/, `-${n++}$1`);
@@ -203,8 +210,8 @@ export function PhotoToolShell({
         setResult({
           out: {
             blob: new Blob([zip as BlobPart], { type: "application/zip" }),
-            filename: `${toolId}-${files.length}-dosya.zip`,
-            note: tr ? `${files.length} dosya işlendi` : `${files.length} files processed`,
+            filename: `${toolId}-${active.length}-dosya.zip`,
+            note: tr ? `${active.length} dosya işlendi` : `${active.length} files processed`,
           },
           ctx,
         });
@@ -298,6 +305,8 @@ export function PhotoToolShell({
           </>
         )}
 
+        {allow.limited && <ProBatchNotice language={language} fileCount={files.length} toolName={tr ? "Bu araç" : "This tool"} source={`photo_${toolId}`} />}
+
         {error && (
           <p role="alert" className="field--full ph-alert ph-alert--error">
             {error}
@@ -312,7 +321,7 @@ export function PhotoToolShell({
             </span>
           ) : (
             <span className="inline-flex items-center justify-center gap-2">
-              {tr ? runLabel.tr : runLabel.en}
+              {allow.limited ? (tr ? "İlk dosyayı işle (ücretsiz)" : "Process the first file (free)") : tr ? runLabel.tr : runLabel.en}
               <ArrowRight className="ph-cta-arrow h-4 w-4" aria-hidden />
             </span>
           )}

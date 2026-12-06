@@ -118,7 +118,7 @@ export const TOOL_BOARD: Record<string, PinBoardKey> = {
   "foto-duzenle": "pdf-duzenleme",
   "gif-olustur": "pdf-duzenleme",
   "gorsel-birlestir": "pdf-duzenleme",
-  "gorsel-bulaniklastir": "pdf-duzenleme",
+  "gorsel-bulaniklastir": "gizlilik",
   "gorsel-buyut": "pdf-duzenleme",
   "gorsel-cerceve": "pdf-duzenleme",
   "gorsel-cevir": "pdf-duzenleme",
