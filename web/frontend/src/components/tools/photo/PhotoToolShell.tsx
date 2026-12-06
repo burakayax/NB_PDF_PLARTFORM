@@ -63,6 +63,8 @@ type Props = {
   resultExtra?: (out: ShellOut, ctx: ShellCtx) => ReactNode;
   /** Çıktının görüntüleneceği MIME (ZIP için yok). */
   nudge?: string;
+  /** true: sonuç ekranında önce/sonra ve boyut kutuları gösterilmez (çıktı görsel değilse, ör. metin). */
+  plainResult?: boolean;
 };
 
 const IMG_ACCEPT = "image/png,image/jpeg,image/jpg,image/webp,image/gif,image/bmp,image/heic,image/heif,.heic,.heif";
@@ -87,6 +89,7 @@ export function PhotoToolShell({
   onFileChange,
   resultExtra,
   nudge,
+  plainResult,
 }: Props) {
   const tr = language === "tr";
   const { describesTool } = useToolPageContext();
@@ -236,7 +239,7 @@ export function PhotoToolShell({
         hideOpen={result.out.blob.type === "application/zip"}
         onClose={() => setResult(null)}
       >
-        {result.ctx.files.length === 1 && !result.ctx.files[0]!.type.includes("zip") ? (
+        {plainResult ? (result.out.note ? <div className="ph-result"><p className="ph-result__note">{result.out.note}</p></div> : null) : result.ctx.files.length === 1 && !result.ctx.files[0]!.type.includes("zip") ? (
           <PhotoResultSummary tr={tr} beforeUrl={result.ctx.previewUrl} afterBlob={result.out.blob} beforeBytes={result.ctx.files[0]!.size} beforeDims={result.ctx.dims}>
             {result.out.note && !/^\d+\s*[×x]\s*\d+\s*px$/i.test(result.out.note.trim()) ? <p className="ph-result__note">{result.out.note}</p> : null}
           </PhotoResultSummary>

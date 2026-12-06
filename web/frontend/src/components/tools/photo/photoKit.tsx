@@ -153,7 +153,7 @@ export function PhotoResultSummary({
   tr: boolean; beforeUrl: string | null; afterBlob: Blob; beforeBytes: number;
   beforeDims?: { w: number; h: number } | null; children?: ReactNode;
 }) {
-  const isImg = afterBlob.type.startsWith("image/");
+  const isImg = afterBlob.type.startsWith("image/") && afterBlob.type !== "image/tiff"; // TIFF tarayıcıda gösterilemez
   const [afterUrl, setAfterUrl] = useState<string | null>(null);
   const [afterDims, setAfterDims] = useState<{ w: number; h: number } | null>(null);
   useEffect(() => {

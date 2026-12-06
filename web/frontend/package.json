@@ -24,6 +24,7 @@
     "lint": "eslint src"
   },
   "dependencies": {
+    "@jsquash/avif": "^2.1.1",
     "@mediapipe/tasks-vision": "^1.1.0",
     "@number-flow/react": "^0.6.2",
     "@pdf-lib/fontkit": "^1.1.1",
@@ -33,6 +34,7 @@
     "docx": "^9.9.0",
     "fflate": "^0.8.3",
     "framer-motion": "^12.38.0",
+    "heic-to": "^1.6.7",
     "libphonenumber-js": "^1.13.13",
     "lucide-react": "^0.460.0",
     "onnxruntime-web": "^1.30.0",
