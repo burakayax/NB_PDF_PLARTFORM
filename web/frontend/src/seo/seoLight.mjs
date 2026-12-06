@@ -140,6 +140,8 @@ export const ARAC_SAYISI = TOOL_SLUGS.length;
 
 // Fotoğraf araçları (seo/photoTools.mjs) site haritasına ve SEO sayfalarına eklenir; "PDF aracı sayısı" sabiti yukarıda kaldı.
 TOOL_SLUGS.push(...PHOTO_TOOL_SLUGS);
+/** Fotoğraf araçları DAHİL toplam: "toplam X araç" diyen yerler bunu kullanır; "PDF aracı" diyenler ARAC_SAYISI'nı. */
+export const TOPLAM_ARAC_SAYISI = TOOL_SLUGS.length;
 
 
 /**
@@ -163,6 +165,37 @@ export const T = (title, description, h1, intro, keywords, faq) => ({
 });
 
 // ─── Landing / ana sayfa ──────────────────────────────────────────────────────
+/**
+ * /fotograf ana sayfası (PDF ana sayfasının kardeşi). Fotoğraf araçlarının girişi; hem prerender (generate-seo-files)
+ * hem tarayıcı (routeSeoConfig) bu kayıttan okur, ikisi ayrışmaz.
+ */
+export const PHOTO_HOME_SEO = {
+  tr: T(
+    "Fotoğraf Araçları: Başvuru Fotoğrafı, Boyutlandır, Sıkıştır",
+    "Başvuru fotoğrafını kurala göre kırpın, boyutlandırın, KB sınırına sığdırın; fotoğraf sıkıştırın, uzantı değiştirin. Tarayıcıda çalışır, dosya yüklenmez.",
+    "Fotoğraf Araçları",
+    "Başvuru fotoğrafı hazırlayın, fotoğrafı boyutlandırın ve sıkıştırın, uzantısını değiştirin, konum bilgisini silin, baskıya hazırlayın. Fotoğraf araçları tarayıcınızda çalışır; fotoğrafınız cihazınızdan çıkmaz. Tek fotoğraf için üyelik gerekmez.",
+    ["fotoğraf araçları", "başvuru fotoğrafı hazırlama", "fotoğraf boyutlandırma", "fotoğraf sıkıştırma", "uzantı değiştirme"],
+    [
+      { q: "Fotoğraf araçları ücretsiz mi?", a: "Tek fotoğraf için ücretsizdir ve üyelik gerektirmez. Birden çok fotoğrafı tek seferde işlemek Pro'ya aittir; HEIC dosyalarında Uzantı Değiştir aracı ilk 5 dosyayı ücretsiz çevirir." },
+      { q: "Fotoğrafım sunucuya yüklenir mi?", a: "Hayır. Fotoğraf araçları tarayıcınızda, cihazınızda çalışır; fotoğrafınız internete gönderilmez." },
+      { q: "Başvuru fotoğrafını nasıl hazırlarım?", a: "Başvuru Fotoğrafı Hazırla aracında başvuracağınız yeri seçin; araç fotoğrafı kırpar, ölçüyü ayarlar ve dosya boyutunu sınıra sığdırır." },
+    ],
+  ),
+  en: T(
+    "Photo Tools: Application Photo, Resize, Compress",
+    "Crop application photos to the rules, resize them, fit the KB limit; compress photos and change file type. Runs in your browser, nothing is uploaded.",
+    "Photo Tools",
+    "Prepare an application photo, resize and compress a photo, change its file type, remove location data and get it ready for print. Photo tools run in your browser; your photo never leaves your device. No account is needed for a single photo.",
+    ["photo tools", "application photo maker", "resize photo", "compress photo", "change photo format"],
+    [
+      { q: "Are the photo tools free?", a: "A single photo is free with no account. Processing many photos in one go is a Pro feature; for HEIC files the Change Photo Format tool converts the first 5 files free." },
+      { q: "Is my photo uploaded to a server?", a: "No. The photo tools run in your browser on your device; your photo is never sent over the internet." },
+      { q: "How do I prepare an application photo?", a: "In the Application Photo Maker choose where you are applying; the tool crops the photo, sets the size and fits the file under the size limit." },
+    ],
+  ),
+};
+
 export const LANDING_SEO = {
   tr: {
     /**
@@ -180,7 +213,7 @@ export const LANDING_SEO = {
     // Google başlıkta markayı hiç görmüyordu. Anahtar kelimeler (birleştir, Word, küçült) korunur.
     title: `${BRAND}: PDF Birleştir, Word'e Çevir, Küçült — ${ARAC_SAYISI} Araç`,
     description:
-      `PDF birleştirme, Word'e çevirme, küçültme, JPG'ye çevirme, düzenleme ve toplam ${ARAC_SAYISI} araç. Üyeliksiz ve ücretsiz; birleştirme tarayıcınızda çalışır, kurulum yok.`,
+      `PDF birleştirme, Word'e çevirme, küçültme, JPG'ye çevirme, düzenleme ve toplam ${TOPLAM_ARAC_SAYISI} araç. Üyeliksiz ve ücretsiz; birleştirme tarayıcınızda çalışır, kurulum yok.`,
     h1: `PDF Birleştir, Word'e Çevir, Küçült ve Düzenle — ${ARAC_SAYISI} PDF Aracı Tek Platformda`,
     intro:
       `PDF Platform ${ARAC_SAYISI} araç sunar: PDF birleştirme, ayırma, küçültme (sıkıştırma), Word/Excel/PowerPoint ve JPG dönüştürme, düzenleme, imzalama, form doldurma, tarama, filigran ve şifreleme. Birleştirme ve görselden PDF gibi araçlar üyelik gerektirmeden, tamamen tarayıcınızda çalışır — dosyalarınız cihazınızdan hiç çıkmaz, anında ve 80 MB'a kadar ücretsizdir. Kurulum gerekmez.`,
@@ -198,7 +231,7 @@ export const LANDING_SEO = {
     // pdf merge. İngilizcede dönüştürme sorguları birleştirmenin önünde.
     title: `${BRAND}: Merge, Compress & PDF to Word — ${ARAC_SAYISI} PDF Tools`,
     description:
-      `PDF to Word, merge, compress, PDF to JPG, edit and ${ARAC_SAYISI} tools in total. Free, no sign-up; merge runs in your browser and your files never leave your device.`,
+      `PDF to Word, merge, compress, PDF to JPG, edit and ${TOPLAM_ARAC_SAYISI} tools in total. Free, no sign-up; merge runs in your browser and your files never leave your device.`,
     h1: "Merge PDF, Convert, Compress and Edit — All PDF Tools in One Place",
     intro:
       "PDF Platform brings PDF merge, split, compress, Word/Excel/PowerPoint conversion, watermarking and encryption into one platform. Tools like merge and image-to-PDF need no account and run entirely in your browser — your files never leave your device, processing is instant and free up to 80 MB. No installation required.",

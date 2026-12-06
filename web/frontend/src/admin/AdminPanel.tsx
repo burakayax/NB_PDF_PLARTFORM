@@ -35,7 +35,7 @@ import { TOOLS as TOOL_CATALOG } from "../lib/toolCatalog";
 import { resolveCmsAssetUrl } from "../lib/landingCmsMerge";
 import { landingTranslations } from "../i18n/landing";
 import { fillToolCount } from "../lib/useToolCount";
-import { ARAC_SAYISI } from "../seo/seoLight.mjs";
+import { TOPLAM_ARAC_SAYISI } from "../seo/seoLight.mjs";
 import { TOOLS } from "../lib/toolCatalog";
 
 const FREE_COUNT_DEFAULT = TOOLS.filter((t) => t.free).length;
@@ -1367,8 +1367,8 @@ function ContentTab({
                 <input
                   id="cms-hero-sub"
                   className={cmsInputClass}
-                  placeholder={fillToolCount(LIVE.hero.description, ARAC_SAYISI, FREE_COUNT_DEFAULT)}
-                  value={cmsGetStr(cms, ["homepage", "heroSubtitle"]) || fillToolCount(LIVE.hero.description, ARAC_SAYISI, FREE_COUNT_DEFAULT)}
+                  placeholder={fillToolCount(LIVE.hero.description, TOPLAM_ARAC_SAYISI, FREE_COUNT_DEFAULT)}
+                  value={cmsGetStr(cms, ["homepage", "heroSubtitle"]) || fillToolCount(LIVE.hero.description, TOPLAM_ARAC_SAYISI, FREE_COUNT_DEFAULT)}
                   onChange={(e) => patch((p) => cmsSetStr(p, ["homepage", "heroSubtitle"], e.target.value))}
                 />
               </AdminField>

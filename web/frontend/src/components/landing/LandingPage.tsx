@@ -25,7 +25,7 @@ import { saveScannedPdf } from "../../lib/pendingScan";
 import { useResponsive } from "../dashboard/hooks/useResponsive";
 import { toolVisual } from "../common/ToolUploadPanel";
 import { TOOLS } from "../../lib/toolCatalog";
-import { fillToolCount, useGuestToolCount, useToolCount } from "../../lib/useToolCount";
+import { fillToolCount, useGuestToolCount, usePdfToolCount, useToolCount } from "../../lib/useToolCount";
 import { ToolPageContext } from "../common/toolPageContext";
 import { PhotoToolHost, isPhotoHostSlug } from "../tools/photo/photoToolHost";
 import { PHOTO_TOOL_META } from "../../seo/photoTools.mjs";
@@ -1819,7 +1819,7 @@ function Hero({
 
 function StatsBar({ language }: { language: Language }) {
   const tr = language === "tr";
-  const toolCount = useToolCount();
+  const toolCount = usePdfToolCount();
   const freeCount = useGuestToolCount();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInViewOnce(ref as React.RefObject<Element>);

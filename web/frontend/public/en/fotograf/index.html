@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <!-- Pinterest site doğrulama (claim). Tüm prerender sayfalarda; Pinterest ana sayfayı okur. -->
+    <meta name="p:domain_verify" content="4d2ff89418f6e0e09f7856f276c42ad3" />
+    <script>
+      // Bakım modu ipucu (localStorage, 5dk TTL) varsa prerender içeriğini GÖRSEL gizle.
+      // React mount edip MaintenancePage gösterene kadar "landing bir an görünüp kaybolma"
+      // (flicker) olmasın. İçerik DOM'da kalır (yalnızca visibility:hidden) → SEO/crawler etkilenmez.
+      try {
+        var h = JSON.parse(localStorage.getItem("nb-maintenance-mode-hint") || "null");
+        if (h && h.active === true && typeof h.ts === "number" && Date.now() - h.ts < 300000) {
+          document.documentElement.className += " nb-maint";
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="application-name" content="PDF Platform" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PDF Platform" />
+    <meta name="msapplication-TileColor" content="#0f172a" />
+    <title>Photo Tools: Application Photo, Resize, Compress</title>
+    <meta name="description" content="Crop application photos to the rules, resize them, fit the KB limit; compress photos and change file type. Runs in your browser, nothing is uploaded." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.pdfplatform.app/en/fotograf" />
+    <!-- Blog beslemesi: okuyucular ve otomasyon araçları bu satırdan bulur. -->
+    <link rel="alternate" type="application/rss+xml" title="PDF Platform Blog" href="https://www.pdfplatform.app/en/rss.xml" />
+    <!-- Çok dilli: TR (öneksiz) + EN (/en/) karşılıklı hreflang; x-default = TR. -->
+    <link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/fotograf" />
+    <link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/fotograf" />
+    <link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/fotograf" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PDF Platform" />
+    <meta property="og:title" content="Photo Tools: Application Photo, Resize, Compress" />
+    <meta property="og:description" content="Crop application photos to the rules, resize them, fit the KB limit; compress photos and change file type. Runs in your browser, nothing is uploaded." />
+    <meta property="og:image" content="https://www.pdfplatform.app/og-image-en.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Photo Tools: Application Photo, Resize, Compress" />
+    <meta property="og:url" content="https://www.pdfplatform.app/en/fotograf" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="tr_TR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@nbglobalstudio" />
+    <meta name="twitter:creator" content="@nbglobalstudio" />
+    <meta name="twitter:title" content="Photo Tools: Application Photo, Resize, Compress" />
+    <meta name="twitter:description" content="Crop application photos to the rules, resize them, fit the KB limit; compress photos and change file type. Runs in your browser, nothing is uploaded." />
+    <meta name="twitter:image" content="https://www.pdfplatform.app/og-image-en.png" />
+    <meta name="twitter:image:alt" content="Photo Tools: Application Photo, Resize, Compress" />
+    <!-- Yazı tipleri sitenin kendi sunucusundan gelir (üçüncü tarafa IP gitmez). Yalnızca ilk ekranda görünen Inter önceden yüklenir. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-wght-normal.woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <style>
+      /* Anlık koyu zemin: React yüklenene dek beyaz "flash" olmaz (uygulama bg ile aynı). */
+      html,body{margin:0;background:#0f172a}
+      /* Prerender içeriği YALNIZCA arama motorları / JS'siz botlar için DOM'da durur;
+         kullanıcıya görsel olarak GÖSTERİLMEZ (flash/FOUC önlenir). React hidrasyonunda
+         zaten gerçek arayüzle değiştirilir. SEO KAYBI YOK: metin DOM'da + erişilebilirlik
+         ağacında kalır; Google JS render edince gerçek sayfayı görür (sr-only/clip tekniği). */
+      .seo-prerender{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+    </style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.pdfplatform.app/#website","name":"PDF Platform","url":"https://www.pdfplatform.app","inLanguage":"en-US","description":"PDF to Word, merge, compress, PDF to JPG, edit and 111 tools in total. Free, no sign-up; merge runs in your browser and your files never leave your device.","publisher":{"@id":"https://www.pdfplatform.app/#organization"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://www.pdfplatform.app/#organization","name":"PDF Platform","url":"https://www.pdfplatform.app","logo":{"@type":"ImageObject","url":"https://www.pdfplatform.app/icons/icon-512.png","width":512,"height":512},"description":"Professional PDF merge, convert, compress, and edit platform — built for business document workflows.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","availableLanguage":["Turkish","English"]},"sameAs":["https://www.instagram.com/pdfplatformapp","https://www.facebook.com/pdfplatform","https://x.com/pdfplatformapp","https://www.linkedin.com/company/pdfplatform","https://www.youtube.com/@pdfplatformapp","https://www.tiktok.com/@pdfplatformapp","https://tr.pinterest.com/pdfplatformapp"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are the photo tools free?","acceptedAnswer":{"@type":"Answer","text":"A single photo is free with no account. Processing many photos in one go is a Pro feature; for HEIC files the Change Photo Format tool converts the first 5 files free."}},{"@type":"Question","name":"Is my photo uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The photo tools run in your browser on your device; your photo is never sent over the internet."}},{"@type":"Question","name":"How do I prepare an application photo?","acceptedAnswer":{"@type":"Answer","text":"In the Application Photo Maker choose where you are applying; the tool crops the photo, sets the size and fits the file under the size limit."}}]}</script>
+  </head>
+  <body>
+    <div id="root"><main class="seo-prerender"><h1>Photo Tools</h1><p class="seo-intro">Prepare an application photo, resize and compress a photo, change its file type, remove location data and get it ready for print. Photo tools run in your browser; your photo never leaves your device. No account is needed for a single photo.</p><nav aria-label="Photo tools" class="seo-tools"><h2>Photo Tools</h2><ul><li><a href="/en/tools/application-photo">Application Photo Maker</a></li><li><a href="/en/tools/compress-image">Reduce Image Size to a Target in KB or MB</a></li><li><a href="/en/tools/resize-image">Resize Photo</a></li><li><a href="/en/tools/convert-image">Change Photo Format</a></li><li><a href="/en/tools/enlarge-image">Enlarge Photo</a></li><li><a href="/en/tools/batch-image-tool">Edit Many Photos at Once</a></li><li><a href="/en/tools/crop-image">Crop Photo</a></li><li><a href="/en/tools/rotate-flip-image">Rotate &amp; Flip</a></li><li><a href="/en/tools/photo-editor">Photo Editor</a></li><li><a href="/en/tools/add-text-to-image">Add Text to Photo</a></li><li><a href="/en/tools/add-border-to-image">Add Frame &amp; Border</a></li><li><a href="/en/tools/watermark-image">Add Watermark to Photo</a></li><li><a href="/en/tools/add-copyright-to-photo">Add Copyright to Photo</a></li><li><a href="/en/tools/prepare-photo-for-product-print">Prepare Photos for Custom Product Printing</a></li><li><a href="/en/tools/print-sheet-layout">Sticker &amp; Magnet Sheet</a></li><li><a href="/en/tools/remove-photo-metadata">Remove Location &amp; Camera Info</a></li><li><a href="/en/tools/blur-image">Blur &amp; Redact a Photo</a></li><li><a href="/en/tools/view-exif-data">See Location &amp; Camera Info</a></li><li><a href="/en/tools/cover-image-maker">YouTube &amp; Instagram Cover</a></li><li><a href="/en/tools/photo-collage-maker">Collage Maker</a></li><li><a href="/en/tools/split-panorama-for-instagram">Split Photo for Instagram</a></li><li><a href="/en/tools/circle-crop-photo">Circle Profile Photo</a></li><li><a href="/en/tools/gif-maker">Make a GIF from Photos</a></li><li><a href="/en/tools/qr-code-generator">QR Code Generator</a></li><li><a href="/en/tools/batch-rename-files">Rename Many Files</a></li><li><a href="/en/tools/raw-to-jpg">Turn RAW Photo into JPG</a></li><li><a href="/en/tools/color-palette-from-image">Find Colours in a Photo</a></li><li><a href="/en/tools/contact-sheet-maker">Photos on One Page (PDF)</a></li><li><a href="/en/tools/print-size-photo">Print Size Prep</a></li><li><a href="/en/tools/change-image-dpi">Set Print Quality (DPI)</a></li><li><a href="/en/tools/passport-photo-sheet">Passport Photo Sheet</a></li><li><a href="/en/tools/add-bleed-to-image">Add Print Bleed Margin</a></li><li><a href="/en/tools/print-quality-check">Will It Print Sharp?</a></li><li><a href="/en/tools/product-photo-maker">Product Photo Maker</a></li><li><a href="/en/tools/transparent-signature">Transparent Signature</a></li><li><a href="/en/tools/straighten-document-photo">Straighten Document Photo</a></li><li><a href="/en/tools/merge-images">Merge Photos</a></li><li><a href="/en/tools/image-to-text">Image to Text</a></li></ul></nav><section aria-label="Frequently asked questions" class="seo-faq"><h2>Frequently Asked Questions</h2><div class="seo-faq-item"><h3>Are the photo tools free?</h3><p>A single photo is free with no account. Processing many photos in one go is a Pro feature; for HEIC files the Change Photo Format tool converts the first 5 files free.</p></div><div class="seo-faq-item"><h3>Is my photo uploaded to a server?</h3><p>No. The photo tools run in your browser on your device; your photo is never sent over the internet.</p></div><div class="seo-faq-item"><h3>How do I prepare an application photo?</h3><p>In the Application Photo Maker choose where you are applying; the tool crops the photo, sets the size and fits the file under the size limit.</p></div></section><nav aria-label="Site sections" class="seo-sitenav"><h2>Site Map</h2><ul><li><a href="/en">Home — All PDF Tools</a></li><li><a href="/en/blog">Blog — PDF Guides</a></li><li><a href="/en/pricing">Pricing and Plans</a></li><li><a href="/en/pdf-api">PDF &amp; AI API</a></li><li><a href="/en/pdf-api/docs">API Documentation</a></li><li><a href="/en/about">About</a></li><li><a href="/en/terms">Terms of Service</a></li><li><a href="/en/privacy">Privacy Policy</a></li><li><a href="/en/kvkk">KVKK Notice</a></li></ul></nav></main></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

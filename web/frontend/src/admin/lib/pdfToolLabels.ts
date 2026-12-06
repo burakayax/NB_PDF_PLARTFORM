@@ -53,7 +53,7 @@ const GUEST_TOOL_LABELS_TR: Record<string, string> = {
   merge_success: "PDF Birleştir",
   image_to_pdf_success: "Görüntüden PDF'e",
   image_compress_success: "Fotoğraf Sıkıştır",
-  image_resize_success: "Görsel Yeniden Boyutlandır",
+  image_resize_success: "Fotoğraf Boyutlandır",
   udf_to_pdf_success: "UDF'den PDF'e",
   rotate_pdf_success: "PDF Döndür",
   delete_pages_success: "Sayfa Sil",

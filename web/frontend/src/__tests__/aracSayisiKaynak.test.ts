@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { TOOLS } from "../lib/toolCatalog";
 import { toolSlugForFeature } from "../lib/toolRoutes";
 import type { FeatureKey } from "../api/subscription";
-import { ARAC_SAYISI, TOOL_SLUGS } from "../seo/seoContent.mjs";
+import { ARAC_SAYISI, TOPLAM_ARAC_SAYISI, TOOL_SLUGS } from "../seo/seoContent.mjs";
 import { PHOTO_TOOL_SLUGS } from "../seo/photoTools.mjs";
 
 /**
@@ -24,5 +24,21 @@ describe("araç sayısı tek kaynak", () => {
     expect(new Set(TOOL_SLUGS).size).toBe(TOOL_SLUGS.length);
     // Fotoğraf araçları ayrı kayıttan eklenir; "PDF aracı sayısı" onları saymaz.
     expect(ARAC_SAYISI).toBe(TOOL_SLUGS.length - PHOTO_TOOL_SLUGS.length);
+  });
+});
+
+/**
+ * Ekrandaki sayılar çalışma anında hesaplanır (useToolCount). Ayar gelmeden önceki (derleme zamanı) değer ile
+ * gelen değer AYNI olmalı; yoksa sayfa açılırken sayı atlar. İki sayı da doğru kaynağa bağlı olmalı.
+ */
+describe("araç sayısı çalışma zamanı", () => {
+  it("toplam = foto dahil tüm slug'lar, PDF sayısı = foto hariç", () => {
+    expect(TOPLAM_ARAC_SAYISI).toBe(TOOL_SLUGS.length);
+    expect(TOPLAM_ARAC_SAYISI - ARAC_SAYISI).toBe(PHOTO_TOOL_SLUGS.length);
+  });
+  it("ayar gelince (kapatılan araç yok) değerler değişmez", () => {
+    const photo = new Set<string>(PHOTO_TOOL_SLUGS);
+    expect(TOOL_SLUGS.length).toBe(TOPLAM_ARAC_SAYISI);
+    expect(TOOL_SLUGS.filter((s) => !photo.has(s)).length).toBe(ARAC_SAYISI);
   });
 });

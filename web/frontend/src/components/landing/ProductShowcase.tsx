@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
-import { useToolCount } from "../../lib/useToolCount";
+import { usePdfToolCount } from "../../lib/useToolCount";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -377,7 +377,7 @@ export default function ProductShowcase({
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const toolCount = useToolCount();
+  const toolCount = usePdfToolCount();
   const activePills =
     features ?? (activeTab === "web" ? webFeatures(toolCount) : DESK_FEATURES);
   const resolvedPills = features

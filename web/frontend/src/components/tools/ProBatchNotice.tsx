@@ -20,12 +20,15 @@ import { trackGAEvent } from "../../lib/analytics";
 export function ProBatchNotice({
   language,
   fileCount,
+  freeCount = 1,
   toolName,
   source = "batch_gate",
 }: {
   language: Language;
   /** Kullanıcının eklediği dosya sayısı (1'den büyükken gösterilir). */
   fileCount: number;
+  /** Ücretsiz işlenecek dosya sayısı (varsayılan 1; HEIC'te 5). */
+  freeCount?: number;
   /** "20 dosyayı tek seferde" cümlesindeki araç adı — ör. "UDF dosyasını". */
   toolName?: string;
   /** GA'da hangi araçtan geldiğini ayırmak için. */
@@ -48,8 +51,8 @@ export function ProBatchNotice({
           </p>
           <p className="mt-1 text-[12px] leading-relaxed text-slate-300">
             {tr
-              ? `${fileCount} dosya eklediniz. Şimdi ilk dosya ücretsiz işlenecek. Pro ile hepsini tek seferde işleyip sonucu tek dosyada indirirsiniz.`
-              : `You added ${fileCount} files. The first one will be processed free. With Pro you process them all at once and download the result in one go.`}
+              ? `${fileCount} dosya eklediniz. Şimdi ${freeCount > 1 ? `ilk ${freeCount} dosya` : "ilk dosya"} ücretsiz işlenecek. Pro ile hepsini tek seferde işleyip sonucu tek dosyada indirirsiniz.`
+              : `You added ${fileCount} files. ${freeCount > 1 ? `The first ${freeCount} files` : "The first one"} will be processed free. With Pro you process them all at once and download the result in one go.`}
           </p>
           <p className="mt-1.5 text-[12px] text-slate-400">
             {tr

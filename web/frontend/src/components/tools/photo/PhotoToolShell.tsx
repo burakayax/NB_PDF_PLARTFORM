@@ -176,8 +176,8 @@ export function PhotoToolShell({
   };
 
   const allow = batchAllowance({ toolId, files, paid, multiple, combine });
-  // Ücretsizde toplu işlem sınırı: yalnız ilk dosya işlenir (engellenmez, önceden söylenir)
-  const active = allow.limited ? files.slice(0, 1) : files;
+  // Ücretsizde toplu işlem sınırı: ilk dosya (HEIC'te ilk 5) işlenir (engellenmez, önceden söylenir)
+  const active = allow.limited ? files.slice(0, allow.process) : files;
   const ctx: ShellCtx = { files: active, file: active[0] ?? null, dims, previewUrl, setError };
 
   const doRun = async () => {
@@ -305,7 +305,7 @@ export function PhotoToolShell({
           </>
         )}
 
-        {allow.limited && <ProBatchNotice language={language} fileCount={files.length} toolName={tr ? "Bu araç" : "This tool"} source={`photo_${toolId}`} />}
+        {allow.limited && <ProBatchNotice language={language} fileCount={files.length} freeCount={allow.process} toolName={tr ? "Bu araç" : "This tool"} source={`photo_${toolId}`} />}
 
         {error && (
           <p role="alert" className="field--full ph-alert ph-alert--error">
@@ -321,7 +321,7 @@ export function PhotoToolShell({
             </span>
           ) : (
             <span className="inline-flex items-center justify-center gap-2">
-              {allow.limited ? (tr ? "İlk dosyayı işle (ücretsiz)" : "Process the first file (free)") : tr ? runLabel.tr : runLabel.en}
+              {allow.limited ? (allow.process > 1 ? (tr ? `İlk ${allow.process} dosyayı işle (ücretsiz)` : `Process the first ${allow.process} files (free)`) : tr ? "İlk dosyayı işle (ücretsiz)" : "Process the first file (free)") : tr ? runLabel.tr : runLabel.en}
               <ArrowRight className="ph-cta-arrow h-4 w-4" aria-hidden />
             </span>
           )}

@@ -85,7 +85,6 @@ function kaliteYorumu(q: number, tr: boolean): string {
 }
 
 const MAX_FILES = 30;
-const MAX_BYTES = 80 * 1024 * 1024;
 
 const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 function humanSize(b: number): string {
@@ -172,10 +171,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
       setError(tr ? "En az 1 görsel ekleyin." : "Add at least 1 image.");
       return;
     }
-    if (totalIn > MAX_BYTES) {
-      setError(tr ? "Toplam boyut 80 MB'ı aşıyor." : "Total exceeds 80 MB.");
-      return;
-    }
+    if (totalSizeError) return;
     const q = Math.min(0.95, Math.max(0.2, quality / 100));
     const targetBytes = mode === "target" ? Math.max(1, Math.round(targetKb * 1024)) : undefined;
     const multi = files.length > 1;

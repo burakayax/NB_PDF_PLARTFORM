@@ -19,6 +19,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { legalDocuments } from "../src/content/legalContent.mjs";
 import { aboutCopy } from "../src/content/aboutContent.mjs";
+import { PHOTO_TOOL_SLUGS } from "../src/seo/photoTools.mjs";
 import {
   ABOUT_SEO,
   BRAND,
@@ -28,6 +29,7 @@ import {
   TOOL_SLUGS,
   TOOL_SEO,
   LANDING_SEO,
+  PHOTO_HOME_SEO,
   PRICING_SEO,
   API_SEO, API_DOCS_SEO,
   LEGAL_SEO,
@@ -327,6 +329,11 @@ function pageMetaForRoute(routePath, lang) {
       includeSoftware: true,
       includeFaq: true,
     };
+  }
+
+  // /fotograf: PDF ana sayfasının kardeşi; fotoğraf araçlarının girişi (içerik seoLight.mjs PHOTO_HOME_SEO).
+  if (routePath === "/fotograf") {
+    return { ...PHOTO_HOME_SEO[lang], kind: "photohome", index: true, follow: true, includeFaq: true };
   }
 
   if (routePath.startsWith("/tools/")) {
@@ -835,6 +842,19 @@ function renderVisibleBody(baseUrl, meta, lang) {
     parts.push(`<ul class="seo-audience">${kitle}</ul>`);
   }
 
+  // Fotoğraf ana sayfası: yalnız fotoğraf araçlarına iç bağlantı (basvuru-fotografi + kayıt dosyasındakiler)
+  if (meta.kind === "photohome") {
+    const slugs = ["basvuru-fotografi", "gorsel-sikistir", "gorsel-boyutlandir", ...PHOTO_TOOL_SLUGS];
+    const links = [...new Set(slugs)].map((slug) => {
+      const c = TOOL_SEO[slug]?.[lang];
+      const label = c ? c.h1 : slug.replace(/-/g, " ");
+      return `<li><a href="${href(`/tools/${slug}`, lang)}">${escapeHtml(label)}</a></li>`;
+    }).join("");
+    parts.push(
+      `<nav aria-label="${lang === "tr" ? "Fotoğraf araçları" : "Photo tools"}" class="seo-tools"><h2>${lang === "tr" ? "Fotoğraf Araçları" : "Photo Tools"}</h2><ul>${links}</ul></nav>`,
+    );
+  }
+
   // Araç ve landing sayfalarında tüm araçlara iç bağlantı
   if (meta.kind === "tool" || meta.kind === "landing") {
     // Sayfanın kendisi listeden çıkarılır; kendine bağlantı bir sinyal taşımaz,
@@ -1079,6 +1099,7 @@ const YASAL_ANAHTARLAR = ["terms", "privacy", "kvkk", ...YASAL_ALT_SAYFALAR];
 
 const LOGICAL_ROUTES = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
+  { path: "/fotograf", changefreq: "weekly", priority: "0.8" },
   { path: "/pricing", changefreq: "weekly", priority: "0.8" },
   { path: "/about", changefreq: "monthly", priority: "0.5" },
   { path: "/terms", changefreq: "monthly", priority: "0.4" },
@@ -1135,6 +1156,7 @@ writeFileSync(join(publicDir, "robots.txt"), robots, "utf8");
 // ─── Prerendered HTML snapshots (TR + EN) ─────────────────────────────────────
 const prerenderRoutes = [
   "/",
+  "/fotograf",
   "/pricing",
   "/about",
   "/terms",

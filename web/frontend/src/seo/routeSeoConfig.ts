@@ -5,7 +5,7 @@ import { toolSlugForFeature } from "../lib/toolRoutes";
 import type { FeatureKey } from "../api/subscription";
 // Tek gerçek SEO içerik kaynağı — statik prerender (generate-seo-files.mjs) ile
 // runtime'ın aynı metni kullanmasını garanti eder.
-import { LANDING_SEO, LEGAL_SEO, PRICING_SEO } from "./seoLight.mjs";
+import { LANDING_SEO, LEGAL_SEO, PHOTO_HOME_SEO, PRICING_SEO } from "./seoLight.mjs";
 import { getToolSeo } from "./toolSeoRuntime";
 import { toolSlugToTr } from "./enSlugs.mjs";
 
@@ -201,14 +201,9 @@ export function resolveRouteSeo(context: SeoRouteContext): SeoRouteConfig {
   // Video sayfası "yakında" içeriği taşıdığı için dizine alınmaz (ince içerik).
   if (context.view === "photo-home" || pathname === "/fotograf" || pathname === "/en/fotograf") {
     return {
-      title:
-        context.language === "tr"
-          ? `Fotoğraf Araçları: Başvuru Fotoğrafı, Boyutlandır, Sıkıştır | ${BRAND}`
-          : `Photo Tools: Application Photo, Resize, Compress | ${BRAND}`,
-      description:
-        context.language === "tr"
-          ? "Başvuru fotoğrafını kurala göre kırpın, ölçüsünü ve dosya boyutunu ayarlayın; görsel sıkıştırın ve boyutlandırın. Tarayıcıda çalışır."
-          : "Crop application photos to the rules, set size and file size; compress and resize images. Runs in your browser.",
+      // Başlık/açıklama prerender ile AYNI kaynaktan (seoLight.mjs PHOTO_HOME_SEO)
+      title: PHOTO_HOME_SEO[context.language].title,
+      description: PHOTO_HOME_SEO[context.language].description,
       canonicalPath: "/fotograf",
       index: true,
       follow: true,

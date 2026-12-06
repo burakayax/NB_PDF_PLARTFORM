@@ -20,6 +20,24 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://www.pdfplatform.app/fotograf</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/fotograf"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/fotograf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/fotograf"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.pdfplatform.app/en/fotograf</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/fotograf"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/fotograf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/fotograf"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.pdfplatform.app/pricing</loc>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/pricing"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/pricing"/>
