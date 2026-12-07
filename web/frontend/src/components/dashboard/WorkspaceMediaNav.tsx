@@ -8,20 +8,37 @@ import { matchesSearch } from "../../lib/toolSearch";
 export type WorkspaceMedia = "pdf" | "photo" | "video";
 
 const MEDIA_KEY = "nb.workspaceMedia";
-export function loadWorkspaceMedia(): WorkspaceMedia {
+const PHOTO_KEY = "nb.lastPhotoTool";
+/**
+ * "En son hangi bölümdeydi" yalnız bu SEKME boyunca hatırlanır (sessionStorage): yeni açılışta
+ * çalışma alanı PDF Araçları ile başlar; fotoğraftan ana sayfaya çıkıp dönen yine fotoğrafta kalır.
+ */
+function read(key: string): string | null {
   try {
-    const v = localStorage.getItem(MEDIA_KEY);
-    return v === "photo" || v === "video" ? v : "pdf";
+    return sessionStorage.getItem(key);
   } catch {
-    return "pdf";
+    return null;
   }
 }
-export function saveWorkspaceMedia(m: WorkspaceMedia) {
+function write(key: string, v: string) {
   try {
-    localStorage.setItem(MEDIA_KEY, m);
+    sessionStorage.setItem(key, v);
   } catch {
     /* gizli mod */
   }
+}
+export function loadWorkspaceMedia(): WorkspaceMedia {
+  const v = read(MEDIA_KEY);
+  return v === "photo" || v === "video" ? v : "pdf";
+}
+export function saveWorkspaceMedia(m: WorkspaceMedia) {
+  write(MEDIA_KEY, m);
+}
+export function loadLastPhotoTool(): string {
+  return read(PHOTO_KEY) || "resim-donusturucu";
+}
+export function saveLastPhotoTool(slug: string) {
+  write(PHOTO_KEY, slug);
 }
 
 /** Çalışma alanı üstünde PDF / Fotoğraflar / Video geçişi. */

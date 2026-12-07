@@ -17,7 +17,7 @@ import {
 import { createPortal } from "react-dom";
 import { lazyWithRetry } from "./lib/lazyWithRetry";
 import { PhotoToolHost, isPhotoHostSlug } from "./components/tools/photo/photoToolHost";
-import { loadWorkspaceMedia, saveWorkspaceMedia, type WorkspaceMedia } from "./components/dashboard/WorkspaceMediaNav";
+import { loadLastPhotoTool, loadWorkspaceMedia, saveLastPhotoTool, saveWorkspaceMedia, type WorkspaceMedia } from "./components/dashboard/WorkspaceMediaNav";
 import {
   ModalSkeleton,
   PageSkeleton,
@@ -574,6 +574,11 @@ const pdfInspectionFeatures: FeatureId[] = [
 
 
 
+/** Fotoğraf bölümüne ait araç adresi mi (ortak foto kabuğu + kendi paneli olanlar). */
+function isPhotoSectionSlug(slug: string): boolean {
+  return isPhotoHostSlug(slug) || slug === "gorsel-sikistir" || slug === "gorsel-boyutlandir" || slug === "basvuru-fotografi-hazirla";
+}
+
 function App() {
   useToolSeoReady(); // araç SEO metinleri ana sayfada geç indirilir; gelince yeniden çiz
   const { language, setLanguage, setLanguageAuto, detectInitialLanguage } =
@@ -677,9 +682,26 @@ function App() {
   const changeWorkspaceMedia = (m: WorkspaceMedia) => {
     setWorkspaceMedia(m);
     saveWorkspaceMedia(m);
-    if (m === "photo" && !photoActiveSlug) openPhotoTool("resim-donusturucu");
+    if (m === "photo" && !photoActiveSlug) openPhotoTool(loadLastPhotoTool());
     if (m === "pdf" && photoActiveSlug) setContentPanel("tool");
   };
+  const rememberSection = (m: WorkspaceMedia) => {
+    setWorkspaceMedia(m);
+    saveWorkspaceMedia(m);
+  };
+  /** Kullanıcı fotoğraf tarafından geldiyse çalışma alanını son kullandığı fotoğraf aracıyla açar. */
+  const reopenPhotoSection = (pendingTool?: string | null): boolean => {
+    const fromTool = pendingTool && isPhotoSectionSlug(pendingTool) ? pendingTool : null;
+    if (!fromTool && (pendingTool || loadWorkspaceMedia() !== "photo")) return false;
+    const slug = fromTool ?? loadLastPhotoTool();
+    rememberSection("photo");
+    openPhotoTool(slug);
+    window.history.replaceState({}, "", withLangPrefix(`/tools/${slug}`, language));
+    return true;
+  };
+  useEffect(() => {
+    if (photoActiveSlug && photoActiveSlug !== "kimlik-karti-tek-sayfa") saveLastPhotoTool(photoActiveSlug);
+  }, [photoActiveSlug]);
   // Dashboard içerik bölgesi kaydırma kabı (sayfa değil, bu bölge kayar).
   const dashboardScrollRef = useRef<HTMLDivElement>(null);
   // Yasal sayfa / Hakkımızda'ya gitmeden önceki kaydırma konumu (geri dönüşte geri yüklenir).
@@ -1020,6 +1042,7 @@ function App() {
       /* yoksay */
     }
      
+    if (!hesapEkrani) reopenPhotoSection();
   }, [isRestoring, isAuthenticated, view]);
 
   // ── İlk giren kullanıcıya ürün turu (spotlight onboarding) ──────────────────
@@ -1736,6 +1759,7 @@ function App() {
       setActiveSidebar(pendingTool ?? "split");
       setContentPanel("tool");
       setView("web");
+      reopenPhotoSection(pendingTool);
     },
     [logout],
   );
@@ -2842,6 +2866,22 @@ function App() {
         : null;
     if (target && current !== target) window.history.replaceState({}, "", target);
   }, [view, photoActiveSlug, contentPanel, isAuthenticated, isRestoring, language, selectedFeatureId]);
+
+  useEffect(() => {
+    if (view === "photo-home") {
+      rememberSection("photo");
+      return;
+    }
+    if (view !== "web") return;
+    const slug = currentToolSlugFromUrl();
+    if (!slug) return;
+    if (isPhotoSectionSlug(slug)) {
+      rememberSection("photo");
+      saveLastPhotoTool(slug);
+    } else if (!isAuthenticated && !isRestoring) {
+      rememberSection("pdf");
+    }
+  }, [view, selectedFeatureId, isAuthenticated, isRestoring]);
 
   // Oturumu olmayan biri /admin açınca ekran sonsuza dek "Oturum bilgileri yükleniyor…"da kalıyordu.
   useEffect(() => {
@@ -4329,6 +4369,7 @@ function App() {
     setContentPanel("tool");
     setAuthError("");
     setView(isAuthenticated ? "web" : "login");
+    if (isAuthenticated) reopenPhotoSection();
   }
 
   // "Panele git" (SEO/blog sayfalarının üst barı): bu sayfalar pathname'e göre
@@ -4357,6 +4398,16 @@ function App() {
   const AI_TOOL_MODE = AI_TOOL_MODES;
 
   function navigateToTool(featureId: FeatureId) {
+    const photoSection = isPhotoSectionSlug(featureId as string);
+    rememberSection(photoSection ? "photo" : "pdf");
+    if (isPhotoHostSlug(featureId as string)) {
+      openPhotoTool(featureId as string);
+      setAuthError("");
+      window.history.pushState({}, "", withLangPrefix(`/tools/${featureId}`, language));
+      setView("web");
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     const special = SPECIAL_TOOL_PANEL[featureId as string];
     const aiMode = AI_TOOL_MODE[featureId as string];
     setSelectedFeatureId(featureId);
@@ -4810,6 +4861,7 @@ function App() {
       );
       // FeatureKey olmayan panel araçları (CV Oluştur, PDF Düzenle…) için doğru paneli aç.
       if (pendingTool) syncPanelFromSeoToolPath();
+      reopenPhotoSection(pendingTool);
 
       const pendingPlan = sessionStorage.getItem("nb_pending_plan");
       if (pendingPlan) {
@@ -4966,6 +5018,7 @@ function App() {
   }
 
   async function handleLogout() {
+    rememberSection("pdf");
     clearNbResumeProcess();
     clearPendingTool();
     void clearAllScans(); // gizlilik: çıkışta cihazda bekleyen dosya kalmasın
@@ -6651,6 +6704,7 @@ function App() {
               // Sayfa yenilemeden geçiş: adres çubuğu güncellenir, geri tuşu çalışır.
               const bare = m === "photo" ? "/fotograf" : m === "video" ? "/video" : "/";
               window.history.pushState({}, "", withLangPrefix(bare, language));
+              rememberSection(m);
               setView(m === "photo" ? "photo-home" : m === "video" ? "video-home" : "landing");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
