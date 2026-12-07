@@ -2,6 +2,8 @@
  * Executes iyzico Checkout Form initialization HTML (form auto-submit / script bootstrap).
  */
 
+import { CARD_BRANDS } from "../components/common/cardBrands";
+
 /** Tam ekran kaplama içinde PayTR ödeme sayfasını iframe olarak açar (kapatma düğmesiyle). */
 export function openPaytrFrame(url: string): void {
   document.getElementById("paytr-frame-overlay")?.remove();
@@ -42,6 +44,20 @@ export function openPaytrFrame(url: string): void {
     ? "Your card details are processed by PayTR and are not shared with us."
     : "Kart bilgileriniz PayTR tarafından işlenir, bizimle paylaşılmaz.";
   note.style.cssText = "padding:8px 12px;background:#0f172a;color:#cbd5e1;font-size:12px;text-align:center;line-height:1.3;";
+  const cards = document.createElement("div");
+  cards.style.cssText = "display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:6px;";
+  for (const card of CARD_BRANDS) {
+    const chip = document.createElement("span");
+    chip.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:37px;height:24px;background:#fff;border-radius:4px;";
+    const img = document.createElement("img");
+    img.src = card.src;
+    img.alt = card.name;
+    const h = Math.round(24 * card.scale);
+    img.style.cssText = `height:${h}px;width:${Math.round(h * card.ratio)}px;`;
+    chip.appendChild(img);
+    cards.appendChild(chip);
+  }
+  note.appendChild(cards);
   overlay.append(bar, frame, note);
   document.body.appendChild(overlay);
 }
