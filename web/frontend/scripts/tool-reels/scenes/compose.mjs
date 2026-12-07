@@ -12,5 +12,6 @@ export function composeScene(id, fontCss = "") {
     .replace("/*FONTLAR*/", () => fontCss)
     .replace("/*KITCSS*/", () => read("kit.css"))
     .replace("/*KIT*/", () => read("kit.js"))
+    .replace("/*ORTAK*/", () => read("ortak.js"))
     .replaceAll("__EMBLEM__", emblem);
 }

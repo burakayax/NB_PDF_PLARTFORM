@@ -64,6 +64,33 @@ describe("araç tanıtım videosu sahneleri", () => {
     }
   });
 
+  /** Elle yazılmış (ORTAK) sahneler: kapanışta gerçek araç adları, her birinin kendi biçimi. */
+  const elIds = ids.filter((id) => source(id).includes("/*ORTAK*/"));
+
+  it("elle yazılan sahnelerin her birinin kendi biçim imzası vardır ve hiçbiri tekrarlanmaz", () => {
+    const bicim = elIds.map((id) => source(id).match(/BICIM:\s*([a-z-]+)/)?.[1]);
+    expect(bicim.every(Boolean)).toBe(true);
+    expect(new Set(bicim).size).toBe(bicim.length);
+  });
+
+  it("elle yazılan sahnelerin kapanış listesindeki araç adları sitede gerçekten vardır", () => {
+    const names = new Set((TOOL_PROCESSING as { id: string; nameTr: string }[]).map((t) => t.nameTr));
+    for (const id of elIds) {
+      const list = source(id).match(/VITRIN_ADLARI\s*=\s*\[([^\]]*)\]/)?.[1];
+      if (!list) continue;
+      const used = [...list.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+      expect(used.filter((n) => !names.has(n)), id).toEqual([]);
+    }
+  });
+
+  it("foto araçlarının müzikleri birbirinden ayrıdır (tempo + ton)", () => {
+    const foto = ["resim-donusturucu", "fotograflari-birlestirme", "resimden-yaziya-cevir", "exif-silme", "gorsel-boyutlandir", "basvuru-fotografi-hazirla", "qr-kod-olusturma", "resim-buyutme"];
+    const p = PARCALAR as Record<string, [number, number, string[], string, number]>;
+    const keys = foto.map((id) => `${p[id][0]}/${p[id][1]}`);
+    expect(new Set(keys).size).toBe(foto.length);
+    expect(new Set(foto.map((id) => p[id][4])).size).toBe(foto.length);
+  });
+
   it.each(ids)("%s: yer tutucular, müzik, kapanış vitrini var ve yasak söz yok", (id) => {
     const raw = source(id);
     // Birleştirilmiş sahne: ortak altyapı yerine konmuş hali (yazı tipleri hariç).

@@ -94,6 +94,9 @@ export const SCENES = {
   "fotograflari-birlestirme": { processing: "device" },
   "resimden-yaziya-cevir": { processing: "device" },
   "exif-silme": { processing: "device" },
+  "basvuru-fotografi-hazirla": { processing: "device" },
+  "qr-kod-olusturma": { processing: "device" },
+  "resim-buyutme": { processing: "device" },
 };
 
 /**

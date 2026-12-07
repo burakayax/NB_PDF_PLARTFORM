@@ -78,6 +78,10 @@ export const COVER_SPECS = {
   "resimden-yaziya-cevir": { design: "steps", hero: "ocr", top: "Resimdeki yazıyı", hl: "metne çevir", steps: [step("Fotoğrafı ekle", "Not, belge ya da ekran görüntüsü", "image"), step("Yazıyı oku", "Türkçe ve İngilizce okunur", "search"), step("Kopyala", "Metni istediğin yere yapıştır", "check")] },
   "exif-silme": { design: "grid", hero: "shield", l1: "Paylaşmadan önce", l2: "konumu sil", toolIcon: "eraser", toolLabel: "EXIF ve Konum Bilgisi Silme" },
 
+  "basvuru-fotografi-hazirla": { design: "steps", hero: "photo", top: "Başvuru fotoğrafın", hl: "ölçüye uysun", steps: [step("Kurumu seç", "ÖSYM, vize, kimlik ya da CV", "list"), step("Yüzünü ortala", "Çerçeveyi kaydır", "image"), step("Hazır, indir", "Ölçüyü araç ayarlar", "check")] },
+  "qr-kod-olusturma": { design: "dark", l1: "Wi-Fi şifresini", l2: "her gün söyleme", from: "şifre", to: "QR", caption: "Ağ adını yaz, QR kodu masaya koy" },
+  "resim-buyutme": { design: "dark", l1: "Küçük logoyu", l2: "kareli çıkmadan büyüt", from: "1×", to: "4×", caption: "2, 3 ya da 4 kat büyüt; kenarlar net kalsın" },
+
   // ── Henüz video senaryosu olmayan araçlar ──
   // Kimlik = site araç sayfası adı. Video eklenirken katalog kimliği farklıysa (ör. merge / merge-pdf) satır kopyalanır.
   // Metinler aracın adından ve bilinen davranışından türetildi; yapay zekâ araçlarında iddia kasıtlı olarak genel tutuldu.

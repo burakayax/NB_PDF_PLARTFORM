@@ -1,0 +1,210 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/* BICIM: fotograf-kabini — sarı duvar önünde retro fotoğraf kabini; fotoğraf kabinin ekranında ölçüye oturur, bölmeden baskı olarak çıkar. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#ffd23f;color:#17110a;font-family:PJS,sans-serif}
+#duvar{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.045) 0 54px,transparent 54px 108px)}
+#zemin{position:absolute;left:0;right:0;bottom:0;height:300px;background:repeating-conic-gradient(#17110a 0 25%,#f6efe0 0 50%) 0 0/120px 120px;opacity:.9}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300;color:#17110a}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800;letter-spacing:-.5px}
+#baslik{position:absolute;left:70px;right:70px;top:196px;font-size:64px;line-height:1.06;font-weight:800;letter-spacing:-2.2px;z-index:70}
+#baslik em{font-style:normal;background:#17110a;color:#ffd23f;padding:0 14px;border-radius:12px}#baslik b{color:#d63a2c}
+#sayfa{position:absolute;left:100px;top:420px;width:880px;height:560px;border-radius:30px;background:#fffaf0;box-shadow:0 30px 70px rgba(0,0,0,.35);padding:34px 40px;z-index:40}
+#sayfa .ust{font-size:26px;font-weight:800;letter-spacing:3px;color:#9a8566}
+#sayfa h3{font-size:46px;font-weight:800;letter-spacing:-1.4px;margin-top:6px}
+#sFoto{position:absolute;left:40px;top:140px;width:300px;height:225px;border-radius:18px;overflow:hidden;border:5px solid #17110a}
+#sHata{position:absolute;left:370px;right:40px;top:150px;font-size:36px;line-height:1.3;font-weight:800}
+#sBtn{position:absolute;left:40px;right:40px;top:410px;height:84px;border-radius:99px;background:#17110a;color:#ffd23f;font-size:36px;font-weight:800;text-align:center;line-height:84px}
+#kabin{position:absolute;left:150px;top:480px;width:780px;height:1010px;z-index:50}
+#govde{position:absolute;inset:0;border-radius:150px 150px 40px 40px;background:linear-gradient(90deg,#1b1613,#2c241f 40%,#1b1613);box-shadow:0 40px 90px rgba(0,0,0,.45);border:8px solid #0d0a08}
+#tabela{position:absolute;left:90px;right:90px;top:36px;height:110px;border-radius:30px;background:#0d0a08;display:flex;align-items:center;justify-content:center;font-size:62px;font-weight:800;letter-spacing:6px;color:#ffd23f}
+.ampul{position:absolute;top:26px;width:20px;height:20px;border-radius:50%;background:#ffd23f}
+#ekran{position:absolute;left:60px;top:190px;width:660px;height:520px;border-radius:34px;background:#0d0a08;border:10px solid #3a2f28;overflow:hidden}
+#ekran .kat{position:absolute;inset:0}
+#slot{position:absolute;left:130px;top:772px;width:520px;height:34px;border-radius:17px;background:#0d0a08;box-shadow:0 0 30px rgba(255,150,40,.8) inset}
+#dugme{position:absolute;right:46px;top:880px;width:84px;height:84px;border-radius:50%;background:#d63a2c;box-shadow:0 8px 0 #7d1d15}
+#tepsi{position:absolute;left:0;top:1296px;width:1080px;height:300px;overflow:hidden;z-index:60}
+.baski{position:absolute;left:390px;width:300px;height:400px;background:#fff;border-radius:6px;padding:14px 14px 56px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.baski .r{width:272px;height:330px;overflow:hidden;border-radius:4px}
+.baski b{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:28px;font-weight:800}
+#alinan{position:absolute;left:390px;top:1296px;z-index:62;opacity:0}
+#flas{position:absolute;inset:0;background:#fff;z-index:150;opacity:0;pointer-events:none}
+.ekRow{position:absolute;left:30px;right:30px;height:80px;border-radius:20px;background:#3a2f28;color:#fff3dc;font-size:38px;font-weight:800;display:flex;align-items:center;padding:0 28px;justify-content:space-between}
+.ekRow span{font-size:24px;font-weight:700;color:#c9b9a0}
+#haplar{position:absolute;inset:0;z-index:90;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0e9f6e;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;box-shadow:0 20px 44px rgba(0,0,0,.35);opacity:0}
+#son{position:absolute;inset:0;z-index:100;display:none;background:#ffd23f}
+#sonSlot{position:absolute;left:140px;right:140px;top:300px;height:44px;border-radius:22px;background:#17110a;box-shadow:0 0 40px rgba(255,150,40,.7) inset}
+#serit{position:absolute;left:210px;width:660px;top:300px;background:#fff;border-radius:6px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#serit .k{height:340px;background:#fffaf0;border:3px solid #17110a;border-radius:6px;padding:28px 32px;margin-bottom:22px;display:flex;flex-direction:column;justify-content:center}
+#serit .k:last-child{margin-bottom:0}
+#serit .ad{font-size:62px;font-weight:800;letter-spacing:-2px;line-height:1.05}
+#serit .tx{font-size:36px;font-weight:600;line-height:1.3;color:#44382b}
+#serit .gz{font-size:40px;font-weight:800;line-height:1.3;color:#0e7a55}
+#serit .site{font-size:50px;font-weight:800;text-align:center}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#17110a;color:#fff3dc}
+#vitrin .ip{position:absolute;left:0;right:0;top:0;height:70px;background:repeating-linear-gradient(90deg,#ffd23f 0 40px,#17110a 40px 80px);opacity:.9}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:34px;font-weight:800;letter-spacing:6px;color:#ffd23f}
+#vBuyuk{position:absolute;left:0;right:0;top:238px;text-align:center;font-size:150px;font-weight:800;line-height:1.1;letter-spacing:-4px;color:#ffd23f}
+#vAlt{position:absolute;left:0;right:0;top:440px;text-align:center;font-size:42px;font-weight:700;color:#fff3dc}
+.vs{position:absolute;top:0;width:230px;background:#fff;border-radius:6px;padding:12px 12px 12px;box-shadow:0 14px 34px rgba(0,0,0,.5);transform-origin:50% 0}
+.vs .k{height:196px;border:3px solid #17110a;border-radius:4px;background:#fffaf0;color:#17110a;font-size:28px;font-weight:800;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10px;margin-bottom:10px}
+.vs .k:last-child{margin-bottom:0}
+.ip2{position:absolute;top:-24px;left:94px;width:40px;height:74px;border-radius:8px;background:#d63a2c}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;background:#ffd23f;color:#17110a;font-size:37px;font-weight:800;padding:28px 40px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+#vBag{position:absolute;left:0;right:0;top:1498px;font-size:36px;font-weight:700;opacity:0;text-align:center}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;background:#fff3dc;color:#17110a;font-size:52px;font-weight:800;padding:30px 0;text-align:center}
+</style>
+<body>
+<script>/*ORTAK*/</script>
+<div id="duvar"></div><div id="zemin"></div>
+<div id="baslik"></div>
+<div id="sayfa">
+  <div class="ust">SINAV BAŞVURUSU · ÖRNEK</div><h3>Fotoğrafını yükle</h3>
+  <div id="sFoto"></div>
+  <div id="sHata"></div>
+  <div id="sBtn">Başvuruyu tamamla</div>
+</div>
+<div id="kabin">
+  <div id="govde"></div>
+  <div id="tabela">FOTOĞRAF</div>
+  <div id="ekran"><div class="kat" id="k1"></div><div class="kat" id="k2"></div><div class="kat" id="k3"></div></div>
+  <div id="slot"></div><div id="dugme"></div>
+</div>
+<div id="tepsi"><div class="baski" id="baski"></div></div>
+<div id="alinan"></div>
+<div id="flas"></div>
+<div id="haplar"><span style="left:60px;top:1514px">✓ Cihazından çıkmaz</span><span style="left:480px;top:1514px">✓ Kontrol sende</span><span style="left:60px;top:1590px">✓ Sadece sende kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<div id="son">
+  <div id="sonSlot"></div>
+  <div id="serit">
+    <div class="k"><img src="__EMBLEM__" style="width:96px;height:96px;margin-bottom:16px"><div class="ad">Başvuru Fotoğrafı Hazırla</div></div>
+    <div class="k"><div class="tx">Sınav, vize, kimlik ya da CV için fotoğrafını istenen ölçüye getir.</div></div>
+    <div class="k"><div class="gz">Fotoğrafın cihazından çıkmaz.<br>Kontrol sende.</div></div>
+    <div class="k" style="height:150px"><div class="site">pdfplatform.app</div></div>
+  </div>
+</div>
+<div id="vitrin"><div class="ip"></div>
+  <div id="vUst">FOTOĞRAF ŞERİTLERİ</div>
+  <div id="vBuyuk"><span id="vSay">0</span> araç</div>
+  <div id="vAlt">tek sitede, tarayıcında</div>
+  <div id="vSeritler"></div>
+  <div id="vCta"><span>↗ Fotoğrafı reddedilen arkadaşına gönder</span></div>
+  <div id="vBag"></div>
+  <div id="vAdres"></div>
+</div>
+<script>
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 35.2;
+const VITRIN_ADLARI = ["Resim Dönüştürücü", "Fotoğrafları Birleştirme", "Resimden Yazıya Çevirme", "EXIF ve Konum Bilgisi Silme", "Resim Büyütme", "QR Kod Oluşturma", "Fotoğraf Kırpma", "Fotoğraf Sıkıştır", "Fotoğraf Boyutlandır", "Kimlik Ön–Arka Tek Sayfa", "Vesikalık Fotoğraf Baskı Sayfası", "Belge Tarayıcı"];
+
+// örnek selfie (gerçek fotoğraf değil): mutfakta, yüz sol üstte ve yatık
+const SELFI = (vb, tilt) => `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style="display:block"><rect width="160" height="120" fill="#e9dcc3"/><rect x="0" y="0" width="160" height="60" fill="#d8c7a4"/><rect x="104" y="14" width="40" height="40" fill="#bfe3f3" stroke="#fff" stroke-width="3"/><rect x="8" y="70" width="60" height="50" fill="#b88a5a"/><rect x="12" y="74" width="24" height="20" fill="#d3a873"/><g transform="rotate(${tilt} 62 52)"><path d="M26 120c3-28 16-40 36-40s33 12 36 40z" fill="#3f6bb5"/><circle cx="62" cy="48" r="19" fill="#f2b48b"/><path d="M43 44a19 19 0 0 1 38 0c-8-9-30-9-38 0z" fill="#3a2518"/><circle cx="55" cy="49" r="2.2" fill="#2b1d17"/><circle cx="69" cy="49" r="2.2" fill="#2b1d17"/><path d="M55 57q7 5 14 0" fill="none" stroke="#2b1d17" stroke-width="1.8" stroke-linecap="round"/></g></svg>`;
+$("sFoto").innerHTML = SELFI("0 0 160 120", -9);
+const AMPUL = Array.from({ length: 12 }, (_, i) => `<div class="ampul" style="left:${90 + i * 53}px"></div>`).join("");
+$("kabin").insertAdjacentHTML("beforeend", AMPUL);
+const AMP = [...document.querySelectorAll(".ampul")];
+
+// kabin ekranı: üç katman
+$("k1").innerHTML = `<div id="selfi1" style="position:absolute;left:0;top:0;width:100%;height:100%">${SELFI("0 0 160 120", -9)}</div>
+  <div id="rehber" style="position:absolute;left:210px;top:40px;width:240px;height:320px;border:6px dashed #ff6a58;border-radius:50%/42%"></div>
+  <div id="oklar" style="position:absolute;left:30px;top:440px;right:30px;font-size:30px;font-weight:800;color:#ff8a7a;text-align:center;opacity:0">Yüz yerinde değil · yatık</div>`;
+$("k2").innerHTML = `<div style="position:absolute;left:30px;top:24px;right:30px;font-size:33px;font-weight:800;color:#ffd23f;line-height:1.2">Fotoğrafı nerede kullanacaksınız?</div>
+  ${["ÖSYM", "Vize", "Kimlik", "CV"].map((a, i) => `<div class="ekRow" id="er${i}" style="top:${108 + i * 96}px">${a}<span>${["Resmî kural", "Resmî kural", "Resmî kural", "Yaygın ölçü"][i]}</span></div>`).join("")}`;
+$("k3").innerHTML = `<div id="selfi3" style="position:absolute;left:0;top:0;width:100%;height:100%">${SELFI("0 0 160 120", -9)}</div>
+  <div id="kirp" style="position:absolute;left:0;top:0;width:100%;height:100%"></div>
+  <div id="rozetE" style="position:absolute;left:24px;top:24px;border-radius:99px;background:#ffd23f;color:#17110a;font-size:28px;font-weight:800;padding:10px 24px;opacity:0">Ölçüler hazır (resmî kural)</div>
+  <div id="uyuyor" style="position:absolute;left:24px;right:24px;bottom:24px;border-radius:22px;background:#0e9f6e;color:#fff;font-size:38px;font-weight:800;text-align:center;padding:16px 0;opacity:0">✓ ölçüye uydu</div>`;
+const BASKI = `<div class="r">${SELFI("27 8 68 90", 0)}</div><b>✓ ölçüye uydu</b>`;
+$("baski").innerHTML = BASKI;
+$("alinan").innerHTML = `<div class="baski" style="position:relative;left:0">${BASKI}</div>`;
+$("vSeritler").innerHTML = [0, 1, 2, 3].map((i) => `<div class="vs" id="vs${i}"><div class="ip2"></div>${VITRIN_ADLARI.slice(i * 3, i * 3 + 3).map((a) => `<div class="k">${a}</div>`).join("")}</div>`).join("");
+
+const METIN = [
+  [0.3, 4.6, "Başvuru sayfası<br>fotoğrafı <b>reddetti.</b>"],
+  [4.6, 9.4, "Ölçü ve oran<br><b>tutmuyor.</b>"],
+  [9.4, 15.4, "Nerede kullanacaksın?<br><em>Listeden seç.</em>"],
+  [15.4, 22.0, "Yüzünü çerçeveye<br><em>ortala.</em>"],
+  [22.0, 26.6, "Fotoğraf<br><em>ölçüye uydu.</em>"],
+  [26.6, 30.2, "Başvuru<br><em>kabul.</em>"],
+];
+
+function govde(t) {
+  ORTAK.altyazi(t, METIN, $("baslik"), "sol");
+  $("baslik").style.display = t < 30.4 ? "block" : "none";
+  const sars = (a) => (t >= a && t < a + 0.55 ? Math.sin((t - a) * 55) * 18 * (1 - (t - a) / 0.55) : 0);
+  // ampuller koşar (kabin çalışırken)
+  AMP.forEach((e, i) => { const c = t >= 15.6 && t < 21.4, ak = c ? (Math.floor(t * 12) % 12 === i ? 1 : 0.35) : 0.55 + 0.45 * Math.sin(t * 2 + i); e.style.opacity = ak; });
+
+  // başvuru sayfası (0.3–5.0 ve 26.4–30.4)
+  const sa = t >= 0.3 && t < 5.2, sb = t >= 26.2 && t < 30.6;
+  $("sayfa").style.display = sa || sb ? "block" : "none";
+  const g = sa ? yay(gec(t, 0.3, 1.3)) : yay(gec(t, 26.2, 27.1)), c = sa ? yum2(gec(t, 4.4, 5.2)) : yum2(gec(t, 30.0, 30.6));
+  $("sayfa").style.transform = `translate(${(1 - g) * -1200 - c * 1200 + (sa ? sars(2.4) : 0)}px, 0)`;
+  $("sHata").innerHTML = sa ? (t >= 2.4 ? "<span style='color:#d63a2c'>✕ Fotoğraf ölçüsü uygun değil</span>" : "Kontrol ediliyor…") : "<span style='color:#0e9f6e'>✓ Fotoğraf kabul edildi</span>";
+  $("sBtn").style.background = sb && t >= 27.4 ? "#0e9f6e" : "#17110a"; $("sBtn").style.color = sb && t >= 27.4 ? "#fff" : "#ffd23f";
+  if (sb) $("sFoto").innerHTML = t >= 27.0 ? SELFI("27 8 68 90", 0) : SELFI("0 0 160 120", -9);
+
+  // kabin: 4.6'da yukarı çıkar, 30.0'da çekilir
+  const kv = t >= 4.4 && t < 30.4;
+  $("kabin").style.display = kv ? "block" : "none";
+  const kg = yay(gec(t, 4.4, 5.6)), kc = yum2(gec(t, 29.6, 30.4));
+  $("kabin").style.transform = `translateY(${(1 - kg) * 1500 + kc * 1500}px)`;
+  $("tepsi").style.display = t >= 4.4 && t < 30.4 ? "block" : "none";
+  $("tepsi").style.transform = `translateY(${(1 - kg) * 1500 + kc * 1500}px)`;
+  // katmanlar
+  const k1 = t < 9.4, k2 = t >= 9.4 && t < 15.6, k3 = t >= 15.6;
+  $("k1").style.display = k1 ? "block" : "none"; $("k2").style.display = k2 ? "block" : "none"; $("k3").style.display = k3 ? "block" : "none";
+  $("oklar").style.opacity = yum(gec(t, 6.4, 7.0)); $("rehber").style.transform = `translateX(${sars(6.4)}px)`;
+  // liste: ÖSYM seçilir (12.6)
+  [0, 1, 2, 3].forEach((i) => { const e = $("er" + i), gi = yay(gec(t, 10.0 + i * 0.18, 10.8 + i * 0.18)); e.style.opacity = kis(gi * 2); e.style.transform = `translateX(${(1 - gi) * 500}px)`; const sec = i === 0 && t >= 12.6; e.style.background = sec ? "#ffd23f" : "#3a2f28"; e.style.color = sec ? "#17110a" : "#fff3dc"; e.style.transform += ` scale(${sec ? 1 + 0.04 * Math.sin(Math.PI * gec(t, 12.6, 13.0)) : 1})`; });
+  // k3: selfie çerçevesi oturur
+  if (k3) {
+    const z = yum2(gec(t, 16.0, 18.4)), s = yum2(gec(t, 15.6, 17.0));
+    // selfie yataylanır, yüz merkeze gelir (viewBox animasyonu yerine ölçekle)
+    $("selfi3").style.transform = `rotate(${ara(0, 0, z)}deg) scale(${ara(1, 1.55, z)}) translate(${ara(0, 8, z)}px, ${ara(0, 6, z)}px)`;
+    $("selfi3").style.transformOrigin = "40% 38%";
+    const bx = ara(30, 150, z), by = ara(20, 6, z), bw = ara(600, 360, z), bh = ara(460, 480, z);
+    $("kirp").innerHTML = `<div style="position:absolute;left:${bx}px;top:${by}px;width:${bw}px;height:${bh}px;border:6px solid #ffd23f;box-shadow:0 0 0 800px rgba(13,10,8,${0.55 * s})"></div>`;
+    $("rozetE").style.opacity = yum(gec(t, 17.0, 17.6)); $("uyuyor").style.opacity = yum(gec(t, 20.2, 20.8)); $("uyuyor").style.transform = `scale(${0.8 + 0.2 * yay(gec(t, 20.2, 21.0))})`;
+  }
+  // flaş (19.4) ve baskı (19.6–22.0)
+  $("flas").style.opacity = t >= 19.35 && t < 19.9 ? 1 - gec(t, 19.4, 19.9) : 0;
+  const bp = yum2(gec(t, 19.8, 22.0)), al = yum2(gec(t, 22.2, 23.6));
+  $("baski").style.top = ara(-400, 0, bp) + "px";
+  $("baski").style.display = al > 0 ? "none" : "block";
+  const an = $("alinan"); an.style.opacity = al > 0 && t < 26.2 ? 1 : 0;
+  an.style.transform = `translate(${ara(0, -120, al)}px, ${ara(0, -560, al)}px) scale(${ara(1, 1.45, al)}) rotate(${ara(0, -4, al)}deg)`;
+  an.style.top = "1296px"; an.style.zIndex = 62;
+  // kapanış: şerit kabinin bölmesinden iner
+  $("son").style.display = t >= 30.2 ? "block" : "none";
+  $("son").style.clipPath = `inset(${(1 - yum2(gec(t, 30.2, 30.9))) * 100}% 0 0 0)`;
+  const sr = yum2(gec(t, 31.0, 33.4));
+  $("serit").style.transform = `translateY(${ara(-1000, 60, sr)}px)`;
+  $("serit").style.opacity = kis((t - 30.9) / 0.2);
+  ORTAK.hapCiz(t, $("haplar"), 15.6, 30.4);
+}
+
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  $("vitrin").style.clipPath = `inset(0 0 ${(1 - yum2(kis(x / 0.5))) * 100}% 0)`;
+  $("marka").style.color = "#fff3dc";
+  ORTAK.vitrinOrtak(x);
+  [0, 1, 2, 3].forEach((i) => {
+    const e = $("vs" + i), d = 0.7 + i * 0.22, p = yay(gec(x, d, d + 0.9)), sal = Math.sin(x * 2.2 + i) * 2.4 * kis(x - d - 0.9);
+    e.style.left = 62 + i * 244 + "px"; e.style.top = ara(-900, 560, p) + (i % 2 ? 40 : 0) + "px"; e.style.transform = `rotate(${sal}deg)`; e.style.opacity = kis((x - d) / 0.1);
+  });
+}
+
+window.META = {
+  sure: S + 5.5, cozum: 9.6, hap: 15.6, son: 30.2, vitrin: S,
+  sesler: [[0.9, "tik"], [2.5, "olumsuz"], [4.6, "gecis"], [6.5, "olumsuz"], [9.4, "gecis"], [10.2, "tik"], [10.6, "tik"], [12.7, "tik"], [15.6, "gecis"], [17.1, "tik"], [19.4, "tik"], [20.3, "basari"], [22.3, "tik"], [26.4, "basari"], [27.5, "tik"], [30.4, "gecis"], [32.0, "tik"], [33.4, "basari"]],
+  kontrol: [1.6, 3.6, 7.6, 11.6, 17.6, 20.6, 24.0, 28.0, 32.2, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
+</script>

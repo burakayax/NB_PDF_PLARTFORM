@@ -122,6 +122,18 @@ export const TOOL_REEL_ABOUT: Record<string, ToolReelAbout> = {
     tr: "Telefonla çekilen fotoğraf, çekildiği yerin konumunu, cihaz adını ve zamanı içinde taşıyabilir. Paylaşmadan önce içinde neler olduğunu görür ve bu bilgileri silersin.",
     en: "A photo taken with a phone can carry the location where it was taken, the device name and the time. Before sharing, see what it holds and remove that data.",
   },
+  "basvuru-fotografi-hazirla": {
+    tr: "Sınav, vize, kimlik ya da iş başvurusu fotoğrafı reddedildiğinde ölçüyü elle tutturmak zor. Listeden kurumu seçersin, ölçüyü araç ayarlar; yüzünü çerçeveye sen ortalarsın.",
+    en: "When an exam, visa, ID or job application rejects your photo, matching the size by hand is hard. Pick the organisation from the list and the tool sets the size; you centre your face in the frame.",
+  },
+  "qr-kod-olusturma": {
+    tr: "Müşteri ya da misafir Wi-Fi şifresini her seferinde soruyor. Ağ adını ve şifreyi yazarsın, QR kod oluşur; masaya koyarsın, telefonunu okutan bağlanır. Web sitesi, telefon ve WhatsApp için de yapılır.",
+    en: "Customers and guests keep asking for the Wi-Fi password. Type the network name and password to get a QR code; put it on the table and anyone who scans it can connect. Works for websites, phone numbers and WhatsApp too.",
+  },
+  "resim-buyutme": {
+    tr: "Küçük bir logo ya da fotoğraf büyütülünce kareli görünür. 2, 3 ya da 4 kat büyütürsün; kenarlar net kalır. Büyütme olmayan ayrıntıyı yaratmaz, çok küçük görselden mucize beklenmez.",
+    en: "A small logo or photo looks blocky when enlarged. Enlarge it 2, 3 or 4 times and the edges stay crisp. Enlarging cannot create missing detail, so do not expect miracles from a very small image.",
+  },
   "gorsel-boyutlandir": {
     tr: "Bir fotoğrafı Instagram gönderisi, vesikalık ya da vize gibi istenen ölçüye getirir. Hazır ölçülerden seçebilir ya da genişlik ve yüksekliği kendin yazabilirsin.",
     en: "Resizes a photo to the size you need — an Instagram post, an ID photo, a visa photo. Pick a preset or type the width and height yourself.",

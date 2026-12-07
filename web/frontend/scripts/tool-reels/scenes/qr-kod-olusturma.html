@@ -1,0 +1,219 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/* BICIM: kafe-masasi — kraft kâğıt masa, tebeşir tahtası, QR hücre hücre örülür, masa kartı olur; kapanış kafe menüsü. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#d9c19a;color:#2b1a10;font-family:INT,sans-serif}
+#masa{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#d9c19a 0 160px,#d2b88f 160px 164px,#d9c19a 164px 330px)}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300;color:#2b1a10}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800;letter-spacing:-.5px}
+#tahta{position:absolute;left:60px;right:60px;top:196px;height:226px;border-radius:22px;background:#24352b;border:14px solid #8a5a33;box-shadow:0 22px 50px rgba(40,20,5,.4);z-index:70;padding:26px 36px;display:flex;align-items:center}
+#tahta .tb{font-family:PJS,sans-serif;font-size:56px;line-height:1.1;font-weight:800;letter-spacing:-1.5px;color:#f6f1e1}
+#tahta em{font-style:normal;color:#ffcf5d}#tahta b{color:#ff9a86}
+#wifi{position:absolute;left:100px;top:470px;width:880px;height:300px;border-radius:24px;background:#24352b;border:12px solid #8a5a33;z-index:30;padding:30px 44px;font-family:PJS,sans-serif;box-shadow:0 22px 50px rgba(40,20,5,.35)}
+#wifi .a{font-size:34px;color:#b9d2c0;font-weight:700}#wifi .b{font-size:64px;color:#f6f1e1;font-weight:800;letter-spacing:-1px;margin-bottom:12px}
+#tel{position:absolute;left:310px;top:830px;width:460px;height:640px;border-radius:56px;background:#14100d;border:12px solid #14100d;z-index:40;box-shadow:0 30px 60px rgba(40,20,5,.45);overflow:hidden}
+#tel .ek{position:absolute;inset:0;background:#fffaf0;padding:50px 28px;font-size:34px;font-weight:800;color:#2b1a10}
+#tel .sif{margin-top:20px;border-radius:16px;border:4px solid #d9c19a;padding:16px;font-family:Consolas,'Liberation Mono',monospace;font-size:32px;height:70px}
+#tel .hata{margin-top:20px;color:#d03a2a;font-size:34px;opacity:0}
+.bal{position:absolute;z-index:50;border-radius:30px 30px 30px 6px;background:#fff;box-shadow:0 14px 34px rgba(40,20,5,.3);font-size:38px;font-weight:800;padding:20px 30px;opacity:0;white-space:nowrap}
+#panel{position:absolute;left:60px;top:470px;width:960px;height:880px;border-radius:30px;background:#fffaf0;box-shadow:0 36px 80px rgba(40,20,5,.45);z-index:50;padding:34px 40px}
+#panel .et{font-size:26px;font-weight:800;letter-spacing:2px;color:#9a7a55}
+#chipler{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
+.ch{border-radius:99px;border:4px solid #d9c19a;font-size:36px;font-weight:800;padding:14px 34px;background:#fff}
+.ch.on{background:#2b1a10;color:#ffcf5d;border-color:#2b1a10}
+.al{position:absolute;left:40px;right:40px;border-radius:18px;border:4px solid #d9c19a;background:#fff;height:100px;padding:10px 24px}
+.al small{display:block;font-size:24px;color:#9a7a55;font-weight:700}
+.al span{font-family:Consolas,'Liberation Mono',monospace;font-size:38px;font-weight:800}
+#uret{position:absolute;left:40px;right:40px;bottom:36px;height:100px;border-radius:99px;background:#2b1a10;color:#ffcf5d;font-size:40px;font-weight:800;text-align:center;line-height:100px}
+#qrKutu{position:absolute;left:190px;top:520px;width:700px;height:700px;border-radius:30px;background:#fff;box-shadow:0 36px 80px rgba(40,20,5,.45);z-index:55;padding:36px}
+#qrKutu svg{display:block;width:100%;height:100%}
+#tara{position:absolute;left:0;right:0;height:10px;background:#d03a2a;box-shadow:0 0 30px #d03a2a;opacity:0;z-index:60}
+#kart{position:absolute;left:200px;top:480px;width:680px;height:880px;z-index:55;transform-origin:50% 100%}
+#kart .ust{position:absolute;inset:0 0 0 0;border-radius:24px;background:#fffaf0;box-shadow:0 36px 70px rgba(40,20,5,.5);padding:44px;text-align:center}
+#kart h4{font-size:54px;font-weight:800;letter-spacing:-1.6px;line-height:1.1;margin-bottom:10px}
+#kart p{font-size:32px;font-weight:700;color:#7a5a3a}
+#kart svg{display:block;width:460px;height:460px;margin:26px auto 0}
+#kart .yaz{margin-top:14px;font-size:34px;font-weight:800;color:#2b1a10}
+#kart:after{content:"";position:absolute;left:30px;right:30px;bottom:-26px;height:26px;border-radius:0 0 30px 30px;background:#c4a173}
+#vf{position:absolute;left:150px;top:520px;width:780px;height:780px;z-index:62;opacity:0}
+#vf i{position:absolute;width:110px;height:110px;border:10px solid #fff;filter:drop-shadow(0 0 8px rgba(0,0,0,.6))}
+#bagli{position:absolute;left:150px;right:150px;top:1340px;border-radius:99px;background:#0e9f6e;color:#fff;font-size:44px;font-weight:800;text-align:center;padding:26px 0;z-index:70;opacity:0;box-shadow:0 20px 44px rgba(14,159,110,.45)}
+#haplar{position:absolute;inset:0;z-index:90;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0e7a55;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;box-shadow:0 20px 44px rgba(40,20,5,.35);opacity:0}
+#son{position:absolute;inset:0;z-index:100;display:none;background:#d9c19a}
+#sonKart{position:absolute;left:90px;right:90px;top:430px;height:960px;border-radius:30px;background:#fffaf0;box-shadow:0 40px 80px rgba(40,20,5,.5);padding:50px;transform-origin:50% 100%}
+#sonKart .bs{font-size:30px;letter-spacing:6px;color:#9a7a55;font-weight:800;margin-bottom:14px}
+#sonKart .ad{font-size:84px;line-height:1.02;font-weight:800;letter-spacing:-3px}
+#sonKart .nokta{border-bottom:8px dotted #c4a173;margin:34px 0 22px}
+#sonKart .tx{font-size:40px;font-weight:600;line-height:1.35;color:#4b3220}
+#sonKart .gz{font-size:42px;font-weight:800;color:#0e7a55;line-height:1.3;margin-top:24px}
+#sonKart .site{position:absolute;left:50px;right:50px;bottom:48px;border-radius:99px;background:#2b1a10;color:#ffcf5d;font-size:54px;font-weight:800;text-align:center;padding:24px 0}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#24352b;color:#f6f1e1}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:34px;font-weight:800;letter-spacing:8px;color:#ffcf5d}
+#vBuyuk{position:absolute;left:0;right:0;top:240px;text-align:center;font-size:140px;font-weight:800;letter-spacing:-4px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:432px;text-align:center;font-size:40px;font-weight:700;color:#b9d2c0}
+#menu{position:absolute;left:100px;right:100px;top:530px}
+.mr{display:flex;align-items:baseline;gap:14px;font-size:38px;font-weight:800;height:92px;white-space:nowrap}
+.mr i{flex:1;border-bottom:6px dotted #6a8a74;transform:translateY(-8px)}
+.mr span{color:#ffcf5d;font-family:Consolas,'Liberation Mono',monospace;font-size:34px}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;background:#ffcf5d;color:#2b1a10;font-size:37px;font-weight:800;padding:28px 40px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+#vBag{position:absolute;left:0;right:0;top:1498px;font-size:36px;font-weight:700;opacity:0;text-align:center}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;background:#f6f1e1;color:#24352b;font-size:52px;font-weight:800;padding:30px 0;text-align:center}
+</style>
+<body>
+<script>/*ORTAK*/</script>
+<div id="masa"></div>
+<div id="tahta"><div class="tb" id="tb"></div></div>
+<div id="wifi"><div class="a">Wi-Fi ağı</div><div class="b" id="wA"></div><div class="a">Şifre</div><div class="b" id="wS"></div></div>
+<div id="tel"><div class="ek"><div>Wi-Fi şifresi</div><div class="sif" id="sf"></div><div class="hata" id="ht">✕ Şifre hatalı</div></div></div>
+<div class="bal" id="b0" style="left:60px;top:1050px">Şifre ne?</div>
+<div class="bal" id="b1" style="left:540px;top:1170px">Bir daha söyler misin?</div>
+<div class="bal" id="b2" style="left:80px;top:1300px">Yine olmadı…</div>
+<div id="panel">
+  <div class="et">QR KOD İÇERİĞİ</div>
+  <div id="chipler"><div class="ch" id="c0">Web sitesi</div><div class="ch" id="c1">Metin</div><div class="ch" id="c2">Wi‑Fi</div><div class="ch" id="c3">Telefon</div><div class="ch" id="c4">E‑posta</div><div class="ch" id="c5">WhatsApp</div></div>
+  <div class="al" id="f0" style="top:310px"><small>Ağ adı</small><span id="f0t"></span></div>
+  <div class="al" id="f1" style="top:440px"><small>Şifre</small><span id="f1t"></span></div>
+  <div class="al" id="f2" style="top:570px;height:auto;padding:14px 24px 18px"><small>Güvenlik</small><div style="display:flex;gap:14px;margin-top:8px"><div class="ch on" id="g0" style="font-size:30px;padding:10px 24px">WPA/WPA2/WPA3</div><div class="ch" style="font-size:30px;padding:10px 24px">WEP</div><div class="ch" style="font-size:30px;padding:10px 24px">Şifresiz</div></div></div>
+  <div id="uret">QR kodu oluştur</div>
+</div>
+<div id="qrKutu"><svg id="qrs" viewBox="0 0 21 21" shape-rendering="crispEdges"></svg><div id="tara"></div></div>
+<div id="kart"><div class="ust"><h4>Wi‑Fi’a bağlan</h4><p>Telefonunu okut, şifre yazma</p><div id="kartQr"></div><div class="yaz">kafe_misafir</div></div></div>
+<div id="vf"><i style="left:0;top:0;border-right:0;border-bottom:0"></i><i style="right:0;top:0;border-left:0;border-bottom:0"></i><i style="left:0;bottom:0;border-right:0;border-top:0"></i><i style="right:0;bottom:0;border-left:0;border-top:0"></i></div>
+<div id="bagli">✓ kafe_misafir’e bağlandı</div>
+<div id="haplar"><span style="left:60px;top:1514px">✓ Cihazından çıkmaz</span><span style="left:480px;top:1514px">✓ Kontrol sende</span><span style="left:60px;top:1590px">✓ Sadece sende kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<div id="son">
+  <div id="sonKart">
+    <div class="bs">ARAÇ ADI</div><div class="ad">QR Kod<br>Oluşturma</div>
+    <div class="nokta"></div>
+    <div class="tx">Web sitesi, Wi‑Fi, telefon ya da WhatsApp için QR kod yap. PNG ya da baskıda keskin SVG indir.</div>
+    <div class="gz">Bilgilerin cihazından çıkmaz.<br>Kontrol sende.</div>
+    <div class="site">pdfplatform.app</div>
+  </div>
+</div>
+<div id="vitrin">
+  <div id="vUst">KAFE MENÜSÜ</div>
+  <div id="vBuyuk"><span id="vSay">0</span> araç</div>
+  <div id="vAlt">tek sitede, tarayıcında</div>
+  <div id="menu"></div>
+  <div id="vCta"><span>↗ Kafeci arkadaşına gönder</span></div>
+  <div id="vBag"></div>
+  <div id="vAdres"></div>
+</div>
+<script>
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 34.6;
+const VITRIN_ADLARI = ["PDF'ye QR Kod Ekle", "Fotoğraf Boyutlandır", "Resim Dönüştürücü", "Başvuru Fotoğrafı Hazırla", "Resim Büyütme", "Fotoğraf Kırpma", "Belge Tarayıcı"];
+const MENU_NO = ["01", "02", "03", "04", "05", "06", "07"];
+$("menu").innerHTML = VITRIN_ADLARI.map((a, i) => `<div class="mr" id="mr${i}">${a}<i></i><span>${MENU_NO[i]}</span></div>`).join("");
+
+// 21x21 QR çizimi (örnek desen): üç göz + deterministik veri hücreleri
+const N = 21, hucre = [];
+const goz = (x, y) => (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
+function gozVar(x, y) {
+  const gx = x > 13 ? x - 14 : x, gy = y > 13 ? y - 14 : y;
+  const d = Math.max(Math.abs(gx - 3), Math.abs(gy - 3));
+  return d === 3 || d <= 1;
+}
+for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+  if (goz(x, y)) { if (gozVar(x, y)) hucre.push([x, y, 0]); }
+  else if (x === 7 || y === 7 || x === 13 || y === 13) { if (tohum(x * 31 + y * 7) < 0.3) hucre.push([x, y, 1]); }
+  else if (tohum(x * 17 + y * 53 + 5) < 0.5) hucre.push([x, y, 1]);
+}
+hucre.forEach((h, i) => h.push(i));
+$("qrs").innerHTML = hucre.map((h) => `<rect id="q${h[3]}" x="${h[0]}" y="${h[1]}" width="1.02" height="1.02" fill="#2b1a10"/>`).join("");
+const QRSVG = `<svg viewBox="0 0 21 21" shape-rendering="crispEdges">${hucre.map((h) => `<rect x="${h[0]}" y="${h[1]}" width="1.02" height="1.02" fill="#2b1a10"/>`).join("")}</svg>`;
+$("kartQr").innerHTML = QRSVG;
+
+const METIN = [
+  [0.3, 5.2, "Müşteri hep aynı şeyi sorar:<br><b>“Wi‑Fi şifresi ne?”</b>"],
+  [5.2, 10.4, "Bir kez QR yap,<br><em>masaya koy.</em>"],
+  [10.4, 17.2, "Ağ adını ve<br><em>şifreyi yaz.</em>"],
+  [17.2, 22.4, "QR kod<br><em>hücre hücre örülür.</em>"],
+  [22.4, 27.0, "Masa kartı<br><em>hazır.</em>"],
+  [27.0, 31.0, "Telefon okutur,<br><em>şifre yazmaz.</em>"],
+];
+const SIFRE = "Kahve!2026x";
+function govde(t) {
+  ORTAK.altyazi(t, METIN, $("tb"), "sol");
+  $("tahta").style.display = t < 31.2 ? "flex" : "none";
+  const sars = (a) => (t >= a && t < a + 0.5 ? Math.sin((t - a) * 60) * 14 * (1 - (t - a) / 0.5) : 0);
+
+  // 1) tebeşir tahtası + telefon (0.3–5.2)
+  const f1 = t < 5.4;
+  const g1 = yay(gec(t, 0.4, 1.4)), c1 = yum2(gec(t, 4.8, 5.4));
+  $("wifi").style.display = f1 ? "block" : "none";
+  $("wifi").style.transform = `translateY(${(1 - g1) * -700 - c1 * 700}px)`;
+  const yaz = (m, a, b) => m.slice(0, Math.round(m.length * gec(t, a, b)));
+  $("wA").textContent = yaz("kafe_misafir", 0.9, 1.9); $("wS").textContent = yaz(SIFRE, 1.8, 2.8);
+  $("tel").style.display = t >= 1.4 && t < 5.4 ? "block" : "none";
+  $("tel").style.transform = `translateY(${(1 - yay(gec(t, 1.4, 2.4))) * 900 + c1 * 900}px)`;
+  $("sf").textContent = yaz("Kahve!2062x", 2.6, 3.8);
+  $("ht").style.opacity = yum(gec(t, 4.0, 4.3));
+  ["b0", "b1", "b2"].forEach((id, i) => { const e = $(id), a = 1.8 + i * 0.9, p = yay(gec(t, a, a + 0.6)); e.style.opacity = f1 && t >= 1.4 ? kis(p * 2) * (1 - c1) : 0; e.style.transform = `scale(${p}) translateX(${sars(a + 0.6)}px)`; });
+
+  // 2) panel (5.2–17.4)
+  const pv = t >= 5.2 && t < 17.6;
+  $("panel").style.display = pv ? "block" : "none";
+  const gp = yay(gec(t, 5.2, 6.2)), cp = yum2(gec(t, 16.8, 17.6));
+  $("panel").style.transform = `translateY(${(1 - gp) * 1500 + cp * -1300}px)`;
+  [0, 1, 2, 3, 4, 5].forEach((i) => { const e = $("c" + i), on = i === 2 && t >= 7.6; e.className = "ch" + (on ? " on" : ""); e.style.transform = i === 2 ? `scale(${1 + 0.08 * Math.sin(Math.PI * gec(t, 7.6, 8.1))})` : "none"; });
+  const sh = (id, a) => { const e = $(id), p = yay(gec(t, a, a + 0.8)); e.style.opacity = kis(p * 2); e.style.transform = `translateX(${(1 - p) * 700}px)`; };
+  sh("f0", 10.6); sh("f1", 11.0); sh("f2", 11.4);
+  $("f0t").textContent = yaz("kafe_misafir", 11.0, 12.6) + (t > 11 && t < 12.8 && Math.floor(t * 4) % 2 ? "|" : "");
+  $("f1t").textContent = yaz(SIFRE, 12.8, 14.4) + (t > 12.8 && t < 14.6 && Math.floor(t * 4) % 2 ? "|" : "");
+  $("g0").style.transform = `scale(${1 + 0.08 * Math.sin(Math.PI * gec(t, 14.8, 15.3))})`;
+  $("uret").style.transform = `scale(${1 - 0.05 * Math.sin(Math.PI * gec(t, 16.0, 16.4))})`;
+  $("uret").style.background = t >= 16.0 && t < 16.4 ? "#ffcf5d" : "#2b1a10"; $("uret").style.color = t >= 16.0 && t < 16.4 ? "#2b1a10" : "#ffcf5d";
+
+  // 3) QR hücre hücre (17.2–22.6)
+  const qv = t >= 17.2 && t < 23.4;
+  $("qrKutu").style.display = qv ? "block" : "none";
+  const gq = yay(gec(t, 17.2, 18.0)), cq = yum2(gec(t, 22.4, 23.4));
+  $("qrKutu").style.transform = `translateY(${(1 - gq) * 1200}px) scale(${1 - cq * 0.35}) translateY(${cq * 500}px)`;
+  const ilerle = gec(t, 17.9, 21.4);
+  hucre.forEach((h) => {
+    const sira = h[2] === 0 ? 0 : 0.18 + 0.82 * ((h[1] * N + h[0]) / (N * N));
+    const p = yum(kis((ilerle - sira * 0.9) / 0.1));
+    const e = $("q" + h[3]); e.style.opacity = p; e.setAttribute("transform", `translate(${h[0] + 0.5} ${h[1] + 0.5}) scale(${p}) translate(${-h[0] - 0.5} ${-h[1] - 0.5})`);
+  });
+  const tr = $("tara"); tr.style.opacity = t >= 21.2 && t < 22.4 ? 1 : 0; tr.style.top = ara(30, 660, gec(t, 21.2, 22.2)) + "px";
+
+  // 4) masa kartı (22.4–31)
+  const kv = t >= 22.6 && t < 30.4;
+  $("kart").style.display = kv ? "block" : "none";
+  const gk = yay(gec(t, 22.6, 23.6)), ck = yum2(gec(t, 29.8, 30.4));
+  $("kart").style.transform = `translateY(${(1 - gk) * 1100 + ck * 1300}px) rotate(${(1 - gk) * -8}deg)`;
+  // 5) telefon okutma (27–30.4)
+  const vv = t >= 27.2 && t < 30.4;
+  $("vf").style.opacity = vv ? yum(gec(t, 27.2, 27.8)) * (1 - ck) : 0;
+  $("vf").style.transform = `scale(${1 + 0.05 * Math.sin(t * 6) * (1 - gec(t, 28.2, 28.8))})`;
+  $("bagli").style.opacity = t >= 28.9 && t < 30.4 ? yum(gec(t, 28.9, 29.3)) * (1 - ck) : 0;
+  $("bagli").style.transform = `scale(${0.8 + 0.2 * yay(gec(t, 28.9, 29.8))})`;
+  // kapanış
+  $("son").style.display = t >= 30.2 ? "block" : "none";
+  const gs = yay(gec(t, 30.4, 31.6));
+  $("sonKart").style.transform = `translateY(${(1 - gs) * 1300}px) rotate(${(1 - gs) * 6}deg)`;
+  ORTAK.hapCiz(t, $("haplar"), 14.8, 30.4);
+}
+
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  $("vitrin").style.clipPath = `circle(${yum2(kis(x / 0.7)) * 1500}px at 50% 55%)`;
+  $("marka").style.color = "#f6f1e1";
+  ORTAK.vitrinOrtak(x);
+  VITRIN_ADLARI.forEach((a, i) => { const e = $("mr" + i), p = yum(gec(x, 0.8 + i * 0.22, 1.5 + i * 0.22)); e.style.opacity = p; e.style.transform = `translateY(${(1 - p) * 30}px)`; });
+}
+
+window.META = {
+  sure: S + 5.5, cozum: 5.4, hap: 14.8, son: 30.2, vitrin: S,
+  sesler: [[1.4, "tik"], [2.0, "tik"], [3.9, "olumsuz"], [5.2, "gecis"], [7.6, "tik"], [10.8, "tik"], [11.6, "tik"], [14.9, "tik"], [16.2, "tik"], [17.3, "gecis"], [21.3, "tik"], [22.6, "basari"], [27.3, "tik"], [29.0, "basari"], [31.0, "tik"], [S + 1.2, "tik"], [S + 2.4, "basari"]],
+  kontrol: [1.8, 3.4, 4.6, 8.4, 13.4, 19.4, 22.0, 25.0, 29.4, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
+</script>

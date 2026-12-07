@@ -549,8 +549,8 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     keywords: {
       tr: ["heic jpg", "uzantı değiştir"],
       en: ["heic to jpg", "change image format"],
-      tagsTr: ["heic jpg", "uzantı değiştir"],
-      tagsEn: ["heic to jpg", "change image format"],
+      tagsTr: ["heic jpg", "uzantı değiştir", "heic dönüştür", "resim dönüştürücü", "png jpg çevir"],
+      tagsEn: ["heic to jpg", "change image format", "heic converter", "image converter", "png to jpg"],
     },
   },
   {
@@ -570,8 +570,8 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     keywords: {
       tr: ["fotoğraf birleştirme", "resim birleştirme"],
       en: ["merge photos", "combine images"],
-      tagsTr: ["fotoğraf birleştirme", "resim birleştirme"],
-      tagsEn: ["merge photos", "combine images"],
+      tagsTr: ["fotoğraf birleştirme", "resim birleştirme", "ekran görüntüsü birleştir", "alt alta birleştir", "yan yana birleştir"],
+      tagsEn: ["merge photos", "combine images", "stitch screenshots", "join photos", "combine pictures"],
     },
   },
   {
@@ -591,8 +591,8 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     keywords: {
       tr: ["resimden yazı", "fotoğraftan yazıya çevirme"],
       en: ["image to text", "extract text from image"],
-      tagsTr: ["resimden yazı", "fotoğraftan yazıya çevirme"],
-      tagsEn: ["image to text", "extract text from image"],
+      tagsTr: ["resimden yazıya çevir", "fotoğraftan metin", "ocr", "yazıyı kopyala", "iban fotoğraftan"],
+      tagsEn: ["image to text", "photo to text", "ocr", "copy text from image", "extract text"],
     },
   },
   {
@@ -612,8 +612,8 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     keywords: {
       tr: ["fotoğraf konum silme", "exif temizleme"],
       en: ["remove exif data", "remove photo location"],
-      tagsTr: ["fotoğraf konum silme", "exif temizleme"],
-      tagsEn: ["remove exif data", "remove photo location"],
+      tagsTr: ["exif sil", "konum bilgisi sil", "fotoğraf konumu", "gizlilik", "metadata sil"],
+      tagsEn: ["remove exif", "remove location from photo", "photo metadata", "privacy", "strip metadata"],
     },
   },
   {
@@ -621,20 +621,83 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     tr: {
       title: "Fotoğraf Boyutlandır: Fotoğrafı istediğiniz ölçüye getirin",
       summary:
-        "Fotoğrafı istediğiniz ölçüye getirin. Dosyaların cihazında işlenir, sunucuya yüklenmez.",
+        "Instagram gönderisi, vesikalık ya da vize için fotoğrafı istenen ölçüye getir. Hazır ölçüyü seç ya da genişlik ve yüksekliği kendin yaz. Fotoğrafın cihazından çıkmaz.",
       link: "https://www.pdfplatform.app/tools/gorsel-boyutlandir",
     },
     en: {
       title: "Resize Photo: Set a photo to exactly the size you need",
       summary:
-        "Set a photo to exactly the size you need. Your files are processed on your device and never uploaded.",
+        "Set a photo to the size you need for an Instagram post, an ID photo or a visa. Pick a preset or type the width and height. Your photo stays on your device.",
       link: "https://www.pdfplatform.app/en/tools/resize-image",
     },
     keywords: {
       tr: ["görsel boyutlandır"],
       en: ["resize image"],
-      tagsTr: ["görsel boyutlandır"],
-      tagsEn: ["resize image"],
+      tagsTr: ["görsel boyutlandır", "fotoğraf boyutlandır", "instagram boyutu", "vize fotoğrafı ölçüsü", "resim ölçüsü"],
+      tagsEn: ["resize image", "resize photo", "instagram size", "visa photo size", "image dimensions"],
+    },
+  },
+  {
+    id: "basvuru-fotografi-hazirla",
+    tr: {
+      title: "Başvuru Fotoğrafı Hazırla: sınav, vize, kimlik ve CV için fotoğrafını istenen ölçüye getir",
+      summary:
+        "Başvuru sayfası fotoğrafını reddetti mi? Listeden ÖSYM, vize, kimlik ya da CV'yi seç; ölçüyü araç ayarlasın, sen yüzünü çerçeveye ortala. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/basvuru-fotografi-hazirla",
+    },
+    en: {
+      title: "Application Photo Maker: get your photo to the size an exam, visa, ID or CV asks for",
+      summary:
+        "Did an application page reject your photo? Pick the exam, visa, ID or CV from the list, let the tool set the size and centre your face in the frame. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/application-photo-maker",
+    },
+    keywords: {
+      tr: ["başvuru fotoğrafı", "vesikalık ölçüsü", "vize fotoğrafı"],
+      en: ["application photo", "visa photo size", "passport photo maker"],
+      tagsTr: ["başvuru fotoğrafı", "vesikalık", "vize fotoğrafı", "ösym fotoğraf", "fotoğraf ölçüsü"],
+      tagsEn: ["application photo", "visa photo", "passport photo", "id photo size", "photo resizer"],
+    },
+  },
+  {
+    id: "qr-kod-olusturma",
+    tr: {
+      title: "QR Kod Oluşturma: Wi-Fi, web sitesi, telefon ve WhatsApp için QR kod yap",
+      summary:
+        "Müşteri her gün Wi-Fi şifresini mi soruyor? Ağ adını ve şifreyi yaz, QR kodu oluştur, masaya koy. PNG ya da baskıda keskin SVG olarak indir. Bilgilerin cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/qr-kod-olusturma",
+    },
+    en: {
+      title: "QR Code Generator: make a QR code for Wi-Fi, a website, a phone number or WhatsApp",
+      summary:
+        "Tired of customers asking for the Wi-Fi password? Type the network name and password, create the QR code and put it on the table. Download PNG or print-sharp SVG. Your details stay on your device.",
+      link: "https://www.pdfplatform.app/en/tools/qr-code-generator",
+    },
+    keywords: {
+      tr: ["qr kod oluştur", "wifi qr kod"],
+      en: ["qr code generator", "wifi qr code"],
+      tagsTr: ["qr kod oluştur", "wifi qr kod", "qr kod oluşturucu", "ücretsiz qr kod", "masa qr kodu"],
+      tagsEn: ["qr code generator", "wifi qr code", "free qr code", "qr code maker", "table qr code"],
+    },
+  },
+  {
+    id: "resim-buyutme",
+    tr: {
+      title: "Resim Büyütme: küçük fotoğrafı 2, 3 ya da 4 kat büyüt, kenarlar net kalsın",
+      summary:
+        "Küçük bir logo ya da fotoğrafı baskı için büyüt. 2×, 3× ya da 4× seç; kenarlar kareli değil net çıkar. Yapay zekâ değildir, olmayan ayrıntıyı yaratmaz. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/resim-buyutme",
+    },
+    en: {
+      title: "Enlarge Image: make a small photo 2, 3 or 4 times bigger with crisp edges",
+      summary:
+        "Enlarge a small logo or photo for printing. Pick 2×, 3× or 4×; edges come out crisp instead of blocky. It is not AI and cannot create missing detail. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/enlarge-image",
+    },
+    keywords: {
+      tr: ["resim büyütme", "fotoğraf büyütme"],
+      en: ["enlarge image", "upscale image"],
+      tagsTr: ["resim büyütme", "fotoğraf büyütme", "görsel büyütme", "çözünürlük artırma", "logo büyütme"],
+      tagsEn: ["enlarge image", "upscale image", "increase image size", "image enlarger", "logo upscale"],
     },
   },
   {

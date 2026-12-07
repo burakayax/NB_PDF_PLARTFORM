@@ -1,72 +1,185 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* KADRAJ: başvuru ekranı ölçü istiyor; kadraj köşeleri fotoğrafın üstünde istenen ölçüye kapanır. */
-.vesika{position:absolute;overflow:hidden;border-radius:10px;box-shadow:0 26px 60px rgba(0,0,0,.4)}
-.vesika svg{display:block;width:100%;height:100%}
-.kose{position:absolute;width:80px;height:80px;border:12px solid #facc15}
+/* BICIM: teknik-cizim — mavi mühendislik kâğıdı, ölçü okları ve kırpma çerçevesi; fotoğraf ölçüye oturur. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0a4fa8;color:#fff;font-family:INT,sans-serif}
+#kagit{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.14) 3px,transparent 3px),linear-gradient(90deg,rgba(255,255,255,.14) 3px,transparent 3px);background-size:40px 40px,40px 40px,200px 200px,200px 200px;background-color:#0a4fa8}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300}
+#marka img{width:76px;height:76px}#marka span{font-family:Consolas,'Liberation Mono',monospace;font-size:34px;font-weight:800;letter-spacing:1px}
+#not{position:absolute;left:70px;right:70px;top:190px;z-index:70}
+#not .no{font-family:Consolas,'Liberation Mono',monospace;font-size:28px;font-weight:800;color:#ffd23f;letter-spacing:3px;margin-bottom:8px}
+#not .tx{font-family:PJS,sans-serif;font-size:60px;line-height:1.08;font-weight:800;letter-spacing:-2px}
+#not em{font-style:normal;color:#ffd23f}#not b{color:#ff8a8a}
+#svg{position:absolute;inset:0;z-index:30;pointer-events:none}
+#foto{position:absolute;left:90px;top:422px;width:900px;height:675px;z-index:10;transform-origin:50% 50%}
+#foto svg{display:block;width:100%;height:100%}
+#cerceve{position:absolute;z-index:20;border:5px dashed #ffd23f;opacity:0}
+#cerceve i{position:absolute;width:26px;height:26px;background:#fff;border:4px solid #0a4fa8}
+#damga{position:absolute;left:300px;top:1010px;z-index:60;border-radius:14px;border:6px solid #ff8a8a;color:#ff8a8a;font-family:Consolas,'Liberation Mono',monospace;font-size:46px;font-weight:800;padding:10px 26px;transform:rotate(-6deg);background:rgba(10,40,100,.7);opacity:0}
+#chipKirp{position:absolute;z-index:60;border-radius:99px;background:#ffd23f;color:#0a2a60;font-size:30px;font-weight:800;padding:12px 28px;opacity:0}
+#panel{position:absolute;left:70px;top:1140px;width:940px;height:360px;border-radius:32px;background:#fff;color:#0a2a60;box-shadow:0 36px 80px rgba(0,10,50,.55);padding:24px 34px;z-index:50}
+#panel .et{font-size:26px;font-weight:800;color:#5b78b0}
+#ara{margin-top:6px;border-radius:18px;border:4px solid #b9c9e8;font-size:34px;font-weight:700;padding:8px 22px;height:64px;font-family:Consolas,'Liberation Mono',monospace}
+.sat{position:absolute;left:34px;right:34px;height:56px;border-radius:16px;background:#eef3fb;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:30px;font-weight:800}
+.sat span:last-child{font-family:Consolas,'Liberation Mono',monospace;color:#3e5fa3}
+#ol{position:absolute;left:34px;right:34px;display:flex;gap:18px;align-items:center;font-size:30px;font-weight:700;color:#5b78b0}
+#ol .k{flex:1;border-radius:16px;border:4px solid #b9c9e8;height:62px;display:flex;align-items:center;justify-content:center;font-family:Consolas,'Liberation Mono',monospace;font-size:40px;color:#0a2a60;font-weight:800}
+#haplar{position:absolute;inset:0;z-index:80;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#10b981;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;box-shadow:0 20px 44px rgba(0,10,50,.4);opacity:0}
+#son{position:absolute;inset:0;z-index:100;display:none;background:#0a4fa8}
+#blok{position:absolute;left:60px;right:60px;top:520px;border:6px solid #fff;background:rgba(10,60,140,.85)}
+#blok .r{display:flex;border-bottom:4px solid #fff}
+#blok .r:last-child{border-bottom:0}
+#blok .h{border-right:4px solid #fff;padding:20px 26px;font-family:Consolas,'Liberation Mono',monospace;font-size:26px;font-weight:800;color:#ffd23f;letter-spacing:2px;width:240px;flex:none;display:flex;align-items:center}
+#blok .v{padding:20px 30px;font-size:40px;font-weight:700;line-height:1.3;flex:1}
+#blok .big{font-family:PJS,sans-serif;font-size:66px;font-weight:800;letter-spacing:-2px;line-height:1.05}
+#sonSite{position:absolute;left:60px;top:1210px;border-radius:12px;background:#ffd23f;color:#0a2a60;font-family:Consolas,'Liberation Mono',monospace;font-size:52px;font-weight:800;padding:26px 56px}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#073b86}
+#vitrin .izg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px);background-size:40px 40px}
+#vUst{position:absolute;left:70px;top:190px;font-family:Consolas,'Liberation Mono',monospace;font-size:30px;font-weight:800;letter-spacing:4px;color:#ffd23f}
+#vBuyuk{position:absolute;left:70px;top:236px;font-family:PJS,sans-serif;font-size:140px;font-weight:800;line-height:1.1;letter-spacing:-4px}
+#vAlt{position:absolute;left:70px;top:430px;font-size:40px;font-weight:700;color:#b9d0ff}
+.cubuk{position:absolute;left:70px;height:80px;border-radius:0 14px 14px 0;background:#fff;color:#0a2a60;font-size:34px;font-weight:800;display:flex;align-items:center;padding-left:28px;white-space:nowrap;overflow:hidden;border-left:10px solid #ffd23f}
+.cubuk-t{position:absolute;left:70px;height:14px;border-left:3px solid #ffd23f;border-right:3px solid #ffd23f}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;background:#ffd23f;color:#0a2a60;font-size:37px;font-weight:800;padding:28px 40px;box-shadow:0 24px 50px rgba(0,10,50,.4)}
+#vBag{position:absolute;left:0;right:0;top:1498px;font-size:36px;font-weight:700;opacity:0;text-align:center}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;background:#fff;color:#0a2a60;font-size:52px;font-weight:800;padding:30px 0;text-align:center}
 </style>
 <body>
-<script>/*KIT*/</script>
-<script>
-const KISI = `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#e2e8f0"/><path d="M40 400q6-130 110-130t110 130z" fill="#334155"/><rect x="124" y="226" width="52" height="60" rx="20" fill="#e0ac85"/><ellipse cx="150" cy="172" rx="74" ry="90" fill="#eab892"/><path d="M74 166q-6-104 76-102t76 102q-24-62-76-58t-76 58z" fill="#3f2a20"/><circle cx="122" cy="176" r="8" fill="#292524"/><circle cx="178" cy="176" r="8" fill="#292524"/><path d="M124 218q26 20 52 0" stroke="#9a3412" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`;
-const FORM = (ic) => `<div style="font-size:30px;font-weight:700;color:#64748b">ÖRNEK BAŞVURU EKRANI</div><div style="font-size:48px;font-weight:900;margin-top:14px">Fotoğraf yükle</div><div style="font-size:34px;margin-top:18px;color:#475569">İstenen ölçü: <b style="color:#1d4ed8">600 × 800 piksel</b></div>${ic}`;
-KIT.kur({
-  ad: "Fotoğraf Boyutlandır",
-  renk: { zemin: "#101a3a", yazi: "#ffffff", vurgu: "#facc15", kotu: "#fb7185", leke: "rgba(250,204,21,.15)", vzemin: "linear-gradient(#fefce8,#fef08a)", vyazi: "#101a3a", vvurgu: "#a16207", vadres: "#101a3a", vadresyazi: "#fff" },
-  html: `
-  <div class="kart k" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:120px;top:660px;width:840px;height:640px;padding:54px">${FORM(`<div style="margin-top:54px;border:4px dashed #cbd5e1;border-radius:26px;padding:70px;text-align:center;font-size:38px;font-weight:800">＋ Fotoğraf seç</div>`)}</div>
-  <div class="kart k" id="red" data-gir="3.3" data-cik="9.3" data-fx="sag" style="left:120px;top:640px;width:840px;height:700px;padding:54px">${FORM(`<div class="vesika" style="position:relative;margin:40px auto 0;width:420px;height:320px">${KISI}</div><div style="text-align:center;font-size:32px;margin-top:20px;color:#b91c1c;font-weight:800">3024 × 4032 piksel</div>`)}</div>
-  <div class="damga" data-gir="6.8" data-cik="9.3" data-fx="pat" style="top:1420px"><span>✕ “Ölçü uygun değil”</span></div>
-  <div class="k" data-gir="9.4" data-cik="12.8" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px"><div class="vesika" id="ezik" style="left:240px;top:700px;width:600px;height:700px">${KISI}</div></div>
-  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1470px"><span>✕ Esnetince yüzün ezildi</span></div>
-  <div class="k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px"><div class="vesika" style="left:300px;top:720px;width:480px;height:600px;filter:blur(4px)">${KISI}</div><div class="kart k" style="left:300px;top:640px;width:480px;padding:18px;text-align:center;font-size:30px;font-weight:800">Ekran görüntüsü kırpma</div></div>
-  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1400px"><span>✕ Ölçü yine tutmadı</span></div>
-
-  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
-    <div class="vesika" id="foto" style="left:210px;top:660px;width:660px;height:880px">${KISI}</div>
-    <div class="k" id="kadraj" style="left:0;top:0;width:1080px;height:1920px">${["tl", "tr", "bl", "br"].map((k) => `<div class="kose" id="k-${k}" style="border-width:${k[0] === "t" ? "12px" : "0"} ${k[1] === "r" ? "12px" : "0"} ${k[0] === "b" ? "12px" : "0"} ${k[1] === "l" ? "12px" : "0"}"></div>`).join("")}</div>
-    <div class="k" id="olcuYazi" style="left:0;right:0;top:1580px;text-align:center;font-size:54px;font-weight:900;font-variant-numeric:tabular-nums"></div>
-    <div class="k" style="left:0;right:0;top:575px;display:flex;gap:16px;justify-content:center">${["ÖSYM", "Biyometrik", "Vize", "Instagram"].map((s, i) => `<span class="hazir" data-i="${i}" style="border-radius:999px;padding:12px 24px;font-size:28px;font-weight:900;background:#fff;color:#101a3a">${s}</span>`).join("")}</div>
+<script>/*ORTAK*/</script>
+<div id="kagit"></div>
+<div id="not"><div class="no" id="noNo"></div><div class="tx" id="noTx"></div></div>
+<div id="foto"></div>
+<div id="cerceve"><i style="left:-18px;top:-18px"></i><i style="right:-18px;top:-18px"></i><i style="left:-18px;bottom:-18px"></i><i style="right:-18px;bottom:-18px"></i></div>
+<svg id="svg" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<div id="damga">✕ YÜZLER YAMUK</div>
+<div id="chipKirp">Fazlası kırpılır</div>
+<div id="panel">
+  <div class="et">HAZIR ÖLÇÜLER</div>
+  <div id="ara"></div>
+  <div class="sat" id="p0"><span>Instagram gönderi (kare)</span><span>1080 × 1080</span></div>
+  <div class="sat" id="p1"><span>Instagram gönderi (dikey 4:5)</span><span>1080 × 1350</span></div>
+  <div id="ol"><span>Genişlik</span><div class="k" id="oW">0</div><span>×</span><div class="k" id="oH">0</div><span>piksel</span></div>
+</div>
+<div id="haplar"><span style="left:60px;top:1514px">✓ Cihazından çıkmaz</span><span style="left:480px;top:1514px">✓ Kontrol sende</span><span style="left:60px;top:1590px">✓ Sadece sende kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<div id="son">
+  <div id="blok">
+    <div class="r"><div class="h">ARAÇ</div><div class="v big">Fotoğraf<br>Boyutlandır</div></div>
+    <div class="r"><div class="h">İŞ</div><div class="v">Fotoğrafı istediğin ölçüye getir: Instagram, vize ya da kendi ölçün.</div></div>
+    <div class="r"><div class="h">GİZLİLİK</div><div class="v" style="color:#7ff0c8;font-weight:800">Fotoğrafın cihazından çıkmaz. Kontrol sende.</div></div>
   </div>
+  <div id="sonSite">pdfplatform.app</div>
+</div>
+<div id="vitrin"><div class="izg"></div>
+  <div id="vUst">ÖLÇEK 1:1 · TEK SİTEDE</div>
+  <div id="vBuyuk"><span id="vSay">0</span> araç</div>
+  <div id="vAlt">tarayıcında, cihazında</div>
+  <div id="vCubuklar"></div>
+  <div id="vCta"><span>↗ Ölçü soran arkadaşına gönder</span></div>
+  <div id="vBag"></div>
+  <div id="vAdres"></div>
+</div>
+<script>
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara } = ORTAK;
+const S = 36.4;
+const VITRIN_ADLARI = ["Başvuru Fotoğrafı Hazırla", "Fotoğraf Kırpma", "Fotoğraf Sıkıştır", "Toplu Resim Boyutlandırma", "Resim Büyütme", "Resim DPI Değiştirme", "Fotoğraf Baskı Boyutu", "Instagram Fotoğraf Bölme"];
+const CUBUK_BOY = [820, 560, 700, 880, 520, 740, 640, 780];
 
-  <div class="kart k" data-gir="30.1" data-fx="alt" style="left:120px;top:630px;width:840px;height:760px;padding:54px">${FORM(`<div class="vesika" style="position:relative;margin:40px auto 0;width:330px;height:440px">${KISI}</div>`)}</div>
-  <div class="damga iyi" data-gir="31.8" data-fx="pat" style="top:1460px"><span>✓ Fotoğraf yüklendi</span></div>`,
-  metin: [
-    [0, 3.2, "Başvurunun<br><em>son adımı.</em>"],
-    [3.2, 6.4, "Fotoğrafı<br>yüklüyorsun…"],
-    [6.4, 9.3, "<b>Kabul etmiyor.</b>"],
-    [9.3, 12.8, "“Köşesinden<br>çeksem?”"],
-    [12.8, 16.0, "“Ekran görüntüsünü<br>kırpsam?”"],
-    [16.0, 18.7, "Göz kararı değil,<br><em>tam ölçü.</em>"],
-    [18.7, 21.6, "Ölçüyü yaz ya da<br><em>hazırını seç.</em>"],
-    [21.6, 26.8, "Fotoğraf yükleme yok.<br><em>İş cihazında olur.</em>"],
-    [26.8, 30.0, "Piksel piksel<br><em>istenen ölçü.</em>"],
-    [30.0, 35, "Aynı fotoğraf.<br><em>Doğru ölçü.</em>"],
-  ],
-  cozum: 18.6,
-  haplar: { bas: 21.8, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [["sol", 1660], ["sag", 1700], [330, 1790]] },
-  sonBas: 33.2,
-  sonBitis: 37.4,
-  son: { baslik: "Ölçü yüzünden<br><em>başvuru bekletme.</em>", rozet: "Fotoğrafın cihazından çıkmaz.", not: "Yalnızca ölçüyü ayarlar, arka planı değiştirmez.<br>Kurumun güncel şartını kontrol et." },
-  vitrin: { bicim: "sarmal", ust: "Boyutlandırmak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "★ Kaydet, başvuru döneminde lazım olur", araclar: ["Fotoğraf Sıkıştır", "Fotoğraf Stüdyosu", "Görselden PDF'e", "CV Oluştur", "E-başvuru Uyumluluk Kontrolü", "Belge Tarayıcı", "Kimlik Ön–Arka Tek Sayfa", "PDF Sıkıştır", "PDF Birleştir", "Görselleri Çıkar"] },
-  sesler: [[3.6, "tik"], [6.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [21.0, "tik"], [21.8, "tik"], [22.6, "tik"], [24.0, "tik"], [26.6, "kilit"], [31.8, "basari"]],
-  kontrol: [1.8, 7.6, 11.9, 15.1, 20.6, 24.4, 28.4, 32.8, 34.6],
-  ciz(t, u) {
-    u.$("red").style.translate = `${u.sars(t, 6.8)}px 0`;
-    const e = u.yum2(u.gec(t, 9.8, 10.9));
-    u.$("ezik").style.transform = `scale(${1 + 0.3 * e}, ${1 - 0.45 * e})`;
-    u.$("ezik").querySelector("svg").setAttribute("preserveAspectRatio", "none");
-    const secili = t < 21.0 ? -1 : t < 21.8 ? 3 : t < 22.6 ? 2 : t < 23.4 ? 0 : 1;
-    document.querySelectorAll(".hazir").forEach((el, i) => { el.style.background = i === secili ? "#facc15" : "#fff"; el.style.transform = `scale(${i === secili ? 1.14 : 1})`; });
-    const p = u.yum2(u.gec(t, 23.8, 26.4));
-    const x0 = u.ara(120, 210, p), x1 = u.ara(960, 870, p), y0 = u.ara(640, 660, p), y1 = u.ara(1560, 1540, p);
-    [["tl", x0, y0], ["tr", x1 - 80, y0], ["bl", x0, y1 - 80], ["br", x1 - 80, y1 - 80]].forEach(([k, x, y]) => { u.$("k-" + k).style.left = x + "px"; u.$("k-" + k).style.top = y + "px"; });
-    const w = Math.round(u.ara(3024, 600, p)), h = Math.round(u.ara(4032, 800, p));
-    u.$("olcuYazi").textContent = `${w} × ${h} piksel` + (p >= 1 ? " ✓" : "");
-    u.$("olcuYazi").style.color = p >= 1 ? "#34d399" : "#fff";
-    u.$("foto").style.transform = `scale(${1 + 0.05 * Math.sin(Math.PI * u.gec(t, 26.4, 27.1))})`;
-  },
-});
+// iki arkadaş (4:3, örnek çizim)
+$("foto").innerHTML = `<svg viewBox="0 0 160 120" preserveAspectRatio="none"><defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd7a8"/><stop offset=".6" stop-color="#9fd4f0"/></linearGradient></defs><rect width="160" height="120" fill="url(#gk)"/><circle cx="130" cy="26" r="11" fill="#fff3c4"/><rect y="84" width="160" height="36" fill="#2f8fb5"/><path d="M0 84h160" stroke="#fff" stroke-opacity=".5"/><g><circle cx="48" cy="52" r="17" fill="#f2b48b"/><path d="M31 49a17 17 0 0 1 34 0c-6-8-26-8-34 0z" fill="#3b2a22"/><path d="M14 120c2-26 14-38 34-38s32 12 34 38z" fill="#ef6a54"/></g><g><circle cx="108" cy="50" r="17" fill="#e8a678"/><path d="M91 48a17 17 0 0 1 34 0c-6-7-26-7-34 0z" fill="#6d3c1f"/><path d="M74 120c2-26 14-38 34-38s32 12 34 38z" fill="#2aa6a0"/></g><circle cx="42" cy="54" r="2" fill="#2b1d17"/><circle cx="54" cy="54" r="2" fill="#2b1d17"/><circle cx="102" cy="52" r="2" fill="#2b1d17"/><circle cx="114" cy="52" r="2" fill="#2b1d17"/><path d="M42 61q6 5 12 0M102 59q6 5 12 0" fill="none" stroke="#2b1d17" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+$("vCubuklar").innerHTML = VITRIN_ADLARI.map((a, i) => `<div class="cubuk-t" style="top:${574 + i * 96}px"></div><div class="cubuk" style="top:${594 + i * 96}px">${a}</div>`).join("");
+$("svg").innerHTML = `<g stroke="#fff" stroke-width="3" fill="none"><line id="hl"/><line id="ha"/><line id="hb"/><line id="vl"/><line id="va"/><line id="vb"/></g><g font-family="Consolas,Liberation Mono,monospace" font-size="34" font-weight="800" text-anchor="middle"><rect id="hr" rx="8" fill="#0a4fa8" width="190" height="50"/><text id="ht" fill="#ffd23f"></text><rect id="vr" rx="8" fill="#0a4fa8" width="170" height="50"/><text id="vt" fill="#ffd23f"></text></g>`;
+
+const METIN = [
+  [0.3, 5.0, ["NOT 1", "Instagram <em>kare</em> istiyor.<br>Fotoğraf yatay."]],
+  [5.0, 10.4, ["NOT 2", "Elle sıkıştırdın.<br><b>Yüzler yamuldu.</b>"]],
+  [10.4, 17.0, ["NOT 3", "Ölçüyü <em>listeden seç</em>,<br>sayılar kendiliğinden yazılır."]],
+  [17.0, 22.4, ["NOT 4", "Ölçüyü doldurur,<br><em>yüzler doğal kalır.</em>"]],
+  [22.4, 26.8, ["SONUÇ", "Tam ölçü.<br><em>Cihazından çıkmadı.</em>"]],
+  [26.8, 31.0, ["İSTERSEN", "Kendi ölçünü<br><em>yaz.</em>"]],
+];
+const CX = 540, CY = 760;
+// ölçü oku: çizgi + iki uçta tik + ortada yazı
+function olcuCiz(pre, x1, y1, x2, y2, metin, p, yatay) {
+  const e = (id) => $(pre + id);
+  const b = yatay ? [x1 + (x2 - x1) * p, y2] : [x2, y1 + (y2 - y1) * p];
+  const L = e("l"); L.setAttribute("x1", x1); L.setAttribute("y1", y1); L.setAttribute("x2", b[0]); L.setAttribute("y2", b[1]); L.style.opacity = p > 0 ? 1 : 0;
+  const tik = (el, x, y) => { el.setAttribute("x1", yatay ? x : x - 16); el.setAttribute("x2", yatay ? x : x + 16); el.setAttribute("y1", yatay ? y - 16 : y); el.setAttribute("y2", yatay ? y + 16 : y); el.style.opacity = p > 0.02 ? 1 : 0; };
+  tik(e("a"), x1, y1); tik(e("b"), b[0], b[1]);
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, r = $(yatay ? "hr" : "vr"), tx = $(yatay ? "ht" : "vt"), o = kis((p - 0.6) / 0.3);
+  r.setAttribute("x", mx - (yatay ? 95 : 85)); r.setAttribute("y", my - 28); tx.setAttribute("x", mx); tx.setAttribute("y", my + 12); tx.textContent = metin; r.style.opacity = tx.style.opacity = o;
+}
+
+function govde(t) {
+  $("marka").style.color = "#fff";
+  const m = METIN.find(([a, b]) => t >= a && t < b);
+  if (m) { $("noNo").textContent = m[2][0]; $("noTx").innerHTML = m[2][1]; const p = yay(gec(t, m[0], m[0] + 0.7)); $("not").style.opacity = kis(p * 2) * gec(m[1] - t, 0, 0.2); $("not").style.transform = `translateX(${(p - 1) * 120}px)`; } else $("not").style.opacity = 0;
+  const sars = (a) => (t >= a && t < a + 0.55 ? Math.sin((t - a) * 55) * 16 * (1 - (t - a) / 0.55) : 0);
+
+  // fotoğraf: içeri gelir; 5.4'te elle sıkıştırılır; 9.6'da geri; 17.4'te çerçeveyi doldurur; 27.2'de ölçü 800 × 600 olur
+  const g = yay(gec(t, 0.4, 1.4));
+  const sq = yum2(gec(t, 5.4, 7.6)) - yum2(gec(t, 9.6, 10.4));
+  const dol = yum2(gec(t, 17.4, 18.8)), kes = yum2(gec(t, 19.0, 20.4)), ozel = yum2(gec(t, 27.2, 28.4));
+  let sx = ara(1, 640 / 900, sq), sy = ara(1, 636 / 675, sq);
+  if (dol > 0) { sx = sy = ara(1, 640 / 675, dol); }
+  $("foto").style.transform = `translate(${(1 - g) * -1200}px, 0) scale(${sx}, ${sy})`;
+  $("foto").style.opacity = kis(g * 2);
+  $("foto").style.display = t < 31.2 ? "block" : "none";
+  $("foto").style.clipPath = `inset(0 ${112.5 * kes * (1 - ozel)}px)`;
+  // çerçeve (hedef ölçü)
+  const fw = ara(640, 853, ozel), fh = 640, fl = CX - fw / 2, ft = CY - fh / 2, cv = $("cerceve");
+  cv.style.opacity = yum(gec(t, 2.0, 3.0)) * (t < 31.2 ? 1 : 0);
+  cv.style.left = fl + "px"; cv.style.top = ft + "px"; cv.style.width = fw + "px"; cv.style.height = fh + "px";
+  const son = t >= 22.4 && t < 26.8;
+  cv.style.borderStyle = t >= 18.4 ? "solid" : "dashed"; cv.style.borderColor = son ? "#7ff0c8" : "#ffd23f";
+  cv.style.boxShadow = t >= 17.4 && t < 31.2 ? `0 0 0 2200px rgba(8,50,120,0.5)` : "none";
+  // ölçü okları
+  const pa = yum2(gec(t, 2.4, 3.6)) * (t < 31.2 ? 1 : 0), pb = yum2(gec(t, 3.0, 4.2)) * (t < 31.2 ? 1 : 0);
+  olcuCiz("h", fl, ft - 46, fl + fw, ft - 46, t >= 27.2 ? "800 px" : "1080 px", pa, true);
+  olcuCiz("v", fl + fw + 46, ft, fl + fw + 46, ft + fh, t >= 27.2 ? "600 px" : "1080 px", pb, false);
+  // damga
+  $("damga").style.opacity = t >= 7.6 && t < 10.2 ? yum(gec(t, 7.6, 8.0)) : 0; $("damga").style.transform = `rotate(-6deg) translateX(${sars(7.6)}px)`;
+  // panel: hazır ölçüler (10.4–17.4) ve kendi ölçü (26.8–31.2)
+  const pv = (t >= 10.4 && t < 17.4) || (t >= 26.8 && t < 31.2);
+  $("panel").style.display = pv ? "block" : "none";
+  if (pv) {
+    const ozelMod = t >= 26.8, a = ozelMod ? 26.8 : 10.4;
+    const g2 = yay(gec(t, a, a + 0.9)), c = yum2(gec(t, ozelMod ? 30.6 : 16.6, ozelMod ? 31.2 : 17.3));
+    $("panel").style.transform = `translateY(${(1 - g2) * 700 + c * 700}px)`;
+    const yaz = "instagram", n = Math.round(gec(t, 11.4, 12.6) * yaz.length);
+    $("ara").textContent = ozelMod ? "Kendi ölçüm" : yaz.slice(0, n) + (Math.floor(t * 3) % 2 && t < 14 ? "|" : "");
+    ["p0", "p1"].forEach((id, i) => { const e = $(id), gi = yay(gec(t, 12.7 + i * 0.2, 13.5 + i * 0.2)); e.style.display = ozelMod ? "none" : "flex"; e.style.top = 134 + i * 66 + "px"; e.style.opacity = kis(gi * 2); e.style.transform = `translateX(${(1 - gi) * 600}px)`; e.style.background = i === 0 && t >= 14.0 ? "#ffe9a8" : "#eef3fb"; });
+    $("ol").style.top = ozelMod ? "150px" : "270px";
+    $("oW").textContent = ozelMod ? Math.round(ara(0, 800, gec(t, 27.4, 28.4))) : Math.round(1080 * yum(gec(t, 14.2, 15.2)));
+    $("oH").textContent = ozelMod ? Math.round(ara(0, 600, gec(t, 28.0, 29.0))) : Math.round(1080 * yum(gec(t, 14.4, 15.4)));
+  }
+  const ck = $("chipKirp");
+  ck.style.opacity = t >= 19.4 && t < 26.8 ? yum(gec(t, 19.4, 20.0)) * (1 - ozel) : 0; ck.style.left = fl + "px"; ck.style.top = ft + fh + 24 + "px";
+  // kapanış: çizim köşe bloğu
+  $("son").style.display = t >= 31.2 ? "block" : "none";
+  $("son").style.clipPath = `inset(0 ${(1 - yum2(gec(t, 31.2, 32.0))) * 100}% 0 0)`;
+  [...$("blok").children].forEach((e, i) => { const p = yay(gec(t, 32.0 + i * 0.5, 32.9 + i * 0.5)); e.style.opacity = kis(p * 2); e.style.transform = `translateX(${(1 - p) * 700}px)`; });
+  const ss = yay(gec(t, 34.0, 34.9)); $("sonSite").style.opacity = kis(ss * 2); $("sonSite").style.transform = `scale(${ss})`; $("sonSite").style.transformOrigin = "0 50%";
+  ORTAK.hapCiz(t, $("haplar"), 14.6, 31.2);
+}
+
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  $("vitrin").style.clipPath = `inset(0 0 0 ${(1 - yum2(kis(x / 0.5))) * 100}%)`;
+  $("marka").style.color = "#fff";
+  ORTAK.vitrinOrtak(x);
+  [...$("vCubuklar").querySelectorAll(".cubuk,.cubuk-t")].forEach((e) => { const i = [...e.parentNode.children].indexOf(e) >> 1, p = yum(gec(x, 0.7 + i * 0.2, 1.5 + i * 0.2)); e.style.width = CUBUK_BOY[i] * p + "px"; e.style.opacity = kis(p * 4); });
+}
+
+window.META = {
+  sure: S + 5.5, cozum: 10.4, hap: 14.6, son: 31.2, vitrin: S,
+  sesler: [[0.9, "tik"], [2.4, "tik"], [3.1, "tik"], [6.0, "tik"], [7.7, "olumsuz"], [10.4, "gecis"], [12.0, "tik"], [14.1, "tik"], [14.5, "tik"], [17.4, "gecis"], [19.8, "tik"], [22.6, "basari"], [26.8, "gecis"], [28.0, "tik"], [28.8, "tik"], [32.0, "tik"], [33.0, "basari"]],
+  kontrol: [1.8, 4.2, 8.4, 12.6, 15.6, 19.6, 23.6, 29.0, 33.4, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
 </script>

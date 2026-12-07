@@ -1,93 +1,290 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* UZANTI DEĞİŞTİR: telefondan gelen fotoğraf forma girmiyor; tür seç, Dönüştür, kabul edildi. */
-.form{position:absolute;left:90px;top:690px;width:900px;background:#fff;color:#0b1220;border-radius:40px;box-shadow:0 38px 84px rgba(2,6,23,.45);padding:50px}
-.form .et{font-size:28px;font-weight:700;color:#64748b;letter-spacing:.5px}
-.form h3{font-size:50px;font-weight:800;letter-spacing:-1px;margin-top:12px}
-.alan{margin-top:30px;border:4px dashed #cbd5e1;border-radius:30px;padding:30px;display:flex;align-items:center;gap:28px;height:178px}
-.alan .ad{font-size:38px;font-weight:800}.alan .alt{font-size:29px;color:#64748b;margin-top:6px}
-.hata{margin-top:28px;border-radius:24px;background:#fef2f2;border:3px solid #fca5a5;color:#b91c1c;padding:26px 30px;font-size:34px;font-weight:700;line-height:1.3}
-.tamam{margin-top:28px;border-radius:24px;background:#ecfdf5;border:3px solid #6ee7b7;color:#047857;padding:26px 30px;font-size:36px;font-weight:800;text-align:center}
-.eks{flex:none;width:92px;height:112px;border-radius:14px;color:#fff;font-size:25px;font-weight:900;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px}
-.panel{position:absolute;left:70px;top:620px;width:940px;height:730px;background:#fff;color:#0b1220;border-radius:44px;box-shadow:0 40px 90px rgba(2,6,23,.5);padding:44px}
-.dsy{display:flex;align-items:center;gap:26px;border-radius:26px;background:#f1f5f9;padding:20px 26px}
-.dsy .ad{font-size:36px;font-weight:800}.dsy .alt{font-size:27px;color:#64748b;margin-top:4px}
-.soru{font-size:32px;font-weight:800;color:#334155;margin:36px 0 18px}
-.sec{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.cp{border-radius:24px;border:3px solid #e2e8f0;background:#fff;padding:20px 8px 18px;text-align:center;min-height:152px}
-.cp b{display:block;font-size:37px;font-weight:900}.cp small{display:block;font-size:21px;line-height:1.22;color:#64748b;margin-top:8px;font-weight:600}
-.cp.on{background:#2563eb;border-color:#2563eb;color:#fff}.cp.on small{color:#dbeafe}
-.git{margin-top:34px;border-radius:99px;background:#2563eb;color:#fff;font-size:42px;font-weight:800;text-align:center;padding:30px 0;position:relative;overflow:hidden}
-.git i{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.28);width:0}
-.git span{position:relative}
-.tur{position:absolute;border-radius:30px;color:#fff;font-weight:900;font-size:58px;padding:30px 46px;box-shadow:0 24px 54px rgba(2,6,23,.4)}
+/* BICIM: kalkis-tabelasi — havalimanı tabelası gibi harfleri çevrilen uzantı; koyu kahve + kehribar. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#15100b;color:#fff3dc;font-family:INT,sans-serif}
+#isik{position:absolute;left:-200px;top:300px;width:1500px;height:1500px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,32,.16),rgba(255,176,32,0))}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300}
+#marka img{width:76px;height:76px}#marka span{font-family:PJS,sans-serif;font-size:36px;font-weight:800;letter-spacing:-.5px}
+#dunya{position:absolute;inset:0}
+#alt{position:absolute;left:70px;right:70px;top:1316px;font-family:PJS,sans-serif;font-size:66px;line-height:1.12;font-weight:800;letter-spacing:-2.2px;z-index:70}
+#alt em{font-style:normal;color:#ffb020}#alt b{color:#ff6b5e}
+#dk{position:absolute;left:190px;top:470px;width:700px;height:160px;border-radius:30px;background:#fff3dc;color:#2a1c10;display:flex;align-items:center;gap:26px;padding:20px 28px;box-shadow:0 30px 70px rgba(0,0,0,.55);z-index:30}
+#dk .ad{font-family:PJS,sans-serif;font-size:42px;font-weight:800;letter-spacing:-1px;white-space:nowrap}
+#dk .tur{display:inline-block;margin-top:8px;border-radius:99px;background:#ffb020;color:#2a1c10;font-size:26px;font-weight:800;padding:6px 20px}
+#etiketUst{position:absolute;left:0;right:0;top:396px;text-align:center;font-size:30px;font-weight:700;color:#c9b99a;letter-spacing:3px}
+#form{position:absolute;left:90px;top:740px;width:900px;height:540px;border-radius:36px;background:#fffaf0;color:#2a1c10;padding:34px 40px;box-shadow:0 40px 90px rgba(0,0,0,.6);z-index:20}
+#form .ust{font-size:26px;font-weight:800;color:#9a8566;letter-spacing:2px}
+#form h3{font-family:PJS,sans-serif;font-size:50px;font-weight:800;letter-spacing:-1.5px;margin-top:8px}
+#alan{position:absolute;left:40px;right:40px;top:150px;height:300px;border-radius:26px;border:5px dashed #cdbd9d;overflow:hidden}
+#alan .ipucu{position:absolute;left:0;right:0;top:112px;text-align:center;font-size:38px;font-weight:700;color:#9a8566}
+#durum{position:absolute;left:40px;right:40px;top:466px;font-size:36px;font-weight:800}
+#yuklenen{position:absolute;left:30px;right:30px;top:62px;align-items:center;gap:28px}
+#yuklenen b{font-family:PJS,sans-serif;font-size:42px;letter-spacing:-1px}
+#panel{position:absolute;left:80px;top:590px;width:920px;height:690px;border-radius:38px;background:#fff3dc;color:#2a1c10;padding:34px 38px;box-shadow:0 40px 90px rgba(0,0,0,.6);z-index:20}
+#panel h3{font-family:PJS,sans-serif;font-size:44px;font-weight:800;letter-spacing:-1.4px}
+.ch{position:absolute;width:420px;height:100px;border-radius:24px;background:#f1e3c8;border:4px solid transparent;display:flex;align-items:center;gap:20px;padding:0 26px}
+.ch b{font-family:PJS,sans-serif;font-size:44px;font-weight:800;letter-spacing:-1px;min-width:112px}
+.ch span{font-size:24px;line-height:1.2;color:#6b5a3e;font-weight:600}
+#dn{position:absolute;left:38px;right:38px;top:564px;height:96px;border-radius:99px;background:#2a1c10;color:#ffb020;font-family:PJS,sans-serif;font-size:42px;font-weight:800;text-align:center;padding-top:23px}
+#halka{position:absolute;left:253px;top:689px;width:150px;height:150px;border-radius:50%;border:8px solid #ffb020;opacity:0;z-index:40}
+#tabelaKok{position:absolute;left:0;right:0;top:250px;z-index:25}
+#tabelaEtiket{text-align:center;font-size:30px;font-weight:800;color:#c9b99a;letter-spacing:4px;margin-bottom:18px}
+.sira{display:flex;justify-content:center;gap:14px}
+.fc{position:relative;flex:none;perspective:900px}
+.fc .u,.fc .d,.fc .fu,.fc .fd{position:absolute;left:0;right:0;overflow:hidden;backface-visibility:hidden;font-family:PJS,sans-serif;font-weight:900;color:#ffb020;text-align:center}
+.fc .u,.fc .fu{top:0;height:50%;border-radius:16px 16px 0 0;background:linear-gradient(#3a2d20,#2b2018)}
+.fc .d,.fc .fd{top:50%;height:50%;border-radius:0 0 16px 16px;background:linear-gradient(#251b13,#30241a)}
+.fc .fu{transform-origin:50% 100%}.fc .fd{transform-origin:50% 0}
+.fc i{position:absolute;left:0;right:0;font-style:normal}
+.fc .d i,.fc .fd i{bottom:0}.fc .u i,.fc .fu i{top:0}
+.fc .cizgi{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:#0e0a06;z-index:5}
+.fc.yesil .u,.fc.yesil .d{color:#6ee7a8}
+.tsat{position:absolute;left:90px;width:900px;height:132px;border-radius:30px;background:#fff3dc;color:#2a1c10;display:flex;align-items:center;gap:24px;padding:0 30px;box-shadow:0 24px 54px rgba(0,0,0,.5)}
+.tsat .ad{font-family:PJS,sans-serif;font-size:36px;font-weight:800;letter-spacing:-.8px;flex:1}
+.tsat .ok{font-size:34px;font-weight:800;color:#0f8a5f;width:50px;opacity:0}
+#haplar{position:absolute;inset:0;z-index:80;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#10b981;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;box-shadow:0 20px 44px rgba(0,0,0,.4);opacity:0}
+#son{position:absolute;inset:0;z-index:100;display:none;background:radial-gradient(circle at 50% 36%,#3b2a16,#15100b 70%);text-align:center}
+#son .ad{font-family:PJS,sans-serif;font-size:76px;font-weight:800;letter-spacing:-2.6px}
+#son .ne{font-size:40px;font-weight:600;color:#e7d6b4;line-height:1.35;margin:26px auto 0;max-width:860px}
+#son .rozet{display:flex;align-items:center;justify-content:center;gap:24px;max-width:900px;margin:44px auto 0;border-radius:26px;padding:28px 30px;font-size:40px;font-weight:800;line-height:1.3;background:rgba(255,176,32,.12);color:#ffcf6b;border:3px solid #ffb020}
+#son .rozet svg{flex:none;width:52px;height:60px}
+#son .site{display:inline-block;margin-top:46px;border-radius:99px;background:#fff3dc;color:#2a1c10;font-size:50px;font-weight:800;padding:30px 66px}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:linear-gradient(#1c140c,#0e0a06);color:#fff3dc;text-align:center}
+#vUst{position:absolute;left:0;right:0;top:190px;font-size:36px;font-weight:800;color:#ffb020;letter-spacing:6px}
+#vBuyuk{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center;align-items:center;gap:30px}
+#vBuyuk .araci{font-family:PJS,sans-serif;font-size:84px;font-weight:800;letter-spacing:-2px}
+#vAlt{position:absolute;left:0;right:0;top:460px;font-size:42px;font-weight:700;color:#e7d6b4}
+.vs{position:absolute;left:110px;width:860px;height:96px;border-radius:18px;background:linear-gradient(#2d2217,#241a11);display:flex;align-items:center;gap:26px;padding:0 30px;font-size:38px;font-weight:800;color:#ffcf6b;text-align:left;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.vs i{font-style:normal;font-family:PJS,sans-serif;font-size:30px;color:#8a7552;min-width:54px}
+.vs em{margin-left:auto;font-style:normal;font-size:26px;color:#6ee7a8}
+#vCta{position:absolute;left:0;right:0;top:1380px}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;background:#ffb020;color:#2a1c10;font-size:38px;font-weight:800;padding:28px 44px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+#vBag{position:absolute;left:0;right:0;top:1498px;font-size:36px;font-weight:700;opacity:0}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;background:#fff3dc;color:#2a1c10;font-size:52px;font-weight:800;padding:30px 0}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<div id="isik"></div>
+<div id="dunya">
+  <div id="etiketUst">IPHONE'DAN GELEN FOTOĞRAF</div>
+  <div id="dk"><div id="dkFoto"></div><div><div class="ad" id="dkAd">IMG_4821.HEIC</div><div class="tur" id="dkTur">Gerçek türü: HEIC</div></div></div>
+  <div id="form">
+    <div class="ust">İŞ BAŞVURUSU · SON ADIM</div>
+    <h3>Fotoğrafını yükle</h3>
+    <div id="alan"><div class="ipucu" id="ipucu">Buraya bırak · yalnızca JPG</div><div id="yuklenen"><div id="yFoto"></div><b>IMG_4821.jpg</b></div></div>
+    <div id="durum"></div>
+  </div>
+  <div id="tabelaKok"><div id="tabelaEtiket">DOSYANIN TÜRÜ</div><div class="sira" id="tabela"></div></div>
+  <div id="panel"><h3>Neye çevirmek istersin?</h3><div id="chips"></div><div id="dn">Dönüştür</div></div>
+  <div id="halka"></div>
+  <div id="toplu"></div>
+</div>
+<div id="alt"></div>
+<div id="haplar"><span style="left:60px;top:1488px">✓ Cihazından çıkmaz</span><span style="right:60px;top:1488px">✓ Kontrol sende</span><span style="left:300px;top:1566px">✓ Sadece sende kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<div id="son">
+  <div style="position:absolute;left:0;right:0;top:300px"><div class="sira" id="sonTabela"></div></div>
+  <div style="position:absolute;left:60px;right:60px;top:690px">
+    <div class="ad">Resim Dönüştürücü</div>
+    <div class="ne">HEIC'i JPG yap ya da JPG'yi PNG, WebP, AVIF ve daha fazlasına çevir.</div>
+    <div class="rozet"><svg viewBox="0 0 100 110"><path d="M28 52V34a22 22 0 0 1 44 0v18" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><rect x="12" y="50" width="76" height="56" rx="14" fill="currentColor"/></svg><span>Fotoğrafların cihazından çıkmaz.<br>Kontrol sende.</span></div>
+    <div class="site">pdfplatform.app</div>
+  </div>
+</div>
+<div id="vitrin">
+  <div id="vUst">KALKIŞ TABELASI</div>
+  <div id="vBuyuk"><div class="sira" id="vSayac"></div><div class="araci">araç</div></div>
+  <div id="vAlt">tek sitede, tarayıcında.</div>
+  <div id="vSatirlar"></div>
+  <div id="vCta"><span>↗ Telefonunda HEIC olan arkadaşına gönder</span></div>
+  <div id="vBag"></div>
+  <div id="vAdres"></div>
+</div>
 <script>
-const FOTO = (w, h, g) => `<svg viewBox="0 0 160 120" width="${w}" height="${h}" style="display:block;border-radius:${Math.round(w / 12)}px"><defs><linearGradient id="g${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs><rect width="160" height="120" fill="url(#g${g})"/><circle cx="118" cy="34" r="14" fill="#fff7ed"/><path d="M0 120V84l36-34 30 30 24-20 46 44v16z" fill="#2563eb" opacity=".85"/><path d="M0 120V100l40-22 34 24 30-14 56 32z" fill="#1e3a8a"/></svg>`;
-const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
-const DOSYA = (ad, tur, renk, alt, id) => `<div class="alan"><div class="eks" id="${id || ""}b" style="background:${renk}">${tur}</div><div><div class="ad" id="${id || ""}a">${ad}</div><div class="alt">${alt}</div></div></div>`;
-const TURLER = [["JPG", "Her yerde açılır"], ["PNG", "Şeffaflığı korur"], ["WebP", "Web için küçük dosya"], ["AVIF", "En küçük dosya"], ["GIF", "256 renk, basit görseller"], ["BMP", "Eski programlar, büyük dosya"], ["TIFF", "Baskı ve arşiv, büyük dosya"], ["ICO", "Windows ve site simgesi"]];
-const RENK = ["#0369a1", "#7c3aed", "#0f766e", "#be185d", "#b45309", "#475569", "#1d4ed8", "#4338ca"];
-const FORM = (govde) => `<div class="form"><div class="et">ÖRNEK BAŞVURU FORMU</div><h3>Fotoğraf yükle</h3>${govde}</div>`;
-KIT.kur({
-  ad: "Resim Dönüştürücü",
-  renk: {"zemin":"#0b1b3a","yazi":"#ffffff","vurgu":"#7dd3fc","kotu":"#fb7185","leke":"rgba(56,189,248,.17)","vzemin":"linear-gradient(#0c4a6e,#082f49)","vyazi":"#ffffff","vvurgu":"#0284c7"},
-  html: `
-  ${SAH(0.3, 3.5, "alt", `<div class="dosya k" style="left:150px;top:720px;width:780px"><i style="--r:#7c3aed">HEIC</i><div><b>IMG_4127.HEIC</b><small>iPhone'dan geldi</small></div></div><div class="kart k" style="left:240px;top:960px;width:600px;height:420px;padding:36px;text-align:center"><div style="opacity:.3;margin:0 auto;width:360px">${FOTO(360, 270, "a")}</div><div style="margin-top:-170px;font-size:48px;font-weight:900">Önizleme yok</div></div>`)}
-  ${SAH(3.5, 7.0, "sag", FORM(DOSYA("IMG_4127.HEIC", "HEIC", "#7c3aed", "yüklenecek dosya") + `<div class="hata">✕ Bu dosya türü kabul edilmiyor. JPG ya da PNG yükleyin.</div>`))}
-  <div class="damga" data-gir="4.9" data-cik="7.0" data-fx="pat" style="top:1560px"><span>✕ Form kabul etmedi</span></div>
-  ${SAH(7.0, 10.6, "sag", FORM(DOSYA("IMG_4127.HEIC", "HEIC", "#7c3aed", "adını değiştirmeyi deniyorsun", "r") + `<div class="hata" id="rh" style="opacity:0">Dosyanın adı değişti ama içindeki fotoğraf aynı.</div>`))}
-  <div class="damga" data-gir="9.0" data-cik="10.6" data-fx="pat" style="top:1560px"><span>✕ Adı değişir, fotoğraf değişmez</span></div>
-  <div id="is" class="k" style="inset:0"><div class="panel">
-    <div class="dsy"><div id="mini" style="flex:none">${FOTO(110, 82, "m")}</div><div><div class="ad" id="pAd">IMG_4127.HEIC</div><div class="alt" id="pAlt">iPhone fotoğrafı</div></div></div>
-    <div class="soru">Neye çevirmek istersin?</div>
-    <div class="sec" id="sec">${TURLER.map(([a, b]) => `<div class="cp"><b>${a}</b><small>${b}</small></div>`).join("")}</div>
-    <div class="git" id="git"><i id="gi"></i><span id="gy">Dönüştür</span></div>
-  </div></div>
-  ${SAH(24.6, 29.8, "sol", FORM(DOSYA("IMG_4127.jpg", "JPG", "#0369a1", "yüklendi") + `<div class="tamam">✓ Fotoğraf yüklendi. Başvuru tamam.</div>`))}
-  ${SAH(29.8, 33.4, "alt", TURLER.map(([a], i) => `<div class="tur" style="left:${i % 2 ? 560 : 120}px;top:${690 + Math.floor(i / 2) * 150}px;background:${RENK[i]};rotate:${i % 2 ? 3 : -3}deg">${a}</div>`).join(""))}`,
-  metin: [[0,3.5,"Telefondaki fotoğraf<br><em>açılmıyor.</em>"],[3.5,7.0,"Forma yüklüyorsun…<br><b>kabul etmiyor.</b>"],[7.0,10.6,"“Adını değiştirsem<br>olur mu?”"],[10.6,14.2,"Sorun fotoğrafta değil,<br><em>türünde.</em>"],[14.2,19.0,"Neye çevireceğini<br><em>sen seç.</em>"],[19.0,24.5,"Fotoğrafın cihazından<br><em>çıkmıyor.</em>"],[24.5,29.8,"Aynı fotoğraf.<br><em>Şimdi kabul edildi.</em>"],[29.8,35,"Sekiz türe<br><em>çevirebilirsin.</em>"]],
-  cozum: 11.2,
-  haplar: { bas: 19.6, bit: 29.6, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90,1545],["sag",1630],[300,1725]] },
-  sonBas: 33.4,
-  sonBitis: 37.4,
-  son: {"baslik":"Her fotoğraf<br><em>her yerde açılsın.</em>","rozet":"Fotoğrafların cihazından çıkmaz.<br>Sadece sende kalır.","not":"Şeffaf yerler JPG ve BMP'de beyaz olur."},
-  vitrin: {"bicim":"pervane","ust":"Dönüştürmek sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Fotoğrafı açılmayan birine gönder","araclar":["Fotoğraf Sıkıştır","Fotoğraf Boyutlandır","Fotoğrafları Birleştirme","Resimden Yazıya Çevirme","EXIF ve Konum Bilgisi Silme","Başvuru Fotoğrafı Hazırla","Resim Büyütme","Görselden PDF'e","PDF Sıkıştır","PDF Birleştir","Belge Tarayıcı","CV Oluştur"]},
-  sesler: [[0.6, "gecis"], [4.9, "olumsuz"], [9.0, "olumsuz"], [10.6, "gecis"], [12.0, "tik"], [15.0, "tik"], [17.6, "tik"], [19.5, "basari"], [26.6, "basari"], [30.3, "tik"], [30.7, "tik"], [31.1, "tik"]],
-  kontrol: [1.8, 5.6, 9.6, 13.0, 15.6, 18.9, 21.4, 27.2, 31.6],
-  ciz(t, u) {
-    // yeniden adlandırma denemesi: ad değişir
-    const r = t >= 8.3;
-    if (u.$("ra")) { u.$("ra").textContent = r ? "IMG_4127.jpg" : "IMG_4127.HEIC"; u.$("rb").textContent = r ? "JPG" : "HEIC"; u.$("rb").style.background = r ? "#0369a1" : "#7c3aed"; }
-    if (u.$("rh")) u.$("rh").style.opacity = u.kis((t - 8.9) / 0.3);
-    // çözüm paneli
-    const acik = t >= 10.5 && t < 24.7;
-    u.$("is").style.display = acik ? "block" : "none";
-    if (!acik) return;
-    const gir = u.yay(u.gec(t, 10.6, 11.7)), cik = u.yum2(u.gec(t, 24.1, 24.7));
-    u.$("is").style.transform = `translate(${-cik * 1150}px, ${(1 - gir) * 1300}px)`;
-    [...u.$("sec").children].forEach((el, i) => {
-      const p = u.yay(u.gec(t, 12.2 + i * 0.12, 12.9 + i * 0.12));
-      const sec = i === 0 && t >= 15.0;
-      el.classList.toggle("on", sec);
-      el.style.transform = `scale(${p * (sec ? 1 + 0.1 * Math.sin(Math.PI * u.gec(t, 15.0, 15.5)) : 1)})`;
-      el.style.opacity = t >= 12.2 + i * 0.12 ? 1 : 0;
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, tohum } = ORTAK;
+const S = 36; // kapanış vitrininin başladığı an
+const VITRIN_ADLARI = ["Fotoğrafları Birleştirme", "Resimden Yazıya Çevirme", "EXIF ve Konum Bilgisi Silme", "Resim Büyütme", "QR Kod Oluşturma", "Başvuru Fotoğrafı Hazırla"];
+
+// bir fotoğraf küçük resmi (gerçek fotoğraf değil)
+let fid = 0;
+const FOTO = (w, h, r = 22) => { const id = "fg" + fid++; return `<svg viewBox="0 0 120 120" width="${w}" height="${h}" style="display:block;border-radius:${r}px"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9a86a"/><stop offset="1" stop-color="#ffe3a8"/></linearGradient></defs><rect width="120" height="120" fill="url(#${id})"/><circle cx="84" cy="38" r="15" fill="#fff6d6"/><path d="M0 84C26 60 44 72 62 64S100 62 120 76V120H0z" fill="#4d7a5a"/><path d="M0 100C30 82 60 98 120 88V120H0z" fill="#2f5a42"/><rect x="22" y="66" width="22" height="16" fill="#fff3dc"/><path d="M19 67l14-12 14 12z" fill="#b5483a"/></svg>`; };
+$("dkFoto").innerHTML = FOTO(120, 120, 20);
+$("yFoto").innerHTML = FOTO(120, 120, 20);
+
+// harf çevirme hücresi (havalimanı tabelası): üst yarı düşer, alt yarı kalkar
+const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const dizi = (eski, yeni, n, tz) => { const a = [eski]; for (let i = 1; i < n; i++) a.push(ABC[Math.floor(tohum(tz * 7 + i) * 26)]); a.push(yeni); return a; };
+function hucreKur(kok, adet, w, h, yazi) {
+  kok.innerHTML = Array.from({ length: adet }, () => `<div class="fc" style="width:${w}px;height:${h}px;font-size:${yazi}px"><div class="u"><i></i></div><div class="d"><i></i></div><div class="fu"><i></i></div><div class="fd"><i></i></div><div class="cizgi"></div></div>`).join("");
+  kok.querySelectorAll("i").forEach((i) => { i.style.height = h + "px"; i.style.lineHeight = h + "px"; });
+  return [...kok.children];
+}
+function hucreCiz(c, yol, p) {
+  const n = yol.length - 1, [u, d, fu, fd] = ["u", "d", "fu", "fd"].map((s) => c.querySelector("." + s));
+  const g = (e, v) => (e.firstChild.textContent = v === " " ? "" : v);
+  if (p <= 0 || p >= 1) { const v = yol[p >= 1 ? n : 0]; g(u, v); g(d, v); fu.style.visibility = fd.style.visibility = "hidden"; return; }
+  const k = Math.min(n - 1, Math.floor(p * n)), q = p * n - k;
+  g(u, yol[k + 1]); g(d, yol[k]); g(fu, yol[k]); g(fd, yol[k + 1]);
+  fu.style.visibility = q < 0.5 ? "visible" : "hidden"; fd.style.visibility = q >= 0.5 ? "visible" : "hidden";
+  fu.style.transform = `rotateX(${-Math.min(q, 0.5) * 180}deg)`;
+  fd.style.transform = `rotateX(${90 - Math.max(0, q - 0.5) * 180}deg)`;
+}
+const TABELA = hucreKur($("tabela"), 5, 150, 210, 168);
+const SON_TABELA = hucreKur($("sonTabela"), 3, 190, 270, 220);
+const YOL_ESKI = [".", "H", "E", "I", "C"], YOL_YENI = [".", "J", "P", "G", " "];
+const TABELA_YOL = TABELA.map((_, i) => (i === 0 ? ["."] : dizi(YOL_ESKI[i], YOL_YENI[i], 8, i)));
+const TOPLU_ADLAR = ["IMG_4822", "IMG_4823", "IMG_4824"];
+$("toplu").innerHTML = TOPLU_ADLAR.map((ad, i) => `<div class="tsat" style="top:${600 + i * 160}px"><div>${FOTO(92, 92, 16)}</div><div class="ad">${ad}</div><div class="sira" id="ts${i}" style="gap:6px"></div><div class="ok">✓</div></div>`).join("");
+const TS = TOPLU_ADLAR.map((_, i) => hucreKur($("ts" + i), 4, 58, 80, 56));
+const TOPLU_YOL = [["H", "J"], ["E", "P"], ["I", "G"], ["C", " "]].map(([a, b], i) => dizi(a, b, 6, 20 + i));
+const SON_YOL = ["J", "P", "G"].map((h, i) => dizi("HEI"[i], h, 9, 40 + i));
+const VSAYAC = hucreKur($("vSayac"), 3, 112, 150, 112);
+$("vSatirlar").innerHTML = VITRIN_ADLARI.map((a, i) => `<div class="vs" style="top:${600 + i * 112}px"><i>0${i + 1}</i>${a}<em>● kalkışa hazır</em></div>`).join("");
+
+const SECENEK = [["JPG", "Her yerde açılır"], ["PNG", "Şeffaflığı korur"], ["WebP", "Web için küçük dosya"], ["AVIF", "En küçük dosya"], ["GIF", "256 renk, basit görseller"], ["BMP", "Eski programlar, büyük dosya"], ["TIFF", "Baskı ve arşiv, büyük dosya"], ["ICO", "Windows ve site simgesi"]];
+$("chips").innerHTML = SECENEK.map(([a, b], i) => `<div class="ch" id="ch${i}"><b>${a}</b><span>${b}</span></div>`).join("");
+const YER = (i) => [38 + (i % 2) * 440, 104 + Math.floor(i / 2) * 112];
+
+const METIN = [
+  [0.3, 3.6, "iPhone'dan gelen<br>fotoğraf <em>yüklenmiyor.</em>"],
+  [3.6, 7.0, "Form yalnızca<br><em>JPG</em> istiyor."],
+  [7.0, 13.4, "Adını elle değiştirdin.<br>Yine <b>olmadı.</b>"],
+  [13.4, 18.8, "Türünü <em>gerçekten</em><br>değiştir."],
+  [18.8, 22.6, "Seç, dokun,<br><em>harfler döner.</em>"],
+  [22.6, 26.8, "Form artık<br><em>kabul ediyor.</em>"],
+  [26.8, 31.4, "Birden çok fotoğraf<br><em>birlikte</em> çevrilir."],
+];
+
+function govde(t) {
+  $("isik").style.transform = `translate(${Math.sin(t * 0.4) * 100}px, ${Math.cos(t * 0.3) * 80}px)`;
+  $("dunya").style.transform = `scale(${1 + 0.02 * Math.sin(t * 0.35) + 0.015 * gec(t, 0, 31)}) translateY(${Math.sin(t * 0.5) * 6}px)`;
+  ORTAK.altyazi(t, METIN, $("alt"), "sol");
+  $("alt").style.display = t < 31.4 ? "block" : "none";
+  const sars = (a) => (t >= a && t < a + 0.55 ? Math.sin((t - a) * 55) * 26 * (1 - (t - a) / 0.55) : 0);
+
+  // 1) form: ilk kez (0.3–13.4) ve dönüşte (22.4–27.2)
+  const formA = t >= 0.3 && t < 13.7, formB = t >= 22.4 && t < 27.2;
+  $("form").style.display = formA || formB ? "block" : "none";
+  const fg = yay(gec(t, 1.6, 2.6));
+  const fx = formA ? yum2(gec(t, 12.9, 13.6)) * -1200 : (1 - yum(gec(t, 22.4, 23.2))) * 1200 + yum2(gec(t, 26.6, 27.2)) * 1300;
+  $("form").style.transform = `translate(${fx + sars(4.3) + sars(10.0)}px, ${formA ? (1 - fg) * 900 : 0}px)`;
+  const kotu1 = formA && t >= 4.3 && t < 6.6, kotu2 = formA && t >= 10.0, iyi = formB && t >= 24.1;
+  const kotu = kotu1 || kotu2;
+  $("alan").style.borderColor = kotu ? "#e5483a" : iyi ? "#0f8a5f" : "#cdbd9d";
+  $("alan").style.background = kotu ? "#ffe9e5" : iyi ? "#e8f8ef" : "transparent";
+  $("ipucu").style.display = iyi ? "none" : "block";
+  $("yuklenen").style.display = iyi ? "flex" : "none";
+  $("yuklenen").style.opacity = yum(gec(t, 24.1, 24.6));
+  const durum = $("durum");
+  if (iyi) { durum.textContent = "✓ Fotoğraf yüklendi"; durum.style.color = "#0f8a5f"; }
+  else if (kotu1) { durum.textContent = "✕ Yalnızca JPG kabul ediliyor"; durum.style.color = "#d63a2c"; }
+  else if (kotu2) { durum.textContent = "✕ Dosya açılamadı"; durum.style.color = "#d63a2c"; }
+  else durum.textContent = "";
+
+  // dosya kartı: ilk kez (0.3–13.7), dönüşte (22.6–24.2)
+  const dk1 = t >= 0.3 && t < 13.7, dk2 = t >= 22.6 && t < 24.2;
+  $("dk").style.display = dk1 || dk2 ? "flex" : "none";
+  $("etiketUst").style.display = t >= 0.3 && t < 3.4 ? "block" : "none";
+  if (dk1) {
+    const dg = yay(gec(t, 0.3, 1.3));
+    const d1 = yum2(gec(t, 3.2, 4.2)) - yum2(gec(t, 5.6, 6.5)), d2 = yum2(gec(t, 9.0, 9.9)) - yum2(gec(t, 11.6, 12.4));
+    const inis = Math.max(d1, d2);
+    $("dk").style.opacity = kis(dg * 2);
+    $("dk").style.transform = `translate(${yum2(gec(t, 12.9, 13.6)) * -1200}px, ${(1 - dg) * -500 + inis * 490}px) scale(${1 - inis * 0.18})`;
+    let ad = "IMG_4821.HEIC";
+    if (t >= 7.2) { const s = Math.round(gec(t, 7.2, 7.9) * 4), y = Math.round(gec(t, 8.0, 8.7) * 3); ad = y > 0 ? "IMG_4821." + "jpg".slice(0, y) : "IMG_4821." + "HEIC".slice(0, 4 - s); }
+    $("dkAd").textContent = ad + (t >= 7.1 && t < 9.2 && Math.floor(t * 4) % 2 === 0 ? "|" : "");
+    $("dkTur").textContent = "Gerçek türü: HEIC";
+    const al = t >= 10.0;
+    $("dkTur").style.background = al ? "#ff6b5e" : "#ffb020"; $("dkTur").style.color = al ? "#fff" : "#2a1c10";
+    $("dkTur").style.transform = `scale(${al && t < 13 ? 1 + 0.08 * Math.sin((t - 10) * 9) : 1})`;
+  } else if (dk2) {
+    const dg = yay(gec(t, 22.6, 23.4)), inis = yum2(gec(t, 23.5, 24.1));
+    $("dk").style.opacity = kis(dg * 2);
+    $("dk").style.transform = `translate(0, ${(1 - dg) * -500 + inis * 490}px) scale(${1 - inis * 0.18})`;
+    $("dkAd").textContent = "IMG_4821.jpg"; $("dkTur").textContent = "Gerçek türü: JPG";
+    $("dkTur").style.background = "#6ee7a8"; $("dkTur").style.color = "#0a3d26"; $("dkTur").style.transform = "scale(1)";
+  }
+
+  // 2) seçenek paneli (13.5–22.9)
+  const pvar = t >= 13.5 && t < 22.9;
+  $("panel").style.display = pvar ? "block" : "none";
+  if (pvar) {
+    const pg = yay(gec(t, 13.6, 14.6)), pc = yum2(gec(t, 22.2, 22.8));
+    $("panel").style.transform = `translate(${(1 - pg) * 1200 - pc * 1200}px, 0)`;
+    const bas = yum(gec(t, 17.0, 17.3));
+    SECENEK.forEach((_, i) => {
+      const e = $("ch" + i), [x, y] = YER(i), gi = yay(gec(t, 14.2 + i * 0.12, 15.0 + i * 0.12));
+      e.style.left = x + "px"; e.style.top = y + "px";
+      e.style.opacity = kis(gi * 2); e.style.transform = `translateY(${(1 - gi) * 60}px) scale(${i === 0 ? 1 + 0.04 * bas : 1})`;
+      e.style.borderColor = i === 0 && t >= 17.0 ? "#ffb020" : "transparent"; e.style.background = i === 0 && t >= 17.0 ? "#ffe9b8" : "#f1e3c8";
     });
-    // Dönüştür: bas, ilerle, hazır
-    const bas = Math.sin(Math.PI * u.gec(t, 17.6, 17.95)), ilerle = u.gec(t, 18.0, 19.4), hazir = t >= 19.5;
-    u.$("git").style.transform = `scale(${1 - 0.05 * bas})`;
-    u.$("gi").style.width = `${(hazir ? 1 : ilerle) * 100}%`;
-    u.$("gy").textContent = hazir ? "✓ Hazır · İndir" : t >= 18.0 ? "Dönüştürülüyor…" : "Dönüştür";
-    u.$("git").style.background = hazir ? "#059669" : "#2563eb";
-    // dosya satırı: HEIC → JPG (çevrilir)
-    const dn = u.gec(t, 19.4, 19.9), yeni = t >= 19.65;
-    u.$("pAd").textContent = yeni ? "IMG_4127.jpg" : "IMG_4127.HEIC";
-    u.$("pAlt").textContent = yeni ? "JPG olarak hazır" : "iPhone fotoğrafı";
-    u.$("mini").style.transform = `scaleX(${Math.abs(Math.cos(Math.PI * dn))})`;
-  },
-});
+    const dp = Math.sin(Math.PI * gec(t, 19.0, 19.35));
+    $("dn").style.transform = `scale(${1 - 0.06 * dp})`;
+    $("dn").style.background = t >= 19.3 ? "#0f8a5f" : "#2a1c10";
+    $("dn").style.color = t >= 19.3 ? "#fff" : "#ffb020";
+    $("dn").textContent = t >= 22.0 ? "✓ Hazır" : t >= 19.3 ? "Dönüştürülüyor…" : "Dönüştür";
+  }
+  const hr = gec(t, 17.0, 17.7);
+  $("halka").style.opacity = pvar && t >= 17.0 && t < 17.7 ? 1 - hr : 0;
+  $("halka").style.transform = `scale(${0.4 + hr * 1.3})`;
+
+  // 3) tabela: önce .HEIC, sonra harfler döner
+  const tv = t >= 13.9 && t < 22.9;
+  $("tabelaKok").style.display = tv ? "block" : "none";
+  if (tv) {
+    const tg = yay(gec(t, 14.0, 15.0)), tc = yum2(gec(t, 22.2, 22.8));
+    $("tabelaKok").style.transform = `translate(${-tc * 1200}px, ${(1 - tg) * -500}px)`;
+    TABELA.forEach((c, i) => {
+      const p = gec(t, 19.6 + i * 0.16, 20.9 + i * 0.16);
+      hucreCiz(c, TABELA_YOL[i], i === 0 ? 0 : p);
+      c.classList.toggle("yesil", p >= 1 && i > 0);
+    });
+    $("tabelaEtiket").textContent = t >= 21.6 ? "YENİ TÜR" : "DOSYANIN TÜRÜ";
+  }
+
+  // 4) toplu çeviri (26.8–31.6)
+  const bv = t >= 26.7 && t < 31.7;
+  $("toplu").style.display = bv ? "block" : "none";
+  if (bv) {
+    const bc = yum2(gec(t, 31.0, 31.7));
+    [...$("toplu").children].forEach((e, i) => {
+      const g = yay(gec(t, 27.0 + i * 0.22, 27.9 + i * 0.22));
+      e.style.opacity = kis(g * 2); e.style.transform = `translate(${(1 - g) * 1100 - bc * 1200}px, 0)`;
+      TS[i].forEach((c, j) => hucreCiz(c, TOPLU_YOL[j], gec(t, 28.0 + i * 0.5 + j * 0.08, 29.2 + i * 0.5 + j * 0.08)));
+      e.querySelector(".ok").style.opacity = t >= 29.4 + i * 0.5 ? 1 : 0;
+    });
+  }
+
+  // 5) kapanış kartı
+  $("son").style.display = t >= 31.4 ? "block" : "none";
+  $("son").style.clipPath = `inset(${(1 - yum2(gec(t, 31.4, 32.1))) * 100}% 0 0 0)`;
+  SON_TABELA.forEach((c, i) => hucreCiz(c, SON_YOL[i], gec(t, 32.0 + i * 0.25, 33.4 + i * 0.25)));
+  [...$("son").children[1].children].forEach((e, i) => { const p = yum(gec(t, 33.0 + i * 0.25, 33.8 + i * 0.25)); e.style.opacity = p; e.style.transform = `translateY(${(1 - p) * 50}px)`; });
+  ORTAK.hapCiz(t, $("haplar"), 17.6, 31.2);
+}
+
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  $("vitrin").style.clipPath = `inset(0 ${(1 - yum2(kis(x / 0.5))) * 100}% 0 0)`;
+  ORTAK.vitrinOrtak(x);
+  const hedef = String(window.ARAC_SAYISI).padStart(3, "0");
+  VSAYAC.forEach((c, i) => hucreCiz(c, dizi("0", hedef[i], 7, 60 + i), gec(x, 0.3 + i * 0.2, 1.5 + i * 0.2)));
+  [...$("vSatirlar").children].forEach((e, i) => {
+    const p = yay(gec(x, 0.9 + i * 0.22, 1.7 + i * 0.22));
+    e.style.opacity = kis(p * 2); e.style.transform = `translateX(${(1 - p) * (i % 2 ? 900 : -900)}px)`;
+  });
+}
+
+window.META = {
+  sure: S + 5.5, cozum: 17.0, hap: 17.6, son: 31.4, vitrin: S,
+  sesler: [[0.9, "tik"], [2.2, "tik"], [4.4, "olumsuz"], [8.8, "tik"], [10.1, "olumsuz"], [13.4, "gecis"], [14.6, "tik"], [17.1, "tik"], [19.4, "tik"], [19.9, "tik"], [20.15, "tik"], [20.4, "tik"], [20.65, "tik"], [21.0, "tik"], [22.3, "basari"], [24.2, "tik"], [24.5, "basari"], [28.2, "tik"], [28.7, "tik"], [29.2, "tik"], [29.7, "tik"], [31.4, "gecis"], [33.4, "basari"]],
+  kontrol: [1.8, 4.8, 10.6, 17.6, 20.6, 25.0, 29.0, 33.2, S + 1.4, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
 </script>
