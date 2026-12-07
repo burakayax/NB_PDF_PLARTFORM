@@ -1,15 +1,20 @@
 import type { Request, Response } from "express";
 import { HttpError } from "../../lib/http-error.js";
 import { logger } from "../../lib/file-log.js";
+import { logLoginAttempt } from "../../lib/app-logger.js";
 import {
   ADMIN_2FA_COOKIE,
   ADMIN_2FA_PROOF_HOURS,
   hasValidProof,
   isAdmin2faEnabled,
+  maskEmail,
   sendAdminCode,
   verifyAdminCode,
+  verifyPendingToken,
 } from "./admin-2fa.service.js";
-import { getCookieOptions } from "./auth.controller.js";
+import { alertAdminAttempt, getCookieOptions, writeAdminSession } from "./auth.controller.js";
+import { completeAdminLogin } from "./auth.service.js";
+import { prisma } from "../../lib/prisma.js";
 
 function requireAdminUser(request: Request) {
   const u = request.authUser;
@@ -17,7 +22,7 @@ function requireAdminUser(request: Request) {
   return u;
 }
 
-/** GET /api/auth/admin-2fa/status → bu tarayıcı doğrulanmış mı? */
+/** GET /api/auth/admin-2fa/status → bu tarayıcı doğrulanmış mı? (Giriş ekranı değil; panelin güvenlik ağı.) */
 export async function adminTwoFactorStatusController(request: Request, response: Response) {
   const u = requireAdminUser(request);
   const enabled = isAdmin2faEnabled();
@@ -25,34 +30,43 @@ export async function adminTwoFactorStatusController(request: Request, response:
   response.json({ enabled, verified: !enabled || hasValidProof(proof, u.id) });
 }
 
-/** POST /api/auth/admin-2fa/send → kodu yöneticinin kendi e-postasına yollar. */
-export async function adminTwoFactorSendController(request: Request, response: Response) {
-  const u = requireAdminUser(request);
-  if (!isAdmin2faEnabled()) {
-    response.json({ ok: true, cooldownSeconds: 0 });
-    return;
-  }
-  const r = await sendAdminCode({ id: u.id, email: u.email }, request.ip);
-  logger.info("auth", "admin-2fa: kod gönderildi", { userId: u.id });
-  response.json({ ok: true, ...r });
+/** POST /api/auth/admin-2fa/resend { pendingToken } → girişte bekleyen yöneticiye kodu yeniden yollar. */
+export async function adminTwoFactorResendController(request: Request, response: Response) {
+  const p = verifyPendingToken((request.body as { pendingToken?: unknown } | undefined)?.pendingToken);
+  const user = await prisma.user.findUnique({ where: { id: p.userId }, select: { id: true, email: true } });
+  if (!user) throw new HttpError(401, "Doğrulama oturumunun süresi doldu. Lütfen yeniden giriş yapın.");
+  const r = await sendAdminCode(user, request.ip);
+  logger.info("auth", "admin-2fa: kod yeniden gönderildi", { userId: user.id });
+  response.json({ ok: true, email: maskEmail(user.email), ...r });
 }
 
-/** POST /api/auth/admin-2fa/verify { code } → doğruysa kanıt çerezi yazar. */
+/**
+ * POST /api/auth/admin-2fa/verify { pendingToken, code }
+ * Kod doğruysa ASIL oturumu açar (erişim belirteci + yenileme çerezi) ve kanıt çerezini yazar.
+ */
 export async function adminTwoFactorVerifyController(request: Request, response: Response) {
-  const u = requireAdminUser(request);
-  const code = (request.body as { code?: unknown } | undefined)?.code;
+  const body = (request.body ?? {}) as { pendingToken?: unknown; code?: unknown };
+  const p = verifyPendingToken(body.pendingToken);
+  let proof: string;
   try {
-    const proof = await verifyAdminCode(u.id, typeof code === "string" ? code : "");
-    const opts = getCookieOptions();
-    response.cookie(ADMIN_2FA_COOKIE, proof, {
-      ...opts,
-      path: "/",
-      maxAge: ADMIN_2FA_PROOF_HOURS * 60 * 60 * 1000,
-    });
-    logger.info("auth", "admin-2fa: doğrulandı", { userId: u.id });
-    response.json({ ok: true });
+    proof = await verifyAdminCode(p.userId, typeof body.code === "string" ? body.code : "");
   } catch (error) {
-    logger.warn("auth", "admin-2fa: yanlış/süresi geçmiş kod", { userId: u.id, ip: request.ip });
+    logger.warn("auth", "admin-2fa: yanlış/süresi geçmiş kod", { userId: p.userId, ip: request.ip });
+    logLoginAttempt({ outcome: "failure", reason: "admin_2fa_bad_code", userId: p.userId, httpStatus: 400, ip: request.ip });
+    alertAdminAttempt(request, "Yönetici girişinde yanlış veya süresi geçmiş doğrulama kodu girildi");
     throw error;
   }
+  const ua = request.get("user-agent");
+  const session = await completeAdminLogin(p.userId, p.rememberMe, {
+    ip: request.ip,
+    userAgent: typeof ua === "string" ? ua.slice(0, 500) : undefined,
+  });
+  response.cookie(ADMIN_2FA_COOKIE, proof, {
+    ...getCookieOptions(),
+    path: "/",
+    maxAge: ADMIN_2FA_PROOF_HOURS * 60 * 60 * 1000,
+  });
+  logLoginAttempt({ outcome: "success", reason: "admin_2fa_ok", userId: p.userId, email: session.user.email, ip: request.ip });
+  logger.info("auth", "admin-2fa: doğrulandı, oturum açıldı", { userId: p.userId });
+  writeAdminSession(response, session);
 }

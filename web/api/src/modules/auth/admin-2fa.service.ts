@@ -6,10 +6,11 @@ import { sendMail } from "../../lib/mailer.js";
 import { getSettingDirect, setSetting } from "../../lib/site-config.service.js";
 
 /**
- * YÖNETİCİ İKİNCİ DOĞRULAMA (e-posta kodu).
+ * YÖNETİCİ İKİNCİ DOĞRULAMA (e-posta kodu) — HESABA GİRİŞİN PARÇASI.
  *
- * Giriş yöntemi (şifre / Google / çalıntı oturum) ne olursa olsun, yönetim ucuna ulaşmak için
- * bu tarayıcının "kod doğrulandı" kanıtı gerekir (HttpOnly çerez, 12 saat).
+ * ADMIN hesabı için ilk adım (Google / şifre) geçilince OTURUM AÇILMAZ: kısa ömürlü "bekleyen doğrulama"
+ * belirteci verilir, kod e-postaya gider; kod doğrulanınca asıl oturum (erişim belirteci + yenileme çerezi) verilir.
+ * Yenileme (refresh) de bu tarayıcının "kod doğrulandı" kanıt çerezi olmadan çalışmaz (HttpOnly çerez, 7 gün).
  *
  * Güvenlik özellikleri:
  *  - Kod 6 haneli, kriptografik rastgele; veritabanında DÜZ METİN SAKLANMAZ — sunucu sırrıyla HMAC'lenmiş özeti tutulur.
@@ -20,7 +21,8 @@ import { getSettingDirect, setSetting } from "../../lib/site-config.service.js";
  */
 
 export const ADMIN_2FA_COOKIE = "nb_admin_2fa";
-export const ADMIN_2FA_PROOF_HOURS = 12;
+/** Kanıt çerezi ömrü: yönetici oturumu yenilenirken (refresh) de aranır; süre dolunca kod yeniden istenir. */
+export const ADMIN_2FA_PROOF_HOURS = 24 * 7;
 const CODE_TTL_MS = 10 * 60 * 1000;
 const RESEND_COOLDOWN_MS = 60 * 1000;
 const MAX_SENDS_PER_HOUR = 5;
@@ -80,14 +82,14 @@ export async function sendAdminCode(user: { id: string; email: string }, ip?: st
   const text =
     `Yönetim paneli doğrulama kodunuz: ${code}\n\nKod 10 dakika geçerlidir ve tek kullanımlıktır.\n` +
     `İstek: ${saat}${ip ? ` · IP ${ip}` : ""}\n\n` +
-    `Bu isteği siz yapmadıysanız kodu kimseyle paylaşmayın ve şifrenizi hemen değiştirin.`;
+    `Bu isteği siz yapmadıysanız kodu kimseyle paylaşmayın ve Google hesabınızın güvenliğini kontrol edin.`;
   const html =
     `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#0f172a">` +
     `<h2 style="margin:0 0 12px">Yönetim paneli doğrulama kodu</h2>` +
     `<p style="font-size:34px;letter-spacing:8px;font-weight:700;margin:16px 0">${code}</p>` +
     `<p style="margin:0 0 8px">Kod <b>10 dakika</b> geçerlidir ve tek kullanımlıktır.</p>` +
     `<p style="margin:0 0 8px;color:#475569;font-size:13px">İstek: ${saat}${ip ? ` · IP ${ip}` : ""}</p>` +
-    `<p style="margin:16px 0 0;color:#b45309;font-size:13px">Bu isteği siz yapmadıysanız kodu kimseyle paylaşmayın ve şifrenizi hemen değiştirin.</p></div>`;
+    `<p style="margin:16px 0 0;color:#b45309;font-size:13px">Bu isteği siz yapmadıysanız kodu kimseyle paylaşmayın ve Google hesabınızın güvenliğini kontrol edin.</p></div>`;
   try {
     await sendMail({ to: user.email, subject: "Yönetim paneli doğrulama kodu", html, text });
   } catch {
@@ -119,7 +121,8 @@ export async function verifyAdminCode(userId: string, rawCode: string): Promise<
 }
 
 function proofSecret(): string {
-  return `${hmacKey()}:proof`;
+  // ":proof2": eski (kod-öncesi dönem) kanıt çerezleri geçersiz sayılsın.
+  return `${hmacKey()}:proof2`;
 }
 
 export function signProof(userId: string): string {
@@ -135,4 +138,111 @@ export function hasValidProof(token: string | undefined, userId: string): boolea
   } catch {
     return false;
   }
+}
+
+// ─── Bekleyen doğrulama belirteci (oturum DEĞİLDİR; yalnız kodu doğrulama ucunda işe yarar) ───
+
+const PENDING_TTL = "10m";
+
+export type PendingAdminLogin = { userId: string; rememberMe: boolean };
+
+export function signPendingToken(p: PendingAdminLogin): string {
+  return jwt.sign({ typ: "admin2fa-pending", rm: p.rememberMe ? 1 : 0 }, `${hmacKey()}:pending`, {
+    subject: p.userId,
+    expiresIn: PENDING_TTL,
+  });
+}
+
+export function verifyPendingToken(token: unknown): PendingAdminLogin {
+  try {
+    if (typeof token !== "string" || token.length < 20 || token.length > 2000) throw new Error("bad");
+    const d = jwt.verify(token, `${hmacKey()}:pending`) as jwt.JwtPayload;
+    if (d.typ !== "admin2fa-pending" || typeof d.sub !== "string") throw new Error("bad");
+    return { userId: d.sub, rememberMe: d.rm === 1 };
+  } catch {
+    throw new HttpError(401, "Doğrulama oturumunun süresi doldu. Lütfen yeniden giriş yapın.");
+  }
+}
+
+/** Kodu yollar; bekleme/saatlik sınır dolduysa yenisini yollamaz ama bekleyen belirteç yine verilir (eski kod geçerli). */
+export async function startAdminChallenge(
+  user: { id: string; email: string },
+  rememberMe: boolean,
+  ip?: string,
+): Promise<{ pendingToken: string; cooldownSeconds: number; sent: boolean }> {
+  let cooldownSeconds = RESEND_COOLDOWN_MS / 1000;
+  let sent = true;
+  try {
+    ({ cooldownSeconds } = await sendAdminCode(user, ip));
+  } catch (e) {
+    if (e instanceof HttpError && e.statusCode === 429) sent = false;
+    else throw e;
+  }
+  return { pendingToken: signPendingToken({ userId: user.id, rememberMe }), cooldownSeconds, sent };
+}
+
+/** "ab***@gmail.com" */
+export function maskEmail(email: string): string {
+  const [l = "", d = ""] = email.split("@");
+  return `${l.slice(0, 2)}***@${d}`;
+}
+
+// ─── Şüpheli giriş bildirimi (yönetici e-postasına; aynı IP için 15 dk'da en çok 1) ───
+
+const ALERT_WINDOW_MS = 15 * 60 * 1000;
+const alertedAt = new Map<string, number>();
+
+export function _resetAdminAlerts(): void {
+  alertedAt.clear();
+}
+
+export async function notifyAdminSuspicious(opts: {
+  reason: string;
+  ip?: string;
+  headers?: Record<string, string | string[] | undefined>;
+  to: string;
+}): Promise<boolean> {
+  const now = Date.now();
+  const ipKey = opts.ip ?? "unknown";
+  const last = alertedAt.get(ipKey);
+  if (last !== undefined && now - last < ALERT_WINDOW_MS) return false;
+  if (alertedAt.size > 5000) for (const [k, t] of alertedAt) if (now - t > ALERT_WINDOW_MS) alertedAt.delete(k);
+  alertedAt.set(ipKey, now);
+  const h = (n: string) => {
+    const v = opts.headers?.[n];
+    const x = Array.isArray(v) ? v[0] : v;
+    return typeof x === "string" && x.trim() && x.length < 80 ? x.trim() : "";
+  };
+  const place = [h("cf-ipcity"), h("cf-ipcountry")].filter(Boolean).join(", ");
+  const saat = new Date(now).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" });
+  const text =
+    `Yönetici hesabınıza şüpheli bir giriş denemesi yapıldı.
+
+Ne oldu: ${opts.reason}
+Zaman: ${saat}
+` +
+    `IP: ${opts.ip ?? "bilinmiyor"}${place ? `
+Tahmini yer: ${place}` : ""}
+
+` +
+    `Bu siz değilseniz Google hesabınızın güvenliğini kontrol edin. Aynı adresten 15 dakika içinde yeni bildirim gönderilmez.`;
+  const html =
+    `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#0f172a">` +
+    `<h2 style="margin:0 0 12px">Yönetici hesabına şüpheli giriş denemesi</h2>` +
+    `<p style="margin:0 0 6px"><b>Ne oldu:</b> ${opts.reason}</p>` +
+    `<p style="margin:0 0 6px"><b>Zaman:</b> ${saat}</p>` +
+    `<p style="margin:0 0 6px"><b>IP:</b> ${opts.ip ?? "bilinmiyor"}${place ? ` · ${place}` : ""}</p>` +
+    `<p style="margin:16px 0 0;color:#b45309;font-size:13px">Bu siz değilseniz Google hesabınızın güvenliğini kontrol edin. Aynı adresten 15 dakika içinde yeni bildirim gönderilmez.</p></div>`;
+  try {
+    await sendMail({ to: opts.to, subject: "Yönetici hesabına şüpheli giriş denemesi", html, text });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Şifreyle yönetici girişi: yalnız geliştirme/test; üretimde bayrak YOK SAYILIR. */
+export function adminPasswordLoginAllowed(): boolean {
+  if (process.env.NODE_ENV === "production") return false;
+  return (process.env.ADMIN_PASSWORD_LOGIN_ENABLED ?? "").trim().toLowerCase() === "true";
 }

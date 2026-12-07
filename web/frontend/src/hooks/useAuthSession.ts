@@ -5,6 +5,7 @@ import {
   changeAuthPassword,
   fetchAuthenticatedUser,
   loginAuthUser,
+  AdminChallengeError,
   logoutAuthUser,
   onRemoteLogout,
   refreshAuthSession,
@@ -219,7 +220,18 @@ export function useAuthSession() {
 
   const login = useCallback(
     async (email: string, password: string, isAdmin = false, rememberMe?: boolean) => {
-      const session = await loginAuthUser(email, password, isAdmin, rememberMe);
+      let session;
+      try {
+        session = await loginAuthUser(email, password, isAdmin, rememberMe);
+      } catch (e) {
+        if (e instanceof AdminChallengeError) {
+          // Yönetici: kod ekranına geç (oturum henüz yok).
+          const q = new URLSearchParams({ pending: e.pendingToken, email: e.email, cd: String(e.cooldownSeconds) });
+          window.location.assign(`/login-success?${q.toString()}`);
+          return await new Promise<never>(() => undefined);
+        }
+        throw e;
+      }
       persistSession(session.accessToken, session.user);
       return session.user;
     },
