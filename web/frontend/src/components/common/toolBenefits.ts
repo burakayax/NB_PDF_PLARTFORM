@@ -179,7 +179,7 @@ const CUSTOM: Record<string, Benefit[]> = {
   "pdf-sesli-oku": [
     { icon: Zap, tr: "Doğal Türkçe ses", trDesc: "Tarayıcının hazır sesinden daha akıcı yapay zekâ sesi.", en: "Natural Turkish voice", enDesc: "A more fluent AI voice than the built-in browser voice." },
     { icon: Zap, tr: "Sayfa aralığı ve hız", trDesc: "İstediğiniz sayfaları, istediğiniz hızda dinleyin.", en: "Page range and speed", enDesc: "Listen to the pages you want at the speed you want." },
-    { icon: Lock, tr: "Gizli", trDesc: "Metin ve ses modeli cihazınızda çalışır; hiçbir şey gönderilmez.", en: "Private", enDesc: "Text and voice model run on your device; nothing is sent." },
+    { icon: Lock, tr: "Gizli", trDesc: "Okuma cihazınızda yapılır; hiçbir şey gönderilmez.", en: "Private", enDesc: "Text and voice model run on your device; nothing is sent." },
   ],
   "ai-fotograf-studyosu": [
     { icon: Zap, tr: "Amaca göre hazır", trDesc: "Vesikalık, biyometrik, vize, CV ve LinkedIn ölçülerine tek tıkla kırpar; arka planı değiştirir.", en: "Ready for the purpose", enDesc: "Crops to ID, biometric, visa, CV and LinkedIn sizes in one click and swaps the background." },
@@ -188,7 +188,7 @@ const CUSTOM: Record<string, Benefit[]> = {
   ],
   "cv-olustur": [
     { icon: Zap, tr: "Canlı önizleme, 30 şablon", trDesc: "Yazdıkça CV'niz yanda anında oluşur; Europass tarzı dahil 30 hazır şablon.", en: "Live preview, 30 templates", enDesc: "Your CV builds beside the form as you type; 30 ready templates incl. Europass-style." },
-    { icon: Zap, tr: "ATS röntgeni ve ilan eşleştirici", trDesc: "PDF'inizin başvuru sistemlerince nasıl okunduğunu görün; ilandaki eksik anahtar kelimeleri bulun.", en: "ATS X-ray and job matcher", enDesc: "See how hiring systems read your PDF and find the keywords your CV is missing." },
+    { icon: Zap, tr: "İşe alım programı kontrolü ve ilan eşleştirici", trDesc: "PDF'inizin başvuru sistemlerince nasıl okunduğunu görün; ilandaki eksik anahtar kelimeleri bulun.", en: "ATS X-ray and job matcher", enDesc: "See how hiring systems read your PDF and find the keywords your CV is missing." },
     { icon: Zap, tr: "Boş alan çıktıya girmez", trDesc: "Doldurmadığınız bölümler PDF'e eklenmez, CV'niz temiz kalır.", en: "Empty fields stay out", enDesc: "Sections you skip are left out of the PDF, so the CV stays clean." },
     { icon: Lock, tr: "Bilgileriniz size kalır", trDesc: "CV'niz tarayıcınızda hazırlanır; sunucuya gönderilmez.", en: "Your details stay yours", enDesc: "Your CV is built in your browser and never sent to a server." },
   ],

@@ -54,7 +54,7 @@ const CFG: Record<DocMode, { accept: string; ext: RegExp; tr: { label: string; n
   },
   "epub-to-pdf": {
     accept: ".epub,application/epub+zip", ext: /\.epub$/i,
-    tr: { label: "EPUB e-kitabını buraya sürükle", note: "DRM'siz e-kitap (.epub) · cihazda dönüşür", run: "PDF'ye çevir" },
+    tr: { label: "EPUB e-kitabını buraya sürükle", note: "Kopya koruması olmayan e-kitap (.epub) · cihazda dönüşür", run: "PDF'ye çevir" },
     en: { label: "Drag your EPUB e-book here", note: "DRM-free e-book (.epub) · converted on device", run: "Convert to PDF" },
   },
   "pdf-to-epub": {

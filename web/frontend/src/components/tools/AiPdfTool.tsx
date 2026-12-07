@@ -493,7 +493,7 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
         });
       });
       if (blocks.length === 0) {
-        setError(tr ? "Bu PDF'te çevrilecek metin katmanı yok (taranmış olabilir)." : "No translatable text layer in this PDF (it may be scanned).");
+        setError(tr ? "Bu PDF'te çevrilecek yazı bulunamadı (sayfalar resim olabilir)." : "No translatable text layer in this PDF (it may be scanned).");
         return;
       }
       // Hizalama: ortalı başlık (dar+sayfa-merkezli tek satır) / justify (çok satır) / left.
@@ -767,7 +767,7 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
       : mode === "extract"
       ? [
           { icon: Table2, title: tr ? "Alanlar + kalemler" : "Fields + line items", desc: tr ? "Fatura no, tarih, taraflar, toplam, KDV ve satır kalemlerini otomatik ayıklar." : "Auto-extracts invoice no, date, parties, total, VAT and line items." },
-          { icon: Download, title: tr ? "CSV / JSON dışa aktar" : "Export CSV / JSON", desc: tr ? "Çıkan veriyi Excel'e ya da sistemine tek tıkla aktar." : "Push the extracted data to Excel or your system in one click." },
+          { icon: Download, title: tr ? "Dosya olarak indir (CSV / JSON)" : "Export CSV / JSON", desc: tr ? "Çıkan veriyi Excel'e ya da sistemine tek tıkla aktar." : "Push the extracted data to Excel or your system in one click." },
           { icon: ShieldCheck, title: tr ? "Yalnızca belgeden" : "Only from the document", desc: tr ? "Yalnızca belgedeki bilgi kullanılır — uydurma yok; dosya cihazından çıkmaz." : "Uses only what's in the document — no made-up data; file stays on device." },
         ]
       : mode === "translate"

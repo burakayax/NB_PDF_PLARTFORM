@@ -111,7 +111,7 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
       PICK_TR(),
       { title: "Sayfada bir alan seç", detail: "Almak istediğin yerin üstünde fareyi basılı tutup sürükle. Kutuyu köşelerinden büyütüp küçültebilirsin." },
       { title: "«Kesiti Ekle» düğmesine bas", detail: "Seçtiğin alan sağdaki listeye düşer. Başka sayfalardan da istediğin kadar ekleyebilirsin." },
-      { title: "Nasıl kaydedileceğini seç ve indir", detail: "Sağ alttan biçimi seç: PDF (varsayılan) kesitleri tek belgede toplar, PNG ya da JPEG görsel verir. Sonra «İndir» de." },
+      { title: "Nasıl kaydedileceğini seç ve indir", detail: "Sağ alttan dosya türünü seç: PDF bütün kesitleri tek belgede toplar, PNG ya da JPEG resim verir. Sonra «İndir» de." },
     ],
     [
       PICK_EN(),
@@ -305,7 +305,7 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
       PICK_TR(),
       { title: "İmzalayacak kişiyi yaz", detail: "E-posta adresini gir, istersen kısa bir not ekle; o kişiye yalnız kendisi için üretilmiş bir bağlantı gider." },
       { title: "İmzayı bekle", detail: "Listede belgenin görüntülendiğini ve imzalandığını takip edersin; imzalanınca e-posta gelir." },
-      { title: "İmzalı belgeyi indir", detail: "Belgenin sonuna imzalama sürecinin zaman damgalı kaydı (denetim sertifikası) eklenir." },
+      { title: "İmzalı belgeyi indir", detail: "Belgenin sonuna kimin, ne zaman imzaladığını gösteren bir kayıt sayfası eklenir." },
     ],
     [
       PICK_EN(),
@@ -331,8 +331,8 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
   "pdf-to-pdfa": S(
     [
       PICK_TR(),
-      { title: "Uyumluluk düzeyini seç", detail: "Çoğu kurum için PDF/A-2b uygundur; kurum başka bir düzey istiyorsa onu seç." },
-      { title: "«Arşive çevir» de", detail: "Yazı tipleri belgenin içine gömülür, renkler standart hale getirilir, dış bağlantılar kaldırılır." },
+      { title: "Uyumluluk düzeyini seç", detail: "Emin değilsen «Standart arşiv» seçili kalsın; kurum ek dosyalı tür istiyorsa onu seç." },
+      { title: "«Arşive çevir» de", detail: "Yazı tipleri dosyanın içine konur; belge yıllar sonra da aynı görünür. Dış bağlantılar kaldırılır." },
       TR_DOWNLOAD,
     ],
     [
@@ -369,7 +369,7 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
   "ustveri-temizle": S(
     [
       PICK_TR(),
-      { title: "Ne taşıdığını gör", detail: "Belgedeki yazar adı, üreten program, tarihler, XMP bloğu ve fotoğrafların EXIF/GPS bilgisi listelenir." },
+      { title: "Ne taşıdığını gör", detail: "Belgede gizli duran bilgiler listelenir: yazar adı, kullanılan program, tarihler ve fotoğrafların çekildiği yer." },
       { title: "«Üstveriyi temizle» de", detail: "Tüm bu izler silinir; istersen gömülü fotoğrafların konum bilgisi de temizlenir." },
       TR_DOWNLOAD,
     ],
@@ -423,7 +423,7 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
   "flip-pdf": S(
     [
       PICK_TR(),
-      { title: "Yönü seç", detail: "Soldan sağa (yatay) ya da baş aşağı (dikey) çevir; istersen yalnızca belirli sayfaları çevir." },
+      { title: "Yönü seç", detail: "Sağı solu ya da altı üstü yer değiştirsin, birini seç; istersen yalnızca belirli sayfaları çevir." },
       { title: "«Çevir» düğmesine bas", detail: "Sayfalar ayna gibi çevrilir. Forma ait alanlar ve notlar çevrilmez, yalnızca sayfa içeriği çevrilir." },
       TR_DOWNLOAD,
     ],
@@ -465,7 +465,7 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
   "deskew-pdf": S(
     [
       PICK_TR(),
-      { title: "«Eğriliği Düzelt» düğmesine bas", detail: "Taranmış (resimden oluşan) sayfaların eğriliği otomatik bulunup düzeltilir; yazı katmanı olan sayfalara dokunulmaz." },
+      { title: "«Eğriliği Düzelt» düğmesine bas", detail: "Yamuk taranmış sayfalar bulunup düzeltilir; bilgisayarda yazılmış sayfalara dokunulmaz." },
       TR_DOWNLOAD,
     ],
     [
@@ -764,7 +764,7 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
 
   "epub-to-pdf": S(
     [
-      { title: "EPUB dosyanı seç", detail: "Sonu «.epub» ile biten e-kitabı seç (DRM'siz olmalı)." },
+      { title: "EPUB dosyanı seç", detail: "Sonu «.epub» ile biten e-kitabı seç (kopya koruması olmamalı)." },
       { title: "«PDF'ye çevir»e bas", detail: "Bölümler sırayla bilgisayarında PDF'e aktarılır." },
       TR_DOWNLOAD,
     ],
@@ -830,7 +830,7 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
   "pdf-sesli-oku": S(
     [
       { title: "PDF'ini ekle ya da metin yaz", detail: "Okunacak sayfa aralığını seç; hızı ayarla." },
-      { title: "«Oku»ya bas", detail: "İlk kullanımda ses modeli iner; sonra metin doğal bir sesle okunur, istersen WAV indirirsin." },
+      { title: "«Oku»ya bas", detail: "İlk kullanımda ses dosyası bir kez iner; sonra metin doğal bir sesle okunur. İstersen ses kaydını indirirsin." },
       TR_DOWNLOAD,
     ],
     [
@@ -941,7 +941,7 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
     [
       { title: "Bir şablon seç", detail: "Üstteki listeden beğendiğin tasarıma tıkla. Soldaki sayfada örnek CV görünür." },
       { title: "Bilgilerini sağa yaz", detail: "Adını yazdığın anda CV solda değişir. Fotoğraf da ekleyebilirsin. Boş bıraktığın yerler soluk görünür ama PDF'e eklenmez." },
-      { title: "Analiz et (isteğe bağlı)", detail: "Analiz sekmesinde hataları ve zayıf ifadeleri gör, iş ilanını yapıştırıp eksik kelimeleri bul, ATS röntgeniyle PDF'inin nasıl okunduğunu kontrol et." },
+      { title: "Analiz et (isteğe bağlı)", detail: "Analiz sekmesinde hataları ve zayıf ifadeleri gör, iş ilanını yapıştırıp eksik kelimeleri bul, işe alım programlarının CV'ni nasıl okuduğunu kontrol et." },
       { title: "PDF olarak indir", detail: "Önce «PDF görünümü»ne geçip sonucu kontrol et, sonra mavi «CV'yi PDF olarak indir» düğmesine bas. Word ve metin olarak da indirebilirsin." },
     ],
     [

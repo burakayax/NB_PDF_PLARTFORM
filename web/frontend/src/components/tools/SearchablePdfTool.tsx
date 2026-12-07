@@ -96,7 +96,7 @@ export function SearchablePdfTool({
       if (checks.every(Boolean)) {
         setError(
           tr
-            ? "Bu PDF zaten aranabilir: tüm sayfalarında seçilebilir yazı katmanı var. OCR gerekmiyor, dosyayı olduğu gibi kullanabilirsin."
+            ? "Bu PDF zaten aranabilir: bütün sayfalarındaki yazılar seçilebiliyor. Yazı tanımaya gerek yok, dosyayı olduğu gibi kullanabilirsin."
             : "This PDF is already searchable: every page has a selectable text layer. No OCR is needed — you can use the file as it is.",
         );
         return;

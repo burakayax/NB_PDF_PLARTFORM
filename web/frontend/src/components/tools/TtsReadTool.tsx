@@ -96,7 +96,7 @@ export function TtsReadTool({ language }: { language: Language }) {
     } catch {
       engine.current = null;
       setPhase("error");
-      return setMsg(tr ? "Ses modeli yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin; bu tarayıcı desteklemiyor olabilir." : "Could not load the voice model. Check your connection and retry; this browser may not support it.");
+      return setMsg(tr ? "Ses indirilemedi. Bağlantınızı kontrol edip tekrar deneyin; bu tarayıcı desteklemiyor olabilir." : "Could not load the voice model. Check your connection and retry; this browser may not support it.");
     }
 
     const token = { cancelled: false };
@@ -235,7 +235,7 @@ export function TtsReadTool({ language }: { language: Language }) {
 
       {phase === "loading" && (
         <div className="field field--full">
-          <span>{tr ? "Ses modeli hazırlanıyor (yalnız ilk kullanımda ~49 MB iner)…" : "Preparing the voice model (~49 MB, first use only)…"}</span>
+          <span>{tr ? "Ses hazırlanıyor (yalnız ilk kullanımda ~49 MB iner)…" : "Preparing the voice model (~49 MB, first use only)…"}</span>
           <div className="mt-1 h-2 overflow-hidden rounded bg-white/10"><div className="h-full bg-nb-accent transition-all" style={{ width: `${pct}%` }} /></div>
         </div>
       )}
@@ -268,7 +268,7 @@ export function TtsReadTool({ language }: { language: Language }) {
         )}
         {phase === "done" && collected.current.length > 0 && !wav && (
           <button type="button" className="rounded-lg px-3 py-2 text-[13px] font-semibold text-slate-300 hover:bg-white/5" onClick={makeWav}>
-            {tr ? "Ses dosyası hazırla (WAV)" : "Prepare audio file (WAV)"}
+            {tr ? "Ses kaydını indir (WAV)" : "Prepare audio file (WAV)"}
           </button>
         )}
         {wav && (
