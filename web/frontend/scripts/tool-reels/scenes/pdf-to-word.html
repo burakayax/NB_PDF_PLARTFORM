@@ -1,84 +1,174 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* DAKTİLO: tek bir tarih için bütün sözleşmeyi baştan yazma; sonra paragraflar canlanıp düzenlenebilir olur. */
-.mad{font-size:30px;line-height:1.55;color:#334155;margin-top:22px}
-.kutuP{border:3px solid transparent;border-radius:14px;padding:6px 12px}
+/* BICIM: buz-cozulmesi — PDF yazıları buz kalıbında donmuş durur; imleç sekip kayar. Word'e çevrilince buz yukarıdan erir, damlar, yazı yumuşayıp değiştirilebilir olur. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:INT,sans-serif;color:#0e2a3d;background:#dff1fa}
+#fon{position:absolute;inset:0}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300}
+#marka img{width:76px;height:76px}#marka span{font-family:PJS,sans-serif;font-size:36px;font-weight:800}
+#cap{position:absolute;left:70px;right:70px;top:230px;font-family:Georgia,serif;font-size:82px;line-height:1.1;letter-spacing:-2px;z-index:50}
+#cap em{color:#d9600b}#cap b{color:#1475a8;font-weight:400;font-style:italic}
+#sayfa{position:absolute;left:150px;top:640px;width:780px;height:880px;background:#fffdf8;border-radius:12px;padding:70px 64px;box-shadow:0 40px 80px rgba(14,60,90,.25);z-index:10}
+#sayfa h4{font-family:Georgia,serif;font-size:44px;text-align:center;margin-bottom:40px}
+#sayfa p{font-family:Georgia,serif;font-size:32px;line-height:1.75;margin-bottom:26px}
+#tarih{display:inline-block;padding:0 6px;border-radius:6px;font-weight:700}
+.kursor{display:inline-block;width:4px;height:36px;background:#d9600b;vertical-align:-7px}
+#buz{position:absolute;left:96px;top:590px;width:888px;height:985px;z-index:20}
+#damlalar{position:absolute;inset:0;z-index:25}
+.damla{position:absolute;width:20px;height:28px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:linear-gradient(#e9fbff,#6cc4ec);opacity:0}
+#imlec{position:absolute;z-index:40;width:60px;height:80px}
+#ad{position:absolute;left:0;right:0;top:530px;text-align:center;z-index:45}
+#ad span{display:inline-block;background:#0e2a3d;color:#fff;border-radius:14px;font-size:30px;font-weight:700;padding:14px 26px;white-space:nowrap}
+#not{position:absolute;left:100px;right:100px;top:1600px;text-align:center;z-index:40}
+#not span{display:inline-block;background:#fff;border-radius:20px;font-size:34px;font-weight:700;padding:22px 34px;box-shadow:0 18px 36px rgba(14,60,90,.2)}
+#termo{position:absolute;left:44px;top:700px;width:60px;height:600px;border-radius:30px;background:#fff;z-index:30;box-shadow:0 14px 30px rgba(14,60,90,.2)}
+#termo i{position:absolute;left:14px;right:14px;bottom:14px;border-radius:20px;background:linear-gradient(#ff8a3d,#e0480e)}
+#haplar{position:absolute;inset:0;z-index:80;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#10b981;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;box-shadow:0 20px 40px rgba(14,60,90,.3)}
+#kartim{position:absolute;left:90px;top:620px;width:900px;height:880px;border-radius:40px;background:#fff;z-index:100;text-align:center;padding-top:90px;box-shadow:0 50px 90px rgba(120,50,0,.3)}
+#kartim img{width:180px;height:180px}#kartim h2{font-family:Georgia,serif;font-size:96px;margin-top:40px;letter-spacing:-2px}
+#kartim p{font-size:40px;line-height:1.4;margin-top:24px;padding:0 70px}
+#kartim .n{display:inline-block;margin-top:50px;background:#fff3cd;border:3px solid #f2b431;color:#7a4d00;border-radius:18px;font-size:28px;font-weight:700;padding:20px 28px;max-width:760px;line-height:1.35}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:linear-gradient(#0b3a58,#0e2a3d);color:#fff}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:34px;font-style:italic;font-family:Georgia,serif;color:#9bdcfb}
+#vBuyuk{position:absolute;left:0;right:0;top:236px;text-align:center;font-family:Georgia,serif;font-size:160px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:440px;text-align:center;font-size:40px}
+.kup{position:absolute;width:430px;height:140px;border-radius:30px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:35px;font-weight:800;line-height:1.15;padding:0 18px;overflow:hidden}
+.kup span{position:relative;z-index:2}.kup i{position:absolute;inset:0;background:linear-gradient(135deg,rgba(235,250,255,.96),rgba(140,205,240,.93) 55%,rgba(220,245,255,.95));border:5px solid #fff;border-radius:30px;transform-origin:bottom}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;background:#ff8a3d;color:#1c1005;font-size:36px;font-weight:800;padding:28px 40px}
+#vBag{position:absolute;left:0;right:0;top:1498px;text-align:center;font-size:36px;font-weight:700;opacity:0}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;background:#fff;color:#0e2a3d;font-size:52px;font-weight:800;padding:30px 0;text-align:center}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<div id="fon"></div>
+<div id="sayfa"><h4>KİRA SÖZLEŞMESİ</h4>
+  <p>Kiralanan: Çınar Sokak No: 8, Daire 3 adresindeki konut.</p>
+  <p>Kira süresi bir yıldır.</p>
+  <p>Teslim tarihi: <span id="tarih">1 Mart</span></p>
+  <p id="p4">Aidat ve faturalar kiracıya aittir.</p>
+  <p>Depozito, teslimde elden iade edilir.</p>
+</div>
+<svg id="buz" viewBox="0 0 888 985"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f9ff" stop-opacity=".62"/><stop offset=".5" stop-color="#8fd0f2" stop-opacity=".34"/><stop offset="1" stop-color="#d5f2ff" stop-opacity=".66"/></linearGradient><clipPath id="kes"><path id="kesYol"/></clipPath></defs>
+  <g clip-path="url(#kes)"><rect width="888" height="985" rx="60" fill="url(#bg)"/>
+    <path d="M60 120L230 60M80 190L180 150M640 900L830 780M720 930L820 860M520 70L600 190L570 260M130 700L260 760L250 850" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".8" fill="none"/>
+    <rect x="8" y="8" width="872" height="969" rx="54" fill="none" stroke="#fff" stroke-width="16"/></g>
+  <path id="kenar" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+</svg>
+<div id="damlalar"></div>
+<div id="termo"><i id="isi"></i></div>
+<div id="ad"><span id="adY"></span></div>
+<svg id="imlec" viewBox="0 0 30 40"><path d="M2 2v30l8-7 5 13 7-3-5-12h11z" fill="#0e2a3d" stroke="#fff" stroke-width="2.5"/></svg>
+<div id="not"><span id="notY"></span></div>
+<div id="cap"></div>
+<div id="haplar"><span style="left:60px;top:1600px">✓ PDF'in bizden silinir</span><span style="right:60px;top:1700px">✓ Sendeki dosya kalır</span></div>
+<div id="kartim"><img src="__EMBLEM__"><h2>PDF'ten Word'e</h2><p>Baştan yazma.<br>Belgeni çöz, düzenle.</p><div class="n">Düzen belgeye göre değişebilir; göndermeden önce bir göz at.</div></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<div id="vitrin">
+  <div id="vUst">Buzu çözülecek daha çok iş var</div>
+  <div id="vBuyuk"><span id="vSay">0</span> araç</div>
+  <div id="vAlt">tek sitede, tarayıcında</div>
+  <div id="vKupler"></div>
+  <div id="vCta"><span>↗ Sözleşmeyle uğraşan arkadaşına gönder</span></div>
+  <div id="vBag"></div><div id="vAdres"></div>
+</div>
 <script>
-const M = ["<b>Madde 1.</b> İşbu sözleşme taraflar arasında düzenlenmiştir.", "<b>Madde 2.</b> Kira bedeli her ayın ilk haftasında ödenir.", "<b>Madde 3.</b> Teslim tarihi <span class='tar'>1 Mart</span> olarak belirlenmiştir.", "<b>Madde 4.</b> Taraflar bu şartları kabul eder."];
-const BELGE = (ek = "") => `<div style="font-size:40px;font-weight:900;text-align:center">KİRA SÖZLEŞMESİ</div>${M.map((m) => `<div class="mad kutuP ${ek}">${m}</div>`).join("")}<div class="satir" style="width:80%"></div><div class="satir" style="width:62%"></div>`;
-KIT.kur({
-  ad: "PDF'ten Word'e",
-  renk: { zemin: "#eef4ff", vurgu: "#1d4ed8", leke: "rgba(29,78,216,.15)", vzemin: "linear-gradient(#0b2a6f,#133b94)", vyazi: "#ffffff", vvurgu: "#60a5fa" },
-  html: `
-  <div class="kagit k" id="pdfK" data-gir="0.3" data-cik="9.2" data-fx="alt" style="left:170px;top:620px;width:740px;height:880px;padding:56px">${BELGE()}</div>
-  <div class="k" id="imlecYok" data-gir="4.0" data-cik="9.2" data-fx="pat" style="left:560px;top:1120px;font-size:90px">🚫</div>
-  <div class="damga" data-gir="6.6" data-cik="9.2" data-fx="pat" style="top:1380px"><span>✕ Tarihe tıklıyorsun, olmuyor</span></div>
-
-  <div class="kagit k" data-gir="9.3" data-cik="12.8" data-fx="sag" style="left:170px;top:620px;width:740px;height:880px;padding:56px;font-family:monospace">
-    <div style="font-size:34px;font-weight:700">Yeni belge</div><div id="daktilo" style="font-size:34px;line-height:1.7;margin-top:36px"></div></div>
-  <div class="damga" data-gir="11.3" data-cik="12.8" data-fx="pat" style="top:1380px"><span>✕ 6 sayfa baştan yazılır mı?</span></div>
-
-  <div class="kagit k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:170px;top:620px;width:740px;height:880px;padding:56px;overflow:hidden">${BELGE()}
-    <div style="position:absolute;left:96px;top:640px;background:#fff;border:3px solid #0b1220;rotate:-3deg;padding:10px 26px;font-size:40px;font-family:cursive">15 Nisan</div></div>
-  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1380px"><span>✕ Yama gibi duruyor</span></div>
-
-  <div class="kagit k" id="word" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:150px;top:620px;width:780px;height:880px;overflow:hidden">
-    <div id="serit" style="height:96px;background:#1d4ed8;color:#fff;display:flex;align-items:center;gap:28px;padding:0 36px;font-size:34px;font-weight:900"><span>W</span><span style="font-weight:700;font-size:28px">Kira_Sozlesmesi_Moda_Sokak.docx</span></div>
-    <div style="padding:42px 48px">${BELGE("canli")}</div>
-    <div id="tara" style="position:absolute;left:0;width:100%;height:10px;background:#3b82f6;box-shadow:0 0 40px 14px rgba(59,130,246,.45)"></div>
-  </div>
-
-  <div class="kart k" data-gir="30.1" data-fx="sag" style="left:120px;top:720px;width:840px;height:500px;padding:54px">
-    <div style="font-size:30px;font-weight:700;color:#64748b">Ev sahibi · mesaj</div>
-    <div style="margin-top:34px;background:#f1f5f9;border-radius:30px;padding:34px;font-size:40px;font-weight:700">Yeni tarihli sözleşme geldi mi?</div>
-    <div id="cevap" style="margin-top:28px;margin-left:130px;background:#dcfce7;border-radius:30px;padding:34px;font-size:40px;font-weight:800">Gönderdim 👍</div></div>`,
-  metin: [
-    [0, 3.0, "Tek bir tarih<br><em>değişecek.</em>"],
-    [3.0, 6.4, "Ama elinde<br>sadece <em>PDF</em> var."],
-    [6.4, 9.2, "Yazıya<br><b>dokunamıyorsun.</b>"],
-    [9.2, 12.8, "“Baştan<br>yazsam?”"],
-    [12.8, 16.0, "“Üstüne yazıp<br>fotoğraflasam?”"],
-    [16.0, 18.7, "Belgeyi yeniden<br><em>yazılabilir</em> yap."],
-    [18.7, 21.6, "PDF girer,<br><em>Word çıkar.</em>"],
-    [21.6, 25.2, "Çevirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
-    [25.2, 30.0, "Tarihi değiştir.<br><em>Bitti.</em>"],
-    [30.0, 35, "Beş dakikalık işe<br><em>akşamını verme.</em>"],
-  ],
-  cozum: 18.6,
-  haplar: { bas: 21.8, bit: 29.9, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "Word'de açılır"] },
-  sonBas: 33.2,
-  sonBitis: 37.4,
-  son: { baslik: "Baştan yazma.<br><em>Düzenle.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Düzen belgeye göre değişebilir; göndermeden önce bir göz at." },
-  vitrin: { bicim: "donen", ust: "Word sadece bir yön.", alt: "tek sitede, tarayıcında.", cta: "↗ Sözleşmeyle uğraşan birine gönder", araclar: ["PDF Düzenle", "Word'den PDF'e", "PDF'ten Excel'e", "PDF İmzala", "PDF Birleştir", "PDF Sıkıştır", "PDF Karşılaştır", "Dilekçe Şablonları", "PDF Şifrele", "PDF'ten Metne"] },
-  sesler: [[4.0, "tik"], [6.7, "olumsuz"], [11.3, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [23.9, "basari"], [26.3, "tik"], [27.9, "basari"], [31.8, "tik"]],
-  kontrol: [1.8, 7.4, 11.9, 15.1, 20.6, 23.6, 28.8, 32.4, 34.6],
-  ciz(t, u) {
-    const tam = "KİRA SÖZLEŞMESİ\nMadde 1. İşbu sözl";
-    u.$("daktilo").innerText = tam.slice(0, Math.floor(u.gec(t, 9.8, 12.4) * tam.length)) + (Math.floor(t * 3) % 2 ? "▌" : "");
-    u.$("pdfK").style.translate = `${u.sars(t, 4.2, 16) + u.sars(t, 5.4, 16)}px 0`;
-    const p = u.yum2(u.gec(t, 19.8, 23.8));
-    u.$("tara").style.top = 96 + p * 780 + "px";
-    u.$("tara").style.opacity = p > 0 && p < 1 ? 1 : 0;
-    document.querySelectorAll(".canli").forEach((el, i) => {
-      const v = p > (i + 1) / 6;
-      el.style.borderColor = v && t < 29 ? "#93c5fd" : "transparent";
-      el.style.borderStyle = "dashed";
-      el.style.transform = `translateX(${Math.sin(Math.PI * u.gec(p, (i + 1) / 6, (i + 1) / 6 + 0.12)) * 18}px)`;
-    });
-    const tar = document.querySelector("#word .tar");
-    const sil = u.gec(t, 26.0, 26.8), yaz = u.gec(t, 27.0, 27.9);
-    const eski = "1 Mart", yeni = "15 Nisan";
-    tar.textContent = t < 26.8 ? eski.slice(0, Math.ceil(eski.length * (1 - sil))) : yeni.slice(0, Math.round(yeni.length * yaz));
-    tar.style.background = t >= 25.6 ? (t >= 27.9 ? "#bbf7d0" : "#bfdbfe") : "transparent";
-    tar.style.fontWeight = "900";
-    tar.style.borderRight = t >= 25.6 && t < 28.4 && Math.floor(t * 3) % 2 ? "4px solid #1d4ed8" : "4px solid transparent";
-    const c = u.yay(u.gec(t, 31.6, 32.4));
-    u.$("cevap").style.transform = `scale(${c})`;
-  },
-});
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum, altyazi } = ORTAK;
+const S = 31.4;
+const VITRIN_ADLARI = ["Word'den PDF'e", "PDF'ten Excel'e", "PDF'ten PowerPoint'e", "PDF'ten Metne", "PDF Düzenle", "PDF İmzala", "PDF Birleştir", "PDF Sıkıştır", "PDF Çeviri", "PDF Şifrele"];
+$("damlalar").innerHTML = Array.from({ length: 34 }, () => `<div class="damla"></div>`).join("");
+const METIN = [
+  [0, 3.6, "Taşınma günü<br><em>değişti.</em>"],
+  [3.6, 9.0, "Elinde yalnız PDF.<br><b>Yazı buz gibi.</b>"],
+  [9.0, 13.4, "Baştan mı yazacaksın?<br><b>Beş sayfa…</b>"],
+  [13.4, 17.4, "Gerek yok.<br><em>Word'e çevir.</em>"],
+  [17.4, 22.6, "Çevirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+  [22.6, 27.0, "Buz çözüldü.<br><em>Tarihi yaz.</em>"],
+];
+function govde(t) {
+  $("marka").style.color = "#0e2a3d";
+  altyazi(t, METIN, $("cap"), "alt");
+  $("cap").style.display = t < 27.0 ? "block" : "none";
+  $("cap").style.fontSize = t >= 17.4 && t < 22.6 ? "64px" : "82px";
+  const erime = yum2(gec(t, 17.0, 22.6));
+  $("fon").style.background = `linear-gradient(180deg, rgb(${Math.round(ara(214, 255, erime))},${Math.round(ara(238, 241, erime))},${Math.round(ara(250, 222, erime))}), rgb(${Math.round(ara(150, 255, erime))},${Math.round(ara(201, 205, erime))},${Math.round(ara(229, 160, erime))}))`;
+  const gir = yay(gec(t, 0.3, 1.4));
+  $("sayfa").style.transform = `translateY(${(1 - gir) * 1300}px)`;
+  // buz: 2.8'de yukarıdan iner, 17'den sonra dalgalı bir hatla yukarıdan aşağı erir
+  const don = yum(gec(t, 2.6, 4.0));
+  $("buz").style.opacity = don * (1 - gec(t, 22.4, 22.8));
+  $("buz").style.transform = `translateY(${(1 - gir) * 1300}px) scale(${1 + (1 - don) * 0.12})`;
+  const ust = -80 + erime * 1100;
+  let yol = `M-20 ${ust}`;
+  for (let x = 0; x <= 900; x += 60) yol += `Q${x + 30} ${ust + Math.sin(x * 0.037 + t * 3) * 38 * kis(erime * 6)} ${x + 60} ${ust}`;
+  $("kenar").setAttribute("d", yol);
+  $("kenar").style.opacity = erime > 0.01 && erime < 0.99 ? 1 : 0;
+  $("kesYol").setAttribute("d", yol + "L960 1200L-20 1200Z");
+  [...$("damlalar").children].forEach((e, i) => {
+    const calis = t >= 17.4 && t < 22.9;
+    const p = (t * (0.7 + tohum(i) * 0.5) + tohum(i * 5)) % 1;
+    e.style.opacity = calis ? 1 - p * p : 0;
+    e.style.left = 110 + tohum(i * 3) * 850 + "px";
+    e.style.top = 590 + Math.max(0, ust) + p * p * 620 + "px";
+  });
+  $("termo").style.opacity = t >= 15.6 && t < 24 ? 1 : 0;
+  $("isi").style.height = ara(60, 560, yum2(gec(t, 15.8, 22.4))) + "px";
+  $("ad").style.display = t >= 1.2 && t < 27 ? "block" : "none";
+  $("adY").textContent = t < 21.4 ? "Kira_Sozlesmesi_Cinar8.pdf" : "Kira_Sozlesmesi_Cinar8.docx";
+  $("adY").style.background = t < 21.4 ? "#0e2a3d" : "#1d5fbf";
+  $("ad").style.transform = `scale(${1 + 0.25 * Math.sin(Math.PI * gec(t, 21.4, 21.9))})`;
+  // imleç: buza vurup seker, sonra tarihi seçer
+  let ix = 1120, iy = 1500, iv = 0;
+  if (t >= 4.4 && t < 9.4) {
+    iv = 1;
+    const vur = (a) => Math.sin(Math.PI * gec(t, a, a + 0.9));
+    const y = vur(4.8) + vur(6.2) + vur(7.6);
+    ix = 900 - y * 380; iy = 1340 - y * 280;
+  } else if (t >= 22.8 && t < 27) {
+    iv = 1;
+    const p = yum2(gec(t, 22.8, 23.7));
+    ix = ara(950, 520, p); iy = ara(1500, 1148, p);
+  }
+  $("imlec").style.opacity = iv; $("imlec").style.left = ix + "px"; $("imlec").style.top = iy + "px";
+  $("notY").textContent = t < 11.2 ? "✕ Seçilmiyor" : "✕ Elle yazarsan yanlış çıkar";
+  const nv = t >= 6.0 && t < 13.2;
+  $("not").style.display = nv ? "block" : "none";
+  $("not").style.transform = `scale(${yay(gec(t, t < 11.2 ? 6.0 : 11.2, (t < 11.2 ? 6.0 : 11.2) + 0.7))})`;
+  // tarih düzeltme
+  const secili = t >= 23.8 && t < 24.4;
+  const yeni = "15 Mart";
+  const tr = $("tarih");
+  if (t < 24.4) tr.innerHTML = "1 Mart";
+  else tr.innerHTML = yeni.slice(0, Math.round(yeni.length * gec(t, 24.4, 25.4))) + (t < 26.2 && Math.floor(t * 3) % 2 ? '<span class="kursor"></span>' : "");
+  tr.style.background = secili ? "#9fd0ff" : t >= 25.4 ? "#ffe3b8" : "transparent";
+  const yumusa = t >= 22.6 && t < 24 ? Math.sin((t - 22.6) * 12) * (24 - t) * 0.5 : 0;
+  $("p4").style.transform = `translateX(${yumusa}px)`;
+  ORTAK.hapCiz(t, $("haplar"), 18.2, 27.0);
+  const kv = t >= 26.9;
+  $("kartim").style.display = kv ? "block" : "none";
+  if (kv) { const p = yay(gec(t, 27.0, 28.0)); $("kartim").style.transform = `perspective(1800px) rotateX(${(1 - p) * 80}deg)`; $("kartim").style.opacity = kis((t - 26.9) / 0.2); }
+}
+// kapanış: araç adları buz küplerinden birer birer çözülür
+$("vKupler").innerHTML = VITRIN_ADLARI.map((a, i) => `<div class="kup" style="left:${i % 2 ? 555 : 95}px;top:${550 + Math.floor(i / 2) * 158}px;background:#fff7ec;color:#0e2a3d"><span>${a}</span><i></i></div>`).join("");
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  $("vitrin").style.opacity = kis(x / 0.3);
+  ORTAK.vitrinOrtak(x);
+  $("marka").style.color = "#fff";
+  [...$("vKupler").children].forEach((e, i) => {
+    const a = 0.3 + i * 0.06, e1 = yum2(gec(x, 0.9 + i * 0.2, 1.5 + i * 0.2));
+    e.style.transform = `scale(${yay(gec(x, a, a + 0.7)) * (1 + 0.07 * Math.sin(Math.PI * gec(x, 1.4 + i * 0.2, 1.8 + i * 0.2)))})`;
+    e.querySelector("i").style.transform = `scaleY(${1 - e1})`;
+  });
+}
+window.META = {
+  sure: S + 5.5, cozum: 13.4, hap: 18.2, vitrin: S,
+  sesler: [[0.6, "tik"], [5.25, "tik"], [6.65, "tik"], [8.05, "olumsuz"], [11.2, "olumsuz"], [13.6, "gecis"], [21.4, "basari"], [24.4, "tik"], [24.8, "tik"], [25.5, "basari"], [27.0, "gecis"]],
+  kontrol: [2.0, 5.3, 8.2, 12.0, 19.0, 21.0, 23.9, 26.0, 29.6, S + 1.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
 </script>
