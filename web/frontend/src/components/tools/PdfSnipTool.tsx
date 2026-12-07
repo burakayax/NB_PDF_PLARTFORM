@@ -103,10 +103,10 @@ const L = {
     settings: "Kesit ayarları",
     imgFormat: "Görsel biçimi",
     imgFormatHint: "Kesitin görsel biçimi. PDF çıktısı aşağıdaki «Çıktı» bölümünden alınır.",
-    qualityHint: "Yüksek çözünürlük baskıda daha net, dosya daha büyük olur.",
+    qualityHint: "Bastıracaksanız net olanı seçin.",
     dlOne: "Bu kesiti görsel olarak indir",
     rmOne: "Bu kesiti listeden çıkar",
-    quality: "Çözünürlük",
+    quality: "Resim ne kadar net olsun?",
     format: "Biçim",
     failed: "İşlem başarısız oldu. Lütfen tekrar deneyin.",
     encrypted: "Bu PDF şifre korumalı; önce kilidini kaldırın.",
@@ -815,6 +815,7 @@ export function PdfSnipTool({ language, initialFile }: { language: Language; ini
               <div className="flex flex-col gap-1">
                 <span className="text-[12px] font-medium text-slate-400">{t.quality}</span>
                 <DropMenu
+                  narrow
                   label={t.quality}
                   value={String(scaleMul)}
                   onChange={(v) => setScaleMul(Number(v))}

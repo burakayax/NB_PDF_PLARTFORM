@@ -8065,23 +8065,17 @@ function App() {
                         {selectedFeature.id === "html-to-pdf" ? (
                           <div className="field field--full">
                             <span>
-                              {language === "tr" ? "HTML'den PDF'e" : "HTML'den PDF'e"}
+                              {language === "tr" ? "Ne PDF olacak?" : "What should become a PDF?"}
                             </span>
-                            <div className="mb-2 flex flex-wrap gap-2">
-                              <button
-                                type="button"
-                                className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${htmlToPdfMode === "url" ? "bg-nb-primary/25 text-nb-accent" : "bg-white/5 text-nb-muted"}`}
-                                onClick={() => setHtmlToPdfMode("url")}
-                              >
-                                URL
-                              </button>
-                              <button
-                                type="button"
-                                className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${htmlToPdfMode === "html" ? "bg-nb-primary/25 text-nb-accent" : "bg-white/5 text-nb-muted"}`}
-                                onClick={() => setHtmlToPdfMode("html")}
-                              >
-                                HTML
-                              </button>
+                            <div className="mb-2">
+                              <DropMenu
+                                value={htmlToPdfMode}
+                                onChange={(v) => setHtmlToPdfMode(v)}
+                                options={[
+                                  { id: "url", text: language === "tr" ? "Bir web sayfası" : "A web page", hint: language === "tr" ? "Adresini yapıştırırsınız" : "You paste its address" },
+                                  { id: "html", text: language === "tr" ? "Sayfa kodu" : "Page code", hint: language === "tr" ? "HTML kodunu yapıştırırsınız" : "You paste HTML code" },
+                                ]}
+                              />
                             </div>
                             {htmlToPdfMode === "url" ? (
                               <input
@@ -8104,8 +8098,8 @@ function App() {
                             )}
                             <span className="field-hint">
                               {language === "tr"
-                                ? "Bir sayfa adresi veya ham HTML verin. İşlem sunucu üzerinde yapılır."
-                                : "Provide a page URL or raw HTML. Processing runs on the server."}
+                                ? "Sayfa sunucumuzda açılıp PDF'e çevrilir."
+                                : "The page is opened on our server and turned into a PDF."}
                             </span>
                           </div>
                         ) : null}

@@ -370,7 +370,7 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
     [
       PICK_TR(),
       { title: "Ne taşıdığını gör", detail: "Belgede gizli duran bilgiler listelenir: yazar adı, kullanılan program, tarihler ve fotoğrafların çekildiği yer." },
-      { title: "«Üstveriyi temizle» de", detail: "Tüm bu izler silinir; istersen gömülü fotoğrafların konum bilgisi de temizlenir." },
+      { title: "«Gizli bilgileri sil» de", detail: "Tüm bu izler silinir; istersen belgedeki fotoğrafların konum bilgisi de silinir." },
       TR_DOWNLOAD,
     ],
     [

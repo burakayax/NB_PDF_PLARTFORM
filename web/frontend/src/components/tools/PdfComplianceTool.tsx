@@ -167,7 +167,7 @@ export function PdfComplianceTool({ language }: { language: Language }) {
           <input type="checkbox" checked={useSize} onChange={(e) => setUseSize(e.target.checked)} />
           {tr ? "En fazla dosya boyutu:" : "Max file size:"}
           <input
-            className="w-20 rounded-md border border-white/10 bg-transparent px-2 py-1"
+            className="!w-24 rounded-md border border-white/10 bg-transparent px-2 py-1"
             inputMode="decimal"
             value={sizeMb}
             onChange={(e) => setSizeMb(e.target.value)}
@@ -183,7 +183,7 @@ export function PdfComplianceTool({ language }: { language: Language }) {
         <label className="flex flex-wrap items-center gap-2 text-[13px] text-slate-200">
           <input type="checkbox" checked={usePages} onChange={(e) => setUsePages(e.target.checked)} />
           {tr ? "En fazla sayfa sayısı:" : "Max page count:"}
-          <input className="w-20 rounded-md border border-white/10 bg-transparent px-2 py-1" inputMode="numeric" value={pages} onChange={(e) => setPages(e.target.value)} aria-label={tr ? "sayfa" : "pages"} />
+          <input className="!w-24 rounded-md border border-white/10 bg-transparent px-2 py-1" inputMode="numeric" value={pages} onChange={(e) => setPages(e.target.value)} aria-label={tr ? "sayfa" : "pages"} />
         </label>
         <label className="flex items-center gap-2 text-[13px] text-slate-200">
           <input type="checkbox" checked={a4Only} onChange={(e) => setA4Only(e.target.checked)} />
@@ -191,7 +191,7 @@ export function PdfComplianceTool({ language }: { language: Language }) {
         </label>
         <label className="flex items-center gap-2 text-[13px] text-slate-200">
           <input type="checkbox" checked={requireText} onChange={(e) => setRequireText(e.target.checked)} />
-          {tr ? "Seçilebilir (aranabilir) metin olmalı" : "Selectable (searchable) text required"}
+          {tr ? "Yazılar seçilebilir olmalı (resim gibi taranmış olmasın)" : "Selectable (searchable) text required"}
         </label>
         <p className="text-[12px] text-slate-400">
           {tr

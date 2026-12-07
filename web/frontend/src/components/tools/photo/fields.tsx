@@ -86,9 +86,11 @@ const FIRST_SHOWN = 6;
  * (Adı eski açılır menüden kaldı.) 8'den uzun listede ilk altısı + "Tümünü göster".
  */
 export function DropMenu<T extends string | number>({
-  value, options, onChange, disabled, label,
+  value, options, onChange, disabled, label, narrow,
 }: {
   value: T; options: MenuOption<T>[]; onChange: (v: T) => void; disabled?: boolean; label?: string;
+  /** Dar yan panelde kartlar alt alta durur. */
+  narrow?: boolean;
 }) {
   const [all, setAll] = useState(false);
   const lang = typeof document !== "undefined" ? document.documentElement.lang : "tr";
@@ -104,7 +106,7 @@ export function DropMenu<T extends string | number>({
   };
   const shown = !long || all ? options : picked && !first.includes(picked) ? [...first.slice(0, FIRST_SHOWN - 1), picked] : first;
   const longest = Math.max(...options.map((o) => Math.max(o.text.length, (o.hint?.length ?? 0) / 2)));
-  const grid = longest <= 14 && options.every((o) => !o.hint || o.hint.length <= 28) ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2";
+  const grid = narrow ? "grid-cols-1" : longest <= 14 && options.every((o) => !o.hint || o.hint.length <= 28) ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2";
   return (
     <div>
       <div role="radiogroup" aria-label={label} className={`grid gap-2 ${grid}`}>

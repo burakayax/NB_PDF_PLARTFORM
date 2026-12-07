@@ -902,6 +902,15 @@ textarea {
 }
 
 /* Onay kutusu satırı: kutu solda, açıklama yanında (hedef boyut → görüntüye çevirme izni). */
+/* Alan içindeki onay kutusu yazısının yanında kalır (metin kutusu gibi genişlemez). */
+.field input[type="checkbox"],
+.field input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  padding: 0;
+}
+
 .field--checkbox {
   flex-direction: row;
   align-items: flex-start;
