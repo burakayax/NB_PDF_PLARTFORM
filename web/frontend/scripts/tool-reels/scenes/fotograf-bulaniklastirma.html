@@ -57,22 +57,22 @@ body{width:1080px;height:1920px;overflow:hidden;background:#e7e4f2;color:#1f1a3a
 <div id="foto"><div id="fi"></div><div class="kapa" id="k0"></div><div class="kapa" id="k1"></div><div class="sel" id="s0"><i style="left:-12px;top:-12px"></i><i style="right:-12px;top:-12px"></i><i style="left:-12px;bottom:-12px"></i><i style="right:-12px;bottom:-12px"></i></div><div class="sel" id="s1"><i style="left:-12px;top:-12px"></i><i style="right:-12px;top:-12px"></i><i style="left:-12px;bottom:-12px"></i><i style="right:-12px;bottom:-12px"></i></div><div id="bayrak"></div></div>
 <div id="pnl"><div class="et">GİZLEME BİÇİMİ</div><div class="r"><div class="ch" id="c0">Mozaik</div><div class="ch" id="c1">Bulanıklık</div><div class="ch" id="c2">Siyah kutu</div></div></div>
 <div id="uy">⚠ Gizlenen alan geri getirilemez. Önce kopyasını sakla.</div>
-<div id="ilan">Satılık araç · ilan hazır<small>✓ Plaka ve komşunun yüzü gizli</small></div>
+<div id="ilan">Satılık araç · ilan hazır<small>✓ Plaka ve telefon numarası gizli</small></div>
 <div id="haplar"><span style="left:60px;top:1514px">✓ Cihazından çıkmaz</span><span style="left:480px;top:1514px">✓ Kontrol sende</span><span style="left:60px;top:1590px">✓ Sadece sende kalır</span></div>
 <div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
-<div id="son"><div class="iz"></div><div id="sk"><div class="ad">Fotoğraf<br>Bulanıklaştırma</div><div class="tx">Yüzü, plakayı ya da kimlik numarasını mozaik, bulanıklık veya siyah kutuyla gizle.</div><div class="gz">Fotoğrafın cihazından çıkmaz.<br>Kontrol sende.</div><div class="ms" id="msk"></div></div><div id="sonsite">pdfplatform.app</div></div>
+<div id="son"><div class="iz"></div><div id="sk"><div class="ad">Fotoğraf<br>Bulanıklaştırma</div><div class="tx">Plakayı, telefon numarasını ya da kimlik numarasını mozaik, bulanıklık veya siyah kutuyla gizle.</div><div class="gz">Fotoğrafın cihazından çıkmaz.<br>Kontrol sende.</div><div class="ms" id="msk"></div></div><div id="sonsite">pdfplatform.app</div></div>
 <div id="vitrin"><div id="vUst">MOZAİK DUVAR</div><div id="vBuyuk"><span id="vSay">0</span> araç</div><div id="vAlt">tek sitede, tarayıcında</div><div id="vT"></div><div id="vCta"><span>↗ İlan veren arkadaşına gönder</span></div><div id="vBag"></div><div id="vAdres"></div></div>
 <script>
 document.documentElement.lang = "tr";
 const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
 const S = 34.0;
 const VITRIN_ADLARI = ["Fotoğraf Kırpma", "Resme Yazı Ekleme", "Resme Filigran Ekleme", "Resme Çerçeve Ekleme", "Fotoğraf Döndürme", "Online Fotoğraf Düzenleme", "Fotoğraf Kolajı Yapma", "Resim Büyütme"];
-$("fi").innerHTML = `<svg viewBox="0 0 160 100" preserveAspectRatio="none"><rect width="160" height="100" fill="#cfe6f2"/><rect y="62" width="160" height="38" fill="#8d8a99"/><rect x="0" y="30" width="160" height="34" fill="#d9c9b3"/><rect x="116" y="34" width="30" height="30" fill="#8cc4e0" stroke="#fff" stroke-width="2"/><circle cx="131" cy="48" r="6" fill="#f2b48b"/><path d="M123 60c1-8 4-11 8-11s7 3 8 11z" fill="#3a4a8a"/><path d="M26 78l8-18c2-4 5-6 9-6h74c4 0 7 2 9 6l8 18v14H26z" fill="#c8312f"/><path d="M44 62h72l5 12H39z" fill="#9fd0ea"/><circle cx="48" cy="92" r="9" fill="#222"/><circle cx="48" cy="92" r="4" fill="#bbb"/><circle cx="116" cy="92" r="9" fill="#222"/><circle cx="116" cy="92" r="4" fill="#bbb"/><rect x="62" y="76" width="36" height="10" rx="1.5" fill="#fff" stroke="#222" stroke-width=".8"/><text x="80" y="84" text-anchor="middle" font-family="Consolas,monospace" font-size="5.2" font-weight="700" fill="#222">34 ABC 123</text><rect x="62" y="76" width="4" height="10" fill="#1d4ed8"/></svg>`;
-// gizlenecek bölgeler: (foto içi piksel) plaka ve komşu yüzü; foto kutusu 900x558 içeriği
+$("fi").innerHTML = `<svg viewBox="0 0 160 100" preserveAspectRatio="none"><rect width="160" height="100" fill="#cfe6f2"/><rect y="62" width="160" height="38" fill="#8d8a99"/><rect x="0" y="30" width="160" height="34" fill="#d9c9b3"/><rect x="114" y="30" width="36" height="32" fill="#8cc4e0" stroke="#fff" stroke-width="2"/><rect x="118" y="38" width="28" height="16" fill="#fffbe0" stroke="#d6a400" stroke-width=".8"/><text x="132" y="46" text-anchor="middle" font-family="Consolas,monospace" font-size="5.2" font-weight="700" fill="#222">0532 123</text><text x="132" y="52" text-anchor="middle" font-family="Consolas,monospace" font-size="5.2" font-weight="700" fill="#222">45 67</text><path d="M26 78l8-18c2-4 5-6 9-6h74c4 0 7 2 9 6l8 18v14H26z" fill="#c8312f"/><path d="M44 62h72l5 12H39z" fill="#9fd0ea"/><circle cx="48" cy="92" r="9" fill="#222"/><circle cx="48" cy="92" r="4" fill="#bbb"/><circle cx="116" cy="92" r="9" fill="#222"/><circle cx="116" cy="92" r="4" fill="#bbb"/><rect x="62" y="76" width="36" height="10" rx="1.5" fill="#fff" stroke="#222" stroke-width=".8"/><text x="80" y="84" text-anchor="middle" font-family="Consolas,monospace" font-size="5.2" font-weight="700" fill="#222">34 ABC 123</text><rect x="62" y="76" width="4" height="10" fill="#1d4ed8"/></svg>`;
+// gizlenecek bölgeler: (foto içi piksel) plaka ve telefon notu; foto kutusu 900x558 içeriği
 const SX = 900 / 160, SY = 558 / 100;
-const R0 = [62 * SX - 8, 76 * SY - 6, 36 * SX + 16, 10 * SY + 12], R1 = [124 * SX, 41 * SY, 14 * SX, 14 * SY];
+const R0 = [62 * SX - 8, 76 * SY - 6, 36 * SX + 16, 10 * SY + 12], R1 = [118 * SX - 6, 38 * SY - 6, 28 * SX + 12, 16 * SY + 12];
 function mozaik(el, r, cols, rows, pal) { el.style.left = r[0] + "px"; el.style.top = r[1] + "px"; el.style.width = r[2] + "px"; el.style.height = r[3] + "px"; el.innerHTML = `<div class="tl" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">${Array.from({ length: cols * rows }, (_, i) => `<b style="background:${pal[Math.floor(tohum(i * 13 + cols) * pal.length)]}"></b>`).join("")}</div>`; }
-const PLAKA_PAL = ["#f2f2f2", "#d8d8d8", "#9a9a9a", "#bfbfbf", "#e8e8e8", "#7e7e7e"], YUZ_PAL = ["#f2b48b", "#d99a6c", "#3a4a8a", "#8cc4e0", "#e8a678"];
+const PLAKA_PAL = ["#f2f2f2", "#d8d8d8", "#9a9a9a", "#bfbfbf", "#e8e8e8", "#7e7e7e"], YUZ_PAL = ["#fffbe0", "#e6d9a0", "#555", "#222", "#f2f2f2"];
 $("k0").style.display = $("k1").style.display = "block";
 const sel0 = $("s0"), sel1 = $("s1");
 function setSel(e, r, p) { e.style.left = r[0] + "px"; e.style.top = r[1] + "px"; e.style.width = r[2] * p + "px"; e.style.height = r[3] * p + "px"; }
@@ -82,10 +82,10 @@ $("vT").innerHTML = VITRIN_ADLARI.map((a, i) => `<div class="ty" id="ty${i}" sty
 $("msk").innerHTML = Array.from({ length: 80 }, (_, j) => `<b style="background:${["#7e78b0", "#b6f23a", "#4b4580", "#1f1a3a"][Math.floor(tohum(j * 7) * 4)]}"></b>`).join("");
 const METIN = [
   [0.3, 5.0, ["<div>Araç ilanı hazır:</div>", "<div><b>plaka açıkta.</b></div>"]],
-  [5.0, 10.4, ["<div>Arkada komşunun</div>", "<div><b>yüzü</b> de var.</div>"]],
+  [5.0, 10.4, ["<div>Cama yapışık notta</div>", "<div><b>telefon</b> açıkta.</div>"]],
   [10.4, 17.0, ["<div>Dikdörtgen çiz,</div>", "<div><i>mozaik seç.</i></div>"]],
   [17.0, 22.4, ["<div>Bulanıklık ya da</div>", "<div><i>siyah kutu.</i></div>"]],
-  [22.4, 27.0, ["<div>İkinci alan:</div>", "<div><i>yüzü gizle.</i></div>"]],
+  [22.4, 27.0, ["<div>İkinci alan:</div>", "<div><i>numarayı gizle.</i></div>"]],
   [27.0, 31.0, ["<div>İlan</div>", "<div><i>paylaşıma hazır.</i></div>"]],
 ];
 function govde(t) {
@@ -96,7 +96,7 @@ function govde(t) {
   const g = yay(gec(t, 0.3, 1.3)), c = yum2(gec(t, 30.6, 31.2));
   $("foto").style.display = t < 31.2 ? "block" : "none"; $("foto").style.transform = `translateX(${(1 - g) * -1300 - c * 1300}px)`;
   const bf = $("bayrak");
-  if (t < 10.4) { const a = t < 5 ? 2.2 : 6.0, bp = yum(gec(t, a, a + 0.4)); bf.style.opacity = bp * (t < 5 ? 1 : 1); bf.textContent = t < 5 ? "✕ Plaka görünüyor" : "✕ Yüz görünüyor"; const r = t < 5 ? R0 : R1; bf.style.left = r[0] + "px"; bf.style.top = (r[1] - 60) + "px"; bf.style.transform = `translateX(${sars(a)}px)`; } else bf.style.opacity = 0;
+  if (t < 10.4) { const a = t < 5 ? 2.2 : 6.0, bp = yum(gec(t, a, a + 0.4)); bf.style.opacity = bp * (t < 5 ? 1 : 1); bf.textContent = t < 5 ? "✕ Plaka görünüyor" : "✕ Numara görünüyor"; const r = t < 5 ? R0 : R1; bf.style.left = r[0] + "px"; bf.style.top = (r[1] - 60) + "px"; bf.style.transform = `translateX(${sars(a)}px)`; } else bf.style.opacity = 0;
   // seçim 1 (plaka): 11.0 çizilir; kapa: mozaik 13.4–17.4, bulanık 17.4–20, siyah 20–22.4, sonra bırak mozaik
   const sp = yum2(gec(t, 11.0, 12.4));
   setSel(sel0, R0, sp); sel0.style.opacity = t >= 11.0 && t < 13.4 ? 1 : 0;
@@ -112,7 +112,7 @@ function govde(t) {
     k0.style.clipPath = `inset(0 ${100 - yum2(gec(t, 13.4, 14.4)) * 100}% 0 0)`;
     if (t >= 17.4 && t < 17.9) k0.style.clipPath = `inset(0 ${100 - yum2(gec(t, 17.4, 17.9)) * 100}% 0 0)`; else if (t >= 20.0 && t < 20.5) k0.style.clipPath = `inset(0 ${100 - yum2(gec(t, 20.0, 20.5)) * 100}% 0 0)`; else if (t >= 22.4 && t < 22.9) k0.style.clipPath = `inset(0 ${100 - yum2(gec(t, 22.4, 22.9)) * 100}% 0 0)`; else if (t >= 14.4) k0.style.clipPath = "none";
   }
-  // seçim 2 (yüz): 23.0 çiz, 24.6 mozaik
+  // seçim 2 (numara): 23.0 çiz, 24.6 mozaik
   const sp2 = yum2(gec(t, 23.0, 24.2)); setSel(sel1, R1, sp2); sel1.style.opacity = t >= 23.0 && t < 24.6 ? 1 : 0;
   const k1 = $("k1"); k1.style.opacity = t >= 24.6 ? 1 : 0; if (t >= 24.6 && !k1.dataset.m) { mozaik(k1, R1, 6, 6, YUZ_PAL); k1.dataset.m = "1"; }
   k1.style.clipPath = t >= 24.6 && t < 25.3 ? `inset(0 ${100 - yum2(gec(t, 24.6, 25.3)) * 100}% 0 0)` : "none";

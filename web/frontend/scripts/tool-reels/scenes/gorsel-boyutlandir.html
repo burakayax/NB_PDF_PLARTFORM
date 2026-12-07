@@ -54,7 +54,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0a4fa8;color:#fff;fo
 <div id="foto"></div>
 <div id="cerceve"><i style="left:-18px;top:-18px"></i><i style="right:-18px;top:-18px"></i><i style="left:-18px;bottom:-18px"></i><i style="right:-18px;bottom:-18px"></i></div>
 <svg id="svg" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
-<div id="damga">✕ YÜZLER YAMUK</div>
+<div id="damga">✕ ŞEKİLLER YAMUK</div>
 <div id="chipKirp">Fazlası kırpılır</div>
 <div id="panel">
   <div class="et">HAZIR ÖLÇÜLER</div>
@@ -89,16 +89,16 @@ const S = 36.4;
 const VITRIN_ADLARI = ["Başvuru Fotoğrafı Hazırla", "Fotoğraf Kırpma", "Fotoğraf Sıkıştır", "Toplu Resim Boyutlandırma", "Resim Büyütme", "Resim DPI Değiştirme", "Fotoğraf Baskı Boyutu", "Instagram Fotoğraf Bölme"];
 const CUBUK_BOY = [820, 560, 700, 880, 520, 740, 640, 780];
 
-// iki arkadaş (4:3, örnek çizim)
-$("foto").innerHTML = `<svg viewBox="0 0 160 120" preserveAspectRatio="none"><defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd7a8"/><stop offset=".6" stop-color="#9fd4f0"/></linearGradient></defs><rect width="160" height="120" fill="url(#gk)"/><circle cx="130" cy="26" r="11" fill="#fff3c4"/><rect y="84" width="160" height="36" fill="#2f8fb5"/><path d="M0 84h160" stroke="#fff" stroke-opacity=".5"/><g><circle cx="48" cy="52" r="17" fill="#f2b48b"/><path d="M31 49a17 17 0 0 1 34 0c-6-8-26-8-34 0z" fill="#3b2a22"/><path d="M14 120c2-26 14-38 34-38s32 12 34 38z" fill="#ef6a54"/></g><g><circle cx="108" cy="50" r="17" fill="#e8a678"/><path d="M91 48a17 17 0 0 1 34 0c-6-7-26-7-34 0z" fill="#6d3c1f"/><path d="M74 120c2-26 14-38 34-38s32 12 34 38z" fill="#2aa6a0"/></g><circle cx="42" cy="54" r="2" fill="#2b1d17"/><circle cx="54" cy="54" r="2" fill="#2b1d17"/><circle cx="102" cy="52" r="2" fill="#2b1d17"/><circle cx="114" cy="52" r="2" fill="#2b1d17"/><path d="M42 61q6 5 12 0M102 59q6 5 12 0" fill="none" stroke="#2b1d17" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+// iki plaj topu (4:3, örnek çizim)
+$("foto").innerHTML = `<svg viewBox="0 0 160 120" preserveAspectRatio="none"><defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd7a8"/><stop offset=".6" stop-color="#9fd4f0"/></linearGradient></defs><rect width="160" height="120" fill="url(#gk)"/><circle cx="130" cy="26" r="11" fill="#fff3c4"/><rect y="84" width="160" height="36" fill="#2f8fb5"/><path d="M0 84h160" stroke="#fff" stroke-opacity=".5"/><circle cx="46" cy="66" r="22" fill="#fff"/><path d="M46 44a22 22 0 0 1 22 22h-22z" fill="#ef6a54"/><path d="M24 66a22 22 0 0 1 22-22v22z" fill="#2aa6a0"/><path d="M46 88a22 22 0 0 1-22-22h22z" fill="#ef6a54"/><path d="M68 66a22 22 0 0 1-22 22v-22z" fill="#2aa6a0"/><circle cx="46" cy="66" r="4" fill="#fff"/><circle cx="110" cy="64" r="22" fill="#fff"/><path d="M110 42a22 22 0 0 1 22 22h-22z" fill="#f2b705"/><path d="M88 64a22 22 0 0 1 22-22v22z" fill="#3f6bb5"/><path d="M110 86a22 22 0 0 1-22-22h22z" fill="#f2b705"/><path d="M132 64a22 22 0 0 1-22 22v-22z" fill="#3f6bb5"/><circle cx="110" cy="64" r="4" fill="#fff"/></svg>`;
 $("vCubuklar").innerHTML = VITRIN_ADLARI.map((a, i) => `<div class="cubuk-t" style="top:${574 + i * 96}px"></div><div class="cubuk" style="top:${594 + i * 96}px">${a}</div>`).join("");
 $("svg").innerHTML = `<g stroke="#fff" stroke-width="3" fill="none"><line id="hl"/><line id="ha"/><line id="hb"/><line id="vl"/><line id="va"/><line id="vb"/></g><g font-family="Consolas,Liberation Mono,monospace" font-size="34" font-weight="800" text-anchor="middle"><rect id="hr" rx="8" fill="#0a4fa8" width="190" height="50"/><text id="ht" fill="#ffd23f"></text><rect id="vr" rx="8" fill="#0a4fa8" width="170" height="50"/><text id="vt" fill="#ffd23f"></text></g>`;
 
 const METIN = [
   [0.3, 5.0, ["NOT 1", "Instagram <em>kare</em> istiyor.<br>Fotoğraf yatay."]],
-  [5.0, 10.4, ["NOT 2", "Elle sıkıştırdın.<br><b>Yüzler yamuldu.</b>"]],
+  [5.0, 10.4, ["NOT 2", "Elle sıkıştırdın.<br><b>Toplar oval oldu.</b>"]],
   [10.4, 17.0, ["NOT 3", "Ölçüyü <em>listeden seç</em>,<br>sayılar kendiliğinden yazılır."]],
-  [17.0, 22.4, ["NOT 4", "Ölçüyü doldurur,<br><em>yüzler doğal kalır.</em>"]],
+  [17.0, 22.4, ["NOT 4", "Ölçüyü doldurur,<br><em>toplar yuvarlak kalır.</em>"]],
   [22.4, 26.8, ["SONUÇ", "Tam ölçü.<br><em>Cihazından çıkmadı.</em>"]],
   [26.8, 31.0, ["İSTERSEN", "Kendi ölçünü<br><em>yaz.</em>"]],
 ];

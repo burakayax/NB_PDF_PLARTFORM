@@ -1,0 +1,133 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/* BICIM: kanit-panosu */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#b98a5a;color:#3a2a14;font-family:PJS,sans-serif}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300;color:#3a2a14}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#haplar{position:absolute;inset:0;z-index:90;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0e9f6e;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;opacity:0;border:4px solid #3a2a14;box-shadow:6px 6px 0 #3a2a14}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#5a3a1a;color:#fffdf5}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:32px;font-weight:800;letter-spacing:10px;color:#ffe9a0}
+#vBuyuk{position:absolute;left:0;right:0;top:238px;text-align:center;font-size:140px;font-weight:800;letter-spacing:-4px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:40px;font-weight:700;color:#f4d99a}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;font-size:37px;font-weight:800;padding:28px 40px;background:#fff3a8;color:#3a2a14;box-shadow:0 24px 50px rgba(0,0,0,.45);border:4px solid #3a2a14}
+#vBag{position:absolute;left:0;right:0;top:1498px;font-size:36px;font-weight:700;opacity:0;text-align:center;color:#fffdf5}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;font-size:52px;font-weight:800;padding:30px 0;text-align:center;background:#fffdf5;color:#3a2a14;border:4px solid #3a2a14}
+
+body{background:#b98a5a}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,235,200,.35),transparent 55%),repeating-radial-gradient(circle at 10% 10%,rgba(90,55,25,.18) 0 2px,transparent 2px 9px)}
+#cap{position:absolute;left:70px;top:200px;z-index:70;background:#fff3a8;padding:20px 32px 26px;transform:rotate(-1.2deg);box-shadow:0 14px 26px rgba(60,30,10,.4);max-width:920px;font-family:Consolas,monospace;font-size:46px;line-height:1.22;font-weight:700;color:#3a2a14}
+#cap:before{content:"";position:absolute;left:50%;top:-14px;width:26px;height:26px;border-radius:50%;background:#d6342c;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25)}
+#cap b{color:#c0281f}#cap i{font-style:normal;background:#3a2a14;color:#fff3a8;padding:0 8px}
+#ph{position:absolute;left:70px;top:560px;width:390px;height:480px;background:#fffdf5;padding:22px 22px 90px;box-shadow:0 20px 40px rgba(60,30,10,.5);z-index:30;transform-origin:50% 0}
+#ph .im{width:100%;height:100%;overflow:hidden;position:relative}
+#ph .im svg{display:block;width:100%;height:100%}
+#ph .nm{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-family:Consolas,monospace;font-size:34px;font-weight:700;color:#3a2a14}
+#ph .pin{position:absolute;left:50%;top:-18px;margin-left:-16px;width:32px;height:32px;border-radius:50%;background:#d6342c;box-shadow:inset -5px -5px 0 rgba(0,0,0,.25),0 6px 8px rgba(0,0,0,.4)}
+#str{position:absolute;inset:0;z-index:25;pointer-events:none}
+#str path{fill:none;stroke:#d6342c;stroke-width:6;stroke-linecap:round}
+.q{position:absolute;font-size:120px;font-weight:800;color:#7a1d16;z-index:35;opacity:0}
+.sn{position:absolute;z-index:36;background:#fff3a8;padding:12px 22px;font-family:Consolas,monospace;font-size:36px;font-weight:700;box-shadow:0 10px 18px rgba(60,30,10,.4);opacity:0;color:#3a2a14}
+.kd{position:absolute;left:520px;width:490px;height:140px;background:#fffdf5;z-index:32;box-shadow:0 14px 26px rgba(60,30,10,.45);padding:14px 22px;opacity:0;overflow:hidden}
+.kd small{display:block;font-family:Consolas,monospace;font-size:24px;letter-spacing:3px;color:#8a6a3a;font-weight:700}
+.kd b{display:block;font-size:38px;font-weight:800;margin-top:6px;line-height:1.1}
+.kd:before{content:"";position:absolute;left:12px;top:10px;width:16px;height:16px;border-radius:50%;background:#d6342c}
+#lens{position:absolute;width:210px;height:210px;border:12px solid #3a2a14;border-radius:50%;background:rgba(255,255,255,.35);z-index:40;opacity:0;box-shadow:0 10px 20px rgba(60,30,10,.4)}
+#lens:after{content:"";position:absolute;left:170px;top:178px;width:100px;height:18px;background:#3a2a14;transform:rotate(45deg);border-radius:9px;transform-origin:0 50%}
+#uy{position:absolute;left:70px;top:1190px;width:940px;z-index:60;background:#ffe9a0;border-left:14px solid #f2b705;box-shadow:0 14px 26px rgba(60,30,10,.4);padding:24px 30px;font-size:38px;font-weight:800;color:#6b4700;line-height:1.25;opacity:0}
+#rp{position:absolute;left:70px;top:1190px;width:940px;height:250px;z-index:60;background:#fffdf5;box-shadow:0 14px 26px rgba(60,30,10,.45);padding:24px 30px;font-family:Consolas,monospace;font-size:31px;line-height:1.5;font-weight:700;opacity:0;color:#3a2a14}
+#rp u{text-decoration:none;color:#8a6a3a}
+#stamp{position:absolute;left:110px;top:880px;z-index:50;border:8px solid #1c8a4c;color:#1c8a4c;font-size:54px;font-weight:800;padding:8px 24px;transform:rotate(-8deg);opacity:0;letter-spacing:2px}
+#son{position:absolute;inset:0;z-index:100;display:none}
+#sk{position:absolute;left:70px;right:70px;top:450px;height:780px;background:#f4d99a;box-shadow:0 30px 60px rgba(60,30,10,.55);padding:40px 46px;border-radius:0 24px 24px 24px}
+#sk:before{content:"";position:absolute;left:0;top:-54px;width:420px;height:60px;background:#f4d99a;border-radius:20px 20px 0 0}
+#sk .tb{position:absolute;left:30px;top:-44px;font-family:Consolas,monospace;font-size:28px;font-weight:700;color:#6a4a1a}
+#sk .ad{font-size:96px;line-height:1;font-weight:800;letter-spacing:-3.5px}
+#sk .tx{margin-top:22px;font-size:40px;font-weight:700;line-height:1.3;color:#5a3f1a}
+#sk .gz{margin-top:20px;font-size:40px;font-weight:800;color:#0d6a3f;line-height:1.3}
+#sonsite{position:absolute;left:70px;top:1290px;background:#3a2a14;color:#fff3a8;font-family:Consolas,monospace;font-size:52px;font-weight:800;padding:20px 44px}
+.fd{position:absolute;width:450px;height:150px;background:#f4d99a;border-radius:0 18px 18px 18px;box-shadow:0 14px 26px rgba(60,30,10,.5);padding:34px 22px 10px;font-size:34px;font-weight:800;line-height:1.1;display:flex;align-items:center;color:#3a2a14}
+.fd:before{content:"";position:absolute;left:0;top:-26px;width:190px;height:30px;background:#f4d99a;border-radius:12px 12px 0 0}
+.fd i{position:absolute;left:14px;top:-22px;font-style:normal;font-family:Consolas,monospace;font-size:20px;font-weight:700;color:#6a4a1a}
+
+
+</style>
+<body>
+<script>/*ORTAK*/</script>
+<div id="bg"></div>
+<div id="cap"></div>
+<svg id="str" viewBox="0 0 1080 1920"><path id="p0"/><path id="p1"/><path id="p2"/><path id="p3"/></svg>
+<div id="ph"><div class="pin"></div><div class="im"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c98a"/><stop offset="1" stop-color="#b87a45"/></linearGradient></defs><rect width="100" height="100" fill="url(#gg)"/><circle cx="72" cy="26" r="10" fill="#fff4c0"/><path d="M0 70l22-24 20 16 24-26 34 34v30H0z" fill="#7a5a3a"/><rect x="34" y="60" width="26" height="30" fill="#8a2f2a"/><path d="M30 60l17-16 17 16z" fill="#5a1f1a"/></svg></div><div class="nm">IMG_2048.jpg</div></div>
+<div id="lens"></div>
+<div class="q" id="q0" style="left:430px;top:500px">?</div><div class="q" id="q1" style="left:760px;top:760px">?</div><div class="q" id="q2" style="left:520px;top:1010px">?</div>
+<div class="sn" id="n0" style="left:520px;top:600px;transform:rotate(3deg)">Kim çekti?</div><div class="sn" id="n1" style="left:520px;top:760px;transform:rotate(-3deg)">Ne zaman?</div><div class="sn" id="n2" style="left:520px;top:920px;transform:rotate(2deg)">Nerede?</div>
+<div class="kd" id="k0" style="top:520px"><small>CİHAZ</small><b>Pixel 8 · ana kamera</b></div>
+<div class="kd" id="k1" style="top:690px"><small>ÇEKİM ZAMANI</small><b>14 Haziran 2019 · 18:42</b></div>
+<div class="kd" id="k2" style="top:860px"><small>AYARLAR</small><b>f/1.8 · 1/250 sn · ISO 100</b></div>
+<div class="kd" id="k3" style="top:1030px"><small>KONUM (varsa)</small><b>41.0082 K · 28.9784 D</b></div>
+<div id="stamp">✓ BİLİNİYOR</div>
+<div id="uy">⚠ Ekran görüntüsünde ve paylaşılmış fotoğrafta bu bilgi çoğu zaman olmaz.</div>
+<div id="rp"><u>exif-rapor.txt</u><br>Cihaz: Pixel 8<br>Tarih: 14.06.2019 18:42<br>Konum: 41.0082, 28.9784</div>
+<div id="son"><div id="sk"><div class="tb">DOSYA 111</div><div class="ad">EXIF<br>Görüntüleyici</div><div class="tx">Fotoğrafın içindeki cihaz, tarih, ayar ve konum bilgisini oku; raporu .txt olarak al.</div><div class="gz">Fotoğrafın cihazından çıkmaz.<br>Kontrol sende.</div></div><div id="sonsite">pdfplatform.app</div></div>
+<div id="vitrin"><div id="vUst">DOSYA DOLABI</div><div id="vBuyuk"><span id="vSay">0</span> araç</div><div id="vAlt">tek sitede, tarayıcında</div><div id="vF"></div><div id="vCta"><span>↗ Eski fotoğrafın sırrını merak edene gönder</span></div><div id="vBag"></div><div id="vAdres"></div></div>
+<div id="haplar"><span style="left:60px;top:1514px">✓ Cihazından çıkmaz</span><span style="left:480px;top:1514px">✓ Kontrol sende</span><span style="left:60px;top:1590px">✓ Sadece sende kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<script>
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 34.0;
+const VITRIN_ADLARI = ["Fotoğraf Kırpma", "EXIF ve Konum Bilgisi Silme", "Resim Büyütme", "Fotoğraf Boyutlandır", "Resim Dönüştürücü", "Başvuru Fotoğrafı Hazırla", "Fotoğrafları Birleştirme", "Resimden Yazıya Çevirme"];
+$("vF").innerHTML = VITRIN_ADLARI.map((a, i) => `<div class="fd" id="fd${i}" style="left:${70 + (i % 2) * 490}px;top:${560 + Math.floor(i / 2) * 200}px"><i>NO ${String(i + 1).padStart(3, "0")}</i>${a}</div>`).join("");
+const PIN = [[265, 560], [265, 560], [265, 560], [265, 560]], HDF = [590, 760, 930, 1100];
+const METIN = [
+  [0.3, 5.0, "Eski bir fotoğraf geldi.<br><b>Kim çekti, ne zaman?</b>"],
+  [5.0, 10.4, "Dosya adı <i>IMG_2048</i><br>hiçbir şey söylemiyor."],
+  [10.4, 17.0, "Fotoğrafı seç,<br><b>içindeki kayıt</b> okunur."],
+  [17.0, 22.4, "Cihaz, tarih, ayar<br>ve <b>konum</b> kartlarda."],
+  [22.4, 27.0, "Bilgi yoksa <b>araç</b><br>dürüstçe söyler."],
+  [27.0, 31.0, "Raporu <b>.txt</b> olarak<br>kaydet."],
+];
+function govde(t) {
+  ORTAK.altyazi(t, METIN, $("cap"), "sol");
+  $("cap").style.display = t < 31.2 ? "block" : "none";
+  const c = yum2(gec(t, 30.6, 31.2)), e = yay(gec(t, 0.3, 1.4));
+  const ph = $("ph"); ph.style.display = t < 31.2 ? "block" : "none";
+  ph.style.transform = `translateY(${(1 - e) * -900 - c * 1300}px) rotate(${(1 - e) * 14 - 3 + Math.sin(t * 1.5) * 0.8}deg)`;
+  [0, 1, 2].forEach((i) => { const a = 1.6 + i * 1.0, p = yay(gec(t, a, a + 0.5)); const q = $("q" + i); q.style.opacity = t < 10.4 ? p * 0.8 : 0; q.style.transform = `scale(${0.4 + 0.6 * p}) rotate(${Math.sin(t * 2 + i) * 8}deg)`; q.style.display = t < 31 ? "block" : "none"; });
+  [0, 1, 2].forEach((i) => { const a = 5.4 + i * 1.3, p = yay(gec(t, a, a + 0.5)); const n = $("n" + i); n.style.opacity = t >= 5.0 && t < 10.4 ? p : 0; n.style.transform += ""; });
+  const ln = $("lens"); const lp = gec(t, 10.4, 13.0);
+  ln.style.opacity = t >= 10.4 && t < 13.4 ? 1 : 0; ln.style.left = (60 + 220 * Math.sin(lp * Math.PI * 0.9)) + "px"; ln.style.top = (580 + 40 * Math.sin(lp * Math.PI * 2) + lp * 160) + "px";
+  [0, 1, 2, 3].forEach((i) => {
+    const a = 13.2 + i * 0.9, p = yay(gec(t, a, a + 0.6)), k = $("k" + i);
+    const ph0 = t >= 22.4 && t < 31.2 ? 0.55 : 1; k.style.opacity = t >= a && t < 31.2 ? kis(p * 2) : 0;
+    k.style.transform = `translateX(${(1 - p) * 500}px) rotate(${(1 - p) * 6 + (i % 2 ? 0.6 : -0.6)}deg)`;
+    const pt = $("p" + i), x0 = 265, y0 = 590, x1 = 520, y1 = [590, 760, 930, 1100][i];
+    const d = `M${x0} ${y0} C ${x0 + 120} ${y0 + 90 + i * 20}, ${x1 - 140} ${y1 - 40}, ${x1} ${y1}`;
+    pt.setAttribute("d", d); const L = 420; pt.style.strokeDasharray = L; pt.style.strokeDashoffset = L * (1 - yum2(gec(t, a - 0.2, a + 0.5))); pt.style.opacity = t < 31.2 ? 1 : 0;
+  });
+  const sp = yay(gec(t, 18.2, 19.0)); $("stamp").style.opacity = t >= 18.2 && t < 22.4 ? 1 : 0; $("stamp").style.transform = `rotate(-8deg) scale(${2 - sp})`;
+  $("uy").style.opacity = t >= 22.4 && t < 27.0 ? yum(gec(t, 22.4, 23.0)) * (1 - gec(t, 26.6, 27.0)) : 0; $("uy").style.transform = `translateX(${(1 - yay(gec(t, 22.4, 23.2))) * -600}px)`;
+  const rp = $("rp"); rp.style.opacity = t >= 27.0 && t < 31.2 ? yum(gec(t, 27.0, 27.6)) * (1 - c) : 0;
+  rp.style.transform = `translateY(${(1 - yay(gec(t, 27.0, 27.9))) * 300}px) rotate(${-0.8}deg)`;
+  $("son").style.display = t >= 31.0 ? "block" : "none";
+  const gs = yay(gec(t, 31.2, 32.4)); $("sk").style.transform = `translateY(${(1 - gs) * 1300}px)`; $("sonsite").style.opacity = yum(gec(t, 33.2, 33.8));
+  ORTAK.hapCiz(t, $("haplar"), 14.6, 31.0);
+}
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  $("vitrin").style.clipPath = `inset(${(1 - yum2(kis(x / 0.5))) * 100}% 0 0 0)`;
+  $("marka").style.color = "#fff";
+  ORTAK.vitrinOrtak(x);
+  VITRIN_ADLARI.forEach((a, i) => { const e = $("fd" + i), p = yay(gec(x, 0.5 + i * 0.25, 1.3 + i * 0.25)); e.style.opacity = kis(p * 3); e.style.transform = `translateY(${(1 - p) * 500}px) rotate(${(1 - p) * (i % 2 ? 6 : -6)}deg)`; });
+}
+window.META = {
+  sure: S + 5.5, cozum: 10.4, hap: 14.6, son: 31.0, vitrin: S,
+  sesler: [[1.0, "tik"], [2.6, "olumsuz"], [4.0, "olumsuz"], [10.5, "gecis"], [13.4, "tik"], [14.3, "tik"], [15.2, "tik"], [16.1, "tik"], [18.4, "basari"], [22.6, "olumsuz"], [27.4, "basari"], [31.3, "tik"], [S + 1.2, "tik"], [S + 2.4, "basari"]],
+  kontrol: [1.8, 3.6, 7.4, 12.0, 15.6, 19.5, 24.0, 28.5, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
+</script>

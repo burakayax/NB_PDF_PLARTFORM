@@ -49,7 +49,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#e9e2d0;color:#1c1a17
 <div id="slot">profil<br>fotoğrafı</div>
 <div id="cr"><i style="left:-20px;top:-20px"></i><i style="right:-20px;top:-20px"></i><i style="left:-20px;bottom:-20px"></i><i style="right:-20px;bottom:-20px"></i></div>
 <div id="parca"></div>
-<div id="hata">⚠ Kare alan istiyor; fotoğraf yatay. Baş kesiliyor.</div>
+<div id="hata">⚠ Kare alan istiyor; fotoğraf yatay. Kenardaki balonlar kesiliyor.</div>
 <div id="bar"><div class="et">Hazır oran seç</div><div class="r"><div class="o" id="o0">Serbest</div><div class="o" id="o1">Kare</div><div class="o" id="o2">Instagram 4:5</div><div class="o" id="o3">Hikâye 9:16</div><div class="o" id="o4">Geniş 16:9</div></div></div>
 <div id="haplar"><span style="left:60px;top:1514px">✓ Cihazından çıkmaz</span><span style="left:480px;top:1514px">✓ Kontrol sende</span><span style="left:60px;top:1590px">✓ Sadece sende kalır</span></div>
 <div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
@@ -63,12 +63,12 @@ const VITRIN_ADLARI = ["Fotoğraf Döndürme", "Resme Yazı Ekleme", "Resim Büy
 const POS = [[60, 560, -2], [580, 590, 2], [70, 800, 1.5], [570, 830, -1.5], [60, 1040, -1], [580, 1070, 2]];
 $("vKp").innerHTML = VITRIN_ADLARI.map((a, i) => `<div class="kp" id="kp${i}" style="left:${POS[i][0]}px;top:${POS[i][1]}px">${a}<small>kırp, kes, yapıştır</small></div>`).join("");
 const YUZ = [20, 50, 80, 110, 140];
-const SVGF = `<svg id="gs" viewBox="0 0 160 100" width="876" height="539"><rect width="160" height="100" fill="#d6c3a0"/><rect y="0" width="160" height="38" fill="#b9d2de"/><rect y="68" width="160" height="32" fill="#9b6b43"/>${YUZ.map((x, i) => { const sk = ["#f2b48b", "#e8a678", "#d99a6c", "#f5c49e", "#c58a5f"][i], sa = ["#3a2518", "#1d1d1d", "#8a4a22", "#5b2d14", "#2b1d17"][i], gm = ["#ef6a54", "#2aa6a0", "#f2b705", "#3f6bb5", "#9b59b6"][i]; return `<g><path d="M${x - 17} 100c1-22 9-30 17-30s16 8 17 30z" fill="${gm}"/><circle cx="${x}" cy="52" r="12" fill="${sk}"/><path d="M${x - 12} 50a12 12 0 0 1 24 0c-5-6-19-6-24 0z" fill="${sa}"/><circle cx="${x - 4}" cy="53" r="1.4" fill="#222"/><circle cx="${x + 4}" cy="53" r="1.4" fill="#222"/><path d="M${x - 4} 58q4 3 8 0" stroke="#222" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>`; }).join("")}</svg>`;
+const SVGF = `<svg id="gs" viewBox="0 0 160 100" width="876" height="539"><rect width="160" height="100" fill="#d6c3a0"/><rect y="0" width="160" height="38" fill="#b9d2de"/><rect y="68" width="160" height="32" fill="#9b6b43"/>${YUZ.map((x, i) => { const gm = ["#2aa6a0", "#f2b705", "#3f6bb5", "#ef4b4b", "#9b59b6"][i]; return `<g><path d="M${x} 62V100" stroke="#6b4a2a" stroke-width="0.9"/><ellipse cx="${x}" cy="46" rx="12" ry="15" fill="${gm}"/><ellipse cx="${x - 4}" cy="40" rx="3.2" ry="5" fill="#fff" opacity=".45"/><path d="M${x - 2.5} 61l2.5-3 2.5 3z" fill="${gm}"/></g>`; }).join("")}</svg>`;
 $("foto").innerHTML = SVGF;
 function parcaYap(l, t, w, h) { const e = $("parca"); e.style.left = l + "px"; e.style.top = t + "px"; e.style.width = w + "px"; e.style.height = h + "px"; e.innerHTML = `<div style="position:absolute;left:${-(l - 102)}px;top:${-(t - 482)}px">${SVGF}</div>`; }
 const METIN = [
-  [0.3, 5.0, "Fotoğrafta <b>herkes</b> var.<br>Sen <u>tek başınasın</u>…"],
-  [5.0, 10.4, "Profil alanı <b>kare</b>:<br>baş kesilir."],
+  [0.3, 5.0, "Fotoğrafta <b>beş balon</b> var.<br>Sen <u>yalnız kırmızıyı</u> istiyorsun…"],
+  [5.0, 10.4, "Profil alanı <b>kare</b>:<br>balon kesilir."],
   [10.4, 17.0, "Hazır oranı seç,<br><u>çerçeveyi sürükle.</u>"],
   [17.0, 22.4, "Kes <b>(çıkacak parça<br>anında görünür)</b>"],
   [22.4, 27.0, "Profil <u>yuvasına</u><br>tam oturdu."],

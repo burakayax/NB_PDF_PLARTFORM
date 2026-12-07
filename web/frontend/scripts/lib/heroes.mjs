@@ -68,7 +68,7 @@ export const HEROES = {
     ${pg(150, 50, 210, 290, { rot: 7, fill: pal.t })}
     ${pg(80, 40, 220, 310, { rot: -4 })}
     <g transform="rotate(-4 190 195)"><rect x="80" y="40" width="220" height="82" rx="18" fill="${pal.a}"/><rect x="80" y="90" width="220" height="32" fill="${pal.a}"/>
-    <circle cx="124" cy="84" r="26" fill="#fff"/><circle cx="124" cy="78" r="9" fill="${pal.m}"/><path d="M106 98a18 15 0 0 1 36 0z" fill="${pal.m}"/>
+    <rect x="98" y="58" width="52" height="52" rx="10" fill="#fff"/><path d="M104 102l16-20 11 13 8-9 11 16z" fill="${pal.m}"/>
     ${bar(164, 70, 100, "#fff", 13)}${bar(164, 92, 70, "#fff", 10, 0.7)}
     ${bar(106, 148, 80, pal.a, 11)}${lines(106, 172, [160, 148, 120], { gap: 20 })}
     ${bar(106, 248, 80, pal.a, 11)}${lines(106, 272, [160, 130], { gap: 20 })}</g>`,
@@ -76,7 +76,7 @@ export const HEROES = {
   photo: (pal) => `
     ${pg(70, 30, 250, 320, { rot: -3 })}
     <g transform="rotate(-3 195 190)"><rect x="92" y="54" width="206" height="250" rx="12" fill="${pal.t}"/>
-    <circle cx="195" cy="150" r="52" fill="${pal.m}"/><path d="M118 304c0-52 34-82 77-82s77 30 77 82z" fill="${pal.a}"/>
+    <circle cx="240" cy="116" r="28" fill="${pal.m}"/><path d="M92 304V222l56-68 48 52 36-36 58 66v68z" fill="${pal.a}"/>
     <path d="M92 84V54h30M298 84V54h-30M92 274v30h30M298 274v30h-30" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
     ${bar(110, 322, 90, LINE, 12)}</g>
     <g filter="url(#shadowS)"><rect x="300" y="70" width="46" height="240" rx="12" fill="${INK}"/></g>

@@ -1,0 +1,151 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/* BICIM: konveyor-bandi */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#1b262c;color:#f4f7f5;font-family:PJS,sans-serif}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300;color:#f4f7f5}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#haplar{position:absolute;inset:0;z-index:90;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0e9f6e;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;opacity:0;border:4px solid #0b2018;box-shadow:6px 6px 0 #0b2018}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#1b262c;color:#f4f7f5}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:32px;font-weight:800;letter-spacing:10px;color:#19c37d}
+#vBuyuk{position:absolute;left:0;right:0;top:238px;text-align:center;font-size:140px;font-weight:800;letter-spacing:-4px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:40px;font-weight:700;color:#9fb3bd}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;font-size:37px;font-weight:800;padding:28px 40px;background:#19c37d;color:#0b2018;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+#vBag{position:absolute;left:0;right:0;top:1498px;font-size:36px;font-weight:700;opacity:0;text-align:center;color:#f4f7f5}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;font-size:52px;font-weight:800;padding:30px 0;text-align:center;background:#f4f7f5;color:#13232b}
+
+body{background:#1b262c}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 20% 10%,rgba(25,195,125,.15),transparent 50%),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 2px,transparent 2px 60px)}
+#cap{position:absolute;left:70px;top:200px;z-index:70;display:flex;align-items:stretch;max-width:940px}
+#cap .ie{background:#19c37d;color:#0b2018;font-family:Consolas,monospace;font-weight:800;font-size:26px;writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 8px;letter-spacing:3px}
+#cap .tx{background:#f4f7f5;color:#13232b;padding:18px 34px 22px;font-size:50px;line-height:1.12;font-weight:800;letter-spacing:-1.5px}
+#cap b{color:#0a8a55}#cap em{font-style:normal;color:#d8380f}
+#belt{position:absolute;left:0;top:800px;width:1080px;height:46px;z-index:15;background:repeating-linear-gradient(90deg,#2d3f49 0 40px,#3a505d 40px 80px);border-top:6px solid #5d7a89;border-bottom:8px solid #0f171b}
+#leg{position:absolute;left:0;top:850px;width:1080px;height:14px;z-index:14;background:repeating-linear-gradient(135deg,#ffd23f 0 24px,#1b262c 24px 48px)}
+.bp{position:absolute;width:260px;height:190px;background:#fff;padding:8px;z-index:22;box-shadow:0 10px 18px rgba(0,0,0,.5);transform-origin:50% 100%}
+#press{position:absolute;left:400px;top:480px;width:290px;height:340px;z-index:30;pointer-events:none}
+#press .arch{position:absolute;left:0;top:0;width:290px;height:340px;border:26px solid #4a6270;border-bottom:0;border-radius:30px 30px 0 0;box-shadow:inset 0 0 0 6px #2b3b45}
+#press .pis{position:absolute;left:110px;top:26px;width:70px;height:140px;background:#d8380f;border-bottom:16px solid #8a1f08}
+#press .lbl{position:absolute;left:0;right:0;top:-48px;text-align:center;font-family:Consolas,monospace;font-size:30px;font-weight:800;color:#19c37d}
+#crate{position:absolute;left:780px;top:640px;width:240px;height:200px;z-index:40;background:#b78a52;border:6px solid #7a5a2e;box-shadow:0 14px 26px rgba(0,0,0,.5)}
+#crate:before{content:"";position:absolute;left:0;right:0;top:50%;height:10px;background:#7a5a2e}
+#crate span{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:Consolas,monospace;font-size:34px;font-weight:800;color:#3a2a14}
+#cnt{position:absolute;left:70px;top:480px;z-index:35;font-family:Consolas,monospace;font-size:44px;font-weight:800;color:#19c37d;opacity:0}
+#cnt small{display:block;font-size:26px;color:#9fb3bd;letter-spacing:3px}
+#pile{position:absolute;left:40px;top:560px;z-index:22}
+#pile .bp{left:0;top:0}
+.tg{position:absolute;z-index:50;background:#d8380f;color:#fff;font-size:30px;font-weight:800;padding:8px 18px;opacity:0;font-family:Consolas,monospace}
+#mail{position:absolute;left:620px;top:480px;z-index:34;width:380px;height:240px;background:#f4f7f5;border-radius:16px;box-shadow:0 18px 34px rgba(0,0,0,.5);opacity:0;padding:26px;color:#13232b}
+#mail b{font-size:34px;display:block}#mail small{font-size:28px;color:#6b7d86;font-weight:600;display:block;margin-top:8px}
+#clk{position:absolute;left:470px;top:640px;z-index:34;font-family:Consolas,monospace;font-size:96px;font-weight:800;color:#ffd23f;opacity:0;letter-spacing:4px}
+#pn{position:absolute;left:70px;right:70px;top:940px;z-index:55;background:#f4f7f5;padding:26px 30px;color:#13232b;border-top:12px solid #19c37d;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+#pn .r{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0;font-size:30px;font-weight:700}
+#pn .r span{width:230px;color:#4a6270}
+.ch{border:4px solid #c9d6dc;padding:6px 22px;font-size:30px;font-weight:800}.ch.on{background:#13232b;color:#19c37d;border-color:#13232b}
+#pn .sl{flex:1;height:12px;background:#d3dde2;position:relative;min-width:300px}#pn .sl i{position:absolute;top:-12px;width:36px;height:36px;border-radius:50%;background:#19c37d;border:5px solid #f4f7f5;left:70%}
+.sw{width:84px;height:44px;border-radius:99px;background:#c9d6dc;position:relative}.sw:after{content:"";position:absolute;left:5px;top:5px;width:34px;height:34px;border-radius:50%;background:#fff;transition:none}
+.sw.on{background:#19c37d}.sw.on:after{left:45px}
+#go{margin-top:12px;background:#d8380f;color:#fff;font-size:38px;font-weight:800;text-align:center;padding:16px 0}
+#uy{position:absolute;left:70px;top:960px;width:940px;z-index:60;background:#fff2c9;border-left:14px solid #f2b705;color:#6b4700;font-size:38px;font-weight:800;padding:24px 30px;opacity:0;line-height:1.25}
+#zipc{position:absolute;left:210px;top:940px;z-index:55;width:660px;background:#f4f7f5;border-top:12px solid #19c37d;padding:34px;color:#13232b;opacity:0;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+#zipc b{font-size:52px;display:block}#zipc small{font-size:34px;color:#4a6270;font-weight:700;display:block;margin-top:8px}
+#son{position:absolute;inset:0;z-index:100;display:none;background:#1b262c}
+#lb{position:absolute;left:70px;right:70px;top:470px;height:760px;background:#f4f7f5;padding:46px;color:#13232b;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+#lb .ad{font-size:92px;line-height:1;font-weight:800;letter-spacing:-3.4px}
+#lb .tx{margin-top:22px;font-size:40px;font-weight:600;line-height:1.3;color:#3a4f59}
+#lb .gz{margin-top:20px;font-size:40px;font-weight:800;color:#0a7a4c;line-height:1.3}
+#lb .bc{position:absolute;left:46px;right:46px;bottom:36px;height:70px;background:repeating-linear-gradient(90deg,#13232b 0 6px,transparent 6px 10px,#13232b 10px 12px,transparent 12px 20px,#13232b 20px 28px,transparent 28px 32px)}
+#sonsite{position:absolute;left:70px;top:1290px;background:#19c37d;color:#0b2018;font-family:Consolas,monospace;font-size:52px;font-weight:800;padding:20px 44px}
+.pk{position:absolute;width:300px;height:200px;background:#b78a52;border:5px solid #7a5a2e;box-shadow:0 12px 22px rgba(0,0,0,.5);padding:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:36px;font-weight:800;line-height:1.05;color:#3a2a14}
+.pk:before{content:"";position:absolute;left:50%;top:0;margin-left:-14px;width:28px;height:100%;background:rgba(255,255,255,.35)}
+.pk span{position:relative;background:#f4f7f5;padding:8px 12px}
+
+
+</style>
+<body>
+<script>/*ORTAK*/</script>
+<div id="bg"></div><div id="cap"><div class="ie" id="ie">İŞ EMRİ 01</div><div class="tx" id="tx"></div></div>
+<div id="belt"></div><div id="leg"></div>
+<div id="pile"><div class="bp" style="left:0px;top:0px;transform:rotate(-9deg)"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f0"/><stop offset="1" stop-color="#fff1b8"/></linearGradient></defs><rect width="100" height="70" fill="url(#l0)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#3f7a4a"/></svg></div><div class="bp" style="left:14px;top:-10px;transform:rotate(-6deg)"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff7e5f"/></linearGradient></defs><rect width="100" height="70" fill="url(#l1)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#5a3b24"/></svg></div><div class="bp" style="left:28px;top:-20px;transform:rotate(-3deg)"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a4f0"/><stop offset="1" stop-color="#f7e3a0"/></linearGradient></defs><rect width="100" height="70" fill="url(#l2)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#3f3480"/></svg></div><div class="bp" style="left:42px;top:-30px;transform:rotate(0deg)"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd68a"/><stop offset="1" stop-color="#6aa0d8"/></linearGradient></defs><rect width="100" height="70" fill="url(#l3)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#2f6b4a"/></svg></div><div class="bp" style="left:56px;top:-40px;transform:rotate(3deg)"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f0"/><stop offset="1" stop-color="#fff1b8"/></linearGradient></defs><rect width="100" height="70" fill="url(#l4)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#3f7a4a"/></svg></div><div class="bp" style="left:70px;top:-50px;transform:rotate(6deg)"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff7e5f"/></linearGradient></defs><rect width="100" height="70" fill="url(#l5)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#5a3b24"/></svg></div></div><div class="bp" id="bp0"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f0"/><stop offset="1" stop-color="#fff1b8"/></linearGradient></defs><rect width="100" height="70" fill="url(#l0)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#3f7a4a"/></svg></div><div class="bp" id="bp1"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff7e5f"/></linearGradient></defs><rect width="100" height="70" fill="url(#l1)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#5a3b24"/></svg></div><div class="bp" id="bp2"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a4f0"/><stop offset="1" stop-color="#f7e3a0"/></linearGradient></defs><rect width="100" height="70" fill="url(#l2)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#3f3480"/></svg></div><div class="bp" id="bp3"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd68a"/><stop offset="1" stop-color="#6aa0d8"/></linearGradient></defs><rect width="100" height="70" fill="url(#l3)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#2f6b4a"/></svg></div><div class="bp" id="bp4"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f0"/><stop offset="1" stop-color="#fff1b8"/></linearGradient></defs><rect width="100" height="70" fill="url(#l4)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#3f7a4a"/></svg></div><div class="bp" id="bp5"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff7e5f"/></linearGradient></defs><rect width="100" height="70" fill="url(#l5)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#5a3b24"/></svg></div><div class="bp" id="bp6"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a4f0"/><stop offset="1" stop-color="#f7e3a0"/></linearGradient></defs><rect width="100" height="70" fill="url(#l6)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#3f3480"/></svg></div><div class="bp" id="bp7"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd68a"/><stop offset="1" stop-color="#6aa0d8"/></linearGradient></defs><rect width="100" height="70" fill="url(#l7)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#2f6b4a"/></svg></div><div class="bp" id="bp8"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f0"/><stop offset="1" stop-color="#fff1b8"/></linearGradient></defs><rect width="100" height="70" fill="url(#l8)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#3f7a4a"/></svg></div><div class="bp" id="bp9"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff7e5f"/></linearGradient></defs><rect width="100" height="70" fill="url(#l9)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#5a3b24"/></svg></div><div class="bp" id="bp10"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a4f0"/><stop offset="1" stop-color="#f7e3a0"/></linearGradient></defs><rect width="100" height="70" fill="url(#l10)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#3f3480"/></svg></div><div class="bp" id="bp11"><svg viewBox="0 0 100 70" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd68a"/><stop offset="1" stop-color="#6aa0d8"/></linearGradient></defs><rect width="100" height="70" fill="url(#l11)"/><circle cx="76" cy="20" r="9" fill="#fff6c8"/><path d="M0 70V46l22-18 18 14 20-24 40 38v14z" fill="#2f6b4a"/></svg></div>
+<div id="press"><div class="lbl" id="plb">1600 px</div><div class="arch"></div><div class="pis" id="pis"></div></div>
+<div id="crate"><span>ZIP</span></div>
+<div id="cnt"><small>İŞLENEN</small><span id="cn">0</span> / 120</div>
+<div class="tg" id="t0" style="left:640px;top:440px">✕ Ek çok büyük</div>
+<div id="mail"><b>Gönderilemedi</b><small>Mesaj çok büyük. 120 fotoğraf ekli.</small></div>
+<div id="clk">00:00:00</div>
+<div id="pn"><div class="r"><span>En uzun kenar</span><b class="ch" id="a0">1200</b><b class="ch on" id="a1">1600</b><b class="ch" id="a2">2000</b></div><div class="r"><span>Biçim</span><b class="ch on" id="b0">JPG</b><b class="ch" id="b1">PNG</b><b class="ch" id="b2">WebP</b></div><div class="r"><span>Kalite</span><div class="sl"><i></i></div></div><div class="r"><span>Filigran</span><div class="sw" id="w0"></div><span style="width:30px"></span><span style="width:auto">Ad eki: -kucuk</span><div class="sw" id="w1"></div></div><div id="go">Hepsini işle</div></div>
+<div id="uy">⚠ Tek fotoğraf ücretsiz; çok fotoğrafı tek seferde işlemek Pro'ya aittir.</div>
+<div id="zipc"><b>etkinlik-kucuk.zip</b><small>120 fotoğraf · adları korundu</small></div>
+<div id="son"><div id="lb"><div class="ad">Toplu Resim<br>Boyutlandırma</div><div class="tx">Çok fotoğrafı tek seferde küçült, çevir, filigranla; sonuç tek ZIP.</div><div class="gz">Fotoğrafların cihazından çıkmaz.<br>Kontrol sende.</div><div class="bc"></div></div><div id="sonsite">pdfplatform.app</div></div>
+<div id="vitrin"><div id="vUst">SEVKİYAT</div><div id="vBuyuk"><span id="vSay">0</span> araç</div><div id="vAlt">tek sitede, tarayıcında</div><div id="vP"></div><div id="vCta"><span>↗ Fotoğraf yığınıyla uğraşana gönder</span></div><div id="vBag"></div><div id="vAdres"></div></div>
+<div id="haplar"><span style="left:60px;top:1514px">✓ Cihazından çıkmaz</span><span style="left:480px;top:1514px">✓ Kontrol sende</span><span style="left:60px;top:1590px">✓ Sadece sende kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<script>
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 34.0;
+const VITRIN_ADLARI = ["Fotoğraf Kırpma", "Resme Yazı Ekleme", "Resme Filigran Ekleme", "Resme Çerçeve Ekleme", "Fotoğraf Döndürme", "Online Fotoğraf Düzenleme", "Fotoğraf Kolajı Yapma", "Resim Büyütme"];
+$("vP").innerHTML = VITRIN_ADLARI.map((a, i) => `<div class="pk" id="pk${i}"><span>${a}</span></div>`).join("");
+const PX = [70, 390, 710], PY = [600, 840, 1080];
+const METIN = [
+  [0.3, 5.0, "Etkinlikten <b>120 fotoğraf</b>.<br>Mail <em>kabul etmiyor.</em>"],
+  [5.0, 10.4, "Tek tek küçültmek<br><em>saatler sürer.</em>"],
+  [10.4, 17.0, "Ölçüyü seç,<br><b>bant</b> çalışsın."],
+  [17.0, 22.4, "Filigran ve ad eki<br><b>hepsine</b> birden."],
+  [22.4, 27.0, "Tek fotoğraf serbest,<br><em>toplu iş Pro.</em>"],
+  [27.0, 31.0, "Hepsi <b>tek ZIP</b><br>içinde."],
+];
+const NO = ["01", "02", "03", "04", "05", "06"];
+function govde(t) {
+  ORTAK.altyazi(t, METIN, $("tx"), "sol");
+  const ie = METIN.findIndex(([a, b]) => t >= a && t < b); $("ie").textContent = "İŞ EMRİ 0" + (ie < 0 ? 6 : ie + 1);
+  $("cap").style.display = t < 31.2 ? "flex" : "none"; $("cap").style.opacity = $("tx").style.opacity; $("tx").style.opacity = 1; $("tx").style.transform = "none";
+  const c = yum2(gec(t, 30.6, 31.2)), e = yay(gec(t, 0.3, 1.4));
+  $("belt").style.backgroundPositionX = (t >= 10.4 && t < 27.4 ? -(t - 10.4) * 260 : 0) + "px";
+  $("belt").style.display = $("leg").style.display = t < 31.2 ? "block" : "none";
+  const pile = $("pile"); pile.style.display = t < 10.4 ? "block" : "none"; pile.style.transform = `translateX(${(1 - e) * -700}px)`;
+  const ml = $("mail"); ml.style.opacity = t >= 2.2 && t < 5.0 ? yum(gec(t, 2.2, 2.8)) : 0; ml.style.transform = `translateY(${(1 - yay(gec(t, 2.2, 3.0))) * -300}px) rotate(${Math.sin(t * 20) * (t > 3.2 && t < 3.8 ? 2 : 0)}deg)`;
+  $("t0").style.opacity = t >= 3.4 && t < 5.0 ? yum(gec(t, 3.4, 3.8)) : 0;
+  const ck = $("clk"); ck.style.opacity = t >= 5.4 && t < 10.4 ? yum(gec(t, 5.4, 5.9)) : 0; { const s = Math.floor(ara(0, 2 * 3600 + 14 * 60, gec(t, 5.4, 10.2))); const f = (n) => String(n).padStart(2, "0"); ck.textContent = f(Math.floor(s / 3600)) + ":" + f(Math.floor(s / 60) % 60) + ":" + f(s % 60); }
+  // bant akışı
+  const tt = t - 10.4, run = t >= 10.4 && t < 27.4;
+  let hit = 0;
+  for (let i = 0; i < 12; i++) {
+    const el = $("bp" + i); const u = (tt - 0.9 * i) / 10.8; let x = 0, vis = false;
+    if (run && u >= 0) { const fr = u - Math.floor(u); x = -300 + fr * 10.8 * 260; vis = x < 800; }
+    el.style.display = vis ? "block" : "none"; if (!vis) continue;
+    const p = yum2(gec(x + 130, 400, 690)), sc = 1 - 0.5 * p; if (x + 130 > 460 && x + 130 < 640) hit = 1;
+    el.style.left = x + "px"; el.style.top = "590px"; el.style.transform = `scale(${sc})`;
+  }
+  const pn = $("pn"); const pv = t >= 10.4 && t < 22.4;
+  $("press").style.display = t >= 10.4 && t < 27.4 ? "block" : "none"; $("press").style.opacity = yum(gec(t, 10.4, 11.0));
+  $("pis").style.top = (26 + (hit ? 90 : 0) + (run ? 10 * Math.sin(tt * 20) * hit : 0)) + "px";
+  $("crate").style.display = t >= 10.4 && t < 31.2 ? "block" : "none"; $("crate").style.transform = `translateX(${(1 - yay(gec(t, 10.4, 11.2))) * 400}px)`;
+  const cn = Math.round(120 * yum2(gec(t, 12.0, 22.0))); $("cn").textContent = cn;
+  $("cnt").style.opacity = t >= 11.5 && t < 31.2 ? yum(gec(t, 11.5, 12.0)) * (1 - gec(t, 30.0, 31.0)) : 0; $("cnt").style.top = "480px";
+  pn.style.display = pv ? "block" : "none"; pn.style.transform = `translateY(${(1 - yay(gec(t, 10.4, 11.3))) * 700 + yum2(gec(t, 21.8, 22.4)) * 700}px)`;
+  const on = (id, v) => { $(id).className = (id[0] === "w" ? "sw" : "ch") + (v ? " on" : ""); };
+  on("w0", t >= 17.8); on("w1", t >= 19.2);
+  $("uy").style.opacity = t >= 22.4 && t < 27.0 ? yum(gec(t, 22.4, 23.0)) * (1 - gec(t, 26.6, 27.0)) : 0; $("uy").style.transform = `translateY(${(1 - yay(gec(t, 22.4, 23.2))) * 200}px)`;
+  const zc = $("zipc"); zc.style.opacity = t >= 27.0 && t < 31.2 ? yum(gec(t, 27.0, 27.6)) * (1 - c) : 0; zc.style.transform = `translateY(${(1 - yay(gec(t, 27.0, 28.0))) * -300}px)`;
+  $("son").style.display = t >= 31.0 ? "block" : "none";
+  const gs = yay(gec(t, 31.2, 32.4)); $("lb").style.transform = `translateY(${(1 - gs) * -1300}px) rotate(${(1 - gs) * 4}deg)`; $("sonsite").style.opacity = yum(gec(t, 33.2, 33.8));
+  ORTAK.hapCiz(t, $("haplar"), 14.6, 31.0);
+}
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  $("vitrin").style.clipPath = `inset(0 0 ${(1 - yum2(kis(x / 0.5))) * 100}% 0)`;
+  ORTAK.vitrinOrtak(x);
+  VITRIN_ADLARI.forEach((a, i) => { const el = $("pk" + i), col = i % 3, row = Math.floor(i / 3); const d = 0.5 + i * 0.3; const p = yum2(gec(x, d, d + 0.9)); el.style.left = (ara(1200, PX[col] + 0, p)) + "px"; el.style.top = (PY[row] - 80) + "px"; el.style.opacity = kis((x - d) / 0.1); });
+}
+window.META = {
+  sure: S + 5.5, cozum: 10.4, hap: 14.6, son: 31.0, vitrin: S,
+  sesler: [[1.0, "tik"], [2.4, "olumsuz"], [3.6, "olumsuz"], [6.0, "olumsuz"], [10.5, "gecis"], [11.4, "tik"], [14.0, "tik"], [18.0, "tik"], [19.4, "tik"], [22.6, "olumsuz"], [27.4, "basari"], [31.3, "tik"], [S + 1.2, "tik"], [S + 2.4, "basari"]],
+  kontrol: [1.8, 3.6, 7.4, 12.6, 15.6, 19.8, 24.0, 29.4, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
+</script>

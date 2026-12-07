@@ -12,7 +12,7 @@ const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${
 const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
 const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
 const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
-const KISI = [["🧑‍💼", "#0f766e", "“Ben 7'deyim.”"], ["👩‍🔧", "#7c3aed", "“Bende tablo yok.”"], ["🧔", "#b45309", "“Hangi grafik?”"], ["👩‍💻", "#be185d", "“Kaçıncı sayfa?”"]];
+const KISI = [["📄", "#0f766e", "“Ben 7'deyim.”"], ["📑", "#7c3aed", "“Bende tablo yok.”"], ["📊", "#b45309", "“Hangi grafik?”"], ["❔", "#be185d", "“Kaçıncı sayfa?”"]];
 const SAYFA = (ek) => `<div class="buyuk"><div style="font-size:42px;font-weight:900">Proje Dosyası</div>${'<div class="satir"></div>'.repeat(10)}${ek || ""}</div>`;
 KIT.kur({
   ad: "Sayfa Numarası",
@@ -20,7 +20,7 @@ KIT.kur({
   html: `
   
   ${SAH(0.3, 6.4, "alt", KISI.map((k, i) => `<div class="ks" style="left:${90 + (i % 2) * 480}px;top:${700 + Math.floor(i / 2) * 340}px;background:${k[1]}"><i>${k[0]}</i><b>${k[2]}</b></div>`).join(""))}
-  ${SAH(6.5, 9.4, "sag", DERT("🗣️", "Ekranı tarif et", "“Üstte mavi kutu olan yer…”"))}
+  ${SAH(6.5, 9.4, "sag", DERT("🔊", "Ekranı tarif et", "“Üstte mavi kutu olan yer…”"))}
   <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Beş dakika daha gitti</span></div>
   ${SAH(9.5, 12.8, "sag", MESAJ("TOPLANTI SOHBETİ", "#e0f2fe", "Baştan sayın: kapaktan sonraki dördüncü…"))}
   <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Herkes ayrı sayıyor</span></div>

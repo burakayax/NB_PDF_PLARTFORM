@@ -1,0 +1,93 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/* BICIM: pazaryeri-vitrini */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#f1f2f6;color:#15161c;font-family:PJS,sans-serif}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300;color:#15161c}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#haplar{position:absolute;inset:0;z-index:90;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0e9f6e;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#f1f2f6;color:#15161c}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:32px;font-weight:800;letter-spacing:10px;color:#666a80}
+#vBuyuk{position:absolute;left:0;right:0;top:238px;text-align:center;font-size:140px;font-weight:800;letter-spacing:-4px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:40px;font-weight:700;color:#666a80}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;font-size:37px;font-weight:800;padding:28px 40px;background:#4338ca;color:#fff;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+#vBag{position:absolute;left:0;right:0;top:1498px;font-size:36px;font-weight:700;opacity:0;text-align:center;color:#15161c}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;font-size:52px;font-weight:800;padding:30px 0;text-align:center;background:#fff;color:#111}
+#cap{position:absolute;left:70px;top:200px;z-index:70;max-width:940px;font-size:56px;line-height:1.14;font-weight:800;letter-spacing:-1.6px}
+#cap b{color:#4338ca}#cap em{font-style:normal;color:#d9360f}
+.a{position:absolute;opacity:0}
+.uy{position:absolute;left:70px;right:70px;opacity:0;background:#fff3c4;border:4px solid #f0b400;color:#6b4700;border-radius:18px;padding:22px 28px;font-size:34px;font-weight:800;line-height:1.3;z-index:60}
+.x{position:absolute;opacity:0;background:#d9360f;color:#fff;font-size:34px;font-weight:800;padding:10px 20px;border-radius:12px;z-index:62;white-space:nowrap}
+#son{position:absolute;inset:0;z-index:100;display:none;background:#f1f2f6}
+#sk{position:absolute;left:80px;right:80px;top:460px;height:770px;padding:56px}
+#sk .ad{font-size:84px;line-height:1.04;font-weight:800;letter-spacing:-3px}
+#sk .tx{margin-top:26px;font-size:40px;font-weight:700;line-height:1.32;opacity:.85}
+#sk .gz{margin-top:26px;font-size:40px;font-weight:800;line-height:1.3;color:#0e9f6e}
+#sonsite{position:absolute;left:80px;top:1275px;font-size:52px;font-weight:800;padding:20px 48px;border-radius:99px;background:#4338ca;color:#fff}
+#cap{font-size:58px}
+#kr{position:absolute;left:140px;top:500px;width:800px;height:800px;background:#c9c2b4;box-shadow:0 30px 50px rgba(20,20,50,.25);overflow:hidden}
+#zm{position:absolute;inset:0;background:#fff}#ur{position:absolute}
+#kp{position:absolute;border:5px dashed #4338ca;opacity:0}
+#mg{left:70px;right:70px;top:500px;display:grid;grid-template-columns:1fr 1fr;gap:24px;z-index:30}#mg div{height:390px;background:#fff;border-radius:22px;box-shadow:0 14px 26px rgba(20,20,50,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:30px;font-weight:700}
+#pn{left:70px;right:70px;top:1350px;background:#15161c;color:#fff;border-radius:22px;padding:20px 32px;font-size:32px;font-weight:700;display:flex;justify-content:space-between;z-index:50}#pn em{font-style:normal;color:#a5b4fc}
+#sk{background:#fff;border-radius:30px;box-shadow:0 30px 60px rgba(20,20,50,.2);text-align:center}
+.uk{position:absolute;width:430px;height:196px;background:#fff;border-radius:20px;box-shadow:0 12px 24px rgba(20,20,50,.18);display:flex;flex-direction:column;justify-content:center;padding:0 28px;font-size:32px;font-weight:800;line-height:1.2}
+.uk i{display:block;width:150px;height:14px;border-radius:7px;background:#4338ca;margin-bottom:18px}
+
+</style>
+<body>
+<script>/*ORTAK*/</script>
+<div id="kr"><div id="zm"></div><div id="ur"><svg viewBox="0 0 60 100" width="300" height="500"><rect x="22" y="4" width="16" height="12" rx="3" fill="#2b2b33"/><rect x="25" y="15" width="10" height="9" fill="#c9a24b"/><rect x="8" y="23" width="44" height="72" rx="12" fill="#e0607e"/><rect x="15" y="46" width="30" height="24" rx="3" fill="#fff"/><rect x="20" y="53" width="20" height="3" fill="#e0607e"/><rect x="23" y="60" width="14" height="3" fill="#bbb"/><rect x="13" y="28" width="5" height="60" rx="2" fill="#fff" opacity=".35"/></svg></div><div id="kp"></div></div>
+<div class="x" id="x0" style="left:280px;top:1360px">✕ Listede amatör duruyor</div>
+<div class="a" id="mg"><div style="background:#fff"><span style=""><svg viewBox="0 0 60 100" width="150" height="250"><rect x="22" y="4" width="16" height="12" rx="3" fill="#2b2b33"/><rect x="25" y="15" width="10" height="9" fill="#c9a24b"/><rect x="8" y="23" width="44" height="72" rx="12" fill="#e0607e"/><rect x="15" y="46" width="30" height="24" rx="3" fill="#fff"/><rect x="20" y="53" width="20" height="3" fill="#e0607e"/><rect x="23" y="60" width="14" height="3" fill="#bbb"/><rect x="13" y="28" width="5" height="60" rx="2" fill="#fff" opacity=".35"/></svg></span>Diğer ürün</div><div style="background:#fff"><span style=""><svg viewBox="0 0 60 100" width="150" height="250"><rect x="22" y="4" width="16" height="12" rx="3" fill="#2b2b33"/><rect x="25" y="15" width="10" height="9" fill="#c9a24b"/><rect x="8" y="23" width="44" height="72" rx="12" fill="#e0607e"/><rect x="15" y="46" width="30" height="24" rx="3" fill="#fff"/><rect x="20" y="53" width="20" height="3" fill="#e0607e"/><rect x="23" y="60" width="14" height="3" fill="#bbb"/><rect x="13" y="28" width="5" height="60" rx="2" fill="#fff" opacity=".35"/></svg></span>Diğer ürün</div><div style="background:#fff"><span style=""><svg viewBox="0 0 60 100" width="150" height="250"><rect x="22" y="4" width="16" height="12" rx="3" fill="#2b2b33"/><rect x="25" y="15" width="10" height="9" fill="#c9a24b"/><rect x="8" y="23" width="44" height="72" rx="12" fill="#e0607e"/><rect x="15" y="46" width="30" height="24" rx="3" fill="#fff"/><rect x="20" y="53" width="20" height="3" fill="#e0607e"/><rect x="23" y="60" width="14" height="3" fill="#bbb"/><rect x="13" y="28" width="5" height="60" rx="2" fill="#fff" opacity=".35"/></svg></span>Diğer ürün</div><div style="background:#c9c2b4"><span style="transform:translate(-90px,30px) rotate(-6deg)"><svg viewBox="0 0 60 100" width="100" height="166"><rect x="22" y="4" width="16" height="12" rx="3" fill="#2b2b33"/><rect x="25" y="15" width="10" height="9" fill="#c9a24b"/><rect x="8" y="23" width="44" height="72" rx="12" fill="#e0607e"/><rect x="15" y="46" width="30" height="24" rx="3" fill="#fff"/><rect x="20" y="53" width="20" height="3" fill="#e0607e"/><rect x="23" y="60" width="14" height="3" fill="#bbb"/><rect x="13" y="28" width="5" height="60" rx="2" fill="#fff" opacity=".35"/></svg></span>Senin ürünün</div></div>
+<div class="a" id="pn"><span>Zemin <em id="p0">olduğu gibi</em></span><span>Tuval <em id="p1">orijinal oran</em></span></div>
+<div class="uy" id="u0" style="top:1320px">⚠ Tek ürün ücretsiz, çok ürün birlikte Pro'ya aittir. Desenli zemine uygun değildir.</div>
+<div class="x" id="ok" style="left:360px;top:1350px;background:#0e7a52">✓ Vitrine hazır</div><div id="cap"></div>
+<div id="son"><div id="sk"><div class="ad">Ürün Fotoğrafı<br>Hazırlama</div><div class="tx">Düz zemini beyaza çevir, ürünü kare tuvale ortala, boşluğu seç.</div><div class="gz">Fotoğrafın cihazından çıkmaz.<br>Kontrol sende.</div></div><div id="sonsite">pdfplatform.app</div></div>
+<div id="vitrin"><div id="vUst">PAZAR TEZGÂHI</div><div id="vBuyuk"><span id="vSay">0</span> araç</div><div id="vAlt">tek sitede, tarayıcında</div><div class="uk" id="uk0" style="left:90px;top:510px"><i></i>Toplu Resim Boyutlandırma</div><div class="uk" id="uk1" style="left:560px;top:510px"><i></i>Fotoğraf Kırpma</div><div class="uk" id="uk2" style="left:90px;top:722px"><i></i>Resme Filigran Ekleme</div><div class="uk" id="uk3" style="left:560px;top:722px"><i></i>Resim Büyütme</div><div class="uk" id="uk4" style="left:90px;top:934px"><i></i>Fotoğraf Boyutlandır</div><div class="uk" id="uk5" style="left:560px;top:934px"><i></i>Resim Dönüştürücü</div><div class="uk" id="uk6" style="left:90px;top:1146px"><i></i>Fotoğraf Döndürme</div><div class="uk" id="uk7" style="left:560px;top:1146px"><i></i>Online Fotoğraf Düzenleme</div><div id="vCta"><span>↗ İnternetten satış yapana gönder</span></div><div id="vBag"></div><div id="vAdres"></div></div>
+<div id="haplar"><span style="left:60px;top:1514px">✓ Cihazından çıkmaz</span><span style="left:480px;top:1514px">✓ Kontrol sende</span><span style="left:60px;top:1590px">✓ Sadece sende kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<script>
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 34.0;
+const VITRIN_ADLARI = ["Toplu Resim Boyutlandırma", "Fotoğraf Kırpma", "Resme Filigran Ekleme", "Resim Büyütme", "Fotoğraf Boyutlandır", "Resim Dönüştürücü", "Fotoğraf Döndürme", "Online Fotoğraf Düzenleme"];
+const METIN = [[0.3, 5.0, "Ürünü evde çektin,<br><b>satışa koyacaksın.</b>"], [5.0, 10.4, "Koyu zemin, yamuk duruş:<br><em>göze çarpmıyor.</em>"], [10.4, 17.0, "Düz zemini<br><b>beyaza çevir.</b>"], [17.0, 22.4, "Kare tuvale <b>ortala,</b><br>boşluğu seç."], [22.4, 27.0, "Düz, tek renk zeminde<br><b>en iyi sonuç.</b>"], [27.0, 31.0, "Ürün fotoğrafın<br><b>hazır.</b>"]];
+let T = 0;
+const ac = (id, a, b = 31.2) => { const v = T >= a && T < b ? yum(gec(T, a, a + 0.5)) * (1 - gec(T, b - 0.3, b)) : 0; $(id).style.opacity = v; return v; };
+const gir = (a, d = 0.9) => yay(gec(T, a, a + d));
+const git = (a, b) => yum2(gec(T, a, b));
+
+function govde(t) {
+  T = t;
+  ORTAK.altyazi(t, METIN, $("cap"), "buyu");
+  $("cap").style.display = t < 31.2 ? "block" : "none";
+  const kr = $("kr"); const liste = t >= 5.0 && t < 10.4; kr.style.display = !liste && t < 31.2 ? "block" : "none";
+  kr.style.transform = `translateY(${(1 - gir(0.3)) * -1100}px) scale(${t >= 22.4 && t < 27 ? 0.94 : 1})`;
+  $("zm").style.clipPath = `inset(0 ${(1 - git(12.4, 15.4)) * 100}% 0 0)`;
+  const o = git(17.4, 19.2); const u = $("ur"); u.style.left = ara(60, 250, o) + "px"; u.style.top = ara(270, 150, o) + "px"; u.style.transform = `rotate(${-6 * (1 - o)}deg)`;
+  const ic = ara(10, 100, git(19.6, 21.0)); const kp = $("kp"); kp.style.left = kp.style.top = ic + "px"; kp.style.width = kp.style.height = (800 - 2 * ic) + "px"; kp.style.opacity = t >= 17.4 && t < 22.4 ? 1 : 0;
+  ac("mg", 5.2, 10.4); [...$("mg").children].forEach((e, i) => (e.style.transform = `scale(${gir(5.3 + i * 0.25)})`)); ac("x0", 7.6, 10.4);
+  ac("pn", 10.8, 22.4); $("p0").textContent = t < 13.6 ? "olduğu gibi" : "beyaz"; $("p1").textContent = t < 18.0 ? "orijinal oran" : "kare";
+  ac("u0", 22.6, 27.0); ac("ok", 27.8);
+  $("son").style.display = t >= 31.0 ? "block" : "none";
+  const g = gir(31.2, 1.2); $("sk").style.transform = `translateY(${(1 - g) * 1300}px) scale(${0.7 + 0.3 * g})`; $("sonsite").style.opacity = yum(gec(t, 33.2, 33.8));
+  ORTAK.hapCiz(t, $("haplar"), 14.6, 31.0);
+}
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  ORTAK.vitrinOrtak(x);
+  $("vitrin").style.opacity = yum(kis(x / 0.35));
+  VITRIN_ADLARI.forEach((a, i) => { const d = 0.4 + i * 0.2; $("uk" + i).style.transform = `scale(${yay(gec(x, d, d + 0.8))})`; });
+}
+window.META = {
+  sure: S + 5.5, cozum: 10.4, hap: 14.6, son: 31.0, vitrin: S,
+  sesler: [[1.0, "tik"], [2.8, "olumsuz"], [6.4, "olumsuz"], [10.5, "gecis"], [12.4, "tik"], [15.0, "basari"], [17.6, "tik"], [22.8, "tik"], [28.0, "basari"], [31.3, "tik"], [S + 1.2, "tik"], [S + 2.4, "basari"]],
+  kontrol: [1.8, 3.8, 8.0, 13.0, 15.8, 19.5, 21.5, 24.5, 29.4, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
+</script>

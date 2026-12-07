@@ -890,6 +890,426 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     },
   },
   {
+    id: "exif-goruntuleyici",
+    tr: {
+      title: "EXIF Görüntüleyici: fotoğrafın kamerasını, tarihini ve konumunu gör",
+      summary:
+        "Eski bir fotoğraf ne zaman, hangi telefonla çekildi? İçindeki kayıt cihaz, tarih, ayar ve varsa konumu gösterir; rapor .txt olarak iner. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/exif-goruntuleyici",
+    },
+    en: {
+      title: "EXIF Viewer: see a photo's camera, date and location",
+      summary:
+        "When and with what phone was an old photo taken? The embedded record shows device, date, settings and location if present; the report downloads as .txt. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/exif-viewer",
+    },
+    keywords: {
+      tr: ["exif görüntüleyici", "fotoğraf nerede çekildi"],
+      en: ["exif viewer", "photo metadata"],
+      tagsTr: ["exif görüntüleyici", "fotoğraf nerede çekildi", "çekim tarihi öğrenme", "exif verisi", "fotoğraf bilgisi"],
+      tagsEn: ["exif viewer", "photo metadata", "when was photo taken", "exif data", "photo info"],
+    },
+  },
+  {
+    id: "fotografi-yuvarlak-yapma",
+    tr: {
+      title: "Fotoğrafı Yuvarlak Yapma: profil için şeffaf zeminli daire kırp",
+      summary:
+        "Profil alanı yuvarlak ama fotoğrafın kare mi? Yakınlaştır, konuyu ortala, istersen renkli halka ekle; şeffaf PNG olarak iner. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/fotografi-yuvarlak-yapma",
+    },
+    en: {
+      title: "Circle Crop Photo: crop a round profile picture with transparent PNG",
+      summary:
+        "Is the profile slot round but your photo square? Zoom, centre the face, add an optional coloured ring and get a transparent PNG. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/circle-crop-photo",
+    },
+    keywords: {
+      tr: ["fotoğrafı yuvarlak yapma", "yuvarlak profil fotoğrafı"],
+      en: ["circle crop photo", "round profile picture"],
+      tagsTr: ["fotoğrafı yuvarlak yapma", "yuvarlak profil fotoğrafı", "daire kırpma", "profil fotoğrafı yuvarlak", "şeffaf png"],
+      tagsEn: ["circle crop photo", "round profile picture", "circular crop", "profile photo circle", "transparent png"],
+    },
+  },
+  {
+    id: "fotograftan-gif-yapma",
+    tr: {
+      title: "Fotoğraftan GIF Yapma: fotoğrafları sırala, döngülü animasyon al",
+      summary:
+        "Birkaç fotoğrafı sırala, her karenin süresini seç; döngülü GIF hazır. Fotoğrafların cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/fotograftan-gif-yapma",
+    },
+    en: {
+      title: "Photos to GIF: put photos in order and get a looping animation",
+      summary:
+        "Line up a few photos, pick how long each frame stays and get a looping GIF. Your photos stay on your device.",
+      link: "https://www.pdfplatform.app/en/tools/photos-to-gif",
+    },
+    keywords: {
+      tr: ["fotoğraftan gif yapma", "gif oluşturma"],
+      en: ["photos to gif", "make gif from photos"],
+      tagsTr: ["fotoğraftan gif yapma", "gif oluşturma", "resimlerden gif", "gif yapma ücretsiz", "animasyonlu gif"],
+      tagsEn: ["photos to gif", "make gif from photos", "gif maker", "create gif", "animated gif"],
+    },
+  },
+  {
+    id: "instagram-fotograf-bolme",
+    tr: {
+      title: "Instagram Fotoğraf Bölme: geniş fotoğrafı kaydırmalı panoramaya çevir",
+      summary:
+        "Geniş fotoğrafı eşit parçalara böl; Instagram'da kaydırdıkça kesintisiz bir panorama olur. Parçalar numaralı ZIP olarak iner.",
+      link: "https://www.pdfplatform.app/tools/instagram-fotograf-bolme",
+    },
+    en: {
+      title: "Split Image for Instagram: turn a wide photo into a swipeable panorama",
+      summary:
+        "Split a wide photo into equal pieces so it flows seamlessly as you swipe on Instagram. Pieces download as a numbered ZIP.",
+      link: "https://www.pdfplatform.app/en/tools/split-image-for-instagram",
+    },
+    keywords: {
+      tr: ["instagram fotoğraf bölme", "instagram panorama"],
+      en: ["split image for instagram", "instagram panorama"],
+      tagsTr: ["instagram fotoğraf bölme", "instagram panorama", "fotoğrafı parçalara böl", "instagram grid", "kaydırmalı gönderi"],
+      tagsEn: ["split image for instagram", "instagram panorama", "split photo into parts", "instagram grid", "carousel split"],
+    },
+  },
+  {
+    id: "toplu-resim-boyutlandirma",
+    tr: {
+      title: "Toplu Resim Boyutlandırma: çok fotoğrafı tek seferde küçült",
+      summary:
+        "Onlarca fotoğrafı tek seferde küçült, JPG ya da WebP'ye çevir, istersen filigran ekle; sonuç tek ZIP. Tek fotoğraf ücretsiz, çok fotoğrafı tek seferde işlemek Pro. Fotoğrafların cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/toplu-resim-boyutlandirma",
+    },
+    en: {
+      title: "Batch Resize Images: shrink many photos at once",
+      summary:
+        "Shrink dozens of photos in one go, convert to JPG or WebP, optionally add a watermark and get one ZIP. One photo is free; many at once is Pro. Your photos stay on your device.",
+      link: "https://www.pdfplatform.app/en/tools/batch-resize-images",
+    },
+    keywords: {
+      tr: ["toplu resim boyutlandırma", "toplu resim küçültme"],
+      en: ["batch resize images", "bulk image resize"],
+      tagsTr: ["toplu resim boyutlandırma", "toplu resim küçültme", "toplu fotoğraf düzenleme", "toplu filigran", "toplu resim çevirme"],
+      tagsEn: ["batch resize images", "bulk image resize", "resize many photos", "batch watermark", "bulk convert images"],
+    },
+  },
+  {
+    id: "raw-jpg-cevirme",
+    tr: {
+      title: "RAW JPG Çevirme: CR2, NEF, ARW dosyasından hazır JPG'yi çıkar",
+      summary:
+        "RAW dosyasını açacak program yok mu? Kameranın içine koyduğu JPG önizlemeyi çıkarırız; RAW'ı yeniden işlemez. Tek dosya ücretsiz. Dosyan cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/raw-jpg-cevirme",
+    },
+    en: {
+      title: "RAW to JPG: extract the ready JPG from CR2, NEF or ARW files",
+      summary:
+        "No program to open a RAW file? We extract the JPG preview the camera embedded; it does not reprocess the RAW. One file is free. Your file stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/raw-to-jpg",
+    },
+    keywords: {
+      tr: ["raw jpg çevirme", "cr2 jpg çevirme"],
+      en: ["raw to jpg", "cr2 to jpg"],
+      tagsTr: ["raw jpg çevirme", "cr2 jpg çevirme", "nef jpg çevirme", "arw jpg çevirme", "dng jpg çevirme"],
+      tagsEn: ["raw to jpg", "cr2 to jpg", "nef to jpg", "arw to jpg", "dng to jpg"],
+    },
+  },
+  {
+    id: "fotograf-baski-boyutu",
+    tr: {
+      title: "Fotoğraf Baskı Boyutu: 10×15, 13×18, A4 için 300 DPI hazırla",
+      summary:
+        "Fotoğrafı baskıya vermeden önce 10×15, 13×18 ya da A4 kâğıda 300 DPI oturt; kâğıdı doldur ya da tamamı görünsün. Tek fotoğraf ücretsiz. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/fotograf-baski-boyutu",
+    },
+    en: {
+      title: "Photo Print Sizes: prepare for 10x15, 13x18 or A4 at 300 DPI",
+      summary:
+        "Fit your photo to 10x15, 13x18 or A4 paper at 300 DPI before printing: fill the paper or show it all. One photo is free. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/photo-print-sizes",
+    },
+    keywords: {
+      tr: ["fotoğraf baskı boyutu", "10x15 fotoğraf"],
+      en: ["photo print sizes", "10x15 photo print"],
+      tagsTr: ["fotoğraf baskı boyutu", "10x15 fotoğraf", "fotoğraf ebatları", "baskıya hazırla", "fotoğrafı 300 dpi yap"],
+      tagsEn: ["photo print sizes", "10x15 photo print", "print size photo", "prepare for print", "300 dpi photo"],
+    },
+  },
+  {
+    id: "vesikalik-fotograf-baski-sayfasi",
+    tr: {
+      title: "Vesikalık Fotoğraf Baskı Sayfası: tek fotoğrafı 10×15 ya da A4'e diz",
+      summary:
+        "Hazır vesikalık fotoğrafını seçtiğin ebatta çoğalt, 10×15 ya da A4 kâğıda kesim çizgileriyle diz; sayfa 300 DPI. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/vesikalik-fotograf-baski-sayfasi",
+    },
+    en: {
+      title: "Passport Photo Print Sheet: tile one photo on 10x15 or A4",
+      summary:
+        "Multiply your ready ID photo at the size you choose and tile it on 10x15 or A4 with cut lines at 300 DPI. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/passport-photo-print-sheet",
+    },
+    keywords: {
+      tr: ["vesikalık fotoğraf", "vesikalık baskı sayfası"],
+      en: ["passport photo sheet", "id photo print"],
+      tagsTr: ["vesikalık fotoğraf", "vesikalık baskı sayfası", "biyometrik fotoğraf", "vesikalık dizme", "fotoğraf çoğaltma"],
+      tagsEn: ["passport photo sheet", "id photo print", "biometric photo", "tile id photos", "photo sheet"],
+    },
+  },
+  {
+    id: "seffaf-imza-yapma",
+    tr: {
+      title: "Şeffaf İmza Yapma: kâğıttaki imzanı şeffaf PNG'ye çevir",
+      summary:
+        "Beyaz kâğıda attığın imzanın fotoğrafını çek; kâğıdı siler, imzanı şeffaf PNG yapar, mürekkep rengini seçersin. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/seffaf-imza-yapma",
+    },
+    en: {
+      title: "Transparent Signature Maker: turn a paper signature into a transparent PNG",
+      summary:
+        "Photograph your signature on white paper; the paper is removed and the signature becomes a transparent PNG in the ink colour you choose. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/transparent-signature-maker",
+    },
+    keywords: {
+      tr: ["şeffaf imza yapma", "imza arka plan silme"],
+      en: ["transparent signature", "signature png"],
+      tagsTr: ["şeffaf imza yapma", "imza arka plan silme", "imza png", "imza şeffaflaştırma", "islak imza dijital"],
+      tagsEn: ["transparent signature", "signature png", "remove signature background", "signature maker", "digital signature image"],
+    },
+  },
+  {
+    id: "toplu-dosya-adi-degistirme",
+    tr: {
+      title: "Toplu Dosya Adı Değiştirme: IMG adlarını sırayla yeniden adlandır",
+      summary:
+        "IMG_4821 gibi adları tatil-001, tatil-002 düzenine çevir. Dosyalar olduğu gibi kalır, yalnız adları değişir.",
+      link: "https://www.pdfplatform.app/tools/toplu-dosya-adi-degistirme",
+    },
+    en: {
+      title: "Batch Rename Files: number your files in order",
+      summary:
+        "Turn names like IMG_4821 into holiday-001, holiday-002. The files stay as they are; only the names change.",
+      link: "https://www.pdfplatform.app/en/tools/batch-rename-files",
+    },
+    keywords: {
+      tr: ["toplu dosya adı değiştirme", "dosya adlandırma"],
+      en: ["batch rename files", "rename photos"],
+      tagsTr: ["toplu dosya adı değiştirme", "dosya adlandırma", "fotoğraf yeniden adlandırma", "sıralı numara verme"],
+      tagsEn: ["batch rename files", "rename photos", "bulk file renamer", "sequential numbering"],
+    },
+  },
+  {
+    id: "fotografa-telif-hakki-ekleme",
+    tr: {
+      title: "Fotoğrafa Telif Hakkı Ekleme: adını dosyanın içine yaz",
+      summary:
+        "Teslim edeceğin fotoğrafın içine adını ve telif notunu göm. Bu not kaynağı gösterir, hukuki koruma sağlamaz.",
+      link: "https://www.pdfplatform.app/tools/fotografa-telif-hakki-ekleme",
+    },
+    en: {
+      title: "Add Copyright to Photo: write your name inside the file",
+      summary:
+        "Embed your name and copyright note in the photos you deliver. The note shows the source; it is not legal protection.",
+      link: "https://www.pdfplatform.app/en/tools/add-copyright-to-photo",
+    },
+    keywords: {
+      tr: ["fotoğrafa telif ekleme", "telif hakkı yazma"],
+      en: ["add copyright to photo", "copyright metadata"],
+      tagsTr: ["fotoğrafa telif ekleme", "telif hakkı yazma", "exif telif", "fotoğrafçı adı ekleme"],
+      tagsEn: ["add copyright to photo", "copyright metadata", "photographer name", "exif copyright"],
+    },
+  },
+  {
+    id: "resimden-renk-bulma",
+    tr: {
+      title: "Resimden Renk Bulma: fotoğrafın renk kodlarını çıkar",
+      summary:
+        "Fotoğraftaki baskın 3 ile 10 rengi HEX kodu ve yüzdesiyle gör; paleti PNG olarak indir.",
+      link: "https://www.pdfplatform.app/tools/resimden-renk-bulma",
+    },
+    en: {
+      title: "Color Palette from Image: get the colour codes of a photo",
+      summary:
+        "See the 3 to 10 dominant colours with HEX codes and percentages, and download the palette as PNG.",
+      link: "https://www.pdfplatform.app/en/tools/color-palette-from-image",
+    },
+    keywords: {
+      tr: ["resimden renk bulma", "renk paleti"],
+      en: ["color palette from image", "hex color finder"],
+      tagsTr: ["resimden renk bulma", "renk paleti", "hex kodu bulma", "fotoğraftan renk"],
+      tagsEn: ["color palette from image", "hex color finder", "extract colors", "palette generator"],
+    },
+  },
+  {
+    id: "kontak-sayfasi",
+    tr: {
+      title: "Kontak Sayfası: fotoğrafları dosya adlarıyla tek PDF'e diz",
+      summary:
+        "Çekimin fotoğraflarını küçük önizlemeler ve dosya adlarıyla A4 PDF sayfalarına diz; müşteri adıyla seçsin.",
+      link: "https://www.pdfplatform.app/tools/kontak-sayfasi",
+    },
+    en: {
+      title: "Contact Sheet Maker: line up photos with file names in one PDF",
+      summary:
+        "Lay out a shoot as thumbnails with file names on A4 PDF pages so a client can pick by name.",
+      link: "https://www.pdfplatform.app/en/tools/contact-sheet-maker",
+    },
+    keywords: {
+      tr: ["kontak sayfası", "fotoğraf dizini"],
+      en: ["contact sheet maker", "photo index pdf"],
+      tagsTr: ["kontak sayfası", "fotoğraf dizini", "fotoğrafları tek sayfaya", "contact sheet"],
+      tagsEn: ["contact sheet maker", "photo index pdf", "thumbnail sheet", "proof sheet"],
+    },
+  },
+  {
+    id: "resim-dpi-degistirme",
+    tr: {
+      title: "Resim DPI Değiştirme: dosyaya 300 DPI yaz",
+      summary:
+        "Matbaa 300 DPI mı istedi? Dosyanın DPI bilgisini gör ve değiştir; piksel sayısı ve kalite aynı kalır.",
+      link: "https://www.pdfplatform.app/tools/resim-dpi-degistirme",
+    },
+    en: {
+      title: "Change Image DPI: set 300 DPI on your file",
+      summary:
+        "Printer asked for 300 DPI? See and change the DPI value; pixel count and quality stay the same.",
+      link: "https://www.pdfplatform.app/en/tools/change-image-dpi",
+    },
+    keywords: {
+      tr: ["resim dpi değiştirme", "300 dpi yapma"],
+      en: ["change image dpi", "set 300 dpi"],
+      tagsTr: ["resim dpi değiştirme", "300 dpi yapma", "dpi ayarlama", "fotoğraf dpi"],
+      tagsEn: ["change image dpi", "set 300 dpi", "dpi converter", "photo dpi"],
+    },
+  },
+  {
+    id: "resim-baski-kalitesi-kontrol",
+    tr: {
+      title: "Resim Baskı Kalitesi Kontrolü: hangi boyutta net basılır",
+      summary:
+        "Baskıya vermeden önce fotoğrafın 10×15'ten 30×40'a net, iyi ya da bulanık basılacağını gör.",
+      link: "https://www.pdfplatform.app/tools/resim-baski-kalitesi-kontrol",
+    },
+    en: {
+      title: "Print Quality Check: which size will print sharp",
+      summary:
+        "Before ordering, see whether your photo prints sharp, fine or blurry from 10×15 to 30×40.",
+      link: "https://www.pdfplatform.app/en/tools/print-quality-check",
+    },
+    keywords: {
+      tr: ["baskı kalitesi kontrolü", "fotoğraf basılır mı"],
+      en: ["print quality check", "can i print this photo"],
+      tagsTr: ["baskı kalitesi kontrolü", "fotoğraf basılır mı", "çözünürlük kontrol", "poster baskı"],
+      tagsEn: ["print quality check", "can i print this photo", "resolution checker", "poster print"],
+    },
+  },
+  {
+    id: "kupa-baski-hazirlama",
+    tr: {
+      title: "Kupa ve Magnet Baskı Hazırlama: fotoğrafı ürün ölçüsüne getir",
+      summary:
+        "Kupa, magnet, rozet, yastık, tişört ya da kanvas için ölçüyü seç; taşma payı ve güvenli alanı gör.",
+      link: "https://www.pdfplatform.app/tools/kupa-baski-hazirlama",
+    },
+    en: {
+      title: "Mug Print Size: fit your photo to the product",
+      summary:
+        "Pick the size for mug, magnet, badge, cushion, T-shirt or canvas and see bleed and safe area.",
+      link: "https://www.pdfplatform.app/en/tools/mug-print-size",
+    },
+    keywords: {
+      tr: ["kupa baskı ölçüsü", "fotoğraflı kupa"],
+      en: ["mug print size", "photo mug template"],
+      tagsTr: ["kupa baskı ölçüsü", "fotoğraflı kupa", "magnet baskı hazırlama", "tişört baskı"],
+      tagsEn: ["mug print size", "photo mug template", "magnet print", "sublimation template"],
+    },
+  },
+  {
+    id: "magnet-baski-sayfasi",
+    tr: {
+      title: "Magnet ve Etiket Baskı Sayfası: tek kâğıda çoğalt",
+      summary:
+        "Magnet, etiket ve rozetleri tek kâğıda sığdığı kadar çoğalt; köşe kesim işaretli PDF al.",
+      link: "https://www.pdfplatform.app/tools/magnet-baski-sayfasi",
+    },
+    en: {
+      title: "Magnet and Sticker Print Sheet: fill one page",
+      summary:
+        "Repeat magnets, stickers and badges to fill a sheet and get a PDF with corner cut marks.",
+      link: "https://www.pdfplatform.app/en/tools/magnet-sticker-print-sheet",
+    },
+    keywords: {
+      tr: ["magnet baskı sayfası", "etiket baskı"],
+      en: ["magnet print sheet", "sticker sheet maker"],
+      tagsTr: ["magnet baskı sayfası", "etiket baskı", "sticker sayfası", "a4 magnet"],
+      tagsEn: ["magnet print sheet", "sticker sheet maker", "label print page", "cut marks"],
+    },
+  },
+  {
+    id: "tasma-payi-verme",
+    tr: {
+      title: "Taşma Payı Ekleme: kesimde beyaz kenar kalmasın",
+      summary:
+        "Matbaa işinde kesim boyutunun dışına taşma payı ekle; fotoğrafla ya da aynalayarak doldur.",
+      link: "https://www.pdfplatform.app/tools/tasma-payi-verme",
+    },
+    en: {
+      title: "Add Bleed to Image: no white edges after cutting",
+      summary:
+        "Add bleed beyond the trim size, filled with the photo or mirrored edges.",
+      link: "https://www.pdfplatform.app/en/tools/add-bleed-to-image",
+    },
+    keywords: {
+      tr: ["taşma payı ekleme", "bleed ekleme"],
+      en: ["add bleed to image", "bleed margin"],
+      tagsTr: ["taşma payı ekleme", "bleed ekleme", "matbaa kesim payı", "davetiye baskı"],
+      tagsEn: ["add bleed to image", "bleed margin", "print bleed", "trim size"],
+    },
+  },
+  {
+    id: "belge-fotografi-duzeltme",
+    tr: {
+      title: "Belge Fotoğrafı Düzeltme: eğri çekilen evrakı düzleştir",
+      summary:
+        "Masada eğri çektiğin belgenin dört köşesini işaretle; perspektif düzelsin, okunur belge çıksın.",
+      link: "https://www.pdfplatform.app/tools/belge-fotografi-duzeltme",
+    },
+    en: {
+      title: "Straighten Document Photo: flatten a skewed page",
+      summary:
+        "Mark the four corners of a tilted page; perspective is corrected into a readable document.",
+      link: "https://www.pdfplatform.app/en/tools/straighten-document-photo",
+    },
+    keywords: {
+      tr: ["belge fotoğrafı düzeltme", "eğri belge düzeltme"],
+      en: ["straighten document photo", "perspective correction"],
+      tagsTr: ["belge fotoğrafı düzeltme", "eğri belge düzeltme", "perspektif düzeltme", "evrak tarama"],
+      tagsEn: ["straighten document photo", "perspective correction", "deskew document", "scan from photo"],
+    },
+  },
+  {
+    id: "urun-fotografi-hazirlama",
+    tr: {
+      title: "Ürün Fotoğrafı Hazırlama: beyaz zeminli kare ürün görseli",
+      summary:
+        "Düz zemini beyaza çevir, ürünü kare tuvale ortala. Tek ürün ücretsiz; çok ürünü birlikte işlemek Pro.",
+      link: "https://www.pdfplatform.app/tools/urun-fotografi-hazirlama",
+    },
+    en: {
+      title: "Product Photo Maker: square product shot on white",
+      summary:
+        "Turn a plain backdrop white and centre the product on a square canvas. One product is free; batches are Pro.",
+      link: "https://www.pdfplatform.app/en/tools/product-photo-maker",
+    },
+    keywords: {
+      tr: ["ürün fotoğrafı hazırlama", "beyaz zemin yapma"],
+      en: ["product photo maker", "white background product"],
+      tagsTr: ["ürün fotoğrafı hazırlama", "beyaz zemin yapma", "e-ticaret fotoğrafı", "ürün görseli"],
+      tagsEn: ["product photo maker", "white background product", "ecommerce photo", "square product image"],
+    },
+  },
+  {
     id: "udf-to-pdf",
     tr: {
       title: "UDF → PDF: UYAP'tan inen .udf belgesini program kurmadan PDF'ye çevirin",

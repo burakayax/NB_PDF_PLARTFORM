@@ -12,7 +12,7 @@ const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${
 const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
 const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
 const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
-const ON = (st, id) => `<div class="kk" ${id ? `id="${id}"` : ""} style="${st}">ÖRNEK KART · ÖN<div class="s"></div><div class="s" style="width:180px"></div><div class="s"></div><i>👤</i></div>`;
+const ON = (st, id) => `<div class="kk" ${id ? `id="${id}"` : ""} style="${st}">ÖRNEK KART · ÖN<div class="s"></div><div class="s" style="width:180px"></div><div class="s"></div><i>▤</i></div>`;
 const ARKA = (st, id) => `<div class="kk" ${id ? `id="${id}"` : ""} style="${st}">ÖRNEK KART · ARKA<div class="s" style="width:400px;height:44px"></div><div class="s" style="width:340px"></div><div class="s" style="width:400px"></div></div>`;
 const A4 = `<div class="kagit k" style="left:220px;top:620px;width:640px;height:880px"></div>`;
 KIT.kur({
@@ -25,7 +25,7 @@ KIT.kur({
   <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Tek dosya isteniyor</span></div>
   ${SAH(9.5, 12.8, "sag", ON("left:60px;top:800px;scale:1.15") + ARKA("left:620px;top:960px;scale:.62"))}
   <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Biri dev, biri minik</span></div>
-  ${SAH(12.9, 16.0, "sag", DERT("🚶", "Fotokopiciye git", "İki yüzü aynı kâğıda bastır."))}
+  ${SAH(12.9, 16.0, "sag", DERT("🖨️", "Fotokopiciye git", "İki yüzü aynı kâğıda bastır."))}
   <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ Sonra bir de taratacaksın</span></div>
   <div id="is" class="k" style="inset:0">${A4 + ON("left:0;top:0", "on") + ARKA("left:0;top:0", "ar") + `<div class="k" id="fg" style="left:190px;top:990px;width:700px;text-align:center;rotate:-18deg;font-size:38px;font-weight:900;color:rgba(190,18,60,.75);line-height:1.5">Yalnız banka başvurusu için<br>— örnek —</div>`}</div>
   ${SAH(30.1, 99, "alt", A4 + ON("left:310px;top:710px") + ARKA("left:310px;top:1090px"))}

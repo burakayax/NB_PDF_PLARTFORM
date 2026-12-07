@@ -1,0 +1,97 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/* BICIM: etiket-makinesi */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#f6e7d3;color:#2d2016;font-family:PJS,sans-serif}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300;color:#2d2016}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#haplar{position:absolute;inset:0;z-index:90;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0e9f6e;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#f6e7d3;color:#2d2016}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:32px;font-weight:800;letter-spacing:10px;color:#7a6248}
+#vBuyuk{position:absolute;left:0;right:0;top:238px;text-align:center;font-size:140px;font-weight:800;letter-spacing:-4px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:40px;font-weight:700;color:#7a6248}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;font-size:37px;font-weight:800;padding:28px 40px;background:#1f5fbf;color:#fff;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+#vBag{position:absolute;left:0;right:0;top:1498px;font-size:36px;font-weight:700;opacity:0;text-align:center;color:#2d2016}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;font-size:52px;font-weight:800;padding:30px 0;text-align:center;background:#fff;color:#111}
+#cap{position:absolute;left:70px;top:200px;z-index:70;max-width:940px;font-size:56px;line-height:1.14;font-weight:800;letter-spacing:-1.6px}
+#cap b{color:#1f5fbf}#cap em{font-style:normal;color:#d9360f}
+.a{position:absolute;opacity:0}
+.uy{position:absolute;left:70px;right:70px;opacity:0;background:#fff3c4;border:4px solid #f0b400;color:#6b4700;border-radius:18px;padding:22px 28px;font-size:34px;font-weight:800;line-height:1.3;z-index:60}
+.x{position:absolute;opacity:0;background:#d9360f;color:#fff;font-size:34px;font-weight:800;padding:10px 20px;border-radius:12px;z-index:62;white-space:nowrap}
+#son{position:absolute;inset:0;z-index:100;display:none;background:#f6e7d3}
+#sk{position:absolute;left:80px;right:80px;top:460px;height:770px;padding:56px}
+#sk .ad{font-size:84px;line-height:1.04;font-weight:800;letter-spacing:-3px}
+#sk .tx{margin-top:26px;font-size:40px;font-weight:700;line-height:1.32;opacity:.85}
+#sk .gz{margin-top:26px;font-size:40px;font-weight:800;line-height:1.3;color:#0e9f6e}
+#sonsite{position:absolute;left:80px;top:1275px;font-size:52px;font-weight:800;padding:20px 48px;border-radius:99px;background:#1f5fbf;color:#fff}
+#cap{background:#2d2016;color:#fff;padding:18px 32px;border-radius:8px}#cap b{color:#ffc94d}#cap em{color:#ff8b6b}
+#lst{position:absolute;left:70px;right:70px;top:500px;background:#fffdf8;border-radius:20px;padding:10px 34px;box-shadow:0 20px 40px rgba(80,50,20,.3)}
+.r{height:104px;display:flex;align-items:center;gap:26px;border-bottom:3px dashed #e8d9c2;font:700 38px ui-monospace,Consolas,monospace}.r:last-child{border:0}
+.r i{width:76px;height:60px;border-radius:8px;flex:none}
+.tp{margin-left:auto;background:#1f5fbf;color:#fff;padding:12px 24px;font:800 36px ui-monospace,Consolas,monospace;clip-path:inset(0 100% 0 0)}
+.r .es{color:#a8947a;text-decoration:line-through}
+#mk{position:absolute;left:250px;top:1110px;width:580px;height:300px;border-radius:50px 50px 80px 80px;background:linear-gradient(#ff9d2e,#e4770c);box-shadow:0 26px 40px rgba(120,60,0,.4);opacity:0}
+#mk:before{content:"";position:absolute;left:70px;right:70px;top:46px;height:90px;border-radius:14px;background:#cfe8c8}
+#mk b{position:absolute;left:70px;right:70px;top:68px;text-align:center;font:800 36px ui-monospace,Consolas,monospace;color:#1d3b17}
+#mk span{position:absolute;left:60px;right:60px;bottom:44px;height:70px;background:repeating-linear-gradient(90deg,#fff3 0 60px,transparent 60px 80px)}
+#pn{top:1130px;left:70px;right:70px;background:#fff;border-radius:24px;padding:26px 34px;font-size:34px;font-weight:700;line-height:1.9;box-shadow:0 20px 40px rgba(80,50,20,.3)}
+#pn em{font-style:normal;background:#1f5fbf;color:#fff;border-radius:10px;padding:4px 18px;margin-left:12px}
+#sk{background:#fffdf8;border-left:36px solid #1f5fbf;box-shadow:0 30px 60px rgba(80,50,20,.3)}
+.bnt{position:absolute;left:100px;width:880px;height:84px;background:#1f5fbf;color:#fff;font:800 36px/84px ui-monospace,Consolas,monospace;padding-left:34px;box-shadow:0 10px 18px rgba(0,0,0,.25)}
+
+</style>
+<body>
+<script>/*ORTAK*/</script>
+<div id="lst"><div class="r"><i style="background:#7fb4d9"></i><span id="o0">IMG_4821.jpg</span><div class="tp" id="n0">tatil-001</div></div><div class="r"><i style="background:#8cc084"></i><span id="o1">IMG_4822.jpg</span><div class="tp" id="n1">tatil-002</div></div><div class="r"><i style="background:#e8a15c"></i><span id="o2">DSC00917.jpg</span><div class="tp" id="n2">tatil-003</div></div><div class="r"><i style="background:#c58bd0"></i><span id="o3">WA0041.jpg</span><div class="tp" id="n3">tatil-004</div></div><div class="r"><i style="background:#e57f7f"></i><span id="o4">IMG_4830.jpg</span><div class="tp" id="n4">tatil-005</div></div></div>
+<div class="x" id="x0" style="left:560px;top:470px">✕ Hangisi hangisi?</div><div class="a" id="sa" style="left:0;right:0;top:1160px;text-align:center;font:800 90px ui-monospace,Consolas,monospace;color:#d9360f">00:24:10</div>
+<div class="a" id="pn">Yeni ad<em>tatil</em><br>Başlangıç numarası<em>1</em><br>Rakam sayısı<em>3</em></div>
+<div id="mk"><b id="lcd">tatil-001</b><span></span></div>
+<div class="uy" id="u0" style="top:1160px">⚠ Dosyaların içeriği değişmez; yalnızca adları değişir.</div>
+<div class="a" id="zp" style="left:240px;top:1170px;width:600px;background:#2d2016;color:#fff;border-radius:24px;padding:34px;text-align:center;font-size:44px;font-weight:800">tatil.zip<br><span style="font-size:32px;color:#ffc94d">yeni adlarla, sırayla</span></div><div id="cap"></div>
+<div id="son"><div id="sk"><div class="ad">Toplu Dosya<br>Adı Değiştirme</div><div class="tx">Ad, başlangıç numarası ve rakam sayısını seç; dosyalar sırayla yeni adını alır.</div><div class="gz">Fotoğrafın cihazından çıkmaz.<br>Kontrol sende.</div></div><div id="sonsite">pdfplatform.app</div></div>
+<div id="vitrin"><div id="vUst">ETİKET ŞERİDİ</div><div id="vBuyuk"><span id="vSay">0</span> araç</div><div id="vAlt">tek sitede, tarayıcında</div><div class="bnt" id="bn0" style="top:530px">Fotoğraf Kırpma</div><div class="bnt" id="bn1" style="top:630px">Resim Büyütme</div><div class="bnt" id="bn2" style="top:730px">Fotoğraf Döndürme</div><div class="bnt" id="bn3" style="top:830px">Resme Yazı Ekleme</div><div class="bnt" id="bn4" style="top:930px">Fotoğraf Kolajı Yapma</div><div class="bnt" id="bn5" style="top:1030px">Resme Filigran Ekleme</div><div class="bnt" id="bn6" style="top:1130px">Resme Çerçeve Ekleme</div><div class="bnt" id="bn7" style="top:1230px">Online Fotoğraf Düzenleme</div><div id="vCta"><span>↗ IMG klasörü dolu olana gönder</span></div><div id="vBag"></div><div id="vAdres"></div></div>
+<div id="haplar"><span style="left:60px;top:1514px">✓ Cihazından çıkmaz</span><span style="left:480px;top:1514px">✓ Kontrol sende</span><span style="left:60px;top:1590px">✓ Sadece sende kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<script>
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 34.0;
+const VITRIN_ADLARI = ["Fotoğraf Kırpma", "Resim Büyütme", "Fotoğraf Döndürme", "Resme Yazı Ekleme", "Fotoğraf Kolajı Yapma", "Resme Filigran Ekleme", "Resme Çerçeve Ekleme", "Online Fotoğraf Düzenleme"];
+const METIN = [[0.3, 5.0, "Tatilden dosyalar:<br><b>IMG_4821, WA0041…</b>"], [5.0, 10.4, "Tek tek adlandırmak<br><em>bitmek bilmez.</em>"], [10.4, 17.0, "Adı, başlangıcı,<br><b>rakam sayısını seç.</b>"], [17.0, 22.4, "Yeni adları<br><b>önceden gör.</b>"], [22.4, 27.0, "Dosyalara dokunulmaz,<br><b>yalnız adlar değişir.</b>"], [27.0, 31.0, "Hepsi sırayla,<br><b>tek ZIP içinde.</b>"]];
+let T = 0;
+const ac = (id, a, b = 31.2) => { const v = T >= a && T < b ? yum(gec(T, a, a + 0.5)) * (1 - gec(T, b - 0.3, b)) : 0; $(id).style.opacity = v; return v; };
+const gir = (a, d = 0.9) => yay(gec(T, a, a + d));
+const git = (a, b) => yum2(gec(T, a, b));
+
+function govde(t) {
+  T = t;
+  ORTAK.altyazi(t, METIN, $("cap"), "sol");
+  $("cap").style.display = t < 31.2 ? "block" : "none";
+  for (let i = 0; i < 5; i++) { const p = git(17.2 + i * 0.8, 17.9 + i * 0.8); $("n" + i).style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`; $("o" + i).className = p > 0.5 ? "es" : ""; }
+  $("lst").style.transform = `translateY(${(1 - gir(0.3)) * -1100}px)`; $("lst").style.display = t < 31.2 ? "block" : "none";
+  ac("x0", 2.6, 10.4); ac("sa", 6.2, 10.4); $("sa").textContent = "00:" + String(Math.floor(ara(2, 24, git(6.2, 9.8)))).padStart(2, "0") + ":10";
+  ac("pn", 10.6, 17.0); $("pn").style.transform = `translateX(${(1 - gir(10.6)) * -900}px)`;
+  const mk = ac("mk", 17.0, 22.4); $("mk").style.transform = `translateY(${(1 - gir(17.0)) * 500}px) rotate(${mk ? Math.sin(t * 38) * 0.5 : 0}deg)`;
+  $("lcd").textContent = "tatil-00" + Math.min(5, 1 + Math.max(0, Math.floor((t - 17.2) / 0.8)));
+  ac("u0", 22.6, 27.0); ac("zp", 27.4, 31.2); $("zp").style.transform = `scale(${gir(27.4)})`;
+  $("son").style.display = t >= 31.0 ? "block" : "none";
+  const g = gir(31.2, 1.2); $("sk").style.transform = `translateY(${(1-g)*1300}px)`; $("sonsite").style.opacity = yum(gec(t, 33.2, 33.8));
+  ORTAK.hapCiz(t, $("haplar"), 14.6, 31.0);
+}
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  ORTAK.vitrinOrtak(x);
+  $("vitrin").style.transform = `translateY(${(1 - yum2(kis(x / 0.5))) * -1920}px)`;
+  VITRIN_ADLARI.forEach((a, i) => { $("bn" + i).style.clipPath = `inset(0 ${(1 - yum2(gec(x, 0.5 + i * 0.22, 1.1 + i * 0.22))) * 100}% 0 0)`; $("bn" + i).style.transform = `rotate(${(i % 2 ? 1 : -1) * 1.1}deg)`; });
+}
+window.META = {
+  sure: S + 5.5, cozum: 10.4, hap: 14.6, son: 31.0, vitrin: S,
+  sesler: [[1.0, "tik"], [2.8, "olumsuz"], [6.4, "olumsuz"], [10.5, "gecis"], [12.4, "tik"], [15.0, "basari"], [17.6, "tik"], [22.8, "tik"], [28.0, "basari"], [31.3, "tik"], [S + 1.2, "tik"], [S + 2.4, "basari"]],
+  kontrol: [1.8, 3.8, 8.0, 13.0, 15.8, 19.5, 21.5, 24.5, 29.4, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
+</script>

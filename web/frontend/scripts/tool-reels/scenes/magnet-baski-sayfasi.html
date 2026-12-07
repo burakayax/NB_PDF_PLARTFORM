@@ -1,0 +1,87 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/* BICIM: buzdolabi-kapagi */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#cfd8dc;color:#1f2a30;font-family:PJS,sans-serif}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300;color:#1f2a30}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#haplar{position:absolute;inset:0;z-index:90;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0e9f6e;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#cfd8dc;color:#1f2a30}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:32px;font-weight:800;letter-spacing:10px;color:#52666f}
+#vBuyuk{position:absolute;left:0;right:0;top:238px;text-align:center;font-size:140px;font-weight:800;letter-spacing:-4px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:40px;font-weight:700;color:#52666f}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;font-size:37px;font-weight:800;padding:28px 40px;background:#c2255c;color:#fff;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+#vBag{position:absolute;left:0;right:0;top:1498px;font-size:36px;font-weight:700;opacity:0;text-align:center;color:#1f2a30}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;font-size:52px;font-weight:800;padding:30px 0;text-align:center;background:#fff;color:#111}
+#cap{position:absolute;left:70px;top:200px;z-index:70;max-width:940px;font-size:56px;line-height:1.14;font-weight:800;letter-spacing:-1.6px}
+#cap b{color:#c2255c}#cap em{font-style:normal;color:#d9360f}
+.a{position:absolute;opacity:0}
+.uy{position:absolute;left:70px;right:70px;opacity:0;background:#fff3c4;border:4px solid #f0b400;color:#6b4700;border-radius:18px;padding:22px 28px;font-size:34px;font-weight:800;line-height:1.3;z-index:60}
+.x{position:absolute;opacity:0;background:#d9360f;color:#fff;font-size:34px;font-weight:800;padding:10px 20px;border-radius:12px;z-index:62;white-space:nowrap}
+#son{position:absolute;inset:0;z-index:100;display:none;background:#cfd8dc}
+#sk{position:absolute;left:80px;right:80px;top:460px;height:770px;padding:56px}
+#sk .ad{font-size:84px;line-height:1.04;font-weight:800;letter-spacing:-3px}
+#sk .tx{margin-top:26px;font-size:40px;font-weight:700;line-height:1.32;opacity:.85}
+#sk .gz{margin-top:26px;font-size:40px;font-weight:800;line-height:1.3;color:#0e9f6e}
+#sonsite{position:absolute;left:80px;top:1275px;font-size:52px;font-weight:800;padding:20px 48px;border-radius:99px;background:#c2255c;color:#fff}
+#bz{position:absolute;left:40px;right:40px;top:440px;height:1040px;border-radius:50px;background:linear-gradient(100deg,#f7fafb,#dde5e9 60%,#eef3f5);box-shadow:0 30px 50px rgba(30,50,60,.3)}
+#bz:after{content:"";position:absolute;right:40px;top:220px;width:36px;height:460px;border-radius:20px;background:linear-gradient(90deg,#aab6bc,#e9eef0)}
+.m{position:absolute;width:250px;height:250px;border-radius:22px;overflow:hidden;border:10px solid #fff;box-shadow:0 12px 20px rgba(0,0,0,.3);z-index:20;opacity:0}
+#a4{position:absolute;left:170px;top:480px;width:700px;height:900px;background:#fff;box-shadow:0 30px 50px rgba(0,0,0,.3);z-index:10;opacity:0}
+.p{position:absolute;width:190px;height:190px;z-index:20;opacity:0}.p:before,.p:after{content:"";position:absolute;width:24px;height:24px;border:0 solid #222;opacity:var(--k,0)}
+.p:before{left:-10px;top:-10px;border-width:4px 0 0 4px}.p:after{right:-10px;bottom:-10px;border-width:0 4px 4px 0}
+#sk{background:#fff;border-radius:40px;box-shadow:0 30px 60px rgba(30,50,60,.3);transform-origin:50% 0}
+.hm{position:absolute;width:420px;height:170px;border-radius:30px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:36px;font-weight:800;line-height:1.15;padding:0 24px;box-shadow:0 14px 20px rgba(0,0,0,.28),inset 0 -10px 0 rgba(0,0,0,.14)}
+
+</style>
+<body>
+<script>/*ORTAK*/</script>
+<div id="bz"></div><div id="a4"></div><div class="m" id="m0"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="40" fill="#ffd2c2"/><circle cx="30" cy="20" r="13" fill="#ff9a76"/><path d="M30 31c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#c2305a"/></svg></div><div class="m" id="m1"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="40" fill="#ffd2c2"/><circle cx="30" cy="20" r="13" fill="#ff9a76"/><path d="M30 31c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#c2305a"/></svg></div><div class="m" id="m2"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="40" fill="#ffd2c2"/><circle cx="30" cy="20" r="13" fill="#ff9a76"/><path d="M30 31c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#c2305a"/></svg></div><div class="p" id="p0"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="40" fill="#ffd2c2"/><circle cx="30" cy="20" r="13" fill="#ff9a76"/><path d="M30 31c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#c2305a"/></svg></div><div class="p" id="p1"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="40" fill="#ffd2c2"/><circle cx="30" cy="20" r="13" fill="#ff9a76"/><path d="M30 31c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#c2305a"/></svg></div><div class="p" id="p2"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="40" fill="#ffd2c2"/><circle cx="30" cy="20" r="13" fill="#ff9a76"/><path d="M30 31c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#c2305a"/></svg></div><div class="p" id="p3"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="40" fill="#ffd2c2"/><circle cx="30" cy="20" r="13" fill="#ff9a76"/><path d="M30 31c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#c2305a"/></svg></div><div class="p" id="p4"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="40" fill="#ffd2c2"/><circle cx="30" cy="20" r="13" fill="#ff9a76"/><path d="M30 31c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#c2305a"/></svg></div><div class="p" id="p5"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="40" fill="#ffd2c2"/><circle cx="30" cy="20" r="13" fill="#ff9a76"/><path d="M30 31c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#c2305a"/></svg></div><div class="p" id="p6"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="40" fill="#ffd2c2"/><circle cx="30" cy="20" r="13" fill="#ff9a76"/><path d="M30 31c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#c2305a"/></svg></div><div class="p" id="p7"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="40" fill="#ffd2c2"/><circle cx="30" cy="20" r="13" fill="#ff9a76"/><path d="M30 31c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#c2305a"/></svg></div><div class="p" id="p8"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="40" fill="#ffd2c2"/><circle cx="30" cy="20" r="13" fill="#ff9a76"/><path d="M30 31c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#c2305a"/></svg></div><div class="p" id="p9"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="40" fill="#ffd2c2"/><circle cx="30" cy="20" r="13" fill="#ff9a76"/><path d="M30 31c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#c2305a"/></svg></div><div class="p" id="p10"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="40" fill="#ffd2c2"/><circle cx="30" cy="20" r="13" fill="#ff9a76"/><path d="M30 31c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#c2305a"/></svg></div><div class="p" id="p11"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="40" fill="#ffd2c2"/><circle cx="30" cy="20" r="13" fill="#ff9a76"/><path d="M30 31c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#c2305a"/></svg></div><div class="x" id="x0" style="left:250px;top:1300px">✕ Kâğıdın çoğu boş gitti</div>
+<div class="uy" id="u0" style="top:1390px">⚠ Ölçüler yaygın; baskı firmanın şablonu esastır.</div>
+<div class="x" id="ok" style="left:270px;top:1340px;background:#0e7a52">✓ PDF hazır: bas, kes, yapıştır</div><div id="cap"></div>
+<div id="son"><div id="sk"><div class="ad">Magnet ve Etiket<br>Baskı Sayfası</div><div class="tx">Küçük işleri tek kâğıda sığdığı kadar çoğalt; kesim işaretli PDF al.</div><div class="gz">Fotoğrafın cihazından çıkmaz.<br>Kontrol sende.</div></div><div id="sonsite">pdfplatform.app</div></div>
+<div id="vitrin"><div id="vUst">DOLAP KAPAĞI</div><div id="vBuyuk"><span id="vSay">0</span> araç</div><div id="vAlt">tek sitede, tarayıcında</div><div class="hm" id="hm0" style="left:90px;top:520px;background:#e8484f;color:#fff">Kupa ve Magnet Baskı Hazırlama</div><div class="hm" id="hm1" style="left:570px;top:520px;background:#2f7be5;color:#fff">Fotoğraf Baskı Boyutu</div><div class="hm" id="hm2" style="left:90px;top:730px;background:#2b9348;color:#fff">Taşma Payı Ekleme</div><div class="hm" id="hm3" style="left:570px;top:730px;background:#fcc419;color:#2b2100">Vesikalık Fotoğraf Baskı Sayfası</div><div class="hm" id="hm4" style="left:90px;top:940px;background:#9c36b5;color:#fff">Fotoğraf Kırpma</div><div class="hm" id="hm5" style="left:570px;top:940px;background:#e8590c;color:#fff">Resme Yazı Ekleme</div><div class="hm" id="hm6" style="left:90px;top:1150px;background:#0c8599;color:#fff">Fotoğraf Kolajı Yapma</div><div class="hm" id="hm7" style="left:570px;top:1150px;background:#d6336c;color:#fff">Fotoğrafı Yuvarlak Yapma</div><div id="vCta"><span>↗ Düğün hazırlayan arkadaşına gönder</span></div><div id="vBag"></div><div id="vAdres"></div></div>
+<div id="haplar"><span style="left:60px;top:1514px">✓ Cihazından çıkmaz</span><span style="left:480px;top:1514px">✓ Kontrol sende</span><span style="left:60px;top:1590px">✓ Sadece sende kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<script>
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 34.0;
+const VITRIN_ADLARI = ["Kupa ve Magnet Baskı Hazırlama", "Fotoğraf Baskı Boyutu", "Taşma Payı Ekleme", "Vesikalık Fotoğraf Baskı Sayfası", "Fotoğraf Kırpma", "Resme Yazı Ekleme", "Fotoğraf Kolajı Yapma", "Fotoğrafı Yuvarlak Yapma"];
+const METIN = [[0.3, 5.0, "Düğün hatırası:<br><b>12 magnet</b> lazım."], [5.0, 10.4, "Tek tek basmak<br><em>kâğıt israfı.</em>"], [10.4, 17.0, "Fotoğrafı ekle:<br><b>sayfa dolsun.</b>"], [17.0, 22.4, "<b>Köşe kesim</b><br>işaretleri hazır."], [22.4, 27.0, "Birkaç fotoğraf eklersen<br><b>sırayla dağıtılır.</b>"], [27.0, 31.0, "Kes, yapıştır,<br><b>dolap süslensin.</b>"]];
+let T = 0;
+const ac = (id, a, b = 31.2) => { const v = T >= a && T < b ? yum(gec(T, a, a + 0.5)) * (1 - gec(T, b - 0.3, b)) : 0; $(id).style.opacity = v; return v; };
+const gir = (a, d = 0.9) => yay(gec(T, a, a + d));
+const git = (a, b) => yum2(gec(T, a, b));
+
+function govde(t) {
+  T = t;
+  ORTAK.altyazi(t, METIN, $("cap"), "alt");
+  $("cap").style.display = t < 31.2 ? "block" : "none";
+  const son = t >= 27.0;
+  $("bz").style.display = (t < 10.4 || son) && t < 31.2 ? "block" : "none";
+  [0, 1, 2].forEach((i) => { const a = son ? 27.4 + i * 0.4 : 1.2; ac("m" + i, a, son ? 31.2 : 10.4); const m = $("m" + i); if (!son && i > 0) m.style.opacity = 0; m.style.left = [200, 540, 330][i] + "px"; m.style.top = [600, 780, 1040][i] + "px"; m.style.transform = `scale(${gir(a)}) rotate(${[-7, 5, -3][i]}deg)`; m.style.filter = `hue-rotate(${[0, 150, 260][i]}deg)`; });
+  ac("x0", 6.2, 10.4); ac("a4", 10.6, 27.0); $("a4").style.transform = `translateY(${(1 - gir(10.6)) * 900}px)`;
+  for (let i = 0; i < 12; i++) { const p = $("p" + i), a = 12.2 + i * 0.2; ac("p" + i, a, 27.0); p.style.left = (215 + (i % 3) * 210) + "px"; p.style.top = (510 + Math.floor(i / 3) * 215) + "px"; p.style.transform = `scale(${gir(a, 0.7)})`; p.style.setProperty("--k", git(17.6 + i * 0.15, 18.2 + i * 0.15)); p.style.filter = `hue-rotate(${[0, 150, 260][i % 3] * git(22.8 + i * 0.08, 23.4 + i * 0.08)}deg)`; }
+  ac("u0", 24.4, 27.0); ac("ok", 28.8);
+  $("son").style.display = t >= 31.0 ? "block" : "none";
+  const g = gir(31.2, 1.2); $("sk").style.transform = `rotate(${Math.sin((1 - g) * 6) * 14}deg) translateY(${(1 - g) * -900}px)`; $("sonsite").style.opacity = yum(gec(t, 33.2, 33.8));
+  ORTAK.hapCiz(t, $("haplar"), 14.6, 31.0);
+}
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  ORTAK.vitrinOrtak(x);
+  $("vitrin").style.clipPath = `circle(${yum2(kis(x / 0.6)) * 2200}px at 50% 100%)`;
+  VITRIN_ADLARI.forEach((a, i) => { const d = 0.5 + i * 0.22, p = yay(gec(x, d, d + 0.9)); $("hm" + i).style.opacity = x >= d ? 1 : 0; $("hm" + i).style.transform = `translate(${(1 - p) * (i % 2 ? 700 : -700)}px,0) rotate(${(i % 3 - 1) * 4}deg)`; });
+}
+window.META = {
+  sure: S + 5.5, cozum: 10.4, hap: 14.6, son: 31.0, vitrin: S,
+  sesler: [[1.0, "tik"], [2.8, "olumsuz"], [6.4, "olumsuz"], [10.5, "gecis"], [12.4, "tik"], [15.0, "basari"], [17.6, "tik"], [22.8, "tik"], [28.0, "basari"], [31.3, "tik"], [S + 1.2, "tik"], [S + 2.4, "basari"]],
+  kontrol: [1.8, 3.8, 8.0, 13.0, 15.8, 19.5, 21.5, 24.5, 29.4, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
+</script>
