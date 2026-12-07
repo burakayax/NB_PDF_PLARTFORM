@@ -37,8 +37,8 @@ test("hedef boyut modu dosyayı istenen sınırın altına indiriyor", async ({ 
   });
 
   // Hedef boyut moduna geç ve 50 KB seç.
-  await page.getByRole("button", { name: /Hedef boyuta göre|To a target size/i }).click();
-  await page.getByRole("button", { name: /^50 KB$/ }).click();
+  await page.getByRole("radio", { name: /Belli bir boyutun altına insin|Fit under a size limit/i }).click();
+  await page.getByRole("radio", { name: /^50 KB$/ }).click();
 
   await page.getByRole("button", { name: /^Sıkıştır$|^Compress$/ }).click();
 

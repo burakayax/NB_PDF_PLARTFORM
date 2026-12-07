@@ -13,7 +13,8 @@ import { test as base, expect } from "@playwright/test";
  */
 export const test = base.extend({
   page: async ({ page }, use) => {
-    await page.route("**/api/**", (route) => route.abort());
+    // Yerelde dev sunucusu kaynak dosyaları da sunar (/src/api/…); onlar engellenmez.
+    await page.route("**/api/**", (route) => (route.request().url().includes("/src/") ? route.continue() : route.abort()));
     await use(page);
   },
 });
