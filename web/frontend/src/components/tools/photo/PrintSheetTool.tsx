@@ -105,7 +105,7 @@ export function PrintSheetTool({ language }: { language: Language }) {
             label={tr ? "Her bir magnet ya da etiket kaç santim olsun?" : "How big is each magnet or sticker?"}
             value={item}
             onChange={setItem}
-            options={[...PRODUCTS.map((x) => ({ id: x.id, text: tr ? x.tr : x.en })), { id: "custom", text: tr ? "Kendi ölçüm (cm ya da mm)" : "My own size (cm or mm)" }]}
+            options={[...PRODUCTS.filter((x) => x.w <= 150 && x.h <= 150).map((x) => ({ id: x.id, text: tr ? x.tr : x.en })), { id: "custom", text: tr ? "Kendi ölçüm (cm ya da mm)" : "My own size (cm or mm)" }]}
           />
           {custom && <SizeInput tr={tr} wMm={cw} hMm={ch} onChange={(w, h) => { setCw(w); setCh(h); }} />}
           <Chips label={tr ? "Hangi kâğıda basacaksınız?" : "Which paper will you print on?"} value={paper} onChange={setPaper} options={PAPERS.filter((x) => ["10x15", "13x18", "a5", "a4", "a3"].includes(x.id)).map((x) => ({ id: x.id, text: tr ? x.tr : x.en })).concat([{ id: CUSTOM_PAPER_OPTION.id, text: tr ? CUSTOM_PAPER_OPTION.tr : CUSTOM_PAPER_OPTION.en }])} hint={L.n ? (tr ? `Sayfaya ${L.n} adet sığar (${L.cols} × ${L.rows}).` : `${L.n} fit on the sheet (${L.cols} × ${L.rows}).`) : tr ? "Sığmıyor." : "Does not fit."} />

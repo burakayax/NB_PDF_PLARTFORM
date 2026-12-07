@@ -97,13 +97,18 @@ export function DropMenu<T extends string | number>({
   const first = options.slice(0, FIRST_SHOWN);
   // Seçili seçenek gizli kalmasın.
   const picked = options.find((o) => o.id === value);
+  // "Magnet 6×9 cm (buzdolabı magneti)" gibi uzun adlar: ad üstte, parantez içi altında açıklama olur.
+  const split = (o: MenuOption<T>): MenuOption<T> => {
+    const m = !o.hint ? /^(.{3,}?) \((.{6,})\)$/.exec(o.text) : null;
+    return m ? { ...o, text: m[1]!, hint: m[2]! } : o;
+  };
   const shown = !long || all ? options : picked && !first.includes(picked) ? [...first.slice(0, FIRST_SHOWN - 1), picked] : first;
   const longest = Math.max(...options.map((o) => Math.max(o.text.length, (o.hint?.length ?? 0) / 2)));
   const grid = longest <= 14 && options.every((o) => !o.hint || o.hint.length <= 28) ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2";
   return (
     <div>
       <div role="radiogroup" aria-label={label} className={`grid gap-2 ${grid}`}>
-        {shown.map((o) => {
+        {shown.map(split).map((o) => {
           const on = o.id === value;
           return (
             <button key={String(o.id)} type="button" role="radio" aria-checked={on} disabled={disabled} onClick={() => onChange(o.id)} className="ph-opt" data-on={on ? "true" : undefined}>
