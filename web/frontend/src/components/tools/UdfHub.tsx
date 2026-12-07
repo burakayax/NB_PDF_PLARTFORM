@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Language } from "../../i18n/landing";
 import { UdfToPdfTool } from "./UdfToPdfTool";
 import { UdfConvertTool, type UdfMode } from "./UdfConvertTool";
@@ -30,12 +30,14 @@ export function UdfModeTool({ language, mode }: { language: Language; mode: UdfH
 }
 
 /** Panel içi: tüm UDF / UYAP araçları tek yerde, üstte sekmelerle. */
-export function UdfHub({ language, initial }: { language: Language; initial?: UdfHubMode }) {
+export function UdfHub({ language, initial, onMode }: { language: Language; initial?: UdfHubMode; onMode?: (m: UdfHubMode) => void }) {
   const tr = language === "tr";
   // Adresten gelen araç kendi sekmesiyle açılır (ör. /tools/dilekce-sablonlari).
   const [mode, setMode] = useState<UdfHubMode>(
     () => initial ?? TABS.find((t) => window.location.pathname.endsWith(`/${t.id}`))?.id ?? "udf-to-pdf",
   );
+  // Üstteki başlık ve "Nasıl çalışır?" kutusu açık sekmeyi anlatsın.
+  useEffect(() => onMode?.(mode), [mode, onMode]);
   return (
     <div>
       <div role="tablist" className="mb-4 flex flex-wrap gap-2">

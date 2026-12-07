@@ -647,6 +647,9 @@ function App() {
       ? readInitialWorkspaceToolSelection(window.location.pathname)
       : "split",
   );
+  // Sekmeli bölümlerde (UDF, belge dönüştürme) açık sekmenin adı; başlık onu gösterir.
+  const [udfTab, setUdfTab] = useState<string>("udf-to-pdf");
+  const [docTab, setDocTab] = useState<string>("txt-to-pdf");
   const [contentPanel, setContentPanel] = useState<ContentPanel>(() =>
     typeof window !== "undefined" ? (accountPanelFromPath(window.location.pathname) ?? "tool") : "tool",
   );
@@ -7782,17 +7785,17 @@ function App() {
             ) : null}
 
             {contentPanel === "docconv" ? (
-              <WorkspaceToolShell id="txt-to-pdf" language={language}>
+              <WorkspaceToolShell id={docTab} language={language}>
                 <Suspense fallback={<PageSkeleton />}>
-                  <DocHub language={language} />
+                  <DocHub language={language} onMode={setDocTab} />
                 </Suspense>
               </WorkspaceToolShell>
             ) : null}
 
             {contentPanel === "udf" ? (
-              <WorkspaceToolShell id="udf-to-pdf" language={language}>
+              <WorkspaceToolShell id={udfTab} language={language}>
                 <Suspense fallback={<PageSkeleton />}>
-                  <UdfHub language={language} />
+                  <UdfHub language={language} onMode={setUdfTab} />
                 </Suspense>
               </WorkspaceToolShell>
             ) : null}
