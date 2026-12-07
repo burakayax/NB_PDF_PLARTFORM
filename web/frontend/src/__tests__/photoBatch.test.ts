@@ -18,15 +18,9 @@ describe("foto araçlarında toplu işlem kuralı", () => {
   it("birlikte tek çıktı üreten araçlar toplu işlem sayılmaz", () => {
     expect(batchAllowance({ toolId: "fotograf-kolaji-yapma", files: jpgs(6), paid: false, multiple: true, combine: true }).limited).toBe(false);
   });
-  it("Uzantı Değiştir: 6 HEIC eklenince ilk 5'i ücretsiz işlenir, kalanı için Pro bildirimi çıkar", () => {
-    expect(batchAllowance({ toolId: "resim-donusturucu", files: heics(6), paid: false, multiple: true })).toEqual({ process: 5, limited: true });
-    expect(batchAllowance({ toolId: "resim-donusturucu", files: heics(9), paid: false, multiple: true })).toEqual({ process: 5, limited: true });
+  it("HEIC'te de istisna yok: ücretsizde yalnız ilk dosya, Pro'da hepsi", () => {
+    expect(batchAllowance({ toolId: "resim-donusturucu", files: heics(3), paid: false, multiple: true })).toEqual({ process: 1, limited: true });
+    expect(batchAllowance({ toolId: "resim-donusturucu", files: heics(1), paid: false, multiple: true })).toEqual({ process: 1, limited: false });
     expect(batchAllowance({ toolId: "resim-donusturucu", files: heics(6), paid: true, multiple: true })).toEqual({ process: 6, limited: false });
-  });
-  it("Uzantı Değiştir: 5 HEIC'e kadar ücretsiz, karışık liste ya da başka araç sınırlanır", () => {
-    expect(batchAllowance({ toolId: "resim-donusturucu", files: heics(5), paid: false, multiple: true }).limited).toBe(false);
-    expect(batchAllowance({ toolId: "resim-donusturucu", files: heics(6), paid: false, multiple: true }).limited).toBe(true);
-    expect(batchAllowance({ toolId: "resim-donusturucu", files: [...heics(2), ...jpgs(1)], paid: false, multiple: true }).limited).toBe(true);
-    expect(batchAllowance({ toolId: "exif-silme", files: heics(3), paid: false, multiple: true }).limited).toBe(true);
   });
 });

@@ -62,7 +62,7 @@ export const FOTO_EN = {
       { t: "lead", x: "Short answer: a .heic file is a normal iPhone photo saved in Apple's compact format. If a computer or a form cannot read it, turn it into a JPG. Pick the method below that matches your situation." },
       { t: "h2", x: "Option 1: Convert in the browser (any computer, nothing to install)" },
       { t: "steps", items: [
-        { title: "Add the HEIC files", x: "Drop them onto the tool. Up to five HEIC files at once are free; converting more in one go is part of Pro." },
+        { title: "Add the HEIC files", x: "Drop them onto the tool. One file is free; converting several in one go is part of Pro." },
         { title: "Leave JPG selected", x: "JPG is already chosen in “What do you want to convert to?”." },
         { title: "Press Convert", x: "You get a JPG for one file, or a ZIP of JPGs for several." },
       ] },
@@ -85,7 +85,7 @@ export const FOTO_EN = {
       { q: "What is a HEIC file?", a: "It is the picture format iPhones use by default. It stores the same photo in a smaller file than JPG, but not every program or website accepts it." },
       { q: "Does HEIC to JPG lose quality?", a: "JPG discards a little detail, which is not visible in normal use. The converter saves at its highest quality setting." },
       { q: "Why will HEIC not open on my Windows PC?", a: "Windows may lack the codec needed for HEIC. Converting the file to JPG avoids relying on it." },
-      { q: "How many HEIC files can I convert for free at once?", a: "Up to five. Converting more than five in one go needs Pro; a single file is always free." },
+      { q: "How many HEIC files can I convert for free at once?", a: "One at a time; a single file is always free. Converting several in one go needs Pro." },
       { q: "Does converting upload my photos?", a: "No. Everything runs inside your browser." },
     ],
   },

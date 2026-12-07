@@ -17,12 +17,15 @@ import {
 } from "../../lib/imageCompress";
 import { totalSizeLimitMessage, useFileLimitMB } from "../../lib/uploadLimits";
 import { TotalSizeWarning } from "../common/TotalSizeWarning";
+import { batchAllowance } from "../../lib/photoBatch";
+import { canBatchProcess, useCurrentPlan } from "../../lib/currentPlan";
+import { ProBatchHint, ProBatchNotice, ProRemainingCard } from "./ProBatchNotice";
 
 /**
  * GÖRSEL SIKIŞTIR — Görsel→PDF (GuestToolCore) ile AYNI akış/kabuk:
  * ToolUploadPanel (ortak yükleme ekranı) + dosya listesi + işle + sonuç ekranı
  * (Tekrar indir / Paylaş / Yeni işlem). Tamamen CİHAZDA (canvas), dosya yüklenmez.
- * Tek görsel → sıkıştırılmış görsel; çok görsel → tek ZIP.
+ * Tek görsel → sıkıştırılmış görsel; çok görsel → tek ZIP (toplu işlem Pro; ücretsizde ilk görsel).
  */
 
 /** "auto" = her görsel için en küçük sonucu veren biçimi kendisi seçer. */
@@ -164,6 +167,8 @@ export function ImageCompressTool({ language }: { language: Language }) {
   const limitMB = useFileLimitMB();
   const totalSizeError = totalSizeLimitMessage(files.map((f) => f.file), limitMB, language);
   const totalIn = files.reduce((s, f) => s + f.file.size, 0);
+  const paid = canBatchProcess(useCurrentPlan());
+  const allow = batchAllowance({ toolId: "gorsel-sikistir", files: files.map((f) => f.file), paid, multiple: true });
 
   const run = async () => {
     setError(null);
@@ -174,8 +179,11 @@ export function ImageCompressTool({ language }: { language: Language }) {
     if (totalSizeError) return;
     const q = Math.min(0.95, Math.max(0.2, quality / 100));
     const targetBytes = mode === "target" ? Math.max(1, Math.round(targetKb * 1024)) : undefined;
-    const multi = files.length > 1;
-    const first = files[0]!.file;
+    // Ücretsizde yalnız ilk görsel işlenir (önceden söylenir, engellenmez).
+    const active = allow.limited ? files.slice(0, allow.process) : files;
+    const activeIn = active.reduce((s, f) => s + f.file.size, 0);
+    const multi = active.length > 1;
+    const first = active[0]!.file;
     const firstFormat = resolveFormat(format, first);
     const outName = multi
       ? "sikistirilmis-gorseller.zip"
@@ -185,7 +193,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
       setBusy(true);
       // Sıralı işle: aynı anda 30 büyük görseli çözmek belleği şişirir.
       const outcomes: CompressOutcome[] = [];
-      for (const p of files) {
+      for (const p of active) {
         outcomes.push(
           await compressImage(p.file, {
             quality: q,
@@ -203,7 +211,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
       if (multi) {
         const entries = await Promise.all(
           outcomes.map(async (o, i) => {
-            const base = (files[i]!.file.name || `gorsel-${i + 1}`).replace(/\.[^.]+$/, "");
+            const base = (active[i]!.file.name || `gorsel-${i + 1}`).replace(/\.[^.]+$/, "");
             return { name: `${base}.${o.ext}`, data: new Uint8Array(await o.blob.arrayBuffer()) };
           }),
         );
@@ -224,8 +232,8 @@ export function ImageCompressTool({ language }: { language: Language }) {
       setResult({
         blob: outBlob,
         filename,
-        count: files.length,
-        inBytes: totalIn,
+        count: active.length,
+        inBytes: activeIn,
         outBytes: multi ? outBlob.size : outSum,
         keptCount,
         minQuality: kaliteler.length > 0 ? Math.min(...kaliteler) : null,
@@ -257,7 +265,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
         processedOnDevice
         onClose={() => setResult(null)}
       >
-        {files.length === 1 && result.blob.type.startsWith("image/") ? (
+        {result.count === 1 && result.blob.type.startsWith("image/") ? (
           <PhotoResultSummary tr={tr} beforeUrl={files[0]!.previewUrl} afterBlob={result.blob} beforeBytes={result.inBytes} />
         ) : (
           <div className="ph-result"><SizeGainTiles tr={tr} beforeBytes={result.inBytes} afterBytes={result.outBytes} /></div>
@@ -317,6 +325,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
               : `Quality used: ${Math.round(result.minQuality * 100)}% — ${kaliteYorumu(result.minQuality, false)}`}
           </p>
         ) : null}
+        <ProRemainingCard language={language} remaining={files.length - result.count} source="gorsel-sikistir" />
         <ValueMomentNudge language={language} source="image_compress_success" />
       </ToolResultPanel>
     );
@@ -494,6 +503,9 @@ export function ImageCompressTool({ language }: { language: Language }) {
 
         <TotalSizeWarning message={totalSizeError} className="field--full" />
 
+        {!paid && files.length === 0 && <ProBatchHint language={language} source="gorsel-sikistir" />}
+        {allow.limited && <ProBatchNotice language={language} fileCount={files.length} freeCount={allow.process} toolName={tr ? "Bu araç" : "This tool"} source="photo_gorsel-sikistir" />}
+
         <button type="button" className="primary-action" data-busy={busy ? "true" : undefined} onClick={() => void run()} disabled={busy || files.length === 0 || totalSizeError !== null}>
           {busy ? (
             <span className="inline-flex items-center gap-2">
@@ -502,7 +514,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
             </span>
           ) : (
             <span className="inline-flex items-center justify-center gap-2">
-              {tr ? "Sıkıştır" : "Compress"}
+              {allow.limited ? (tr ? "İlk fotoğrafı sıkıştır (ücretsiz)" : "Compress the first photo (free)") : tr ? "Sıkıştır" : "Compress"}
               <ArrowRight className="ph-cta-arrow h-4 w-4" aria-hidden />
             </span>
           )}

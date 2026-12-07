@@ -7,7 +7,7 @@ import { useToolPageContext } from "../../common/toolPageContext";
 import { ToolResultPanel } from "../../common/ToolResultPanel";
 import { ValueMomentNudge } from "../ValueMomentNudge";
 import { PhotoFileCard, PhotoResultSummary, SizeGainTiles } from "./photoKit";
-import { ProBatchNotice } from "../ProBatchNotice";
+import { ProBatchHint, ProBatchNotice, ProRemainingCard } from "../ProBatchNotice";
 import { canBatchProcess, useCurrentPlan } from "../../../lib/currentPlan";
 import { batchAllowance } from "../../../lib/photoBatch";
 import { humanSize, isImageFile, MAX_INPUT_BYTES, normalizeInput } from "../../../lib/imageEdit";
@@ -176,7 +176,7 @@ export function PhotoToolShell({
   };
 
   const allow = batchAllowance({ toolId, files, paid, multiple, combine });
-  // Ücretsizde toplu işlem sınırı: ilk dosya (HEIC'te ilk 5) işlenir (engellenmez, önceden söylenir)
+  // Ücretsizde toplu işlem sınırı: yalnız ilk dosya işlenir (engellenmez, önceden söylenir)
   const active = allow.limited ? files.slice(0, allow.process) : files;
   const ctx: ShellCtx = { files: active, file: active[0] ?? null, dims, previewUrl, setError };
 
@@ -257,6 +257,7 @@ export function PhotoToolShell({
           </div>
         )}
         {resultExtra?.(result.out, result.ctx)}
+        <ProRemainingCard language={language} remaining={files.length - result.ctx.files.length} source={`photo_${toolId}`} />
         <ValueMomentNudge language={language} source={nudge ?? "photo_success"} />
       </ToolResultPanel>
     );
@@ -283,6 +284,8 @@ export function PhotoToolShell({
             onFiles={(f) => void addFiles(f)}
           />
         )}
+
+        {!paid && multiple && !combine && files.length === 0 && <ProBatchHint language={language} source={`photo_${toolId}`} />}
 
         {(files.length > 0 || noFile || optionalFile) && (
           <>

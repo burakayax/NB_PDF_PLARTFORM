@@ -1008,7 +1008,7 @@
       <description><![CDATA[A quick answer first, then the options for Windows, Mac and the iPhone itself, with what each one is good and bad at.]]></description>
       <content:encoded><![CDATA[<p>Short answer: a .heic file is a normal iPhone photo saved in Apple's compact format. If a computer or a form cannot read it, turn it into a JPG. Pick the method below that matches your situation.</p>
 <h2>Option 1: Convert in the browser (any computer, nothing to install)</h2>
-<ol><li><strong>Add the HEIC files</strong> — Drop them onto the tool. Up to five HEIC files at once are free; converting more in one go is part of Pro.</li><li><strong>Leave JPG selected</strong> — JPG is already chosen in “What do you want to convert to?”.</li><li><strong>Press Convert</strong> — You get a JPG for one file, or a ZIP of JPGs for several.</li></ol>
+<ol><li><strong>Add the HEIC files</strong> — Drop them onto the tool. One file is free; converting several in one go is part of Pro.</li><li><strong>Leave JPG selected</strong> — JPG is already chosen in “What do you want to convert to?”.</li><li><strong>Press Convert</strong> — You get a JPG for one file, or a ZIP of JPGs for several.</li></ol>
 <p><strong>Image Converter</strong> — Opens HEIC in your browser and saves JPG. The photo is not uploaded anywhere. <a href="https://www.pdfplatform.app/en/tools/image-converter">Open the tool</a></p>
 <h2>Option 2: Open it on a Mac</h2>
 <p>A Mac can open HEIC natively, and Preview can export a copy as JPG from its File menu. That is fine for a handful of pictures; it gets slow when you have dozens.</p>
