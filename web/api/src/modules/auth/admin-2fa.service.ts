@@ -6,6 +6,7 @@ import jwt from "jsonwebtoken";
 import { env } from "../../config/env.js";
 import { HttpError } from "../../lib/http-error.js";
 import { sendMail } from "../../lib/mailer.js";
+import { prisma } from "../../lib/prisma.js";
 import { getSettingDirect, setSetting } from "../../lib/site-config.service.js";
 
 /**
@@ -37,6 +38,40 @@ export const MAX_ATTEMPTS = 5;
 type CodeRecord = { hash: string; expiresAt: number; attempts: number; sentAt: number; sends: number[] };
 
 const key = (userId: string) => `admin2fa.code.${userId}`;
+
+/** E-postaya yazılacak IP: yalnız geçerli IP biçimi, aksi halde boş (başlıklar kullanıcı denetiminde olabilir). */
+function safeIp(raw: string | undefined): string {
+  const v = (raw ?? "").replace(/^::ffff:/, "");
+  return isIP(v) ? v : "";
+}
+
+/**
+ * Veritabanında KOŞULLU tek adımlı güncelleme: kayıt okunduğu haliyle duruyorsa yazar.
+ * Başka istek (aynı ya da başka sunucu örneği) araya girdiyse `false` döner; hiçbir şey yazılmaz.
+ * `mutate` null dönerse yazılmaz.
+ */
+async function compareAndSet(settingKey: string, mutate: (current: unknown) => unknown): Promise<boolean> {
+  const row = await prisma.siteSetting.findUnique({ where: { key: settingKey } });
+  let current: unknown = null;
+  try {
+    current = row?.value ? (JSON.parse(row.value) as unknown) : null;
+  } catch {
+    current = null;
+  }
+  const next = mutate(current);
+  if (next === null) return false;
+  const value = JSON.stringify(next);
+  if (!row) {
+    try {
+      await prisma.siteSetting.create({ data: { key: settingKey, value } });
+      return true;
+    } catch {
+      return false; // aynı anda başkası oluşturdu
+    }
+  }
+  const r = await prisma.siteSetting.updateMany({ where: { key: settingKey, value: row.value }, data: { value } });
+  return r.count === 1;
+}
 
 /** Acil durum anahtarı: e-posta sistemi bozulursa Render'da ADMIN_2FA_DISABLED=true yapılır. */
 export function isAdmin2faEnabled(): boolean {
@@ -105,16 +140,17 @@ async function sendAdminCodeUnlocked(user: { id: string; email: string }, ip?: s
   await setSetting(key(user.id), record);
 
   const saat = new Date(now).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" });
+  const shownIp = safeIp(ip);
   const text =
     `Yönetim paneli doğrulama kodunuz: ${code}\n\nKod 10 dakika geçerlidir ve tek kullanımlıktır.\n` +
-    `İstek: ${saat}${ip ? ` · IP ${ip}` : ""}\n\n` +
+    `İstek: ${saat}${shownIp ? ` · IP ${shownIp}` : ""}\n\n` +
     `Bu isteği siz yapmadıysanız kodu kimseyle paylaşmayın ve Google hesabınızın güvenliğini kontrol edin.`;
   const html =
     `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#0f172a">` +
     `<h2 style="margin:0 0 12px">Yönetim paneli doğrulama kodu</h2>` +
     `<p style="font-size:34px;letter-spacing:8px;font-weight:700;margin:16px 0">${code}</p>` +
     `<p style="margin:0 0 8px">Kod <b>10 dakika</b> geçerlidir ve tek kullanımlıktır.</p>` +
-    `<p style="margin:0 0 8px;color:#475569;font-size:13px">İstek: ${saat}${ip ? ` · IP ${ip}` : ""}</p>` +
+    `<p style="margin:0 0 8px;color:#475569;font-size:13px">İstek: ${saat}${shownIp ? ` · IP ${escapeHtml(shownIp)}` : ""}</p>` +
     `<p style="margin:16px 0 0;color:#b45309;font-size:13px">Bu isteği siz yapmadıysanız kodu kimseyle paylaşmayın ve Google hesabınızın güvenliğini kontrol edin.</p></div>`;
   try {
     await sendMail({ to: user.email, subject: "Yönetim paneli doğrulama kodu", html, text });
@@ -135,18 +171,20 @@ async function verifyAdminCodeUnlocked(userId: string, rawCode: string, remember
   const digits = String(rawCode ?? "").replace(/\s/g, "");
   if (!/^\d{6}$/.test(digits)) throw generic();
 
-  const rec = await readRecord(userId);
-  if (!rec || rec.expiresAt <= Date.now() || rec.attempts >= MAX_ATTEMPTS) throw generic();
-
-  if (!safeEqualHex(hashCode(userId, digits), rec.hash)) {
+  // Karar ve sayaç TEK koşullu güncellemeyle yazılır: araya başka deneme girerse bu istek (doğru olsa bile)
+  // aynı genel hatayla reddedilir; böylece sınır ve tek kullanım birden fazla sunucu örneğinde de aşılamaz.
+  let matched = false;
+  const claimed = await compareAndSet(key(userId), (current) => {
+    const rec = current as CodeRecord | null;
+    if (!rec || typeof rec !== "object" || rec.expiresAt <= Date.now() || rec.attempts >= MAX_ATTEMPTS) return null;
+    matched = safeEqualHex(hashCode(userId, digits), rec.hash);
+    // Tek kullanımlık: doğrulanınca hemen iptal.
+    if (matched) return { ...rec, expiresAt: 0, attempts: MAX_ATTEMPTS };
     const attempts = rec.attempts + 1;
     // Son denemede kodu tamamen iptal et: tahminle ilerlenemez.
-    await setSetting(key(userId), attempts >= MAX_ATTEMPTS ? { ...rec, attempts, expiresAt: 0 } : { ...rec, attempts });
-    throw generic();
-  }
-
-  // Tek kullanımlık: doğrulanınca hemen iptal.
-  await setSetting(key(userId), { ...rec, expiresAt: 0, attempts: MAX_ATTEMPTS });
+    return attempts >= MAX_ATTEMPTS ? { ...rec, attempts, expiresAt: 0 } : { ...rec, attempts };
+  });
+  if (!claimed || !matched) throw generic();
   return signProof(userId, proofHours(rememberMe));
 }
 
@@ -220,12 +258,21 @@ export function maskEmail(email: string): string {
 // ─── Şüpheli giriş bildirimi (yönetici e-postasına; aynı IP için 15 dk'da en çok 1) ───
 
 const ALERT_WINDOW_MS = 15 * 60 * 1000;
-const alertedAt = new Map<string, number>();
 const ALERT_GLOBAL_KEY = "admin2fa.alerts.global";
 const MAX_ALERTS_PER_HOUR = 5;
+type AlertLog = { sent?: { t: number; ip: string }[] };
 
-export function _resetAdminAlerts(): void {
-  alertedAt.clear();
+/**
+ * Uyarı hakkı al: genel tavan (saatte 5) ve aynı IP/15 dk sınırı TEK kayıtta, koşullu güncellemeyle.
+ * Veritabanında durduğu için yeniden başlatma / çoklu örnek / paralel istek sınırı aşamaz.
+ */
+async function claimAlertSlot(ip: string, now: number): Promise<boolean> {
+  return compareAndSet(ALERT_GLOBAL_KEY, (current) => {
+    const sent = ((current as AlertLog | null)?.sent ?? []).filter((e) => now - e.t < 60 * 60 * 1000);
+    if (sent.length >= MAX_ALERTS_PER_HOUR) return null;
+    if (sent.some((e) => e.ip === ip && now - e.t < ALERT_WINDOW_MS)) return null;
+    return { sent: [...sent, { t: now, ip }] };
+  });
 }
 
 export async function notifyAdminSuspicious(opts: {
@@ -235,26 +282,11 @@ export async function notifyAdminSuspicious(opts: {
   to: string;
 }): Promise<boolean> {
   const now = Date.now();
-  const rawIp = (opts.ip ?? "").replace(/^::ffff:/, "");
-  const ip = isIP(rawIp) ? rawIp : "";
-  const ipKey = ip || "unknown";
-  const last = alertedAt.get(ipKey);
-  if (last !== undefined && now - last < ALERT_WINDOW_MS) return false;
-  if (alertedAt.size > 5000) for (const [k, t] of alertedAt) if (now - t > ALERT_WINDOW_MS) alertedAt.delete(k);
-  alertedAt.set(ipKey, now);
-
-  // GLOBAL tavan (veritabanında tutulur; yeniden başlatma/çoklu örnek sayacı sıfırlamaz): saatte en çok 5 uyarı e-postası.
-  // Aşılırsa e-posta yerine yalnız günlüğe yazılır. Bu sayaç kod e-postalarının kendi sayacından AYRIDIR.
-  try {
-    const rec = (await getSettingDirect(ALERT_GLOBAL_KEY)) as { times?: number[] } | null;
-    const times = (rec?.times ?? []).filter((t) => typeof t === "number" && now - t < 60 * 60 * 1000);
-    if (times.length >= MAX_ALERTS_PER_HOUR) {
-      logger.warn("auth", "admin-2fa: şüpheli giriş uyarısı saatlik tavan nedeniyle e-postasız (yalnız günlük)", { reason: opts.reason, ip: ipKey });
-      return false;
-    }
-    await setSetting(ALERT_GLOBAL_KEY, { times: [...times, now] });
-  } catch {
-    logger.warn("auth", "admin-2fa: uyarı sayacı okunamadı; e-posta gönderilmedi", { reason: opts.reason, ip: ipKey });
+  const ip = safeIp(opts.ip);
+  // Bu sayaç kod e-postalarının sayacından AYRIDIR; sınır aşılırsa e-posta yerine yalnız günlüğe yazılır.
+  const allowed = await claimAlertSlot(ip || "unknown", now).catch(() => false);
+  if (!allowed) {
+    logger.warn("auth", "admin-2fa: şüpheli giriş, uyarı e-postası sınır nedeniyle gönderilmedi", { reason: opts.reason, ip: ip || "unknown" });
     return false;
   }
 
@@ -264,9 +296,10 @@ export async function notifyAdminSuspicious(opts: {
     // Yalnız harf, boşluk, tire; en çok 40 karakter (başlıklar kullanıcı denetimindedir).
     return typeof x === "string" && /^[\p{L} -]{1,40}$/u.test(x.trim()) ? x.trim() : "";
   };
-  const place = escapeHtml([h("cf-ipcity"), h("cf-ipcountry")].filter(Boolean).join(", "));
-  const ipShown = escapeHtml(ip || "bilinmiyor");
-  const reason = escapeHtml(opts.reason.slice(0, 200));
+  // Düz metin kaçışsız (değerler zaten süzülmüş); HTML gövdesine kaçışlanarak yazılır.
+  const place = [h("cf-ipcity"), h("cf-ipcountry")].filter(Boolean).join(", ");
+  const ipShown = ip || "bilinmiyor";
+  const reason = opts.reason.slice(0, 200);
   const saat = new Date(now).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" });
   const text =
     `Yönetici hesabınıza şüpheli bir giriş denemesi yapıldı.
@@ -282,9 +315,9 @@ Tahmini yer: ${place}` : ""}
   const html =
     `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#0f172a">` +
     `<h2 style="margin:0 0 12px">Yönetici hesabına şüpheli giriş denemesi</h2>` +
-    `<p style="margin:0 0 6px"><b>Ne oldu:</b> ${reason}</p>` +
+    `<p style="margin:0 0 6px"><b>Ne oldu:</b> ${escapeHtml(reason)}</p>` +
     `<p style="margin:0 0 6px"><b>Zaman:</b> ${saat}</p>` +
-    `<p style="margin:0 0 6px"><b>IP:</b> ${ipShown}${place ? ` · ${place}` : ""}</p>` +
+    `<p style="margin:0 0 6px"><b>IP:</b> ${escapeHtml(ipShown)}${place ? ` · ${escapeHtml(place)}` : ""}</p>` +
     `<p style="margin:16px 0 0;color:#b45309;font-size:13px">Bu siz değilseniz Google hesabınızın güvenliğini kontrol edin. Aynı adresten 15 dakika içinde yeni bildirim gönderilmez.</p></div>`;
   try {
     await sendMail({ to: opts.to, subject: "Yönetici hesabına şüpheli giriş denemesi", html, text });

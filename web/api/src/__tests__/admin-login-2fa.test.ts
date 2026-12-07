@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 type Satir = Record<string, any>;
 let depo: Satir[] = [];
 const ayar = new Map<string, unknown>();
-const postalar: { to: string; text: string; subject: string }[] = [];
+const postalar: { to: string; text: string; subject: string; html: string }[] = [];
 
 const ADMIN = {
   id: "adm1", email: "admin@example.test", passwordHash: "x", plan: "BUSINESS", role: "ADMIN", orgRole: "MEMBER",
@@ -20,6 +20,19 @@ let aktif: any = ADMIN;
 
 vi.mock("../lib/prisma.js", () => ({
   prisma: {
+    siteSetting: {
+      findUnique: async ({ where }: any) => (ayar.has(where.key) ? { key: where.key, value: JSON.stringify(ayar.get(where.key)) } : null),
+      create: async ({ data }: any) => {
+        if (ayar.has(data.key)) throw new Error("unique");
+        ayar.set(data.key, JSON.parse(data.value));
+        return data;
+      },
+      updateMany: async ({ where, data }: any) => {
+        if (JSON.stringify(ayar.get(where.key)) !== where.value) return { count: 0 };
+        ayar.set(where.key, JSON.parse(data.value));
+        return { count: 1 };
+      },
+    },
     demoAccount: { findUnique: async () => null },
     refreshToken: {
       findUnique: async ({ where }: any) => depo.find((t) => (where.id ? t.id === where.id : t.tokenHash === where.tokenHash)) ?? null,
@@ -55,7 +68,7 @@ vi.mock("../lib/site-config.service.js", async (orijinal) => ({
 }));
 vi.mock("../lib/mailer.js", () => ({
   sendMail: vi.fn(async (m: any) => {
-    postalar.push({ to: m.to, text: m.text, subject: m.subject });
+    postalar.push({ to: m.to, text: m.text, subject: m.subject, html: m.html });
   }),
 }));
 vi.mock("../lib/jwt.js", async (orijinal) => {
@@ -91,7 +104,6 @@ beforeEach(() => {
   aktif = ADMIN;
   delete process.env.ADMIN_2FA_DISABLED;
   delete process.env.ADMIN_PASSWORD_LOGIN_ENABLED;
-  a2._resetAdminAlerts();
   vi.useRealTimers();
 });
 
@@ -340,7 +352,10 @@ describe("denetim düzeltmeleri", () => {
     const m = postalar.at(-1)!;
     expect(m.text).not.toContain("evil");
     expect(m.text).not.toContain("<a ");
-    expect(m.text).not.toContain("<script>");
+    expect(m.html).not.toContain("<script>");
+    expect(m.html).not.toContain("<a ");
+    expect(m.html).not.toContain("evil");
+    expect(m.html).toContain("&lt;script&gt;");
     expect(m.text).toContain("bilinmiyor");
     expect(m.text).toContain("TR");
   });
@@ -351,10 +366,34 @@ describe("denetim düzeltmeleri", () => {
       await a2.notifyAdminSuspicious({ reason: "r", ip: `9.9.9.${i + 1}`, to: "admin@example.test" });
     }
     expect(postalar.filter((p) => p.subject.includes("şüpheli"))).toHaveLength(5);
-    // süreç yeniden başladı gibi: bellek sıfırlansa da tavan veritabanında durur
-    a2._resetAdminAlerts();
+    // tavan veritabanında durur (süreç belleğinde değil)
     expect(await a2.notifyAdminSuspicious({ reason: "r", ip: "8.8.8.8", to: "admin@example.test" })).toBe(false);
     vi.advanceTimersByTime(61 * 60 * 1000);
     expect(await a2.notifyAdminSuspicious({ reason: "r", ip: "8.8.8.8", to: "admin@example.test" })).toBe(true);
+  });
+});
+
+describe("2. denetim", () => {
+  it("90 paralel uyarı isteği en çok 5 e-posta üretir; aynı IP'de 1", async () => {
+    const istek = (ip: string) => a2.notifyAdminSuspicious({ reason: "r", ip, to: "admin@example.test" });
+    for (let tur = 0; tur < 3; tur++) await Promise.all(Array.from({ length: 30 }, (_, i) => istek(`10.${tur}.0.${i}`)));
+    expect(postalar.length).toBeGreaterThan(0);
+    expect(postalar.length).toBeLessThanOrEqual(5);
+    postalar.length = 0;
+    ayar.clear();
+    await Promise.all(Array.from({ length: 90 }, () => istek("5.5.5.5")));
+    expect(postalar).toHaveLength(1);
+  });
+
+  it("kod e-postasında geçersiz/enjeksiyonlu IP yazılmaz", async () => {
+    await a2.sendAdminCode(ADMIN, '1.2.3.4"><a href=http://evil>');
+    expect(postalar.at(-1)!.text).not.toContain("evil");
+    expect(postalar.at(-1)!.text).not.toContain("· IP");
+  });
+
+  it("düz metin e-postada HTML kaçışı görünmez", async () => {
+    await a2.notifyAdminSuspicious({ reason: "şifre & kod", ip: "1.1.1.1", to: "admin@example.test" });
+    expect(postalar.at(-1)!.text).toContain("şifre & kod");
+    expect(postalar.at(-1)!.text).not.toContain("&amp;");
   });
 });
