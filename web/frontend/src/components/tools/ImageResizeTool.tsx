@@ -1,5 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Loader2, Ruler, SlidersHorizontal } from "lucide-react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowRight, BadgeCheck, CircleUserRound, Clapperboard, Facebook, GraduationCap, IdCard, Image as ImageIcon, Instagram, Link2,
+  Linkedin, Loader2, Monitor, PanelTop, PencilRuler, Plane, RectangleVertical, Ruler, SlidersHorizontal, Smartphone, Square,
+  Twitter, Youtube, type LucideIcon,
+} from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { Collapsible } from "../common/Collapsible";
 import { DropMenu } from "./photo/fields";
@@ -23,6 +27,21 @@ const PRESET_GROUPS: { id: SizePreset["group"] | "custom"; tr: string; en: strin
   { id: "youtube", tr: "YouTube", en: "YouTube" },
   { id: "web", tr: "Web", en: "Web" },
 ];
+
+const GROUP_ICONS: Record<string, LucideIcon> = {
+  custom: PencilRuler, belge: IdCard, instagram: Instagram, facebook: Facebook, x: Twitter, linkedin: Linkedin, youtube: Youtube, web: Monitor,
+};
+/** Hazır ölçü kartlarındaki simge: ne için olduğunu okumadan anlatsın. */
+const PRESET_ICONS: Record<string, LucideIcon> = {
+  custom: PencilRuler,
+  osym: GraduationCap, "biyometrik-50x60": IdCard, "vize-35x45": Plane, "vesikalik-45x60": CircleUserRound,
+  "ig-square": Square, "ig-portrait": RectangleVertical, "ig-story": Smartphone,
+  "fb-shared": ImageIcon, "fb-cover": PanelTop, "fb-story": Smartphone,
+  "x-post": ImageIcon, "x-header": PanelTop,
+  "li-post": Square, "li-cover": PanelTop,
+  "yt-thumb": Clapperboard, "yt-banner": PanelTop,
+  "web-fullhd": Monitor, "web-og": Link2,
+};
 
 /**
  * GÖRSEL BOYUTLANDIR — çalışma alanındaki diğer araçlarla AYNI kabuk:
@@ -131,15 +150,16 @@ export function ImageResizeTool({ language }: { language: Language }) {
   };
 
   const presetGroups: PickerGroup[] = useMemo(
-    () => PRESET_GROUPS.map((g) => ({ id: g.id, label: tr ? g.tr : g.en })),
+    () => PRESET_GROUPS.map((g) => ({ id: g.id, label: tr ? g.tr : g.en, Icon: GROUP_ICONS[g.id] })),
     [tr],
   );
   const presetItems: PickerItem[] = useMemo(
     () => [
-      { id: "custom", groupId: "custom", name: tr ? "Özel ölçü" : "Custom size", desc: tr ? "Genişlik ve yüksekliği kendiniz yazarsınız." : "You type the width and height yourself." },
+      { id: "custom", groupId: "custom", Icon: PRESET_ICONS.custom, name: tr ? "Özel ölçü" : "Custom size", desc: tr ? "Genişlik ve yüksekliği kendiniz yazarsınız." : "You type the width and height yourself." },
       ...SIZE_PRESETS.map((p) => ({
         id: p.id,
         groupId: p.group,
+        Icon: PRESET_ICONS[p.id] ?? GROUP_ICONS[p.group] ?? BadgeCheck,
         name: tr ? p.tr : p.en,
         desc: `${p.w} × ${p.h} ${tr ? "piksel" : "px"}`,
       })),
@@ -280,7 +300,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
                 label={tr ? "Hazır ölçüler" : "Ready-made sizes"}
                 value={presetItems.find((it) => it.id === preset)?.name ?? ""}
                 placeholder={tr ? "Ne için kullanacaksınız? Seçin…" : "What is it for? Choose…"}
-                Icon={Ruler}
+                Icon={PRESET_ICONS[preset] ?? Ruler}
                 hint={
                   tr
                     ? "Örneğin Instagram, vize fotoğrafı ya da web sitesi. İstemezseniz aşağıya kendi ölçünüzü yazın."
@@ -322,15 +342,32 @@ export function ImageResizeTool({ language }: { language: Language }) {
               </span>
             </div>
 
-            <label className="field">
-              <span>{tr ? "Genişlik (piksel — ekrandaki nokta sayısı)" : "Width (pixels)"}</span>
-              <input type="number" min={1} max={12000} value={width} onChange={(e) => onWidth(Number(e.target.value))} />
-            </label>
-
-            <label className="field">
-              <span>{tr ? "Yükseklik (piksel)" : "Height (pixels)"}</span>
-              <input type="number" min={1} max={12000} value={height} onChange={(e) => onHeight(Number(e.target.value))} />
-            </label>
+            {/* Küçük, yan yana iki kutu: rakam 5 haneyi geçmez, tam genişlik gerekmez. */}
+            <div className="field field--full">
+              <span>{tr ? "Ölçü (piksel — ekrandaki nokta sayısı)" : "Size (pixels)"}</span>
+              <div className="flex flex-wrap items-end gap-2.5">
+                {([
+                  [tr ? "Genişlik" : "Width", width, onWidth],
+                  [tr ? "Yükseklik" : "Height", height, onHeight],
+                ] as const).map(([label, value, onChange], i) => (
+                  <Fragment key={label}>
+                    {i === 1 && <span className="pb-2.5 text-[15px] font-bold text-slate-400" aria-hidden>×</span>}
+                    <label className="flex flex-col gap-1">
+                      <span className="text-[12px] font-semibold text-slate-400">{label}</span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={12000}
+                        value={value}
+                        onChange={(e) => onChange(Number(e.target.value))}
+                        style={{ width: "7.5rem", minHeight: "2.5rem" }}
+                        className="text-center"
+                      />
+                    </label>
+                  </Fragment>
+                ))}
+              </div>
+            </div>
 
             <div className="field field--full">
               <label className="flex items-center gap-2">

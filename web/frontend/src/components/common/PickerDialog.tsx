@@ -182,7 +182,7 @@ export function PickerDialog(p: {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 pb-5" role="listbox" aria-label={labels.title}>
+        <div className="flex-1 overflow-y-auto px-5 pb-5 pt-1.5" role="listbox" aria-label={labels.title}>
           <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-4">{shown.map(renderTile)}</ul>
           {shown.length === 0 && <p className="px-3 py-8 text-center text-[13px] text-slate-300">{labels.empty}</p>}
         </div>
