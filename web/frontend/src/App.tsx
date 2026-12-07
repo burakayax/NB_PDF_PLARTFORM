@@ -2741,6 +2741,10 @@ function App() {
     if (view === "web" && contentPanel !== "tool" && accountPanelFromPath(path)) {
       return;
     }
+    // Fotoğraf aracı açıkken adres o aracındır (aşağıdaki etki yazar).
+    if (view === "web" && photoActiveSlug) {
+      return;
+    }
     // Public tam-sayfa rotaları (workspace aracı DEĞİL) — giriş yapılmış olsa da
     // URL'i /workspace'e YENİDEN YAZMA. Aksi halde oturum açık kullanıcı /pdf-api,
     // /pdf-api/docs, /blog VEYA özel SEO araç sayfalarına (belge-tara, pdf-duzenle…)
@@ -2806,7 +2810,7 @@ function App() {
         `${next}${qs ? `?${qs}` : ""}${window.location.hash}`,
       );
     }
-  }, [view, isAuthenticated, isRestoring, user?.role, selectedFeatureId, language, contentPanel]);
+  }, [view, isAuthenticated, isRestoring, user?.role, selectedFeatureId, language, contentPanel, photoActiveSlug]);
 
   // Hesap ekranlarının KENDİ adresi: panel açılınca adres /hesap/profil, /taramalarim… olur;
   // araca dönülünce araç adresine geri döner. Yenileme ve bağlantı paylaşımı doğru ekrana gider.
@@ -2822,6 +2826,22 @@ function App() {
       window.history.replaceState({}, "", withLangPrefix(workspacePathForFeature(selectedFeatureId), language));
     }
   }, [view, contentPanel, isAuthenticated, isRestoring, language, selectedFeatureId]);
+
+  // Fotoğraf aracının KENDİ adresi: yoksa yenileme en son PDF aracına (ör. PDF Böl) düşüyordu.
+  // Çıkışta yalnız "az önce foto aracındaydık" ise yazılır; ilk açılışta adres ezilmez.
+  const prevPhotoSlugRef = useRef<string | null>(null);
+  useEffect(() => {
+    const prev = prevPhotoSlugRef.current;
+    prevPhotoSlugRef.current = photoActiveSlug;
+    if (view !== "web" || !isAuthenticated || isRestoring) return;
+    const current = window.location.pathname.replace(/\/+$/, "");
+    const target = photoActiveSlug
+      ? withLangPrefix(`/tools/${photoActiveSlug}`, language)
+      : prev && contentPanel === "tool"
+        ? withLangPrefix(workspacePathForFeature(selectedFeatureId), language)
+        : null;
+    if (target && current !== target) window.history.replaceState({}, "", target);
+  }, [view, photoActiveSlug, contentPanel, isAuthenticated, isRestoring, language, selectedFeatureId]);
 
   // Oturumu olmayan biri /admin açınca ekran sonsuza dek "Oturum bilgileri yükleniyor…"da kalıyordu.
   useEffect(() => {
@@ -3420,7 +3440,21 @@ function App() {
     if (typeof window === "undefined") return false;
     const p = stripLangPrefix(window.location.pathname.replace(/\/+$/, "")) || "/";
     const slug = p.startsWith("/tools/") ? p.slice("/tools/".length) : "";
+    // Fotoğraf araçları (ortak foto kabuğu): yenileyince aynı araç, aynı sol liste.
+    if (slug && isPhotoHostSlug(slug)) {
+      setPhotoSlug(slug);
+      setContentPanel("photo-tool");
+      setWorkspaceMedia("photo");
+      saveWorkspaceMedia("photo");
+      setView("web");
+      return true;
+    }
     if (!slug || !hasInAppPanelForSeoSlug(slug)) return false;
+    // Kendi paneli olan fotoğraf araçlarında da sol liste Fotoğraf olsun.
+    if (slug === "gorsel-sikistir" || slug === "gorsel-boyutlandir" || slug === "basvuru-fotografi-hazirla") {
+      setWorkspaceMedia("photo");
+      saveWorkspaceMedia("photo");
+    }
     const aiMode = AI_TOOL_MODES[slug];
     setSelectedFeatureId(slug as FeatureId);
     setActiveSidebar(slug as unknown as SidebarToolId);
@@ -5943,7 +5977,7 @@ function App() {
   // panelin içinde, sidebar + "Merhaba <ad>" üst barıyla açılır (harici SEO sayfası değil).
   if (
     pathname.startsWith("/tools/") &&
-    !(isAuthenticated && hasInAppPanelForSeoSlug(pathname.split("/tools/")[1] ?? ""))
+    !(isAuthenticated && (hasInAppPanelForSeoSlug(pathname.split("/tools/")[1] ?? "") || isPhotoHostSlug(pathname.split("/tools/")[1] ?? "")))
   ) {
     const seoSlug = pathname.split("/tools/")[1] ?? "";
     // Adres /tools/<araç> kaldığı sürece bu tam-sayfa blok yeniden çizilir ve giriş/kayıt ekranı
