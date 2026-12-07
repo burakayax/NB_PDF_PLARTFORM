@@ -84,11 +84,11 @@ export function BatchRenameTool({ language }: { language: Language }) {
       {(ctx) => (
         <>
           <WatchFiles files={ctx.files} onChange={setWatch} />
-          <Chips label={tr ? "Nasıl adlandırılsın?" : "How to name?"} value={mode} onChange={setMode} options={[{ id: "new", text: tr ? "Yeni ad + sıra no" : "New name + number" }, { id: "keep", text: tr ? "Eski adı koru, başa ekle" : "Keep old name, add prefix" }]} />
+          <Chips label={tr ? "Nasıl adlandırılsın?" : "How to name?"} value={mode} onChange={setMode} options={[{ id: "new", text: tr ? "Yepyeni ad ver" : "Give a brand new name", hint: tr ? "Örnek: tatil_001, tatil_002" : "Example: trip_001, trip_002" }, { id: "keep", text: tr ? "Eski ad kalsın, başına ekle" : "Keep the old name, add in front", hint: tr ? "Örnek: tatil_IMG4821_001" : "Example: trip_IMG4821_001" }]} />
           <div className="field--full grid gap-4 sm:grid-cols-3">
-            <label className="field"><span>{mode === "new" ? (tr ? "Ad" : "Name") : tr ? "Başa eklenecek" : "Prefix"}</span><input value={base} onChange={(e) => setBase(e.target.value)} maxLength={40} /></label>
+            <label className="field"><span>{mode === "new" ? (tr ? "Ad" : "Name") : tr ? "Başına eklenecek kelime" : "Word to put in front"}</span><input value={base} onChange={(e) => setBase(e.target.value)} maxLength={40} /></label>
             <label className="field"><span>{tr ? "Başlangıç numarası" : "Start number"}</span><input type="number" min={0} max={99999} value={start} onChange={(e) => setStart(Number(e.target.value) || 0)} /></label>
-            <label className="field"><span>{tr ? "Rakam sayısı" : "Digits"}</span><input type="number" min={1} max={6} value={pad} onChange={(e) => setPad(Math.min(6, Math.max(1, Number(e.target.value) || 1)))} /></label>
+            <label className="field"><span>{tr ? "Numara kaç haneli?" : "How many digits?"}</span><input type="number" min={1} max={6} value={pad} onChange={(e) => setPad(Math.min(6, Math.max(1, Number(e.target.value) || 1)))} /></label>
           </div>
           <Chips
             label={tr ? "Ada tarih eklensin mi?" : "Add a date to the name?"}
@@ -96,7 +96,7 @@ export function BatchRenameTool({ language }: { language: Language }) {
             onChange={setDateSrc}
             options={[
               { id: "none", text: tr ? "Hayır" : "No" },
-              { id: "shot", text: tr ? "Çekim tarihi" : "Shot date", hint: tr ? "Fotoğrafın içindeki tarih (EXIF)" : "Date stored in the photo (EXIF)" },
+              { id: "shot", text: tr ? "Fotoğrafın çekildiği gün" : "The day it was taken", hint: tr ? "Fotoğrafın içinde kayıtlıysa" : "If recorded inside the photo" },
               { id: "today", text: tr ? "Bugünün tarihi" : "Today's date" },
             ]}
           />
@@ -106,9 +106,9 @@ export function BatchRenameTool({ language }: { language: Language }) {
               value={dateFmt}
               onChange={setDateFmt}
               options={[
-                { id: "iso", text: "2026-08-14" },
-                { id: "compact", text: "20260814" },
-                { id: "dmy", text: "14-08-2026" },
+                { id: "iso", text: "2026-08-14", hint: tr ? "Yıl-ay-gün" : "Year-month-day" },
+                { id: "compact", text: "20260814", hint: tr ? "Bitişik yazılır" : "No dashes" },
+                { id: "dmy", text: "14-08-2026", hint: tr ? "Gün-ay-yıl" : "Day-month-year" },
               ]}
             />
           )}

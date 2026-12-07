@@ -46,26 +46,26 @@ export function ImageAdjustTool({ language }: { language: Language }) {
             </div>
           )}
           <Chips
-            label={tr ? "Hazır görünüm" : "Look"}
+            label={tr ? "Tek dokunuşla hazır görünüm" : "One-tap look"}
             value={a.filter}
             onChange={(v) => set("filter", v)}
             options={[
-              { id: "none", text: tr ? "Yok" : "None" },
-              { id: "bw", text: tr ? "Siyah-beyaz" : "Black & white" },
-              { id: "sepia", text: "Sepya" },
-              { id: "vintage", text: tr ? "Nostaljik" : "Vintage" },
-              { id: "warm", text: tr ? "Sıcak" : "Warm" },
-              { id: "cool", text: tr ? "Soğuk" : "Cool" },
-              { id: "fade", text: tr ? "Soluk" : "Faded" },
+              { id: "none", text: tr ? "Olduğu gibi" : "As it is", hint: tr ? "Renklere dokunulmaz" : "Colours untouched" },
+              { id: "bw", text: tr ? "Siyah-beyaz" : "Black & white", hint: tr ? "Renkler tamamen gider" : "No colour at all" },
+              { id: "sepia", text: tr ? "Eski fotoğraf" : "Sepia", hint: tr ? "Kahverengi tonlar (sepya)" : "Brown tones" },
+              { id: "vintage", text: tr ? "Nostaljik" : "Vintage", hint: tr ? "Yıllanmış albüm havası" : "Old album feel" },
+              { id: "warm", text: tr ? "Sıcak" : "Warm", hint: tr ? "Sarı-turuncu ışık" : "Yellow-orange light" },
+              { id: "cool", text: tr ? "Serin" : "Cool", hint: tr ? "Mavimsi ışık" : "Bluish light" },
+              { id: "fade", text: tr ? "Soluk" : "Faded", hint: tr ? "Yumuşak, açık renkler" : "Soft, light colours" },
             ]}
           />
           <div className="field--full grid gap-4 sm:grid-cols-2">
             <Slider label={tr ? "Parlaklık" : "Brightness"} value={a.brightness} min={-100} max={100} onChange={(v) => set("brightness", v)} />
-            <Slider label={tr ? "Kontrast" : "Contrast"} value={a.contrast} min={-100} max={100} onChange={(v) => set("contrast", v)} />
-            <Slider label={tr ? "Renk canlılığı" : "Saturation"} value={a.saturation} min={-100} max={100} onChange={(v) => set("saturation", v)} />
-            <Slider label={tr ? "Sıcaklık" : "Warmth"} value={a.warmth} min={-100} max={100} onChange={(v) => set("warmth", v)} />
-            <Slider label={tr ? "Keskinlik" : "Sharpness"} value={a.sharpen} min={0} max={100} onChange={(v) => set("sharpen", v)} />
-            <Slider label={tr ? "Köşe karartma" : "Vignette"} value={a.vignette} min={0} max={100} onChange={(v) => set("vignette", v)} />
+            <Slider label={tr ? "Kontrast" : "Contrast"} value={a.contrast} min={-100} max={100} hint={tr ? "Açık ve koyu yerler arasındaki fark" : "Difference between light and dark"} onChange={(v) => set("contrast", v)} />
+            <Slider label={tr ? "Renk canlılığı" : "Saturation"} value={a.saturation} min={-100} max={100} hint={tr ? "Sağa çektikçe renkler canlanır" : "Right makes colours stronger"} onChange={(v) => set("saturation", v)} />
+            <Slider label={tr ? "Sıcaklık" : "Warmth"} value={a.warmth} min={-100} max={100} hint={tr ? "Sola mavimsi, sağa sarımsı" : "Left bluish, right yellowish"} onChange={(v) => set("warmth", v)} />
+            <Slider label={tr ? "Keskinlik" : "Sharpness"} value={a.sharpen} min={0} max={100} hint={tr ? "Ayrıntıları belirginleştirir" : "Makes details crisper"} onChange={(v) => set("sharpen", v)} />
+            <Slider label={tr ? "Kenarları koyulaştır" : "Darken the edges"} value={a.vignette} min={0} max={100} onChange={(v) => set("vignette", v)} />
           </div>
           <div className="field--full">
             <button type="button" onClick={() => setA(ADJUST_DEFAULT)} className="ph-btn">

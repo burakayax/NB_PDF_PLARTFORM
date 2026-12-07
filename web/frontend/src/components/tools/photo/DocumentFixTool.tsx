@@ -62,7 +62,7 @@ export function DocumentFixTool({ language }: { language: Language }) {
               </div>
             )}
           </div>
-          <Chips label={tr ? "Görünüm" : "Look"} value={look} onChange={setLook} options={[{ id: "color", text: tr ? "Renkli" : "Colour" }, { id: "gray", text: tr ? "Gri (okunaklı)" : "Grey (readable)" }, { id: "bw", text: tr ? "Siyah-beyaz (fotokopi gibi)" : "Black & white (photocopy)" }]} />
+          <Chips label={tr ? "Sonuç nasıl görünsün?" : "How should the result look?"} value={look} onChange={setLook} options={[{ id: "color", text: tr ? "Renkli" : "Colour", hint: tr ? "Belgenin renkleri kalır" : "Colours stay" }, { id: "gray", text: tr ? "Gri" : "Grey", hint: tr ? "Renkler gider, yazı daha rahat okunur" : "No colour, easier to read" }, { id: "bw", text: tr ? "Siyah-beyaz" : "Black and white", hint: tr ? "Fotokopi gibi: siyah yazı, beyaz kâğıt" : "Like a photocopy" }]} />
         </>
       )}
     </PhotoToolShell>

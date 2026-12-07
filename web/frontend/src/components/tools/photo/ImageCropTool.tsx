@@ -12,21 +12,21 @@ import {
   type Rect,
 } from "../../../lib/imageEdit";
 import { PhotoToolShell } from "./PhotoToolShell";
-import { Chips } from "./fields";
+import { Chips, ShapeIcon } from "./fields";
 import { FormatFields, type FormatChoice } from "./fields";
 
 const ASPECTS: { id: AspectId; tr: string; en: string }[] = [
-  { id: "free", tr: "Serbest", en: "Free" },
-  { id: "orig", tr: "Orijinal oran", en: "Original" },
-  { id: "1:1", tr: "Kare 1:1", en: "Square 1:1" },
-  { id: "4:5", tr: "Instagram 4:5", en: "Instagram 4:5" },
-  { id: "9:16", tr: "Hikâye 9:16", en: "Story 9:16" },
-  { id: "16:9", tr: "Geniş 16:9", en: "Wide 16:9" },
-  { id: "3:2", tr: "Fotoğraf 3:2", en: "Photo 3:2" },
-  { id: "2:3", tr: "Dikey 2:3", en: "Portrait 2:3" },
-  { id: "4:3", tr: "4:3", en: "4:3" },
-  { id: "3:4", tr: "3:4", en: "3:4" },
-  { id: "5:7", tr: "Vesikalık 5:7", en: "Passport 5:7" },
+  { id: "free", tr: "İstediğim gibi", en: "Any shape" },
+  { id: "orig", tr: "Fotoğrafın kendi şekli", en: "The photo's own shape" },
+  { id: "1:1", tr: "Kare", en: "Square" },
+  { id: "4:5", tr: "Instagram dikey", en: "Instagram portrait" },
+  { id: "9:16", tr: "Hikâye / Reels", en: "Story / Reels" },
+  { id: "16:9", tr: "Geniş ekran", en: "Widescreen" },
+  { id: "3:2", tr: "10 × 15 yatay", en: "10 × 15 landscape" },
+  { id: "2:3", tr: "10 × 15 dikey", en: "10 × 15 portrait" },
+  { id: "4:3", tr: "Klasik yatay", en: "Classic landscape" },
+  { id: "3:4", tr: "Klasik dikey", en: "Classic portrait" },
+  { id: "5:7", tr: "Vesikalık", en: "ID photo" },
 ];
 
 type Drag = { mode: "move" | "nw" | "ne" | "sw" | "se"; startX: number; startY: number; orig: Rect };
@@ -121,20 +121,20 @@ export function ImageCropTool({ language }: { language: Language }) {
       {(ctx) => (
         <>
           <Chips
-            label={tr ? "Hangi oranda kırpalım?" : "Which proportion?"}
+            label={tr ? "Kalacak parça hangi şekilde olsun?" : "What shape should the kept part be?"}
             value={aspectId}
             onChange={setAspectId}
-            options={[...ASPECTS.map((a) => ({ id: a.id, text: tr ? a.tr : a.en })), { id: "custom" as AspectId, text: tr ? "Kendi oranım" : "My own ratio" }]}
+            options={[...ASPECTS.map((a) => { const [x, y] = a.id.split(":").map(Number); return { id: a.id, text: tr ? a.tr : a.en, hint: x ? a.id : a.id === "free" ? (tr ? "Çerçeveyi dilediğiniz gibi çekin" : "Pull the frame freely") : undefined, visual: x ? <ShapeIcon w={x} h={y!} /> : undefined }; }), { id: "custom" as AspectId, text: tr ? "Başka bir şekil" : "Another shape", hint: tr ? "Ölçüyü siz yazın" : "Type your own" }]}
           />
           {aspectId === "custom" && (
             <div className="field field--full">
-              <span>{tr ? "Kendi oranınız (genişlik : yükseklik)" : "Your own ratio (width : height)"}</span>
+              <span>{tr ? "Genişlik : yükseklik" : "Width : height"}</span>
               <div className="flex items-center gap-3">
                 <input className="max-w-[120px]" inputMode="decimal" value={cRw} onChange={(e) => setCRw(e.target.value)} />
                 <span className="text-slate-400" aria-hidden>:</span>
                 <input className="max-w-[120px]" inputMode="decimal" value={cRh} onChange={(e) => setCRh(e.target.value)} />
               </div>
-              <span className="field-hint">{customAspect ? (tr ? "Ölçü de yazabilirsiniz: 15 : 21, 10 : 15 gibi (cm ya da mm fark etmez, yalnız oran önemlidir)." : "You can enter sizes too: 15 : 21, 10 : 15 (units do not matter, only the ratio).") : tr ? "Geçerli iki sayı yazın." : "Enter two valid numbers."}</span>
+              <span className="field-hint">{customAspect ? (tr ? "Örneğin 15 × 21 cm bastıracaksanız 15 ve 21 yazın." : "For a 15 × 21 cm print, type 15 and 21.") : tr ? "Geçerli iki sayı yazın." : "Enter two valid numbers."}</span>
             </div>
           )}
 
@@ -177,7 +177,7 @@ export function ImageCropTool({ language }: { language: Language }) {
           </div>
 
           <div className="field--full">
-            <Collapsible title={tr ? "Dosya türü (çoğu kişi dokunmaz)" : "File type (most people skip this)"} summary={format === "auto" ? (tr ? "aynı tür" : "same type") : format.replace("image/", "").toUpperCase()}>
+            <Collapsible title={tr ? "Dosya türünü değiştir (isteğe bağlı)" : "Change file type (optional)"} summary={format === "auto" ? (tr ? "aynı tür" : "same type") : format.replace("image/", "").toUpperCase()}>
               <FormatFields tr={tr} format={format} setFormat={setFormat} background={background} setBackground={setBackground} />
             </Collapsible>
           </div>

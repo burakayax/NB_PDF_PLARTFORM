@@ -63,26 +63,26 @@ export function ImageTextTool({ language }: { language: Language }) {
             </div>
           )}
           <Chips
-            label={tr ? "Yazı biçimi" : "Font"}
+            label={tr ? "Yazı tipi" : "Font"}
             value={t.font}
             onChange={(v) => setT({ ...t, font: v })}
             options={[
-              { id: "impact", text: "Impact (meme)" },
-              { id: "sans", text: tr ? "Düz" : "Sans" },
-              { id: "serif", text: tr ? "Klasik" : "Serif" },
-              { id: "mono", text: tr ? "Daktilo" : "Mono" },
-              { id: "hand", text: tr ? "El yazısı" : "Handwriting" },
+              { id: "impact", text: tr ? "Kalın ve iri" : "Bold and big", hint: tr ? "Komik paylaşımlardaki yazı tipi" : "For meme-style posts", visual: <span style={{ fontFamily: "Impact, sans-serif", fontSize: 22 }}>Aa</span> },
+              { id: "sans", text: tr ? "Sade" : "Plain", visual: <span style={{ fontFamily: "Arial, sans-serif", fontSize: 20 }}>Aa</span> },
+              { id: "serif", text: tr ? "Klasik" : "Classic", visual: <span style={{ fontFamily: "Georgia, serif", fontSize: 20 }}>Aa</span> },
+              { id: "mono", text: tr ? "Daktilo" : "Typewriter", visual: <span style={{ fontFamily: "Courier New, monospace", fontSize: 19 }}>Aa</span> },
+              { id: "hand", text: tr ? "El yazısı" : "Handwriting", visual: <span style={{ fontFamily: "Segoe Script, cursive", fontSize: 18 }}>Aa</span> },
             ]}
           />
           <div className="field--full grid gap-4 sm:grid-cols-2">
             <Slider label={tr ? "Yazı boyutu" : "Size"} value={t.sizePct} min={3} max={30} unit="%" onChange={(v) => setT({ ...t, sizePct: v })} />
             <ColorField label={tr ? "Yazı rengi" : "Text colour"} value={t.color} onChange={(c) => setT({ ...t, color: c })} />
             <label className="field">
-              <span>{tr ? "Kenar çizgisi" : "Outline"}</span>
+              <span>{tr ? "Harflerin etrafına çizgi" : "Line around letters"}</span>
               <label className="flex items-center gap-2 text-[13px] text-nb-muted"><input type="checkbox" checked={t.strokeOn} onChange={(e) => setT({ ...t, strokeOn: e.target.checked })} style={{ width: "1rem" }} />{tr ? "Okunaklı olsun" : "Make it readable"}</label>
             </label>
             <label className="field">
-              <span>{tr ? "Yazı arkası kutu" : "Background box"}</span>
+              <span>{tr ? "Yazının arkasına renkli kutu" : "Coloured box behind text"}</span>
               <div className="flex items-center gap-3">
                 <label className="flex items-center gap-2 text-[13px] text-nb-muted"><input type="checkbox" checked={boxOn} onChange={(e) => setBoxOn(e.target.checked)} style={{ width: "1rem" }} />{tr ? "Ekle" : "Add"}</label>
                 {boxOn && <input type="color" value={boxColor} onChange={(e) => setBoxColor(e.target.value)} className="h-8 w-12 cursor-pointer p-0.5" />}

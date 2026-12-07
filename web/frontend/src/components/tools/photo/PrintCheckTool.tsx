@@ -53,15 +53,15 @@ export function PrintCheckTool({ language }: { language: Language }) {
     >
       {() => (
         <>
-        <SizeInput tr={tr} wMm={cw} hMm={chh} onChange={(w, h) => { setCw(w); setChh(h); }} label={tr ? "Kendi ölçünüzü de kontrol edin (listenin en altında görünür)" : "Check your own size too (shown at the bottom of the list)"} />
+        <SizeInput tr={tr} wMm={cw} hMm={chh} onChange={(w, h) => { setCw(w); setChh(h); }} label={tr ? "Basmak istediğiniz başka bir ölçü varsa yazın (listenin en altında görünür)" : "Another size you want to print? (shown at the bottom)"} />
         <div className="field field--full">
           <span>{tr ? "Hangi boyutta net basılır?" : "Which print sizes look sharp?"}</span>
           <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-3 text-[13px]">
             {!info || !d ? <p className="text-slate-400">{tr ? "Okunuyor…" : "Reading…"}</p> : (
               <>
                 <div className="mb-2 text-slate-300">{d.w} × {d.h} px {info.dpiX ? `· ${info.dpiX} DPI` : ""} · {info.colorMode === "cmyk" ? "CMYK" : info.colorMode === "gray" ? (tr ? "Gri" : "Gray") : "RGB"}{info.iccName ? ` · ${info.iccName}` : ""}</div>
-                {info.colorMode === "cmyk" && <Warn className="mb-2">{tr ? "Bu dosya CMYK. Ekranda ve birçok programda renkler farklı görünebilir; baskıdan önce matbaanıza sorun." : "This file is CMYK. Colours may look different on screen and in many apps; ask your printer."}</Warn>}
-                {info.kind === "jpeg" && !info.hasIcc && <p className="mb-2 text-[12px] text-slate-400">{tr ? "Renk profili (ICC) yok; çoğu baskı servisi sRGB varsayar." : "No colour profile (ICC); most print labs assume sRGB."}</p>}
+                {info.colorMode === "cmyk" && <Warn className="mb-2">{tr ? "Bu dosya matbaa renkleriyle (CMYK) kaydedilmiş. Ekranda renkler farklı görünebilir; basmadan önce matbaanıza sorun." : "This file is CMYK. Colours may look different on screen and in many apps; ask your printer."}</Warn>}
+                {info.kind === "jpeg" && !info.hasIcc && <p className="mb-2 text-[12px] text-slate-400">{tr ? "Dosyada renk ayarı bilgisi yok; çoğu baskıcı standart renkle basar, sorun olmaz." : "No colour profile; most print labs use the standard one."}</p>}
                 {rows().map((r) => (
                   <div key={r.p.id} className="flex items-center justify-between gap-3 border-b border-white/[0.06] py-1.5">
                     <span className="text-slate-300">{(tr ? r.p.tr : r.p.en).replace(/ \(.*\)$/, "")}</span>
@@ -71,7 +71,7 @@ export function PrintCheckTool({ language }: { language: Language }) {
               </>
             )}
           </div>
-          <span className="field-hint">{tr ? "300 DPI ve üstü çok net, 200 DPI iyi, 150 DPI orta kabul edilir." : "300 DPI and above is sharp, 200 good, 150 fair."}</span>
+          <span className="field-hint">{tr ? "Yanındaki DPI sayısı ne kadar yüksekse baskı o kadar net olur (300 ve üstü çok iyidir)." : "The higher the DPI, the sharper the print (300+ is very good)."}</span>
         </div>
         </>
       )}

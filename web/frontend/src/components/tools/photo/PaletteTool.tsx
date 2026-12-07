@@ -15,7 +15,7 @@ function PaletteBody({ ctx, k, tr }: { ctx: ShellCtx; k: number; tr: boolean }) 
   }, [ctx.file, k]);
   return (
     <div className="field field--full">
-      <span>{tr ? "Fotoğrafın renkleri (tıklayınca kopyalanır)" : "Photo colours (click to copy)"}</span>
+      <span>{tr ? "Fotoğraftaki ana renkler (tıklayın, renk kodu kopyalansın)" : "Main colours (click to copy the code)"}</span>
       <div className="flex flex-wrap gap-3">
         {pal.map((p) => (
           <button key={p.hex} type="button" onClick={() => { void navigator.clipboard?.writeText(p.hex); setCopied(p.hex); }} className="w-24 overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] text-center transition hover:border-cyan-400/50">
@@ -55,7 +55,7 @@ export function PaletteTool({ language }: { language: Language }) {
     >
       {(ctx) => (
         <>
-          <Chips label={tr ? "Kaç renk?" : "How many colours?"} value={k} onChange={setK} options={[3, 4, 5, 6, 8, 10].map((n) => ({ id: n, text: String(n) }))} />
+          <Chips label={tr ? "Fotoğraftan kaç ana renk çıkarılsın?" : "How many main colours?"} value={k} onChange={setK} options={[3, 4, 5, 6, 8, 10].map((n) => ({ id: n, text: tr ? `${n} renk` : `${n} colours` }))} />
           <PaletteBody ctx={ctx} k={k} tr={tr} />
         </>
       )}

@@ -87,17 +87,17 @@ export function ProductPhotoTool({ language }: { language: Language }) {
     >
       {() => (
         <>
-          <Chips label={tr ? "Tuval" : "Canvas"} value={square ? "sq" : "orig"} onChange={(v) => setSquare(v === "sq")} options={[{ id: "sq", text: tr ? "Kare" : "Square" }, { id: "orig", text: tr ? "Orijinal oran" : "Original ratio" }]} />
-          {square && <Chips label={tr ? "Kare boyutu" : "Square size"} value={side} onChange={setSide} options={[...[1000, 1200, 1500, 2000].map((n) => ({ id: n, text: `${n} px` })), { id: 0, text: tr ? "Kendi ölçüm (piksel)" : "My own size (pixels)" }]} />}
+          <Chips label={tr ? "Ürün fotoğrafı hangi şekilde olsun?" : "What shape should it be?"} value={square ? "sq" : "orig"} onChange={(v) => setSquare(v === "sq")} options={[{ id: "sq", text: tr ? "Kare" : "Square", hint: tr ? "Satış sitelerinin çoğu bunu ister" : "Most marketplaces ask for this" }, { id: "orig", text: tr ? "Olduğu gibi" : "As it is", hint: tr ? "Fotoğrafın kendi şekli kalır" : "Keeps the photo shape" }]} />
+          {square && <Chips label={tr ? "Kare ne büyüklükte olsun?" : "How big should the square be?"} value={side} onChange={setSide} options={[...[1000, 1200, 1500, 2000].map((n) => ({ id: n, text: `${n} × ${n}` })), { id: 0, text: tr ? "Başka bir ölçü" : "Another size" }]} />}
           {square && side === 0 && <label className="field field--full"><span>{tr ? "Kare kenarı (piksel)" : "Square side (pixels)"}</span><input type="number" min={200} max={6000} value={customSide} onChange={(e) => setCustomSide(Number(e.target.value))} /></label>}
           {square && <Warn>{tr ? "Pazaryerleri farklı ölçü ister; bu rakamlar yaygın kullanıma dayanır. Satış yaptığınız sitenin güncel şartını kontrol edin." : "Marketplaces differ; these numbers reflect common use. Check your sales site's current requirement."}</Warn>}
           <div className="field--full grid gap-4 sm:grid-cols-2">
-            <Slider label={tr ? "Kenar boşluğu" : "Margin"} value={margin} min={0} max={25} unit="%" onChange={setMargin} />
+            <Slider label={tr ? "Ürünün etrafında ne kadar boşluk kalsın?" : "Space around the product?"} value={margin} min={0} max={25} unit="%" onChange={setMargin} />
             <ColorField label={tr ? "Zemin rengi" : "Background colour"} value={bg} onChange={setBg} />
           </div>
           <div className="field--full">
-            <label className="flex items-center gap-2 text-[13px] text-nb-muted"><input type="checkbox" checked={clean} onChange={(e) => setClean(e.target.checked)} style={{ width: "1rem" }} />{tr ? "Düz zemini temizle (stüdyo, beyaz ya da tek renk zemin)" : "Clean a plain background (studio, white or single colour)"}</label>
-            {clean && <div className="mt-3"><Slider label={tr ? "Temizleme gücü" : "Clean strength"} value={tol} min={8} max={70} onChange={setTol} hint={tr ? "Ürün de silinirse düşürün, zemin kalırsa artırın. Karmaşık/desenli zeminler için AI Fotoğraf Stüdyosu daha uygundur." : "Lower it if the product is eaten, raise it if background stays. For busy backgrounds the AI Photo Studio is better."} /></div>}
+            <label className="flex items-center gap-2 text-[13px] text-nb-muted"><input type="checkbox" checked={clean} onChange={(e) => setClean(e.target.checked)} style={{ width: "1rem" }} />{tr ? "Düz arka planı sil (tek renk duvar ya da kâğıt önünde çekildiyse)" : "Remove a plain background (single-colour wall or paper)"}</label>
+            {clean && <div className="mt-3"><Slider label={tr ? "Silme ne kadar güçlü olsun?" : "How strong should removal be?"} value={tol} min={8} max={70} onChange={setTol} hint={tr ? "Ürünün bir kısmı da siliniyorsa azaltın, arka plan kalıyorsa artırın. Desenli arka planlarda AI Fotoğraf Stüdyosu daha iyi sonuç verir." : "Lower it if the product is eaten, raise it if background stays. For busy backgrounds the AI Photo Studio is better."} /></div>}
           </div>
         </>
       )}

@@ -5,7 +5,7 @@ import { canvasToBlob, fileToCanvas } from "../../../lib/imageOps";
 import { extForFormat, type OutputFormat } from "../../../lib/imageCompress";
 import { PhotoToolShell } from "./PhotoToolShell";
 import { Collapsible } from "../../common/Collapsible";
-import { Chips, ColorField, Slider, Warn } from "./fields";
+import { Chips, ColorField, PosIcon, Slider, Warn } from "./fields";
 
 /** TOPLU GÖRSEL İŞLEME — yüzlerce fotoğrafı aynı anda küçült, türünü değiştir, filigran ekle; ZIP olarak indir. */
 export function BatchImageTool({ language }: { language: Language }) {
@@ -44,23 +44,23 @@ export function BatchImageTool({ language }: { language: Language }) {
       {(ctx) => (
         <>
           <p className="field--full text-[13px] text-slate-300">{tr ? `${ctx.files.length} görsel hazır.` : `${ctx.files.length} image(s) ready.`}</p>
-          <Chips label={tr ? "En uzun kenar" : "Longest side"} value={maxSide} onChange={setMaxSide} options={[{ id: 0, text: tr ? "Olduğu gibi" : "Keep" }, { id: 1024, text: "1024" }, { id: 1600, text: "1600" }, { id: 2048, text: "2048" }, { id: 3000, text: "3000" }]} hint={tr ? "Piksel cinsinden; küçük görseller büyütülmez." : "In pixels; small images are not enlarged."} />
-          <Chips label={tr ? "Dosya türü" : "File type"} value={fmt} onChange={setFmt} options={[{ id: "image/jpeg", text: "JPG" }, { id: "image/png", text: "PNG" }, { id: "image/webp", text: "WebP" }]} />
+          <Chips label={tr ? "Fotoğraflar küçültülsün mü?" : "Shrink the photos?"} value={maxSide} onChange={setMaxSide} options={[{ id: 0, text: tr ? "Hayır, aynı kalsın" : "No, keep as is", hint: tr ? "Ölçüler değişmez" : "Size stays the same" }, { id: 1024, text: tr ? "Küçük" : "Small", hint: tr ? "1024 piksel · mesajla göndermek için" : "1024 px · for messaging" }, { id: 1600, text: tr ? "Orta" : "Medium", hint: tr ? "1600 piksel · web sitesi için" : "1600 px · for websites" }, { id: 2048, text: tr ? "Büyük" : "Large", hint: tr ? "2048 piksel · ekranda net görünür" : "2048 px · crisp on screens" }, { id: 3000, text: tr ? "Çok büyük" : "Extra large", hint: tr ? "3000 piksel · küçük boy baskı için" : "3000 px · for small prints" }]} hint={tr ? "Sayı, fotoğrafın uzun kenarını anlatır. Zaten küçük olan fotoğraf büyütülmez." : "The number is the long side of the photo. Small photos are not enlarged."} />
+          <Chips label={tr ? "Hangi dosya türünde insin?" : "Which file type?"} value={fmt} onChange={setFmt} options={[{ id: "image/jpeg", text: "JPG", hint: tr ? "Her yerde açılır; çoğu kişi bunu seçer" : "Opens everywhere; the usual choice" }, { id: "image/png", text: "PNG", hint: tr ? "Şeffaf yerler korunur; dosya büyür" : "Keeps transparency; bigger file" }, { id: "image/webp", text: "WebP", hint: tr ? "İnternet sitesi için küçük dosya" : "Small file for websites" }]} />
           <div className="field--full">
             <Collapsible
-              title={tr ? "Filigran (isteğe bağlı): yazı ya da logo" : "Watermark (optional): text or logo"}
+              title={tr ? "Üzerine adınızı ya da logonuzu basın (isteğe bağlı)" : "Stamp your name or logo on them (optional)"}
               summary={kind === "logo" ? (logo ? `Logo · ${logoName}` : tr ? "Logo seçilmedi" : "No logo chosen") : wm.trim() ? wm : tr ? "Yok" : "None"}
             >
               <div className="grid gap-4">
                 <Chips
-                  label={tr ? "Filigran türü" : "Watermark type"}
+                  label={tr ? "Ne basılsın?" : "What to stamp?"}
                   value={kind}
                   onChange={setKind}
-                  options={[{ id: "text", text: tr ? "Yazı" : "Text" }, { id: "logo", text: "Logo" }]}
+                  options={[{ id: "text", text: tr ? "Yazı" : "Text", hint: tr ? "Adınız ya da kısa bir not" : "Your name or a short note" }, { id: "logo", text: "Logo", hint: tr ? "Kendi logo resminiz" : "Your own logo picture" }]}
                 />
                 {kind === "text" ? (
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <label className="field"><span>{tr ? "Filigran yazısı" : "Watermark text"}</span><input value={wm} onChange={(e) => setWm(e.target.value)} maxLength={60} placeholder={tr ? "© Adınız" : "© Your name"} /></label>
+                    <label className="field"><span>{tr ? "Basılacak yazı" : "Text to stamp"}</span><input value={wm} onChange={(e) => setWm(e.target.value)} maxLength={60} placeholder={tr ? "© Adınız" : "© Your name"} /></label>
                     <ColorField label={tr ? "Yazı rengi" : "Text colour"} value={wmColor} onChange={setWmColor} />
                     <Slider label={tr ? "Yazı boyutu" : "Text size"} value={wmSize} min={2} max={20} unit="%" onChange={setWmSize} />
                   </div>
@@ -84,20 +84,20 @@ export function BatchImageTool({ language }: { language: Language }) {
                   value={pos}
                   onChange={setPos}
                   options={[
-                    { id: "br", text: tr ? "Sağ alt" : "Bottom right" },
-                    { id: "bl", text: tr ? "Sol alt" : "Bottom left" },
-                    { id: "mc", text: tr ? "Orta" : "Centre" },
-                    { id: "tr", text: tr ? "Sağ üst" : "Top right" },
-                    { id: "tl", text: tr ? "Sol üst" : "Top left" },
-                    { id: "tile", text: tr ? "Tüm görsele tekrarla" : "Repeat across image" },
+                    { id: "br", text: tr ? "Sağ alt köşe" : "Bottom right", visual: <PosIcon pos="br" /> },
+                    { id: "bl", text: tr ? "Sol alt köşe" : "Bottom left", visual: <PosIcon pos="bl" /> },
+                    { id: "mc", text: tr ? "Tam orta" : "Centre", visual: <PosIcon pos="mc" /> },
+                    { id: "tr", text: tr ? "Sağ üst köşe" : "Top right", visual: <PosIcon pos="tr" /> },
+                    { id: "tl", text: tr ? "Sol üst köşe" : "Top left", visual: <PosIcon pos="tl" /> },
+                    { id: "tile", text: tr ? "Her yere tekrar tekrar" : "Repeated everywhere", visual: <PosIcon pos="tile" /> },
                   ]}
                 />
-                <Slider label={tr ? "Saydamlık" : "Opacity"} value={wmOpacity} min={10} max={100} unit="%" onChange={setWmOpacity} />
+                <Slider label={tr ? "Ne kadar belirgin olsun?" : "How visible?"} value={wmOpacity} min={10} max={100} unit="%" onChange={setWmOpacity} />
               </div>
             </Collapsible>
           </div>
-          <label className="field field--full"><span>{tr ? "Dosya adı eki (isteğe bağlı)" : "File name suffix (optional)"}</span><input value={suffix} onChange={(e) => setSuffix(e.target.value)} placeholder="-kucuk" maxLength={20} /></label>
-          <Warn>{tr ? "Toplu işlemde görseller yeniden kaydedilir; kamera ve konum (EXIF) bilgileri dosyada kalmaz. Orijinallerinizi saklayın." : "Images are re-saved in batch mode; camera and location (EXIF) data is not kept. Keep your originals."}</Warn>
+          <label className="field field--full"><span>{tr ? "Dosya adının sonuna eklenecek kelime (isteğe bağlı)" : "Word to add to the end of file names (optional)"}</span><input value={suffix} onChange={(e) => setSuffix(e.target.value)} placeholder="-kucuk" maxLength={20} /><span className="field-hint">{tr ? "Örnek: «-kucuk» yazarsanız tatil.jpg, tatil-kucuk.jpg olur." : "Example: with “-small”, trip.jpg becomes trip-small.jpg."}</span></label>
+          <Warn>{tr ? "Fotoğraflar yeniden kaydedilir; içlerindeki konum ve çekim bilgileri silinir. Asıl dosyalarınızı saklayın." : "Photos are re-saved; their location and camera details are removed. Keep your originals."}</Warn>
         </>
       )}
     </PhotoToolShell>

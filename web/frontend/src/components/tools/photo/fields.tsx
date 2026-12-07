@@ -44,24 +44,26 @@ export function FormatFields({
   );
 }
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { AlertTriangle, Check, ChevronDown } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AlertTriangle, Check } from "lucide-react";
 
 const RANGE_STYLE = { padding: 0, border: 0, background: "transparent" } as const;
 
 /** Etiketli kaydırıcı: dolu iz + değer etiketi. */
 export function Slider({
-  label, value, min, max, step = 1, onChange, unit = "", hint, disabled,
+  label, value, min, max, step = 1, onChange, unit = "", hint, disabled, format,
 }: {
   label: string; value: number; min: number; max: number; step?: number;
   onChange: (v: number) => void; unit?: string; hint?: string; disabled?: boolean;
+  /** Sayıyı sade göstermek için (ör. 600 ms yerine "0,6 saniye"). */
+  format?: (v: number) => string;
 }) {
   const pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
   return (
     <label className="field ph-slider">
       <span className="ph-slider__head">
         <span>{label}</span>
-        <span className="ph-chip ph-chip--accent">{value}{unit}</span>
+        <span className="ph-chip ph-chip--accent">{format ? format(value) : `${value}${unit}`}</span>
       </span>
       <input
         type="range" min={min} max={max} step={step} value={value} disabled={disabled}
@@ -73,77 +75,81 @@ export function Slider({
   );
 }
 
-export type MenuOption<T extends string | number> = { id: T; text: string; hint?: string };
+export type MenuOption<T extends string | number> = { id: T; text: string; hint?: string; visual?: ReactNode };
+
+/** Uzun listede ilk açılışta gösterilen seçenek sayısı. */
+const FIRST_SHOWN = 6;
 
 /**
- * MODERN AÇILIR MENÜ — seçili değer tek satırda görünür; basınca seçenekler aşağıya doğru
- * yumuşakça açılır (içeriği iterek; kırpılmaz). Seçince kapanır. Esc ve dışarı tıklama kapatır.
+ * SEÇİM KARTLARI — bütün seçenekler açıkta durur; her kart ne işe yaradığını altında söyler,
+ * seçili olan işaretlenir. Kullanıcı "bir yere basınca ne çıkacak" diye tahmin etmez.
+ * (Adı eski açılır menüden kaldı.) 8'den uzun listede ilk altısı + "Tümünü göster".
  */
 export function DropMenu<T extends string | number>({
-  value, options, onChange, disabled,
+  value, options, onChange, disabled, label,
 }: {
-  value: T; options: MenuOption<T>[]; onChange: (v: T) => void; disabled?: boolean;
+  value: T; options: MenuOption<T>[]; onChange: (v: T) => void; disabled?: boolean; label?: string;
 }) {
-  const [open, setOpen] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
-  const id = useId();
-  const cur = options.find((o) => o.id === value) ?? options[0];
-  // Kısa seçenekler yan yana dizilir (3 ya da 2 sütun); uzunlar alt alta kalır.
-  const longest = Math.max(...options.map((o) => Math.max(o.text.length, o.hint?.length ?? 0)));
-  const cols = options.length < 2 ? 1 : longest <= 16 ? 3 : longest <= 34 ? 2 : 1;
-  const gridCls = cols === 3 ? "grid grid-cols-2 gap-1 sm:grid-cols-3" : cols === 2 ? "grid grid-cols-1 gap-1 sm:grid-cols-2" : "flex flex-col gap-0.5";
-  useEffect(() => {
-    if (!open) return;
-    const down = (e: MouseEvent) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); };
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    document.addEventListener("mousedown", down);
-    document.addEventListener("keydown", key);
-    return () => { document.removeEventListener("mousedown", down); document.removeEventListener("keydown", key); };
-  }, [open]);
+  const [all, setAll] = useState(false);
+  const lang = typeof document !== "undefined" ? document.documentElement.lang : "tr";
+  const tr = !lang.startsWith("en");
+  const long = options.length > 8;
+  const first = options.slice(0, FIRST_SHOWN);
+  // Seçili seçenek gizli kalmasın.
+  const picked = options.find((o) => o.id === value);
+  const shown = !long || all ? options : picked && !first.includes(picked) ? [...first.slice(0, FIRST_SHOWN - 1), picked] : first;
+  const longest = Math.max(...options.map((o) => Math.max(o.text.length, (o.hint?.length ?? 0) / 2)));
+  const grid = longest <= 14 && options.every((o) => !o.hint || o.hint.length <= 28) ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2";
   return (
-    <div ref={box} className="ph-menu" data-open={open ? "true" : "false"} data-disabled={disabled ? "true" : undefined}>
-      <button
-        type="button"
-        disabled={disabled}
-        aria-expanded={open}
-        aria-controls={id}
-        aria-haspopup="listbox"
-        onClick={() => setOpen((v) => !v)}
-        className="ph-menu__btn"
-      >
-        <span className="min-w-0 flex-1">
-          <span className="ph-menu__value">{cur?.text}</span>
-          {cur?.hint ? <span className="ph-menu__hint">{cur.hint}</span> : null}
-        </span>
-        <span className="ph-menu__chev"><ChevronDown className="h-4 w-4" aria-hidden /></span>
-      </button>
-      <div id={id} className="ph-menu__panel">
-        <div className="min-h-0 overflow-hidden">
-          <ul role="listbox" className={`${gridCls} ph-menu__list`}>
-            {options.map((o) => {
-              const on = o.id === value;
-              return (
-                <li key={String(o.id)} role="option" aria-selected={on}>
-                  <button
-                    type="button"
-                    tabIndex={open ? 0 : -1}
-                    onClick={() => { onChange(o.id); setOpen(false); }}
-                    className="ph-menu__opt"
-                    data-on={on ? "true" : undefined}
-                  >
-                    <span className="min-w-0 flex-1">
-                      <span className="ph-menu__opt-text">{o.text}</span>
-                      {o.hint ? <span className="ph-menu__opt-hint">{o.hint}</span> : null}
-                    </span>
-                    <span className="ph-menu__tick" aria-hidden>{on ? <Check className="h-3.5 w-3.5" /> : null}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+    <div>
+      <div role="radiogroup" aria-label={label} className={`grid gap-2 ${grid}`}>
+        {shown.map((o) => {
+          const on = o.id === value;
+          return (
+            <button key={String(o.id)} type="button" role="radio" aria-checked={on} disabled={disabled} onClick={() => onChange(o.id)} className="ph-opt" data-on={on ? "true" : undefined}>
+              {o.visual ? <span className="ph-opt__visual" aria-hidden>{o.visual}</span> : null}
+              <span className="min-w-0 flex-1">
+                <span className="ph-opt__text">{o.text}</span>
+                {o.hint ? <span className="ph-opt__hint">{o.hint}</span> : null}
+              </span>
+              <span className="ph-opt__tick" aria-hidden>{on ? <Check className="h-3 w-3" strokeWidth={3.5} /> : null}</span>
+            </button>
+          );
+        })}
       </div>
+      {long ? (
+        <button type="button" onClick={() => setAll((v) => !v)} className="ph-opt__more">
+          {all ? (tr ? "Daha az göster" : "Show fewer") : tr ? `Tümünü göster (${options.length})` : `Show all (${options.length})`}
+        </button>
+      ) : null}
     </div>
+  );
+}
+
+/** Seçenek kartında şekli gösteren küçük çerçeve (en × boy oranında). */
+export function ShapeIcon({ w, h }: { w: number; h: number }) {
+  const s = 34 / Math.max(w, h);
+  return <span className="block rounded-[3px] border-2 border-current bg-current/10" style={{ width: Math.max(9, w * s), height: Math.max(9, h * s) }} />;
+}
+
+/** Seçenek kartında "satırda kaç tane" gösteren ızgara. */
+export function GridIcon({ cols, rows = cols }: { cols: number; rows?: number }) {
+  return (
+    <span className="grid h-[34px] w-[34px] gap-[2px]" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)` }}>
+      {Array.from({ length: cols * rows }, (_, i) => <span key={i} className="rounded-[1px] bg-current opacity-70" />)}
+    </span>
+  );
+}
+
+/** Seçenek kartında "yazı/logo nerede duracak" gösteren minik resim. */
+export function PosIcon({ pos }: { pos: string }) {
+  const spots: Record<string, string> = { tl: "left-1 top-1", tc: "left-1/2 top-1 -translate-x-1/2", tr: "right-1 top-1", ml: "left-1 top-1/2 -translate-y-1/2", mc: "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2", mr: "right-1 top-1/2 -translate-y-1/2", bl: "left-1 bottom-1", bc: "left-1/2 bottom-1 -translate-x-1/2", br: "right-1 bottom-1" };
+  return (
+    <span className="relative block h-[28px] w-[38px] rounded-[4px] border-2 border-current">
+      {pos === "tile"
+        ? ["left-1 top-1", "right-1 top-1", "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2", "left-1 bottom-1", "right-1 bottom-1"].map((c) => <span key={c} className={`absolute h-[4px] w-[7px] bg-current ${c}`} />)
+        : <span className={`absolute h-[6px] w-[11px] rounded-[1px] bg-current ${spots[pos] ?? spots.mc}`} />}
+    </span>
   );
 }
 
@@ -156,7 +162,7 @@ export function Chips<T extends string | number>({
   return (
     <div className="field field--full">
       <span>{label}</span>
-      <DropMenu value={value} options={options} onChange={onChange} />
+      <DropMenu label={label} value={value} options={options} onChange={onChange} />
       {hint ? <span className="field-hint">{hint}</span> : null}
     </div>
   );

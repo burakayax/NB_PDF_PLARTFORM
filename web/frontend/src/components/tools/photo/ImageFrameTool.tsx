@@ -48,19 +48,19 @@ export function ImageFrameTool({ language }: { language: Language }) {
             </div>
           )}
           <Chips
-            label={tr ? "Çerçeve türü" : "Frame style"}
+            label={tr ? "Nasıl bir çerçeve olsun?" : "What kind of frame?"}
             value={style}
             onChange={setStyle}
             options={[
-              { id: "plain", text: tr ? "Düz kenarlık" : "Plain border" },
-              { id: "polaroid", text: "Polaroid" },
-              { id: "double", text: tr ? "Çift çizgili" : "Double" },
-              { id: "rounded", text: tr ? "Yuvarlak köşe" : "Rounded" },
-              { id: "shadow", text: tr ? "Gölgeli" : "Shadow" },
+              { id: "plain", text: tr ? "Düz kenarlık" : "Plain border", hint: tr ? "Dört yanda aynı kalınlıkta" : "Same width on all sides", visual: <span className="block h-[28px] w-[34px] border-[4px] border-current" /> },
+              { id: "polaroid", text: "Polaroid", hint: tr ? "Altı geniş, anlık fotoğraf gibi" : "Wide bottom, like an instant photo", visual: <span className="block h-[34px] w-[30px] border-[3px] border-b-[10px] border-current" /> },
+              { id: "double", text: tr ? "Çift çizgili" : "Double", hint: tr ? "İç içe iki kenarlık" : "Two borders", visual: <span className="block h-[30px] w-[34px] border-[5px] border-double border-current" /> },
+              { id: "rounded", text: tr ? "Yuvarlak köşeli" : "Rounded", hint: tr ? "Köşeler yumuşar" : "Soft corners", visual: <span className="block h-[28px] w-[34px] rounded-[9px] border-[4px] border-current" /> },
+              { id: "shadow", text: tr ? "Gölgeli" : "Shadow", hint: tr ? "Fotoğraf havada duruyor gibi" : "Photo looks lifted", visual: <span className="block h-[24px] w-[30px] bg-current/40 shadow-[5px_5px_0_currentColor]" /> },
             ]}
           />
           <div className="field--full grid gap-4 sm:grid-cols-2">
-            <Slider label={tr ? "Kalınlık" : "Thickness"} value={thick} min={1} max={15} unit="%" onChange={setThick} />
+            <Slider label={tr ? "Çerçeve ne kadar kalın olsun?" : "How thick?"} value={thick} min={1} max={15} unit="%" onChange={setThick} />
             <ColorField label={tr ? "Çerçeve rengi" : "Frame colour"} value={color} onChange={setColor} />
             {style === "double" && <ColorField label={tr ? "Dış çizgi rengi" : "Outer line colour"} value={inner} onChange={setInner} />}
           </div>

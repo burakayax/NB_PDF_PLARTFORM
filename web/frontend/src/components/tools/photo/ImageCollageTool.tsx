@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { Language } from "../../../i18n/landing";
 import { fileToCanvas, makeCanvas, drawFit, canvasToBlob } from "../../../lib/imageOps";
 import { PhotoToolShell, type ShellCtx } from "./PhotoToolShell";
-import { Chips, ColorField, Slider } from "./fields";
+import { Chips, ColorField, Slider, ShapeIcon } from "./fields";
 
 type Cell = [number, number, number, number];
 type Layout = { id: string; tr: string; en: string; cells: Cell[] };
@@ -18,23 +18,42 @@ export function collageLayouts(n: number): Layout[] {
   const L: Layout[] = [];
   const g = (id: string, tr: string, en: string, c: number, r: number) => L.push({ id, tr, en, cells: grid(c, r, n) });
   if (n === 1) L.push({ id: "one", tr: "Tek", en: "Single", cells: [[0, 0, 1, 1]] });
-  if (n === 2) { g("2c", "Yan yana", "Side by side", 2, 1); g("2r", "Alt alta", "Stacked", 1, 2); L.push({ id: "2b", tr: "Büyük + küçük", en: "Big + small", cells: [[0, 0, 0.65, 1], [0.65, 0, 0.35, 1]] }); }
+  if (n === 2) { g("2c", "Yan yana", "Side by side", 2, 1); g("2r", "Alt alta", "Stacked", 1, 2); L.push({ id: "2b", tr: "Biri büyük, biri küçük", en: "One big, one small", cells: [[0, 0, 0.65, 1], [0.65, 0, 0.35, 1]] }); }
   if (n === 3) {
-    g("3c", "3 sütun", "3 columns", 3, 1); g("3r", "3 satır", "3 rows", 1, 3);
+    g("3c", "Üçü yan yana", "Three across", 3, 1); g("3r", "Üçü alt alta", "Three stacked", 1, 3);
     L.push({ id: "3a", tr: "Solda büyük", en: "Big left", cells: [[0, 0, 0.6, 1], [0.6, 0, 0.4, 0.5], [0.6, 0.5, 0.4, 0.5]] });
     L.push({ id: "3b", tr: "Üstte büyük", en: "Big top", cells: [[0, 0, 1, 0.6], [0, 0.6, 0.5, 0.4], [0.5, 0.6, 0.5, 0.4]] });
   }
   if (n === 4) {
-    g("4g", "2×2 ızgara", "2×2 grid", 2, 2); g("4c", "4 sütun", "4 columns", 4, 1);
-    L.push({ id: "4a", tr: "Üstte büyük + 3", en: "Big top + 3", cells: [[0, 0, 1, 0.55], [0, 0.55, 1 / 3, 0.45], [1 / 3, 0.55, 1 / 3, 0.45], [2 / 3, 0.55, 1 / 3, 0.45]] });
+    g("4g", "İkişer ikişer", "Two by two", 2, 2); g("4c", "Dördü yan yana", "Four across", 4, 1);
+    L.push({ id: "4a", tr: "Üstte büyük, altta 3", en: "Big top, 3 below", cells: [[0, 0, 1, 0.55], [0, 0.55, 1 / 3, 0.45], [1 / 3, 0.55, 1 / 3, 0.45], [2 / 3, 0.55, 1 / 3, 0.45]] });
   }
   if (n === 5) {
-    L.push({ id: "5a", tr: "2 + 3", en: "2 + 3", cells: [[0, 0, 0.5, 0.5], [0.5, 0, 0.5, 0.5], [0, 0.5, 1 / 3, 0.5], [1 / 3, 0.5, 1 / 3, 0.5], [2 / 3, 0.5, 1 / 3, 0.5]] });
-    L.push({ id: "5b", tr: "Solda büyük + 4", en: "Big left + 4", cells: [[0, 0, 0.5, 1], [0.5, 0, 0.25, 0.5], [0.75, 0, 0.25, 0.5], [0.5, 0.5, 0.25, 0.5], [0.75, 0.5, 0.25, 0.5]] });
+    L.push({ id: "5a", tr: "Üstte 2, altta 3", en: "2 top, 3 bottom", cells: [[0, 0, 0.5, 0.5], [0.5, 0, 0.5, 0.5], [0, 0.5, 1 / 3, 0.5], [1 / 3, 0.5, 1 / 3, 0.5], [2 / 3, 0.5, 1 / 3, 0.5]] });
+    L.push({ id: "5b", tr: "Solda büyük, sağda 4", en: "Big left, 4 right", cells: [[0, 0, 0.5, 1], [0.5, 0, 0.25, 0.5], [0.75, 0, 0.25, 0.5], [0.5, 0.5, 0.25, 0.5], [0.75, 0.5, 0.25, 0.5]] });
   }
-  if (n === 6) { g("6a", "3×2 ızgara", "3×2 grid", 3, 2); g("6b", "2×3 ızgara", "2×3 grid", 2, 3); }
-  if (n >= 7) { const c = Math.ceil(Math.sqrt(n)); g("ng", `${c} sütunlu ızgara`, `${c}-column grid`, c, Math.ceil(n / c)); }
+  if (n === 6) { g("6a", "3 sütun, 2 sıra", "3 across, 2 down", 3, 2); g("6b", "2 sütun, 3 sıra", "2 across, 3 down", 2, 3); }
+  if (n >= 7) { const c = Math.ceil(Math.sqrt(n)); g("ng", `Sırada ${c} fotoğraf`, `${c} per row`, c, Math.ceil(n / c)); }
   return L;
+}
+
+/** Kolaj şekli: [ad tr, ad en, açıklama tr, açıklama en] */
+const SHAPE_TEXT: Record<string, [string, string, string, string]> = {
+  "1:1": ["Kare", "Square", "Instagram gönderisi", "Instagram post"],
+  "4:5": ["Dikey", "Portrait", "Instagram'da daha çok yer kaplar", "Taller Instagram post"],
+  "9:16": ["Telefon ekranı", "Phone screen", "Hikâye ve Reels", "Story and Reels"],
+  "16:9": ["Geniş", "Wide", "Bilgisayar ve YouTube", "Computer and YouTube"],
+  "3:2": ["Klasik yatay", "Classic landscape", "10 × 15 baskıya uyar", "Fits 10 × 15 prints"],
+};
+
+function LayoutIcon({ cells }: { cells: number[][] }) {
+  return (
+    <span className="relative block h-[34px] w-[34px]">
+      {cells.map(([x, y, w, h], i) => (
+        <span key={i} className="absolute rounded-[1px] bg-current opacity-70" style={{ left: `${x! * 100}%`, top: `${y! * 100}%`, width: `calc(${w! * 100}% - 2px)`, height: `calc(${h! * 100}% - 2px)` }} />
+      ))}
+    </span>
+  );
 }
 
 const SHAPES = [
@@ -97,12 +116,12 @@ function CollageBody({ ctx, st, upd, tr }: { ctx: ShellCtx; st: St; upd: (p: Par
           />
         </div>
       </div>
-      <Chips label={tr ? "Yerleşim" : "Layout"} value={active?.id ?? ""} onChange={(v) => upd({ layout: v })} options={layouts.map((l) => ({ id: l.id, text: tr ? l.tr : l.en }))} />
-      <Chips label={tr ? "Sayfa oranı" : "Page ratio"} value={st.shape} onChange={(v) => upd({ shape: v })} options={SHAPES.map((x) => ({ id: x.id, text: x.id }))} />
+      <Chips label={tr ? "Fotoğraflar nasıl dizilsin?" : "How to arrange the photos?"} value={active?.id ?? ""} onChange={(v) => upd({ layout: v })} options={layouts.map((l) => ({ id: l.id, text: tr ? l.tr : l.en, visual: <LayoutIcon cells={l.cells} /> }))} />
+      <Chips label={tr ? "Kolajın şekli nasıl olsun?" : "What shape should the collage be?"} value={st.shape} onChange={(v) => upd({ shape: v })} options={SHAPES.map((x) => ({ id: x.id, text: SHAPE_TEXT[x.id]?.[tr ? 0 : 1] ?? x.id, hint: SHAPE_TEXT[x.id]?.[tr ? 2 : 3], visual: <ShapeIcon w={x.w} h={x.h} /> }))} />
       <div className="field--full grid gap-4 sm:grid-cols-3">
-        <Slider label={tr ? "Boşluk" : "Gap"} value={st.gap} min={0} max={10} unit="%" onChange={(v) => upd({ gap: v })} />
-        <Slider label={tr ? "Köşe yuvarlaklığı" : "Corner radius"} value={st.radius} min={0} max={40} unit="%" onChange={(v) => upd({ radius: v })} />
-        <ColorField label={tr ? "Zemin rengi" : "Background"} value={st.bg} onChange={(v) => upd({ bg: v })} />
+        <Slider label={tr ? "Fotoğraflar arası boşluk" : "Space between photos"} value={st.gap} min={0} max={10} unit="%" onChange={(v) => upd({ gap: v })} />
+        <Slider label={tr ? "Köşeler ne kadar yuvarlak?" : "How round are the corners?"} value={st.radius} min={0} max={40} unit="%" onChange={(v) => upd({ radius: v })} />
+        <ColorField label={tr ? "Boşlukların rengi" : "Colour of the gaps"} value={st.bg} onChange={(v) => upd({ bg: v })} />
       </div>
     </>
   );

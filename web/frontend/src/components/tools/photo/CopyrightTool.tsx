@@ -44,14 +44,14 @@ export function CopyrightTool({ language }: { language: Language }) {
         <>
           <label className="field"><span>{tr ? "Fotoğrafçı adı" : "Photographer name"}</span><input value={artist} maxLength={120} onChange={(e) => setArtist(e.target.value)} placeholder={tr ? "Ad Soyad" : "Full name"} /></label>
           <label className="field">
-            <span>{tr ? "Telif notu" : "Copyright notice"}</span>
+            <span>{tr ? "Hak sahipliği notu (telif)" : "Copyright notice"}</span>
             <input value={copyright} maxLength={200} onChange={(e) => setCopyright(e.target.value)} placeholder={`© ${year} ${artist || (tr ? "Ad Soyad" : "Your name")}. ${tr ? "Tüm hakları saklıdır." : "All rights reserved."}`} />
             <button type="button" onClick={() => setCopyright(`© ${year} ${artist || (tr ? "Ad Soyad" : "Your name")}. ${tr ? "Tüm hakları saklıdır." : "All rights reserved."}`)} className="ph-btn mt-1.5 self-start">
               {tr ? "Hazır metni doldur" : "Fill the suggested text"}
             </button>
           </label>
           <label className="field field--full"><span>{tr ? "Açıklama (isteğe bağlı)" : "Description (optional)"}</span><input value={description} maxLength={300} onChange={(e) => setDescription(e.target.value)} placeholder={tr ? "Örn. Ayşe & Ali düğünü, İstanbul" : "e.g. Wedding, Istanbul"} /></label>
-          <Warn>{tr ? "Eski kamera ve konum bilgileri dosyadan silinir; yalnızca yazdığınız bilgiler ve fotoğrafın yönü kalır. Telif notu hukuki koruma sağlamaz, kaynağı gösterir; dosyayı paylaşan biri bu notu silebilir." : "Old camera and location data is removed; only what you write and the photo orientation stay. The note identifies the source but is not legal protection; anyone sharing the file can remove it."}</Warn>
+          <Warn>{tr ? "Fotoğrafın içindeki eski cihaz ve konum bilgileri silinir, yerine sizin yazdıklarınız konur. Bu not fotoğrafın kime ait olduğunu gösterir; tek başına hukuki koruma sağlamaz ve silinebilir." : "Old camera and location data is removed; only what you write and the photo orientation stay. The note identifies the source but is not legal protection; anyone sharing the file can remove it."}</Warn>
         </>
       )}
     </PhotoToolShell>

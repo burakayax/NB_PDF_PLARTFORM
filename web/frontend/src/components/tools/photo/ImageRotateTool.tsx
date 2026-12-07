@@ -63,7 +63,7 @@ export function ImageRotateTool({ language }: { language: Language }) {
             </div>
           </div>
           <div className="field--full">
-            <Collapsible title={tr ? "Dosya türü (çoğu kişi dokunmaz)" : "File type (most people skip this)"} summary={format === "auto" ? (tr ? "aynı tür" : "same type") : format.replace("image/", "").toUpperCase()}>
+            <Collapsible title={tr ? "Dosya türünü değiştir (isteğe bağlı)" : "Change file type (optional)"} summary={format === "auto" ? (tr ? "aynı tür" : "same type") : format.replace("image/", "").toUpperCase()}>
               <FormatFields tr={tr} format={format} setFormat={setFormat} background={background} setBackground={setBackground} />
             </Collapsible>
           </div>

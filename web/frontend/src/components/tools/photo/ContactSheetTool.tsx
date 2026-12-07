@@ -3,7 +3,7 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import type { Language } from "../../../i18n/landing";
 import { fileToCanvas, canvasToBlob } from "../../../lib/imageOps";
 import { PhotoToolShell } from "./PhotoToolShell";
-import { Chips } from "./fields";
+import { Chips, GridIcon } from "./fields";
 
 const ascii = (s: string) =>
   s.replace(/ç/g, "c").replace(/Ç/g, "C").replace(/ğ/g, "g").replace(/Ğ/g, "G").replace(/ı/g, "i").replace(/İ/g, "I").replace(/ö/g, "o").replace(/Ö/g, "O").replace(/ş/g, "s").replace(/Ş/g, "S").replace(/ü/g, "u").replace(/Ü/g, "U").replace(/[^\x20-\x7e]/g, "");
@@ -53,8 +53,8 @@ export function ContactSheetTool({ language }: { language: Language }) {
       {(ctx) => (
         <>
           <p className="field--full text-[13px] text-slate-300">{tr ? `${ctx.files.length} fotoğraf` : `${ctx.files.length} photos`}</p>
-          <Chips label={tr ? "Satırda kaç fotoğraf?" : "Photos per row"} value={cols} onChange={setCols} options={[3, 4, 5, 6].map((n) => ({ id: n, text: String(n) }))} />
-          <label className="field--full flex items-center gap-2 text-[13px] text-nb-muted"><input type="checkbox" checked={names} onChange={(e) => setNames(e.target.checked)} style={{ width: "1rem" }} />{tr ? "Dosya adlarını altına yaz" : "Print file names below"}</label>
+          <Chips label={tr ? "Bir satırda kaç fotoğraf olsun?" : "Photos in each row?"} value={cols} onChange={setCols} options={[3, 4, 5, 6].map((n, i) => ({ id: n, text: tr ? `${n} fotoğraf` : `${n} photos`, hint: (tr ? ["Büyük görünür", "Orta boy", "Küçük", "Çok küçük, sayfa az"] : ["Large", "Medium", "Small", "Tiny, fewer pages"])[i], visual: <GridIcon cols={n} rows={3} /> }))} />
+          <label className="field--full flex items-center gap-2 text-[13px] text-nb-muted"><input type="checkbox" checked={names} onChange={(e) => setNames(e.target.checked)} style={{ width: "1rem" }} />{tr ? "Her fotoğrafın altına dosya adını yaz" : "Write the file name under each photo"}</label>
         </>
       )}
     </PhotoToolShell>

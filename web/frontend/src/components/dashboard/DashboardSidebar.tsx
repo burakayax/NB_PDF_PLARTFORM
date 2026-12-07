@@ -531,7 +531,7 @@ export function DashboardSidebar({
           )}
         </span>
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate" title={label}>{label}</span>
+          <span className="min-w-0 leading-snug">{label}</span>
           <span className="flex shrink-0 items-center gap-1.5">
             {locked ? (
               <span
@@ -561,7 +561,7 @@ export function DashboardSidebar({
       >
         <span className="text-base text-cyan-400" aria-hidden>✏️</span>
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate" title={label}>{label}</span>
+          <span className="min-w-0 leading-snug">{label}</span>
           <FavoriteStar
             alwaysVisible
             active={isFavorite(EDITOR_FAV_ID)}
@@ -586,7 +586,7 @@ export function DashboardSidebar({
       >
         <span className="text-base text-amber-300" aria-hidden>✍️</span>
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate" title={label}>{label}</span>
+          <span className="min-w-0 leading-snug">{label}</span>
           <FavoriteStar
             alwaysVisible
             active={isFavorite(SIGN_FAV_ID)}
@@ -611,7 +611,7 @@ export function DashboardSidebar({
       >
         <span className="text-base" aria-hidden>📸</span>
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate" title={label}>{label}</span>
+          <span className="min-w-0 leading-snug">{label}</span>
           <FavoriteStar alwaysVisible active={isFavorite(SCAN_FAV_ID)} label={label} onToggle={() => toggleFavorite(SCAN_FAV_ID)} />
         </span>
       </button>
@@ -631,7 +631,7 @@ export function DashboardSidebar({
       >
         <span className="text-base text-fuchsia-300" aria-hidden>✨</span>
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate" title={label}>{label}</span>
+          <span className="min-w-0 leading-snug">{label}</span>
           <span className="flex shrink-0 items-center gap-1.5">
             <span className="shrink-0 rounded-md border border-fuchsia-400/35 bg-fuchsia-500/10 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-fuchsia-300">Pro</span>
             <FavoriteStar alwaysVisible active={isFavorite(aiFavId(t.mode))} label={label} onToggle={() => toggleFavorite(aiFavId(t.mode))} />
@@ -654,7 +654,7 @@ export function DashboardSidebar({
       >
         <span className="text-base text-orange-300" aria-hidden>🖍️</span>
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate" title={label}>{label}</span>
+          <span className="min-w-0 leading-snug">{label}</span>
           <FavoriteStar
             alwaysVisible
             active={isFavorite(ANNOTATE_FAV_ID)}
@@ -681,7 +681,7 @@ export function DashboardSidebar({
       >
         <t.Icon className={`h-5 w-5 ${t.iconClass}`} aria-hidden />
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate" title={label}>{label}</span>
+          <span className="min-w-0 leading-snug">{label}</span>
           <FavoriteStar alwaysVisible active={isFavorite(t.favId)} label={label} onToggle={() => toggleFavorite(t.favId)} />
         </span>
       </button>
@@ -828,7 +828,7 @@ export function DashboardSidebar({
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] ring-1 ring-white/[0.08] transition group-hover:bg-nb-primary/15 group-hover:ring-nb-primary/30">
                     {h.icon}
                   </span>
-                  <span className="min-w-0 flex-1 truncate" title={h.label}>{highlight(h.label)}</span>
+                  <span className="min-w-0 flex-1 leading-snug">{highlight(h.label)}</span>
                   {h.locked ? (
                     <span className="shrink-0 rounded-md border border-amber-400/35 bg-amber-500/10 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-amber-300/95" aria-hidden>
                       {L.featureLockedBadge}

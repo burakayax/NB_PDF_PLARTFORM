@@ -4,7 +4,7 @@ import type { Language } from "../../../i18n/landing";
 import { baseName } from "../../../lib/imageEdit";
 import { canvasToBlob, drawFit, fileToCanvas, makeCanvas } from "../../../lib/imageOps";
 import { PhotoToolShell } from "./PhotoToolShell";
-import { Chips, LiveCanvas } from "./fields";
+import { Chips, LiveCanvas, ShapeIcon } from "./fields";
 
 const PIECE = [
   { id: "1:1", w: 1080, h: 1080 },
@@ -43,8 +43,8 @@ export function PanoramaSplitTool({ language }: { language: Language }) {
     >
       {(ctx) => (
         <>
-          <Chips label={tr ? "Kaç parça?" : "How many pieces?"} value={parts} onChange={setParts} options={[2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({ id: n, text: String(n) }))} />
-          <Chips label={tr ? "Parça oranı" : "Piece ratio"} value={piece} onChange={setPiece} options={PIECE.map((x) => ({ id: x.id, text: `${x.id} (${x.w}×${x.h})` }))} hint={tr ? "Instagram kaydırmalı gönderide 4:5 en çok yer kaplar." : "On Instagram carousels, 4:5 takes the most room."} />
+          <Chips label={tr ? "Fotoğraf kaç parçaya bölünsün?" : "How many pieces?"} value={parts} onChange={setParts} options={[2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({ id: n, text: tr ? `${n} parça` : `${n} pieces` }))} hint={tr ? "Her parça, kaydırınca görünen bir sayfa olur." : "Each piece is one swipe."} />
+          <Chips label={tr ? "Her parça hangi şekilde olsun?" : "What shape is each piece?"} value={piece} onChange={setPiece} options={PIECE.map((x) => ({ id: x.id, text: x.w === x.h ? (tr ? "Kare" : "Square") : tr ? `Dikey ${x.id}` : `Portrait ${x.id}`, hint: `${x.w} × ${x.h}`, visual: <ShapeIcon w={x.w} h={x.h} /> }))} hint={tr ? "Telefonda en büyük 4:5 görünür." : "4:5 looks biggest on phones."} />
           {ctx.previewUrl && (
             <div className="field field--full">
               <span>{tr ? "Kesim çizgileri" : "Cut lines"}</span>
@@ -56,7 +56,7 @@ export function PanoramaSplitTool({ language }: { language: Language }) {
                 c.strokeStyle = "rgba(34,211,238,.95)"; c.lineWidth = 2; c.setLineDash([6, 4]);
                 for (let i = 1; i < parts; i++) { const x = (c.canvas.width * i) / parts; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, c.canvas.height); c.stroke(); }
               }} />
-              <span className="field-hint">{tr ? "Fotoğraf, parçaların toplam oranına ortadan kırpılarak oturtulur." : "The photo is centre-cropped to the total ratio of the pieces."}</span>
+              <span className="field-hint">{tr ? "Fotoğraf parçalara tam sığsın diye kenarlarından bir miktar kesilebilir." : "A little of the edges may be cut so the pieces fit."}</span>
             </div>
           )}
         </>

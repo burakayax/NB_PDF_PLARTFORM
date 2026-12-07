@@ -53,13 +53,13 @@ export function ImageBlurTool({ language }: { language: Language }) {
             value={mode}
             onChange={setMode}
             options={[
-              { id: "pixelate", text: tr ? "Mozaik" : "Pixelate" },
-              { id: "blur", text: tr ? "Bulanık" : "Blur" },
-              { id: "box", text: tr ? "Siyah kutu (en güvenli)" : "Black box (safest)" },
+              { id: "pixelate", text: tr ? "Mozaik" : "Pixelate", hint: tr ? "İri karelere böler" : "Breaks into big squares" },
+              { id: "blur", text: tr ? "Bulanık" : "Blur", hint: tr ? "Buzlu cam gibi görünür" : "Looks like frosted glass" },
+              { id: "box", text: tr ? "Siyah kutu" : "Black box", hint: tr ? "Tamamen kapatır; en güvenlisi" : "Covers fully; the safest" },
             ]}
             hint={tr ? "Plaka, kimlik numarası ve yüz için siyah kutu ya da iri mozaik önerilir." : "For plates, ID numbers and faces, a black box or coarse mosaic is recommended."}
           />
-          {mode !== "box" && <div className="field--full"><Slider label={tr ? "Gizleme gücü" : "Strength"} value={strength} min={8} max={48} onChange={setStrength} /></div>}
+          {mode !== "box" && <div className="field--full"><Slider label={tr ? "Ne kadar kapansın?" : "How strongly?"} value={strength} min={8} max={48} onChange={setStrength} /></div>}
           <div className="field field--full">
             <span>{tr ? "Gizlenecek yerleri fotoğraf üzerinde sürükleyerek çizin" : "Drag on the photo to draw the areas to hide"}</span>
             {ctx.previewUrl && src && (

@@ -80,14 +80,14 @@ export function IdPhotoSheetTool({ language }: { language: Language }) {
     >
       {(ctx) => (
         <>
-          <Chips label={tr ? "Fotoğraf ebadı" : "Photo size"} value={ph} onChange={setPh} options={[...PHOTO.map((x) => ({ id: x.id as string, text: tr ? x.tr : x.en })), { id: "custom", text: tr ? "Kendi ölçüm (cm ya da mm)" : "My own size (cm or mm)" }]} hint={tr ? "Başvuruyu yaptığınız kurumun istediği ebadı seçin." : "Pick the size your institution asks for."} />
+          <Chips label={tr ? "Her bir fotoğraf kaç santim olsun?" : "How big is each photo?"} value={ph} onChange={setPh} options={[...PHOTO.map((x) => ({ id: x.id as string, text: tr ? x.tr : x.en })), { id: "custom", text: tr ? "Kendi ölçüm (cm ya da mm)" : "My own size (cm or mm)" }]} hint={tr ? "Başvurduğunuz yer hangi ölçüyü istiyorsa onu seçin." : "Pick the size the office asks for."} />
           {ph === "custom" && <SizeInput tr={tr} wMm={pcw} hMm={pch} onChange={(w, h) => { setPcw(w); setPch(h); }} label={tr ? "Fotoğrafın ölçüsü" : "Photo size"} />}
-          <Warn>{tr ? "Bu ebatlar yaygın kullanıma dayanır; kurumun sayfası bizim tarafımızdan doğrudan okunmadı. Kurum ekranındaki ya da kılavuzdaki güncel şart esastır; kurallar değişebilir." : "These sizes reflect common use; we did not read the institution's page directly. The current requirement on its screen or guide governs; rules may change."}</Warn>
-          <Chips label={tr ? "Basılacak kâğıt" : "Paper"} value={sh} onChange={setSh} options={[...SHEET.map((x) => ({ id: x.id as string, text: x.t })), { id: "custom", text: tr ? "Kendi ölçüm (cm ya da mm)" : "My own size (cm or mm)" }]} hint={L.n ? (tr ? `Sayfaya ${L.n} adet sığar.` : `${L.n} fit on the sheet.`) : tr ? "Sığmıyor." : "Does not fit."} />
+          <Warn>{tr ? "Kurumların istediği ölçü zamanla değişebilir. Başvurmadan önce başvuru ekranındaki ya da kılavuzdaki şartı kontrol edin." : "Required sizes can change. Check the application screen or guide before you apply."}</Warn>
+          <Chips label={tr ? "Hangi kâğıda basacaksınız?" : "Which paper will you print on?"} value={sh} onChange={setSh} options={[...SHEET.map((x) => ({ id: x.id as string, text: x.t })), { id: "custom", text: tr ? "Kendi ölçüm (cm ya da mm)" : "My own size (cm or mm)" }]} hint={L.n ? (tr ? `Sayfaya ${L.n} adet sığar.` : `${L.n} fit on the sheet.`) : tr ? "Sığmıyor." : "Does not fit."} />
           {sh === "custom" && <SizeInput tr={tr} wMm={scw} hMm={sch} onChange={(w, h) => { setScw(w); setSch(h); }} label={tr ? "Kâğıdın ölçüsü" : "Paper size"} />}
           <div className="field--full grid gap-4 sm:grid-cols-2">
             <Slider label={tr ? "Yüzü yukarı–aşağı kaydır" : "Move face up–down"} value={off} min={-100} max={100} onChange={setOff} />
-            <label className="field"><span>{tr ? "Kesim çizgisi" : "Cut lines"}</span><label className="flex items-center gap-2 text-[13px] text-nb-muted"><input type="checkbox" checked={marks} onChange={(e) => setMarks(e.target.checked)} style={{ width: "1rem" }} />{tr ? "Çerçeve çiz" : "Draw outlines"}</label></label>
+            <label className="field"><span>{tr ? "Kesme kolaylığı" : "Easy cutting"}</span><label className="flex items-center gap-2 text-[13px] text-nb-muted"><input type="checkbox" checked={marks} onChange={(e) => setMarks(e.target.checked)} style={{ width: "1rem" }} />{tr ? "Her fotoğrafın etrafına ince çizgi çiz" : "Draw a thin line around each photo"}</label></label>
           </div>
           {ctx.previewUrl && L.n > 0 && (
             <div className="field field--full">

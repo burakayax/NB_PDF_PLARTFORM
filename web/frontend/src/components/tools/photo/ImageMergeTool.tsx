@@ -134,7 +134,7 @@ export function ImageMergeTool({ language }: { language: Language }) {
             ]}
           />
           <OrderList ctx={ctx} st={st} upd={upd} tr={tr} />
-          <Collapsible className="field--full" title={tr ? "Boşluk ve dosya türü (çoğu kişi dokunmaz)" : "Spacing and file type (most people skip this)"} summary={`${st.gap === 0 ? (tr ? "Boşluksuz" : "No space") : tr ? "Boşluklu" : "With space"} · ${st.kind === "image/png" ? "PNG" : "JPG"}`}>
+          <Collapsible className="field--full" title={tr ? "Aradaki boşluk ve dosya türü (isteğe bağlı)" : "Spacing and file type (optional)"} summary={`${st.gap === 0 ? (tr ? "Boşluksuz" : "No space") : tr ? "Boşluklu" : "With space"} · ${st.kind === "image/png" ? "PNG" : "JPG"}`}>
             <div className="grid gap-4 sm:grid-cols-2">
               <Chips
                 label={tr ? "Aralarında boşluk" : "Space between"}
@@ -151,8 +151,8 @@ export function ImageMergeTool({ language }: { language: Language }) {
                 value={st.kind}
                 onChange={(v) => upd({ kind: v })}
                 options={[
-                  { id: "image/jpeg" as Kind, text: "JPG", hint: tr ? "Küçük dosya" : "Small file" },
-                  { id: "image/png" as Kind, text: "PNG", hint: tr ? "Kayıpsız" : "Lossless" },
+                  { id: "image/jpeg" as Kind, text: "JPG", hint: tr ? "Küçük dosya, her yerde açılır" : "Small file, opens everywhere" },
+                  { id: "image/png" as Kind, text: "PNG", hint: tr ? "En net hâli; dosya büyür" : "Sharpest; bigger file" },
                 ]}
               />
               {st.gap > 0 ? <ColorField label={tr ? "Boşluk rengi" : "Space colour"} value={st.bg} onChange={(v) => upd({ bg: v })} /> : null}

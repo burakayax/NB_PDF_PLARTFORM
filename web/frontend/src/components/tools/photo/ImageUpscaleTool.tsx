@@ -36,8 +36,8 @@ export function ImageUpscaleTool({ language }: { language: Language }) {
             label={tr ? "Kaç kat büyüsün?" : "Enlarge by"}
             value={factor}
             onChange={setFactor}
-            options={[{ id: 2, text: "2×" }, { id: 3, text: "3×" }, { id: 4, text: "4×" }]}
-            hint={ctx.dims ? `${ctx.dims.w * factor} × ${ctx.dims.h * factor} px` : undefined}
+            options={([2, 3, 4] as const).map((n) => ({ id: n, text: tr ? `${n} kat` : `${n}×`, hint: ctx.dims ? `${ctx.dims.w * n} × ${ctx.dims.h * n} ${tr ? "piksel" : "px"}` : undefined }))}
+            hint={ctx.dims ? (tr ? `Şu an: ${ctx.dims.w} × ${ctx.dims.h} piksel` : `Now: ${ctx.dims.w} × ${ctx.dims.h} px`) : undefined}
           />
           <Warn>{tr
               ? "Not: Büyütme, olmayan ayrıntıyı yaratmaz. Kenarları net tutar ve keskinleştirir; çok küçük bir görselden mucize beklemeyin."

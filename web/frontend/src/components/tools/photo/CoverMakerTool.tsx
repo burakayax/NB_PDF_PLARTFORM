@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Language } from "../../../i18n/landing";
 import { canvasToBlob, drawFit, drawTextOverlay, fileToCanvas, makeCanvas, type TextOverlay } from "../../../lib/imageOps";
 import { PhotoToolShell } from "./PhotoToolShell";
-import { Chips, ColorField, LiveCanvas, Slider } from "./fields";
+import { Chips, ColorField, LiveCanvas, ShapeIcon, Slider } from "./fields";
 
 const COVERS = [
   { id: "yt", tr: "YouTube küçük resmi", en: "YouTube thumbnail", w: 3840, h: 2160 },
@@ -58,11 +58,11 @@ export function CoverMakerTool({ language }: { language: Language }) {
       {(ctx) => (
         <>
           <Chips
-            label={tr ? "Hangi platform için?" : "Which platform?"}
+            label={tr ? "Kapağı nerede kullanacaksınız?" : "Where will you use the cover?"}
             value={size}
             onChange={setSize}
-            options={[...COVERS.map((c) => ({ id: c.id as string, text: tr ? c.tr : c.en })), { id: "custom", text: tr ? "Kendi ölçüm (piksel)" : "My own size (pixels)" }]}
-            hint={`${cov.w} × ${cov.h} px`}
+            options={[...COVERS.map((c) => ({ id: c.id as string, text: tr ? c.tr : c.en, hint: `${c.w} × ${c.h}`, visual: <ShapeIcon w={c.w} h={c.h} /> })), { id: "custom", text: tr ? "Başka bir ölçü" : "Another size", hint: tr ? "En ve boyu siz yazın" : "Type width and height" }]}
+            hint={tr ? `Seçili ölçü: ${cov.w} × ${cov.h} piksel` : `Selected size: ${cov.w} × ${cov.h} pixels`}
           />
           {size === "custom" && (
             <div className="field--full grid gap-4 sm:grid-cols-2">
@@ -75,7 +75,7 @@ export function CoverMakerTool({ language }: { language: Language }) {
           <div className="field--full grid gap-4 sm:grid-cols-3">
             <ColorField label={tr ? "Zemin rengi" : "Background colour"} value={bg} onChange={setBg} />
             <ColorField label={tr ? "Yazı rengi" : "Text colour"} value={color} onChange={setColor} />
-            <Slider label={tr ? "Fotoğrafı karart" : "Darken photo"} value={dark} min={0} max={80} unit="%" onChange={setDark} />
+            <Slider label={tr ? "Arkayı koyulaştır (yazı okunsun)" : "Darken the back (so text reads)"} value={dark} min={0} max={80} unit="%" onChange={setDark} />
           </div>
           <div className="field field--full">
             <span>{tr ? "Önizleme" : "Preview"}</span>

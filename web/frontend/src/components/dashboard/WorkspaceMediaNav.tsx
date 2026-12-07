@@ -187,7 +187,7 @@ export function PhotoToolsNav({
                       <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 ${c.chip}`}>
                         <r.Icon className={`h-5 w-5 ${c.icon}`} aria-hidden />
                       </span>
-                      <span className="min-w-0 flex-1 truncate" title={r.label}>{r.label}</span>
+                      <span className="min-w-0 flex-1 text-[13.5px] leading-snug [overflow-wrap:anywhere]">{r.label}</span>
                       {fav ? <fav.Star alwaysVisible active={fav.isFavorite(favId(r.slug))} label={r.label} onToggle={() => fav.toggle(favId(r.slug))} /> : <ChevronRight className="h-4 w-4 shrink-0 text-nb-muted/50" aria-hidden />}
                     </button>
                   );

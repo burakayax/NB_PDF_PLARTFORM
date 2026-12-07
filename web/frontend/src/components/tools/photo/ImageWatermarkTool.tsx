@@ -3,7 +3,7 @@ import type { Language } from "../../../i18n/landing";
 import { Collapsible } from "../../common/Collapsible";
 import { baseName, drawWatermark, loadLogo, resolveOutFormat, watermarkImage, type WmPosition } from "../../../lib/imageEdit";
 import { PhotoToolShell } from "./PhotoToolShell";
-import { Chips, FormatFields, Slider, Warn, type FormatChoice } from "./fields";
+import { Chips, FormatFields, Slider, Warn, type FormatChoice, PosIcon } from "./fields";
 
 
 /** Seçilen görselin üzerinde filigranı canlı gösteren küçük tuval. */
@@ -66,7 +66,7 @@ export function ImageWatermarkTool({ language }: { language: Language }) {
       runLabel={{ tr: "Filigranı ekle", en: "Add watermark" }}
       busyLabel={{ tr: "Ekleniyor…", en: "Adding…" }}
       run={async (file) => {
-        if (kind === "text" && !text.trim()) throw new Error(tr ? "user:Önce filigran yazısını girin." : "user:Enter the watermark text first.");
+        if (kind === "text" && !text.trim()) throw new Error(tr ? "user:Önce basılacak yazıyı yazın." : "user:Enter the watermark text first.");
         if (kind === "logo" && !logo) throw new Error(tr ? "user:Önce logo dosyasını seçin." : "user:Choose the logo file first.");
         const out = resolveOutFormat(format, file!);
         const r = await watermarkImage(file!, { ...wm, format: out, quality: quality / 100, background });
@@ -76,17 +76,17 @@ export function ImageWatermarkTool({ language }: { language: Language }) {
       {(ctx) => (
         <>
           <Chips
-            label={tr ? "Filigran türü" : "Watermark type"}
+            label={tr ? "Fotoğrafın üstüne ne basılsın?" : "What to stamp on the photo?"}
             value={kind}
             onChange={setKind}
             options={[
-              { id: "text", text: tr ? "Yazı" : "Text", hint: tr ? "© adınız gibi" : "like © your name" },
-              { id: "logo", text: "Logo", hint: tr ? "PNG, şeffaf olursa en iyisi" : "PNG, best if transparent" },
+              { id: "text", text: tr ? "Yazı" : "Text", hint: tr ? "Adınız ya da «© 2026» gibi bir not" : "Your name or a note like © 2026" },
+              { id: "logo", text: "Logo", hint: tr ? "Kendi logo resminiz (arkası boş olursa en iyisi)" : "Your logo (best with a see-through background)" },
             ]}
           />
           {kind === "text" ? (
             <label className="field field--full">
-              <span>{tr ? "Filigran yazısı" : "Watermark text"}</span>
+              <span>{tr ? "Basılacak yazı" : "Text to stamp"}</span>
               <input value={text} maxLength={80} onChange={(e) => setText(e.target.value)} placeholder={tr ? "Örn. © Adınız 2026" : "e.g. © Your name 2026"} />
               {!text.trim() && <span className="field-hint">{tr ? "Önce bir yazı girin." : "Enter some text first."}</span>}
             </label>
@@ -105,7 +105,7 @@ export function ImageWatermarkTool({ language }: { language: Language }) {
               />
               {logoName && <span className="field-hint">{logoName}</span>}
               {logoErr && <Warn>{logoErr}</Warn>}
-              <Slider label={tr ? "Logo boyutu" : "Logo size"} value={logoPct} min={4} max={50} unit="%" onChange={setLogoPct} hint={tr ? "Görsel genişliğine oranla." : "Relative to the image width."} />
+              <Slider label={tr ? "Logo boyutu" : "Logo size"} value={logoPct} min={4} max={50} unit="%" onChange={setLogoPct} hint={tr ? "Sayı büyüdükçe logo fotoğrafta daha geniş yer kaplar." : "Higher means a wider logo."} />
             </div>
           )}
 
@@ -123,16 +123,16 @@ export function ImageWatermarkTool({ language }: { language: Language }) {
             value={position}
             onChange={(v) => { setPosition(v); if (v === "tile" && angle === 0) setAngle(-30); }}
             options={[
-              { id: "br" as WmPosition, text: tr ? "Sağ alt" : "Bottom right" },
-              { id: "bl" as WmPosition, text: tr ? "Sol alt" : "Bottom left" },
-              { id: "bc" as WmPosition, text: tr ? "Alt orta" : "Bottom centre" },
-              { id: "tr" as WmPosition, text: tr ? "Sağ üst" : "Top right" },
-              { id: "tl" as WmPosition, text: tr ? "Sol üst" : "Top left" },
-              { id: "tc" as WmPosition, text: tr ? "Üst orta" : "Top centre" },
-              { id: "mc" as WmPosition, text: tr ? "Tam orta" : "Centre" },
-              { id: "ml" as WmPosition, text: tr ? "Sol orta" : "Middle left" },
-              { id: "mr" as WmPosition, text: tr ? "Sağ orta" : "Middle right" },
-              { id: "tile" as WmPosition, text: tr ? "Tüm görsele tekrarla" : "Repeat across the image" },
+              { id: "br" as WmPosition, text: tr ? "Sağ alt" : "Bottom right", visual: <PosIcon pos="br" /> },
+              { id: "bl" as WmPosition, text: tr ? "Sol alt" : "Bottom left", visual: <PosIcon pos="bl" /> },
+              { id: "bc" as WmPosition, text: tr ? "Alt orta" : "Bottom centre", visual: <PosIcon pos="bc" /> },
+              { id: "tr" as WmPosition, text: tr ? "Sağ üst" : "Top right", visual: <PosIcon pos="tr" /> },
+              { id: "tl" as WmPosition, text: tr ? "Sol üst" : "Top left", visual: <PosIcon pos="tl" /> },
+              { id: "tc" as WmPosition, text: tr ? "Üst orta" : "Top centre", visual: <PosIcon pos="tc" /> },
+              { id: "mc" as WmPosition, text: tr ? "Tam orta" : "Centre", visual: <PosIcon pos="mc" /> },
+              { id: "ml" as WmPosition, text: tr ? "Sol orta" : "Middle left", visual: <PosIcon pos="ml" /> },
+              { id: "mr" as WmPosition, text: tr ? "Sağ orta" : "Middle right", visual: <PosIcon pos="mr" /> },
+              { id: "tile" as WmPosition, text: tr ? "Her yere tekrar tekrar" : "Repeated everywhere", visual: <PosIcon pos="tile" /> },
             ]}
           />
 
@@ -142,11 +142,11 @@ export function ImageWatermarkTool({ language }: { language: Language }) {
               <input type="range" min={2} max={30} value={sizePct} onChange={(e) => setSizePct(Number(e.target.value))} className="accent-cyan-500" style={{ padding: 0, border: 0, background: "transparent" }} />
             </label>}
             <label className="field">
-              <span>{tr ? "Saydamlık" : "Opacity"}: <span className="text-nb-accent">%{opacity}</span></span>
+              <span>{tr ? "Ne kadar belirgin olsun?" : "How visible?"}: <span className="text-nb-accent">%{opacity}</span></span>
               <input type="range" min={10} max={100} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} className="accent-cyan-500" style={{ padding: 0, border: 0, background: "transparent" }} />
             </label>
             <label className="field">
-              <span>{tr ? "Eğim" : "Angle"}: <span className="text-nb-accent">{angle}°</span></span>
+              <span>{tr ? "Yazı ne kadar yatık olsun?" : "How tilted?"}: <span className="text-nb-accent">{angle}°</span></span>
               <input type="range" min={-90} max={90} step={5} value={angle} onChange={(e) => setAngle(Number(e.target.value))} className="accent-cyan-500" style={{ padding: 0, border: 0, background: "transparent" }} />
             </label>
             {kind === "text" && <label className="field">
@@ -156,7 +156,7 @@ export function ImageWatermarkTool({ language }: { language: Language }) {
           </div>
 
           <div className="field--full">
-            <Collapsible title={tr ? "Dosya türü (çoğu kişi dokunmaz)" : "File type (most people skip this)"} summary={format === "auto" ? (tr ? "aynı tür" : "same type") : format.replace("image/", "").toUpperCase()}>
+            <Collapsible title={tr ? "Dosya türünü değiştir (isteğe bağlı)" : "Change file type (optional)"} summary={format === "auto" ? (tr ? "aynı tür" : "same type") : format.replace("image/", "").toUpperCase()}>
               <FormatFields tr={tr} format={format} setFormat={setFormat} background={background} setBackground={setBackground} />
             </Collapsible>
           </div>
