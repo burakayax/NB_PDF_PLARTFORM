@@ -41,7 +41,7 @@ export const YATAY_POSTS = [
         { t: "h2", x: "Adım adım: içeriği yatay sayfaya yerleştirmek" },
         { t: "steps", items: [
           { title: "PDF'i ekleyin", x: "Dikey PDF'i araca bırakın. Parolalıysa parolayı girin." },
-          { title: "Yerleşimi seçin", x: "«Otomatik» çoğu belgede uygundur. «Yan yana» içeriği iki sütuna akıtır; «Sığdır» her sayfayı tek parça olarak yatay sayfaya yerleştirir." },
+          { title: "Yerleşimi seçin", x: "«Kendisi karar versin» çoğu belgede uygundur. «İki sütuna ayır» sayfanın üst yarısını sola, alt yarısını sağa getirir; «Bütün olarak yerleştir» sayfayı bölmeden yan kâğıda koyar." },
           { title: "Yatay Yap'a basın", x: "Yazı, tablo ve görseller yeniden yazılmaz; sayfanın kendisi yeni sayfaya taşınır." },
           { title: "Önizleyin ve indirin", x: "Sonucu gözden geçirin, uygunsa indirin." },
         ] },
@@ -147,7 +147,7 @@ export const YATAY_POSTS = [
         ] },
         { t: "tip", x: "Rakamları değiştirmeden büyütmek ile rakamları yeniden okuyup tablo hâline getirmek farklı şeylerdir. Bu araç ilkini yapar: görüntüyü ya da metni olduğu gibi taşır, yeniden üretmez." },
         { t: "h2", x: "Metinli (dijital) PDF'lerde" },
-        { t: "p", x: "Dijital bir tabloda yazılar vektör olarak kalır, büyütünce de keskin çıkar. Tablo bir sayfaya sığmayacak kadar uzunsa «Yan yana» yerleşimi tabloyu çizgi üzerinden iki sütuna böler; satırlar ortadan kesilmez." },
+        { t: "p", x: "Dijital bir tabloda yazılar vektör olarak kalır, büyütünce de keskin çıkar. Tablo bir sayfaya sığmayacak kadar uzunsa «İki sütuna ayır» yerleşimi tabloyu çizgi üzerinden iki sütuna böler; satırlar ortadan kesilmez." },
       ],
       faq: [
         { q: "Tablo dikey sayfada neden küçük kalıyor?", a: "Geniş içerik dikey sayfanın genişliğine sığdırıldığı için küçülür ve alt ile üstte boş alan kalır." },
@@ -223,7 +223,7 @@ export const YATAY_POSTS = [
         { t: "p", x: "«PDF Yatay Yap» aracı, sayfa yatay ise ona dokunmaz ve olduğu gibi bırakır. Yalnız dikey sayfalar yatay düzene alınır; sayfa sırası değişmez. Ardışık dikey sayfalar tek bir akış olarak yan yana iki sütuna dizilir, araya giren bir yatay sayfa ise akışı böler ve yerinde kalır." },
         { t: "steps", items: [
           { title: "PDF'i ekleyin", x: "Karışık yönlü dosyayı araca bırakın." },
-          { title: "Yerleşimi seçin", x: "«Otomatik» ya da «Yan yana»; yatay sayfalar her iki durumda da korunur." },
+          { title: "Yerleşimi seçin", x: "«Kendisi karar versin» ya da «İki sütuna ayır»; zaten yan olan sayfalar her iki durumda da korunur." },
           { title: "Yatay Yap'a basın", x: "Sonuçta dikey sayfalar yatay düzene girmiş, yatay sayfalar aynı yerinde kalmış olur." },
           { title: "Sırayı kontrol edin", x: "Sayfa sırasının özgün dosyayla aynı olduğunu önizlemede doğrulayın." },
         ] },

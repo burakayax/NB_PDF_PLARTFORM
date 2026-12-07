@@ -678,7 +678,7 @@ export const TOOL_GUIDE_EXTRA = {
     tr: {
       steps: [
         { title: "PDF'i yükleyin", x: "Yatay yapmak istediğiniz dikey PDF'i «Dosya Seç» ile seçin." },
-        { title: "Yerleşimi seçin", x: "«Otomatik» çoğu belgede en iyisidir. İçeriği iki sütuna akıtmak için «Yan yana», sayfayı olduğu gibi küçültmek için «Sığdır» seçin." },
+        { title: "Yerleşimi seçin", x: "«Kendisi karar versin» çoğu belgede en iyisidir. İçeriği iki sütuna ayırmak için «İki sütuna ayır», sayfayı bölmeden yerleştirmek için «Bütün olarak yerleştir» seçin." },
         { title: "Yatay Yap'a basın", x: "Yazı, tablo ve görseller yeniden yazılmadan yatay sayfaya yerleştirilir." },
         { title: "Kontrol edip indirin", x: "Sonucu önizlemede gözden geçirin. Dosya işlem için sunucuya yüklenir ve işlem bitince silinir; yatay kopyayı kaydedin." },
       ],

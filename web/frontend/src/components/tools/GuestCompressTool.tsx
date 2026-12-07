@@ -1,4 +1,5 @@
 import { touchifyDropText } from "../../lib/touchCopy";
+import { DropMenu } from "./photo/fields";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Loader2, Lock, ShieldCheck, Sparkles, Trash2, Zap } from "lucide-react";
 import type { Language } from "../../i18n/landing";
@@ -66,10 +67,13 @@ const L = {
     qualityHint: "Kaliteyi sen seçersin, boyut ona göre çıkar.",
     targetHint:
       "Sınırın altına inen en yüksek kaliteyi arar. İnemezse bunu açıkça söyler; boyutu tutturmak için sessizce bozmaz. Hedef boyut seçiliyken kaliteyi araç kendisi belirler.",
-    quality: "Kalite",
-    qAuto: "Otomatik — görseller ekran çözünürlüğünde (önerilen)",
-    qLow: "Agresif — en küçük dosya, görseller en çok küçülür",
-    qMed: "Dengeli — görsellerde daha az bozulma",
+    quality: "Ne kadar küçültülsün?",
+    qAuto: "Otomatik",
+    qAutoHint: "Yazı net kalır, resimler ekran için küçülür (önerilen)",
+    qLow: "En küçük dosya",
+    qLowHint: "Resimler en çok burada küçülür, netlik azalır",
+    qMed: "Dengeli",
+    qMedHint: "Resimler daha az bozulur, dosya biraz büyük kalır",
     qualityMore: "Baskı çözünürlüğünü koruyan «Kaliteli» seçeneği üyelik planlarında.",
     target: "Hedef boyut",
     atMost: (kb: number) => `En fazla ${kb >= 1024 ? `${kb / 1024} MB` : `${kb} KB`}`,
@@ -83,7 +87,7 @@ const L = {
     gainTitle: (a: string, b: string, p: number) => `${a} → ${b} · %${p} küçüldü`,
     noGain: "Bu dosya zaten çok iyi sıkıştırılmış; boyutu anlamlı biçimde küçülmedi, orijinali kullanabilirsin.",
     targetMiss: (t: string, got: string) =>
-      `Hedef olan ${t} altına inilemedi; ulaşılabilen en küçük sonuç ${got}. Görselleri daha fazla küçültmek için «Agresif» ya da sayfaları görüntüye çevirme seçeneğini deneyebilirsin.`,
+      `Hedef olan ${t} altına inilemedi; ulaşılabilen en küçük sonuç ${got}. Görselleri daha fazla küçültmek için «En küçük dosya» ya da sayfaları görüntüye çevirme seçeneğini deneyebilirsin.`,
     rasterNote: "Sayfalar görüntüye çevrildi: bu dosyada yazı artık seçilemez ve aranamaz.",
     usedUp: "Bugünkü misafir hakkını kullandın; yarın yenilenir.",
     gateTitle: "Bugünkü ücretsiz hakkını kullandın",
@@ -115,10 +119,13 @@ const L = {
     qualityHint: "You pick the quality; the size follows from it.",
     targetHint:
       "Finds the highest quality that fits under the limit. If it cannot, it says so; it never quietly degrades the file to hit the number. While a target is set, the tool chooses the quality itself.",
-    quality: "Quality",
-    qAuto: "Auto — images at screen resolution (recommended)",
-    qLow: "Aggressive — smallest file, images shrink most",
-    qMed: "Balanced — less loss in images",
+    quality: "How much to shrink?",
+    qAuto: "Automatic",
+    qAutoHint: "Text stays sharp, pictures sized for screens (recommended)",
+    qLow: "Smallest file",
+    qLowHint: "Pictures shrink most; less sharp",
+    qMed: "Balanced",
+    qMedHint: "Less loss in pictures; a bit larger",
     qualityMore: "The print-resolution «Quality» level is part of the membership plans.",
     target: "Target size",
     atMost: (kb: number) => `At most ${kb >= 1024 ? `${kb / 1024} MB` : `${kb} KB`}`,
@@ -131,7 +138,7 @@ const L = {
     gainTitle: (a: string, b: string, p: number) => `${a} → ${b} · ${p}% smaller`,
     noGain: "This file is already well compressed; it did not shrink meaningfully, so you can keep the original.",
     targetMiss: (t: string, got: string) =>
-      `Could not get under the ${t} target; the smallest result reachable is ${got}. Try «Aggressive» or the turn-pages-into-images option to shrink further.`,
+      `Could not get under the ${t} target; the smallest result reachable is ${got}. Try «Smallest file» or the turn-pages-into-images option to shrink further.`,
     rasterNote: "Pages were turned into images: text in this file is no longer selectable or searchable.",
     usedUp: "You used today's guest allowance; it renews tomorrow.",
     gateTitle: "You used today's free allowance",
@@ -436,16 +443,19 @@ export function GuestCompressTool({ language, onRegister, onLogin }: Props) {
               </div>
             </div>
 
-            <label className="field field--full">
+            <div className="field field--full">
               <span>{t.quality}</span>
-              <select value={quality} onChange={(e) => setQuality(e.target.value as Quality)}>
-                <option value="auto">{t.qAuto}</option>
-                <option value="low">{t.qLow}</option>
-                <option value="medium">{t.qMed}</option>
-              </select>
-              <span className="field-hint">{t.qualityHint}</span>
+              <DropMenu
+                value={quality}
+                onChange={(v) => setQuality(v as Quality)}
+                options={[
+                  { id: "auto", text: t.qAuto, hint: t.qAutoHint },
+                  { id: "low", text: t.qLow, hint: t.qLowHint },
+                  { id: "medium", text: t.qMed, hint: t.qMedHint },
+                ]}
+              />
               <span className="field-hint">{t.qualityMore}</span>
-            </label>
+            </div>
           </>
         )}
 

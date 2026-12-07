@@ -279,7 +279,7 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
   "compress": S(
     [
       PICK_TR(),
-      { title: "Ne kadar küçülsün?", detail: "Orta seçenek çoğu belge için yeterlidir: e-postaya sığar, okunurluk bozulmaz." },
+      { title: "Ne kadar küçülsün?", detail: "«Otomatik» çoğu belge için yeterlidir: yazılar net kalır, dosya küçülür." },
       TR_DOWNLOAD,
     ],
     [
@@ -409,7 +409,7 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
   "resize-pdf": S(
     [
       PICK_TR(),
-      { title: "Hedef kâğıt boyutunu seç", detail: "A4, A5, A3, Letter ya da kendi ölçünü yaz; yönü ve sığdırma biçimini belirle." },
+      { title: "Kâğıt boyunu seç", detail: "A4, A5, A3 gibi hazır bir boy seç ya da kendi ölçünü yaz. Sayfa uymazsa ne olacağını da belirle." },
       { title: "«Boyutlandır» düğmesine bas", detail: "Her sayfa yeni ölçüye oranı bozulmadan yerleşir; yazılar ve çizimler keskin kalır." },
       TR_DOWNLOAD,
     ],
@@ -437,7 +437,7 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
   "pdf-yatay-yap": S(
     [
       PICK_TR(),
-      { title: "Yerleşimi seç", detail: "«Otomatik» önerilir. «Yan yana» içeriği iki sütuna dizer, «Sığdır» sayfayı olduğu gibi yatay sayfaya küçültür." },
+      { title: "Yerleşimi seç", detail: "«Kendisi karar versin» önerilir. İstersen sayfayı iki sütuna ayır ya da bütün olarak yerleştir." },
       { title: "«Yatay Yap» düğmesine bas", detail: "Yazı, tablo ve görseller yeniden yazılmaz; aynen yatay sayfaya yerleştirilir. Rakam ve harflerde değişiklik olmaz." },
       TR_DOWNLOAD,
     ],

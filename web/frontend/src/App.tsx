@@ -118,6 +118,7 @@ import {
   DemoToolLocked,
 } from "./components/demo/DemoScreens";
 import { TOOLS as DEMO_TOOL_CATALOG } from "./lib/toolCatalog";
+import { DropMenu, PosIcon, ShapeIcon } from "./components/tools/photo/fields";
 import { SeoRouteManager } from "./components/seo/SeoRouteManager";
 import {
   fetchSubscriptionStatus,
@@ -8571,33 +8572,22 @@ function App() {
                               </label>
                               <span className="field-hint">
                                 {language === "tr"
-                                  ? "Bir görsel seçerseniz filigran metin yerine bu görsel olur (PNG, JPG veya WebP, en fazla 5 MB). Saydam PNG'lerin saydamlığı korunur. Açı, boyut, saydamlık ve sayfa aralığı görsel için de geçerlidir."
+                                  ? "Logonuzu seçerseniz sayfalara yazı yerine logonuz basılır (PNG, JPG veya WebP, en fazla 5 MB). Arkası boş (şeffaf) logolar öyle kalır."
                                   : "If you choose an image, it is used as the watermark instead of the text (PNG, JPG or WebP, up to 5 MB). Transparent PNGs keep their transparency. Angle, size, opacity and page range apply to the image too."}
                               </span>
                               {watermarkImage ? (
                                 <>
-                                  <select
-                                    value={watermarkPosition}
-                                    onChange={(e) =>
-                                      setWatermarkPosition(e.target.value)
-                                    }
-                                  >
-                                    <option value="center">
-                                      {language === "tr" ? "Ortada" : "Center"}
-                                    </option>
-                                    <option value="top-left">
-                                      {language === "tr" ? "Sol üst" : "Top left"}
-                                    </option>
-                                    <option value="top-right">
-                                      {language === "tr" ? "Sağ üst" : "Top right"}
-                                    </option>
-                                    <option value="bottom-left">
-                                      {language === "tr" ? "Sol alt" : "Bottom left"}
-                                    </option>
-                                    <option value="bottom-right">
-                                      {language === "tr" ? "Sağ alt" : "Bottom right"}
-                                    </option>
-                                  </select>
+                                  <DropMenu
+                                value={watermarkPosition}
+                                onChange={setWatermarkPosition}
+                                options={[
+                                  { id: "center", text: language === "tr" ? "Tam orta" : "Centre", visual: <PosIcon pos="mc" /> },
+                                  { id: "top-left", text: language === "tr" ? "Sol üst köşe" : "Top left", visual: <PosIcon pos="tl" /> },
+                                  { id: "top-right", text: language === "tr" ? "Sağ üst köşe" : "Top right", visual: <PosIcon pos="tr" /> },
+                                  { id: "bottom-left", text: language === "tr" ? "Sol alt köşe" : "Bottom left", visual: <PosIcon pos="bl" /> },
+                                  { id: "bottom-right", text: language === "tr" ? "Sağ alt köşe" : "Bottom right", visual: <PosIcon pos="br" /> },
+                                ]}
+                              />
                                   <button
                                     type="button"
                                     className="secondary-action"
@@ -8639,7 +8629,7 @@ function App() {
                             <label className="field">
                               <span>
                                 {language === "tr"
-                                  ? "Filigran metni"
+                                  ? "Sayfalara basılacak yazı"
                                   : "Watermark text"}
                               </span>
                               <input
@@ -8705,24 +8695,23 @@ function App() {
                                 </span>
                               </div>
                             </div>
-                            <label className="field">
+                            <div className="field field--full">
                               <span>
                                 {language === "tr" ? "Yazı tipi" : "Font"}
                               </span>
-                              <select
+                              <DropMenu
                                 value={watermarkFont}
-                                onChange={(e) =>
-                                  setWatermarkFont(e.target.value)
-                                }
-                              >
-                                <option value="helv">Helvetica</option>
-                                <option value="tiro">Times New Roman</option>
-                                <option value="cour">Courier New</option>
-                              </select>
-                            </label>
+                                onChange={setWatermarkFont}
+                                options={[
+                                  { id: "helv", text: language === "tr" ? "Sade" : "Plain", hint: language === "tr" ? "Helvetica" : "Helvetica", visual: <span style={{ fontFamily: "Arial, sans-serif", fontSize: 20 }}>Aa</span> },
+                                  { id: "tiro", text: language === "tr" ? "Klasik" : "Classic", hint: language === "tr" ? "Times New Roman" : "Times New Roman", visual: <span style={{ fontFamily: "Times New Roman, serif", fontSize: 20 }}>Aa</span> },
+                                  { id: "cour", text: language === "tr" ? "Daktilo" : "Typewriter", hint: language === "tr" ? "Courier" : "Courier", visual: <span style={{ fontFamily: "Courier New, monospace", fontSize: 20 }}>Aa</span> },
+                                ]}
+                              />
+                            </div>
                             <label className="field">
                               <span>
-                                {language === "tr" ? "Saydamlık" : "Opacity"}{" "}
+                                {language === "tr" ? "Yazı ne kadar belirgin olsun?" : "How visible?"}{" "}
                                 <span className="text-white/70">
                                   {Math.round(
                                     parseFloat(watermarkOpacity) * 100,
@@ -8742,30 +8731,21 @@ function App() {
                                 className="w-full accent-cyan-400"
                               />
                             </label>
-                            <label className="field">
+                            <div className="field field--full">
                               <span>
-                                {language === "tr" ? "Açı" : "Angle"}
+                                {language === "tr" ? "Yazı nasıl dursun?" : "Which direction?"}
                               </span>
-                              <select
+                              <DropMenu
                                 value={watermarkRotation}
-                                onChange={(e) =>
-                                  setWatermarkRotation(e.target.value)
-                                }
-                              >
-                                <option value="45">
-                                  {language === "tr" ? "Çapraz (45°)" : "Diagonal (45°)"}
-                                </option>
-                                <option value="0">
-                                  {language === "tr" ? "Yatay" : "Horizontal"}
-                                </option>
-                                <option value="90">
-                                  {language === "tr" ? "Dikey (90°)" : "Vertical (90°)"}
-                                </option>
-                                <option value="-45">
-                                  {language === "tr" ? "Ters çapraz (-45°)" : "Reverse diagonal (-45°)"}
-                                </option>
-                              </select>
-                            </label>
+                                onChange={setWatermarkRotation}
+                                options={[
+                                  { id: "45", text: language === "tr" ? "Çapraz" : "Diagonal", hint: language === "tr" ? "Sol alttan sağ üste" : "Bottom left to top right", visual: <span className="block h-[3px] w-[30px] -rotate-45 bg-current" /> },
+                                  { id: "0", text: language === "tr" ? "Düz" : "Level", hint: language === "tr" ? "Soldan sağa" : "Left to right", visual: <span className="block h-[3px] w-[30px] bg-current" /> },
+                                  { id: "90", text: language === "tr" ? "Dik" : "Upright", hint: language === "tr" ? "Aşağıdan yukarı" : "Bottom to top", visual: <span className="block h-[30px] w-[3px] bg-current" /> },
+                                  { id: "-45", text: language === "tr" ? "Ters çapraz" : "Reverse diagonal", hint: language === "tr" ? "Sol üstten sağ alta" : "Top left to bottom right", visual: <span className="block h-[3px] w-[30px] rotate-45 bg-current" /> },
+                                ]}
+                              />
+                            </div>
                             <label className="field">
                               <span>
                                 {language === "tr" ? "Boyut" : "Size"}{" "}
@@ -8813,7 +8793,7 @@ function App() {
                             <label className="field">
                               <span>
                                 {language === "tr"
-                                  ? "Numaraya başlama"
+                                  ? "Numara kaçtan başlasın?"
                                   : "Start number"}
                               </span>
                               <input
@@ -8825,70 +8805,39 @@ function App() {
                                 }
                               />
                             </label>
-                            <label className="field">
+                            <div className="field field--full">
                               <span>
-                                {language === "tr" ? "Konum" : "Position"}
+                                {language === "tr" ? "Numara sayfanın neresinde olsun?" : "Where on the page?"}
                               </span>
-                              <select
+                              <DropMenu
                                 value={pageNumPos}
-                                onChange={(e) => setPageNumPos(e.target.value)}
-                              >
-                                <option value="footer">
-                                  {language === "tr" ? "Alt — orta" : "Bottom — center"}
-                                </option>
-                                <option value="footer-right">
-                                  {language === "tr" ? "Alt — sağ" : "Bottom — right"}
-                                </option>
-                                <option value="footer-left">
-                                  {language === "tr" ? "Alt — sol" : "Bottom — left"}
-                                </option>
-                                <option value="header">
-                                  {language === "tr" ? "Üst — orta" : "Top — center"}
-                                </option>
-                                <option value="header-right">
-                                  {language === "tr" ? "Üst — sağ" : "Top — right"}
-                                </option>
-                                <option value="header-left">
-                                  {language === "tr" ? "Üst — sol" : "Top — left"}
-                                </option>
-                              </select>
-                            </label>
-                            <label className="field">
+                                onChange={setPageNumPos}
+                                options={[
+                                  { id: "footer", text: language === "tr" ? "Altta ortada" : "Bottom centre", hint: language === "tr" ? "En sık kullanılan" : "Most common", visual: <PosIcon pos="bc" /> },
+                                  { id: "footer-right", text: language === "tr" ? "Altta sağda" : "Bottom right", visual: <PosIcon pos="br" /> },
+                                  { id: "footer-left", text: language === "tr" ? "Altta solda" : "Bottom left", visual: <PosIcon pos="bl" /> },
+                                  { id: "header", text: language === "tr" ? "Üstte ortada" : "Top centre", visual: <PosIcon pos="tc" /> },
+                                  { id: "header-right", text: language === "tr" ? "Üstte sağda" : "Top right", visual: <PosIcon pos="tr" /> },
+                                  { id: "header-left", text: language === "tr" ? "Üstte solda" : "Top left", visual: <PosIcon pos="tl" /> },
+                                ]}
+                              />
+                            </div>
+                            <div className="field field--full">
                               <span>
-                                {language === "tr" ? "Biçim" : "Format"}
+                                {language === "tr" ? "Numara nasıl yazılsın?" : "How should it read?"}
                               </span>
-                              <select
+                              <DropMenu
                                 value={pageNumFmt}
-                                onChange={(e) =>
-                                  setPageNumFmt(
-                                    e.target.value as
-                                      | "plain"
-                                      | "page"
-                                      | "of"
-                                      | "page-of"
-                                      | "none",
-                                  )
-                                }
-                              >
-                                <option value="plain">1, 2, 3 …</option>
-                                <option value="page">
-                                  {language === "tr"
-                                    ? "Sayfa 1, Sayfa 2 …"
-                                    : "Page 1, Page 2 …"}
-                                </option>
-                                <option value="of">1 / 10, 2 / 10 …</option>
-                                <option value="page-of">
-                                  {language === "tr"
-                                    ? "Sayfa 1 / 10, Sayfa 2 / 10 …"
-                                    : "Page 1 / 10, Page 2 / 10 …"}
-                                </option>
-                                <option value="none">
-                                  {language === "tr"
-                                    ? "Numara ekleme — yalnızca üst/alt bilgi metni"
-                                    : "No numbers — header/footer text only"}
-                                </option>
-                              </select>
-                            </label>
+                                onChange={(v) => setPageNumFmt(v as "plain" | "page" | "of" | "page-of" | "none")}
+                                options={[
+                                  { id: "plain", text: "1, 2, 3", hint: language === "tr" ? "Yalnız numara" : "Number only" },
+                                  { id: "page", text: language === "tr" ? "Sayfa 1, Sayfa 2" : "Page 1, Page 2" },
+                                  { id: "of", text: "1 / 10, 2 / 10", hint: language === "tr" ? "Toplam sayfa sayısıyla" : "With total pages" },
+                                  { id: "page-of", text: language === "tr" ? "Sayfa 1 / 10" : "Page 1 of 10", hint: language === "tr" ? "Yazı ve toplam birlikte" : "Word and total" },
+                                  { id: "none", text: language === "tr" ? "Numara olmasın" : "No numbers", hint: language === "tr" ? "Yalnız üst/alt yazı eklenir" : "Header/footer text only" },
+                                ]}
+                              />
+                            </div>
                             <div className="field">
                               <span>
                                 {language === "tr"
@@ -8930,7 +8879,7 @@ function App() {
                               </div>
                               <span className="field-hint">
                                 {language === "tr"
-                                  ? "Yer tutucular: {sayfa} numara, {toplam} toplam sayfa, {tarih} bugünün tarihi, {dosya} dosya adı. Örnek: \"{dosya} — Sayfa {sayfa}/{toplam}\". Sıfırla doldurmak için {sayfa:6} yazın (000147): dava/ihale dosyaları için \"DAVA-{sayfa:6}\" (Bates numarası). Birden çok dosyayı kesintisiz numaralamak için ikinci dosyanın «Numaraya başlama» değerine ilk dosyanın son numarasından sonraki sayıyı yazın."
+                                  ? "Yazının içine şunları koyarsanız kendiliğinden dolar: {sayfa} sayfa numarası, {toplam} toplam sayfa, {tarih} bugün, {dosya} dosya adı. Örnek: \"{dosya} — Sayfa {sayfa}/{toplam}\". Dava ve ihale dosyalarındaki gibi altı haneli numara (000147) için {sayfa:6} yazın."
                                   : "Placeholders: {sayfa} page number, {toplam} total pages, {tarih} today's date, {dosya} file name. Example: \"{dosya} — Sayfa {sayfa}/{toplam}\". Use {sayfa:6} for zero-padding (000147): \"CASE-{sayfa:6}\" gives Bates numbers. To number several files continuously, set the second file's «Start number» to the first file's last number plus one."}
                               </span>
                             </div>
@@ -8959,7 +8908,7 @@ function App() {
                             <label className="field">
                               <span>
                                 {language === "tr"
-                                  ? "Hangi sayfalardan hangisine kadar"
+                                  ? "Hangi sayfalar numaralansın?"
                                   : "Page range to number"}
                               </span>
                               <div style={{ display: "flex", gap: 8 }}>
@@ -8987,7 +8936,7 @@ function App() {
                           <div className="field">
                             <span className="field-hint">
                               {language === "tr"
-                                ? "Taranmış (yalnızca resimden oluşan) sayfaların eğriliği otomatik bulunup düzeltilir. Yazı katmanı olan sayfalara dokunulmaz; zaten düz olanlar olduğu gibi kalır. Düzeltilen sayfalar resim olarak kalır (yazı seçilemez); sonra «Aranabilir PDF» ile yazı katmanı ekleyebilirsiniz."
+                                ? "Yamuk taranmış sayfalar bulunup düzeltilir; düz olanlara dokunulmaz. Düzeltilen sayfa resim olur, içindeki yazı seçilemez. Yazıyı seçilebilir yapmak için ardından «Aranabilir PDF» aracını kullanın."
                                 : "The skew of scanned (image-only) pages is detected and corrected automatically. Pages with a text layer are left alone, and pages that are already straight stay as they are. Corrected pages remain images (text not selectable); you can add a text layer afterwards with «Searchable PDF»."}
                             </span>
                           </div>
@@ -8997,7 +8946,7 @@ function App() {
                           <div className="field">
                             <span className="field-hint">
                               {language === "tr"
-                                ? "Sayfadaki tüm renkler griye çevrilir; yazılar seçilebilir kalır, görseller siyah-beyaz olur. Gri tonlama dosya boyutunu da genellikle küçültür. Desen ve özel renk profilli (ICC) bazı çizimlerde renk kalabilir."
+                                ? "Sayfalardaki bütün renkler griye döner; yazılar yine seçilebilir. Dosya çoğu zaman küçülür. Bazı özel çizimlerde renk kalabilir."
                                 : "All colours on the page turn grey; text stays selectable and images become black-and-white. Grayscale usually shrinks the file too. Some pattern or ICC-profile drawings may keep their colour."}
                             </span>
                           </div>
@@ -9005,21 +8954,22 @@ function App() {
 
                         {selectedFeature.id === "resize-pdf" ? (
                           <>
-                            <label className="field">
-                              <span>{language === "tr" ? "Hedef boyut" : "Target size"}</span>
-                              <select
+                            <div className="field field--full">
+                              <span>{language === "tr" ? "Sayfalar hangi kâğıt boyunda olsun?" : "Which paper size?"}</span>
+                              <DropMenu
                                 value={miniOptions.resizeSize}
-                                onChange={(e) => setMiniOptions((m) => ({ ...m, resizeSize: e.target.value }))}
-                              >
-                                <option value="a4">A4 (210 × 297 mm)</option>
-                                <option value="a5">A5 (148 × 210 mm)</option>
-                                <option value="a3">A3 (297 × 420 mm)</option>
-                                <option value="a6">A6 (105 × 148 mm)</option>
-                                <option value="letter">Letter (215,9 × 279,4 mm)</option>
-                                <option value="legal">Legal (215,9 × 355,6 mm)</option>
-                                <option value="custom">{language === "tr" ? "Özel ölçü" : "Custom size"}</option>
-                              </select>
-                            </label>
+                                onChange={(v) => setMiniOptions((m) => ({ ...m, resizeSize: v }))}
+                                options={[
+                                  { id: "a4", text: language === "tr" ? "A4" : "A4", hint: language === "tr" ? "Normal yazıcı kâğıdı · 210 × 297 mm" : "Usual printer paper · 210 × 297 mm", visual: <ShapeIcon w={210} h={297} /> },
+                                  { id: "a5", text: language === "tr" ? "A5" : "A5", hint: language === "tr" ? "A4'ün yarısı · 148 × 210 mm" : "Half of A4 · 148 × 210 mm", visual: <ShapeIcon w={148} h={210} /> },
+                                  { id: "a3", text: language === "tr" ? "A3" : "A3", hint: language === "tr" ? "A4'ün iki katı · 297 × 420 mm" : "Twice A4 · 297 × 420 mm", visual: <ShapeIcon w={297} h={420} /> },
+                                  { id: "a6", text: language === "tr" ? "A6" : "A6", hint: language === "tr" ? "Kartpostal boyu · 105 × 148 mm" : "Postcard · 105 × 148 mm", visual: <ShapeIcon w={105} h={148} /> },
+                                  { id: "letter", text: language === "tr" ? "Letter" : "Letter", hint: language === "tr" ? "Amerika'da kullanılan · 216 × 279 mm" : "Used in the US · 216 × 279 mm", visual: <ShapeIcon w={216} h={279} /> },
+                                  { id: "legal", text: language === "tr" ? "Legal" : "Legal", hint: language === "tr" ? "Amerika'nın uzun kâğıdı · 216 × 356 mm" : "Long US paper · 216 × 356 mm", visual: <ShapeIcon w={216} h={356} /> },
+                                  { id: "custom", text: language === "tr" ? "Başka bir ölçü" : "Another size", hint: language === "tr" ? "En ve boyu siz yazın" : "Type width and height" },
+                                ]}
+                              />
+                            </div>
                             {miniOptions.resizeSize === "custom" ? (
                               <div className="field">
                                 <span>{language === "tr" ? "Genişlik × yükseklik (mm)" : "Width × height (mm)"}</span>
@@ -9043,38 +8993,30 @@ function App() {
                                 </div>
                               </div>
                             ) : null}
-                            <label className="field">
-                              <span>{language === "tr" ? "Sayfa yönü" : "Orientation"}</span>
-                              <select
+                            <div className="field field--full">
+                              <span>{language === "tr" ? "Sayfalar nasıl dursun?" : "Which way round?"}</span>
+                              <DropMenu
                                 value={miniOptions.resizeOrientation}
-                                onChange={(e) =>
-                                  setMiniOptions((m) => ({
-                                    ...m,
-                                    resizeOrientation: e.target.value as MiniToolOptions["resizeOrientation"],
-                                  }))
-                                }
-                              >
-                                <option value="auto">{language === "tr" ? "Her sayfanın kendi yönü korunsun" : "Keep each page's own orientation"}</option>
-                                <option value="portrait">{language === "tr" ? "Hepsi dikey" : "All portrait"}</option>
-                                <option value="landscape">{language === "tr" ? "Hepsi yatay" : "All landscape"}</option>
-                              </select>
-                            </label>
-                            <label className="field">
-                              <span>{language === "tr" ? "Sığdırma biçimi" : "Fit mode"}</span>
-                              <select
+                                onChange={(v) => setMiniOptions((m) => ({ ...m, resizeOrientation: v as MiniToolOptions["resizeOrientation"] }))}
+                                options={[
+                                  { id: "auto", text: language === "tr" ? "Olduğu gibi" : "As they are", hint: language === "tr" ? "Dik sayfa dik, yan sayfa yan kalır" : "Each page keeps its direction" },
+                                  { id: "portrait", text: language === "tr" ? "Hepsi dik" : "All upright", visual: <ShapeIcon w={2} h={3} /> },
+                                  { id: "landscape", text: language === "tr" ? "Hepsi yan" : "All sideways", visual: <ShapeIcon w={3} h={2} /> },
+                                ]}
+                              />
+                            </div>
+                            <div className="field field--full">
+                              <span>{language === "tr" ? "Sayfa yeni kâğıda tam uymazsa ne olsun?" : "If a page does not fit the new paper?"}</span>
+                              <DropMenu
                                 value={miniOptions.resizeFit}
-                                onChange={(e) =>
-                                  setMiniOptions((m) => ({
-                                    ...m,
-                                    resizeFit: e.target.value as MiniToolOptions["resizeFit"],
-                                  }))
-                                }
-                              >
-                                <option value="fit">{language === "tr" ? "Sığdır (oran bozulmaz, kenarda boşluk kalabilir)" : "Fit (keep proportions, margins may remain)"}</option>
-                                <option value="fill">{language === "tr" ? "Doldur (oran bozulmaz, taşan kısım kesilir)" : "Fill (keep proportions, overflow is cut)"}</option>
-                                <option value="stretch">{language === "tr" ? "Esnet (sayfayı tam doldurur, oran bozulur)" : "Stretch (fills the page, distorts proportions)"}</option>
-                              </select>
-                            </label>
+                                onChange={(v) => setMiniOptions((m) => ({ ...m, resizeFit: v as MiniToolOptions["resizeFit"] }))}
+                                options={[
+                                  { id: "fit", text: language === "tr" ? "Tamamı görünsün" : "Show everything", hint: language === "tr" ? "Kenarda boşluk kalabilir" : "Margins may remain" },
+                                  { id: "fill", text: language === "tr" ? "Kenarları kes" : "Crop the edges", hint: language === "tr" ? "Boşluk kalmaz, taşan yer gider" : "No gaps, overflow is cut" },
+                                  { id: "stretch", text: language === "tr" ? "Esneterek sığdır" : "Stretch to fit", hint: language === "tr" ? "Hiçbir yer kesilmez; görüntünün oranı bozulur" : "Nothing cut; proportions change" },
+                                ]}
+                              />
+                            </div>
                             <label className="field">
                               <span>{language === "tr" ? "Kenar boşluğu (mm)" : "Margin (mm)"}</span>
                               <input
@@ -9089,26 +9031,17 @@ function App() {
                         ) : null}
 
                         {selectedFeature.id === "pdf-yatay-yap" ? (
-                          <div className="field">
-                            <span>{language === "tr" ? "Yerleşim" : "Layout"}</span>
-                            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                              {(
-                                [
-                                  ["auto", language === "tr" ? "Otomatik" : "Auto"],
-                                  ["split", language === "tr" ? "Yan yana (iki sütun)" : "Side by side (two columns)"],
-                                  ["fit", language === "tr" ? "Sığdır" : "Fit"],
-                                ] as const
-                              ).map(([deger, etiket]) => (
-                                <button
-                                  key={deger}
-                                  type="button"
-                                  className={miniOptions.landscapeLayout === deger ? "primary-action" : "secondary-action"}
-                                  onClick={() => setMiniOptions((m) => ({ ...m, landscapeLayout: deger }))}
-                                >
-                                  {etiket}
-                                </button>
-                              ))}
-                            </div>
+                          <div className="field field--full">
+                            <span>{language === "tr" ? "İçerik yan kâğıda nasıl yerleşsin?" : "How should the content be placed?"}</span>
+                            <DropMenu
+                              value={miniOptions.landscapeLayout}
+                              onChange={(v) => setMiniOptions((m) => ({ ...m, landscapeLayout: v as MiniToolOptions["landscapeLayout"] }))}
+                              options={[
+                                { id: "auto", text: language === "tr" ? "Kendisi karar versin" : "Decide for me", hint: language === "tr" ? "Her sayfaya en uygun olanı seçer (önerilen)" : "Picks what suits each page (recommended)" },
+                                { id: "split", text: language === "tr" ? "İki sütuna ayır" : "Split into two columns", hint: language === "tr" ? "Sayfanın üst yarısı sola, alt yarısı sağa gelir; yazı büyük kalır" : "Top half goes left, bottom half right; text stays big" },
+                                { id: "fit", text: language === "tr" ? "Bütün olarak yerleştir" : "Place as a whole", hint: language === "tr" ? "Sayfa bölünmeden yan kâğıdın ortasına konur" : "The page is centred on the sideways sheet" },
+                              ]}
+                            />
                             <small>
                               {language === "tr"
                                 ? "İçerik yeniden yazılmaz, aynen taşınır. Zaten yatay olan sayfalara dokunulmaz."
@@ -9119,25 +9052,16 @@ function App() {
 
                         {selectedFeature.id === "flip-pdf" ? (
                           <>
-                            <div className="field">
-                              <span>{language === "tr" ? "Çevirme yönü" : "Flip direction"}</span>
-                              <div style={{ display: "flex", gap: 8 }}>
-                                {(
-                                  [
-                                    ["horizontal", language === "tr" ? "Yatay (soldan sağa)" : "Horizontal (left ↔ right)"],
-                                    ["vertical", language === "tr" ? "Dikey (baş aşağı)" : "Vertical (upside down)"],
-                                  ] as const
-                                ).map(([deger, etiket]) => (
-                                  <button
-                                    key={deger}
-                                    type="button"
-                                    className={miniOptions.flipDirection === deger ? "primary-action" : "secondary-action"}
-                                    onClick={() => setMiniOptions((m) => ({ ...m, flipDirection: deger }))}
-                                  >
-                                    {etiket}
-                                  </button>
-                                ))}
-                              </div>
+                            <div className="field field--full">
+                              <span>{language === "tr" ? "Sayfa nasıl ters çevrilsin?" : "How to mirror the page?"}</span>
+                              <DropMenu
+                                value={miniOptions.flipDirection}
+                                onChange={(v) => setMiniOptions((m) => ({ ...m, flipDirection: v as MiniToolOptions["flipDirection"] }))}
+                                options={[
+                                  { id: "horizontal", text: language === "tr" ? "Sağı solu değişsin" : "Swap left and right", hint: language === "tr" ? "Aynaya bakar gibi" : "Like in a mirror", visual: <span style={{ fontSize: 20, fontWeight: 800 }}>↔</span> },
+                                  { id: "vertical", text: language === "tr" ? "Altı üstü değişsin" : "Swap top and bottom", hint: language === "tr" ? "Sudaki yansıma gibi" : "Like a reflection in water", visual: <span style={{ fontSize: 20, fontWeight: 800 }}>↕</span> },
+                                ]}
+                              />
                             </div>
                             <div className="field">
                               <span>{language === "tr" ? "Hangi sayfalar (boşsa hepsi)" : "Which pages (empty = all)"}</span>
@@ -9182,7 +9106,7 @@ function App() {
                               />
                               <span>
                                 {language === "tr"
-                                  ? "İkinciyi ters sırada oku (çift taraflı tarama: önce ön yüzler, sonra arka yüzler)"
+                                  ? "İkinci dosyayı sondan başa oku (arka yüzleri ters sırayla taradıysanız işaretleyin)"
                                   : "Read the second in reverse (double-sided scan: fronts first, then backs)"}
                               </span>
                             </label>
@@ -9190,51 +9114,45 @@ function App() {
                         ) : null}
 
                         {selectedFeature.id === "pdf-to-pdfa" ? (
-                          <label className="field">
+                          <div className="field field--full">
                             <span>
-                              {language === "tr" ? "Uyumluluk düzeyi" : "Conformance level"}
+                              {language === "tr" ? "Hangi arşiv türü?" : "Which archive type?"}
                             </span>
-                            <select
-                              value={pdfaVersion}
-                              onChange={(e) => setPdfaVersion(e.target.value)}
-                            >
-                              <option value="2b">
-                                {language === "tr"
-                                  ? "PDF/A-2b — önerilen (çoğu kurum)"
-                                  : "PDF/A-2b — recommended (most institutions)"}
-                              </option>
-                              <option value="3b">
-                                {language === "tr"
-                                  ? "PDF/A-3b — ek dosya eklenebilen"
-                                  : "PDF/A-3b — allows attached files"}
-                              </option>
-                            </select>
+                            <DropMenu
+                                value={pdfaVersion}
+                                onChange={setPdfaVersion}
+                                options={[
+                                  { id: "2b", text: language === "tr" ? "Standart arşiv" : "Standard archive", hint: language === "tr" ? "PDF/A-2b · kurumların çoğu bunu ister (önerilen)" : "PDF/A-2b · what most offices ask for" },
+                                  { id: "3b", text: language === "tr" ? "Ek dosyalı arşiv" : "Archive with attachments", hint: language === "tr" ? "PDF/A-3b · içine başka dosya da eklenecekse" : "PDF/A-3b · if other files are embedded" },
+                                ]}
+                              />
                             {/* PDF/A adı kullanıcıya hiçbir şey anlatmaz; burada
                                 ne işe yaradığı bir cümleyle söylenir. */}
                             <span className="field-hint">
                               {language === "tr"
-                                ? "PDF/A, belgenin yıllar sonra da aynı görünmesini sağlayan arşiv biçimidir: kullanılan yazı tipleri dosyanın içine gömülür, böylece o yazı tipi karşı bilgisayarda olmasa bile metin bozulmaz. İhale, e-arşiv, mahkeme ve tez tesliminde istenir. Hangisini seçeceğinizi bilmiyorsanız PDF/A-2b bırakın. Dijital imzalı belgelerde dönüşüm imzayı geçersiz kılar."
+                                ? "PDF/A, belgenin yıllar sonra da aynı görünmesini sağlayan arşiv biçimidir; ihale, e-arşiv, mahkeme ve tez tesliminde istenir. Emin değilseniz «Standart arşiv» seçili kalsın. Dikkat: dijital imzalı bir belgeyi çevirmek imzayı geçersiz kılar."
                                 : "PDF/A is the archival format that keeps a document looking the same years from now: the fonts it uses are embedded in the file, so text stays intact even if the font is missing on the other computer. It is asked for in tenders, e-archiving, court filings and thesis submissions. If you are unsure, leave it on PDF/A-2b. On digitally signed documents the conversion invalidates the signature."}
                             </span>
-                          </label>
+                          </div>
                         ) : null}
 
                         {selectedFeature.id === "pdf-to-image" ? (
-                          <label className="field">
+                          <div className="field field--full">
                             <span>
                               {language === "tr"
-                                ? "Görüntü biçimi"
-                                : "Image format"}
+                                ? "Resimler hangi dosya türünde insin?"
+                                : "Which picture type?"}
                             </span>
-                            <select
-                              value={pdfToImgFmt}
-                              onChange={(e) => setPdfToImgFmt(e.target.value)}
-                            >
-                              <option value="jpg">JPG</option>
-                              <option value="png">PNG</option>
-                              <option value="tiff">TIFF</option>
-                            </select>
-                          </label>
+                            <DropMenu
+                                value={pdfToImgFmt}
+                                onChange={setPdfToImgFmt}
+                                options={[
+                                  { id: "jpg", text: language === "tr" ? "JPG" : "JPG", hint: language === "tr" ? "Her yerde açılır; çoğu kişi bunu seçer" : "Opens everywhere; the usual choice" },
+                                  { id: "png", text: language === "tr" ? "PNG" : "PNG", hint: language === "tr" ? "Yazılar daha keskin; dosya büyür" : "Sharper text; bigger file" },
+                                  { id: "tiff", text: language === "tr" ? "TIFF" : "TIFF", hint: language === "tr" ? "Matbaa ve arşiv için" : "For printers and archives" },
+                                ]}
+                              />
+                          </div>
                         ) : null}
 
                         {selectedFeature.id === "pdf-to-image" ? (
@@ -9256,23 +9174,18 @@ function App() {
                         ) : null}
 
                         {selectedFeature.id === "pdf-to-image" ? (
-                          <label className="field">
-                            <span>{language === "tr" ? "Çözünürlük" : "Resolution"}</span>
-                            <select
-                              value={pdfToImgQuality}
-                              onChange={(e) => setPdfToImgQuality(e.target.value)}
-                            >
-                              <option value="ekran">
-                                {language === "tr" ? "Ekran (hızlı, küçük dosya)" : "Screen (fast, small file)"}
-                              </option>
-                              <option value="normal">
-                                {language === "tr" ? "Normal (önerilen)" : "Normal (recommended)"}
-                              </option>
-                              <option value="baski">
-                                {language === "tr" ? "Baskı (en yüksek kalite)" : "Print (highest quality)"}
-                              </option>
-                            </select>
-                          </label>
+                          <div className="field field--full">
+                            <span>{language === "tr" ? "Resimler ne kadar net olsun?" : "How sharp?"}</span>
+                            <DropMenu
+                                value={pdfToImgQuality}
+                                onChange={setPdfToImgQuality}
+                                options={[
+                                  { id: "ekran", text: language === "tr" ? "Küçük dosya" : "Small file", hint: language === "tr" ? "Ekranda bakmak için; hızlı" : "For viewing on screen; fast" },
+                                  { id: "normal", text: language === "tr" ? "Normal" : "Normal", hint: language === "tr" ? "Çoğu iş için yeter (önerilen)" : "Enough for most (recommended)" },
+                                  { id: "baski", text: language === "tr" ? "En net" : "Sharpest", hint: language === "tr" ? "Bastıracaksanız; dosya büyür" : "For printing; bigger file" },
+                                ]}
+                              />
+                          </div>
                         ) : null}
 
                         {showSplitPasswordField ? (
@@ -9299,7 +9212,7 @@ function App() {
                         {selectedFeature.id === "ppt-to-pdf" ? (
                           <div className="rounded-lg border border-amber-400/20 bg-amber-500/10 px-3 py-2 text-xs text-amber-200/90">
                             {language === "tr"
-                              ? "Windows ve yüklü Microsoft PowerPoint ile en iyi sonuç alınır; diğer ortamlarda dönüşüm desteklenmeyebilir."
+                              ? "Çok özel yazı tipleri ve efektler PDF'te biraz farklı görünebilir; sonucu kontrol edin."
                               : "Best results on Windows with Microsoft PowerPoint installed. Other environments may not support conversion."}
                           </div>
                         ) : null}
@@ -9307,7 +9220,7 @@ function App() {
                         {selectedFeature.id === "pdf-to-word" ? (
                           <div className="rounded-lg border border-blue-400/20 bg-blue-500/10 px-3 py-2 text-xs text-blue-200/90">
                             {language === "tr"
-                              ? "Düz metin içerikli PDF'lerde iyi sonuç alınır. Karmaşık düzen, tablo ve görseller tam olarak korunamayabilir."
+                              ? "En iyi sonuç, yazı ağırlıklı belgelerde alınır. Karışık düzen, tablo ve resimler biraz kayabilir."
                               : "Works well for text-based PDFs. Complex layouts, tables, and images may not be fully preserved."}
                           </div>
                         ) : null}
@@ -9319,7 +9232,7 @@ function App() {
                         {selectedFeature.id === "pdf-to-excel" ? (
                           <div className="rounded-lg border border-blue-400/20 bg-blue-500/10 px-3 py-2 text-xs text-blue-200/90">
                             {language === "tr"
-                              ? "Tablo içeren PDF'lerde en iyi sonucu verir. Tablolar ve hücreler mükemmel korunamayabilir; sonucu gözden geçirmeniz önerilir."
+                              ? "İçinde tablo olan belgelerde en iyi sonucu verir. Hücreler kayabilir; sonucu gözden geçirin."
                               : "Best for PDFs with tables. Cell structure may not be perfectly preserved; review the result before use."}
                           </div>
                         ) : null}
@@ -9327,7 +9240,7 @@ function App() {
                         {selectedFeature.id === "pdf-to-ppt" ? (
                           <div className="rounded-lg border border-blue-400/20 bg-blue-500/10 px-3 py-2 text-xs text-blue-200/90">
                             {language === "tr"
-                              ? "Her sayfa bir slayta dönüştürülür. Animasyon ve özel geçişler desteklenmez; çıktı salt görüntü içerebilir."
+                              ? "Her sayfa bir slayt olur. Slaytlara resim olarak konur; yazıları değiştiremezsiniz."
                               : "Each page is converted to one slide. Animations and transitions are not supported; output may contain image-based slides."}
                           </div>
                         ) : null}
@@ -9335,7 +9248,7 @@ function App() {
                         {selectedFeature.id === "word-to-pdf" ? (
                           <div className="rounded-lg border border-green-400/20 bg-green-500/10 px-3 py-2 text-xs text-green-200/90">
                             {language === "tr"
-                              ? "En iyi sonuç için Microsoft Word yüklü bir ortamda çalışır. Bazı yazı tipleri veya karmaşık biçimlendirmeler tam olarak aktarılamayabilir."
+                              ? "Çok özel yazı tipleri ve karışık biçimler PDF'te biraz farklı görünebilir; sonucu kontrol edin."
                               : "Best results when Microsoft Word is available on the server. Some fonts or complex formatting may not transfer perfectly."}
                           </div>
                         ) : null}
@@ -9343,7 +9256,7 @@ function App() {
                         {selectedFeature.id === "excel-to-pdf" ? (
                           <div className="rounded-lg border border-green-400/20 bg-green-500/10 px-3 py-2 text-xs text-green-200/90">
                             {language === "tr"
-                              ? "Tüm sayfalar PDF'e aktarılır. Yazdırma alanı dışındaki içerikler kesilebilir; sayfa düzenini önceden kontrol edin."
+                              ? "Dosyadaki bütün sayfalar PDF olur. Geniş tablolar bölünebilir; Excel'de baskı önizlemesine bakmanız iyi olur."
                               : "All sheets are exported to PDF. Content outside print areas may be clipped; check your page layout first."}
                           </div>
                         ) : null}
@@ -9351,62 +9264,34 @@ function App() {
                         {selectedFeature.id === "html-to-pdf" ? (
                           <div className="rounded-lg border border-slate-400/20 bg-slate-500/10 px-3 py-2 text-xs text-slate-300/90">
                             {language === "tr"
-                              ? "CSS ve JavaScript desteklenir ancak harici kaynaklar (CDN fontları, uzak görseller) sunucuda yüklenemeyebilir."
+                              ? "Bazı sayfalardaki resim ve yazı tipleri eksik çıkabilir; sonucu kontrol edin."
                               : "CSS and JavaScript are supported, but external resources (CDN fonts, remote images) may not load on the server."}
                           </div>
                         ) : null}
 
                         {selectedFeature.id === "compress" ? (
                           <>
-                            <label className="field">
+                            <div className="field field--full">
                               <span>
-                                {language === "tr" ? "Kalite" : "Quality"}
+                                {language === "tr" ? "Ne kadar küçültülsün?" : "How much to shrink?"}
                               </span>
-                              <select
+                              <DropMenu
                                 value={compressQuality}
-                                onChange={(e) => {
-                                  const val = e.target.value as
-                                    | "auto"
-                                    | "low"
-                                    | "medium"
-                                    | "high";
-                                  const isFreePlan =
-                                    userBalance?.plan === "FREE" &&
-                                    !userBalance?.isAdmin;
-                                  if (val === "high" && isFreePlan) {
+                                onChange={(v) => {
+                                  if (v === "high" && userBalance?.plan === "FREE" && !userBalance?.isAdmin) {
                                     setUpgradeModalOpen(true);
                                     return;
                                   }
-                                  setCompressQuality(val);
+                                  setCompressQuality(v as "auto" | "low" | "medium" | "high");
                                 }}
-                              >
-                                <option value="auto">
-                                  {language === "tr"
-                                    ? "Otomatik — görseller ekran çözünürlüğünde (önerilen)"
-                                    : "Auto — images at screen resolution (recommended)"}
-                                </option>
-                                <option value="low">
-                                  {language === "tr"
-                                    ? "Agresif — en küçük dosya, görseller en çok küçülür"
-                                    : "Aggressive — smallest file, images shrink most"}
-                                </option>
-                                <option value="medium">
-                                  {language === "tr"
-                                    ? "Dengeli — görsellerde daha az bozulma"
-                                    : "Balanced — less loss in images"}
-                                </option>
-                                <option value="high">
-                                  {userBalance?.plan === "FREE" &&
-                                  !userBalance?.isAdmin
-                                    ? language === "tr"
-                                      ? "Kaliteli — baskı çözünürlüğü korunur 🔒 Plus+"
-                                      : "Quality — keeps print resolution 🔒 Plus+"
-                                    : language === "tr"
-                                      ? "Kaliteli — baskı çözünürlüğü korunur"
-                                      : "Quality — keeps print resolution"}
-                                </option>
-                              </select>
-                            </label>
+                                options={[
+                                  { id: "auto", text: language === "tr" ? "Otomatik" : "Automatic", hint: language === "tr" ? "Yazı net kalır, resimler ekran için küçülür (önerilen)" : "Text stays sharp, pictures sized for screens (recommended)" },
+                                  { id: "low", text: language === "tr" ? "En küçük dosya" : "Smallest file", hint: language === "tr" ? "Resimler en çok burada küçülür, netlik azalır" : "Pictures shrink most; less sharp" },
+                                  { id: "medium", text: language === "tr" ? "Dengeli" : "Balanced", hint: language === "tr" ? "Resimler daha az bozulur, dosya biraz büyük kalır" : "Less loss in pictures; a bit larger" },
+                                  { id: "high", text: language === "tr" ? "Resimler net kalsın" : "Keep pictures sharp", hint: userBalance?.plan === "FREE" && !userBalance?.isAdmin ? (language === "tr" ? "Ücretli planlarda" : "Paid plans") : language === "tr" ? "En az küçülme" : "Least shrinking" },
+                                ]}
+                              />
+                            </div>
                           </>
                         ) : null}
 
