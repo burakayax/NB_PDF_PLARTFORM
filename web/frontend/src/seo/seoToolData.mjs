@@ -52,7 +52,7 @@ export const TOOL_SEO = {
       ["görsel boyutlandırma", "resim boyutlandırma", "fotoğraf boyutu değiştirme", "instagram görsel boyutu", "sosyal medya görsel ölçüleri", "resim yeniden boyutlandırma", "online resize"],
       [
         { q: "Görsel boyutu nasıl değiştirilir?", a: "Görselinizi ekleyin, genişlik ve yüksekliği yazın (ya da hazır bir sosyal medya ölçüsü seçin) ve 'Boyutlandır' deyin. Sonuç anında indirilir; işlem cihazınızda yapılır." },
-        { q: "Oranı bozmadan boyutlandırabilir miyim?", a: "Evet. 'Oranı koru' seçiliyken bir kenarı yazdığınızda diğeri otomatik hesaplanır. Sabit bir ölçüye oran bozulmadan oturması için 'Doldur' (ortadan kırpar) veya 'Sığdır' (boşluk ekler) modunu kullanın." },
+        { q: "Oranı bozmadan boyutlandırabilir miyim?", a: "Evet. 'Orantılı' seçiliyken bir kenarı yazdığınızda diğeri otomatik hesaplanır. Sabit bir ölçüye oran bozulmadan oturması için 'Doldur' (ortadan kırpar) veya 'Sığdır' (boşluk ekler) modunu kullanın." },
         { q: "Instagram, Facebook ve YouTube için doğru ölçüler neler?", a: "Araçta hazır olarak Instagram gönderi 1080×1080, dikey 1080×1350 ve 1080×1440, hikâye/Reels 1080×1920, Facebook paylaşım 1200×630, kapak 851×315, X gönderi 1600×900, başlık 1500×500, LinkedIn gönderi 1200×627, YouTube küçük resmi 3840×2160 ve kanal başlığı 2560×1440 bulunur." },
         { q: "Kalite düşer mi?", a: "Küçültmede Lanczos süzgeci kullanıldığı için sonuç tarayıcının varsayılan ölçeklemesinden daha nettir. Büyütmede ise hiçbir araç yeni detay yaratamaz; araç sizi bu durumda uyarır." },
         { q: "Görselim sunucuya yüklenir mi?", a: "Hayır. Boyutlandırma tamamen tarayıcınızda çalışır; görseliniz internete hiç gönderilmez." },
@@ -67,7 +67,7 @@ export const TOOL_SEO = {
       ["resize image", "image resizer", "change image size", "instagram image size", "social media image sizes", "resize photo online", "image dimensions"],
       [
         { q: "How do I resize an image?", a: "Add your image, type a width and height (or pick a ready-made social size) and click 'Resize'. The result downloads instantly and the work happens on your device." },
-        { q: "Can I resize without distorting the image?", a: "Yes. With 'Keep aspect ratio' on, typing one side computes the other. To hit a fixed size without distortion, use 'Fill' (centre crop) or 'Fit' (adds padding)." },
+        { q: "Can I resize without distorting the image?", a: "Yes. With 'Proportional' on, typing one side computes the other. To hit a fixed size without distortion, use 'Fill' (centre crop) or 'Fit' (adds padding)." },
         { q: "What are the right sizes for Instagram, Facebook and YouTube?", a: "Built-in presets include Instagram post 1080×1080, portrait 1080×1350 and 1080×1440, story/Reels 1080×1920, Facebook shared 1200×630, cover 851×315, X in-stream 1600×900, header 1500×500, LinkedIn post 1200×627, YouTube thumbnail 3840×2160 and channel banner 2560×1440." },
         { q: "Will quality drop?", a: "Downscaling uses a Lanczos filter, so results are sharper than the browser's default scaling. Enlarging cannot create new detail in any tool — you'll be warned when your target is larger than the source." },
         { q: "Is my image uploaded to a server?", a: "No. Resizing runs entirely in your browser; your image is never sent to the internet and stays 100% private." },

@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import {
   ArrowRight, BadgeCheck, CircleUserRound, Clapperboard, Facebook, GraduationCap, IdCard, Image as ImageIcon, Instagram, Link2,
   Linkedin, Loader2, Monitor, PanelTop, PencilRuler, Plane, RectangleVertical, Ruler, SlidersHorizontal, Smartphone, Square,
-  Check, LayoutGrid, Twitter, Youtube, type LucideIcon,
+  Check, LayoutGrid, Lock, LockOpen, Twitter, Youtube, type LucideIcon,
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { Collapsible } from "../common/Collapsible";
@@ -14,7 +14,7 @@ import { PhotoFileCard, PhotoResultSummary } from "./photo/photoKit";
 import { ToolResultPanel } from "../common/ToolResultPanel";
 import { ValueMomentNudge } from "./ValueMomentNudge";
 import { extForFormat, ImageDamagedError, type OutputFormat } from "../../lib/imageCompress";
-import { resizeImage, SIZE_PRESETS, type FitMode, type SizePreset } from "../../lib/imageResize";
+import { planGeometry, resizeImage, SIZE_PRESETS, type FitMode, type SizePreset } from "../../lib/imageResize";
 import { localizedPath } from "../../seo/enSlugs.mjs";
 
 const PRESET_GROUPS: { id: SizePreset["group"] | "custom"; tr: string; en: string }[] = [
@@ -160,6 +160,10 @@ export function ImageResizeTool({ language }: { language: Language }) {
     setError(null);
   };
 
+  // Gerçek büyütme oranı (kırpma/boşluk hesaba katılır): yalnız fotoğraf gözle görülür esneyecekse uyarılır.
+  const plan = srcDims && width > 0 && height > 0 ? planGeometry(srcDims.w, srcDims.h, { width, height, fit }) : null;
+  const enlargeFactor = plan ? Math.max(plan.draw.w / plan.crop.w, plan.draw.h / plan.crop.h) : 1;
+
   const presetGroups: PickerGroup[] = useMemo(
     () => PRESET_GROUPS.map((g) => ({ id: g.id, label: tr ? g.tr : g.en, Icon: GROUP_ICONS[g.id] })),
     [tr],
@@ -181,18 +185,35 @@ export function ImageResizeTool({ language }: { language: Language }) {
     setPreset(id);
     const p = SIZE_PRESETS.find((x) => x.id === id);
     if (p) {
+      lastSide.current = "w";
       setWidth(p.w);
       setHeight(p.h);
       setLockRatio(false);
     }
   };
 
+  /** Kullanıcının en son yazdığı kenar: "Orantılı" açılınca o korunur, diğeri hesaplanır. */
+  const lastSide = useRef<"w" | "h">("w");
+  const toggleRatio = (on: boolean) => {
+    setLockRatio(on);
+    if (!on || !srcDims) return;
+    if (lastSide.current === "h" && height > 0) {
+      const w = Math.max(1, Math.round((height * srcDims.w) / srcDims.h));
+      if (w !== width) { setPreset("custom"); setWidth(w); }
+    } else if (width > 0) {
+      const h = Math.max(1, Math.round((width * srcDims.h) / srcDims.w));
+      if (h !== height) { setPreset("custom"); setHeight(h); }
+    }
+  };
+
   const onWidth = (v: number) => {
+    lastSide.current = "w";
     setPreset("custom");
     setWidth(v);
     if (lockRatio && srcDims && v > 0) setHeight(Math.max(1, Math.round((v * srcDims.h) / srcDims.w)));
   };
   const onHeight = (v: number) => {
+    lastSide.current = "h";
     setPreset("custom");
     setHeight(v);
     if (lockRatio && srcDims && v > 0) setWidth(Math.max(1, Math.round((v * srcDims.w) / srcDims.h)));
@@ -258,8 +279,8 @@ export function ImageResizeTool({ language }: { language: Language }) {
         {result.upscaled && (
           <p className="ph-alert ph-alert--warn mt-4 text-left">
             {tr
-              ? "Görsel kaynağından büyütüldü — kayıp detay geri getirilemez, en iyi netlik için işlendi."
-              : "The image was enlarged beyond its source — lost detail cannot be recreated; it was sharpened for the best result."}
+              ? "Fotoğrafınız büyütüldü; yakından bakınca biraz bulanık görünebilir."
+              : "Your photo was enlarged; up close it may look a little blurry."}
           </p>
         )}
         <ValueMomentNudge language={language} source="resize_success" />
@@ -400,22 +421,17 @@ export function ImageResizeTool({ language }: { language: Language }) {
                     </label>
                   </Fragment>
                 ))}
+                <label
+                  title={tr ? "Birini yazınca diğeri kendiliğinden hesaplanır; fotoğraf yamulmaz." : "Typing one side computes the other, so the photo is not distorted."}
+                  className={`flex min-h-[2.5rem] cursor-pointer items-center gap-2 rounded-xl border-2 px-3 text-[13px] font-bold transition ${
+                    lockRatio ? "border-teal-300 bg-teal-400/20 text-teal-200" : "border-white/15 bg-white/[0.06] text-slate-300 hover:border-teal-300/60"
+                  }`}
+                >
+                  <input type="checkbox" checked={lockRatio} onChange={(e) => toggleRatio(e.target.checked)} className="sr-only" />
+                  {lockRatio ? <Lock className="h-4 w-4" aria-hidden /> : <LockOpen className="h-4 w-4" aria-hidden />}
+                  {tr ? "Orantılı" : "Proportional"}
+                </label>
               </div>
-            </div>
-
-            <div className="field field--full">
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={lockRatio}
-                  onChange={(e) => setLockRatio(e.target.checked)}
-                  className="h-4 w-4 accent-cyan-500"
-                  style={{ width: "1rem" }}
-                />
-                <span className="text-[13px] font-medium text-nb-muted">
-                  {tr ? "Fotoğraf yamulmasın — birini yazınca diğeri kendiliğinden hesaplansın" : "Keep aspect ratio — typing one side computes the other"}
-                </span>
-              </label>
             </div>
 
             <div className="field--full">
@@ -460,11 +476,11 @@ export function ImageResizeTool({ language }: { language: Language }) {
               </Collapsible>
             </div>
 
-            {srcDims && (width > srcDims.w || height > srcDims.h) ? (
+            {srcDims && enlargeFactor > 1.1 ? (
               <p role="note" className="field--full ph-alert ph-alert--warn">
                 {tr
-                  ? `Kaynak ${srcDims.w} × ${srcDims.h} piksel — istediğiniz ölçü daha büyük. Büyütme yeni detay yaratmaz.`
-                  : `Source is ${srcDims.w} × ${srcDims.h} px — your target is larger. Enlarging cannot create new detail.`}
+                  ? `Fotoğrafınız bu ölçü için küçük kalıyor, büyütülünce bulanık görünebilir. Net olsun istiyorsanız daha küçük bir ölçü seçin ya da daha büyük bir fotoğraf yükleyin. (Sizin fotoğrafınız: ${srcDims.w} × ${srcDims.h})`
+                  : `Your photo is small for this size, so it may look blurry when enlarged. For a sharp result pick a smaller size or upload a larger photo. (Your photo: ${srcDims.w} × ${srcDims.h})`}
               </p>
             ) : null}
           </>

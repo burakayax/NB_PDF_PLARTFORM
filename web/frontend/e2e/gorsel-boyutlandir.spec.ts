@@ -35,7 +35,8 @@ test("ölçüyü tam tutturur: Biyometrik 50x60 mm, doldur modu", async ({ page 
     buffer: await foto(1600, 1200),
   });
   // Varsayılan "oranı koru" açıktır; ölçüyü iki kenardan da elle vereceğiz.
-  await page.getByLabel(/Fotoğraf yamulmasın|Keep aspect ratio/).uncheck();
+  await page.getByText(/^(Orantılı|Proportional)$/).click();
+  await expect(page.getByRole("checkbox", { name: /Orantılı|Proportional/ })).not.toBeChecked();
   await page.getByLabel(/Genişlik \(piksel\)|Width \(pixels\)/).fill("591");
   await page.getByLabel(/Yükseklik \(piksel\)|Height \(pixels\)/).fill("709");
   await page.getByRole("button", { name: /^Boyutlandır$|^Resize$/ }).click();
@@ -49,6 +50,23 @@ test("ölçüyü tam tutturur: Biyometrik 50x60 mm, doldur modu", async ({ page 
   const meta = await sharp(yol).metadata();
   expect(meta.width).toBe(591);
   expect(meta.height).toBe(709);
+});
+
+test("Orantılı sonradan açılınca diğer kenar hemen güncellenir", async ({ page }) => {
+  await page.goto("/tools/gorsel-boyutlandir");
+  await page.locator('input[type="file"]').first().setInputFiles({ name: "a.jpg", mimeType: "image/jpeg", buffer: await foto(1600, 1200) });
+  const en = page.getByLabel(/Genişlik \(piksel\)|Width \(pixels\)/);
+  const boy = page.getByLabel(/Yükseklik \(piksel\)|Height \(pixels\)/);
+  const orantili = page.getByText(/^(Orantılı|Proportional)$/);
+  await orantili.click(); // kapat
+  await en.fill("800");
+  await expect(boy).toHaveValue("1200");
+  await orantili.click(); // aç
+  await expect(boy).toHaveValue("600");
+  await orantili.click();
+  await boy.fill("300");
+  await orantili.click();
+  await expect(en).toHaveValue("400");
 });
 
 test("yarım inmiş JPEG için anlaşılır uyarı verir, çıktı üretmez", async ({ page }) => {

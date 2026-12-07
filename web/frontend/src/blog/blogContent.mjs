@@ -5986,7 +5986,7 @@ export const BLOG_POSTS = [
         { t: "h2", x: "Adım adım: bir görseli istediğiniz ölçüye getirme" },
         { t: "steps", items: [
           { title: "Görseli ekleyin", x: "JPG, PNG veya WebP dosyanızı sürükleyip bırakın. Dosya cihazınızdan çıkmaz." },
-          { title: "Ölçüyü seçin", x: "Hazır sosyal medya ölçülerinden birini seçin ya da genişlik-yüksekliği kendiniz yazın. Oranı koru açıkken bir kenarı yazmanız yeter." },
+          { title: "Ölçüyü seçin", x: "Hazır sosyal medya ölçülerinden birini seçin ya da genişlik-yüksekliği kendiniz yazın. «Orantılı» açıkken bir kenarı yazmanız yeter." },
           { title: "Oturtma biçimini belirleyin", x: "Doldur, Sığdır ya da Esnet. Sığdır'da boşlukların rengini de seçebilirsiniz." },
           { title: "Boyutlandırın ve indirin", x: "Biçim ve kaliteyi ayarlayıp Boyutlandır deyin; sonuç anında iner." },
         ] },
@@ -6002,7 +6002,7 @@ export const BLOG_POSTS = [
       faq: [
         { q: "Görsel boyutu nasıl değiştirilir?", a: "Görselinizi Fotoğraf Boyutlandır aracına ekleyin, istediğiniz genişlik ve yüksekliği yazın (ya da hazır bir sosyal medya ölçüsü seçin) ve Boyutlandır deyin. Sonuç anında indirilir; işlem cihazınızda yapılır." },
         { q: "Instagram gönderi görseli kaç piksel olmalı?", a: "Kare gönderi için 1080 × 1080 piksel, dikey gönderi için 1080 × 1350 piksel, hikâye ve Reels için 1080 × 1920 piksel önerilir." },
-        { q: "Görseli oranını bozmadan boyutlandırabilir miyim?", a: "Evet. Oranı koru seçeneğiyle bir kenarı yazdığınızda diğeri otomatik hesaplanır. Sabit bir ölçüye oran bozulmadan oturması için Doldur (ortadan kırpar) veya Sığdır (boşluk ekler) modunu kullanın." },
+        { q: "Görseli oranını bozmadan boyutlandırabilir miyim?", a: "Evet. «Orantılı» seçeneğiyle bir kenarı yazdığınızda diğeri otomatik hesaplanır. Sabit bir ölçüye oran bozulmadan oturması için Doldur (ortadan kırpar) veya Sığdır (boşluk ekler) modunu kullanın." },
         { q: "Görseli büyütünce kalite artar mı?", a: "Hayır. Büyütme var olmayan detayı geri getiremez; yalnızca mevcut pikselleri esnetir. En iyi sonuç için mümkün olan en büyük kaynak görselden başlayın." },
         { q: "Boyutlandırma ile sıkıştırma arasındaki fark ne?", a: "Boyutlandırma piksel ölçüsünü (ör. 1920 × 1080) değiştirir; sıkıştırma ölçüyü koruyarak dosyanın MB cinsinden boyutunu küçültür." },
         { q: "Görselim sunucuya yüklenir mi?", a: "Hayır. İşlem tamamen tarayıcınızda yapılır; görseliniz internete gönderilmez." },
@@ -6047,7 +6047,7 @@ export const BLOG_POSTS = [
         { t: "h2", x: "Resize in four steps" },
         { t: "steps", items: [
           { title: "Add your image", x: "Drop in a JPG, PNG or WebP file. It never leaves your device." },
-          { title: "Choose the size", x: "Pick a ready-made social size or type a width and height yourself. With Keep aspect ratio on, one side is enough." },
+          { title: "Choose the size", x: "Pick a ready-made social size or type a width and height yourself. With “Proportional” on, one side is enough." },
           { title: "Pick how it fits", x: "Fill, Fit or Stretch. In Fit mode you can also choose the padding colour." },
           { title: "Resize and download", x: "Set the format and quality, click Resize, and the result downloads instantly." },
         ] },
@@ -6061,7 +6061,7 @@ export const BLOG_POSTS = [
       faq: [
         { q: "How do I change an image's size?", a: "Add your image to the Resize Photo tool, type the width and height you need (or pick a ready-made social size) and click Resize. The result downloads instantly and the work happens on your device." },
         { q: "What size should an Instagram post be?", a: "1080 x 1080 px for a square post, 1080 x 1350 px for a portrait post, and 1080 x 1920 px for stories and Reels." },
-        { q: "Can I resize without distorting the image?", a: "Yes. With Keep aspect ratio on, typing one side computes the other. To hit a fixed size without distortion, use Fill (centre crop) or Fit (adds padding)." },
+        { q: "Can I resize without distorting the image?", a: "Yes. With “Proportional” on, typing one side computes the other. To hit a fixed size without distortion, use Fill (centre crop) or Fit (adds padding)." },
         { q: "Does enlarging an image improve quality?", a: "No. Enlarging cannot bring back detail that is not there; it only stretches existing pixels. Start from the largest source image you have." },
         { q: "What is the difference between resizing and compressing?", a: "Resizing changes the pixel dimensions (for example 1920 x 1080). Compressing keeps the dimensions and reduces the file size in MB." },
         { q: "Is my image uploaded to a server?", a: "No. Everything runs in your browser, and your image is never sent to the internet." },
