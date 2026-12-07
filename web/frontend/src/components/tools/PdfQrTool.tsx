@@ -21,6 +21,7 @@ import {
   captionMaxChars, makeMatrix, minSizeMm, parseBatchLines, qrOutputName, qrToSvg, resolvePages, stampQr, stampQrBatch,
   type PageSelection, type PayloadResult, type QrEcl, type QrFields, type QrKind,
 } from "../../lib/pdfQr";
+import { DropMenu } from "./photo/fields";
 
 /** Yalnızca üyelere açık mı? Ücret kararı verilince tek yerden değişir (katalogdaki account/free bayrağıyla birlikte). */
 const KAYIT_GEREKLI = true;
@@ -772,10 +773,12 @@ export function PdfQrTool({
                     <>
                       <label className="sm:col-span-2"><span className={etiket}>{t.ssid}</span>
                         <input className={girdi} value={alan.ssid} onChange={(e) => set("ssid", e.target.value)} /></label>
-                      <label><span className={etiket}>{t.wifiType}</span>
-                        <select className={girdi} value={alan.wifiType} onChange={(e) => set("wifiType", e.target.value as QrFields["wifiType"])}>
-                          <option className="bg-slate-900 text-slate-100" value="WPA">WPA/WPA2/WPA3</option><option className="bg-slate-900 text-slate-100" value="WEP">WEP</option><option className="bg-slate-900 text-slate-100" value="nopass">{t.wifiNone}</option>
-                        </select></label>
+                      <div className="sm:col-span-2"><span className={etiket}>{t.wifiType}</span>
+                        <DropMenu
+                          value={alan.wifiType}
+                          onChange={(v) => set("wifiType", v as QrFields["wifiType"])}
+                          options={[{ id: "WPA", text: language === "tr" ? "Şifreli (çoğu ağ)" : "Password (most networks)", hint: "WPA / WPA2 / WPA3" }, { id: "WEP", text: language === "tr" ? "Eski tip şifre" : "Old-style password", hint: "WEP" }, { id: "nopass", text: language === "tr" ? "Şifresiz ağ" : "No password" }]}
+                        /></div>
                       <label><span className={etiket}>{t.wifiPass}</span>
                         <input className={`${girdi} disabled:opacity-40`} value={alan.wifiPassword} disabled={alan.wifiType === "nopass"} onChange={(e) => set("wifiPassword", e.target.value)} /></label>
                     </>

@@ -6,6 +6,7 @@ import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
 import { useToolPageContext } from "../common/toolPageContext";
 import { readPdfPageTexts } from "../../lib/pdfSpeechText";
 import { RATE, loadAntalia, toWavBlob, type TtsEngine } from "../../lib/antaliaTts";
+import { DropMenu } from "./photo/fields";
 
 /**
  * Sesli Okuma (PDF/metin → Türkçe ses) — yapay zekâ sesi TAMAMEN cihazda çalışır (Antalia-2 Mini).
@@ -180,9 +181,16 @@ export function TtsReadTool({ language }: { language: Language }) {
 
   return (
     <div className="tool-form">
-      <div className="field field--full flex gap-4 text-[13px] text-slate-200">
-        <label className="flex items-center gap-1.5"><input type="radio" checked={src === "pdf"} onChange={() => setSrc("pdf")} disabled={running} />PDF</label>
-        <label className="flex items-center gap-1.5"><input type="radio" checked={src === "text"} onChange={() => setSrc("text")} disabled={running} />{tr ? "Metin yaz / yapıştır" : "Type / paste text"}</label>
+      <div className="field field--full">
+        <span>{tr ? "Ne okunsun?" : "What should be read?"}</span>
+        <DropMenu
+          value={src}
+          onChange={(v) => { if (!running) setSrc(v); }}
+          options={[
+            { id: "pdf", text: tr ? "PDF dosyası" : "A PDF file", hint: tr ? "Dosyadaki yazılar okunur" : "Reads the text in the file" },
+            { id: "text", text: tr ? "Kendi yazım" : "My own text", hint: tr ? "Yazıp ya da yapıştırıp dinleyin" : "Type or paste, then listen" },
+          ]}
+        />
       </div>
 
       {src === "pdf" ? (

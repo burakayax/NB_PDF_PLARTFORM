@@ -17,6 +17,7 @@ import { pdfBytesToBlob } from "../../lib/clientPdfCore";
 import { filesToImageInputs, isTiffFile } from "../../lib/tiffPages";
 import { totalSizeLimitMessage, useFileLimitMB } from "../../lib/uploadLimits";
 import { TotalSizeWarning } from "../common/TotalSizeWarning";
+import { DropMenu } from "./photo/fields";
 
 const MAX_FILES = 30;
 
@@ -160,13 +161,17 @@ export function TiffToPdfTool({ language }: { language: Language }) {
 
       {items.length > 0 && (
       <div className="field field--full mt-3 flex flex-wrap items-center gap-3 text-[13px] text-slate-200">
-        <label className="flex items-center gap-1.5">
-          {tr ? "Sayfa boyutu:" : "Page size:"}
-          <select value={pageSize} onChange={(e) => setPageSize(e.target.value as ImagePageSize)}>
-            <option value="original">{tr ? "Taramanın kendi boyutu" : "Same as the scan"}</option>
-            <option value="a4">{tr ? "A4'e sığdır" : "Fit to A4"}</option>
-          </select>
-        </label>
+        <div className="w-full">
+          <DropMenu
+            label={tr ? "Sayfalar hangi boyda olsun?" : "Page size"}
+            value={pageSize}
+            onChange={(v) => setPageSize(v as ImagePageSize)}
+            options={[
+              { id: "original", text: tr ? "Taranan boyda" : "Same as the scan", hint: tr ? "Olduğu gibi kalır" : "Left as it is" },
+              { id: "a4", text: tr ? "A4 kâğıda sığdır" : "Fit to A4", hint: tr ? "Yazıcıdan basacaksanız" : "If you will print it" },
+            ]}
+          />
+        </div>
       </div>
       )}
 

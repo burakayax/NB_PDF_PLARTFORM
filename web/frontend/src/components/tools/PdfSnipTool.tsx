@@ -24,6 +24,7 @@ import { useToolPageContext } from "../common/toolPageContext";
 import { ToolRating } from "../common/ToolRating";
 import { ValueMomentNudge } from "./ValueMomentNudge";
 import { zipStore } from "../../lib/zipStore";
+import { DropMenu } from "./photo/fields";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -113,9 +114,12 @@ const L = {
     fmtPdfNote: "Kesit tek sayfalık bir PDF olarak iner.",
     fmtPngNote: "Keskin — metin ve grafik için",
     fmtJpegNote: "Daha küçük dosya — fotoğraf için",
-    qLow: "1x — ekran",
-    qMid: "2x — baskı (önerilen)",
-    qHigh: "3x — en yüksek",
+    qLow: "Küçük dosya",
+    qLowHint: "Ekranda bakmak için",
+    qMid: "Net",
+    qMidHint: "Çoğu iş için (önerilen)",
+    qHigh: "En net",
+    qHighHint: "Dosya büyür",
   },
   en: {
     hint: "Your file is processed on your device, never uploaded.",
@@ -165,9 +169,12 @@ const L = {
     fmtPdfNote: "The snip downloads as a one-page PDF.",
     fmtPngNote: "Sharp — for text and graphics",
     fmtJpegNote: "Smaller file — for photos",
-    qLow: "1x — screen",
-    qMid: "2x — print (recommended)",
-    qHigh: "3x — highest",
+    qLow: "Small file",
+    qLowHint: "For viewing on screen",
+    qMid: "Sharp",
+    qMidHint: "For most uses (recommended)",
+    qHigh: "Sharpest",
+    qHighHint: "Bigger file",
   },
 };
 
@@ -805,18 +812,19 @@ export function PdfSnipTool({ language, initialFile }: { language: Language; ini
           <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3">
             <p className="mb-2 text-[12px] font-bold uppercase tracking-wide text-slate-400">{t.settings}</p>
             <div className="grid grid-cols-1 gap-2">
-              <label className="flex flex-col gap-1">
+              <div className="flex flex-col gap-1">
                 <span className="text-[12px] font-medium text-slate-400">{t.quality}</span>
-                <select
-                  value={scaleMul}
-                  onChange={(e) => setScaleMul(Number(e.target.value))}
-                  className="rounded-lg border border-white/12 bg-[#0b1020] px-2 py-1.5 text-[12px] text-slate-100"
-                >
-                  <option value={1}>{t.qLow}</option>
-                  <option value={2}>{t.qMid}</option>
-                  <option value={3}>{t.qHigh}</option>
-                </select>
-              </label>
+                <DropMenu
+                  label={t.quality}
+                  value={String(scaleMul)}
+                  onChange={(v) => setScaleMul(Number(v))}
+                  options={[
+                    { id: "1", text: t.qLow, hint: t.qLowHint },
+                    { id: "2", text: t.qMid, hint: t.qMidHint },
+                    { id: "3", text: t.qHigh, hint: t.qHighHint },
+                  ]}
+                />
+              </div>
             </div>
             <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">{t.qualityHint}</p>
             <button

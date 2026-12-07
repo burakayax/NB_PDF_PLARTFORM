@@ -55,6 +55,7 @@ import { TopUpModal } from "./TopUpModal";
 import { AiResultNotice } from "./AiResultNotice";
 import { AiScopeWarning } from "./AiScopeWarning";
 import { AI_MAX_DOC_CHARS, AI_QUIZ_CHARS, AI_UNIT_CHARS, docCreditUnits, quizCreditUnits } from "../../lib/aiScope";
+import { DropMenu } from "./photo/fields";
 
 type AiMode = "summarize" | "chat" | "extract" | "translate" | "quiz";
 
@@ -1112,11 +1113,15 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
             ) : (
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-4 py-3">
-                  <span className="text-[13px] font-semibold text-slate-300">{tr ? "Hedef dil:" : "Target language:"}</span>
-                  <select value={targetLang} onChange={(e) => setTargetLang(e.target.value)}
-                    className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[13px] text-white">
-                    {TRANSLATE_TARGETS.map((l) => <option key={l.code} value={l.code} className="text-black">{tr ? l.tr : l.en}</option>)}
-                  </select>
+                  <span className="text-[13px] font-semibold text-slate-300">{tr ? "Hangi dile çevrilsin?" : "Translate into"}</span>
+                  <div className="w-full">
+                <DropMenu
+                  label={tr ? "Hangi dile çevrilsin?" : "Translate into"}
+                  value={targetLang}
+                  onChange={(v) => { setTargetLang(v); }}
+                  options={TRANSLATE_TARGETS.map((l) => ({ id: l.code, text: tr ? l.tr : l.en }))}
+                />
+              </div>
                 </div>
                 {translateTooLong ? (
                   <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-[13px] leading-relaxed text-amber-200">
