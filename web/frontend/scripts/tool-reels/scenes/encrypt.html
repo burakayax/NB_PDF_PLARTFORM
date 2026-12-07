@@ -1,68 +1,145 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* KASA KİLİDİ: yanlış gruba giden bordro; kadranlı kilit parolayla kapanır. */
-.msj{position:absolute;left:150px;width:780px;border-radius:34px;padding:34px 40px;font-size:36px;font-weight:700;background:#fff;color:#0b1220;box-shadow:0 20px 44px rgba(0,0,0,.35)}
-.nokta{display:inline-block;width:44px;height:44px;border-radius:50%;margin:0 16px;border:5px solid #34d399}
+/* BICIM: harf-karistirma — kilitlenince bordronun her harfi anlamsız işaretlere dönüp akar; yalnız doğru parola yazılınca harfler yerine döner. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0a0f1c;color:#e8edf7;font-family:INT,sans-serif}
+#yagmur{position:absolute;left:0;top:0;width:1080px;height:1920px;font-family:'Courier New',monospace;font-size:30px;font-weight:700;color:#2b3c63}
+#yagmur div{position:absolute;top:0;width:30px;line-height:34px;text-align:center;white-space:pre}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300}
+#marka img{width:76px;height:76px}#marka span{font-family:PJS,sans-serif;font-size:36px;font-weight:800}
+#cap{position:absolute;left:70px;right:70px;top:226px;font-family:PJS,sans-serif;font-size:74px;line-height:1.12;font-weight:800;letter-spacing:-2px;z-index:50;text-shadow:0 4px 20px #0a0f1c,0 0 8px #0a0f1c}
+#cap em{font-style:normal;color:#ffc247}#cap b{color:#ff7b7b}
+#belge{position:absolute;left:130px;top:620px;width:820px;height:760px;background:#121a2e;border:4px solid #33446e;border-radius:26px;padding:44px 50px;font-family:'Courier New',monospace;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+#belge h5{font-size:42px;font-weight:700;color:#fff;white-space:nowrap}
+.sat{display:flex;justify-content:space-between;border-bottom:2px dashed #33446e;padding:22px 0;font-size:34px;font-weight:700;white-space:pre}
+#kilit{position:absolute;left:440px;top:1290px;width:200px;height:220px;z-index:20}
+#parola{position:absolute;left:150px;top:1540px;width:780px;background:#fff;color:#0a0f1c;border-radius:24px;padding:22px 34px;z-index:30}
+#parola small{display:block;font-size:25px;font-weight:800;color:#8a6100;letter-spacing:2px}#parola span{display:block;height:62px;font-size:46px;font-weight:800;letter-spacing:6px;margin-top:4px}
+#msj{position:absolute;left:100px;width:880px;top:1530px;border-radius:30px;background:#fff;color:#0a0f1c;padding:26px 36px;font-size:36px;line-height:1.35;z-index:35}
+#msj small{display:block;font-size:25px;font-weight:800;color:#c0432b;letter-spacing:2px}
+#haplar{position:absolute;inset:0;z-index:80;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#10b981;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+#kartim{position:absolute;left:90px;top:600px;width:900px;height:900px;background:#ffc247;color:#1a1200;z-index:100;text-align:center;border-radius:30px;padding-top:80px}
+#kartim img{width:180px;height:180px}#kartim h2{font-family:'Courier New',monospace;font-size:100px;font-weight:700;margin-top:50px;white-space:nowrap}
+#kartim p{font-size:42px;line-height:1.4;margin-top:26px;padding:0 60px;font-weight:700}
+#kartim .n{margin:50px 60px 0;background:#1a1200;color:#ffe3a1;border-radius:18px;font-size:30px;font-weight:700;padding:22px 26px;line-height:1.4}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#05080f}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:34px;font-weight:800;letter-spacing:5px;color:#ffc247}
+#vBuyuk{position:absolute;left:0;right:0;top:236px;text-align:center;font-family:PJS,sans-serif;font-size:156px;font-weight:800;letter-spacing:-5px;line-height:1.15}
+#vAlt{position:absolute;left:0;right:0;top:436px;text-align:center;font-size:42px;font-weight:700}
+.coz{position:absolute;left:100px;width:880px;height:78px;border-bottom:2px solid #1d2a47;font-family:'Courier New',monospace;font-size:40px;font-weight:700;display:flex;align-items:center;gap:26px;white-space:pre}
+.coz u{text-decoration:none;color:#ffc247}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;background:#ffc247;color:#1a1200;font-size:36px;font-weight:800;padding:28px 40px}
+#vBag{position:absolute;left:0;right:0;top:1498px;text-align:center;font-size:36px;font-weight:700;opacity:0}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;background:#fff;color:#0a0f1c;font-size:52px;font-weight:800;padding:30px 0;text-align:center}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<div id="yagmur"></div>
+<div id="belge"><h5 id="bas"></h5><div id="satirlar"></div></div>
+<svg id="kilit" viewBox="0 0 100 110"><path id="halka" d="M26 52V32a24 24 0 0 1 48 0v20" fill="none" stroke="#ffc247" stroke-width="12" stroke-linecap="round"/><rect x="10" y="50" width="80" height="58" rx="12" fill="#ffc247"/><circle cx="50" cy="74" r="9" fill="#0a0f1c"/><path d="M50 78v14" stroke="#0a0f1c" stroke-width="7" stroke-linecap="round"/></svg>
+<div id="parola"><small id="parolaB"></small><span id="parolaY"></span></div>
+<div id="msj"></div>
+<div id="cap"></div>
+<div id="haplar"><span style="left:60px;top:452px">✓ PDF'in bizden silinir</span><span style="right:60px;top:530px">✓ Parola sende</span></div>
+<div id="kartim"><img src="__EMBLEM__"><h2 id="kartBas"></h2><p>Gizli belgeyi parolayla kilitle,<br>öyle gönder.</p><div class="n">Parolayı dosyadan ayrı bir yoldan ilet ve unutma.</div></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<div id="vitrin">
+  <div id="vUst">ŞİFRESİ ÇÖZÜLDÜ</div>
+  <div id="vBuyuk"><span id="vSay">0</span> araç</div>
+  <div id="vAlt">tek sitede, tarayıcında</div>
+  <div id="vCoz"></div>
+  <div id="vCta"><span>↗ Bordro yollayan arkadaşına gönder</span></div>
+  <div id="vBag"></div><div id="vAdres"></div>
+</div>
 <script>
-const BORDRO = `<div style="font-size:42px;font-weight:900">MAAŞ BORDROSU</div><div style="font-size:30px;color:#64748b;margin-top:8px">Kasım 2026 · Örnek Çalışan</div>${["Brüt ücret", "Kesintiler", "Net ödenen", "IBAN"].map((s, i) => `<div style="display:flex;justify-content:space-between;font-size:34px;margin-top:40px;border-bottom:3px solid #e2e8f0;padding-bottom:16px"><span>${s}</span><b style="filter:blur(9px)">${["58.400", "14.120", "44.280", "TR00 0000"][i]}</b></div>`).join("")}`;
-KIT.kur({
-  ad: "PDF Şifrele",
-  renk: { zemin: "#0a0f1c", yazi: "#ffffff", vurgu: "#fbbf24", kotu: "#fb7185", leke: "rgba(251,191,36,.17)", vzemin: "radial-gradient(circle at 50% 55%,#3a2c06,#07080d)", vyazi: "#ffffff", vvurgu: "#f59e0b" },
-  html: `
-  <div class="kagit k" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:200px;top:640px;width:680px;height:780px;padding:56px">${BORDRO}</div>
-  <div class="k" data-gir="3.3" data-cik="9.3" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
-    <div class="msj" style="top:620px;font-weight:900">🏠 Apartman Sakinleri · 48 kişi</div>
-    <div class="msj" id="gonderilen" style="top:780px">📄 Maas_Bordrosu_Kasim.pdf</div>
-    <div class="msj yorum" style="top:960px;left:90px">Komşum bu sizin galiba?</div></div>
-  <div class="damga" data-gir="6.9" data-cik="9.3" data-fx="pat" style="top:1240px"><span>✕ Yanlış gruba gitti</span></div>
-  <div class="k" data-gir="9.4" data-cik="12.8" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px"><div class="msj" style="top:760px;text-align:center;font-size:44px">🚫 Bu mesaj silindi</div><div class="msj" style="top:940px;left:90px">İndirmiştim ben onu</div></div>
-  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1240px"><span>✕ Silmek geri almıyor</span></div>
-  <div class="dosya k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:150px;top:860px;width:780px"><i style="--r:#475569">PDF</i><div><b>gizli_ACMAYIN.pdf</b><small>Adını değiştirdin sadece</small></div></div>
-  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1180px"><span>✕ Herkes yine açabiliyor</span></div>
-
-  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
-    <div class="kagit k" id="kasaKagit" style="left:250px;top:620px;width:580px;height:560px;padding:46px;overflow:hidden">${BORDRO}</div>
-    <svg class="k" id="kilit" width="360" height="400" viewBox="0 0 100 112" style="left:360px;top:900px"><path id="sap" d="M28 52V34a22 22 0 0 1 44 0v18" fill="none" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><rect x="12" y="50" width="76" height="58" rx="14" fill="#f59e0b"/><g id="kadran"><circle cx="50" cy="79" r="19" fill="#0a0f1c"/><path d="M50 64v11" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></svg>
-    <div class="k" style="left:0;right:0;top:1360px;text-align:center"><div style="font-size:34px;font-weight:800;color:#cbd5e1;margin-bottom:22px">Parolayı sen belirlersin</div><span class="nokta"></span><span class="nokta"></span><span class="nokta"></span><span class="nokta"></span><span class="nokta"></span><span class="nokta"></span></div>
-  </div>
-
-  <div class="kart k" data-gir="30.1" data-fx="alt" style="left:170px;top:660px;width:740px;height:640px;padding:60px;text-align:center"><div style="font-size:110px">🔒</div><div style="font-size:40px;font-weight:900;margin-top:20px">Maas_Bordrosu_Kasim.pdf</div><div style="font-size:34px;color:#475569;margin-top:20px">Açmak için parola gerekli</div><div style="margin-top:46px;border:4px solid #cbd5e1;border-radius:22px;padding:26px;font-size:44px;letter-spacing:10px" id="sorgu"></div></div>
-  <div class="damga iyi" data-gir="31.9" data-fx="pat" style="top:1390px"><span>✓ Parolasız açılmıyor</span></div>`,
-  metin: [
-    [0, 3.2, "Bordronu<br><em>göndereceksin.</em>"],
-    [3.2, 6.5, "Tek dokunuş,<br>gönderildi."],
-    [6.5, 9.3, "Ama<br><b>yanlış yere.</b>"],
-    [9.3, 12.8, "“Hemen<br>silsem?”"],
-    [12.8, 16.0, "“Adını gizli<br>yapsam?”"],
-    [16.0, 18.7, "Gizli belgeyi<br><em>kilitli gönder.</em>"],
-    [18.7, 21.6, "Parolayı<br><em>belirle.</em>"],
-    [21.6, 26.8, "Kilitlemek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
-    [26.8, 30.0, "Belge<br><em>kilitlendi.</em>"],
-    [30.0, 35, "Yanlış yere gitse de<br><em>parolasız açılmaz.</em>"],
-  ],
-  cozum: 18.6,
-  haplar: { bas: 21.8, bit: 30.0, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "Parola sende"] },
-  sonBas: 33.4,
-  sonBitis: 37.6,
-  son: { baslik: "Gizli belge<br><em>kilitsiz gitmesin.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Parolayı dosyadan ayrı bir yoldan ilet ve unutma." },
-  vitrin: { bicim: "nisan", ust: "Kilitlemek sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Belge gönderen birine hatırlat", araclar: ["PDF Şifre Kaldır", "Gizli Bilgi Temizle", "Hassas Veri Gizle", "Filigran Ekle", "PDF İmzala", "İmza İste", "PDF Sıkıştır", "PDF Birleştir", "Sayfa Sil", "PDF Düzleştir", "PDF Kesit Al"] },
-  sesler: [[4.4, "tik"], [6.9, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [21.9, "tik"], [22.4, "tik"], [22.9, "tik"], [23.4, "tik"], [23.9, "tik"], [24.4, "tik"], [26.4, "kilit"], [31.9, "basari"]],
-  kontrol: [1.8, 7.8, 11.9, 15.1, 20.6, 23.6, 28.4, 32.8, 34.8],
-  ciz(t, u) {
-    u.$("gonderilen").style.transform = `scale(${u.yay(u.gec(t, 4.4, 5.2))})`;
-    document.querySelector(".yorum").style.transform = `scale(${u.yay(u.gec(t, 5.9, 6.7))})`;
-    document.querySelectorAll(".nokta").forEach((el, i) => { const on = t >= 21.9 + i * 0.5; el.style.background = on ? "#34d399" : "transparent"; el.style.transform = `scale(${1 + 0.5 * Math.sin(Math.PI * u.gec(t, 21.9 + i * 0.5, 22.25 + i * 0.5))})`; });
-    const kapan = u.yay(u.gec(t, 25.6, 26.6));
-    u.$("sap").setAttribute("transform", `translate(0 ${-18 * (1 - kapan)})`);
-    u.$("kadran").setAttribute("transform", `rotate(${t < 25.0 ? Math.sin(t * 2.6) * 140 : 0} 50 79)`);
-    u.$("kilit").style.transform = `scale(${1 + 0.16 * Math.sin(Math.PI * u.gec(t, 26.0, 26.7))}) translateY(${Math.sin(t * 2) * 8}px)`;
-    u.$("kasaKagit").style.filter = `blur(${u.ara(0, 7, u.gec(t, 26.2, 27.0))}px)`;
-    u.$("sorgu").textContent = "•".repeat(Math.floor(u.gec(t, 30.8, 31.4) * 2)) + "|";
-  },
-});
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum, altyazi } = ORTAK;
+const S = 31.4;
+const VITRIN_ADLARI = ["PDF Şifre Kaldır", "Hassas Veri Gizle", "Filigran Ekle", "PDF İmzala", "PDF Düzleştir", "Gizli Bilgi Temizle", "PDF Sıkıştır", "PDF Birleştir", "Sayfa Sil", "PDF Böl"];
+const ISARET = "#%&@$*+=?§<>/\\01479XKZRW";
+// metni ilerleme oranına göre karıştırır; p=0 düz, p=1 tamamen anlamsız
+const karistir = (metin, p, t, k = 0) => [...metin].map((c, i) => (c === " " || tohum(i * 13 + k) > p ? c : ISARET[Math.floor(tohum(i * 7 + k + Math.floor(t * 9 + i)) * ISARET.length)])).join("");
+$("yagmur").innerHTML = Array.from({ length: 22 }, (_, i) => `<div style="left:${i * 50 + 6}px"></div>`).join("");
+const sutun = [...$("yagmur").children];
+const SATIR = [["Ad Soyad", "Barış Aksoy"], ["Dönem", "Mayıs"], ["Brüt ücret", "52.400"], ["Net ödenen", "38.750"], ["Hesap sonu", "4417"], ["Sicil", "2087"]];
+$("satirlar").innerHTML = SATIR.map(() => `<div class="sat"><span></span><span></span></div>`).join("");
+const METIN = [
+  [0, 4.0, "Bordronu<br><em>muhasebeye</em> atacaksın."],
+  [4.0, 9.0, "Tek dokunuş…<br><b>Yanlış gruba gitti.</b>"],
+  [9.0, 13.2, "Sildim desen de<br><b>indiren indirdi.</b>"],
+  [13.2, 17.6, "Bir dahakine<br><em>kilitli gönder.</em>"],
+  [17.6, 22.6, "Kilitlemek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+  [22.6, 27.2, "Parolasız açan<br><em>bir şey göremez.</em>"],
+];
+function karisim(t) {
+  if (t < 19.4) return 0;
+  if (t < 25.4) return yum2(gec(t, 19.4, 22.4));
+  return 1 - yum2(gec(t, 25.6, 26.8));
+}
+function govde(t) {
+  altyazi(t, METIN, $("cap"), "sol");
+  $("cap").style.display = t < 27.2 ? "block" : "none";
+  $("cap").style.fontSize = t >= 17.6 && t < 22.6 ? "56px" : "72px";
+  const p = karisim(t);
+  sutun.forEach((e, i) => {
+    const y = ((t * (60 + tohum(i) * 120) + tohum(i * 3) * 2200) % 2400) - 500;
+    e.textContent = Array.from({ length: 12 }, (_, j) => ISARET[Math.floor(tohum(i * 31 + j + Math.floor(t * 4)) * ISARET.length)]).join("\n");
+    e.style.transform = `translateY(${y}px)`;
+    e.style.opacity = 0.35 + p * 0.65;
+  });
+  const gir = yay(gec(t, 0.4, 1.6));
+  const sars = t >= 5.2 && t < 5.8 ? Math.sin(t * 50) * 18 : 0;
+  const ucus = Math.sin(Math.PI * gec(t, 4.6, 6.4));
+  $("belge").style.transform = `translate(${sars + ucus * 190}px, ${(1 - gir) * 1300 - ucus * 90}px) rotate(${ucus * 9}deg) scale(${1 - ucus * 0.18})`;
+  $("belge").style.borderColor = p > 0.5 ? "#ffc247" : t >= 4.6 && t < 13.2 ? "#ff7b7b" : "#33446e";
+  $("bas").textContent = karistir("BORDRO · GİZLİ", p, t, 3);
+  [...$("satirlar").children].forEach((e, i) => {
+    const q = kis(p * 1.7 - i * 0.12);
+    e.children[0].textContent = karistir(SATIR[i][0], q, t, i * 5);
+    e.children[1].textContent = karistir(SATIR[i][1].padStart(11), q, t, i * 11 + 1);
+    e.style.color = q > 0.6 ? "#ffc247" : "#c8d3ea";
+  });
+  const kg = yay(gec(t, 19.0, 20.0));
+  const kapali = t >= 22.2 && t < 25.6;
+  $("kilit").style.opacity = t >= 19.0 && t < 27.2 ? 1 : 0;
+  $("kilit").style.transform = `scale(${kg * (1 + 0.15 * Math.sin(Math.PI * gec(t, 22.2, 22.7)))})`;
+  $("halka").setAttribute("transform", `translate(0 ${kapali ? 0 : -12})`);
+  const pv = (t >= 14.0 && t < 19.2) || (t >= 24.0 && t < 27.2);
+  $("parola").style.display = pv ? "block" : "none";
+  if (pv) {
+    const a = t < 20 ? 14.0 : 24.0;
+    $("parola").style.transform = `translateY(${(1 - yay(gec(t, a, a + 0.8))) * 500}px)`;
+    $("parolaB").textContent = t < 20 ? "PAROLA BELİRLE" : t < 25.6 ? "DOĞRU KİŞİ PAROLAYI YAZIYOR" : "✓ AÇILDI";
+    const n = t < 20 ? Math.round(9 * gec(t, 15.2, 17.4)) : Math.round(9 * gec(t, 24.4, 25.4));
+    $("parolaY").textContent = "•".repeat(n) + (Math.floor(t * 3) % 2 ? "|" : "");
+  }
+  const mv = t >= 5.8 && t < 13.2;
+  $("msj").style.display = mv ? "block" : "none";
+  if (mv) { const a = t < 9 ? 5.8 : 9.4; $("msj").innerHTML = t < 9 ? "<small>APARTMAN GRUBU · örnek</small>“Bu bordro kimin?”" : "<small>SEN · örnek</small>“Lütfen açmadan silin!” · 14 kişi çoktan gördü."; $("msj").style.transform = `translateY(${(1 - yay(gec(t, a, a + 0.7))) * 400}px)`; }
+  ORTAK.hapCiz(t, $("haplar"), 18.2, 27.0);
+  const kv = t >= 27.2;
+  $("kartim").style.display = kv ? "block" : "none";
+  if (kv) { $("kartim").style.opacity = kis((t - 27.2) / 0.2); $("kartBas").textContent = karistir("PDF Şifrele", 1 - gec(t, 27.4, 28.6), t, 9); }
+}
+$("vCoz").innerHTML = VITRIN_ADLARI.map((a, i) => `<div class="coz" style="top:${535 + i * 80}px"><u>${String(i + 1).padStart(2, "0")}</u><span></span></div>`).join("");
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  $("vitrin").style.transform = `scaleY(${yum2(kis(x / 0.4))})`;
+  ORTAK.vitrinOrtak(x);
+  [...$("vCoz").children].forEach((e, i) => {
+    const a = 0.35 + i * 0.17;
+    e.style.opacity = kis((x - a) / 0.15);
+    e.querySelector("span").textContent = karistir(VITRIN_ADLARI[i], 1 - gec(x, a, a + 0.7), x, i * 17);
+  });
+}
+window.META = {
+  sure: S + 5.5, cozum: 13.2, hap: 18.2, vitrin: S,
+  sesler: [[0.6, "tik"], [5.4, "olumsuz"], [9.4, "olumsuz"], [13.4, "gecis"], [15.4, "tik"], [16.0, "tik"], [16.6, "tik"], [17.2, "tik"], [19.4, "gecis"], [22.2, "basari"], [24.6, "tik"], [25.0, "tik"], [25.7, "basari"], [27.2, "gecis"]],
+  kontrol: [2.6, 7.0, 11.4, 16.4, 20.6, 23.4, 24.8, 26.9, 29.6, S + 4.4],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
 </script>

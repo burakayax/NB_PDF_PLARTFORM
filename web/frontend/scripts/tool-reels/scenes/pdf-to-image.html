@@ -1,82 +1,154 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* FOTOĞRAF BASKISI: tek sayfa deklanşörle fotoğrafa dönüşüp aile grubuna düşer. */
-.balon{position:absolute;border-radius:36px;background:#fff;color:#0b1220;padding:28px 36px;font-size:36px;font-weight:700;box-shadow:0 14px 34px rgba(0,0,0,.18)}
-.pola{position:absolute;width:520px;padding:26px 26px 96px;background:#fff;border-radius:8px;box-shadow:0 34px 70px rgba(0,0,0,.34)}
-.pola small{position:absolute;left:26px;bottom:30px;font-size:34px;font-weight:900;color:#334155}
+/* BICIM: kagit-ucak — davet dosyasından tek sayfa kâğıt uçak gibi katlanır, gökyüzünde uçup aile grubuna konar ve açılınca resim olur. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:linear-gradient(#5db7f2,#bfe6ff 70%,#fff3d6);color:#0b2c4d;font-family:PJS,sans-serif}
+.bulut{position:absolute;width:360px;height:100px;border-radius:50px;background:#fff;opacity:.85}
+.bulut:before{content:"";position:absolute;left:70px;top:-60px;width:170px;height:170px;border-radius:50%;background:#fff}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#cap{position:absolute;left:70px;right:70px;top:226px;text-align:center;font-size:76px;line-height:1.3;font-weight:800;letter-spacing:-2.5px;z-index:50}
+#cap em{font-style:normal;background:#fff;border-radius:14px;padding:0 14px;box-decoration-break:clone}#cap b{color:#b3341f}
+.syf{position:absolute;left:0;top:0;width:360px;height:500px;margin:-250px 0 0 -180px;background:#fff;border-radius:14px;box-shadow:0 26px 46px rgba(11,44,77,.3);text-align:center;overflow:hidden}
+.syf h5{margin-top:46px;font-size:34px;font-weight:800}.syf p{font-size:26px;margin-top:20px;color:#46627d;padding:0 30px;line-height:1.5}
+#harita{margin:26px auto 0;width:290px;height:190px;border-radius:14px}
+#ucak{position:absolute;left:0;top:0;width:360px;height:260px;margin:-130px 0 0 -180px;z-index:30;filter:drop-shadow(0 24px 20px rgba(11,44,77,.3))}
+#iz{position:absolute;left:0;top:0;z-index:10}
+#grup{position:absolute;left:110px;top:700px;width:860px;height:860px;border-radius:40px;background:#e9f7ee;box-shadow:0 40px 70px rgba(11,44,77,.35);overflow:hidden;z-index:20}
+#grup h4{background:#10705a;color:#fff;font-size:34px;font-weight:800;padding:30px 40px}
+.msj{position:absolute;max-width:640px;border-radius:26px;background:#fff;padding:20px 28px;font-size:31px;font-weight:700;box-shadow:0 8px 18px rgba(11,44,77,.14)}
+.msj small{display:block;font-size:23px;color:#10705a}
+#gelen{position:absolute;left:250px;top:240px;width:360px;height:420px;border:12px solid #fff;border-radius:22px;background:#fff;box-shadow:0 16px 34px rgba(11,44,77,.25);overflow:hidden;text-align:center}
+#haplar{position:absolute;inset:0;z-index:80;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0f9d6e;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;box-shadow:0 20px 34px rgba(11,44,77,.3)}
+#kartim{position:absolute;left:100px;top:600px;width:880px;height:880px;border-radius:44px;background:#fff;z-index:100;text-align:center;padding-top:100px;box-shadow:0 50px 90px rgba(11,44,77,.35)}
+#kartim img{width:200px;height:200px}#kartim h2{font-size:92px;font-weight:800;letter-spacing:-3px;margin-top:50px}
+#kartim p{font-size:42px;line-height:1.45;margin-top:26px;padding:0 60px;font-family:INT,sans-serif}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:linear-gradient(#0b2c4d,#1c5a8f)}
+#vitrin>div{color:#fff}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:34px;font-weight:800;letter-spacing:5px}
+#vBuyuk{position:absolute;left:0;right:0;top:236px;text-align:center;font-size:156px;font-weight:800;letter-spacing:-5px;line-height:1.15}
+#vAlt{position:absolute;left:0;right:0;top:436px;text-align:center;font-size:42px;font-weight:700}
+.filo{position:absolute;left:0;top:0;display:flex;align-items:center;white-space:nowrap}
+.filo svg{width:90px;height:60px;flex:none}.filo i{width:46px;height:4px;background:#fff;flex:none}
+.filo span{background:#fff;color:#0b2c4d;font-style:normal;font-size:34px;font-weight:800;padding:14px 24px;border-radius:10px}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;background:#ffd34d;color:#0b2c4d;font-size:36px;font-weight:800;padding:28px 40px}
+#vBag{position:absolute;left:0;right:0;top:1498px;text-align:center;font-size:36px;font-weight:700;opacity:0}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;background:#fff;font-size:52px;font-weight:800;padding:30px 0;text-align:center}
+#vitrin #vAdres{color:#0b2c4d}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<div class="bulut" id="b1"></div><div class="bulut" id="b2"></div><div class="bulut" id="b3"></div>
+<div id="sayfalar"></div>
+<svg id="iz" width="1080" height="1920" fill="none"><path id="izYol" stroke="#fff" stroke-width="9" stroke-dasharray="4 26" stroke-linecap="round"/></svg>
+<div id="grup"><h4>Aile grubu · örnek</h4><div id="mesajlar"></div><div id="gelen"></div></div>
+<svg id="ucak" viewBox="0 0 360 260"><path d="M6 96L352 8L170 168Z" fill="#fff"/><path d="M170 168L352 8L236 244Z" fill="#dcecf8"/><path d="M170 168L176 252L208 206Z" fill="#a9c8e2"/><path d="M6 96L352 8L236 244M170 168L352 8" fill="none" stroke="#0b2c4d" stroke-width="5" stroke-linejoin="round"/></svg>
+<div id="cap"></div>
+<div id="haplar"><span style="left:60px;top:462px">✓ PDF'in bizden silinir</span><span style="right:60px;top:548px">✓ Sendeki dosya kalır</span></div>
+<div id="kartim"><img src="__EMBLEM__"><h2>PDF'ten Görsele</h2><p>İstediğin sayfayı resim yap,<br>dosya açtırmadan paylaş.</p></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<div id="vitrin">
+  <div id="vUst">HEPSİ HAVALANDI</div>
+  <div id="vBuyuk"><span id="vSay">0</span> araç</div>
+  <div id="vAlt">tek sitede, tarayıcında</div>
+  <div id="vFilo"></div>
+  <div id="vCta"><span>↗ Davet hazırlayan arkadaşına gönder</span></div>
+  <div id="vBag"></div><div id="vAdres"></div>
+</div>
 <script>
-const PROG = (h = "100%") => `<div style="height:${h};border:6px solid #f59e0b;border-radius:12px;padding:30px;background:#fffbeb;color:#451a03;text-align:center"><div style="font-size:38px;font-weight:900">DÜĞÜN PROGRAMI</div>${[["14.00", "Nikâh"], ["16.30", "Fotoğraf"], ["19.00", "Yemek"], ["21.00", "Eğlence"]].map(([a, b]) => `<div style="display:flex;justify-content:space-between;font-size:34px;font-weight:700;margin-top:34px;border-bottom:3px dashed #fcd34d;padding-bottom:10px"><span>${a}</span><span>${b}</span></div>`).join("")}</div>`;
-const KITAP = Array.from({ length: 6 }, (_, i) => `<div class="kagit k" style="left:${200 + i * 46}px;top:${640 + i * 34}px;width:520px;height:700px;padding:40px">${i === 5 ? "" : ""}<div style="font-size:30px;font-weight:900">Davet Dosyası · s. ${i + 1}</div>${'<div class="satir"></div>'.repeat(9)}</div>`).join("");
-KIT.kur({
-  ad: "PDF'ten Görsele",
-  renk: { zemin: "#ecfeff", vurgu: "#0e7490", leke: "rgba(6,182,212,.18)", vzemin: "linear-gradient(#164e63,#08222c)", vyazi: "#ecfeff", vvurgu: "#fbbf24" },
-  html: `
-  <div class="k" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">${KITAP}</div>
-  <div class="k" data-gir="3.3" data-cik="9.3" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px">
-    <div class="balon" style="left:80px;top:620px">🏠 Aile grubu</div>
-    <div class="balon b1" style="left:80px;top:760px">Program kaçıncı sayfadaydı?</div>
-    <div class="balon b2" style="left:230px;top:900px">Dosya bende açılmıyor</div>
-    <div class="balon b3" style="left:80px;top:1040px">Nikâh saat kaçta? 🌸</div></div>
-  <div class="damga" data-gir="7.0" data-cik="9.3" data-fx="pat" style="top:1280px"><span>✕ Dosyada kimse bulamıyor</span></div>
-  <div class="k" data-gir="9.4" data-cik="12.8" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px"><div class="kart" style="position:absolute;left:230px;top:620px;width:620px;height:820px;overflow:hidden;background:#111"><div style="position:absolute;left:0;right:0;top:0;height:90px;color:#fff;font-size:30px;padding:26px 30px">21:14 · ◀ Dosyalar ⋯</div><div style="position:absolute;left:60px;top:150px;width:500px;height:520px;rotate:-3deg">${PROG()}</div><div style="position:absolute;left:0;right:0;bottom:0;height:90px;color:#94a3b8;font-size:30px;text-align:center;padding-top:24px">Paylaş · Düzenle · Sil</div></div></div>
-  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1490px"><span>✕ Çerçeveli, yamuk, bulanık</span></div>
-  <div class="kagit k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:260px;top:660px;width:560px;height:720px;padding:34px">${PROG("620px")}<div class="k" id="yazdir" style="left:150px;top:250px;font-size:200px">🖨️</div></div>
-  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1450px"><span>✕ Basıp fotoğrafını çekmek mi?</span></div>
-
-  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
-    ${[0, 1, 2].map((i) => `<div class="pola k poz"><div style="height:560px">${i === 0 ? PROG() : `<div style="height:100%;background:#f1f5f9;border-radius:12px;padding:30px"><div style="font-size:30px;font-weight:900">s. ${i + 4}</div>${'<div class="satir"></div>'.repeat(8)}</div>`}</div><small>${["sayfa-1.png", "sayfa-5.png", "sayfa-6.png"][i]}</small></div>`).join("")}
-    <div class="k" id="flas" style="left:0;top:0;width:1080px;height:1920px;background:#fff"></div>
-  </div>
-
-  <div class="k" data-gir="30.1" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
-    <div class="balon" style="left:80px;top:620px">🏠 Aile grubu</div>
-    <div class="pola g1" style="left:380px;top:740px;width:480px"><div style="height:470px;zoom:.9">${PROG()}</div><small>program.png</small></div>
-    <div class="balon g2" style="left:80px;top:1390px">Tamam, gördüm! ❤️ 🌸</div></div>
-  <div class="damga iyi" data-gir="32.0" data-fx="pat" style="top:1520px"><span>✓ Herkes tek bakışta gördü</span></div>`,
-  metin: [
-    [0, 3.2, "Davet dosyası<br><em>altı sayfa.</em>"],
-    [3.2, 6.5, "Aileye tek sayfa<br>lazım."],
-    [6.5, 9.3, "Gruba dosya attın,<br><b>sorular yağdı.</b>"],
-    [9.3, 12.8, "“Ekran görüntüsü<br>alsam?”"],
-    [12.8, 16.0, "“Yazdırıp<br>fotoğraflasam?”"],
-    [16.0, 18.7, "Sayfayı doğrudan<br><em>resim yap.</em>"],
-    [18.7, 21.6, "Her sayfa<br><em>bir görsel olur.</em>"],
-    [21.6, 26.8, "Çevirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
-    [26.8, 30.0, "İstediğin sayfayı<br><em>seç, paylaş.</em>"],
-    [30.0, 35, "Dosya açtırma.<br><em>Resmi göster.</em>"],
-  ],
-  cozum: 18.6,
-  haplar: { bas: 21.8, bit: 30.0, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "Sayfalar resim olarak iner"] },
-  sonBas: 33.4,
-  sonBitis: 37.6,
-  son: { baslik: "Tek sayfa için<br><em>dosya gönderme.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "" },
-  vitrin: { bicim: "yelpaze", ust: "Resim yapmak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Aile grubunun sorumlusuna gönder", araclar: ["Görselden PDF'e", "Görselleri Çıkar", "Fotoğraf Sıkıştır", "Fotoğraf Boyutlandır", "Fotoğraf Stüdyosu", "PDF Kesit Al", "PDF Böl", "PDF Sıkıştır", "Sayfa Düzeni", "PDF Döndür"] },
-  sesler: [[4.1, "tik"], [5.1, "tik"], [6.1, "tik"], [7.0, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [21.4, "kilit"], [23.4, "kilit"], [25.4, "kilit"], [32.0, "basari"]],
-  kontrol: [1.8, 7.8, 11.9, 15.1, 20.6, 23.9, 28.4, 32.8, 34.8],
-  ciz(t, u) {
-    [".b1", ".b2", ".b3"].forEach((s, i) => { document.querySelector(s).style.transform = `scale(${u.yay(u.gec(t, 4.1 + i * 1.0, 4.8 + i * 1.0))})`; });
-    u.$("yazdir").style.transform = `translateY(${Math.sin(t * 6) * 14}px)`;
-    const PATLA = [21.4, 23.4, 25.4];
-    document.querySelectorAll(".poz").forEach((el, i) => {
-      const a = PATLA[i];
-      const p = u.yay(u.gec(t, a + 0.1, a + 1.3));
-      const yana = u.yum2(u.gec(t, 26.8, 28.0));
-      el.style.opacity = i === 0 || t >= a ? 1 : 0;
-      const x = u.ara(280, [90, 290, 480][i], yana), y = u.ara(640 + (1 - p) * -30 + i * 26, 700 + i * 90, yana);
-      el.style.left = x + "px"; el.style.top = y + "px";
-      el.style.transform = `rotate(${[-5, 4, -2][i] * (t >= a ? p : 0)}deg) scale(${1 - 0.08 * yana + 0.05 * Math.sin(Math.PI * u.gec(t, a, a + 0.5))})`;
-      el.style.zIndex = String(i === 0 && t >= 28.0 ? 5 : i + 1);
-    });
-    const f = Math.max(...PATLA.map((a) => (t >= a ? 1 - u.gec(t, a, a + 0.4) : 0)));
-    u.$("flas").style.opacity = String(f * 0.9);
-    u.$("flas").style.zIndex = "20";
-    document.querySelector(".g1").style.transform = `scale(${u.yay(u.gec(t, 30.5, 31.3))})`;
-    document.querySelector(".g2").style.transform = `scale(${u.yay(u.gec(t, 31.4, 32.1))})`;
-  },
-});
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum, altyazi } = ORTAK;
+const S = 31.4;
+const VITRIN_ADLARI = ["Görselden PDF'e", "Görselleri Çıkar", "PDF Böl", "PDF Sıkıştır", "Fotoğraf Sıkıştır", "PDF'ten Word'e", "PDF Kesit Al", "PDF'ye QR Kod Ekle"];
+const HARITA = `<svg id="harita" viewBox="0 0 290 190"><rect width="290" height="190" fill="#d9efd5"/><path d="M0 130L290 80M90 0L130 190M200 0L190 190" stroke="#fff" stroke-width="16" fill="none"/><path d="M190 58c-22 0-34 16-34 32 0 24 34 52 34 52s34-28 34-52c0-16-12-32-34-32z" fill="#e8503a"/><circle cx="190" cy="90" r="12" fill="#fff"/></svg>`;
+const SY = ["Kapak", "Program", "Adres ve yol", "Menü", "Konaklama", "İletişim"];
+const ic = (s) => s === 2 ? `<h5>Adres ve yol</h5>${HARITA}<p>Zeytinli Bahçe<br>Pazar, 14.00</p>` : `<h5>${SY[s]}</h5>${Array.from({ length: 7 }, (_, j) => `<p style="height:16px;background:#d5e3ee;margin:26px ${40 + ((j * 23 + s * 13) % 60)}px 0 40px;padding:0;border-radius:8px"></p>`).join("")}`;
+$("sayfalar").innerHTML = SY.map((s, i) => `<div class="syf">${ic(i)}</div>`).join("");
+const syf = [...$("sayfalar").children];
+$("gelen").innerHTML = ic(2).replace('id="harita"', 'style="margin-top:16px" width="290" height="190"');
+const METIN = [
+  [0, 4.0, "Davet dosyası<br><em>altı sayfa.</em>"],
+  [4.0, 9.0, "Aileye yalnız<br><em>adres sayfası</em> lazım."],
+  [9.0, 13.2, "Dosyayı attın…<br><b>“Açılmıyor ki!”</b>"],
+  [13.2, 17.6, "O sayfayı<br><em>resim yap.</em>"],
+  [17.6, 22.4, "Çevirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+  [22.4, 27.2, "Uçtu,<br><em>kondu, açıldı.</em>"],
+];
+const yelpaze = (i) => [540 + (i - 2.5) * 130, 1060 + Math.abs(i - 2.5) * 36, (i - 2.5) * 7];
+// uçağın yolu: sayfadan çıkar, büyük bir ilmek atar, gruba konar
+const ucus = (p) => { const k = p * Math.PI * 2; return [ara(540, 540, p) + Math.sin(k) * 360, ara(950, 1190, p) - Math.sin(Math.PI * p) * 180 - Math.sin(k * 2) * 60]; };
+function govde(t) {
+  $("b1").style.transform = `translate(${((t * 26) % 1500) - 360}px, 560px)`;
+  $("b2").style.transform = `translate(${((t * 16 + 700) % 1500) - 360}px, 1620px) scale(1.3)`;
+  $("b3").style.transform = `translate(${((t * 38 + 300) % 1500) - 360}px, 1280px) scale(.6)`;
+  altyazi(t, METIN, $("cap"), "buyu");
+  $("cap").style.display = t < 27.2 ? "block" : "none";
+  $("cap").style.fontSize = t >= 17.6 && t < 22.4 ? "58px" : "76px";
+  const sec = yum2(gec(t, 13.4, 14.6));
+  syf.forEach((e, i) => {
+    const gir = yay(gec(t, 0.3 + i * 0.15, 1.4 + i * 0.15));
+    let [x, y, r] = yelpaze(i);
+    const parla = t >= 5.0 && i === 2 ? yay(gec(t, 5.0, 5.9)) : 0;
+    y -= parla * 130; let s = 1 + parla * 0.14;
+    if (i === 2) { x = ara(x, 540, sec); y = ara(y, 950, sec); r = ara(r, 0, sec); s = ara(s, 1.35, sec); }
+    else { y += sec * 1200; r += sec * (i - 2.5) * 20; }
+    const katla = i === 2 ? yum2(gec(t, 20.6, 22.2)) : 0;
+    e.style.opacity = i === 2 ? (t >= 22.2 ? 0 : 1) : t >= 9.0 && t < 13.2 ? 0.25 : 1;
+    e.style.transform = `translate(${x}px, ${y + (1 - gir) * 1300 + Math.sin(t * 1.8 + i) * 7}px) rotate(${r + katla * -35}deg) scale(${s * (1 - katla * 0.35)})`;
+    e.style.zIndex = i === 2 && t >= 5 ? 8 : i;
+    e.style.clipPath = katla ? `polygon(${katla * 0}% ${katla * 38}%, 100% 0%, ${100 - katla * 34}% 100%, ${katla * 47}% ${100 - katla * 35}%)` : "none";
+    e.style.outline = i === 2 && t >= 5 && t < 20.6 ? "10px solid #ffb300" : "none";
+  });
+  const p = yum2(gec(t, 22.2, 24.4));
+  const uv = t >= 21.9 && t < 24.6;
+  $("ucak").style.display = uv ? "block" : "none";
+  if (uv) {
+    const [x, y] = ucus(p), [x2, y2] = ucus(Math.min(1, p + 0.02));
+    const a = (Math.atan2(y2 - y, x2 - x) * 180) / Math.PI;
+    $("ucak").style.transform = `translate(${x}px, ${y}px) rotate(${p >= 1 ? 0 : a + 20}deg) scale(${yay(gec(t, 21.9, 22.5)) * (1.15 - p * 0.5) * (1 - gec(t, 24.4, 24.6))}, ${yay(gec(t, 21.9, 22.5)) * (1.15 - p * 0.5) * (Math.cos(a * Math.PI / 180) < 0 ? -1 : 1)})`;
+  }
+  let yol = "";
+  for (let q = 0; q <= p; q += 0.02) { const [x, y] = ucus(q); yol += `${q ? "L" : "M"}${x} ${y}`; }
+  $("izYol").setAttribute("d", uv ? yol : "");
+  const gv = (t >= 9.0 && t < 13.2) || (t >= 22.4 && t < 27.2);
+  $("grup").style.display = gv ? "block" : "none";
+  if (gv) {
+    const bas = t < 14 ? 9.0 : 22.4;
+    $("grup").style.transform = `translateY(${(1 - yay(gec(t, bas, bas + 0.9))) * 1300}px)`;
+    const ilk = t < 14;
+    const liste = ilk
+      ? [[40, 130, "SEN", "Dugun_Daveti.pdf  ·  6 sayfa", 9.4], [150, 290, "ANNE", "Açılmıyor ki bu!", 10.4], [40, 450, "DAYI", "Adres kaçıncı sayfada?", 11.2], [200, 610, "TEYZE", "Bana yolu tarif edin.", 12.0]]
+      : [[40, 130, "SEN", "Adres burada:", 22.6], [150, 710, "ANNE", "Aaa hemen gördüm!", 25.2]];
+    $("mesajlar").innerHTML = liste.filter((m) => t >= m[4]).map((m) => `<div class="msj" style="left:${m[0]}px;top:${m[1]}px;transform:scale(${yay(gec(t, m[4], m[4] + 0.7))})"><small>${m[2]}</small>${m[3]}</div>`).join("");
+    const ac = yay(gec(t, 24.4, 25.3));
+    $("gelen").style.display = !ilk && t >= 24.4 ? "block" : "none";
+    $("gelen").style.transform = `scale(${ac}) rotate(${(1 - ac) * -30}deg)`;
+  }
+  ORTAK.hapCiz(t, $("haplar"), 18.2, 27.0);
+  const kv = t >= 27.2;
+  $("kartim").style.display = kv ? "block" : "none";
+  if (kv) { const q = yay(gec(t, 27.2, 28.4)); $("kartim").style.transform = `translate(${(1 - q) * -1100}px, ${(1 - q) * 500}px) rotate(${(1 - q) * -25}deg)`; }
+}
+$("vFilo").innerHTML = VITRIN_ADLARI.map((a) => `<div class="filo"><span>${a}</span><i></i><svg viewBox="0 0 90 60"><path d="M0 4L90 30L0 56L18 30Z" fill="#fff"/><path d="M18 30H90" stroke="#9bc2e0" stroke-width="3"/></svg></div>`).join("");
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  $("vitrin").style.transform = `translateY(${(1 - yum2(kis(x / 0.5))) * 1920}px)`;
+  ORTAK.vitrinOrtak(x);
+  [...$("vFilo").children].forEach((e, i) => {
+    const a = 0.4 + i * 0.19, p = yum(gec(x, a, a + 0.9));
+    const hx = [120, 420, 190, 500, 90, 460, 200, 430][i], hy = 560 + i * 98;
+    e.style.opacity = kis((x - a) / 0.1);
+    e.style.transform = `translate(${ara(-700, hx, p)}px, ${hy + (1 - p) * 160 + Math.sin(x * 3 + i) * 8}px) rotate(${(1 - p) * -16}deg)`;
+  });
+}
+window.META = {
+  sure: S + 5.5, cozum: 13.2, hap: 18.2, vitrin: S,
+  sesler: [[0.6, "tik"], [5.0, "tik"], [10.4, "olumsuz"], [13.4, "gecis"], [20.8, "tik"], [22.2, "gecis"], [24.5, "basari"], [25.2, "tik"], [27.2, "gecis"]],
+  kontrol: [2.6, 6.8, 12.4, 16.0, 19.6, 21.6, 23.2, 26.2, 29.6, S + 4.4],
+};
+window.render = (t) => { $("marka").style.color = "#0b2c4d"; govde(Math.min(t, S - 0.001)); vitrin(t - S); if (t >= S) $("marka").style.color = "#fff"; };
 </script>

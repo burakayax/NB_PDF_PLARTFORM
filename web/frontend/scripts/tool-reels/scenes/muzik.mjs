@@ -18,9 +18,9 @@ export const PARCALAR = {
   "grayscale-pdf": [92, -3, ["ii7", "V7", "Imaj", "vi"], "bossa", 17],
   "flatten-pdf": [108, 1, ["I", "V", "vi", "IV"], "ukulele", 23],
   "pdf-to-word": [80, 2, ["vi", "IVmaj", "Imaj", "V"], "cozulme", 563],
-  "pdf-to-ppt": [124, 3, ["vi", "V", "IV", "V"], "dans", 29],
+  "pdf-to-ppt": [118, -3, ["vi", "ii7", "V7", "Imaj"], "disko", 619],
   "word-to-pdf": [116, -6, ["i", "i", "iv", "V7"], "tango", 569],
-  "excel-to-pdf": [110, 4, ["I", "bVII", "IV", "I"], "funk", 37],
+  "excel-to-pdf": [122, 2, ["I", "IV", "vi", "V"], "kilit-ritmi", 613],
   "ppt-to-pdf": [106, -5, ["IV", "I", "V", "vi"], "indie", 41],
   "pdf-to-text": [94, 5, ["Imaj", "vi", "ii7", "V7"], "bossa", 43],
   "pdf-to-pdfa": [88, -2, ["I", "V", "IV", "I"], "vals", 47],
@@ -29,9 +29,9 @@ export const PARCALAR = {
   "extract-images": [120, 2, ["IV", "V", "vi", "I"], "marimba", 61],
   "resize-pdf": [98, 3, ["I", "ii", "IV", "V"], "marimba", 67],
   "flip-pdf": [126, -1, ["I", "bVII", "IV", "V"], "ukulele", 71],
-  encrypt: [90, -4, ["vi", "iii", "IV", "V"], "arpej", 73],
+  encrypt: [110, -6, ["i", "i", "VI", "VII"], "nabiz", 641],
   "unlock-pdf": [116, 1, ["IV", "I", "ii", "V"], "funk", 79],
-  "pdf-to-image": [122, -2, ["I", "IV", "ii", "V"], "indie", 83],
+  "pdf-to-image": [96, 4, ["IVmaj", "I", "ii7", "V"], "ucus", 617],
   "image-to-pdf": [138, 1, ["I", "V7", "V7", "I"], "polka", 577],
   "alternate-mix-pdf": [100, -1, ["I", "V", "ii", "IV"], "bossa", 97],
   "gorsel-boyutlandir": [116, -3, ["IVmaj", "I", "ii7", "V"], "indie", 101],
@@ -40,9 +40,9 @@ export const PARCALAR = {
   "form-doldur": [104, 5, ["I", "IV", "V", "IV"], "arpej", 109],
   "taranmis-pdf-ocr": [104, 4, ["i", "VI", "iv", "V7"], "mekanik", 571],
   split: [132, -2, ["I", "vi", "ii7", "V7"], "swing", 557],
-  "rotate-pdf": [123, 5, ["vi", "IV", "I", "V"], "ukulele", 131],
-  "delete-pages": [99, -5, ["ii", "V", "I", "vi"], "funk", 137],
-  "organize-pdf": [111, 3, ["I", "ii", "iii", "IV"], "dans", 139],
+  "rotate-pdf": [78, 5, ["I", "IV", "I", "V"], "reggae", 601],
+  "delete-pages": [94, -5, ["i", "VI", "iv", "V7"], "kule", 599],
+  "organize-pdf": [100, 0, ["I", "ii", "IV", "V"], "basamak", 607],
   "belge-tara": [105, -1, ["IV", "V", "I", "vi"], "indie", 149],
   "pdf-imzala": [120, -4, ["I", "iii", "IVmaj", "I"], "ray", 593],
   "pdf-yorumla": [95, -2, ["vi", "ii", "IV", "V"], "arpej", 157],
@@ -105,8 +105,8 @@ export const PARCALAR = {
   "pdf-ust-alt-bilgi": [109, 1, ["IV", "I", "vi", "V"], "marimba", 271],
   "pdf-sesli-oku": [82, 2, ["I", "iii", "IVmaj", "V"], "vals", 277],
   "ai-fotograf-studyosu": [123, -2, ["Imaj", "vi", "IV", "V"], "dans", 281],
-  watermark: [111, -5, ["vi", "ii", "IV", "V"], "funk", 283],
-  "page-numbers": [121, 4, ["I", "IV", "V", "vi"], "marimba", 293],
+  watermark: [72, -1, ["Imaj", "vi", "IVmaj", "iii"], "damla", 631],
+  "page-numbers": [90, 3, ["ii7", "V7", "Imaj", "I7"], "lobi", 643],
   "pdf-yatay-yap": [101, -2, ["IV", "bVII", "I", "V"], "indie", 307],
   "hassas-veri-gizle": [93, -4, ["vi", "ii7", "iii", "V"], "arpej", 311],
   "pdf-duzenle": [76, 3, ["Imaj", "iii", "IVmaj", "ii7"], "salon", 587],
@@ -213,6 +213,83 @@ const OZEL = {
     if ([2, 6, 9, 14].includes(i)) s.tel(t, a[(i + 1) % 4] + 12, dolu ? 0.1 : 0.07, 0.8, 0.35);
     if (nota && dolu) s.marimba(t, nota + 12, 0.11, -0.3);
     if (dolu && i === 12) s.alkis(t, 0.2);
+  },
+  // kule: seyrek tahta vuruşları gerilim kurar, çözümde bas oturur
+  kule({ s, t, i, a, kok, ton, dolu, nota }) {
+    if (i === 0 || i === 7) s.tahta(t, 0.13, 67 + ton, -0.3);
+    if (i === 12) s.tahta(t, 0.09, 74 + ton, 0.3);
+    if (i === 0) { s.bas(t, kok, 0.24, 0.9); s.akor(t, a, 0.035, 1.6); }
+    if (i === 8) s.tom(t, 43 + ton, 0.16);
+    if (nota) s.tel(t, nota, dolu ? 0.12 : 0.075, 0.7, 0.2);
+    if (dolu) { if (i % 8 === 0) s.kick(t, 0.44); if (i === 4 || i === 12) s.alkis(t, 0.24); if (i % 4 === 2) s.marimba(t, a[(i >> 2) % 4] + 12, 0.07, 0.35); if (i === 10) s.bas(t, kok + 7, 0.18, 0.3); }
+  },
+  // reggae: boşlukta vuran akor, tembel bas
+  reggae({ s, t, i, a, kok, dolu, nota }) {
+    if (i === 4 || i === 12) { s.akor(t, a, dolu ? 0.11 : 0.075, 0.16); s.kick(t, dolu ? 0.42 : 0.26); }
+    if ([0, 3, 10, 11].includes(i)) s.bas(t, kok + (i === 10 ? 7 : 0), 0.28, i === 0 ? 0.35 : 0.18);
+    if (i % 4 === 2) s.tahta(t, 0.06, 90);
+    if (dolu && i === 12) s.alkis(t, 0.2);
+    if (nota) s.marimba(t, nota, dolu ? 0.13 : 0.08, -0.3);
+  },
+  // basamak: her ölçüde tırmanan marimba dizisi
+  basamak({ s, t, i, a, kok, ton, dolu }) {
+    const dizi = [60, 62, 64, 65, 67, 69, 71, 72];
+    if (i % 2 === 0 && (dolu || i < 8)) s.marimba(t, dizi[i / 2] + ton + (dolu ? 12 : 0), 0.09 + i * 0.003, (i - 8) * 0.06);
+    if (i === 0) { s.akor(t, a, 0.05, 1.7); s.bas(t, kok, 0.25, 0.5); }
+    if (i === 8) s.bas(t, kok + 7, 0.19, 0.4);
+    if (i % 8 === 0) s.kick(t, dolu ? 0.46 : 0.28);
+    if (dolu && (i === 4 || i === 12)) s.alkis(t, 0.24);
+    if (dolu && i % 4 === 2) s.tel(t, a[(i >> 2) % 4], 0.07, 0.4, 0.4);
+  },
+  // kilit-ritmi: parçaları birbirine geçen tel ve tahta
+  "kilit-ritmi"({ s, t, i, a, kok, ton, dolu, nota }) {
+    if ([0, 3, 5, 8, 11, 13].includes(i)) s.tel(t, a[[0, 2, 1, 3, 2, 1][[0, 3, 5, 8, 11, 13].indexOf(i)]] + 12, dolu ? 0.12 : 0.08, 0.3, i % 2 ? 0.4 : -0.4);
+    if ([2, 6, 10, 14, 15].includes(i)) s.tahta(t, i === 15 ? 0.04 : 0.07, 81 + ton, i % 4 ? 0.3 : -0.3);
+    if (i === 0 || i === 6 || i === 10) s.kick(t, dolu ? 0.48 : 0.3);
+    if (i === 0 || i === 3 || i === 8) s.bas(t, kok + (i === 8 ? 12 : 0), 0.23, 0.2);
+    if (dolu && (i === 4 || i === 12)) s.alkis(t, 0.28);
+    if (dolu && nota) s.epiyano(t, nota, 0.09, 0.4);
+  },
+  // uçuş: geniş, süzülen akorlar ve yükselen ezgi
+  ucus({ s, t, i, o, a, kok, ton, dolu, nota }) {
+    if (i === 0) { s.ped(t, 2.6, a, 0.024); s.bas(t, kok, 0.2, 1.2); }
+    if (i % 3 === 0) s.tel(t, a[(i / 3) % 4] + (i > 8 ? 12 : 0), 0.085, 1.1, ((i % 9) - 4) * 0.12);
+    if (nota) s.epiyano(t, nota + 12, dolu ? 0.1 : 0.07, 1.1, -0.2);
+    if (dolu) { if (i === 0 || i === 10) s.kick(t, 0.4); if (i === 8) s.alkis(t, 0.22); if (i % 2 === 0) s.tahta(t, 0.03, 94 + ton); if (i === 14 && o % 2) s.marimba(t, a[3] + 24, 0.08, 0.5); }
+  },
+  // disko: dört vuruş, oktav bas
+  disko({ s, t, i, a, kok, ton, dolu, nota }) {
+    if (i % 4 === 0) s.kick(t, dolu ? 0.5 : 0.3);
+    if (i % 4 === 2) { s.tahta(t, dolu ? 0.1 : 0.06, 96 + ton); s.bas(t, kok + 12, 0.2, 0.14); }
+    if (i % 4 === 0) s.bas(t, kok, 0.23, 0.16);
+    if (i === 4 || i === 12) s.alkis(t, dolu ? 0.3 : 0.14);
+    if (i === 3 || i === 10) s.akor(t, a, dolu ? 0.095 : 0.06, 0.35);
+    if (dolu && nota) s.tel(t, nota + 12, 0.1, 0.35, -0.35);
+  },
+  // damla: ağır su damlaları ve derin bas
+  damla({ s, t, i, o, a, kok, dolu, nota }) {
+    if (i === 0) { s.bas(t, kok, 0.28, 1.3); s.ped(t, 3.2, a, 0.018); }
+    if ([0, 5, 7, 11].includes(i)) { const n = a[(i + o) % 4] + 24; s.marimba(t, n, 0.09, i % 2 ? 0.5 : -0.5); s.marimba(t + 0.19, n, 0.04, i % 2 ? -0.5 : 0.5); }
+    if (nota) s.epiyano(t, nota, dolu ? 0.1 : 0.065, 1.3, 0.1);
+    if (dolu) { if (i === 8) { s.kick(t, 0.42); s.alkis(t, 0.14); } if (i === 0) s.kick(t, 0.3); if (i % 4 === 2) s.tel(t, a[(i >> 2) % 4] + 12, 0.06, 0.7, 0.3); }
+  },
+  // nabız: yürek atışı gibi bas, kısa ve gizemli notalar
+  nabiz({ s, t, i, a, kok, ton, dolu, nota }) {
+    if (i === 0 || i === 2 || i === 8 || i === 10) s.bas(t, kok, i % 8 ? 0.17 : 0.27, 0.16);
+    if (i === 0 || i === 8) s.kick(t, dolu ? 0.46 : 0.3);
+    if ([3, 6, 9, 12, 14].includes(i)) s.tel(t, a[i % 4] + 12, dolu ? 0.1 : 0.065, 0.25, i % 2 ? 0.45 : -0.45);
+    if (i % 2 === 1 && dolu) s.tahta(t, 0.032, 98 + ton);
+    if (i === 0) s.akor(t, a, 0.04, 1.4);
+    if (dolu && (i === 4 || i === 12)) s.alkis(t, 0.26);
+    if (nota && dolu) s.marimba(t, nota + 12, 0.08, 0);
+  },
+  // lobi: asansör salonu cazı, yumuşak piyano ve yürüyen bas
+  lobi({ s, t, i, o, a, kok, dolu, nota }) {
+    if (i % 4 === 0) s.bas(t, kok + [0, 7, 9, 5][(i / 4 + o) % 4], 0.22, 0.35);
+    if (i === 0 || i === 7) s.akor(t, a, dolu ? 0.075 : 0.055, i ? 0.5 : 1.0);
+    if (i % 4 === 2 || i % 8 === 7) s.tahta(t, 0.04, 93);
+    if (nota) s.marimba(t, nota + 12, dolu ? 0.11 : 0.075, 0.25);
+    if (dolu) { if (i === 0) s.kick(t, 0.3); if (i === 12) s.alkis(t, 0.16); if (i === 10) s.epiyano(t, a[3] + 12, 0.08, 0.8, -0.3); }
   },
 };
 
