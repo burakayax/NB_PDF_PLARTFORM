@@ -3,6 +3,7 @@ import {
   ArrowRight, BadgeCheck, CircleUserRound, Clapperboard, Facebook, GraduationCap, IdCard, Image as ImageIcon, Instagram, Link2,
   Linkedin, Loader2, Monitor, PanelTop, PencilRuler, Plane, RectangleVertical, Ruler, Smartphone, Square,
   Check, LayoutGrid, Lock, LockOpen, Twitter, Youtube, type LucideIcon,
+  X,
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
@@ -106,6 +107,18 @@ export function ImageResizeTool({ language }: { language: Language }) {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const settingsRef = useRef<HTMLDivElement>(null);
+  const helpRef = useRef<HTMLDivElement>(null);
+  // Açıklama kutusu dışarı tıklayınca ya da Esc ile kapanır.
+  useEffect(() => {
+    if (!fitHelp) return;
+    // Kutu ekranın altında kalırsa tamamı görünecek kadar kaydır.
+    helpRef.current?.querySelector('[role="dialog"]')?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    const onDown = (e: PointerEvent) => { if (!helpRef.current?.contains(e.target as Node)) setFitHelp(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setFitHelp(false); };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("pointerdown", onDown); document.removeEventListener("keydown", onKey); };
+  }, [fitHelp]);
 
 
   useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
@@ -289,7 +302,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
   const fitChoices: { id: FitMode; title: string; text: string; img: string }[] = [
     { id: "cover", title: tr ? "Kenarları kes" : "Crop the edges", text: tr ? "Boşluk kalmaz, kenarlardan biraz gider. Önerilen." : "No gaps; a bit is lost at the edges. Recommended.", img: "object-cover" },
     { id: "contain", title: tr ? "Boşluk ekle" : "Add bands", text: tr ? "Fotoğrafın tamamı görünür, kalan yer boyanır." : "The whole photo shows; the rest is filled with colour.", img: "object-contain" },
-    { id: "stretch", title: tr ? "Sündür" : "Stretch", text: tr ? "Hiçbir yeri kesilmez ama yüzler yamulur." : "Nothing is cut, but faces get distorted.", img: "object-fill" },
+    { id: "stretch", title: tr ? "Yamultup sığdır" : "Stretch", text: tr ? "Hiçbir yeri kesilmez ama görüntü basık ya da uzamış görünür." : "Nothing is cut, but faces get distorted.", img: "object-fill" },
   ];
 
   return (
@@ -434,32 +447,52 @@ export function ImageResizeTool({ language }: { language: Language }) {
 
             {shapeDiffers && previewUrl ? (
               <div className="field--full space-y-2">
-                <div className="flex items-center gap-2">
+                <div ref={helpRef} className="relative flex w-fit max-w-full items-center gap-2">
                   <p className="text-[14px] font-extrabold text-slate-100">{tr ? "Fotoğrafınız bu ölçüye tam sığmıyor. Nasıl olsun?" : "Your photo does not fit this size exactly. How should it look?"}</p>
                   <button
                     type="button"
                     onClick={() => setFitHelp((v) => !v)}
                     aria-expanded={fitHelp}
                     aria-label={tr ? "Bu ne demek?" : "What does this mean?"}
-                    className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-teal-300/60 text-[14px] font-extrabold text-teal-300 transition hover:bg-teal-400/15"
+                    className={`flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-teal-300/60 text-[14px] font-extrabold transition ${fitHelp ? "bg-teal-300 text-slate-900" : "text-teal-300 hover:bg-teal-400/15"}`}
                   >
                     ?
                   </button>
+                  {fitHelp && srcDims ? (
+                    <div role="dialog" aria-label={tr ? "Neden soruyoruz?" : "Why are we asking?"} className="absolute right-0 top-full z-30 mt-3 w-[20rem] max-w-full rounded-2xl border border-teal-300/30 bg-slate-900 p-4 text-left shadow-[0_24px_60px_-12px_rgba(0,0,0,0.75)]">
+                      <span aria-hidden className="absolute -top-[7px] right-2 h-3 w-3 rotate-45 border-l border-t border-teal-300/30 bg-slate-900" />
+                      <div className="flex items-center justify-between gap-3">
+                        <p className="text-[14px] font-extrabold text-teal-300">{tr ? "Neden soruyoruz?" : "Why are we asking?"}</p>
+                        <button type="button" onClick={() => setFitHelp(false)} aria-label={tr ? "Kapat" : "Close"} className="-m-1 cursor-pointer rounded-lg p-1 text-slate-400 transition hover:bg-white/10 hover:text-white">
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
+                      <div className="mt-3 grid grid-cols-2 gap-2">
+                        {[
+                          { title: tr ? "Fotoğrafınız" : "Your photo", w: srcDims.w, h: srcDims.h },
+                          { title: tr ? "İstediğiniz" : "You want", w: width, h: height },
+                        ].map((box) => (
+                          <div key={box.title} className="flex flex-col items-center gap-1.5 rounded-xl bg-white/[0.05] px-2 py-3">
+                            <div className="flex h-10 items-center justify-center">
+                              <div aria-hidden className="rounded-[3px] border-2 border-teal-300/80 bg-teal-300/15" style={box.w >= box.h ? { width: 40, height: Math.max(8, (40 * box.h) / box.w) } : { height: 40, width: Math.max(8, (40 * box.w) / box.h) }} />
+                            </div>
+                            <p className="text-[12px] font-bold text-slate-100">{box.title}</p>
+                            <p className="text-[11.5px] text-slate-400">{shapeName(box.w, box.h)} · {box.w} × {box.h}</p>
+                          </div>
+                        ))}
+                      </div>
+                      <p className="mt-3 text-[13px] leading-relaxed text-slate-200">
+                        {tr ? "İkisinin biçimi farklı. Bir resmi, kendisine uymayan bir çerçeveye koymak gibi: olduğu gibi oturmaz." : "The two shapes differ. Like putting a picture into a frame that does not match: it will not sit as it is."}
+                      </p>
+                      <p className="mt-2.5 text-[13px] leading-relaxed text-slate-200">
+                        {tr ? "Alttaki üç küçük resim, sonucu sizin fotoğrafınızla gösteriyor. Beğendiğinize tıklamanız yeterli." : "The three small pictures below show the result with your own photo. Just tap the one you like."}
+                      </p>
+                      <p className="mt-3 border-t border-white/10 pt-3 text-[12.5px] font-semibold leading-relaxed text-amber-300">
+                        {tr ? "Emin değilseniz «Kenarları kes» seçili kalsın." : "Not sure? Keep “Crop the edges”."}
+                      </p>
+                    </div>
+                  ) : null}
                 </div>
-                {fitHelp && srcDims ? (
-                  <div role="note" className="rounded-xl border border-teal-300/40 bg-teal-400/10 p-3 text-[13px] leading-relaxed text-slate-200">
-                    <p>
-                      {tr
-                        ? `Sizin fotoğrafınız ${shapeName(srcDims.w, srcDims.h)} (${srcDims.w} × ${srcDims.h}), istediğiniz ölçü ise ${shapeName(width, height)} (${width} × ${height}). İkisinin biçimi farklı: geniş bir resmi dar bir çerçeveye koymak gibi, olduğu gibi oturmaz.`
-                        : `Your photo is ${shapeName(srcDims.w, srcDims.h)} (${srcDims.w} × ${srcDims.h}) and the size you want is ${shapeName(width, height)} (${width} × ${height}). The shapes differ, like putting a wide picture into a narrow frame.`}
-                    </p>
-                    <p className="mt-1.5">
-                      {tr
-                        ? "Aşağıdaki üç resim, sonucun nasıl görüneceğini sizin fotoğrafınızla gösteriyor. Beğendiğinize tıklayın. Emin değilseniz «Kenarları kes» seçili kalsın."
-                        : "The three pictures below show the result using your own photo. Tap the one you like. If unsure, keep “Crop the edges”."}
-                    </p>
-                  </div>
-                ) : null}
                 <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label={tr ? "Fotoğraf ölçüye nasıl uysun" : "How the photo fits"}>
                   {fitChoices.map((ch) => {
                     const on = fit === ch.id;

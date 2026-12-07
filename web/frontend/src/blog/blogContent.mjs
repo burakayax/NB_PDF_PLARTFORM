@@ -5967,12 +5967,12 @@ export const BLOG_POSTS = [
         ] },
         { t: "tip", x: "Tek bir görselle birden çok platforma çıkacaksanız 1080 × 1350 (4:5) ile başlayın: kareye de 9:16'ya da temiz kırpılır." },
 
-        { t: "h2", x: "Üç farklı yol: Kenarları kes, Boşluk ekle, Sündür" },
+        { t: "h2", x: "Üç farklı yol: Kenarları kes, Boşluk ekle, Yamultup sığdır" },
         { t: "p", x: "Görselinizin oranı hedef ölçüyle aynı değilse bir karar vermek gerekir. Üç yol vardır:" },
         { t: "ul", items: [
           "Kenarları kes: Ölçüyü tam doldurur, taşan kenarlar ortadan kırpılır. Fotoğraflar için en doğal seçim.",
           "Boşluk ekle: Görselin tamamı görünür, artan yerler seçtiğiniz renkle dolar. Ürün görseli, logo ve afiş gibi hiçbir yeri kesilmemesi gerekenler için.",
-          "Sündür: Oranı bozarak tam ölçüye çeker. Yüz ve metin içeren görsellerde kullanmayın — görüntü yayvanlaşır.",
+          "Yamultup sığdır: Oranı bozarak tam ölçüye çeker. Yüz ve metin içeren görsellerde kullanmayın — görüntü yayvanlaşır.",
         ] },
 
         { t: "h2", x: "Kalite nasıl korunur?" },
@@ -5987,7 +5987,7 @@ export const BLOG_POSTS = [
         { t: "steps", items: [
           { title: "Görseli ekleyin", x: "JPG, PNG veya WebP dosyanızı sürükleyip bırakın. Dosya cihazınızdan çıkmaz." },
           { title: "Ölçüyü seçin", x: "Hazır sosyal medya ölçülerinden birini seçin ya da genişlik-yüksekliği kendiniz yazın. «Orantılı» açıkken bir kenarı yazmanız yeter." },
-          { title: "Oturtma biçimini belirleyin", x: "Kenarları kes, Boşluk ekle ya da Sündür. «Boşluk ekle» seçeneğinde boşlukların rengini de seçebilirsiniz." },
+          { title: "Oturtma biçimini belirleyin", x: "Kenarları kes, Boşluk ekle ya da Yamultup sığdır. «Boşluk ekle» seçeneğinde boşlukların rengini de seçebilirsiniz." },
           { title: "Boyutlandırın ve indirin", x: "Boyutlandır deyin ve sonucu indirin. Fotoğraf, yüklediğiniz dosya türünde iner; türünü değiştirmek isterseniz Resim Dönüştürücü aracını kullanın." },
         ] },
         { t: "cta", title: "Fotoğraf Boyutlandır", x: "Bir görsel yükleyin — istediğiniz piksel ölçüsüne net biçimde gelsin.", btn: "Aracı aç", tool: "/tools/gorsel-boyutlandir" },
