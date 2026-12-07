@@ -4,7 +4,7 @@ import { logger } from "../../lib/file-log.js";
 import { logLoginAttempt } from "../../lib/app-logger.js";
 import {
   ADMIN_2FA_COOKIE,
-  ADMIN_2FA_PROOF_HOURS,
+  proofHours,
   hasValidProof,
   isAdmin2faEnabled,
   maskEmail,
@@ -49,7 +49,7 @@ export async function adminTwoFactorVerifyController(request: Request, response:
   const p = verifyPendingToken(body.pendingToken);
   let proof: string;
   try {
-    proof = await verifyAdminCode(p.userId, typeof body.code === "string" ? body.code : "");
+    proof = await verifyAdminCode(p.userId, typeof body.code === "string" ? body.code : "", p.rememberMe);
   } catch (error) {
     logger.warn("auth", "admin-2fa: yanlış/süresi geçmiş kod", { userId: p.userId, ip: request.ip });
     logLoginAttempt({ outcome: "failure", reason: "admin_2fa_bad_code", userId: p.userId, httpStatus: 400, ip: request.ip });
@@ -64,7 +64,7 @@ export async function adminTwoFactorVerifyController(request: Request, response:
   response.cookie(ADMIN_2FA_COOKIE, proof, {
     ...getCookieOptions(),
     path: "/",
-    maxAge: ADMIN_2FA_PROOF_HOURS * 60 * 60 * 1000,
+    maxAge: proofHours(p.rememberMe) * 60 * 60 * 1000,
   });
   logLoginAttempt({ outcome: "success", reason: "admin_2fa_ok", userId: p.userId, email: session.user.email, ip: request.ip });
   logger.info("auth", "admin-2fa: doğrulandı, oturum açıldı", { userId: p.userId });

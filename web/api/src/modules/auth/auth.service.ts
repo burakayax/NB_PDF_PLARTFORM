@@ -864,7 +864,8 @@ export async function loginUser(
   }
 
   // ADMIN hesabı yalnız Google ile girer (şifreyle giriş kapalı; yalnız geliştirmede bayrakla açılır).
-  if (adminNeedsSecondFactor(user) && !adminPasswordLoginAllowed()) {
+  // Şifre kapısı 2FA acil anahtarından BAĞIMSIZDIR: ADMIN_2FA_DISABLED şifreyle girişi açmaz.
+  if ((user.role === "ADMIN" || isAdminUser(user)) && !adminPasswordLoginAllowed()) {
     authLog.warn("login rejected: admin password login disabled", { userId: user.id });
     throw new HttpError(401, "Invalid email or password.");
   }

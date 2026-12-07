@@ -291,3 +291,70 @@ describe("uç noktalar (denetleyici düzeyi)", () => {
     await expect(ctl.refreshController(fakeReq({}, { nbpdf_refresh_token: s.refreshToken }), fakeRes())).rejects.toMatchObject({ statusCode: 401 });
   });
 });
+
+describe("denetim düzeltmeleri", () => {
+  it("ADMIN_2FA_DISABLED=true şifreyle yönetici girişini AÇMAZ", async () => {
+    process.env.ADMIN_2FA_DISABLED = "true";
+    await expect(auth.loginUser({ email: ADMIN.email, password: "dogru-sifre" } as any, undefined, BILGI)).rejects.toMatchObject({ statusCode: 401 });
+    expect(depo).toHaveLength(0);
+  });
+
+  it("paralel yanlış denemeler 5 sınırını aşamaz; sonra doğru kod da geçmez", async () => {
+    await a2.sendAdminCode(ADMIN);
+    const c = kod();
+    const yanlis = c === "000000" ? "111111" : "000000";
+    const sonuc = await Promise.allSettled(Array.from({ length: 20 }, () => a2.verifyAdminCode(ADMIN.id, yanlis)));
+    expect(sonuc.every((r) => r.status === "rejected")).toBe(true);
+    const kayit = [...ayar.entries()].find(([k]) => k.startsWith("admin2fa.code."))![1] as any;
+    expect(kayit.attempts).toBeLessThanOrEqual(5);
+    await expect(a2.verifyAdminCode(ADMIN.id, c)).rejects.toThrow();
+  });
+
+  it("paralel DOĞRU kod isteklerinden yalnız biri kabul edilir (tek kullanım)", async () => {
+    await a2.sendAdminCode(ADMIN);
+    const c = kod();
+    const sonuc = await Promise.allSettled(Array.from({ length: 5 }, () => a2.verifyAdminCode(ADMIN.id, c)));
+    expect(sonuc.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+  });
+
+  it("kanıt çerezi: beni hatırla yoksa 12 saat, varsa 7 gün", async () => {
+    const dec = (t: string) => {
+      const p = JSON.parse(Buffer.from(t.split(".")[1]!, "base64url").toString());
+      return (p.exp - p.iat) / 3600;
+    };
+    await a2.sendAdminCode(ADMIN);
+    expect(dec(await a2.verifyAdminCode(ADMIN.id, kod(), false))).toBe(12);
+    vi.useFakeTimers();
+    vi.advanceTimersByTime(2 * 60 * 60 * 1000);
+    await a2.sendAdminCode(ADMIN);
+    expect(dec(await a2.verifyAdminCode(ADMIN.id, kod(), true))).toBe(168);
+  });
+
+  it("uyarı e-postası: HTML enjeksiyonu kaçışlanır / geçersiz değerler atılır", async () => {
+    await a2.notifyAdminSuspicious({
+      reason: "<script>x</script>",
+      ip: '1.2.3.4"><a href=http://evil>',
+      headers: { "cf-ipcity": '<a href="http://evil">Ankara</a>', "cf-ipcountry": "TR" },
+      to: "admin@example.test",
+    });
+    const m = postalar.at(-1)!;
+    expect(m.text).not.toContain("evil");
+    expect(m.text).not.toContain("<a ");
+    expect(m.text).not.toContain("<script>");
+    expect(m.text).toContain("bilinmiyor");
+    expect(m.text).toContain("TR");
+  });
+
+  it("uyarı e-postası: saatte en çok 5 (genel tavan, kalıcı kayıtla); aşınca gönderilmez", async () => {
+    vi.useFakeTimers();
+    for (let i = 0; i < 8; i++) {
+      await a2.notifyAdminSuspicious({ reason: "r", ip: `9.9.9.${i + 1}`, to: "admin@example.test" });
+    }
+    expect(postalar.filter((p) => p.subject.includes("şüpheli"))).toHaveLength(5);
+    // süreç yeniden başladı gibi: bellek sıfırlansa da tavan veritabanında durur
+    a2._resetAdminAlerts();
+    expect(await a2.notifyAdminSuspicious({ reason: "r", ip: "8.8.8.8", to: "admin@example.test" })).toBe(false);
+    vi.advanceTimersByTime(61 * 60 * 1000);
+    expect(await a2.notifyAdminSuspicious({ reason: "r", ip: "8.8.8.8", to: "admin@example.test" })).toBe(true);
+  });
+});

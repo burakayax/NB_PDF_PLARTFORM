@@ -1,4 +1,7 @@
 import crypto from "node:crypto";
+import { isIP } from "node:net";
+import { escapeHtml } from "../../lib/email-html.js";
+import { logger } from "../../lib/file-log.js";
 import jwt from "jsonwebtoken";
 import { env } from "../../config/env.js";
 import { HttpError } from "../../lib/http-error.js";
@@ -23,6 +26,9 @@ import { getSettingDirect, setSetting } from "../../lib/site-config.service.js";
 export const ADMIN_2FA_COOKIE = "nb_admin_2fa";
 /** Kanıt çerezi ömrü: yönetici oturumu yenilenirken (refresh) de aranır; süre dolunca kod yeniden istenir. */
 export const ADMIN_2FA_PROOF_HOURS = 24 * 7;
+/** "Beni hatırla" yoksa kanıt kısa ömürlüdür. */
+export const ADMIN_2FA_PROOF_HOURS_SHORT = 12;
+export const proofHours = (rememberMe: boolean) => (rememberMe ? ADMIN_2FA_PROOF_HOURS : ADMIN_2FA_PROOF_HOURS_SHORT);
 const CODE_TTL_MS = 10 * 60 * 1000;
 const RESEND_COOLDOWN_MS = 60 * 1000;
 const MAX_SENDS_PER_HOUR = 5;
@@ -57,7 +63,27 @@ async function readRecord(userId: string): Promise<CodeRecord | null> {
   return raw as CodeRecord;
 }
 
-export async function sendAdminCode(user: { id: string; email: string }, ip?: string): Promise<{ cooldownSeconds: number }> {
+/** Aynı yönetici için kod gönderme/doğrulama işlemleri sırayla çalışır (eşzamanlı denemeyle 5 sınırı aşılamaz). */
+const locks = new Map<string, Promise<unknown>>();
+function withLock<T>(userId: string, fn: () => Promise<T>): Promise<T> {
+  const prev = locks.get(userId) ?? Promise.resolve();
+  const next = prev.then(fn, fn);
+  const tail = next.then(
+    () => undefined,
+    () => undefined,
+  );
+  locks.set(userId, tail);
+  void tail.then(() => {
+    if (locks.get(userId) === tail) locks.delete(userId);
+  });
+  return next;
+}
+
+export function sendAdminCode(user: { id: string; email: string }, ip?: string): Promise<{ cooldownSeconds: number }> {
+  return withLock(user.id, () => sendAdminCodeUnlocked(user, ip));
+}
+
+async function sendAdminCodeUnlocked(user: { id: string; email: string }, ip?: string): Promise<{ cooldownSeconds: number }> {
   const now = Date.now();
   const prev = await readRecord(user.id);
   const sends = (prev?.sends ?? []).filter((t) => now - t < 60 * 60 * 1000);
@@ -100,7 +126,11 @@ export async function sendAdminCode(user: { id: string; email: string }, ip?: st
 }
 
 /** Kod doğruysa imzalı kanıt döner; yanlış/süresi geçmiş/tükenmişse HttpError. */
-export async function verifyAdminCode(userId: string, rawCode: string): Promise<string> {
+export function verifyAdminCode(userId: string, rawCode: string, rememberMe = true): Promise<string> {
+  return withLock(userId, () => verifyAdminCodeUnlocked(userId, rawCode, rememberMe));
+}
+
+async function verifyAdminCodeUnlocked(userId: string, rawCode: string, rememberMe: boolean): Promise<string> {
   const generic = () => new HttpError(400, "Kod hatalı veya süresi dolmuş.");
   const digits = String(rawCode ?? "").replace(/\s/g, "");
   if (!/^\d{6}$/.test(digits)) throw generic();
@@ -117,7 +147,7 @@ export async function verifyAdminCode(userId: string, rawCode: string): Promise<
 
   // Tek kullanımlık: doğrulanınca hemen iptal.
   await setSetting(key(userId), { ...rec, expiresAt: 0, attempts: MAX_ATTEMPTS });
-  return signProof(userId);
+  return signProof(userId, proofHours(rememberMe));
 }
 
 function proofSecret(): string {
@@ -125,8 +155,8 @@ function proofSecret(): string {
   return `${hmacKey()}:proof2`;
 }
 
-export function signProof(userId: string): string {
-  return jwt.sign({ typ: "admin2fa" }, proofSecret(), { subject: userId, expiresIn: `${ADMIN_2FA_PROOF_HOURS}h` });
+export function signProof(userId: string, hours: number = ADMIN_2FA_PROOF_HOURS): string {
+  return jwt.sign({ typ: "admin2fa" }, proofSecret(), { subject: userId, expiresIn: `${hours}h` });
 }
 
 /** Çerezdeki kanıt bu yöneticiye ait ve süresi dolmamış mı? */
@@ -191,6 +221,8 @@ export function maskEmail(email: string): string {
 
 const ALERT_WINDOW_MS = 15 * 60 * 1000;
 const alertedAt = new Map<string, number>();
+const ALERT_GLOBAL_KEY = "admin2fa.alerts.global";
+const MAX_ALERTS_PER_HOUR = 5;
 
 export function _resetAdminAlerts(): void {
   alertedAt.clear();
@@ -203,25 +235,46 @@ export async function notifyAdminSuspicious(opts: {
   to: string;
 }): Promise<boolean> {
   const now = Date.now();
-  const ipKey = opts.ip ?? "unknown";
+  const rawIp = (opts.ip ?? "").replace(/^::ffff:/, "");
+  const ip = isIP(rawIp) ? rawIp : "";
+  const ipKey = ip || "unknown";
   const last = alertedAt.get(ipKey);
   if (last !== undefined && now - last < ALERT_WINDOW_MS) return false;
   if (alertedAt.size > 5000) for (const [k, t] of alertedAt) if (now - t > ALERT_WINDOW_MS) alertedAt.delete(k);
   alertedAt.set(ipKey, now);
+
+  // GLOBAL tavan (veritabanında tutulur; yeniden başlatma/çoklu örnek sayacı sıfırlamaz): saatte en çok 5 uyarı e-postası.
+  // Aşılırsa e-posta yerine yalnız günlüğe yazılır. Bu sayaç kod e-postalarının kendi sayacından AYRIDIR.
+  try {
+    const rec = (await getSettingDirect(ALERT_GLOBAL_KEY)) as { times?: number[] } | null;
+    const times = (rec?.times ?? []).filter((t) => typeof t === "number" && now - t < 60 * 60 * 1000);
+    if (times.length >= MAX_ALERTS_PER_HOUR) {
+      logger.warn("auth", "admin-2fa: şüpheli giriş uyarısı saatlik tavan nedeniyle e-postasız (yalnız günlük)", { reason: opts.reason, ip: ipKey });
+      return false;
+    }
+    await setSetting(ALERT_GLOBAL_KEY, { times: [...times, now] });
+  } catch {
+    logger.warn("auth", "admin-2fa: uyarı sayacı okunamadı; e-posta gönderilmedi", { reason: opts.reason, ip: ipKey });
+    return false;
+  }
+
   const h = (n: string) => {
     const v = opts.headers?.[n];
-    const x = Array.isArray(v) ? v[0] : v;
-    return typeof x === "string" && x.trim() && x.length < 80 ? x.trim() : "";
+    const x = (Array.isArray(v) ? v[0] : v) ?? "";
+    // Yalnız harf, boşluk, tire; en çok 40 karakter (başlıklar kullanıcı denetimindedir).
+    return typeof x === "string" && /^[\p{L} -]{1,40}$/u.test(x.trim()) ? x.trim() : "";
   };
-  const place = [h("cf-ipcity"), h("cf-ipcountry")].filter(Boolean).join(", ");
+  const place = escapeHtml([h("cf-ipcity"), h("cf-ipcountry")].filter(Boolean).join(", "));
+  const ipShown = escapeHtml(ip || "bilinmiyor");
+  const reason = escapeHtml(opts.reason.slice(0, 200));
   const saat = new Date(now).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" });
   const text =
     `Yönetici hesabınıza şüpheli bir giriş denemesi yapıldı.
 
-Ne oldu: ${opts.reason}
+Ne oldu: ${reason}
 Zaman: ${saat}
 ` +
-    `IP: ${opts.ip ?? "bilinmiyor"}${place ? `
+    `IP: ${ipShown}${place ? `
 Tahmini yer: ${place}` : ""}
 
 ` +
@@ -229,9 +282,9 @@ Tahmini yer: ${place}` : ""}
   const html =
     `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#0f172a">` +
     `<h2 style="margin:0 0 12px">Yönetici hesabına şüpheli giriş denemesi</h2>` +
-    `<p style="margin:0 0 6px"><b>Ne oldu:</b> ${opts.reason}</p>` +
+    `<p style="margin:0 0 6px"><b>Ne oldu:</b> ${reason}</p>` +
     `<p style="margin:0 0 6px"><b>Zaman:</b> ${saat}</p>` +
-    `<p style="margin:0 0 6px"><b>IP:</b> ${opts.ip ?? "bilinmiyor"}${place ? ` · ${place}` : ""}</p>` +
+    `<p style="margin:0 0 6px"><b>IP:</b> ${ipShown}${place ? ` · ${place}` : ""}</p>` +
     `<p style="margin:16px 0 0;color:#b45309;font-size:13px">Bu siz değilseniz Google hesabınızın güvenliğini kontrol edin. Aynı adresten 15 dakika içinde yeni bildirim gönderilmez.</p></div>`;
   try {
     await sendMail({ to: opts.to, subject: "Yönetici hesabına şüpheli giriş denemesi", html, text });
