@@ -302,7 +302,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
   const fitChoices: { id: FitMode; title: string; text: string; img: string }[] = [
     { id: "cover", title: tr ? "Kenarları kes" : "Crop the edges", text: tr ? "Boşluk kalmaz, kenarlardan biraz gider. Önerilen." : "No gaps; a bit is lost at the edges. Recommended.", img: "object-cover" },
     { id: "contain", title: tr ? "Boşluk ekle" : "Add bands", text: tr ? "Fotoğrafın tamamı görünür, kalan yer boyanır." : "The whole photo shows; the rest is filled with colour.", img: "object-contain" },
-    { id: "stretch", title: tr ? "Yamultup sığdır" : "Stretch", text: tr ? "Hiçbir yeri kesilmez ama görüntü basık ya da uzamış görünür." : "Nothing is cut, but faces get distorted.", img: "object-fill" },
+    { id: "stretch", title: tr ? "Esneterek sığdır" : "Stretch", text: tr ? "Hiçbir yer kesilmez; görüntünün oranı bozulur, basık ya da uzun görünebilir." : "Nothing is cut, but faces get distorted.", img: "object-fill" },
   ];
 
   return (
