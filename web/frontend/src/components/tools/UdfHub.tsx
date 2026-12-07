@@ -30,9 +30,12 @@ export function UdfModeTool({ language, mode }: { language: Language; mode: UdfH
 }
 
 /** Panel içi: tüm UDF / UYAP araçları tek yerde, üstte sekmelerle. */
-export function UdfHub({ language, initial = "udf-to-pdf" }: { language: Language; initial?: UdfHubMode }) {
+export function UdfHub({ language, initial }: { language: Language; initial?: UdfHubMode }) {
   const tr = language === "tr";
-  const [mode, setMode] = useState<UdfHubMode>(initial);
+  // Adresten gelen araç kendi sekmesiyle açılır (ör. /tools/dilekce-sablonlari).
+  const [mode, setMode] = useState<UdfHubMode>(
+    () => initial ?? TABS.find((t) => window.location.pathname.endsWith(`/${t.id}`))?.id ?? "udf-to-pdf",
+  );
   return (
     <div>
       <div role="tablist" className="mb-4 flex flex-wrap gap-2">
