@@ -161,7 +161,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
   };
 
   // Gerçek büyütme oranı (kırpma/boşluk hesaba katılır): yalnız fotoğraf gözle görülür esneyecekse uyarılır.
-  const plan = srcDims && width > 0 && height > 0 ? planGeometry(srcDims.w, srcDims.h, { width, height, fit }) : null;
+  const plan = srcDims && width > 0 && height > 0 ? planGeometry(srcDims.w, srcDims.h, { width, height, fit, format: "image/jpeg", quality: 1, background }) : null;
   const enlargeFactor = plan ? Math.max(plan.draw.w / plan.crop.w, plan.draw.h / plan.crop.h) : 1;
 
   const presetGroups: PickerGroup[] = useMemo(
