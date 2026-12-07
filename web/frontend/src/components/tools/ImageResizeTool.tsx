@@ -2,13 +2,13 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import {
   ArrowRight, BadgeCheck, CircleUserRound, Clapperboard, Facebook, GraduationCap, IdCard, Image as ImageIcon, Instagram, Link2,
   Linkedin, Loader2, Monitor, PanelTop, PencilRuler, Plane, RectangleVertical, Ruler, SlidersHorizontal, Smartphone, Square,
-  Twitter, Youtube, type LucideIcon,
+  Check, LayoutGrid, Twitter, Youtube, type LucideIcon,
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 import { Collapsible } from "../common/Collapsible";
 import { DropMenu } from "./photo/fields";
 import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
-import { PickerButton, PickerDialog, type PickerGroup, type PickerItem } from "../common/PickerDialog";
+import { PickerDialog, type PickerGroup, type PickerItem } from "../common/PickerDialog";
 import { useToolPageContext } from "../common/toolPageContext";
 import { PhotoFileCard, PhotoResultSummary } from "./photo/photoKit";
 import { ToolResultPanel } from "../common/ToolResultPanel";
@@ -35,13 +35,24 @@ const GROUP_ICONS: Record<string, LucideIcon> = {
 const PRESET_ICONS: Record<string, LucideIcon> = {
   custom: PencilRuler,
   osym: GraduationCap, "biyometrik-50x60": IdCard, "vize-35x45": Plane, "vesikalik-45x60": CircleUserRound,
-  "ig-square": Square, "ig-portrait": RectangleVertical, "ig-story": Smartphone,
+  "ig-square": Square, "ig-portrait": RectangleVertical, "ig-tall": RectangleVertical, "ig-story": Smartphone,
   "fb-shared": ImageIcon, "fb-cover": PanelTop, "fb-story": Smartphone,
   "x-post": ImageIcon, "x-header": PanelTop,
-  "li-post": Square, "li-cover": PanelTop,
+  "li-post": ImageIcon, "li-cover": PanelTop, "li-profile": CircleUserRound,
   "yt-thumb": Clapperboard, "yt-banner": PanelTop,
   "web-fullhd": Monitor, "web-og": Link2,
 };
+
+/** Sayfada tek tıkla seçilen sık ölçüler (id → kutudaki kısa ad). Gerisi "Tüm ölçüler" penceresinde. */
+const QUICK_PRESETS: { id: string; tr: string; en: string }[] = [
+  { id: "ig-square", tr: "Instagram kare", en: "Instagram square" },
+  { id: "ig-story", tr: "Hikâye / Reels", en: "Story / Reels" },
+  { id: "biyometrik-50x60", tr: "Biyometrik", en: "Biometric" },
+  { id: "vize-35x45", tr: "Vize fotoğrafı", en: "Visa photo" },
+  { id: "yt-thumb", tr: "YouTube resmi", en: "YouTube thumbnail" },
+  { id: "fb-shared", tr: "Facebook paylaşım", en: "Facebook share" },
+  { id: "web-fullhd", tr: "Web (Full HD)", en: "Web (Full HD)" },
+];
 
 /**
  * GÖRSEL BOYUTLANDIR — çalışma alanındaki diğer araçlarla AYNI kabuk:
@@ -296,18 +307,47 @@ export function ImageResizeTool({ language }: { language: Language }) {
             </div>
 
             <div className="field--full space-y-2">
-              <PickerButton
-                label={tr ? "Hazır ölçüler" : "Ready-made sizes"}
-                value={presetItems.find((it) => it.id === preset)?.name ?? ""}
-                placeholder={tr ? "Ne için kullanacaksınız? Seçin…" : "What is it for? Choose…"}
-                Icon={PRESET_ICONS[preset] ?? Ruler}
-                hint={
-                  tr
-                    ? "Örneğin Instagram, vize fotoğrafı ya da web sitesi. İstemezseniz aşağıya kendi ölçünüzü yazın."
-                    : "For example Instagram, a visa photo or a website. Or type your own size below."
-                }
-                onOpen={() => setPresetOpen(true)}
-              />
+              <p className="text-[14px] font-extrabold text-slate-100">{tr ? "Hazır ölçü seçin" : "Pick a ready-made size"}</p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label={tr ? "Hazır ölçüler" : "Ready-made sizes"}>
+                {[
+                  ...QUICK_PRESETS,
+                  // Pencereden seçilen ölçü hızlı listede yoksa burada da seçili görünsün.
+                  ...SIZE_PRESETS.filter((x) => x.id === preset && !QUICK_PRESETS.some((q) => q.id === preset)),
+                ].map((q) => {
+                  const p = SIZE_PRESETS.find((x) => x.id === q.id)!;
+                  const on = preset === q.id;
+                  const QIcon = PRESET_ICONS[q.id] ?? Ruler;
+                  return (
+                    <button
+                      key={q.id}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => applyPreset(q.id)}
+                      className={`flex min-h-[60px] cursor-pointer items-center gap-2.5 rounded-xl border-2 px-2.5 py-2 text-left transition ${
+                        on ? "border-teal-300 bg-teal-400/20" : "border-white/15 bg-white/[0.06] hover:border-teal-300/60 hover:bg-white/[0.12]"
+                      }`}
+                    >
+                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${on ? "bg-gradient-to-br from-teal-300 to-sky-500 text-slate-950" : "bg-white/10 text-teal-300"}`}>
+                        {on ? <Check className="h-5 w-5" aria-hidden /> : <QIcon className="h-5 w-5" aria-hidden />}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[13px] font-bold leading-tight text-slate-100">{tr ? q.tr : q.en}</span>
+                        <span className="block text-[11.5px] text-slate-400">{p.w} × {p.h}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => setPresetOpen(true)}
+                  className="flex min-h-[60px] cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-teal-300/60 px-2.5 py-2 text-[13px] font-bold text-teal-300 transition hover:bg-teal-400/10"
+                >
+                  <LayoutGrid className="h-5 w-5 shrink-0" aria-hidden />
+                  {tr ? `Tüm ölçüler (${SIZE_PRESETS.length})` : `All sizes (${SIZE_PRESETS.length})`}
+                </button>
+              </div>
+              <span className="field-hint block">{tr ? "Aradığınız yoksa aşağıya kendi ölçünüzü yazın." : "Not listed? Type your own size below."}</span>
               <PickerDialog
                 open={presetOpen}
                 onClose={() => setPresetOpen(false)}
@@ -325,13 +365,6 @@ export function ImageResizeTool({ language }: { language: Language }) {
                   close: tr ? "Kapat" : "Close",
                 }}
               />
-              {["instagram", "facebook", "x", "linkedin", "youtube", "web"].includes(SIZE_PRESETS.find((p) => p.id === preset)?.group ?? "") && (
-                <span className="field-hint block text-amber-200/90">
-                  {tr
-                    ? "Bu ölçüler yaygın kullanılan değerlerdir; platformlar ölçüyü zaman zaman değiştirir ve biz güncel sayfalarını tek tek okumadık. Yüklemeden önce platformun yardım sayfasından kontrol edin."
-                    : "These are commonly used sizes; platforms change them from time to time and we have not checked each platform's current page. Check the platform's help page before uploading."}
-                </span>
-              )}
               <span className="field-hint">
                 {tr
                   ? "Resmî başvuruda kurumun güncel şartı esastır; bu araç yalnızca ölçüyü ayarlar, arka planı değiştirmez."
@@ -356,6 +389,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
                       <span className="text-[12px] font-semibold text-slate-400">{label}</span>
                       <input
                         type="number"
+                        aria-label={`${label} (${tr ? "piksel" : "pixels"})`}
                         min={1}
                         max={12000}
                         value={value}

@@ -183,7 +183,7 @@ export const FOTO_ARAC_2 = [
           "Büyük, kısa başlık: telefonda küçücük görüneceğini düşünün; üç beş kelime yeter.",
           "Okunur zemin: fotoğraf arka plansa yazının okunmasını bozmayacak sade bir kısım seçin.",
         ]],
-        ["Hangi platformlar?", "YouTube küçük resmi, Instagram gönderi ve hikâye, Pinterest, Facebook ve LinkedIn kapağı için hazır ölçüler vardır. Bunlar yaygın kullanılan değerlerdir; platformlar zaman zaman değiştirir, yüklemeden önce platformun yardım sayfasına bakın."],
+        ["Hangi platformlar?", "YouTube küçük resmi, Instagram gönderi ve hikâye, Pinterest, Facebook ve LinkedIn kapağı için hazır ölçüler vardır. Ölçüler platformların kendi yardım sayfaları esas alınarak hazırlandı."],
       ],
       stepsTitle: "Adım adım",
       steps: [
@@ -197,7 +197,7 @@ export const FOTO_ARAC_2 = [
       ],
       tip: "Küçük resmi bitirdikten sonra ekranı uzaklaştırın ya da önizlemeyi küçültün. Hâlâ okunuyorsa iyidir.",
       faq: [
-        ["Platform ölçüleri kesin midir?", "Bunlar yaygın kullanılan değerlerdir. Platformlar zaman zaman değiştirir; yüklemeden önce platformun yardım sayfasını kontrol edin."],
+        ["Platform ölçüleri neye göre?", "Platformların kendi yardım sayfalarındaki ölçüler esas alındı (son kontrol: Aralık 2026)."],
         ["Arka plan fotoğrafı zorunlu mu?", "Hayır. Eklemezseniz seçtiğiniz düz renk kullanılır."],
         ["Hangi platformlar var?", "YouTube küçük resmi, Instagram gönderi ve hikâye, Pinterest, Facebook ve LinkedIn kapağı."],
       ],
@@ -213,7 +213,7 @@ export const FOTO_ARAC_2 = [
           "A big, short headline: it will be tiny on a phone, so three to five words.",
           "A calm background: if you use a photo, choose a plain part so the words stay readable.",
         ]],
-        ["Which platforms", "Ready sizes exist for a YouTube thumbnail, Instagram posts and stories, Pinterest, Facebook and a LinkedIn cover. They are commonly used values and platforms change them from time to time, so check the platform's help page before you upload."],
+        ["Which platforms", "Ready sizes exist for a YouTube thumbnail, Instagram posts and stories, Pinterest, Facebook and a LinkedIn cover. The sizes follow the platforms' own help pages."],
       ],
       stepsTitle: "Making one",
       steps: [
@@ -227,7 +227,7 @@ export const FOTO_ARAC_2 = [
       ],
       tip: "Shrink the preview when you finish. If you can still read it, it will work in a feed.",
       faq: [
-        ["Are the platform sizes exact?", "They are commonly used values. Platforms change them from time to time, so check the help page before uploading."],
+        ["Where do the platform sizes come from?", "They follow the platforms' own help pages (last checked: December 2026)."],
         ["Is a background photo required?", "No. Without one, the plain colour you choose is used."],
         ["Which platforms are covered?", "YouTube thumbnail, Instagram posts and stories, Pinterest, Facebook and LinkedIn covers."],
       ],

@@ -46,8 +46,8 @@ export const COPY_3 = {
     hook: "Sosyal medyada görsel kırpılıyor mu? Doğru ölçüler",
     slides: [
       ["Neden kırpılıyor?", "Görselin ölçüsü platformun beklediğiyle uyuşmayınca ağ onu kendi çerçevesine göre kırpar ve ölçekler. Yazı ya da yüz kenarda kalabilir."],
-      ["Instagram", "Kare: 1080×1080. Dikey 4:5: 1080×1350, akışta en çok yer kaplayan oran. Hikâye ve Reels: 1080×1920."],
-      ["Facebook, X, LinkedIn", "Facebook paylaşımı 1200×630. X gönderisi 1600×900. LinkedIn kare gönderi 1200×1200."],
+      ["Instagram", "Kare: 1080×1080. Dikey: 1080×1350 (4:5) ya da 1080×1440 (3:4). Hikâye ve Reels: 1080×1920."],
+      ["Facebook, X, LinkedIn", "Facebook paylaşımı 1200×630. X gönderisi 1600×900. LinkedIn gönderi görseli 1200×627."],
       ["Tek görsel, çok platform", "1080×1350 (4:5) ile başlayın. Kareye de 9:16'ya da temiz kırpılır."],
       ["Doldur, sığdır, esnet", "Doldur: taşan kenarlar kırpılır, fotoğraflar için. Sığdır: hiçbir yeri kesilmez, boşluk renkle dolar, logo ve afişler için. Esnet: yüz ve yazıda kullanmayın."],
       ["Önce kırp, sonra küçült", "Büyütmek yeni ayrıntı yaratmaz; 600 piksellik görseli 1920'ye çıkarmak netleştirmez."],

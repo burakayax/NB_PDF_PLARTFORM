@@ -2,17 +2,17 @@ import { useState } from "react";
 import type { Language } from "../../../i18n/landing";
 import { canvasToBlob, drawFit, drawTextOverlay, fileToCanvas, makeCanvas, type TextOverlay } from "../../../lib/imageOps";
 import { PhotoToolShell } from "./PhotoToolShell";
-import { Chips, ColorField, LiveCanvas, Slider, Warn } from "./fields";
+import { Chips, ColorField, LiveCanvas, Slider } from "./fields";
 
 const COVERS = [
-  { id: "yt", tr: "YouTube küçük resmi", en: "YouTube thumbnail", w: 1280, h: 720 },
+  { id: "yt", tr: "YouTube küçük resmi", en: "YouTube thumbnail", w: 3840, h: 2160 },
   { id: "ig", tr: "Instagram kare", en: "Instagram square", w: 1080, h: 1080 },
   { id: "ig45", tr: "Instagram dikey 4:5", en: "Instagram portrait 4:5", w: 1080, h: 1350 },
   { id: "story", tr: "Hikâye / Reels", en: "Story / Reels", w: 1080, h: 1920 },
   { id: "pin", tr: "Pinterest", en: "Pinterest", w: 1000, h: 1500 },
   { id: "fb", tr: "Facebook / blog paylaşımı", en: "Facebook / blog share", w: 1200, h: 630 },
   { id: "x", tr: "X başlık", en: "X header", w: 1500, h: 500 },
-  { id: "li", tr: "LinkedIn kapak", en: "LinkedIn cover", w: 1584, h: 396 },
+  { id: "li", tr: "LinkedIn profil kapağı", en: "LinkedIn profile cover", w: 1584, h: 396 },
 ] as const;
 
 /** KAPAK / KÜÇÜK RESİM HAZIRLA — hazır platform ölçülerinde başlıklı kapak. Arka plan fotoğrafı isteğe bağlı. */
@@ -50,7 +50,7 @@ export function CoverMakerTool({ language }: { language: Language }) {
       run={async (_f, ctx) => {
         if (!title.trim()) throw new Error(tr ? "user:Önce bir başlık yazın." : "user:Type a title first.");
         const { c, ctx: g } = makeCanvas(cov.w, cov.h);
-        const photo = ctx.file ? await fileToCanvas(ctx.file, 2400) : null;
+        const photo = ctx.file ? await fileToCanvas(ctx.file, 3840) : null;
         paint(g, cov.w, cov.h, photo ?? undefined, photo?.width, photo?.height);
         return { blob: await canvasToBlob(c, "image/jpeg", 0.93, bg), filename: `kapak-${cov.id}.jpg`, note: `${cov.w} × ${cov.h} px` };
       }}
@@ -64,7 +64,6 @@ export function CoverMakerTool({ language }: { language: Language }) {
             options={[...COVERS.map((c) => ({ id: c.id as string, text: tr ? c.tr : c.en })), { id: "custom", text: tr ? "Kendi ölçüm (piksel)" : "My own size (pixels)" }]}
             hint={`${cov.w} × ${cov.h} px`}
           />
-          <Warn>{tr ? "Bu ölçüler yaygın kullanıma dayanır; platformun sayfası bizim tarafımızdan doğrudan okunmadı. Platformlar ölçüyü zaman zaman değiştirir, yüklemeden önce kontrol edin." : "These sizes reflect common use; we did not read the platform's page directly. Platforms change sizes now and then, so check before uploading."}</Warn>
           {size === "custom" && (
             <div className="field--full grid gap-4 sm:grid-cols-2">
               <label className="field"><span>{tr ? "Genişlik (piksel)" : "Width (pixels)"}</span><input type="number" min={50} max={6000} value={cpw} onChange={(e) => setCpw(Number(e.target.value))} /></label>

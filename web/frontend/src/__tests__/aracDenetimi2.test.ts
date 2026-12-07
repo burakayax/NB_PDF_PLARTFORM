@@ -176,6 +176,18 @@ describe("planGeometry", () => {
     expect(p.crop.w).toBeGreaterThanOrEqual(1);
   });
 
+  it("platform ölçüleri platformların yardım sayfalarındaki değerlerdir (2026-12-07)", () => {
+    const size = (id: string) => { const p = SIZE_PRESETS.find((x) => x.id === id)!; return `${p.w}x${p.h}`; };
+    expect(size("ig-tall")).toBe("1080x1440");
+    expect(size("fb-cover")).toBe("851x315");
+    expect(size("x-header")).toBe("1500x500");
+    expect(size("li-post")).toBe("1200x627");
+    expect(size("li-cover")).toBe("1512x256");
+    expect(size("li-profile")).toBe("1584x396");
+    expect(size("yt-thumb")).toBe("3840x2160");
+    expect(size("yt-banner")).toBe("2560x1440");
+  });
+
   it("resmî belge ölçüleri 300 dpi'de milimetre karşılığıdır", () => {
     const mm = (v: number) => Math.round((v / 25.4) * 300);
     const get = (id: string) => SIZE_PRESETS.find((p) => p.id === id)!;

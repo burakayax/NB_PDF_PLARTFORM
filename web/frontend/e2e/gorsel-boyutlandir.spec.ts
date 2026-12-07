@@ -35,7 +35,7 @@ test("ölçüyü tam tutturur: Biyometrik 50x60 mm, doldur modu", async ({ page 
     buffer: await foto(1600, 1200),
   });
   // Varsayılan "oranı koru" açıktır; ölçüyü iki kenardan da elle vereceğiz.
-  await page.getByLabel(/Oranı koru|Keep aspect ratio/).uncheck();
+  await page.getByLabel(/Fotoğraf yamulmasın|Keep aspect ratio/).uncheck();
   await page.getByLabel(/Genişlik \(piksel\)|Width \(pixels\)/).fill("591");
   await page.getByLabel(/Yükseklik \(piksel\)|Height \(pixels\)/).fill("709");
   await page.getByRole("button", { name: /^Boyutlandır$|^Resize$/ }).click();
