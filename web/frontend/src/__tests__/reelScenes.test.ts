@@ -84,7 +84,7 @@ describe("araç tanıtım videosu sahneleri", () => {
   });
 
   it("foto araçlarının müzikleri birbirinden ayrıdır (tempo + ton)", () => {
-    const foto = ["resim-donusturucu", "fotograflari-birlestirme", "resimden-yaziya-cevir", "exif-silme", "gorsel-boyutlandir", "basvuru-fotografi-hazirla", "qr-kod-olusturma", "resim-buyutme"];
+    const foto = ["resim-donusturucu", "fotograflari-birlestirme", "resimden-yaziya-cevir", "exif-silme", "gorsel-boyutlandir", "basvuru-fotografi-hazirla", "qr-kod-olusturma", "resim-buyutme", "fotograf-kirpma", "fotograf-dondurme", "online-fotograf-duzenleme", "resme-yazi-ekleme", "resme-cerceve-ekleme", "resme-filigran-ekleme", "fotograf-bulaniklastirma", "fotograf-kolaji-yapma", "youtube-kucuk-resim-yapma"];
     const p = PARCALAR as Record<string, [number, number, string[], string, number]>;
     const keys = foto.map((id) => `${p[id][0]}/${p[id][1]}`);
     expect(new Set(keys).size).toBe(foto.length);

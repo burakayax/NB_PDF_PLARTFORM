@@ -97,6 +97,15 @@ export const SCENES = {
   "basvuru-fotografi-hazirla": { processing: "device" },
   "qr-kod-olusturma": { processing: "device" },
   "resim-buyutme": { processing: "device" },
+  "fotograf-kirpma": { processing: "device" },
+  "fotograf-dondurme": { processing: "device" },
+  "online-fotograf-duzenleme": { processing: "device" },
+  "resme-yazi-ekleme": { processing: "device" },
+  "resme-cerceve-ekleme": { processing: "device" },
+  "resme-filigran-ekleme": { processing: "device" },
+  "fotograf-bulaniklastirma": { processing: "device" },
+  "fotograf-kolaji-yapma": { processing: "device" },
+  "youtube-kucuk-resim-yapma": { processing: "device" },
 };
 
 /**

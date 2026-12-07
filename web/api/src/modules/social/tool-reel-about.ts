@@ -134,6 +134,42 @@ export const TOOL_REEL_ABOUT: Record<string, ToolReelAbout> = {
     tr: "Küçük bir logo ya da fotoğraf büyütülünce kareli görünür. 2, 3 ya da 4 kat büyütürsün; kenarlar net kalır. Büyütme olmayan ayrıntıyı yaratmaz, çok küçük görselden mucize beklenmez.",
     en: "A small logo or photo looks blocky when enlarged. Enlarge it 2, 3 or 4 times and the edges stay crisp. Enlarging cannot create missing detail, so do not expect miracles from a very small image.",
   },
+  "fotograf-kirpma": {
+    tr: "Profil alanı kare ister ama fotoğraf yatay ve içinde herkes var. Çerçeveyi fotoğraf üstünde sürüklersin, kare ya da 4:5 gibi hazır oran seçersin; çıkacak parça anında görünür.",
+    en: "A profile slot wants a square but your photo is wide and full of people. Drag the frame over the photo and pick a ratio such as square or 4:5; the result shows instantly.",
+  },
+  "fotograf-dondurme": {
+    tr: "Telefonla çekilen fotoğraf yan ya da ters görünüyor. 90 derece sola ya da sağa döndürür, ayna gibi çevirir ya da baş aşağı yaparsın; önizleme anında değişir, memnun kalınca kaydedersin.",
+    en: "A phone photo shows up sideways or upside down. Rotate it 90 degrees either way, mirror it or flip it; the preview changes instantly and you save when happy.",
+  },
+  "online-fotograf-duzenleme": {
+    tr: "Soluk ya da karanlık kalmış fotoğrafı parlaklık, kontrast, renk canlılığı, sıcaklık ve keskinlik çubuklarıyla canlandırırsın. Siyah-beyaz, sepya gibi hazır görünümler de vardır.",
+    en: "Bring a dull or dark photo back to life with brightness, contrast, vibrance, warmth and sharpness sliders. Ready-made looks such as black and white or sepia are included.",
+  },
+  "resme-yazi-ekleme": {
+    tr: "Fotoğrafın üzerine başlık, söz ya da emoji yazarsın. Yazıyı sürükleyerek istediğin yere koyar; boyutunu, rengini, kenar çizgisini ve arka kutusunu ayarlarsın.",
+    en: "Write a title, a quote or an emoji on your photo. Drag the text where you want it and adjust its size, colour, outline and background box.",
+  },
+  "resme-cerceve-ekleme": {
+    tr: "Düz fotoğrafa düz kenarlık, polaroid, çift çizgili, yuvarlak köşeli ya da gölgeli çerçeve eklersin. Kalınlığı ve rengi seçer, önizlemede görürsün.",
+    en: "Add a plain border, polaroid, double line, rounded or shadow frame to a flat photo. Pick thickness and colour and see it in the preview.",
+  },
+  "resme-filigran-ekleme": {
+    tr: "Fotoğrafını izinsiz kullanıma karşı yazı filigranıyla işaretlersin. Köşe, orta ya da tüm görsele tekrar eden desen seçer; eğimi, saydamlığı ve boyutu ayarlarsın. Tek fotoğraf ücretsizdir, çok fotoğrafı tek seferde işlemek Pro'dur.",
+    en: "Mark your photo with a text watermark against unauthorised use. Choose corner, centre or a repeating pattern, and adjust tilt, transparency and size. One photo is free; processing many at once is Pro.",
+  },
+  "fotograf-bulaniklastirma": {
+    tr: "Paylaşmadan önce yüzü, araç plakasını ya da kimlik numarasını gizlersin. Fotoğraf üzerinde dikdörtgen çizer, mozaik, bulanıklık ya da siyah kutu seçersin. Gizlenen alan geri getirilemez.",
+    en: "Hide faces, number plates or ID numbers before sharing. Draw a rectangle on the photo and choose mosaic, blur or a black box. The hidden area cannot be brought back.",
+  },
+  "fotograf-kolaji-yapma": {
+    tr: "Birkaç fotoğrafı seçer, yan yana, ızgara ya da bir büyük birkaç küçük gibi hazır yerleşimle tek görselde toplarsın. Boşluğu, köşe yuvarlaklığını ve zemin rengini ayarlarsın.",
+    en: "Pick several photos and join them in one image with a ready layout: side by side, grid, or one large and a few small. Adjust gap, corner radius and background colour.",
+  },
+  "youtube-kucuk-resim-yapma": {
+    tr: "Platformu seçer, başlığını yazar, istersen arka plana fotoğraf eklersin; YouTube küçük resmi, Instagram gönderisi ve hikâyesi, Pinterest, Facebook ve LinkedIn kapağı için başlıklı görsel hazır olur. Ölçüler yaygın değerlerdir, platformlar değiştirebilir.",
+    en: "Pick a platform, type your title and optionally add a background photo to get a titled image for a YouTube thumbnail, Instagram post or story, Pinterest, Facebook or LinkedIn cover. Sizes are common values; platforms may change them.",
+  },
   "gorsel-boyutlandir": {
     tr: "Bir fotoğrafı Instagram gönderisi, vesikalık ya da vize gibi istenen ölçüye getirir. Hazır ölçülerden seçebilir ya da genişlik ve yüksekliği kendin yazabilirsin.",
     en: "Resizes a photo to the size you need — an Instagram post, an ID photo, a visa photo. Pick a preset or type the width and height yourself.",

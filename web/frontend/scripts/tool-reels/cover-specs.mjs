@@ -82,6 +82,16 @@ export const COVER_SPECS = {
   "qr-kod-olusturma": { design: "dark", l1: "Wi-Fi şifresini", l2: "her gün söyleme", from: "şifre", to: "QR", caption: "Ağ adını yaz, QR kodu masaya koy" },
   "resim-buyutme": { design: "dark", l1: "Küçük logoyu", l2: "kareli çıkmadan büyüt", from: "1×", to: "4×", caption: "2, 3 ya da 4 kat büyüt; kenarlar net kalsın" },
 
+  "fotograf-kirpma": { design: "poster", hero: "photo", lines: ["FOTOĞRAFI", "KIRP"], word: "yalnız sen", icon: "crop", sub: "Kare, 4:5 ya da 9:16 hazır oran" },
+  "fotograf-dondurme": { design: "poster", hero: "photo", lines: ["YAN ÇIKAN", "FOTOĞRAF"], word: "doğrult", icon: "rotate", sub: "90 derece çevir ya da ayna gibi döndür" },
+  "online-fotograf-duzenleme": { design: "grid", hero: "photo", l1: "Soluk fotoğrafı", l2: "canlandır", toolIcon: "edit", toolLabel: "Online Fotoğraf Düzenleme" },
+  "resme-yazi-ekleme": { design: "grid", hero: "photo", l1: "Fotoğrafa", l2: "başlık yaz", toolIcon: "edit", toolLabel: "Resme Yazı Ekleme" },
+  "resme-cerceve-ekleme": { design: "poster", hero: "photo", lines: ["FOTOĞRAFA", "ÇERÇEVE"], word: "polaroid", icon: "image", sub: "Polaroid, çift çizgili ya da gölgeli çerçeve" },
+  "resme-filigran-ekleme": { design: "grid", hero: "photo", l1: "Fotoğrafın", l2: "çalınmasın", toolIcon: "drop", toolLabel: "Resme Filigran Ekleme" },
+  "fotograf-bulaniklastirma": { design: "grid", hero: "photo", l1: "Yüzü ve plakayı", l2: "paylaşmadan gizle", toolIcon: "eyeoff", toolLabel: "Fotoğraf Bulanıklaştırma" },
+  "fotograf-kolaji-yapma": { design: "poster", hero: "photo", lines: ["ALTI", "FOTOĞRAF"], word: "tek görsel", icon: "layers", sub: "Hazır yerleşimle kolaj yap" },
+  "youtube-kucuk-resim-yapma": { design: "grid", hero: "photo", l1: "Videon için", l2: "küçük resim yap", toolIcon: "image", toolLabel: "YouTube Küçük Resim Yapma" },
+
   // ── Henüz video senaryosu olmayan araçlar ──
   // Kimlik = site araç sayfası adı. Video eklenirken katalog kimliği farklıysa (ör. merge / merge-pdf) satır kopyalanır.
   // Metinler aracın adından ve bilinen davranışından türetildi; yapay zekâ araçlarında iddia kasıtlı olarak genel tutuldu.

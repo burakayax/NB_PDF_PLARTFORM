@@ -701,6 +701,195 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     },
   },
   {
+    id: "fotograf-kirpma",
+    tr: {
+      title: "Fotoğraf Kırpma: kare, 4:5 ya da 9:16 hazır oranla fotoğrafı kırp",
+      summary:
+        "Profil alanı kare istiyor ama fotoğrafın yatay mı? Çerçeveyi sürükle, hazır oranı seç, çıkacak parçayı anında gör. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/fotograf-kirpma",
+    },
+    en: {
+      title: "Crop Photo: crop to square, 4:5 or 9:16 with a ready ratio",
+      summary:
+        "Does a profile slot want a square but your photo is wide? Drag the frame, pick a ratio and see the result instantly. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/crop-image",
+    },
+    keywords: {
+      tr: ["fotoğraf kırpma", "resim kırpma"],
+      en: ["crop image", "crop photo"],
+      tagsTr: ["fotoğraf kırpma", "resim kırpma", "kare kırp", "profil fotoğrafı kırp", "instagram oran"],
+      tagsEn: ["crop image", "crop photo", "square crop", "profile photo crop", "instagram ratio"],
+    },
+  },
+  {
+    id: "fotograf-dondurme",
+    tr: {
+      title: "Fotoğraf Döndürme: yan çıkan fotoğrafı 90 derece çevir, ayna gibi çevir",
+      summary:
+        "Telefon fotoğrafı yan ya da ters mi görünüyor? Sola ya da sağa 90 derece döndür, ayna gibi çevir; önizleme anında değişir. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/fotograf-dondurme",
+    },
+    en: {
+      title: "Rotate Photo: fix a sideways photo, rotate 90 degrees or mirror it",
+      summary:
+        "Does a phone photo show up sideways or upside down? Rotate it 90 degrees or mirror it; the preview changes instantly. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/rotate-image",
+    },
+    keywords: {
+      tr: ["fotoğraf döndürme", "resim çevirme"],
+      en: ["rotate image", "rotate photo"],
+      tagsTr: ["fotoğraf döndürme", "resim döndür", "yan çıkan fotoğraf", "fotoğraf ters", "ayna çevir"],
+      tagsEn: ["rotate image", "rotate photo", "sideways photo", "flip image", "mirror image"],
+    },
+  },
+  {
+    id: "online-fotograf-duzenleme",
+    tr: {
+      title: "Online Fotoğraf Düzenleme: soluk fotoğrafı parlaklık ve kontrastla canlandır",
+      summary:
+        "Soluk ya da karanlık kalmış fotoğrafı parlaklık, kontrast, renk canlılığı ve keskinlik çubuklarıyla canlandır; siyah-beyaz, sepya gibi hazır görünümler var. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/online-fotograf-duzenleme",
+    },
+    en: {
+      title: "Online Photo Editor: bring a dull photo back with brightness and contrast",
+      summary:
+        "Revive a dull or dark photo with brightness, contrast, vibrance and sharpness sliders; ready looks like black and white and sepia are included. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/photo-editor-online",
+    },
+    keywords: {
+      tr: ["fotoğraf düzenleme", "online fotoğraf düzenle"],
+      en: ["photo editor", "edit photo online"],
+      tagsTr: ["fotoğraf düzenleme", "parlaklık kontrast", "online fotoğraf düzenle", "soluk fotoğraf", "siyah beyaz yap"],
+      tagsEn: ["photo editor", "edit photo online", "brightness contrast", "dull photo", "black and white"],
+    },
+  },
+  {
+    id: "resme-yazi-ekleme",
+    tr: {
+      title: "Resme Yazı Ekleme: fotoğrafa başlık, söz ya da emoji yaz",
+      summary:
+        "Fotoğrafın üzerine başlık, söz ya da emoji yaz; yazıyı sürükle, boyutunu, rengini ve kenar çizgisini ayarla. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/resme-yazi-ekleme",
+    },
+    en: {
+      title: "Add Text to Photo: put a title, quote or emoji on your picture",
+      summary:
+        "Write a title, quote or emoji on your photo; drag the text and adjust its size, colour and outline. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/add-text-to-photo",
+    },
+    keywords: {
+      tr: ["resme yazı ekleme", "fotoğrafa yazı yazma"],
+      en: ["add text to photo", "text on image"],
+      tagsTr: ["resme yazı ekleme", "fotoğrafa yazı yaz", "fotoğrafa başlık", "meme yap", "yazılı resim"],
+      tagsEn: ["add text to photo", "text on image", "photo caption", "meme maker", "write on picture"],
+    },
+  },
+  {
+    id: "resme-cerceve-ekleme",
+    tr: {
+      title: "Resme Çerçeve Ekleme: polaroid, çift çizgili ya da gölgeli çerçeve ekle",
+      summary:
+        "Düz fotoğrafa polaroid, çift çizgili, yuvarlak köşeli ya da gölgeli çerçeve ekle; kalınlığı ve rengi seç. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/resme-cerceve-ekleme",
+    },
+    en: {
+      title: "Add Border to Photo: polaroid, double line or shadow frames",
+      summary:
+        "Add a polaroid, double-line, rounded or shadow frame to a flat photo; pick thickness and colour. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/add-border-to-photo",
+    },
+    keywords: {
+      tr: ["resme çerçeve ekleme", "fotoğraf çerçevesi"],
+      en: ["add border to photo", "photo frame"],
+      tagsTr: ["resme çerçeve ekleme", "fotoğraf çerçevesi", "polaroid çerçeve", "kenarlık ekle", "çerçeveli fotoğraf"],
+      tagsEn: ["add border to photo", "photo frame", "polaroid frame", "image border", "framed photo"],
+    },
+  },
+  {
+    id: "resme-filigran-ekleme",
+    tr: {
+      title: "Resme Filigran Ekleme: fotoğrafını izinsiz kullanıma karşı yazıyla işaretle",
+      summary:
+        "Fotoğraflarını izinsiz kullanıma karşı yazı filigranıyla işaretle; köşe, orta ya da tekrar eden desen seç, saydamlığı ayarla. Tek fotoğraf ücretsiz. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/resme-filigran-ekleme",
+    },
+    en: {
+      title: "Add Watermark to Photo: mark your pictures against unauthorised use",
+      summary:
+        "Mark your photos with a text watermark; pick corner, centre or a repeating pattern and adjust transparency. One photo is free. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/add-watermark-to-photo",
+    },
+    keywords: {
+      tr: ["resme filigran ekleme", "fotoğraf filigranı"],
+      en: ["add watermark to photo", "watermark image"],
+      tagsTr: ["resme filigran ekleme", "fotoğraf filigranı", "filigran yap", "telif koruma", "fotoğraf çalınması"],
+      tagsEn: ["add watermark to photo", "watermark image", "photo watermark", "copyright protection", "protect photos"],
+    },
+  },
+  {
+    id: "fotograf-bulaniklastirma",
+    tr: {
+      title: "Fotoğraf Bulanıklaştırma: yüz, plaka ve kimlik numarasını paylaşmadan önce gizle",
+      summary:
+        "Paylaşmadan önce yüzü, plakayı ya da kimlik numarasını gizle: dikdörtgen çiz, mozaik, bulanıklık ya da siyah kutu seç. Gizlenen alan geri getirilemez. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/fotograf-bulaniklastirma",
+    },
+    en: {
+      title: "Blur Photo: hide faces, number plates and ID numbers before sharing",
+      summary:
+        "Hide a face, number plate or ID number before sharing: draw a rectangle and pick mosaic, blur or a black box. The hidden area cannot be restored. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/blur-image",
+    },
+    keywords: {
+      tr: ["fotoğraf bulanıklaştırma", "plaka gizleme"],
+      en: ["blur image", "blur face"],
+      tagsTr: ["fotoğraf bulanıklaştırma", "yüz bulanıklaştır", "plaka gizle", "mozaik yap", "resim bulanıklaştır"],
+      tagsEn: ["blur image", "blur face", "hide number plate", "pixelate photo", "censor photo"],
+    },
+  },
+  {
+    id: "fotograf-kolaji-yapma",
+    tr: {
+      title: "Fotoğraf Kolajı Yapma: birkaç fotoğrafı tek görselde topla",
+      summary:
+        "Birkaç fotoğrafı seç, yan yana, ızgara ya da bir büyük birkaç küçük yerleşimle tek görselde topla; boşluğu ve zemin rengini ayarla. Fotoğrafların cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/fotograf-kolaji-yapma",
+    },
+    en: {
+      title: "Photo Collage Maker: put several photos in one image",
+      summary:
+        "Pick several photos and join them in one image: side by side, grid, or one large and a few small. Adjust gap and background. Your photos stay on your device.",
+      link: "https://www.pdfplatform.app/en/tools/photo-collage-maker",
+    },
+    keywords: {
+      tr: ["fotoğraf kolajı", "kolaj yapma"],
+      en: ["photo collage", "collage maker"],
+      tagsTr: ["fotoğraf kolajı", "kolaj yap", "fotoğraf birleştir", "ızgara kolaj", "kolaj programı"],
+      tagsEn: ["photo collage", "collage maker", "combine photos", "grid collage", "photo grid"],
+    },
+  },
+  {
+    id: "youtube-kucuk-resim-yapma",
+    tr: {
+      title: "YouTube Küçük Resim Yapma: videon ve gönderilerin için başlıklı kapak hazırla",
+      summary:
+        "Platformu seç, başlığını yaz, istersen arka plana fotoğraf ekle: YouTube küçük resmi, Instagram, Pinterest, Facebook ve LinkedIn kapağı hazır. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/youtube-kucuk-resim-yapma",
+    },
+    en: {
+      title: "YouTube Thumbnail Maker: make a titled cover for your video and posts",
+      summary:
+        "Pick a platform, type a title and optionally add a photo: a YouTube thumbnail or an Instagram, Pinterest, Facebook or LinkedIn cover, ready. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/youtube-thumbnail-maker",
+    },
+    keywords: {
+      tr: ["youtube küçük resim", "kapak yapma"],
+      en: ["youtube thumbnail", "thumbnail maker"],
+      tagsTr: ["youtube küçük resim", "kapak fotoğrafı yap", "thumbnail yap", "instagram kapak", "başlıklı görsel"],
+      tagsEn: ["youtube thumbnail", "thumbnail maker", "cover image", "instagram cover", "titled image"],
+    },
+  },
+  {
     id: "udf-to-pdf",
     tr: {
       title: "UDF → PDF: UYAP'tan inen .udf belgesini program kurmadan PDF'ye çevirin",
