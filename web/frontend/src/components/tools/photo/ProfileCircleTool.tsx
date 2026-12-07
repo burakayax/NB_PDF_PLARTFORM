@@ -64,10 +64,10 @@ export function ProfileCircleTool({ language }: { language: Language }) {
             <Slider label={tr ? "Yakınlaştır" : "Zoom"} value={zoom} min={1} max={4} step={0.05} onChange={setZoom} unit="×" />
             <Slider label={tr ? "Sağa–sola kaydır" : "Move left–right"} value={px} min={-100} max={100} onChange={setPx} />
             <Slider label={tr ? "Yukarı–aşağı kaydır" : "Move up–down"} value={py} min={-100} max={100} onChange={setPy} />
-            <Slider label={tr ? "Çerçeve kalınlığı" : "Ring width"} value={ring} min={0} max={8} unit="%" onChange={setRing} />
-            {ring > 0 && <ColorField label={tr ? "Çerçeve rengi" : "Ring colour"} value={ringColor} onChange={setRingColor} />}
+            <Slider label={tr ? "Dairenin etrafına renkli halka (0 = halka yok)" : "Coloured ring (0 = none)"} value={ring} min={0} max={8} unit="%" onChange={setRing} />
+            {ring > 0 && <ColorField label={tr ? "Halka rengi" : "Ring colour"} value={ringColor} onChange={setRingColor} />}
           </div>
-          <Chips label={tr ? "Boyut" : "Size"} value={size} onChange={setSize} options={[{ id: 400, text: "400 px" }, { id: 800, text: "800 px" }, { id: 1200, text: "1200 px" }]} />
+          <Chips label={tr ? "Profil resmi ne büyüklükte olsun?" : "How big should it be?"} value={size} onChange={setSize} options={[{ id: 400, text: tr ? "Küçük" : "Small", hint: "400 × 400" }, { id: 800, text: tr ? "Orta" : "Medium", hint: tr ? "800 × 800 · çoğu site için yeter" : "800 × 800 · enough for most sites" }, { id: 1200, text: tr ? "Büyük" : "Large", hint: "1200 × 1200" }]} />
         </>
       )}
     </PhotoToolShell>

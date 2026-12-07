@@ -54,7 +54,7 @@ export function SignatureTool({ language }: { language: Language }) {
         <>
           {ctx.previewUrl && (
             <div className="field field--full">
-              <span>{tr ? "Önizleme (damalı zemin = şeffaf)" : "Preview (checkerboard = transparent)"}</span>
+              <span>{tr ? "Önizleme (kareli görünen yerler boştur, arkası görünür)" : "Preview (checkered areas are see-through)"}</span>
               <div style={{ backgroundImage: "linear-gradient(45deg,#2a3142 25%,transparent 25%),linear-gradient(-45deg,#2a3142 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#2a3142 75%),linear-gradient(-45deg,transparent 75%,#2a3142 75%)", backgroundSize: "16px 16px", backgroundPosition: "0 0,0 8px,8px -8px,-8px 0", backgroundColor: "#3b4358" }} className="rounded-xl">
                 <LiveCanvas url={ctx.previewUrl} maxSide={700} draw={(c, w, h, img) => {
                   const t = document.createElement("canvas"); t.width = w; t.height = h;
@@ -65,8 +65,8 @@ export function SignatureTool({ language }: { language: Language }) {
               </div>
             </div>
           )}
-          <div className="field--full"><Slider label={tr ? "Kâğıdı silme eşiği" : "Paper removal threshold"} value={thr} min={80} max={235} onChange={setThr} hint={tr ? "İmza silikse artırın; kâğıt lekeleri kalıyorsa azaltın." : "Raise if the signature is faint; lower if paper marks remain."} /></div>
-          <Chips label={tr ? "Mürekkep rengi" : "Ink colour"} value={ink} onChange={setInk} options={[{ id: "keep", text: tr ? "Olduğu gibi" : "As is" }, { id: "black", text: tr ? "Siyah" : "Black" }, { id: "blue", text: tr ? "Mavi" : "Blue" }]} />
+          <div className="field--full"><Slider label={tr ? "Kâğıt ne kadar güçlü silinsin?" : "How strongly to remove the paper?"} value={thr} min={80} max={235} onChange={setThr} hint={tr ? "İmzanın bir kısmı kayboluyorsa sağa, kâğıdın lekeleri kalıyorsa sola çekin." : "Raise if the signature is faint; lower if paper marks remain."} /></div>
+          <Chips label={tr ? "Mürekkep rengi" : "Ink colour"} value={ink} onChange={setInk} options={[{ id: "keep", text: tr ? "Kaleminizin rengi" : "Your pen colour" }, { id: "black", text: tr ? "Siyah" : "Black" }, { id: "blue", text: tr ? "Mavi" : "Blue" }]} />
         </>
       )}
     </PhotoToolShell>

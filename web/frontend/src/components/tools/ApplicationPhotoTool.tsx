@@ -441,7 +441,7 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
               {rule.source && rule.trust === "official" && <span>{tr ? "Son kontrol" : "Last checked"}: {dateTr(rule.source.checked, tr)}</span>}
               {rule.source && rule.trust === "standard" && (
                 <span className="text-amber-200/90">
-                  {tr ? "Bu ölçüler yaygın kullanıma dayanır; kurumun sayfası bizim tarafımızdan doğrudan okunmadı. Başvurmadan önce sayfadan kontrol edin." : "These sizes reflect common use; we did not read the institution's page directly. Check it before you apply."}
+                  {tr ? "Kurumlar şartlarını zaman zaman değiştirir. Başvurmadan önce başvuru sayfasındaki şartı kontrol edin." : "Requirements can change. Check the application page before you apply."}
                 </span>
               )}
               <span className="text-amber-200/90">

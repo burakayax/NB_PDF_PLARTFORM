@@ -218,4 +218,4 @@ export function customPaper(w: number, h: number) {
   const cm = (mm: number) => String(Math.round(mm) / 10).replace(".", ",");
   return { id: "custom", tr: `${cm(w)}×${cm(h)} cm (kendi ölçünüz)`, en: `${String(Math.round(w) / 10)}×${String(Math.round(h) / 10)} cm (your own size)`, w, h };
 }
-export const CUSTOM_PAPER_OPTION = { id: "custom", tr: "Kendi ölçüm (cm ya da mm)", en: "My own size (cm or mm)" };
+export const CUSTOM_PAPER_OPTION = { id: "custom", tr: "Başka bir ölçü (siz yazın)", en: "Another size (type it)" };

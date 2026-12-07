@@ -66,7 +66,7 @@ export const RULES: AppPhotoRule[] = [
       tips: [
         "Kare görüntü beklenir (yaygın bilgiye göre 600×600 ile 1200×1200 piksel arası); biz tam 600×600 üretiriz.",
         "Dosya JPEG olmalı ve 240 KB'ı aşmamalı; gerekirse sıkıştırırız.",
-        "Bu değerleri resmî sayfayı doğrudan okuyarak teyit edemedik; başvurmadan önce resmî sayfadan kontrol edin.",
+        "Başvurmadan önce güncel şartı resmî sayfadan kontrol edin.",
         "Zemin, poz ve gözlük kuralları için resmî sayfayı mutlaka okuyun.",
       ],
     },
@@ -76,7 +76,7 @@ export const RULES: AppPhotoRule[] = [
       tips: [
         "A square image is expected (commonly 600×600 to 1200×1200 pixels); we output exactly 600×600.",
         "The file must be JPEG and no larger than 240 KB; we compress as needed.",
-        "We could not confirm these values by reading the official page directly; check the official page before you apply.",
+        "Check the current requirement on the official page before you apply.",
         "Read the official page for background, pose and glasses rules.",
       ],
     },
@@ -140,7 +140,7 @@ export const RULES: AppPhotoRule[] = [
       tips: [
         "IRCC sayfası çevrimiçi fotoğraf için 715×1000 ile 2000×2800 piksel arasını ve en çok 4 MB'ı belirtir.",
         "Bu ön ayar yalnızca daimi oturum kartı başvurusu içindir; Kanada'nın diğer başvurularının kuralları farklıdır.",
-        "Bu değerleri resmî sayfayı doğrudan okuyarak teyit edemedik; başvurmadan önce resmî sayfadan kontrol edin.",
+        "Başvurmadan önce güncel şartı resmî sayfadan kontrol edin.",
         "Poz, zemin ve ifade kuralları için resmî sayfaya bakın.",
       ],
     },
@@ -150,7 +150,7 @@ export const RULES: AppPhotoRule[] = [
       tips: [
         "IRCC specifies 715×1000 to 2000×2800 pixels and 4 MB or less for the online photo.",
         "This preset is for the permanent resident card only; other Canadian applications use different rules.",
-        "We could not confirm these values by reading the official page directly; check the official page before you apply.",
+        "Check the current requirement on the official page before you apply.",
         "See the official page for pose, background and expression rules.",
       ],
     },

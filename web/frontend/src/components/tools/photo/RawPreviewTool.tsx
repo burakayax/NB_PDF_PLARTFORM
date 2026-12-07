@@ -32,7 +32,7 @@ export function RawPreviewTool({ language }: { language: Language }) {
     >
       {() => (
         <Warn>{tr
-            ? "Not: Bu araç RAW'ı yeniden işlemez; kameranın dosyaya gömdüğü JPG'yi çıkarır. Pozlama ve renk düzeltmesi için Lightroom gibi bir program gerekir."
+            ? "Bu araç, fotoğraf makinenizin dosyanın içine koyduğu hazır JPG resmi çıkarır. Işık ve renk ayarı yapmaz; bunun için fotoğraf düzenleme programı gerekir."
             : "Note: This tool does not develop the RAW; it extracts the JPG your camera embedded. For exposure and colour edits you need software like Lightroom."}</Warn>
       )}
     </PhotoToolShell>

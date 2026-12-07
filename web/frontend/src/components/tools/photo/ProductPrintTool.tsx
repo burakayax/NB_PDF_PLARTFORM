@@ -108,10 +108,10 @@ export function ProductPrintTool({ language }: { language: Language }) {
             label={tr ? "Hangi ürüne basılacak?" : "Which product?"}
             value={prod}
             onChange={setProd}
-            options={[...PRODUCTS.map((x) => ({ id: x.id, text: tr ? x.tr : x.en })), { id: "custom", text: tr ? "Kendi ölçüm (cm ya da mm)" : "My own size (cm or mm)" }]}
+            options={[...PRODUCTS.map((x) => ({ id: x.id, text: tr ? x.tr : x.en })), { id: "custom", text: tr ? "Başka bir ölçü" : "Another size", hint: tr ? "En ve boyu siz yazın" : "Type width and height" }]}
           />
           {custom && <SizeInput tr={tr} wMm={cw} hMm={ch} onChange={(w, h) => { setCw(w); setCh(h); }} />}
-          <Warn>{tr ? "Bu ölçüler yaygın kullanıma dayanır; baskı firmanızın ya da üreticinin şablonu bizim tarafımızdan okunmadı. Siparişten önce firmanın kendi ölçüsünü ve şablonunu kontrol edin; onun ölçüsü esastır." : "These sizes reflect common use; we did not read your print shop's or maker's template. Check the shop's own size and template before ordering; theirs governs."}</Warn>
+          <Warn>{tr ? "Baskı firmaları farklı ölçü kullanabilir. Siparişten önce firmanızın istediği ölçüyü sorun; onunki geçerlidir." : "Print shops may use different sizes. Ask yours before ordering; their size applies."}</Warn>
 
           {ctx.previewUrl && (
             <div className="field field--full">
@@ -142,7 +142,7 @@ export function ProductPrintTool({ language }: { language: Language }) {
                   c.restore();
                 }}
               />
-              <span className="field-hint">{tr ? "Mavi çizgi: kesim ölçüsü. Sarı çizgi: önemli yüz ve yazılar bunun içinde kalsın." : "Blue line: trim size. Yellow line: keep important faces and text inside it."}{sideSafe ? (tr ? " Kupada kulp tarafındaki uçlara ek boşluk bırakılmıştır." : " Extra space is kept at the handle ends of the mug.") : ""}</span>
+              <span className="field-hint">{tr ? "Mavi çizginin dışı kesilir. Yüz ve yazılar sarı çizginin içinde kalsın." : "Blue line: trim size. Yellow line: keep important faces and text inside it."}{sideSafe ? (tr ? " Kupada kulp tarafındaki uçlara ek boşluk bırakılmıştır." : " Extra space is kept at the handle ends of the mug.") : ""}</span>
               {ctx.dims && (() => {
                 const e = effDpi(ctx.dims.w, ctx.dims.h);
                 return e < 200 ? (
@@ -154,7 +154,7 @@ export function ProductPrintTool({ language }: { language: Language }) {
             </div>
           )}
 
-          <Chips label={tr ? "Fotoğraf nasıl otursun?" : "How should the photo fit?"} value={fit} onChange={setFit} options={[{ id: "cover", text: tr ? "Alanı doldur" : "Fill the area", hint: tr ? "Kenarlar kesilebilir" : "Edges may be cut" }, { id: "contain", text: tr ? "Tamamı görünsün" : "Show it all", hint: tr ? "Boşluk rengi kalır" : "Leaves a colour margin" }]} />
+          <Chips label={tr ? "Fotoğraf ürünün şekline uymazsa ne olsun?" : "If the photo does not match the product shape?"} value={fit} onChange={setFit} options={[{ id: "cover", text: tr ? "Kenarları kes" : "Crop the edges", hint: tr ? "Boşluk kalmaz" : "No gaps" }, { id: "contain", text: tr ? "Tamamı görünsün" : "Show it all", hint: tr ? "Kalan yer seçtiğiniz renge boyanır" : "The rest is filled with your colour" }]} />
           <div className="field--full grid gap-4 sm:grid-cols-3">
             <Slider label={tr ? "Yakınlaştır" : "Zoom"} value={Math.round(zoom * 100)} min={100} max={300} unit="%" onChange={(v) => setZoom(v / 100)} />
             <Slider label={tr ? "Sağa–sola" : "Left–right"} value={offX} min={-100} max={100} onChange={setOffX} />
@@ -162,7 +162,7 @@ export function ProductPrintTool({ language }: { language: Language }) {
           </div>
           {fit === "contain" && <div className="field--full"><ColorField label={tr ? "Boşluk rengi" : "Margin colour"} value={bg} onChange={setBg} /></div>}
 
-          <Chips label={tr ? "Taşma payı" : "Bleed"} value={bleed} onChange={setBleed} options={[{ id: 0, text: tr ? "Yok" : "None" }, { id: 2, text: "2 mm" }, { id: 3, text: tr ? "3 mm (yaygın)" : "3 mm (common)" }, { id: 5, text: "5 mm" }]} hint={tr ? "Kesimde beyaz kenar kalmasın diye görsel ölçünün dışına taşar. Firmanız istemiyorsa «Yok» seçin." : "The picture extends past the trim so no white edge shows after cutting. Choose None if your shop does not want it."} />
+          <Chips label={tr ? "Kenardan ne kadar fazlalık bırakılsın? (taşma payı)" : "Extra at the edges (bleed)"} value={bleed} onChange={setBleed} options={[{ id: 0, text: tr ? "Yok" : "None" }, { id: 2, text: "2 mm" }, { id: 3, text: tr ? "3 mm (yaygın)" : "3 mm (common)" }, { id: 5, text: "5 mm" }]} hint={tr ? "Kesimde kenarda beyaz çizgi kalmasın diye resim biraz taşar. Firmanız istemiyorsa «Yok» seçin." : "The picture extends past the trim so no white edge shows after cutting. Choose None if your shop does not want it."} />
 
           <div className="field--full">
             <Collapsible title={tr ? "Kişiye özel yazı (isim, tarih, mesaj)" : "Personal text (name, date, message)"} summary={text.trim() ? text : tr ? "Yazı yok" : "No text"}>
@@ -176,11 +176,11 @@ export function ProductPrintTool({ language }: { language: Language }) {
           </div>
 
           <div className="field--full">
-            <Collapsible title={tr ? "Baskı ayarları (çoğu kişi dokunmaz)" : "Print settings (most people skip this)"} summary={`${dpi} DPI · ${fmt === "image/png" ? "PNG" : "JPG"}${mirror ? (tr ? " · ayna" : " · mirrored") : ""}`}>
+            <Collapsible title={tr ? "Baskıcı özel bir şey isterse (isteğe bağlı)" : "If your print shop asks (optional)"} summary={`${dpi} DPI · ${fmt === "image/png" ? "PNG" : "JPG"}${mirror ? (tr ? " · ayna" : " · mirrored") : ""}`}>
               <div className="grid gap-4">
-                <Chips label={tr ? "Ayna (ters) baskı" : "Mirrored print"} value={mirror ? "yes" : "no"} onChange={(v) => setMirror(v === "yes")} options={[{ id: "no", text: tr ? "Hayır" : "No" }, { id: "yes", text: tr ? "Evet" : "Yes", hint: tr ? "Transfer kâğıdına basılıp ısıyla aktarılan işler için (sublimasyon)" : "For transfer paper pressed with heat (sublimation)" }]} hint={tr ? "Emin değilseniz baskı firmasına sorun; yanlış seçilirse yazılar ters çıkar." : "If unsure, ask your print shop; wrong choice gives reversed text."} />
-                <Chips label={tr ? "Çözünürlük (DPI)" : "Resolution (DPI)"} value={dpi} onChange={setDpi} options={[{ id: 300, text: tr ? "300 (önerilen)" : "300 (recommended)" }, { id: 200, text: "200" }, { id: 150, text: "150" }]} />
-                <Chips label={tr ? "Dosya türü" : "File type"} value={fmt} onChange={setFmt} options={[{ id: "image/png", text: "PNG", hint: tr ? "Kayıpsız, baskı için önerilir" : "Lossless, recommended for print" }, { id: "image/jpeg", text: "JPG", hint: tr ? "Daha küçük dosya" : "Smaller file" }]} />
+                <Chips label={tr ? "Resim ters (ayna görüntüsü) hazırlansın mı?" : "Prepare mirrored?"} value={mirror ? "yes" : "no"} onChange={(v) => setMirror(v === "yes")} options={[{ id: "no", text: tr ? "Hayır" : "No" }, { id: "yes", text: tr ? "Evet" : "Yes", hint: tr ? "Kâğıda basılıp ütü ya da presle ürüne geçirilecekse" : "If printed on paper and heat-pressed onto the item" }]} hint={tr ? "Emin değilseniz baskı firmasına sorun; yanlış seçilirse yazılar ters çıkar." : "If unsure, ask your print shop; wrong choice gives reversed text."} />
+                <Chips label={tr ? "Baskı netliği" : "Print sharpness"} value={dpi} onChange={setDpi} options={[{ id: 300, text: tr ? "En net" : "Sharpest", hint: tr ? "300 DPI · önerilen" : "300 DPI · recommended" }, { id: 200, text: tr ? "İyi" : "Good", hint: "200 DPI" }, { id: 150, text: tr ? "Orta" : "Fair", hint: "150 DPI" }]} />
+                <Chips label={tr ? "Dosya türü" : "File type"} value={fmt} onChange={setFmt} options={[{ id: "image/png", text: "PNG", hint: tr ? "En net hâli; baskı için önerilir" : "Sharpest; recommended for print" }, { id: "image/jpeg", text: "JPG", hint: tr ? "Daha küçük dosya; gönderimi kolay" : "Smaller; easy to send" }]} />
               </div>
             </Collapsible>
           </div>

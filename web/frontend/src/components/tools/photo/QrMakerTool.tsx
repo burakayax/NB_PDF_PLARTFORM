@@ -54,22 +54,22 @@ export function QrMakerTool({ language }: { language: Language }) {
     >
       {() => (
         <>
-          <Chips label={tr ? "Ne için QR kod?" : "What is the QR for?"} value={kind} onChange={setKind} options={[
-            { id: "url", text: tr ? "Web sitesi" : "Website" }, { id: "text", text: tr ? "Metin" : "Text" }, { id: "wifi", text: "Wi‑Fi" },
-            { id: "tel", text: tr ? "Telefon" : "Phone" }, { id: "mail", text: tr ? "E‑posta" : "Email" }, { id: "wa", text: "WhatsApp" },
+          <Chips label={tr ? "Kod okutulunca ne olsun?" : "What should happen when scanned?"} value={kind} onChange={setKind} options={[
+            { id: "url", text: tr ? "Web sitesi açılsın" : "Open a website" }, { id: "text", text: tr ? "Yazı görünsün" : "Show a text" }, { id: "wifi", text: tr ? "Wi‑Fi'ye bağlansın" : "Join Wi‑Fi" },
+            { id: "tel", text: tr ? "Telefonla arasın" : "Call a number" }, { id: "mail", text: tr ? "E‑posta yazsın" : "Write an email" }, { id: "wa", text: tr ? "WhatsApp mesajı açsın" : "Open WhatsApp" },
           ]} />
           {kind === "text" ? (
             <label className="field field--full"><span>{tr ? "Metin" : "Text"}</span><textarea rows={3} value={a} maxLength={900} onChange={(e) => setA(e.target.value)} /></label>
           ) : (
             <>
               <label className="field field--full">
-                <span>{{ url: tr ? "Adres" : "Address", wifi: tr ? "Ağ adı" : "Network name", tel: tr ? "Telefon numarası" : "Phone number", mail: tr ? "E‑posta adresi" : "Email address", wa: tr ? "WhatsApp numarası (ülke kodlu)" : "WhatsApp number (with country code)" }[kind]}</span>
+                <span>{{ url: tr ? "Adres" : "Address", wifi: tr ? "Ağ adı" : "Network name", tel: tr ? "Telefon numarası" : "Phone number", mail: tr ? "E‑posta adresi" : "Email address", wa: tr ? "WhatsApp numarası (başında 90 ile, boşluksuz)" : "WhatsApp number (with country code)" }[kind]}</span>
                 <input value={a} onChange={(e) => setA(e.target.value)} placeholder={kind === "url" ? "ornek.com" : kind === "wa" ? "905551112233" : ""} />
               </label>
               {kind === "wifi" && (
                 <>
                   <label className="field field--full"><span>{tr ? "Şifre" : "Password"}</span><input value={b} onChange={(e) => setB(e.target.value)} /></label>
-                  <Chips label={tr ? "Güvenlik" : "Security"} value={sec} onChange={setSec} options={[{ id: "WPA", text: "WPA/WPA2/WPA3" }, { id: "WEP", text: "WEP" }, { id: "nopass", text: tr ? "Şifresiz" : "No password" }]} />
+                  <Chips label={tr ? "Wi‑Fi ağınız nasıl korunuyor?" : "How is your Wi‑Fi protected?"} value={sec} onChange={setSec} options={[{ id: "WPA", text: tr ? "Şifreli (olağan)" : "Password (usual)", hint: tr ? "WPA · evlerin neredeyse tamamı" : "WPA · almost every home" }, { id: "WEP", text: tr ? "Şifreli (çok eski cihaz)" : "Password (very old)", hint: "WEP" }, { id: "nopass", text: tr ? "Şifresiz" : "No password" }]} />
                 </>
               )}
               {(kind === "mail" || kind === "wa") && (
@@ -81,9 +81,9 @@ export function QrMakerTool({ language }: { language: Language }) {
             <ColorField label={tr ? "Kod rengi" : "Code colour"} value={fg} onChange={setFg} />
             <ColorField label={tr ? "Zemin rengi" : "Background"} value={bg} onChange={setBg} />
           </div>
-          <Chips label={tr ? "Dosya" : "File"} value={svg ? "svg" : "png"} onChange={(v) => setSvg(v === "svg")} options={[{ id: "png", text: "PNG" }, { id: "svg", text: tr ? "SVG (baskıda keskin)" : "SVG (sharp in print)" }]} />
-          {!svg && <Chips label={tr ? "PNG boyutu" : "PNG size"} value={px} onChange={setPx} options={[{ id: 512, text: "512" }, { id: 1024, text: "1024" }, { id: 2048, text: "2048" }]} />}
-          <Chips label={tr ? "Hata düzeltme" : "Error correction"} value={ecc} onChange={setEcc} options={[{ id: "L", text: tr ? "Düşük" : "Low" }, { id: "M", text: tr ? "Orta (önerilen)" : "Medium (recommended)" }, { id: "Q", text: tr ? "Yüksek" : "High" }, { id: "H", text: tr ? "En yüksek" : "Highest" }]} hint={tr ? "Koyu zemin ya da açık kod rengi seçerseniz okunmayabilir; telefonla deneyin." : "Light code on dark may not scan; test with a phone."} />
+          <Chips label={tr ? "Hangi dosya olarak insin?" : "Download as?"} value={svg ? "svg" : "png"} onChange={(v) => setSvg(v === "svg")} options={[{ id: "png", text: tr ? "Resim (PNG)" : "Picture (PNG)", hint: tr ? "Her yerde kullanılır" : "Works everywhere" }, { id: "svg", text: tr ? "Baskı dosyası (SVG)" : "Print file (SVG)", hint: tr ? "Ne kadar büyütülse net kalır" : "Stays sharp at any size" }]} />
+          {!svg && <Chips label={tr ? "Resim ne büyüklükte olsun?" : "How big?"} value={px} onChange={setPx} options={[{ id: 512, text: tr ? "Küçük" : "Small", hint: tr ? "Ekranda göstermek için" : "For screens" }, { id: 1024, text: tr ? "Orta" : "Medium", hint: tr ? "Çoğu iş için yeter" : "Enough for most" }, { id: 2048, text: tr ? "Büyük" : "Large", hint: tr ? "Afiş ve baskı için" : "For posters and print" }]} />}
+          <Chips label={tr ? "Kod çizilse ya da kirlense de okunsun mu?" : "Should it still scan if scratched?"} value={ecc} onChange={setEcc} options={[{ id: "L", text: tr ? "Az dayanıklı" : "Low", hint: tr ? "En sade görünen kod" : "Simplest looking code" }, { id: "M", text: tr ? "Normal" : "Normal", hint: tr ? "Önerilen" : "Recommended" }, { id: "Q", text: tr ? "Dayanıklı" : "Strong", hint: tr ? "Dışarıda duracaksa" : "For outdoor use" }, { id: "H", text: tr ? "Çok dayanıklı" : "Very strong", hint: tr ? "Kod daha sık görünür" : "Denser code" }]} hint={tr ? "Kod koyu, arkası açık renk olsun; basmadan önce telefonla okutup deneyin." : "Light code on dark may not scan; test with a phone."} />
         </>
       )}
     </PhotoToolShell>

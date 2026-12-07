@@ -381,8 +381,8 @@ export function ImageCompressTool({ language }: { language: Language }) {
                 value={mode}
                 onChange={setMode}
                 options={[
-                  { id: "quality" as Mode, text: tr ? "Kaliteyi ben seçeyim" : "I'll pick the quality" },
-                  { id: "target" as Mode, text: tr ? "Dosya şu boyutun altına insin" : "Keep the file under a size" },
+                  { id: "quality" as Mode, text: tr ? "Görüntü net kalsın" : "Keep the picture sharp", hint: tr ? "Netliği siz ayarlarsınız; çoğu kişi için doğru seçim" : "You set the sharpness; right for most people" },
+                  { id: "target" as Mode, text: tr ? "Belli bir boyutun altına insin" : "Fit under a size limit", hint: tr ? "Bir site «en fazla 500 KB» gibi sınır koyduysa" : "When a site says, for example, max 500 KB" },
                 ]}
               />
               <span className="field-hint">
@@ -447,7 +447,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
             )}
 
             <div className="field--full">
-              <Collapsible icon={<SlidersHorizontal className="h-4 w-4" />} title={tr ? "Dosya türü ve fotoğraf küçültme (çoğu kişi dokunmaz)" : "File type and photo shrinking (most people skip this)"} summary={`${format === "auto" ? (tr ? "Aynı tür" : "Same format") : format.replace("image/", "").toUpperCase()} · ${maxDim ? tr ? "küçültülür" : "shrunk" : tr ? "küçültme yok" : "no shrinking"}${mode === "quality" && format !== "image/png" ? " · %" + quality : ""}`}>
+              <Collapsible icon={<SlidersHorizontal className="h-4 w-4" />} title={tr ? "Dosya türü ve en-boy küçültme (isteğe bağlı)" : "File type and dimensions (optional)"} summary={`${format === "auto" ? (tr ? "Aynı tür" : "Same format") : format.replace("image/", "").toUpperCase()} · ${maxDim ? tr ? "küçültülür" : "shrunk" : tr ? "küçültme yok" : "no shrinking"}${mode === "quality" && format !== "image/png" ? " · %" + quality : ""}`}>
                 <div className="grid gap-4 sm:grid-cols-2">
             <div className="field">
               <span>{tr ? "Dosya türü" : "File type"}</span>
@@ -456,9 +456,9 @@ export function ImageCompressTool({ language }: { language: Language }) {
                 onChange={setFormat}
                 options={[
                   { id: "auto" as Format, text: tr ? "Yüklediğinizle aynı (önerilen)" : "Same as uploaded (recommended)" },
-                  { id: "image/webp" as Format, text: "WebP", hint: tr ? "En küçük dosya (.webp)" : "Smallest file (.webp)" },
+                  { id: "image/webp" as Format, text: "WebP", hint: tr ? "Çok küçük dosya; eski programlar açamayabilir" : "Very small; old programs may not open it" },
                   { id: "image/jpeg" as Format, text: "JPEG", hint: tr ? "Her yerde açılır (.jpg)" : "Opens everywhere (.jpg)" },
-                  { id: "image/png" as Format, text: "PNG", hint: tr ? "Kayıpsız, dosya büyük (.png)" : "Lossless, larger file (.png)" },
+                  { id: "image/png" as Format, text: "PNG", hint: tr ? "En net hâli; dosya büyük olur" : "Sharpest; larger file" },
                 ]}
               />
               <span className="field-hint">
