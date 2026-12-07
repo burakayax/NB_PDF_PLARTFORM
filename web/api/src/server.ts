@@ -5,6 +5,7 @@ import { initSentry, Sentry } from "./lib/sentry.js";
 initSentry();
 import { app } from "./app.js";
 import { env } from "./config/env.js";
+import { revokeLegacyAdminSessionsOnce } from "./modules/auth/auth.service.js";
 import { ensureDefaultAdminUser } from "./lib/ensure-default-admin.js";
 import { ensureAppSettingsRow } from "./lib/ensure-app-settings.js";
 import { ensureToolRegistry } from "./lib/ensure-tool-registry.js";
@@ -33,6 +34,7 @@ async function bootstrapDatabaseWithRetry(): Promise<void> {
       await ensureDefaultAdminUser();
       await ensureAppSettingsRow();
       await ensureToolRegistry();
+      await revokeLegacyAdminSessionsOnce();
       logger.info(
         "server",
         attempt > 0

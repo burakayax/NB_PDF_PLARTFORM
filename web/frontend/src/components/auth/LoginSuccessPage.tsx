@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import type { AuthUser } from "../../api/auth";
+import { AdminCodeStep } from "./AdminCodeStep";
 
-type Phase = "loading" | "redirecting" | "error";
+type Phase = "loading" | "redirecting" | "error" | "adminCode";
+type Pending = { token: string; email: string; cooldown: number };
 
 type LoginSuccessPageProps = {
   completeOAuthLogin: (token: string) => Promise<AuthUser>;
@@ -19,10 +21,27 @@ export function LoginSuccessPage({
 }: LoginSuccessPageProps) {
   const [phase, setPhase] = useState<Phase>("loading");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [pending, setPending] = useState<Pending | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const token = params.get("token")?.trim();
+    // Yönetici hesabı: oturum henüz açılmadı; e-posta kodu istenir.
+    const pendingToken = params.get("pending")?.trim();
+    if (pendingToken) {
+      try {
+        window.history.replaceState({}, "", window.location.pathname);
+      } catch {
+        /* adres temizlenemezse akış yine sürer */
+      }
+      setPending({
+        token: pendingToken,
+        email: params.get("email")?.trim() || "e-posta adresiniz",
+        cooldown: Number(params.get("cd")) || 60,
+      });
+      setPhase("adminCode");
+      return;
+    }
 
     // ANAHTARI ADRES ÇUBUĞUNDAN HEMEN SİL.
     //
@@ -93,7 +112,26 @@ export function LoginSuccessPage({
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center bg-nb-bg px-6 py-16 text-nb-text">
       <div className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-nb-panel/80 p-8 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.45)] backdrop-blur-sm">
-        {phase === "loading" || phase === "redirecting" ? (
+        {phase === "adminCode" && pending ? (
+          <AdminCodeStep
+            pendingToken={pending.token}
+            email={pending.email}
+            cooldownSeconds={pending.cooldown}
+            onCancel={() => window.location.replace("/login")}
+            onSuccess={async (accessToken) => {
+              setPhase("loading");
+              try {
+                const user = await completeOAuthLogin(accessToken);
+                setPhase("redirecting");
+                onNavigateToDashboard(user);
+              } catch {
+                clearSession();
+                setErrorMessage("Giriş tamamlanamadı. Lütfen yeniden deneyin.");
+                setPhase("error");
+              }
+            }}
+          />
+        ) : phase === "loading" || phase === "redirecting" ? (
           <>
             <div className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-nb-accent">
               PDF Platform

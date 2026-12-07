@@ -10,6 +10,23 @@ vi.mock("../lib/site-config.service.js", () => ({
     store.set(k, JSON.parse(JSON.stringify(v)));
   }),
 }));
+vi.mock("../lib/prisma.js", () => ({
+  prisma: {
+    siteSetting: {
+      findUnique: async ({ where }: any) => (store.has(where.key) ? { key: where.key, value: JSON.stringify(store.get(where.key)) } : null),
+      create: async ({ data }: any) => {
+        if (store.has(data.key)) throw new Error("unique");
+        store.set(data.key, JSON.parse(data.value));
+        return data;
+      },
+      updateMany: async ({ where, data }: any) => {
+        if (JSON.stringify(store.get(where.key)) !== where.value) return { count: 0 };
+        store.set(where.key, JSON.parse(data.value));
+        return { count: 1 };
+      },
+    },
+  },
+}));
 vi.mock("../lib/mailer.js", () => ({
   sendMail: vi.fn(async (m: { to: string; text: string }) => {
     sent.push({ to: m.to, text: m.text });

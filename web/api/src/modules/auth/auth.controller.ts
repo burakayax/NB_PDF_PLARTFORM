@@ -13,9 +13,11 @@ import {
   logRegisterAttempt,
 } from "../../lib/app-logger.js";
 import { authLog } from "../../lib/auth-log.js";
+import { logger } from "../../lib/file-log.js";
 import { env } from "../../config/env.js";
 import { tryNormalizeEmailForStorage } from "../../lib/email-identity-normalize.js";
-import { ADMIN_2FA_COOKIE } from "./admin-2fa.service.js";
+import { ADMIN_2FA_COOKIE, maskEmail, notifyAdminSuspicious, startAdminChallenge } from "./admin-2fa.service.js";
+import { ADMIN_EMAIL, normalizeEmail } from "../../lib/role-policy.js";
 import { HttpError } from "../../lib/http-error.js";
 import {
   captchaEnabled,
@@ -63,6 +65,7 @@ import {
   resendVerificationEmail,
   signInWithGoogle,
   GoogleTermsRequiredError,
+  AdminSecondFactorRequired,
   type AuthSessionResult,
   updatePreferredLanguage,
   updateUserProfile,
@@ -280,6 +283,10 @@ function userFacingOAuthCallbackError(error: unknown): string {
   return "Google sign-in failed (unexpected error). Check the API terminal logs for details.";
 }
 
+export function writeAdminSession(response: Response, session: AuthSessionResult) {
+  writeSession(response, session);
+}
+
 function writeSession(response: Response, session: AuthSessionResult) {
   response.cookie(
     REFRESH_COOKIE_NAME,
@@ -290,6 +297,40 @@ function writeSession(response: Response, session: AuthSessionResult) {
     accessToken: session.accessToken,
     user: session.user,
   });
+}
+
+/** Yönetici hesabına şüpheli deneme: yönetici e-postasına bildirim (aynı IP için 15 dk'da en çok 1). Hata fırlatmaz. */
+export function alertAdminAttempt(request: Request, reason: string): void {
+  void notifyAdminSuspicious({
+    reason,
+    ip: request.ip || request.socket?.remoteAddress,
+    headers: request.headers,
+    to: ADMIN_EMAIL,
+  }).catch(() => {});
+}
+
+export function isAdminAccountEmail(email: string | null | undefined): boolean {
+  return typeof email === "string" && email.length > 0 && normalizeEmail(email) === ADMIN_EMAIL;
+}
+
+/** İlk adım geçildi ama oturum AÇILMADI: kod e-postaya gider, istemciye "bekleyen doğrulama" belirteci döner. */
+async function startChallengeFor(request: Request, err: AdminSecondFactorRequired) {
+  const c = await startAdminChallenge(err.user, err.rememberMe, request.ip);
+  logger.info("auth", "admin-2fa: giriş için kod gönderildi", { userId: err.user.id, sent: c.sent });
+  return {
+    twoFactorRequired: true as const,
+    pendingToken: c.pendingToken,
+    email: maskEmail(err.user.email),
+    cooldownSeconds: c.cooldownSeconds,
+  };
+}
+
+async function respondAdminChallenge(request: Request, response: Response, err: AdminSecondFactorRequired) {
+  // Masaüstü uygulaması yönetici girişini desteklemez (kod ekranı yok).
+  if (isDesktopClient(request.headers)) {
+    throw new HttpError(403, "Yönetici hesabıyla masaüstü uygulamasından giriş yapılamaz. Lütfen web sitesini kullanın.");
+  }
+  response.status(200).json(await startChallengeFor(request, err));
 }
 
 function clientRequestMeta(request: Request) {
@@ -422,6 +463,7 @@ export async function loginController(request: Request, response: Response) {
   const lockedFor = lockSecondsRemaining(parsed.data.email);
   if (lockedFor > 0) {
     logLoginAttempt({ outcome: "failure", reason: "account_locked", email: parsed.data.email, httpStatus: 429, ...meta });
+    if (isAdminAccountEmail(parsed.data.email)) alertAdminAttempt(request, "Yönetici hesabı çok sayıda hatalı denemeden sonra kilitlendi");
     response.setHeader("Retry-After", String(lockedFor));
     response.status(429).json({
       message: `Çok fazla hatalı deneme. Güvenliğiniz için giriş geçici olarak kapatıldı; ${Math.ceil(lockedFor / 60)} dakika sonra tekrar deneyin.`,
@@ -466,7 +508,14 @@ export async function loginController(request: Request, response: Response) {
     });
     writeSession(response, session);
   } catch (error) {
+    if (error instanceof AdminSecondFactorRequired) {
+      registerSuccess(parsed.data.email);
+      logLoginAttempt({ outcome: "success", reason: "admin_pending_2fa", email: error.user.email, userId: error.user.id, ...meta });
+      await respondAdminChallenge(request, response, error);
+      return;
+    }
     if (error instanceof HttpError) {
+      if (isAdminAccountEmail(parsed.data.email)) alertAdminAttempt(request, "Yönetici hesabına şifreyle giriş denemesi (şifre girişi kapalı / yanlış şifre)");
       // Yalnızca kimlik bilgisi hatası (401) sayılır; doğrulanmamış e-posta (403) vb. sayılmaz.
       if (error.statusCode === 401) {
         const f = registerFailure(parsed.data.email);
@@ -497,6 +546,7 @@ export async function refreshController(request: Request, response: Response) {
     userAgent: meta.userAgent,
     ip: meta.ip,
     isDesktop: meta.desktop,
+    adminProof: (request.cookies as Record<string, string> | undefined)?.[ADMIN_2FA_COOKIE],
   });
   writeSession(response, session);
 }
@@ -992,6 +1042,29 @@ export async function googleOAuthCallbackController(
         termsAccepted: false,
       });
     } catch (e) {
+      if (e instanceof AdminSecondFactorRequired) {
+        // Yönetici: oturum AÇILMAZ; kod e-postaya gider, kod ekranı /login-success?pending=… üzerinde.
+        if (desktopLocalPort !== null) {
+          response.redirect(
+            oauthFrontendRedirect(
+              "login-error",
+              { reason: "Yönetici hesabıyla masaüstü uygulamasından giriş yapılamaz. Lütfen web sitesini kullanın." },
+              oauthSpaRedirectBase,
+            ),
+          );
+          return;
+        }
+        const ch = await startChallengeFor(request, e);
+        logGoogleOAuth({ outcome: "success", step: "callback_pending_2fa", email: e.user.email, userId: e.user.id, ...meta });
+        response.redirect(
+          oauthFrontendRedirect(
+            "login-success",
+            { pending: ch.pendingToken, email: ch.email, cd: String(ch.cooldownSeconds) },
+            oauthSpaRedirectBase,
+          ),
+        );
+        return;
+      }
       if (!(e instanceof GoogleTermsRequiredError)) throw e;
       // Yeni kişi: hesap AÇILMADAN önce onay ekranı (Hizmet Şartları, Gizlilik, KVKK aydınlatma).
       if (desktopLocalPort !== null) {
@@ -1294,7 +1367,15 @@ export async function googleSignupCompleteController(request: Request, response:
   }
   const ctx = { ip: request.ip ?? null, userAgent: request.get("user-agent") ?? null };
   const wantsMarketing = parsed.data.marketingConsent === true;
-  const session = await signInWithGoogle({ ...profile, termsAccepted: true, marketingConsent: wantsMarketing, consentContext: ctx });
+  let session: AuthSessionResult;
+  try {
+    session = await signInWithGoogle({ ...profile, termsAccepted: true, marketingConsent: wantsMarketing, consentContext: ctx });
+  } catch (e) {
+    if (e instanceof AdminSecondFactorRequired) {
+      throw new HttpError(403, "Yönetici hesabı için lütfen Google ile yeniden giriş yapın.");
+    }
+    throw e;
+  }
   if (wantsMarketing) {
     // İzin bayrağı hesap açılırken yazıldı; burada yalnız ispat defteri kaydı tutulur.
     await prisma.user.update({ where: { id: session.user.id }, data: { marketingConsent: true, marketingConsentAt: new Date() } });
