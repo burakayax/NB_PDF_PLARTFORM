@@ -148,7 +148,8 @@ export const PHOTO_CATS: { id: HeroCatId; tr: string; en: string; items: HeroIte
     if (!m) return []; // ai-fotograf-studyosu: yapay zekâ satırında durur
     return [{ k: "page", slug, Icon: PHOTO_ICONS[m.icon] ?? ScanFace, tr: m.trName, en: m.enName }];
   }),
-}));
+  // Yalnız yapay zekâ aracı olan grup ana sayfada boş kalır (o araç kendi yapay zekâ satırında).
+})).filter((c) => c.items.length > 0);
 
 export const HERO_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem[] }[] = [...PDF_CATS, ...PHOTO_CATS];
 

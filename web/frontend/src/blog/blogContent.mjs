@@ -5967,12 +5967,12 @@ export const BLOG_POSTS = [
         ] },
         { t: "tip", x: "Tek bir görselle birden çok platforma çıkacaksanız 1080 × 1350 (4:5) ile başlayın: kareye de 9:16'ya da temiz kırpılır." },
 
-        { t: "h2", x: "Üç farklı yol: Doldur, Sığdır, Esnet" },
+        { t: "h2", x: "Üç farklı yol: Kenarları kes, Boşluk ekle, Sündür" },
         { t: "p", x: "Görselinizin oranı hedef ölçüyle aynı değilse bir karar vermek gerekir. Üç yol vardır:" },
         { t: "ul", items: [
-          "Doldur (kırp): Ölçüyü tam doldurur, taşan kenarlar ortadan kırpılır. Fotoğraflar için en doğal seçim.",
-          "Sığdır (boşluk ekle): Görselin tamamı görünür, artan yerler seçtiğiniz renkle dolar. Ürün görseli, logo ve afiş gibi hiçbir yeri kesilmemesi gerekenler için.",
-          "Esnet: Oranı bozarak tam ölçüye çeker. Yüz ve metin içeren görsellerde kullanmayın — görüntü yayvanlaşır.",
+          "Kenarları kes: Ölçüyü tam doldurur, taşan kenarlar ortadan kırpılır. Fotoğraflar için en doğal seçim.",
+          "Boşluk ekle: Görselin tamamı görünür, artan yerler seçtiğiniz renkle dolar. Ürün görseli, logo ve afiş gibi hiçbir yeri kesilmemesi gerekenler için.",
+          "Sündür: Oranı bozarak tam ölçüye çeker. Yüz ve metin içeren görsellerde kullanmayın — görüntü yayvanlaşır.",
         ] },
 
         { t: "h2", x: "Kalite nasıl korunur?" },
@@ -5987,8 +5987,8 @@ export const BLOG_POSTS = [
         { t: "steps", items: [
           { title: "Görseli ekleyin", x: "JPG, PNG veya WebP dosyanızı sürükleyip bırakın. Dosya cihazınızdan çıkmaz." },
           { title: "Ölçüyü seçin", x: "Hazır sosyal medya ölçülerinden birini seçin ya da genişlik-yüksekliği kendiniz yazın. «Orantılı» açıkken bir kenarı yazmanız yeter." },
-          { title: "Oturtma biçimini belirleyin", x: "Doldur, Sığdır ya da Esnet. Sığdır'da boşlukların rengini de seçebilirsiniz." },
-          { title: "Boyutlandırın ve indirin", x: "Biçim ve kaliteyi ayarlayıp Boyutlandır deyin; sonuç anında iner." },
+          { title: "Oturtma biçimini belirleyin", x: "Kenarları kes, Boşluk ekle ya da Sündür. «Boşluk ekle» seçeneğinde boşlukların rengini de seçebilirsiniz." },
+          { title: "Boyutlandırın ve indirin", x: "Boyutlandır deyin ve sonucu indirin. Fotoğraf, yüklediğiniz dosya türünde iner; türünü değiştirmek isterseniz Resim Dönüştürücü aracını kullanın." },
         ] },
         { t: "cta", title: "Fotoğraf Boyutlandır", x: "Bir görsel yükleyin — istediğiniz piksel ölçüsüne net biçimde gelsin.", btn: "Aracı aç", tool: "/tools/gorsel-boyutlandir" },
 
@@ -6002,7 +6002,7 @@ export const BLOG_POSTS = [
       faq: [
         { q: "Görsel boyutu nasıl değiştirilir?", a: "Görselinizi Fotoğraf Boyutlandır aracına ekleyin, istediğiniz genişlik ve yüksekliği yazın (ya da hazır bir sosyal medya ölçüsü seçin) ve Boyutlandır deyin. Sonuç anında indirilir; işlem cihazınızda yapılır." },
         { q: "Instagram gönderi görseli kaç piksel olmalı?", a: "Kare gönderi için 1080 × 1080 piksel, dikey gönderi için 1080 × 1350 piksel, hikâye ve Reels için 1080 × 1920 piksel önerilir." },
-        { q: "Görseli oranını bozmadan boyutlandırabilir miyim?", a: "Evet. «Orantılı» seçeneğiyle bir kenarı yazdığınızda diğeri otomatik hesaplanır. Sabit bir ölçüye oran bozulmadan oturması için Doldur (ortadan kırpar) veya Sığdır (boşluk ekler) modunu kullanın." },
+        { q: "Görseli oranını bozmadan boyutlandırabilir miyim?", a: "Evet. «Orantılı» seçeneğiyle bir kenarı yazdığınızda diğeri otomatik hesaplanır. Sabit bir ölçüye oran bozulmadan oturması için «Kenarları kes» (ortadan kırpar) veya «Boşluk ekle» seçeneğini kullanın." },
         { q: "Görseli büyütünce kalite artar mı?", a: "Hayır. Büyütme var olmayan detayı geri getiremez; yalnızca mevcut pikselleri esnetir. En iyi sonuç için mümkün olan en büyük kaynak görselden başlayın." },
         { q: "Boyutlandırma ile sıkıştırma arasındaki fark ne?", a: "Boyutlandırma piksel ölçüsünü (ör. 1920 × 1080) değiştirir; sıkıştırma ölçüyü koruyarak dosyanın MB cinsinden boyutunu küçültür." },
         { q: "Görselim sunucuya yüklenir mi?", a: "Hayır. İşlem tamamen tarayıcınızda yapılır; görseliniz internete gönderilmez." },
@@ -6011,7 +6011,7 @@ export const BLOG_POSTS = [
     {
       title: "Social Media Image Sizes for 2026, Hit Them Exactly",
       description:
-        "Current pixel sizes for Instagram, Facebook, X, LinkedIn and YouTube, plus how to resize with Fill, Fit or Stretch and keep images sharp.",
+        "Current pixel sizes for Instagram, Facebook, X, LinkedIn and YouTube, plus how to resize by cropping, adding bands or stretching and keep images sharp.",
       excerpt:
         "Upload an image at the wrong size and the platform decides how to crop it. Resize first, and you decide the framing and the sharpness yourself.",
       blocks: [
@@ -6031,10 +6031,10 @@ export const BLOG_POSTS = [
           "Link preview image (OG image): 1200 x 630 px.",
         ] },
         { t: "tip", x: "Publishing one image across several platforms? Start from 1080 x 1350 (4:5), which crops cleanly to both square and 9:16." },
-        { t: "h2", x: "When the ratio does not match: Fill, Fit or Stretch" },
+        { t: "h2", x: "When the ratio does not match: Crop, Add bands or Stretch" },
         { t: "ul", items: [
-          "Fill (crop): fills the size exactly and crops overflowing edges from the centre. The natural choice for photos.",
-          "Fit (add padding): keeps the whole image visible and fills the gaps with a colour you choose. Best for product shots, logos and posters where nothing may be cut.",
+          "Crop the edges: fills the size exactly and crops overflowing edges from the centre. The natural choice for photos.",
+          "Add bands: keeps the whole image visible and fills the gaps with a colour you choose. Best for product shots, logos and posters where nothing may be cut.",
           "Stretch: pulls the image to the exact size and ignores the ratio. Avoid it for faces and text, because everything looks squashed.",
         ] },
         { t: "h2", x: "How sharpness is preserved" },
@@ -6048,8 +6048,8 @@ export const BLOG_POSTS = [
         { t: "steps", items: [
           { title: "Add your image", x: "Drop in a JPG, PNG or WebP file. It never leaves your device." },
           { title: "Choose the size", x: "Pick a ready-made social size or type a width and height yourself. With “Proportional” on, one side is enough." },
-          { title: "Pick how it fits", x: "Fill, Fit or Stretch. In Fit mode you can also choose the padding colour." },
-          { title: "Resize and download", x: "Set the format and quality, click Resize, and the result downloads instantly." },
+          { title: "Pick how it fits", x: "Crop the edges, Add bands or Stretch. With “Add bands” you can also choose the padding colour." },
+          { title: "Resize and download", x: "Click Resize and download. The photo keeps the file type you uploaded; to change it, use the Image Converter tool." },
         ] },
         { t: "cta", title: "Resize Photo", x: "Upload an image and get it at exactly the pixel size you need, sharp.", btn: "Open the tool", tool: "/tools/gorsel-boyutlandir" },
         { t: "h2", x: "Resizing is not compressing" },
@@ -6061,7 +6061,7 @@ export const BLOG_POSTS = [
       faq: [
         { q: "How do I change an image's size?", a: "Add your image to the Resize Photo tool, type the width and height you need (or pick a ready-made social size) and click Resize. The result downloads instantly and the work happens on your device." },
         { q: "What size should an Instagram post be?", a: "1080 x 1080 px for a square post, 1080 x 1350 px for a portrait post, and 1080 x 1920 px for stories and Reels." },
-        { q: "Can I resize without distorting the image?", a: "Yes. With “Proportional” on, typing one side computes the other. To hit a fixed size without distortion, use Fill (centre crop) or Fit (adds padding)." },
+        { q: "Can I resize without distorting the image?", a: "Yes. With “Proportional” on, typing one side computes the other. To hit a fixed size without distortion, use “Crop the edges” (centre crop) or “Add bands” (adds padding)." },
         { q: "Does enlarging an image improve quality?", a: "No. Enlarging cannot bring back detail that is not there; it only stretches existing pixels. Start from the largest source image you have." },
         { q: "What is the difference between resizing and compressing?", a: "Resizing changes the pixel dimensions (for example 1920 x 1080). Compressing keeps the dimensions and reduces the file size in MB." },
         { q: "Is my image uploaded to a server?", a: "No. Everything runs in your browser, and your image is never sent to the internet." },

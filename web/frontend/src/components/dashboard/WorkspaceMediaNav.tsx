@@ -86,6 +86,7 @@ const EXISTING: Record<string, { Icon: LucideIcon; tr: string; en: string }> = {
 };
 
 const GROUP_COLOR: Record<string, { dot: string; text: string; icon: string; chip: string }> = {
+  "ph-ai": { dot: "bg-fuchsia-400", text: "text-fuchsia-300", icon: "text-fuchsia-300", chip: "bg-fuchsia-500/15 ring-fuchsia-400/25" },
   "ph-size": { dot: "bg-sky-400", text: "text-sky-300", icon: "text-sky-300", chip: "bg-sky-500/15 ring-sky-400/25" },
   "ph-edit": { dot: "bg-violet-400", text: "text-violet-300", icon: "text-violet-300", chip: "bg-violet-500/15 ring-violet-400/25" },
   "ph-privacy": { dot: "bg-rose-400", text: "text-rose-300", icon: "text-rose-300", chip: "bg-rose-500/15 ring-rose-400/25" },

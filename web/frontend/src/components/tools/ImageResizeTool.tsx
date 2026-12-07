@@ -1,12 +1,10 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight, BadgeCheck, CircleUserRound, Clapperboard, Facebook, GraduationCap, IdCard, Image as ImageIcon, Instagram, Link2,
-  Linkedin, Loader2, Monitor, PanelTop, PencilRuler, Plane, RectangleVertical, Ruler, SlidersHorizontal, Smartphone, Square,
+  Linkedin, Loader2, Monitor, PanelTop, PencilRuler, Plane, RectangleVertical, Ruler, Smartphone, Square,
   Check, LayoutGrid, Lock, LockOpen, Twitter, Youtube, type LucideIcon,
 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
-import { Collapsible } from "../common/Collapsible";
-import { DropMenu } from "./photo/fields";
 import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
 import { PickerDialog, type PickerGroup, type PickerItem } from "../common/PickerDialog";
 import { useToolPageContext } from "../common/toolPageContext";
@@ -61,7 +59,6 @@ const QUICK_PRESETS: { id: string; tr: string; en: string }[] = [
  * Ölçekleme pica (Lanczos/mks2013) ile tamamen CİHAZDA yapılır.
  */
 
-type Format = OutputFormat | "auto";
 type Result = {
   blob: Blob;
   filename: string;
@@ -80,11 +77,9 @@ function humanSize(b: number): string {
   return `${(b / 1024 / 1024).toFixed(1)} MB`;
 }
 
-/** Varsayılan ("auto") biçim = yüklenenle aynı (JPG→JPG, PNG→PNG); WebP yalnız kullanıcı seçerse. */
-function resolveFormat(chosen: Format, file: File): OutputFormat {
-  if (chosen !== "auto") return chosen;
+/** Çıktı, yüklenen dosyanın türündedir; tür değiştirmek Resim Dönüştürücü'nün işi. */
+function resolveFormat(file: File): OutputFormat {
   const t = (file.type || "").toLowerCase();
-  if (t === "image/jpeg" || t === "image/jpg") return "image/jpeg";
   if (t === "image/webp") return "image/webp";
   if (t === "image/png" || t === "image/gif") return "image/png";
   return "image/jpeg";
@@ -104,8 +99,8 @@ export function ImageResizeTool({ language }: { language: Language }) {
   const [preset, setPreset] = useState("custom");
   const [presetOpen, setPresetOpen] = useState(false);
   const [fit, setFit] = useState<FitMode>("cover");
+  const [fitHelp, setFitHelp] = useState(false);
   const [background, setBackground] = useState("#ffffff");
-  const [format, setFormat] = useState<Format>("auto");
   const quality = 100; // kullanıcıya sorulmaz: her zaman en iyi kalite
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -229,7 +224,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
       setError(tr ? "Genişlik ve yükseklik 1–12000 piksel arasında olmalı." : "Width and height must be between 1 and 12000 pixels.");
       return;
     }
-    const outFormat = resolveFormat(format, file);
+    const outFormat = resolveFormat(file);
     try {
       setBusy(true);
       const out = await resizeImage(file, {
@@ -288,11 +283,14 @@ export function ImageResizeTool({ language }: { language: Language }) {
     );
   }
 
-  const fitHint: Record<FitMode, { tr: string; en: string }> = {
-    cover: { tr: "Ölçüyü tam doldurur; sığmayan kenarlar kesilir. Çoğu zaman en iyi seçim.", en: "Fills the size exactly; overflowing edges are cropped from the centre." },
-    contain: { tr: "Fotoğrafın tamamı görünür; boş kalan yerler seçtiğiniz renkle dolar.", en: "The whole image fits; the gaps are filled with your chosen colour." },
-    stretch: { tr: "Fotoğrafı ölçüye zorla uydurur; yüz ve nesneler yamuk görünebilir.", en: "Stretches to the exact size, ignoring the aspect ratio." },
-  };
+  /** Hedefin şekli fotoğrafınkinden farklı mı? Aynıysa "ne yapalım" sorusu hiç sorulmaz. */
+  const shapeDiffers = !!srcDims && width > 0 && height > 0 && Math.abs((width / height) / (srcDims.w / srcDims.h) - 1) > 0.01;
+  const shapeName = (w: number, h: number) => (w > h * 1.01 ? (tr ? "yatay" : "landscape") : h > w * 1.01 ? (tr ? "dikey" : "portrait") : tr ? "kare" : "square");
+  const fitChoices: { id: FitMode; title: string; text: string; img: string }[] = [
+    { id: "cover", title: tr ? "Kenarları kes" : "Crop the edges", text: tr ? "Boşluk kalmaz, kenarlardan biraz gider. Önerilen." : "No gaps; a bit is lost at the edges. Recommended.", img: "object-cover" },
+    { id: "contain", title: tr ? "Boşluk ekle" : "Add bands", text: tr ? "Fotoğrafın tamamı görünür, kalan yer boyanır." : "The whole photo shows; the rest is filled with colour.", img: "object-contain" },
+    { id: "stretch", title: tr ? "Sündür" : "Stretch", text: tr ? "Hiçbir yeri kesilmez ama yüzler yamulur." : "Nothing is cut, but faces get distorted.", img: "object-fill" },
+  ];
 
   return (
     <div className="photo-skin">
@@ -434,47 +432,82 @@ export function ImageResizeTool({ language }: { language: Language }) {
               </div>
             </div>
 
-            <div className="field--full">
-              <Collapsible icon={<SlidersHorizontal className="h-4 w-4" />} title={tr ? "Fotoğrafın oturuşu ve dosya türü (çoğu kişi dokunmaz)" : "Fit and file type (most people skip this)"} summary={`${tr ? { cover: "Fazlası kırpılır", contain: "Boşluk eklenir", stretch: "Esnetilir" }[fit] : { cover: "Excess cropped", contain: "Padding added", stretch: "Stretched" }[fit]} · ${format === "auto" ? (tr ? "aynı tür" : "same format") : format.replace("image/", "").toUpperCase()}`}>
-                <div className="grid gap-4 sm:grid-cols-2">
-            <div className="field field--full">
-              <span>{tr ? "Fotoğraf bu ölçüye nasıl otursun?" : "How should the photo fit this size?"}</span>
-              <DropMenu
-                value={fit}
-                onChange={setFit}
-                options={[
-                  { id: "cover" as FitMode, text: tr ? "Tam doldursun, taşan kenarlar kesilsin" : "Fill fully, trim the overflow", hint: tr ? "Önerilen" : "Recommended" },
-                  { id: "contain" as FitMode, text: tr ? "Tamamı görünsün, kenarlara boşluk eklensin" : "Show the whole photo, add empty bands" },
-                  { id: "stretch" as FitMode, text: tr ? "Esnet" : "Stretch", hint: tr ? "Görüntü bozulabilir" : "May distort" },
-                ]}
-              />
-              <span className="field-hint">{tr ? fitHint[fit].tr : fitHint[fit].en}</span>
-            </div>
-
-            {fit === "contain" ? (
-              <label className="field">
-                <span>{tr ? "Boşluk rengi" : "Padding colour"}</span>
-                <input type="color" value={background} onChange={(e) => setBackground(e.target.value)} className="h-[46px] cursor-pointer p-1" />
-              </label>
+            {shapeDiffers && previewUrl ? (
+              <div className="field--full space-y-2">
+                <div className="flex items-center gap-2">
+                  <p className="text-[14px] font-extrabold text-slate-100">{tr ? "Fotoğrafınız bu ölçüye tam sığmıyor. Nasıl olsun?" : "Your photo does not fit this size exactly. How should it look?"}</p>
+                  <button
+                    type="button"
+                    onClick={() => setFitHelp((v) => !v)}
+                    aria-expanded={fitHelp}
+                    aria-label={tr ? "Bu ne demek?" : "What does this mean?"}
+                    className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-teal-300/60 text-[14px] font-extrabold text-teal-300 transition hover:bg-teal-400/15"
+                  >
+                    ?
+                  </button>
+                </div>
+                {fitHelp && srcDims ? (
+                  <div role="note" className="rounded-xl border border-teal-300/40 bg-teal-400/10 p-3 text-[13px] leading-relaxed text-slate-200">
+                    <p>
+                      {tr
+                        ? `Sizin fotoğrafınız ${shapeName(srcDims.w, srcDims.h)} (${srcDims.w} × ${srcDims.h}), istediğiniz ölçü ise ${shapeName(width, height)} (${width} × ${height}). İkisinin biçimi farklı: geniş bir resmi dar bir çerçeveye koymak gibi, olduğu gibi oturmaz.`
+                        : `Your photo is ${shapeName(srcDims.w, srcDims.h)} (${srcDims.w} × ${srcDims.h}) and the size you want is ${shapeName(width, height)} (${width} × ${height}). The shapes differ, like putting a wide picture into a narrow frame.`}
+                    </p>
+                    <p className="mt-1.5">
+                      {tr
+                        ? "Aşağıdaki üç resim, sonucun nasıl görüneceğini sizin fotoğrafınızla gösteriyor. Beğendiğinize tıklayın. Emin değilseniz «Kenarları kes» seçili kalsın."
+                        : "The three pictures below show the result using your own photo. Tap the one you like. If unsure, keep “Crop the edges”."}
+                    </p>
+                  </div>
+                ) : null}
+                <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label={tr ? "Fotoğraf ölçüye nasıl uysun" : "How the photo fits"}>
+                  {fitChoices.map((ch) => {
+                    const on = fit === ch.id;
+                    return (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={on}
+                        onClick={() => setFit(ch.id)}
+                        className={`flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 p-2.5 text-center transition ${
+                          on ? "border-teal-300 bg-teal-400/20" : "border-white/15 bg-white/[0.06] hover:border-teal-300/60"
+                        }`}
+                      >
+                        {/* Kendi fotoğrafı, seçtiği ölçünün şeklinde: sonucu okumadan görür. */}
+                        <span className="flex h-28 w-full items-center justify-center">
+                          <img
+                            src={previewUrl}
+                            alt=""
+                            className={`rounded-md ring-1 ring-white/30 ${ch.img}`}
+                            style={{
+                              aspectRatio: `${width} / ${height}`,
+                              ...(width >= height ? { width: "100%", maxWidth: `${Math.min(170, (112 * width) / height)}px` } : { height: "100%" }),
+                              backgroundColor: ch.id === "contain" ? background : undefined,
+                            }}
+                          />
+                        </span>
+                        <span className="text-[13px] font-bold leading-tight text-slate-100">{ch.title}</span>
+                        <span className="text-[11.5px] leading-snug text-slate-400">{ch.text}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {fit === "contain" ? (
+                  <label className="flex items-center gap-2 text-[13px] font-semibold text-slate-300">
+                    {tr ? "Boşluk rengi" : "Band colour"}
+                    <input type="color" value={background} onChange={(e) => setBackground(e.target.value)} style={{ width: "3.5rem", height: "2.25rem" }} className="cursor-pointer p-1" />
+                  </label>
+                ) : null}
+              </div>
             ) : null}
 
-            <div className="field">
-              <span>{tr ? "Dosya türü" : "File type"}</span>
-              <DropMenu
-                value={format}
-                onChange={setFormat}
-                options={[
-                  { id: "auto" as Format, text: tr ? "Yüklediğinizle aynı (önerilen)" : "Same as uploaded (recommended)" },
-                  { id: "image/webp" as Format, text: "WebP", hint: tr ? "Küçük dosya (.webp)" : "Small file (.webp)" },
-                  { id: "image/jpeg" as Format, text: "JPEG", hint: tr ? "Her yerde açılır (.jpg)" : "Opens everywhere (.jpg)" },
-                  { id: "image/png" as Format, text: "PNG", hint: tr ? "Kayıpsız, dosya büyük (.png)" : "Lossless, larger file (.png)" },
-                ]}
-              />
-            </div>
-
-                </div>
-              </Collapsible>
-            </div>
+            <p className="field--full field-hint">
+              {tr ? "Fotoğrafınız yüklediğiniz dosya türünde iner. Türünü değiştirmek isterseniz: " : "Your photo downloads in the same file type you uploaded. To change the type: "}
+              <a href={localizedPath("/tools/resim-donusturucu", tr ? "tr" : "en")} className="font-semibold text-teal-300 hover:underline">
+                {tr ? "Resim Dönüştürücü →" : "Image Converter →"}
+              </a>
+            </p>
 
             {srcDims && enlargeFactor > 1.1 ? (
               <p role="note" className="field--full ph-alert ph-alert--warn">
