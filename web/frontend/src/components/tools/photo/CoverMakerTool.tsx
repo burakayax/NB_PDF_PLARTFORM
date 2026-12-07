@@ -41,7 +41,7 @@ export function CoverMakerTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="kapak-hazirla"
+      toolId="youtube-kucuk-resim-yapma"
       language={language}
       hidePreview
       optionalFile

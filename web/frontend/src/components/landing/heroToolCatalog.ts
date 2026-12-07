@@ -132,7 +132,7 @@ export const PDF_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem[
 /** FOTOĞRAF — her grup kendi sekmesidir (PDF'teki Düzenle / İşaretle gibi). Kaynak: seo/photoTools.mjs */
 const PHOTO_EXISTING: Record<string, HeroItem> = {
   "gorsel-sikistir": { k: "free", id: "gorsel-sikistir" },
-  "basvuru-fotografi": { k: "page", slug: "basvuru-fotografi", Icon: ScanFace, tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker" },
+  "basvuru-fotografi-hazirla": { k: "page", slug: "basvuru-fotografi-hazirla", Icon: ScanFace, tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker" },
   "gorsel-boyutlandir": { k: "page", slug: "gorsel-boyutlandir", Icon: Maximize2, tr: "Fotoğraf Boyutlandır", en: "Resize Photo" },
   "kimlik-karti-tek-sayfa": { k: "page", slug: "kimlik-karti-tek-sayfa", Icon: Scale, tr: "Kimlik Ön–Arka Tek Sayfa", en: "ID Front+Back on One Page" },
 };
@@ -153,7 +153,7 @@ export const PHOTO_CATS: { id: HeroCatId; tr: string; en: string; items: HeroIte
 export const HERO_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem[] }[] = [...PDF_CATS, ...PHOTO_CATS];
 
 /** Fotoğraf sekmesinin açılışında gösterilen araç. */
-export const PHOTO_DEFAULT_SLUG = "basvuru-fotografi";
+export const PHOTO_DEFAULT_SLUG = "basvuru-fotografi-hazirla";
 
 /** Üst geçiş: PDF / Fotoğraf / Video. */
 export type HeroMedia = "pdf" | "photo" | "video";

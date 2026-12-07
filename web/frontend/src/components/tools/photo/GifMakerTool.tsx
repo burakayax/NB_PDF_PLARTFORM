@@ -15,7 +15,7 @@ export function GifMakerTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="gif-olustur"
+      toolId="fotograftan-gif-yapma"
       language={language}
       multiple
       combine

@@ -842,9 +842,9 @@ function renderVisibleBody(baseUrl, meta, lang) {
     parts.push(`<ul class="seo-audience">${kitle}</ul>`);
   }
 
-  // Fotoğraf ana sayfası: yalnız fotoğraf araçlarına iç bağlantı (basvuru-fotografi + kayıt dosyasındakiler)
+  // Fotoğraf ana sayfası: yalnız fotoğraf araçlarına iç bağlantı (basvuru-fotografi-hazirla + kayıt dosyasındakiler)
   if (meta.kind === "photohome") {
-    const slugs = ["basvuru-fotografi", "gorsel-sikistir", "gorsel-boyutlandir", ...PHOTO_TOOL_SLUGS];
+    const slugs = ["basvuru-fotografi-hazirla", "gorsel-sikistir", "gorsel-boyutlandir", ...PHOTO_TOOL_SLUGS];
     const links = [...new Set(slugs)].map((slug) => {
       const c = TOOL_SEO[slug]?.[lang];
       const label = c ? c.h1 : slug.replace(/-/g, " ");

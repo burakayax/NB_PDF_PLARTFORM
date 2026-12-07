@@ -39,7 +39,7 @@ export function SignatureTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="imza-seffaf"
+      toolId="seffaf-imza-yapma"
       language={language}
       hidePreview
       note={{ tr: "Beyaz kâğıda, siyah/mavi kalemle atılmış imza fotoğrafı", en: "A photo of a signature on white paper in dark/blue ink" }}

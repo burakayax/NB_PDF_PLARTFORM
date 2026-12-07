@@ -15,7 +15,7 @@ export function ImageAdjustTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="foto-duzenle"
+      toolId="online-fotograf-duzenleme"
       language={language}
       hidePreview
       runLabel={{ tr: "Uygula ve kaydet", en: "Apply and save" }}

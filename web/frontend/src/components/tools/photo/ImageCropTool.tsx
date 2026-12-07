@@ -105,7 +105,7 @@ export function ImageCropTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="gorsel-kirp"
+      toolId="fotograf-kirpma"
       language={language}
       hidePreview
       onFileChange={(_f, d) => { setSrc(d); if (!d) setRect(null); }}

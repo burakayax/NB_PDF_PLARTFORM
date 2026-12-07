@@ -316,7 +316,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
                 {tr
                   ? "Resmî başvuruda kurumun güncel şartı esastır; bu araç yalnızca ölçüyü ayarlar, arka planı değiştirmez."
                   : "For official applications the institution's current requirement governs; this tool only sets the size, it does not change the background."}{" "}
-                <a href={localizedPath("/tools/basvuru-fotografi", tr ? "tr" : "en")} className="font-semibold text-teal-300 hover:underline">
+                <a href={localizedPath("/tools/basvuru-fotografi-hazirla", tr ? "tr" : "en")} className="font-semibold text-teal-300 hover:underline">
                   {tr ? "Sınav, vize ve iş başvurusu için Başvuru Fotoğrafı aracını deneyin →" : "For exams, visas and job applications, try the Application Photo Maker →"}
                 </a>
               </span>

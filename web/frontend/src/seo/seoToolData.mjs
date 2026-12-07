@@ -73,7 +73,7 @@ export const TOOL_SEO = {
       ],
     ),
   },
-  "basvuru-fotografi": {
+  "basvuru-fotografi-hazirla": {
     tr: T(
       "Başvuru Fotoğrafı Hazırla — Sınav, Vize, KB Sınırı",
       "Sınav, vize ve iş başvurusu fotoğrafını kırpın, boyutlandırın, KB sınırına sığdırın; kurala uyup uymadığını gösterir. Cihazınızdan çıkmaz.",
@@ -2552,7 +2552,7 @@ export const RELATED_TOOLS = {
   "e-basvuru-uyumluluk": ["compress", "udf-to-pdf", "split-pdf", "taranmis-pdf-ocr"],
   "dilekce-sablonlari": ["udf-to-pdf", "pdf-imzala", "e-basvuru-uyumluluk", "compress"],
   "kimlik-karti-tek-sayfa": ["belge-tara", "image-to-pdf", "compress", "encrypt"],
-  "basvuru-fotografi": ["gorsel-sikistir", "gorsel-boyutlandir", "cv-olustur", "image-to-pdf"],
+  "basvuru-fotografi-hazirla": ["gorsel-sikistir", "gorsel-boyutlandir", "cv-olustur", "image-to-pdf"],
   "pdf-sesli-oku": ["taranmis-pdf-ocr", "pdf-ozetle", "pdf-to-text", "pdf-ceviri"],
   "pdf-ust-alt-bilgi": ["page-numbers", "watermark", "compress", "merge-pdf"],
   "ai-fotograf-studyosu": ["cv-olustur", "gorsel-boyutlandir", "gorsel-sikistir", "image-to-pdf"],
@@ -2561,13 +2561,43 @@ export const RELATED_TOOLS = {
 
 /** Blog yazısı slug → o işi yapan araçlar (yazı içi CTA + araç→rehber ters harita). */
 export const BLOG_RELATED_TOOLS = {
-  "jpg-png-webp-avif-heic-farki-hangisi-secilmeli": ["gorsel-cevir", "gorsel-sikistir", "gorsel-boyutlandir"],
-  "heic-dosyasi-nasil-acilir-jpg-yapma": ["gorsel-cevir", "exif-temizle", "gorsel-sikistir"],
-  "resimden-yazi-cikarma-ocr-nasil-yapilir": ["resimden-yaziya", "taranmis-pdf-ocr", "gorsel-kirp"],
-  "fotograflari-birlestirme-yan-yana-alt-alta": ["gorsel-birlestir", "kolaj-yap", "image-to-pdf"],
-  "fotograftan-konum-bilgisi-silme-exif": ["exif-temizle", "exif-goruntule", "gorsel-bulaniklastir"],
-  "baski-icin-fotograf-cozunurlugu-dpi": ["baski-kontrol", "baski-boyutu", "dpi-degistir"],
-  "kucuk-fotografi-buyutme-bulanik-olmasin": ["gorsel-buyut", "baski-kontrol", "gorsel-boyutlandir"],
+  "toplu-resim-boyutlandirma-kucultme-nasil-yapilir": ["toplu-resim-boyutlandirma","gorsel-sikistir","resme-filigran-ekleme"],
+  "fotograf-kirpma-hazir-oranlar-kare-4-5-9-16": ["fotograf-kirpma","gorsel-boyutlandir","fotograf-dondurme"],
+  "yan-yatan-fotograf-nasil-duzeltilir-dondurme-aynalama": ["fotograf-dondurme","fotograf-kirpma","online-fotograf-duzenleme"],
+  "karanlik-fotograf-aydinlatma-parlaklik-kontrast-ayari": ["online-fotograf-duzenleme","fotograf-kirpma","fotograf-dondurme"],
+  "resme-yazi-ekleme-meme-afis-baslik-emoji": ["resme-yazi-ekleme","resme-filigran-ekleme","resme-cerceve-ekleme"],
+  "resme-cerceve-ekleme-polaroid-yuvarlak-kose-golge": ["resme-cerceve-ekleme","resme-yazi-ekleme","online-fotograf-duzenleme"],
+  "fotograflara-filigran-ekleme-telif-yazisi-tum-gorsele-yayma": ["resme-filigran-ekleme","toplu-resim-boyutlandirma","resme-yazi-ekleme"],
+  "fotografa-telif-hakki-yazma-exif-telif-notu": ["fotografa-telif-hakki-ekleme","resme-filigran-ekleme","exif-goruntuleyici"],
+  "kupa-baskisi-icin-fotograf-hazirlama-olcu-tasma-payi-ayna": ["kupa-baski-hazirlama","magnet-baski-sayfasi","tasma-payi-verme"],
+  "magnet-ve-etiket-baski-sayfasi-a4-dizilimi-kesim-isaretleri": ["magnet-baski-sayfasi","kupa-baski-hazirlama","vesikalik-fotograf-baski-sayfasi"],
+  "fotograftaki-yuz-plaka-kimlik-numarasi-nasil-bulaniklastirilir": ["fotograf-bulaniklastirma","exif-silme","belge-fotografi-duzeltme"],
+  "fotograf-nerede-ve-ne-zaman-cekildi-exif-bilgisi-okuma": ["exif-goruntuleyici","exif-silme","resim-baski-kalitesi-kontrol"],
+  "youtube-kucuk-resim-nasil-yapilir-kapak-gorseli-hazirlama": ["youtube-kucuk-resim-yapma","resme-yazi-ekleme","gorsel-boyutlandir"],
+  "fotograf-kolaji-nasil-yapilir-hazir-yerlesim-bosluk-kose": ["fotograf-kolaji-yapma","resme-cerceve-ekleme","youtube-kucuk-resim-yapma"],
+  "instagram-panorama-gonderi-fotograf-bolme-kaydirmali": ["instagram-fotograf-bolme","fotograf-kirpma","fotograf-kolaji-yapma"],
+  "yuvarlak-profil-fotografi-nasil-yapilir-daire-kirpma-png": ["fotografi-yuvarlak-yapma","fotograf-kirpma","basvuru-fotografi-hazirla"],
+  "fotograflardan-gif-nasil-yapilir-kare-suresi-boyut": ["fotograftan-gif-yapma","fotograf-kolaji-yapma","gorsel-boyutlandir"],
+  "wifi-qr-kod-nasil-olusturulur-misafir-icin": ["qr-kod-olusturma","youtube-kucuk-resim-yapma","resme-yazi-ekleme"],
+  "fotograflari-toplu-yeniden-adlandirma-sirali-dosya-adi": ["toplu-dosya-adi-degistirme","toplu-resim-boyutlandirma","kontak-sayfasi"],
+  "raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme": ["raw-jpg-cevirme","resim-donusturucu","toplu-resim-boyutlandirma"],
+  "fotograftan-renk-kodu-bulma-hex-renk-paleti-cikarma": ["resimden-renk-bulma","online-fotograf-duzenleme","youtube-kucuk-resim-yapma"],
+  "kontak-sayfasi-nedir-musteriye-fotograf-sectirme-pdf": ["kontak-sayfasi","toplu-dosya-adi-degistirme","toplu-resim-boyutlandirma"],
+  "fotograf-baski-boyutlari-10x15-13x18-a4-hazirlama-300-dpi": ["fotograf-baski-boyutu","resim-baski-kalitesi-kontrol","resim-dpi-degistirme"],
+  "resim-dpi-nasil-degistirilir-300-dpi-yapma-kalite-kaybi": ["resim-dpi-degistirme","fotograf-baski-boyutu","resim-baski-kalitesi-kontrol"],
+  "vesikalik-fotografi-10x15-kagida-dizme-evde-baski": ["vesikalik-fotograf-baski-sayfasi","basvuru-fotografi-hazirla","fotograf-baski-boyutu"],
+  "tasma-payi-nedir-nasil-verilir-matbaa-icin-gorsel": ["tasma-payi-verme","fotograf-baski-boyutu","resim-baski-kalitesi-kontrol"],
+  "urun-fotografi-beyaz-zemin-kare-tuval-e-ticaret": ["urun-fotografi-hazirlama","ai-fotograf-studyosu","toplu-resim-boyutlandirma"],
+  "imza-arka-plani-silme-seffaf-imza-png-yapma": ["seffaf-imza-yapma","pdf-imzala","belge-fotografi-duzeltme"],
+  "egri-cekilmis-belge-fotografi-duzeltme-dort-kose": ["belge-fotografi-duzeltme","seffaf-imza-yapma","image-to-pdf"],
+  "basvuru-fotografi-yukleme-hatasi-boyut-kb-siniri-cozumu": ["basvuru-fotografi-hazirla","gorsel-sikistir","gorsel-boyutlandir"],
+  "jpg-png-webp-avif-heic-farki-hangisi-secilmeli": ["resim-donusturucu", "gorsel-sikistir", "gorsel-boyutlandir"],
+  "heic-dosyasi-nasil-acilir-jpg-yapma": ["resim-donusturucu", "exif-silme", "gorsel-sikistir"],
+  "resimden-yazi-cikarma-ocr-nasil-yapilir": ["resimden-yaziya-cevir", "taranmis-pdf-ocr", "fotograf-kirpma"],
+  "fotograflari-birlestirme-yan-yana-alt-alta": ["fotograflari-birlestirme", "fotograf-kolaji-yapma", "image-to-pdf"],
+  "fotograftan-konum-bilgisi-silme-exif": ["exif-silme", "exif-goruntuleyici", "fotograf-bulaniklastirma"],
+  "baski-icin-fotograf-cozunurlugu-dpi": ["resim-baski-kalitesi-kontrol", "fotograf-baski-boyutu", "resim-dpi-degistirme"],
+  "kucuk-fotografi-buyutme-bulanik-olmasin": ["resim-buyutme", "resim-baski-kalitesi-kontrol", "gorsel-boyutlandir"],
   "pdf-yatay-yapma-dikey-pdf-yatay-sayfa": ["pdf-yatay-yap", "rotate-pdf", "resize-pdf"],
   "dikey-sayfada-kucuk-kalan-tablo-yatay-pdf": ["pdf-yatay-yap", "aranabilir-pdf", "compress"],
   "dikey-yatay-karisik-pdf-sayfa-yonu": ["pdf-yatay-yap", "rotate-pdf", "merge-pdf"],
@@ -2662,7 +2692,7 @@ for (const [slug, v] of Object.entries(PHOTO_TOOL_SEO_RAW)) {
 Object.assign(RELATED_TOOLS, PHOTO_TOOL_RELATED);
 // Mevcut görsel araçlarından yeni araçlara iç bağlantı.
 for (const s of ["gorsel-sikistir", "gorsel-boyutlandir"]) {
-  RELATED_TOOLS[s] = [...new Set([...(RELATED_TOOLS[s] || []), "gorsel-cevir", "gorsel-kirp"])];
+  RELATED_TOOLS[s] = [...new Set([...(RELATED_TOOLS[s] || []), "resim-donusturucu", "fotograf-kirpma"])];
 }
 
 /** Araç kısa etiketi — SEO title'ın "—" öncesi (ör. "PDF Birleştir"). */

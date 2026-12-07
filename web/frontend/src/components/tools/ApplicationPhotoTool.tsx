@@ -459,7 +459,7 @@ export function ApplicationPhotoTool({ language }: { language: Language }) {
 
             {!file && (
               <WorkspaceUploadField
-                toolId="basvuru-fotografi"
+                toolId="basvuru-fotografi-hazirla"
                 language={language}
                 accept="image/*"
                 label={tr ? "Fotoğrafı buraya sürükleyin" : "Drag your photo here"}
@@ -1046,7 +1046,7 @@ function DoneView({ language, rule, prepared, original, originalDims, backToCv, 
       language={language}
       processedOnDevice
       heading={tr ? "Fotoğrafınız hazır" : "Your photo is ready"}
-      ratingToolSlug="basvuru-fotografi"
+      ratingToolSlug="basvuru-fotografi-hazirla"
       onClose={onClose}
       extraActions={
         <button type="button" onClick={onEdit} className="ph-btn !min-h-[44px]">

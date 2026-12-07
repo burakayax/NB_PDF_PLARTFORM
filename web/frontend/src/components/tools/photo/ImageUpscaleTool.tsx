@@ -16,7 +16,7 @@ export function ImageUpscaleTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="gorsel-buyut"
+      toolId="resim-buyutme"
       language={language}
       runLabel={{ tr: "Büyüt", en: "Enlarge" }}
       busyLabel={{ tr: "Büyütülüyor…", en: "Enlarging…" }}

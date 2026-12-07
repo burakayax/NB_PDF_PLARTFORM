@@ -46,7 +46,7 @@ export function ExifCleanTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="exif-temizle"
+      toolId="exif-silme"
       language={language}
       multiple
       onFileChange={(f) => setFirstFile(f)}

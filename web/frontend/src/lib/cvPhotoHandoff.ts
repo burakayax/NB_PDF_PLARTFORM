@@ -31,7 +31,7 @@ export function blobToDataUrl(blob: Blob): Promise<string> {
   });
 }
 
-export function saveCvPhotoHandoff(src: string, from = "basvuru-fotografi"): boolean {
+export function saveCvPhotoHandoff(src: string, from = "basvuru-fotografi-hazirla"): boolean {
   try {
     const v: CvPhotoHandoff = { src, at: Date.now(), from };
     sessionStorage.setItem(KEY, JSON.stringify(v));
@@ -55,7 +55,7 @@ export function peekCvPhotoHandoff(now = Date.now()): CvPhotoHandoff | null {
       sessionStorage.removeItem(KEY);
       return null;
     }
-    return { src: v.src, at: v.at, from: typeof v.from === "string" ? v.from : "basvuru-fotografi" };
+    return { src: v.src, at: v.at, from: typeof v.from === "string" ? v.from : "basvuru-fotografi-hazirla" };
   } catch {
     return null;
   }

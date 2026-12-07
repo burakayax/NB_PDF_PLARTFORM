@@ -90,10 +90,10 @@ export const SCENES = {
   "pdf-veri-cikar": { processing: "ai-text" },
   "ai-toplu-islem": { processing: "ai-text" },
   "sozlesme-denetci": { processing: "ai-text" },
-  "gorsel-cevir": { processing: "device" },
-  "gorsel-birlestir": { processing: "device" },
-  "resimden-yaziya": { processing: "device" },
-  "exif-temizle": { processing: "device" },
+  "resim-donusturucu": { processing: "device" },
+  "fotograflari-birlestirme": { processing: "device" },
+  "resimden-yaziya-cevir": { processing: "device" },
+  "exif-silme": { processing: "device" },
 };
 
 /**

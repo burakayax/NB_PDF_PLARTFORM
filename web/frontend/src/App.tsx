@@ -646,14 +646,14 @@ function App() {
   );
   // Çalışma alanı türü (PDF / Fotoğraflar / Video) — soldaki araç listesini belirler.
   const [workspaceMedia, setWorkspaceMedia] = useState<WorkspaceMedia>(() => loadWorkspaceMedia());
-  const [photoSlug, setPhotoSlug] = useState<string>("gorsel-cevir");
+  const [photoSlug, setPhotoSlug] = useState<string>("resim-donusturucu");
   const openPhotoTool = (slug: string) => {
     setMergeShareReady(null);
     setMergeShare(null);
     const own: Record<string, ContentPanel> = {
       "gorsel-sikistir": "compress-image",
       "gorsel-boyutlandir": "resize-image",
-      "basvuru-fotografi": "application-photo",
+      "basvuru-fotografi-hazirla": "application-photo-maker",
       "kimlik-karti-tek-sayfa": "idcard",
     };
     if (own[slug]) {
@@ -671,13 +671,13 @@ function App() {
     contentPanel === "photo-tool" ? photoSlug
     : contentPanel === "compress-image" ? "gorsel-sikistir"
     : contentPanel === "resize-image" ? "gorsel-boyutlandir"
-    : contentPanel === "application-photo" ? "basvuru-fotografi"
+    : contentPanel === "application-photo-maker" ? "basvuru-fotografi-hazirla"
     : contentPanel === "idcard" ? "kimlik-karti-tek-sayfa"
     : null;
   const changeWorkspaceMedia = (m: WorkspaceMedia) => {
     setWorkspaceMedia(m);
     saveWorkspaceMedia(m);
-    if (m === "photo" && !photoActiveSlug) openPhotoTool("gorsel-cevir");
+    if (m === "photo" && !photoActiveSlug) openPhotoTool("resim-donusturucu");
     if (m === "pdf" && photoActiveSlug) setContentPanel("tool");
   };
   // Dashboard içerik bölgesi kaydırma kabı (sayfa değil, bu bölge kayar).
@@ -6092,9 +6092,9 @@ function App() {
         </GuestSeoToolPage>
       );
     }
-    if (seoSlug === "basvuru-fotografi") {
+    if (seoSlug === "basvuru-fotografi-hazirla") {
       return (
-        <GuestSeoToolPage slug="basvuru-fotografi" language={language} onLogin={goLogin} onRegister={goRegister} isAuthenticated={isAuthenticated} onOpenApp={goToWorkspaceApp} userName={user?.name ?? null} overlay={scanTransferModal}>
+        <GuestSeoToolPage slug="basvuru-fotografi-hazirla" language={language} onLogin={goLogin} onRegister={goRegister} isAuthenticated={isAuthenticated} onOpenApp={goToWorkspaceApp} userName={user?.name ?? null} overlay={scanTransferModal}>
           <Suspense fallback={<PageSkeleton />}>
             <ApplicationPhotoTool language={language} />
           </Suspense>
@@ -7356,7 +7356,7 @@ function App() {
           onOpenSnip={demoMenu("pdf-kesit-al", () => { void openPanelWithOpenPdf("snip"); })}
           onOpenCompressImage={demoMenu("gorsel-sikistir", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("compress-image"); })}
           onOpenResizeImage={demoMenu("gorsel-boyutlandir", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("resize-image"); })}
-          onOpenApplicationPhoto={demoMenu("basvuru-fotografi", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("application-photo"); })}
+          onOpenApplicationPhoto={demoMenu("basvuru-fotografi-hazirla", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("application-photo-maker"); })}
           onOpenUdf={demoMenu("udf-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("udf"); })}
           onOpenDocConv={demoMenu("txt-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("docconv"); })}
           onOpenIdcard={demoMenu("kimlik-karti-tek-sayfa", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("idcard"); })}
@@ -7409,7 +7409,7 @@ function App() {
           onOpenSnip={demoMenu("pdf-kesit-al", () => { void openPanelWithOpenPdf("snip"); })}
           onOpenCompressImage={demoMenu("gorsel-sikistir", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("compress-image"); })}
           onOpenResizeImage={demoMenu("gorsel-boyutlandir", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("resize-image"); })}
-            onOpenApplicationPhoto={demoMenu("basvuru-fotografi", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("application-photo"); })}
+            onOpenApplicationPhoto={demoMenu("basvuru-fotografi-hazirla", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("application-photo-maker"); })}
           onOpenUdf={demoMenu("udf-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("udf"); })}
           onOpenDocConv={demoMenu("txt-to-pdf", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("docconv"); })}
           onOpenIdcard={demoMenu("kimlik-karti-tek-sayfa", () => { setMergeShareReady(null); setMergeShare(null); setContentPanel("idcard"); })}
@@ -7642,8 +7642,8 @@ function App() {
               </WorkspaceToolShell>
             ) : null}
 
-            {contentPanel === "application-photo" ? (
-              <WorkspaceToolShell id="basvuru-fotografi" language={language} wide>
+            {contentPanel === "application-photo-maker" ? (
+              <WorkspaceToolShell id="basvuru-fotografi-hazirla" language={language} wide>
                 <Suspense fallback={<PageSkeleton />}>
                   <ApplicationPhotoTool language={language} />
                 </Suspense>

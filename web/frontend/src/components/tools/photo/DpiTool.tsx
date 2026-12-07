@@ -23,7 +23,7 @@ export function DpiTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="dpi-degistir"
+      toolId="resim-dpi-degistirme"
       language={language}
       multiple
       accept="image/jpeg,image/jpg,image/png,.jpg,.jpeg,.png"

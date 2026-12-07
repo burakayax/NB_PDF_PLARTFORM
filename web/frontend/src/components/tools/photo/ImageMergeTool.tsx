@@ -106,7 +106,7 @@ export function ImageMergeTool({ language }: { language: Language }) {
   const upd = (p: Partial<St>) => setSt((o) => ({ ...o, ...p }));
   return (
     <PhotoToolShell
-      toolId="gorsel-birlestir"
+      toolId="fotograflari-birlestirme"
       language={language}
       multiple
       combine

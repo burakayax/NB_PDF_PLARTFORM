@@ -63,7 +63,7 @@ export function MediaSwitch({ media, onChange, language, compact }: { media: Wor
 const EXISTING: Record<string, { Icon: LucideIcon; tr: string; en: string }> = {
   "gorsel-sikistir": { Icon: ImageDown, tr: "Fotoğraf Sıkıştır", en: "Compress Photo" },
   "gorsel-boyutlandir": { Icon: Scaling, tr: "Fotoğraf Boyutlandır", en: "Resize Photo" },
-  "basvuru-fotografi": { Icon: ScanFace, tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker" },
+  "basvuru-fotografi-hazirla": { Icon: ScanFace, tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker" },
   "kimlik-karti-tek-sayfa": { Icon: Scale, tr: "Kimlik Ön–Arka Tek Sayfa", en: "ID Front+Back on One Page" },
   "ai-fotograf-studyosu": { Icon: Sparkles, tr: "AI Fotoğraf Stüdyosu", en: "AI Photo Studio" },
 };

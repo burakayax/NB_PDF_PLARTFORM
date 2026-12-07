@@ -14,7 +14,7 @@ export const FREE_HEIC_BATCH = 5;
 export function batchAllowance(o: { toolId: string; files: File[]; paid: boolean; multiple?: boolean; combine?: boolean }): { process: number; limited: boolean } {
   const n = o.files.length;
   if (!o.multiple || o.combine || o.paid || n < 2) return { process: n, limited: false };
-  if (o.toolId === "gorsel-cevir" && o.files.every(isHeic)) {
+  if (o.toolId === "resim-donusturucu" && o.files.every(isHeic)) {
     return n <= FREE_HEIC_BATCH ? { process: n, limited: false } : { process: FREE_HEIC_BATCH, limited: true };
   }
   return { process: 1, limited: true };

@@ -40,7 +40,7 @@ export const TOOL_SLUGS = [
   "organize-pdf",
   "gorsel-sikistir",
   "gorsel-boyutlandir",
-  "basvuru-fotografi",
+  "basvuru-fotografi-hazirla",
   "pdf-kesit-al",
   "compress",
   "pdf-to-word",
@@ -177,7 +177,7 @@ export const PHOTO_HOME_SEO = {
     "Başvuru fotoğrafı hazırlayın, fotoğrafı boyutlandırın ve sıkıştırın, uzantısını değiştirin, konum bilgisini silin, baskıya hazırlayın. Fotoğraf araçları tarayıcınızda çalışır; fotoğrafınız cihazınızdan çıkmaz. Tek fotoğraf için üyelik gerekmez.",
     ["fotoğraf araçları", "başvuru fotoğrafı hazırlama", "fotoğraf boyutlandırma", "fotoğraf sıkıştırma", "uzantı değiştirme"],
     [
-      { q: "Fotoğraf araçları ücretsiz mi?", a: "Tek fotoğraf için ücretsizdir ve üyelik gerektirmez. Birden çok fotoğrafı tek seferde işlemek Pro'ya aittir; HEIC dosyalarında Uzantı Değiştir aracı ilk 5 dosyayı ücretsiz çevirir." },
+      { q: "Fotoğraf araçları ücretsiz mi?", a: "Tek fotoğraf için ücretsizdir ve üyelik gerektirmez. Birden çok fotoğrafı tek seferde işlemek Pro'ya aittir; HEIC dosyalarında Resim Dönüştürücü aracı ilk 5 dosyayı ücretsiz çevirir." },
       { q: "Fotoğrafım sunucuya yüklenir mi?", a: "Hayır. Fotoğraf araçları tarayıcınızda, cihazınızda çalışır; fotoğrafınız internete gönderilmez." },
       { q: "Başvuru fotoğrafını nasıl hazırlarım?", a: "Başvuru Fotoğrafı Hazırla aracında başvuracağınız yeri seçin; araç fotoğrafı kırpar, ölçüyü ayarlar ve dosya boyutunu sınıra sığdırır." },
     ],
@@ -189,7 +189,7 @@ export const PHOTO_HOME_SEO = {
     "Prepare an application photo, resize and compress a photo, change its file type, remove location data and get it ready for print. Photo tools run in your browser; your photo never leaves your device. No account is needed for a single photo.",
     ["photo tools", "application photo maker", "resize photo", "compress photo", "change photo format"],
     [
-      { q: "Are the photo tools free?", a: "A single photo is free with no account. Processing many photos in one go is a Pro feature; for HEIC files the Change Photo Format tool converts the first 5 files free." },
+      { q: "Are the photo tools free?", a: "A single photo is free with no account. Processing many photos in one go is a Pro feature; for HEIC files the Image Converter tool converts the first 5 files free." },
       { q: "Is my photo uploaded to a server?", a: "No. The photo tools run in your browser on your device; your photo is never sent over the internet." },
       { q: "How do I prepare an application photo?", a: "In the Application Photo Maker choose where you are applying; the tool crops the photo, sets the size and fits the file under the size limit." },
     ],

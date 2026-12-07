@@ -16,7 +16,7 @@ export function ImageConvertTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="gorsel-cevir"
+      toolId="resim-donusturucu"
       language={language}
       multiple
       accept="image/*,.heic,.heif,.tif,.tiff,.svg,.avif,.ico,.bmp"

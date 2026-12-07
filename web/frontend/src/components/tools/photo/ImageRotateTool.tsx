@@ -20,7 +20,7 @@ export function ImageRotateTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="gorsel-dondur"
+      toolId="fotograf-dondurme"
       language={language}
       hidePreview
       runLabel={{ tr: "Uygula", en: "Apply" }}

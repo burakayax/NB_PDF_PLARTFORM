@@ -35,7 +35,7 @@ export function QrMakerTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="qr-olustur"
+      toolId="qr-kod-olusturma"
       language={language}
       noFile
       runLabel={{ tr: "QR kodu oluştur", en: "Create QR code" }}

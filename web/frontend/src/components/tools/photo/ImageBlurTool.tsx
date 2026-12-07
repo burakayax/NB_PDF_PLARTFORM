@@ -30,7 +30,7 @@ export function ImageBlurTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="gorsel-bulaniklastir"
+      toolId="fotograf-bulaniklastirma"
       language={language}
       hidePreview
       onFileChange={(_f, d) => { setSrc(d); setRegions([]); }}

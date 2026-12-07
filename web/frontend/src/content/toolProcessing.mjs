@@ -35,7 +35,7 @@ const ROWS = [
   ["pdf-kesit-al", "PDF Kesit Al", "PDF Snip", "device", "", ""],
   ["gorsel-sikistir", "Fotoğraf Sıkıştır", "Compress Photo", "device", "", ""],
   ["gorsel-boyutlandir", "Fotoğraf Boyutlandır", "Resize Photo", "device", "", ""],
-  ["basvuru-fotografi", "Başvuru Fotoğrafı Hazırla", "Application Photo Maker", "device", "", ""],
+  ["basvuru-fotografi-hazirla", "Başvuru Fotoğrafı Hazırla", "Application Photo Maker", "device", "", ""],
   ["belge-tara", "Belge Tarayıcı", "Document Scanner", "device", "«Hesabıma kaydet» dersen tarama hesabında saklanır", "Scans are stored in your account only if you choose “Save to my account”"],
   ["aranabilir-pdf", "Aranabilir PDF (OCR)", "Searchable PDF (OCR)", "device", "", ""],
   ["taranmis-pdf-ocr", "Taranmış PDF'ten Metne (OCR)", "Scanned PDF to Text (OCR)", "device", "", ""],

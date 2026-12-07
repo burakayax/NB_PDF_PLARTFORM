@@ -73,10 +73,10 @@ export const COVER_SPECS = {
   "pdf-to-image": { design: "grid", l1: "Her sayfa", l2: "bir fotoğraf olsun", toolIcon: "image", toolLabel: "PDF'den Görsel" },
 
   // ── Fotoğraf araçları (2026-12) ──
-  "gorsel-cevir": { design: "dark", l1: "Fotoğraf açılmıyor mu?", l2: "Uzantısını değiştir", from: "HEIC", to: "JPG", caption: "JPG, PNG, WebP, AVIF ve daha fazlasına çevir" },
-  "gorsel-birlestir": { design: "poster", lines: ["ÇOK", "FOTOĞRAF"], word: "tek görsel", hero: "merge", icon: "merge", sub: "Alt alta ya da yan yana birleştir" },
-  "resimden-yaziya": { design: "steps", hero: "ocr", top: "Resimdeki yazıyı", hl: "metne çevir", steps: [step("Fotoğrafı ekle", "Not, belge ya da ekran görüntüsü", "image"), step("Yazıyı oku", "Türkçe ve İngilizce okunur", "search"), step("Kopyala", "Metni istediğin yere yapıştır", "check")] },
-  "exif-temizle": { design: "grid", hero: "shield", l1: "Paylaşmadan önce", l2: "konumu sil", toolIcon: "eraser", toolLabel: "Konum ve Kamera Bilgisini Sil" },
+  "resim-donusturucu": { design: "dark", l1: "Fotoğraf açılmıyor mu?", l2: "Uzantısını değiştir", from: "HEIC", to: "JPG", caption: "JPG, PNG, WebP, AVIF ve daha fazlasına çevir" },
+  "fotograflari-birlestirme": { design: "poster", lines: ["ÇOK", "FOTOĞRAF"], word: "tek görsel", hero: "merge", icon: "merge", sub: "Alt alta ya da yan yana birleştir" },
+  "resimden-yaziya-cevir": { design: "steps", hero: "ocr", top: "Resimdeki yazıyı", hl: "metne çevir", steps: [step("Fotoğrafı ekle", "Not, belge ya da ekran görüntüsü", "image"), step("Yazıyı oku", "Türkçe ve İngilizce okunur", "search"), step("Kopyala", "Metni istediğin yere yapıştır", "check")] },
+  "exif-silme": { design: "grid", hero: "shield", l1: "Paylaşmadan önce", l2: "konumu sil", toolIcon: "eraser", toolLabel: "EXIF ve Konum Bilgisi Silme" },
 
   // ── Henüz video senaryosu olmayan araçlar ──
   // Kimlik = site araç sayfası adı. Video eklenirken katalog kimliği farklıysa (ör. merge / merge-pdf) satır kopyalanır.

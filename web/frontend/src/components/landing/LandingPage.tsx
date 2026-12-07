@@ -717,7 +717,7 @@ function MediaHubStrip({ language, onMediaChange }: { language: Language; onMedi
 
 /** Fotoğraf ana sayfasının hero altı bölümleri: araçlar, 3 adım, dürüst güven notu. */
 const PHOTO_CARD_GRAD: Record<string, string> = {
-  "basvuru-fotografi": "bg-gradient-to-br from-sky-400 to-indigo-600",
+  "basvuru-fotografi-hazirla": "bg-gradient-to-br from-sky-400 to-indigo-600",
   "gorsel-sikistir": "bg-gradient-to-br from-emerald-400 to-teal-600",
   "gorsel-boyutlandir": "bg-gradient-to-br from-violet-400 to-fuchsia-600",
   "kimlik-karti-tek-sayfa": "bg-gradient-to-br from-amber-400 to-orange-600",
@@ -728,7 +728,7 @@ function PhotoSections({ language }: { language: Language }) {
   const tr = language === "tr";
   const tools = [
     {
-      slug: "basvuru-fotografi",
+      slug: "basvuru-fotografi-hazirla",
       Icon: ScanFace,
       tr: "Başvuru Fotoğrafı Hazırla",
       en: "Application Photo Maker",
@@ -964,7 +964,7 @@ function Hero({
   const emblemIcon = "h-[18px] w-[18px]";
   const tileLabel = "text-[13px] font-semibold leading-tight";
   const PHOTO_GRAD: Record<string, string> = {
-    "basvuru-fotografi": "bg-gradient-to-br from-sky-400 to-indigo-600",
+    "basvuru-fotografi-hazirla": "bg-gradient-to-br from-sky-400 to-indigo-600",
     "gorsel-sikistir": "bg-gradient-to-br from-emerald-400 to-teal-600",
     "gorsel-boyutlandir": "bg-gradient-to-br from-violet-400 to-fuchsia-600",
     "kimlik-karti-tek-sayfa": "bg-gradient-to-br from-amber-400 to-orange-600",
@@ -1652,7 +1652,7 @@ function Hero({
                   <ImageResizeTool language={language} />
                 </Suspense>
               </ToolPageContext.Provider>
-            ) : pageTool === "basvuru-fotografi" ? (
+            ) : pageTool === "basvuru-fotografi-hazirla" ? (
               <ToolPageContext.Provider value={{ describesTool: true, showBenefitsAnyway: true }}>
                 <Suspense fallback={<HeroToolSkeleton />}>
                   <ApplicationPhotoTool language={language} />

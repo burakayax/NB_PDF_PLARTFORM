@@ -69,7 +69,7 @@ export function BatchRenameTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="toplu-yeniden-adlandir"
+      toolId="toplu-dosya-adi-degistirme"
       language={language}
       multiple
       hidePreview

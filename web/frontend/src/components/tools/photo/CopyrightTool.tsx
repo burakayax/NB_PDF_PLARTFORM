@@ -18,7 +18,7 @@ export function CopyrightTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="exif-telif-yaz"
+      toolId="fotografa-telif-hakki-ekleme"
       language={language}
       multiple
       hidePreview

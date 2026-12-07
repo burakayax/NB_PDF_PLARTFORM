@@ -65,7 +65,7 @@ export function ProductPhotoTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="urun-fotografi"
+      toolId="urun-fotografi-hazirlama"
       language={language}
       multiple
       hidePreview

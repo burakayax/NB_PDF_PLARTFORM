@@ -21,7 +21,7 @@ export function PanoramaSplitTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="panorama-bol"
+      toolId="instagram-fotograf-bolme"
       language={language}
       hidePreview
       runLabel={{ tr: "Parçalara böl", en: "Split into pieces" }}

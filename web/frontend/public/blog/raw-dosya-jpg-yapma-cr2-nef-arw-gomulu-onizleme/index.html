@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <!-- Pinterest site doğrulama (claim). Tüm prerender sayfalarda; Pinterest ana sayfayı okur. -->
+    <meta name="p:domain_verify" content="4d2ff89418f6e0e09f7856f276c42ad3" />
+    <script>
+      // Bakım modu ipucu (localStorage, 5dk TTL) varsa prerender içeriğini GÖRSEL gizle.
+      // React mount edip MaintenancePage gösterene kadar "landing bir an görünüp kaybolma"
+      // (flicker) olmasın. İçerik DOM'da kalır (yalnızca visibility:hidden) → SEO/crawler etkilenmez.
+      try {
+        var h = JSON.parse(localStorage.getItem("nb-maintenance-mode-hint") || "null");
+        if (h && h.active === true && typeof h.ts === "number" && Date.now() - h.ts < 300000) {
+          document.documentElement.className += " nb-maint";
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="application-name" content="PDF Platform" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PDF Platform" />
+    <meta name="msapplication-TileColor" content="#0f172a" />
+    <title>RAW Dosyayı JPG Yapma: CR2, NEF, ARW Önizlemesi</title>
+    <meta name="description" content="RAW dosyalarının içindeki gömülü JPG önizlemeyi çıkarmak: hangi markalar, neden gerçek bir dönüştürme değil, ne zaman yeterli olur?" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.pdfplatform.app/blog/raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme" />
+    <!-- Blog beslemesi: okuyucular ve otomasyon araçları bu satırdan bulur. -->
+    <link rel="alternate" type="application/rss+xml" title="PDF Platform Blog" href="https://www.pdfplatform.app/rss.xml" />
+    <!-- Çok dilli: TR (öneksiz) + EN (/en/) karşılıklı hreflang; x-default = TR. -->
+    <link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme" />
+    <link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/open-raw-files-as-jpg-what-you-really-get" />
+    <link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PDF Platform" />
+    <meta property="og:title" content="RAW Dosyayı JPG Yapma: CR2, NEF, ARW Önizlemesi" />
+    <meta property="og:description" content="RAW dosyalarının içindeki gömülü JPG önizlemeyi çıkarmak: hangi markalar, neden gerçek bir dönüştürme değil, ne zaman yeterli olur?" />
+    <meta property="og:image" content="https://www.pdfplatform.app/covers/raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="RAW Dosyayı JPG Yapma: CR2, NEF, ARW Önizlemesi" />
+    <meta property="og:url" content="https://www.pdfplatform.app/blog/raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@nbglobalstudio" />
+    <meta name="twitter:creator" content="@nbglobalstudio" />
+    <meta name="twitter:title" content="RAW Dosyayı JPG Yapma: CR2, NEF, ARW Önizlemesi" />
+    <meta name="twitter:description" content="RAW dosyalarının içindeki gömülü JPG önizlemeyi çıkarmak: hangi markalar, neden gerçek bir dönüştürme değil, ne zaman yeterli olur?" />
+    <meta name="twitter:image" content="https://www.pdfplatform.app/covers/raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme.png" />
+    <meta name="twitter:image:alt" content="RAW Dosyayı JPG Yapma: CR2, NEF, ARW Önizlemesi" />
+    <!-- Yazı tipleri sitenin kendi sunucusundan gelir (üçüncü tarafa IP gitmez). Yalnızca ilk ekranda görünen Inter önceden yüklenir. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-wght-normal.woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <style>
+      /* Anlık koyu zemin: React yüklenene dek beyaz "flash" olmaz (uygulama bg ile aynı). */
+      html,body{margin:0;background:#0f172a}
+      /* Prerender içeriği YALNIZCA arama motorları / JS'siz botlar için DOM'da durur;
+         kullanıcıya görsel olarak GÖSTERİLMEZ (flash/FOUC önlenir). React hidrasyonunda
+         zaten gerçek arayüzle değiştirilir. SEO KAYBI YOK: metin DOM'da + erişilebilirlik
+         ağacında kalır; Google JS render edince gerçek sayfayı görür (sr-only/clip tekniği). */
+      .seo-prerender{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+    </style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.pdfplatform.app/#website","name":"PDF Platform","url":"https://www.pdfplatform.app","inLanguage":"tr-TR","description":"PDF birleştirme, Word'e çevirme, küçültme, JPG'ye çevirme, düzenleme ve toplam 111 araç. Üyeliksiz ve ücretsiz; birleştirme tarayıcınızda çalışır, kurulum yok.","publisher":{"@id":"https://www.pdfplatform.app/#organization"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://www.pdfplatform.app/#organization","name":"PDF Platform","url":"https://www.pdfplatform.app","logo":{"@type":"ImageObject","url":"https://www.pdfplatform.app/icons/icon-512.png","width":512,"height":512},"description":"Profesyonel PDF birleştirme, dönüştürme, sıkıştırma ve düzenleme platformu — iş süreçleri için tasarlandı.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","availableLanguage":["Turkish","English"]},"sameAs":["https://www.instagram.com/pdfplatformapp","https://www.facebook.com/pdfplatform","https://x.com/pdfplatformapp","https://www.linkedin.com/company/pdfplatform","https://www.youtube.com/@pdfplatformapp","https://www.tiktok.com/@pdfplatformapp","https://tr.pinterest.com/pdfplatformapp"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PDF Platform","item":"https://www.pdfplatform.app"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.pdfplatform.app/blog"},{"@type":"ListItem","position":3,"name":"RAW Dosyayı JPG Yapma: CR2, NEF, ARW Önizlemesi","item":"https://www.pdfplatform.app/blog/raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"RAW Dosyayı JPG Yapma: CR2, NEF, ARW Önizlemesi","description":"RAW dosyalarının içindeki gömülü JPG önizlemeyi çıkarmak: hangi markalar, neden gerçek bir dönüştürme değil, ne zaman yeterli olur?","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"tr","mainEntityOfPage":"https://www.pdfplatform.app/blog/raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme","author":{"@type":"Organization","name":"PDF Platform","@id":"https://www.pdfplatform.app/#organization"},"publisher":{"@id":"https://www.pdfplatform.app/#organization"},"image":"https://www.pdfplatform.app/covers/raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme.png"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"RAW Dosyayı JPG Yapma: CR2, NEF, ARW Önizlemesi","description":"RAW dosyalarının içindeki gömülü JPG önizlemeyi çıkarmak: hangi markalar, neden gerçek bir dönüştürme değil, ne zaman yeterli olur?","inLanguage":"tr","step":[{"@type":"HowToStep","position":1,"name":"RAW dosyalarını ekleyin","text":"CR2, NEF, ARW, DNG gibi dosyaları bırakın."},{"@type":"HowToStep","position":2,"name":"Çıkarın","text":"«JPG'ye çevir» düğmesine basın; gömülü JPG çıkarılır."},{"@type":"HowToStep","position":3,"name":"İndirin","text":"Pro ile birden çok dosya ZIP olarak iner."}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"RAW dosyası gerçekten dönüştürülüyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır; kameranın dosyaya gömdüğü JPG önizleme çıkarılır. Bu genellikle tam boy ve kullanıma hazırdır ama RAW'ın esnekliğini taşımaz."}},{"@type":"Question","name":"Hangi markalar desteklenir?","acceptedAnswer":{"@type":"Answer","text":"Gömülü JPG içeren çoğu RAW (CR2, CR3, NEF, ARW, DNG, ORF, RW2, RAF…). Bazı dosyalarda önizleme küçük olabilir."}},{"@type":"Question","name":"Birden çok dosya ücretsiz mi?","acceptedAnswer":{"@type":"Answer","text":"Tek dosya ücretsizdir; birden çok dosyayı tek seferde işlemek Pro'ya aittir."}}]}</script>
+  </head>
+  <body>
+    <div id="root"><main class="seo-prerender"><h1>RAW Dosyayı JPG Yapma: CR2, NEF, ARW Önizlemesi</h1><p class="seo-intro">Hızlıca bir müşteriye göstermek ya da paylaşmak istediğiniz RAW dosyasının içinde kameranın hazırladığı bir JPG var. Onu çıkarmak saniyeler sürer.</p><figure class="seo-cover"><img src="/covers/raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme.png" width="1200" height="630" loading="lazy" decoding="async" alt="RAW Dosyayı JPG Yapma: CR2, NEF, ARW Önizlemesi" /></figure><article class="seo-article"><p class="seo-lead">Canon, Nikon, Sony ve diğer kameraların RAW dosyalarının içinde kameranın hazırladığı bir JPG önizleme saklıdır. Bu araç o JPG&#39;yi çıkarır. Yani RAW&#39;ı yeniden işlemez; hızlı gösterim ve paylaşım için pratik bir yoldur.</p><h2>Dürüst fark</h2><p>Gerçek bir RAW işleme pozlamayı, rengi ve gürültüyü yeniden hesaplar; bunun için Lightroom gibi bir program gerekir. Burada ise kameranın kendi hazırladığı hazır JPG çıkarılır. Genellikle tam boyutta ve kullanıma hazırdır ama RAW&#39;ın düzeltme esnekliğini taşımaz.</p><h2>Hangi uzantılar?</h2><p>CR2, CR3, NEF, ARW, DNG, ORF, RW2, RAF gibi gömülü JPG içeren çoğu RAW. Bazı dosyalarda önizleme küçük olabilir; bu durumda boyutu sınırlı çıkar.</p><h2>Adım adım</h2><ol><li><strong>RAW dosyalarını ekleyin:</strong> CR2, NEF, ARW, DNG gibi dosyaları bırakın.</li><li><strong>Çıkarın:</strong> «JPG&#39;ye çevir» düğmesine basın; gömülü JPG çıkarılır.</li><li><strong>İndirin:</strong> Pro ile birden çok dosya ZIP olarak iner.</li></ol><p><a href="/tools/raw-jpg-cevirme"><strong>RAW JPG Çevirme</strong> — RAW dosyasındaki gömülü JPG önizlemeyi çıkarır. İşlem cihazınızda yapılır.</a></p><h2>Ne zaman yeter?</h2><p>Müşteriye hızlı önizleme göndermek, sosyal medyada paylaşmak ya da hangi karenin seçileceğine bakmak için fazlasıyla yeterlidir. Baskı ya da ciddi renk düzeltmesi için RAW işleyen bir programa geçin.</p><p>RAW dosyalarını silmeyin. Çıkardığınız JPG önizleme, ileride daha iyi işlemek isterseniz yerine geçmez.</p></article><nav aria-label="İlgili PDF araçları" class="seo-related-tools"><h2>Bu İşi Yapan PDF Araçları</h2><ul><li><a href="/tools/raw-jpg-cevirme">RAW JPG Çevirme</a></li><li><a href="/tools/resim-donusturucu">Resim Dönüştürücü</a></li><li><a href="/tools/toplu-resim-boyutlandirma">Toplu Resim Boyutlandırma</a></li></ul></nav><nav aria-label="İlgili rehberler" class="seo-related-guides"><h2>İlgili Rehberler</h2><ul><li><a href="/blog/jpg-png-webp-avif-heic-farki-hangisi-secilmeli">JPG, PNG, WebP, AVIF, HEIC: Farkları ve Hangisini Seçmeli</a></li><li><a href="/blog/toplu-resim-boyutlandirma-kucultme-nasil-yapilir">Toplu Resim Boyutlandırma: Tek Seferde Küçültme</a></li><li><a href="/blog/fotograflara-filigran-ekleme-telif-yazisi-tum-gorsele-yayma">Fotoğrafa Filigran Ekleme: Telif Yazısı Nasıl Konur?</a></li></ul></nav><section aria-label="Sık sorulan sorular" class="seo-faq"><h2>Sık Sorulan Sorular</h2><div class="seo-faq-item"><h3>RAW dosyası gerçekten dönüştürülüyor mu?</h3><p>Hayır; kameranın dosyaya gömdüğü JPG önizleme çıkarılır. Bu genellikle tam boy ve kullanıma hazırdır ama RAW&#39;ın esnekliğini taşımaz.</p></div><div class="seo-faq-item"><h3>Hangi markalar desteklenir?</h3><p>Gömülü JPG içeren çoğu RAW (CR2, CR3, NEF, ARW, DNG, ORF, RW2, RAF…). Bazı dosyalarda önizleme küçük olabilir.</p></div><div class="seo-faq-item"><h3>Birden çok dosya ücretsiz mi?</h3><p>Tek dosya ücretsizdir; birden çok dosyayı tek seferde işlemek Pro&#39;ya aittir.</p></div></section><nav aria-label="Site bölümleri" class="seo-sitenav"><h2>Site Haritası</h2><ul><li><a href="/">Ana Sayfa — Tüm PDF Araçları</a></li><li><a href="/blog">Blog — PDF Rehberleri</a></li><li><a href="/pricing">Fiyatlandırma ve Planlar</a></li><li><a href="/pdf-api">PDF ve Yapay Zekâ API</a></li><li><a href="/pdf-api/docs">API Dokümantasyonu</a></li><li><a href="/about">Hakkımızda</a></li><li><a href="/terms">Hizmet Şartları</a></li><li><a href="/privacy">Gizlilik Politikası</a></li><li><a href="/kvkk">KVKK Aydınlatma Metni</a></li></ul></nav></main></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

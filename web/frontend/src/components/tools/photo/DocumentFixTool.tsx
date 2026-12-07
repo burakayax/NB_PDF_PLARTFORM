@@ -24,7 +24,7 @@ export function DocumentFixTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="belge-duzelt"
+      toolId="belge-fotografi-duzeltme"
       language={language}
       hidePreview
       onFileChange={() => setPts(INIT)}

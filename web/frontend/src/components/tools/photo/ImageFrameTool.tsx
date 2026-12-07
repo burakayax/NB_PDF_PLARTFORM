@@ -16,7 +16,7 @@ export function ImageFrameTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="gorsel-cerceve"
+      toolId="resme-cerceve-ekleme"
       language={language}
       hidePreview
       runLabel={{ tr: "Çerçeveyi ekle", en: "Add frame" }}

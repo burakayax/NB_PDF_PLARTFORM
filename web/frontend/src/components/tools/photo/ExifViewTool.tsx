@@ -43,7 +43,7 @@ export function ExifViewTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="exif-goruntule"
+      toolId="exif-goruntuleyici"
       language={language}
       onFileChange={(f) => setFile(f)}
       accept="image/jpeg,image/jpg,.jpg,.jpeg,image/png"

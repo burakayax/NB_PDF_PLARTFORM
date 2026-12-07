@@ -214,7 +214,7 @@ export const TOOLS: Tool[] = [
     en: { name: "Resize Photo", desc: "Set a photo to exactly the size you need." },
   },
   {
-    id: "basvuru-fotografi", cat: "photo", Icon: ScanFace, free: true,
+    id: "basvuru-fotografi-hazirla", cat: "photo", Icon: ScanFace, free: true,
     tr: { name: "Başvuru Fotoğrafı Hazırla", desc: "Sınav, vize ve iş başvurusu fotoğrafını kurala göre boyutlandırın, KB sınırına sığdırın." },
     en: { name: "Application Photo Maker", desc: "Resize and compress your exam, visa or job application photo to the rules." },
   },
@@ -597,7 +597,7 @@ export const TOOL_HUE: Record<string, HueId> = {
   compress: "emerald",
   "gorsel-sikistir": "emerald",
   "gorsel-boyutlandir": "lime",
-  "basvuru-fotografi": "teal",
+  "basvuru-fotografi-hazirla": "teal",
   "extract-images": "fuchsia",
   "page-numbers": "blue",
   watermark: "sky",

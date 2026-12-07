@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <!-- Pinterest site doğrulama (claim). Tüm prerender sayfalarda; Pinterest ana sayfayı okur. -->
+    <meta name="p:domain_verify" content="4d2ff89418f6e0e09f7856f276c42ad3" />
+    <script>
+      // Bakım modu ipucu (localStorage, 5dk TTL) varsa prerender içeriğini GÖRSEL gizle.
+      // React mount edip MaintenancePage gösterene kadar "landing bir an görünüp kaybolma"
+      // (flicker) olmasın. İçerik DOM'da kalır (yalnızca visibility:hidden) → SEO/crawler etkilenmez.
+      try {
+        var h = JSON.parse(localStorage.getItem("nb-maintenance-mode-hint") || "null");
+        if (h && h.active === true && typeof h.ts === "number" && Date.now() - h.ts < 300000) {
+          document.documentElement.className += " nb-maint";
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="application-name" content="PDF Platform" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PDF Platform" />
+    <meta name="msapplication-TileColor" content="#0f172a" />
+    <title>Bleed in Printing: Why Art Must Run Past the Cut</title>
+    <meta name="description" content="Why print shops ask for 2, 3 or 5 mm of bleed, how it is filled, and which parts of a design must stay clear of the trimmed edge." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.pdfplatform.app/en/blog/what-is-bleed-and-how-to-add-it" />
+    <!-- Blog beslemesi: okuyucular ve otomasyon araçları bu satırdan bulur. -->
+    <link rel="alternate" type="application/rss+xml" title="PDF Platform Blog" href="https://www.pdfplatform.app/en/rss.xml" />
+    <!-- Çok dilli: TR (öneksiz) + EN (/en/) karşılıklı hreflang; x-default = TR. -->
+    <link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/tasma-payi-nedir-nasil-verilir-matbaa-icin-gorsel" />
+    <link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/what-is-bleed-and-how-to-add-it" />
+    <link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/tasma-payi-nedir-nasil-verilir-matbaa-icin-gorsel" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PDF Platform" />
+    <meta property="og:title" content="Bleed in Printing: Why Art Must Run Past the Cut" />
+    <meta property="og:description" content="Why print shops ask for 2, 3 or 5 mm of bleed, how it is filled, and which parts of a design must stay clear of the trimmed edge." />
+    <meta property="og:image" content="https://www.pdfplatform.app/en/covers/what-is-bleed-and-how-to-add-it.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bleed in Printing: Why Art Must Run Past the Cut" />
+    <meta property="og:url" content="https://www.pdfplatform.app/en/blog/what-is-bleed-and-how-to-add-it" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="tr_TR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@nbglobalstudio" />
+    <meta name="twitter:creator" content="@nbglobalstudio" />
+    <meta name="twitter:title" content="Bleed in Printing: Why Art Must Run Past the Cut" />
+    <meta name="twitter:description" content="Why print shops ask for 2, 3 or 5 mm of bleed, how it is filled, and which parts of a design must stay clear of the trimmed edge." />
+    <meta name="twitter:image" content="https://www.pdfplatform.app/en/covers/what-is-bleed-and-how-to-add-it.png" />
+    <meta name="twitter:image:alt" content="Bleed in Printing: Why Art Must Run Past the Cut" />
+    <!-- Yazı tipleri sitenin kendi sunucusundan gelir (üçüncü tarafa IP gitmez). Yalnızca ilk ekranda görünen Inter önceden yüklenir. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-wght-normal.woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <style>
+      /* Anlık koyu zemin: React yüklenene dek beyaz "flash" olmaz (uygulama bg ile aynı). */
+      html,body{margin:0;background:#0f172a}
+      /* Prerender içeriği YALNIZCA arama motorları / JS'siz botlar için DOM'da durur;
+         kullanıcıya görsel olarak GÖSTERİLMEZ (flash/FOUC önlenir). React hidrasyonunda
+         zaten gerçek arayüzle değiştirilir. SEO KAYBI YOK: metin DOM'da + erişilebilirlik
+         ağacında kalır; Google JS render edince gerçek sayfayı görür (sr-only/clip tekniği). */
+      .seo-prerender{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+    </style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.pdfplatform.app/#website","name":"PDF Platform","url":"https://www.pdfplatform.app","inLanguage":"en-US","description":"PDF to Word, merge, compress, PDF to JPG, edit and 111 tools in total. Free, no sign-up; merge runs in your browser and your files never leave your device.","publisher":{"@id":"https://www.pdfplatform.app/#organization"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://www.pdfplatform.app/#organization","name":"PDF Platform","url":"https://www.pdfplatform.app","logo":{"@type":"ImageObject","url":"https://www.pdfplatform.app/icons/icon-512.png","width":512,"height":512},"description":"Professional PDF merge, convert, compress, and edit platform — built for business document workflows.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","availableLanguage":["Turkish","English"]},"sameAs":["https://www.instagram.com/pdfplatformapp","https://www.facebook.com/pdfplatform","https://x.com/pdfplatformapp","https://www.linkedin.com/company/pdfplatform","https://www.youtube.com/@pdfplatformapp","https://www.tiktok.com/@pdfplatformapp","https://tr.pinterest.com/pdfplatformapp"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PDF Platform","item":"https://www.pdfplatform.app/en"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.pdfplatform.app/en/blog"},{"@type":"ListItem","position":3,"name":"Bleed in Printing: Why Art Must Run Past the Cut","item":"https://www.pdfplatform.app/en/blog/what-is-bleed-and-how-to-add-it"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Bleed in Printing: Why Art Must Run Past the Cut","description":"Why print shops ask for 2, 3 or 5 mm of bleed, how it is filled, and which parts of a design must stay clear of the trimmed edge.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","mainEntityOfPage":"https://www.pdfplatform.app/en/blog/what-is-bleed-and-how-to-add-it","author":{"@type":"Organization","name":"PDF Platform","@id":"https://www.pdfplatform.app/#organization"},"publisher":{"@id":"https://www.pdfplatform.app/#organization"},"image":"https://www.pdfplatform.app/en/covers/what-is-bleed-and-how-to-add-it.png"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Bleed in Printing: Why Art Must Run Past the Cut","description":"Why print shops ask for 2, 3 or 5 mm of bleed, how it is filled, and which parts of a design must stay clear of the trimmed edge.","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"name":"Add the image","text":"Drop the image that is going to the printer."},{"@type":"HowToStep","position":2,"name":"Choose size and bleed","text":"Pick the finished size and the bleed."},{"@type":"HowToStep","position":3,"name":"Add the bleed","text":"Press «Add bleed» and download the 300 DPI JPG."}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is bleed?","acceptedAnswer":{"@type":"Answer","text":"The part of the artwork extending beyond the finished size so no white edge appears if the cut shifts; it is trimmed away afterwards."}},{"@type":"Question","name":"How many mm should I use?","acceptedAnswer":{"@type":"Answer","text":"3 mm is common, but your print shop may want something else. Ask before ordering."}},{"@type":"Question","name":"How is the margin filled?","acceptedAnswer":{"@type":"Answer","text":"With the photo itself or by mirroring the edges."}}]}</script>
+  </head>
+  <body>
+    <div id="root"><main class="seo-prerender"><h1>Bleed in Printing: Why Art Must Run Past the Cut</h1><p class="seo-intro">Cutting machines drift by a fraction of a millimetre. Bleed is the cheap insurance that hides the drift.</p><figure class="seo-cover"><img src="/en/covers/what-is-bleed-and-how-to-add-it.png" width="1200" height="630" loading="lazy" decoding="async" alt="Bleed in Printing: Why Art Must Run Past the Cut" /></figure><article class="seo-article"><p class="seo-lead">A print shop prints first and cuts afterwards, and the cut can wander slightly. If the artwork stops exactly at the edge, a thin white line can show. The fix is to extend the picture beyond the finished size; the extra is trimmed away, and even with some drift the edge stays covered.</p><h2>How the extra margin is filled</h2><ul><li>With the photo: the picture itself is extended outwards.</li><li>By mirroring the edge: the pixels at the edge are reflected to fill the margin, which works well on plain, simple edges.</li></ul><h2>How many millimetres</h2><p>The tool offers 2, 3 or 5 mm. 3 mm is common, but your shop may want a different value, so ask before ordering.</p><h2>Adding bleed</h2><ol><li><strong>Add the image:</strong> Drop the image that is going to the printer.</li><li><strong>Choose size and bleed:</strong> Pick the finished size and the bleed.</li><li><strong>Add the bleed:</strong> Press «Add bleed» and download the 300 DPI JPG.</li></ol><p><a href="/en/tools/add-bleed-to-image"><strong>Add Print Bleed</strong> — Adds 2, 3 or 5 mm of bleed for print jobs, on your own device.</a></p><h2>Keep important text inside</h2><p>The bleed is trimmed off, so text and logos should not sit in that zone. Keep them a few millimetres inside the finished edge.</p><h2>Your shop&#39;s template wins</h2><p>The tool&#39;s sizes reflect common practice. If a shop asks for another bleed or special marks, follow its template.</p><p>A design with a white border does not need bleed; it matters only for colour or photos that reach the edge.</p></article><nav aria-label="Related PDF tools" class="seo-related-tools"><h2>PDF Tools for This Task</h2><ul><li><a href="/en/tools/add-bleed-to-image">Add Bleed to Image</a></li><li><a href="/en/tools/photo-print-sizes">Photo Print Sizes</a></li><li><a href="/en/tools/print-quality-check">Print Quality Check</a></li></ul></nav><nav aria-label="Related guides" class="seo-related-guides"><h2>Related Guides</h2><ul><li><a href="/en/blog/change-image-dpi-without-losing-quality">DPI Is a Label, Not a Quality Setting</a></li><li><a href="/en/blog/photo-resolution-and-dpi-for-printing">300 DPI Explained: Pixels Needed to Print a Photo</a></li><li><a href="/en/blog/get-a-photo-ready-for-4x6-and-a4-prints">Fitting a Photo to 4x6 and A4 Paper Before Printing</a></li></ul></nav><section aria-label="Frequently asked questions" class="seo-faq"><h2>Frequently Asked Questions</h2><div class="seo-faq-item"><h3>What is bleed?</h3><p>The part of the artwork extending beyond the finished size so no white edge appears if the cut shifts; it is trimmed away afterwards.</p></div><div class="seo-faq-item"><h3>How many mm should I use?</h3><p>3 mm is common, but your print shop may want something else. Ask before ordering.</p></div><div class="seo-faq-item"><h3>How is the margin filled?</h3><p>With the photo itself or by mirroring the edges.</p></div></section><nav aria-label="Site sections" class="seo-sitenav"><h2>Site Map</h2><ul><li><a href="/en">Home — All PDF Tools</a></li><li><a href="/en/blog">Blog — PDF Guides</a></li><li><a href="/en/pricing">Pricing and Plans</a></li><li><a href="/en/pdf-api">PDF &amp; AI API</a></li><li><a href="/en/pdf-api/docs">API Documentation</a></li><li><a href="/en/about">About</a></li><li><a href="/en/terms">Terms of Service</a></li><li><a href="/en/privacy">Privacy Policy</a></li><li><a href="/en/kvkk">KVKK Notice</a></li></ul></nav></main></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

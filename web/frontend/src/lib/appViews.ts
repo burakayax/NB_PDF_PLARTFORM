@@ -55,7 +55,7 @@ export type ContentPanel =
   | "annotate"
   | "compress-image"
   | "resize-image"
-  | "application-photo"
+  | "application-photo-maker"
   | "photo-tool"
   | "udf"
   | "idcard"

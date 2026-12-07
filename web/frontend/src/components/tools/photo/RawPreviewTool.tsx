@@ -12,7 +12,7 @@ export function RawPreviewTool({ language }: { language: Language }) {
   const tr = language === "tr";
   return (
     <PhotoToolShell
-      toolId="raw-cevir"
+      toolId="raw-jpg-cevirme"
       language={language}
       multiple
       skipProbe

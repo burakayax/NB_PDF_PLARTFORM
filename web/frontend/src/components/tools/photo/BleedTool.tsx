@@ -19,7 +19,7 @@ export function BleedTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="tasma-payi"
+      toolId="tasma-payi-verme"
       language={language}
       hidePreview
       runLabel={{ tr: "Taşma payı ekle", en: "Add bleed" }}

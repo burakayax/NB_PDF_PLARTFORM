@@ -72,7 +72,7 @@ export function PrintSheetTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="baski-sayfasi-diz"
+      toolId="magnet-baski-sayfasi"
       language={language}
       multiple
       combine

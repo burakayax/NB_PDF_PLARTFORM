@@ -301,7 +301,7 @@ export function PhotoField({ data, onChange, tpl, disabled, tr, aiComingSoon, ai
             <p className="font-bold">{tr ? "Bu fotoğraf CV'de dengesiz görünebilir" : "This photo may look off in the CV"}</p>
             <ul className="mt-1 list-disc pl-4 text-amber-200/90">{photoWarn.map((w) => <li key={w}>{w}</li>)}</ul>
             <a
-              href={`${localizedPath("/tools/basvuru-fotografi", tr ? "tr" : "en")}?kural=cv-photo&donus=cv`}
+              href={`${localizedPath("/tools/basvuru-fotografi-hazirla", tr ? "tr" : "en")}?kural=cv-photo&donus=cv`}
               target="_blank"
               rel="noopener"
               className="mt-2 inline-flex min-h-[36px] items-center rounded-lg bg-amber-300/20 px-3 font-bold text-amber-50 ring-1 ring-amber-300/40 hover:bg-amber-300/30"

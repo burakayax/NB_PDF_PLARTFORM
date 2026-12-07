@@ -115,7 +115,7 @@ export function ImageCollageTool({ language }: { language: Language }) {
   const upd = (p: Partial<St>) => setSt((o) => ({ ...o, ...p }));
   return (
     <PhotoToolShell
-      toolId="kolaj-yap"
+      toolId="fotograf-kolaji-yapma"
       language={language}
       multiple
       combine

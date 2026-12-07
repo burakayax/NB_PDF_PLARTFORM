@@ -26,7 +26,7 @@ export function BatchImageTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="toplu-gorsel"
+      toolId="toplu-resim-boyutlandirma"
       language={language}
       multiple
       hidePreview

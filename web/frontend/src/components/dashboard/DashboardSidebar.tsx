@@ -147,7 +147,7 @@ const SCAN_FAV_ID = "scan-doc";
 const aiFavId = (mode: AiToolMode) => `ai:${mode}`;
 
 /** FeatureKey olmayan, kendi paneliyle açılan araçlar — favori yıldızı + kategori yerleşimi tek yerden. */
-type CustomToolKey = "snip" | "compress-image" | "resize-image" | "application-photo" | "cv" | "udf" | "idcard" | "tts" | "headerfooter" | "tiff" | "docconv" | "searchable" | "formfill" | "metadata" | "layout" | "signrequest" | "qr" | "toc";
+type CustomToolKey = "snip" | "compress-image" | "resize-image" | "application-photo-maker" | "cv" | "udf" | "idcard" | "tts" | "headerfooter" | "tiff" | "docconv" | "searchable" | "formfill" | "metadata" | "layout" | "signrequest" | "qr" | "toc";
 const CUSTOM_TOOLS: {
   key: CustomToolKey;
   favId: string;
@@ -166,7 +166,7 @@ const CUSTOM_TOOLS: {
   { key: "tts", favId: "pdf-sesli-oku", group: "convert", tr: "Sesli Okuma", en: "Read Aloud", Icon: Scale, iconClass: "text-cyan-300" },
   { key: "compress-image", favId: "compress-image", group: "optimize", tr: "Fotoğraf Sıkıştır", en: "Compress Photo", Icon: ImageDown, iconClass: "text-cyan-300" },
   { key: "resize-image", favId: "resize-image", group: "optimize", tr: "Fotoğraf Boyutlandır", en: "Resize Photo", Icon: Scaling, iconClass: "text-cyan-300" },
-  { key: "application-photo", favId: "application-photo", group: "optimize", tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker", Icon: ScanFace, iconClass: "text-teal-300" },
+  { key: "application-photo-maker", favId: "application-photo-maker", group: "optimize", tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker", Icon: ScanFace, iconClass: "text-teal-300" },
   { key: "searchable", favId: "searchable-pdf", group: "convert", tr: "Aranabilir PDF", en: "Searchable PDF", Icon: FileSearch, iconClass: "text-cyan-300" },
   { key: "cv", favId: "cv-maker", group: "organize", tr: "CV Oluştur", en: "CV Maker", Icon: FileUser, iconClass: "text-sky-300" },
   { key: "layout", favId: "page-layout", group: "organize", tr: "Sayfa Düzeni", en: "Page Layout", Icon: LayoutGrid, iconClass: "text-cyan-300" },
@@ -344,7 +344,7 @@ export function DashboardSidebar({
     snip: onOpenSnip,
     "compress-image": onOpenCompressImage,
     "resize-image": onOpenResizeImage,
-    "application-photo": onOpenApplicationPhoto,
+    "application-photo-maker": onOpenApplicationPhoto,
     cv: onOpenCv,
     udf: onOpenUdf,
     idcard: onOpenIdcard,
@@ -1101,7 +1101,7 @@ export function DashboardSidebarMobileLauncher({
           ? tr ? "Fotoğraf Sıkıştır" : "Compress Photo"
           : contentPanel === "resize-image"
           ? tr ? "Fotoğraf Boyutlandır" : "Resize Photo"
-          : contentPanel === "application-photo"
+          : contentPanel === "application-photo-maker"
           ? tr ? "Başvuru Fotoğrafı Hazırla" : "Application Photo Maker"
           : contentPanel === "snip"
           ? tr ? "PDF'ten Kesit Al" : "Snip to Image"
@@ -1141,7 +1141,7 @@ export function DashboardSidebarMobileLauncher({
     snip: onOpenSnip,
     "compress-image": onOpenCompressImage,
     "resize-image": onOpenResizeImage,
-    "application-photo": onOpenApplicationPhoto,
+    "application-photo-maker": onOpenApplicationPhoto,
     cv: onOpenCv,
     udf: onOpenUdf,
     idcard: onOpenIdcard,

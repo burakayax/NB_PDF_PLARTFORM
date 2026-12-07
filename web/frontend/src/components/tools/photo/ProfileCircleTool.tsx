@@ -37,7 +37,7 @@ export function ProfileCircleTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="profil-yuvarlak"
+      toolId="fotografi-yuvarlak-yapma"
       language={language}
       hidePreview
       runLabel={{ tr: "Yuvarlak kırp", en: "Crop to circle" }}

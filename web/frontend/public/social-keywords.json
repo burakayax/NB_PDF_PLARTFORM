@@ -1,4 +1,1364 @@
 {
+  "https://www.pdfplatform.app/blog/basvuru-fotografi-yukleme-hatasi-boyut-kb-siniri-cozumu": {
+    "tr": [
+      "Başvuru Fotoğrafı",
+      "Yükleme Hatası",
+      "KB Sınırı",
+      "başvuru fotoğrafı hazırlama",
+      "fotoğraf boyutlandırma başvuru",
+      "başvuru fotoğrafı kb sınırı",
+      "başvuru fotoğrafı yükleme hatası",
+      "vize fotoğrafı hazırlama"
+    ],
+    "en": [
+      "Application Photo",
+      "Upload Error",
+      "File Size",
+      "application photo maker",
+      "resize photo for application",
+      "photo kb limit",
+      "visa photo prepare",
+      "compress photo to 100kb"
+    ],
+    "tool": "/tools/basvuru-fotografi-hazirla"
+  },
+  "https://www.pdfplatform.app/en/blog/fix-photo-upload-errors-on-application-forms": {
+    "tr": [
+      "Başvuru Fotoğrafı",
+      "Yükleme Hatası",
+      "KB Sınırı",
+      "başvuru fotoğrafı hazırlama",
+      "fotoğraf boyutlandırma başvuru",
+      "başvuru fotoğrafı kb sınırı",
+      "başvuru fotoğrafı yükleme hatası",
+      "vize fotoğrafı hazırlama"
+    ],
+    "en": [
+      "Application Photo",
+      "Upload Error",
+      "File Size",
+      "application photo maker",
+      "resize photo for application",
+      "photo kb limit",
+      "visa photo prepare",
+      "compress photo to 100kb"
+    ],
+    "tool": "/tools/basvuru-fotografi-hazirla"
+  },
+  "https://www.pdfplatform.app/blog/egri-cekilmis-belge-fotografi-duzeltme-dort-kose": {
+    "tr": [
+      "Belge Fotoğrafı",
+      "Perspektif",
+      "Düzeltme",
+      "belge fotoğrafı düzeltme",
+      "belge fotoğrafı düzleştirme",
+      "eğri belge düzeltme",
+      "belge tarama fotoğraf",
+      "belge perspektif düzeltme"
+    ],
+    "en": [
+      "Document Photo",
+      "Perspective",
+      "Fix",
+      "straighten document photo",
+      "straighten document photo online",
+      "fix skewed document",
+      "flatten document photo",
+      "document perspective correction"
+    ],
+    "tool": "/tools/belge-fotografi-duzeltme"
+  },
+  "https://www.pdfplatform.app/en/blog/straighten-a-skewed-document-photo": {
+    "tr": [
+      "Belge Fotoğrafı",
+      "Perspektif",
+      "Düzeltme",
+      "belge fotoğrafı düzeltme",
+      "belge fotoğrafı düzleştirme",
+      "eğri belge düzeltme",
+      "belge tarama fotoğraf",
+      "belge perspektif düzeltme"
+    ],
+    "en": [
+      "Document Photo",
+      "Perspective",
+      "Fix",
+      "straighten document photo",
+      "straighten document photo online",
+      "fix skewed document",
+      "flatten document photo",
+      "document perspective correction"
+    ],
+    "tool": "/tools/belge-fotografi-duzeltme"
+  },
+  "https://www.pdfplatform.app/blog/imza-arka-plani-silme-seffaf-imza-png-yapma": {
+    "tr": [
+      "İmza",
+      "Şeffaf PNG",
+      "Arka Plan",
+      "şeffaf imza yapma",
+      "imza arka plan silme",
+      "imza png",
+      "imza şeffaflaştırma",
+      "imza png yapma"
+    ],
+    "en": [
+      "Signature",
+      "Transparent PNG",
+      "Background",
+      "transparent signature maker",
+      "transparent signature",
+      "signature png",
+      "signature png transparent",
+      "remove signature background"
+    ],
+    "tool": "/tools/seffaf-imza-yapma"
+  },
+  "https://www.pdfplatform.app/en/blog/make-a-transparent-signature-png": {
+    "tr": [
+      "İmza",
+      "Şeffaf PNG",
+      "Arka Plan",
+      "şeffaf imza yapma",
+      "imza arka plan silme",
+      "imza png",
+      "imza şeffaflaştırma",
+      "imza png yapma"
+    ],
+    "en": [
+      "Signature",
+      "Transparent PNG",
+      "Background",
+      "transparent signature maker",
+      "transparent signature",
+      "signature png",
+      "signature png transparent",
+      "remove signature background"
+    ],
+    "tool": "/tools/seffaf-imza-yapma"
+  },
+  "https://www.pdfplatform.app/blog/urun-fotografi-beyaz-zemin-kare-tuval-e-ticaret": {
+    "tr": [
+      "Ürün Fotoğrafı",
+      "Beyaz Zemin",
+      "E-ticaret",
+      "ürün fotoğrafı beyaz arka plan",
+      "e-ticaret ürün fotoğrafı",
+      "ürün fotoğrafı hazırlama",
+      "ürün fotoğrafı çekimi"
+    ],
+    "en": [
+      "Product Photo",
+      "White Background",
+      "E-commerce",
+      "product photo maker",
+      "product photo white background",
+      "ecommerce product photos",
+      "product photography",
+      "white background photo"
+    ],
+    "tool": "/tools/urun-fotografi-hazirlama"
+  },
+  "https://www.pdfplatform.app/en/blog/clean-white-background-product-photos": {
+    "tr": [
+      "Ürün Fotoğrafı",
+      "Beyaz Zemin",
+      "E-ticaret",
+      "ürün fotoğrafı beyaz arka plan",
+      "e-ticaret ürün fotoğrafı",
+      "ürün fotoğrafı hazırlama",
+      "ürün fotoğrafı çekimi"
+    ],
+    "en": [
+      "Product Photo",
+      "White Background",
+      "E-commerce",
+      "product photo maker",
+      "product photo white background",
+      "ecommerce product photos",
+      "product photography",
+      "white background photo"
+    ],
+    "tool": "/tools/urun-fotografi-hazirlama"
+  },
+  "https://www.pdfplatform.app/blog/tasma-payi-nedir-nasil-verilir-matbaa-icin-gorsel": {
+    "tr": [
+      "Taşma Payı",
+      "Matbaa",
+      "Baskı",
+      "taşma payı nasıl verilir",
+      "kesim payı",
+      "taşma payı ekleme",
+      "baskı kenar payı"
+    ],
+    "en": [
+      "Bleed",
+      "Print Shop",
+      "Print",
+      "add bleed to image",
+      "add bleed to image online",
+      "print bleed",
+      "bleed margin",
+      "print bleed margin"
+    ],
+    "tool": "/tools/tasma-payi-verme"
+  },
+  "https://www.pdfplatform.app/en/blog/what-is-bleed-and-how-to-add-it": {
+    "tr": [
+      "Taşma Payı",
+      "Matbaa",
+      "Baskı",
+      "taşma payı nasıl verilir",
+      "kesim payı",
+      "taşma payı ekleme",
+      "baskı kenar payı"
+    ],
+    "en": [
+      "Bleed",
+      "Print Shop",
+      "Print",
+      "add bleed to image",
+      "add bleed to image online",
+      "print bleed",
+      "bleed margin",
+      "print bleed margin"
+    ],
+    "tool": "/tools/tasma-payi-verme"
+  },
+  "https://www.pdfplatform.app/blog/vesikalik-fotografi-10x15-kagida-dizme-evde-baski": {
+    "tr": [
+      "Vesikalık",
+      "Baskı Sayfası",
+      "10x15",
+      "vesikalık fotoğraf",
+      "vesikalık fotoğraf ölçüleri",
+      "biyometrik fotoğraf",
+      "vesikalık fotoğraf yapma",
+      "vesikalık fotoğraf sayfası"
+    ],
+    "en": [
+      "Passport Photo",
+      "Print Sheet",
+      "4x6",
+      "passport photo print sheet",
+      "passport photo maker",
+      "print passport photos at home",
+      "passport photo size"
+    ],
+    "tool": "/tools/vesikalik-fotograf-baski-sayfasi"
+  },
+  "https://www.pdfplatform.app/en/blog/print-passport-photos-at-home-on-4x6-paper": {
+    "tr": [
+      "Vesikalık",
+      "Baskı Sayfası",
+      "10x15",
+      "vesikalık fotoğraf",
+      "vesikalık fotoğraf ölçüleri",
+      "biyometrik fotoğraf",
+      "vesikalık fotoğraf yapma",
+      "vesikalık fotoğraf sayfası"
+    ],
+    "en": [
+      "Passport Photo",
+      "Print Sheet",
+      "4x6",
+      "passport photo print sheet",
+      "passport photo maker",
+      "print passport photos at home",
+      "passport photo size"
+    ],
+    "tool": "/tools/vesikalik-fotograf-baski-sayfasi"
+  },
+  "https://www.pdfplatform.app/blog/resim-dpi-nasil-degistirilir-300-dpi-yapma-kalite-kaybi": {
+    "tr": [
+      "DPI",
+      "300 DPI",
+      "Baskı",
+      "resim dpi değiştirme",
+      "fotoğraf dpi değiştirme",
+      "dpi değiştirme",
+      "resim dpi ayarlama",
+      "300 dpi yapma"
+    ],
+    "en": [
+      "DPI",
+      "300 DPI",
+      "Print",
+      "change dpi of image",
+      "change image dpi",
+      "change dpi online",
+      "300 dpi converter",
+      "set image dpi"
+    ],
+    "tool": "/tools/resim-dpi-degistirme"
+  },
+  "https://www.pdfplatform.app/en/blog/change-image-dpi-without-losing-quality": {
+    "tr": [
+      "DPI",
+      "300 DPI",
+      "Baskı",
+      "resim dpi değiştirme",
+      "fotoğraf dpi değiştirme",
+      "dpi değiştirme",
+      "resim dpi ayarlama",
+      "300 dpi yapma"
+    ],
+    "en": [
+      "DPI",
+      "300 DPI",
+      "Print",
+      "change dpi of image",
+      "change image dpi",
+      "change dpi online",
+      "300 dpi converter",
+      "set image dpi"
+    ],
+    "tool": "/tools/resim-dpi-degistirme"
+  },
+  "https://www.pdfplatform.app/blog/fotograf-baski-boyutlari-10x15-13x18-a4-hazirlama-300-dpi": {
+    "tr": [
+      "Baskı Boyutu",
+      "10x15",
+      "300 DPI",
+      "fotoğraf baskı boyutu",
+      "fotoğraf ebatları",
+      "10x15 fotoğraf",
+      "fotoğraf baskı ölçüleri",
+      "fotoğrafı 300 dpi yapma"
+    ],
+    "en": [
+      "Print Size",
+      "4x6",
+      "300 DPI",
+      "photo print sizes",
+      "photo print sizes chart",
+      "fit photo to print size",
+      "print photo 300 dpi",
+      "photo paper sizes"
+    ],
+    "tool": "/tools/fotograf-baski-boyutu"
+  },
+  "https://www.pdfplatform.app/en/blog/get-a-photo-ready-for-4x6-and-a4-prints": {
+    "tr": [
+      "Baskı Boyutu",
+      "10x15",
+      "300 DPI",
+      "fotoğraf baskı boyutu",
+      "fotoğraf ebatları",
+      "10x15 fotoğraf",
+      "fotoğraf baskı ölçüleri",
+      "fotoğrafı 300 dpi yapma"
+    ],
+    "en": [
+      "Print Size",
+      "4x6",
+      "300 DPI",
+      "photo print sizes",
+      "photo print sizes chart",
+      "fit photo to print size",
+      "print photo 300 dpi",
+      "photo paper sizes"
+    ],
+    "tool": "/tools/fotograf-baski-boyutu"
+  },
+  "https://www.pdfplatform.app/blog/kontak-sayfasi-nedir-musteriye-fotograf-sectirme-pdf": {
+    "tr": [
+      "Kontak Sayfası",
+      "Fotoğrafçı",
+      "PDF",
+      "fotoğraflar tek sayfada",
+      "fotoğraf önizleme sayfası",
+      "fotoğrafları pdf yapma",
+      "müşteriye fotoğraf seçtirme"
+    ],
+    "en": [
+      "Contact Sheet",
+      "Photographer",
+      "PDF",
+      "contact sheet maker",
+      "contact sheet template",
+      "photo proof sheet",
+      "photos to pdf contact sheet"
+    ],
+    "tool": "/tools/kontak-sayfasi"
+  },
+  "https://www.pdfplatform.app/en/blog/contact-sheets-let-clients-pick-photos": {
+    "tr": [
+      "Kontak Sayfası",
+      "Fotoğrafçı",
+      "PDF",
+      "fotoğraflar tek sayfada",
+      "fotoğraf önizleme sayfası",
+      "fotoğrafları pdf yapma",
+      "müşteriye fotoğraf seçtirme"
+    ],
+    "en": [
+      "Contact Sheet",
+      "Photographer",
+      "PDF",
+      "contact sheet maker",
+      "contact sheet template",
+      "photo proof sheet",
+      "photos to pdf contact sheet"
+    ],
+    "tool": "/tools/kontak-sayfasi"
+  },
+  "https://www.pdfplatform.app/blog/fotograftan-renk-kodu-bulma-hex-renk-paleti-cikarma": {
+    "tr": [
+      "Renk Paleti",
+      "HEX Kodu",
+      "Tasarım",
+      "resimden renk bulma",
+      "resimden renk kodu bulma",
+      "renk paleti oluşturma",
+      "fotoğraftan renk paleti",
+      "hex renk kodu"
+    ],
+    "en": [
+      "Color Palette",
+      "HEX",
+      "Design",
+      "color palette from image",
+      "color palette from image with hex",
+      "extract colors from image",
+      "image color picker",
+      "hex color from photo"
+    ],
+    "tool": "/tools/resimden-renk-bulma"
+  },
+  "https://www.pdfplatform.app/en/blog/pull-a-color-palette-from-a-photo": {
+    "tr": [
+      "Renk Paleti",
+      "HEX Kodu",
+      "Tasarım",
+      "resimden renk bulma",
+      "resimden renk kodu bulma",
+      "renk paleti oluşturma",
+      "fotoğraftan renk paleti",
+      "hex renk kodu"
+    ],
+    "en": [
+      "Color Palette",
+      "HEX",
+      "Design",
+      "color palette from image",
+      "color palette from image with hex",
+      "extract colors from image",
+      "image color picker",
+      "hex color from photo"
+    ],
+    "tool": "/tools/resimden-renk-bulma"
+  },
+  "https://www.pdfplatform.app/blog/raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme": {
+    "tr": [
+      "RAW",
+      "JPG",
+      "Fotoğrafçılık",
+      "raw jpg çevirme",
+      "cr2 jpg çevirme",
+      "nef jpg çevirme",
+      "arw jpg çevirme",
+      "dng jpg çevirme"
+    ],
+    "en": [
+      "RAW",
+      "JPG",
+      "Photography",
+      "raw to jpg",
+      "cr2 to jpg",
+      "nef to jpg",
+      "arw to jpg",
+      "dng to jpg"
+    ],
+    "tool": "/tools/raw-jpg-cevirme"
+  },
+  "https://www.pdfplatform.app/en/blog/open-raw-files-as-jpg-what-you-really-get": {
+    "tr": [
+      "RAW",
+      "JPG",
+      "Fotoğrafçılık",
+      "raw jpg çevirme",
+      "cr2 jpg çevirme",
+      "nef jpg çevirme",
+      "arw jpg çevirme",
+      "dng jpg çevirme"
+    ],
+    "en": [
+      "RAW",
+      "JPG",
+      "Photography",
+      "raw to jpg",
+      "cr2 to jpg",
+      "nef to jpg",
+      "arw to jpg",
+      "dng to jpg"
+    ],
+    "tool": "/tools/raw-jpg-cevirme"
+  },
+  "https://www.pdfplatform.app/blog/fotograflari-toplu-yeniden-adlandirma-sirali-dosya-adi": {
+    "tr": [
+      "Dosya Adı",
+      "Toplu İşlem",
+      "Fotoğraf",
+      "toplu dosya adı değiştirme",
+      "toplu yeniden adlandırma",
+      "toplu dosya yeniden adlandırma",
+      "fotoğraf adlarını değiştirme",
+      "dosya adı numaralandırma"
+    ],
+    "en": [
+      "File Names",
+      "Batch",
+      "Photos",
+      "batch rename files",
+      "batch rename photos",
+      "rename multiple files",
+      "bulk rename files online",
+      "batch rename files windows"
+    ],
+    "tool": "/tools/toplu-dosya-adi-degistirme"
+  },
+  "https://www.pdfplatform.app/en/blog/rename-hundreds-of-photos-in-one-go": {
+    "tr": [
+      "Dosya Adı",
+      "Toplu İşlem",
+      "Fotoğraf",
+      "toplu dosya adı değiştirme",
+      "toplu yeniden adlandırma",
+      "toplu dosya yeniden adlandırma",
+      "fotoğraf adlarını değiştirme",
+      "dosya adı numaralandırma"
+    ],
+    "en": [
+      "File Names",
+      "Batch",
+      "Photos",
+      "batch rename files",
+      "batch rename photos",
+      "rename multiple files",
+      "bulk rename files online",
+      "batch rename files windows"
+    ],
+    "tool": "/tools/toplu-dosya-adi-degistirme"
+  },
+  "https://www.pdfplatform.app/blog/wifi-qr-kod-nasil-olusturulur-misafir-icin": {
+    "tr": [
+      "QR Kod",
+      "Wi-Fi",
+      "Misafir",
+      "qr kod oluşturma",
+      "qr kod oluşturucu",
+      "qr kod oluştur",
+      "qr kod oluşturma ücretsiz",
+      "wifi qr kod"
+    ],
+    "en": [
+      "QR Code",
+      "Wi-Fi",
+      "Guests",
+      "qr code generator",
+      "qr code generator free",
+      "wifi qr code",
+      "whatsapp qr code",
+      "qr code png svg"
+    ],
+    "tool": "/tools/qr-kod-olusturma"
+  },
+  "https://www.pdfplatform.app/en/blog/create-a-wifi-qr-code-for-guests": {
+    "tr": [
+      "QR Kod",
+      "Wi-Fi",
+      "Misafir",
+      "qr kod oluşturma",
+      "qr kod oluşturucu",
+      "qr kod oluştur",
+      "qr kod oluşturma ücretsiz",
+      "wifi qr kod"
+    ],
+    "en": [
+      "QR Code",
+      "Wi-Fi",
+      "Guests",
+      "qr code generator",
+      "qr code generator free",
+      "wifi qr code",
+      "whatsapp qr code",
+      "qr code png svg"
+    ],
+    "tool": "/tools/qr-kod-olusturma"
+  },
+  "https://www.pdfplatform.app/blog/fotograflardan-gif-nasil-yapilir-kare-suresi-boyut": {
+    "tr": [
+      "GIF",
+      "Animasyon",
+      "Fotoğraf",
+      "fotoğraftan gif yapma",
+      "gif oluşturma",
+      "fotoğraftan gif oluşturma",
+      "gif oluşturma ücretsiz",
+      "resimlerden gif"
+    ],
+    "en": [
+      "GIF",
+      "Animation",
+      "Photos",
+      "photos to gif",
+      "photos to gif maker",
+      "gif maker from images",
+      "gif maker online free",
+      "make a gif from photos"
+    ],
+    "tool": "/tools/fotograftan-gif-yapma"
+  },
+  "https://www.pdfplatform.app/en/blog/turn-several-photos-into-a-gif": {
+    "tr": [
+      "GIF",
+      "Animasyon",
+      "Fotoğraf",
+      "fotoğraftan gif yapma",
+      "gif oluşturma",
+      "fotoğraftan gif oluşturma",
+      "gif oluşturma ücretsiz",
+      "resimlerden gif"
+    ],
+    "en": [
+      "GIF",
+      "Animation",
+      "Photos",
+      "photos to gif",
+      "photos to gif maker",
+      "gif maker from images",
+      "gif maker online free",
+      "make a gif from photos"
+    ],
+    "tool": "/tools/fotograftan-gif-yapma"
+  },
+  "https://www.pdfplatform.app/blog/yuvarlak-profil-fotografi-nasil-yapilir-daire-kirpma-png": {
+    "tr": [
+      "Profil Fotoğrafı",
+      "Daire Kırpma",
+      "PNG",
+      "fotoğrafı yuvarlak yapma",
+      "yuvarlak profil fotoğrafı",
+      "kare fotoğrafı yuvarlak yapma",
+      "yuvarlak kırpma",
+      "profil fotoğrafı yuvarlak"
+    ],
+    "en": [
+      "Profile Picture",
+      "Circle Crop",
+      "PNG",
+      "circle crop photo",
+      "circle crop photo online",
+      "round profile picture",
+      "round profile picture maker",
+      "crop image to circle"
+    ],
+    "tool": "/tools/fotografi-yuvarlak-yapma"
+  },
+  "https://www.pdfplatform.app/en/blog/make-a-round-profile-picture": {
+    "tr": [
+      "Profil Fotoğrafı",
+      "Daire Kırpma",
+      "PNG",
+      "fotoğrafı yuvarlak yapma",
+      "yuvarlak profil fotoğrafı",
+      "kare fotoğrafı yuvarlak yapma",
+      "yuvarlak kırpma",
+      "profil fotoğrafı yuvarlak"
+    ],
+    "en": [
+      "Profile Picture",
+      "Circle Crop",
+      "PNG",
+      "circle crop photo",
+      "circle crop photo online",
+      "round profile picture",
+      "round profile picture maker",
+      "crop image to circle"
+    ],
+    "tool": "/tools/fotografi-yuvarlak-yapma"
+  },
+  "https://www.pdfplatform.app/blog/instagram-panorama-gonderi-fotograf-bolme-kaydirmali": {
+    "tr": [
+      "Instagram",
+      "Panorama",
+      "Fotoğraf Bölme",
+      "instagram fotoğraf bölme",
+      "instagram panorama post",
+      "instagram fotoğraf üçe bölme",
+      "instagram bölmeli fotoğraf",
+      "instagram grid"
+    ],
+    "en": [
+      "Instagram",
+      "Panorama",
+      "Carousel",
+      "split image for instagram",
+      "split image for instagram carousel",
+      "instagram grid maker",
+      "instagram panorama",
+      "instagram grid"
+    ],
+    "tool": "/tools/instagram-fotograf-bolme"
+  },
+  "https://www.pdfplatform.app/en/blog/post-a-panorama-on-instagram-as-a-carousel": {
+    "tr": [
+      "Instagram",
+      "Panorama",
+      "Fotoğraf Bölme",
+      "instagram fotoğraf bölme",
+      "instagram panorama post",
+      "instagram fotoğraf üçe bölme",
+      "instagram bölmeli fotoğraf",
+      "instagram grid"
+    ],
+    "en": [
+      "Instagram",
+      "Panorama",
+      "Carousel",
+      "split image for instagram",
+      "split image for instagram carousel",
+      "instagram grid maker",
+      "instagram panorama",
+      "instagram grid"
+    ],
+    "tool": "/tools/instagram-fotograf-bolme"
+  },
+  "https://www.pdfplatform.app/blog/fotograf-kolaji-nasil-yapilir-hazir-yerlesim-bosluk-kose": {
+    "tr": [
+      "Kolaj",
+      "Fotoğraf",
+      "Düzen",
+      "fotoğraf kolajı yapma",
+      "kolaj yapma",
+      "kolaj yapma online",
+      "kolaj yapma ücretsiz",
+      "fotoğraf kolajı nasıl yapılır"
+    ],
+    "en": [
+      "Collage",
+      "Photos",
+      "Layout",
+      "photo collage maker",
+      "photo collage maker free",
+      "photo collage maker online free",
+      "collage maker for instagram",
+      "make a collage"
+    ],
+    "tool": "/tools/fotograf-kolaji-yapma"
+  },
+  "https://www.pdfplatform.app/en/blog/make-a-photo-collage-in-your-browser": {
+    "tr": [
+      "Kolaj",
+      "Fotoğraf",
+      "Düzen",
+      "fotoğraf kolajı yapma",
+      "kolaj yapma",
+      "kolaj yapma online",
+      "kolaj yapma ücretsiz",
+      "fotoğraf kolajı nasıl yapılır"
+    ],
+    "en": [
+      "Collage",
+      "Photos",
+      "Layout",
+      "photo collage maker",
+      "photo collage maker free",
+      "photo collage maker online free",
+      "collage maker for instagram",
+      "make a collage"
+    ],
+    "tool": "/tools/fotograf-kolaji-yapma"
+  },
+  "https://www.pdfplatform.app/blog/youtube-kucuk-resim-nasil-yapilir-kapak-gorseli-hazirlama": {
+    "tr": [
+      "YouTube",
+      "Küçük Resim",
+      "Kapak",
+      "youtube küçük resim yapma",
+      "youtube kapak fotoğrafı",
+      "instagram kapak fotoğrafı",
+      "thumbnail oluşturma",
+      "pinterest görseli"
+    ],
+    "en": [
+      "YouTube",
+      "Thumbnail",
+      "Cover",
+      "youtube thumbnail maker",
+      "youtube thumbnail size",
+      "instagram cover photo size",
+      "cover image maker",
+      "pinterest pin image"
+    ],
+    "tool": "/tools/youtube-kucuk-resim-yapma"
+  },
+  "https://www.pdfplatform.app/en/blog/make-a-youtube-thumbnail-without-design-skills": {
+    "tr": [
+      "YouTube",
+      "Küçük Resim",
+      "Kapak",
+      "youtube küçük resim yapma",
+      "youtube kapak fotoğrafı",
+      "instagram kapak fotoğrafı",
+      "thumbnail oluşturma",
+      "pinterest görseli"
+    ],
+    "en": [
+      "YouTube",
+      "Thumbnail",
+      "Cover",
+      "youtube thumbnail maker",
+      "youtube thumbnail size",
+      "instagram cover photo size",
+      "cover image maker",
+      "pinterest pin image"
+    ],
+    "tool": "/tools/youtube-kucuk-resim-yapma"
+  },
+  "https://www.pdfplatform.app/blog/fotograf-nerede-ve-ne-zaman-cekildi-exif-bilgisi-okuma": {
+    "tr": [
+      "EXIF",
+      "Fotoğraf Bilgisi",
+      "Konum",
+      "exif görüntüleyici",
+      "exif verisi",
+      "fotoğraf nerede çekildi",
+      "çekim tarihi öğrenme",
+      "metadata görüntüleme"
+    ],
+    "en": [
+      "EXIF",
+      "Photo Info",
+      "Location",
+      "exif viewer",
+      "exif viewer online",
+      "view exif data",
+      "where was photo taken",
+      "read photo metadata"
+    ],
+    "tool": "/tools/exif-goruntuleyici"
+  },
+  "https://www.pdfplatform.app/en/blog/read-where-and-when-a-photo-was-taken": {
+    "tr": [
+      "EXIF",
+      "Fotoğraf Bilgisi",
+      "Konum",
+      "exif görüntüleyici",
+      "exif verisi",
+      "fotoğraf nerede çekildi",
+      "çekim tarihi öğrenme",
+      "metadata görüntüleme"
+    ],
+    "en": [
+      "EXIF",
+      "Photo Info",
+      "Location",
+      "exif viewer",
+      "exif viewer online",
+      "view exif data",
+      "where was photo taken",
+      "read photo metadata"
+    ],
+    "tool": "/tools/exif-goruntuleyici"
+  },
+  "https://www.pdfplatform.app/blog/fotograftaki-yuz-plaka-kimlik-numarasi-nasil-bulaniklastirilir": {
+    "tr": [
+      "Bulanıklaştırma",
+      "Gizlilik",
+      "Sansür",
+      "fotoğraf bulanıklaştırma",
+      "resim bulanıklaştırma",
+      "yüz bulanıklaştırma",
+      "plaka gizleme",
+      "mozaik yapma"
+    ],
+    "en": [
+      "Blur",
+      "Privacy",
+      "Redaction",
+      "blur image online",
+      "blur face in photo",
+      "hide license plate",
+      "redact photo",
+      "pixelate image"
+    ],
+    "tool": "/tools/fotograf-bulaniklastirma"
+  },
+  "https://www.pdfplatform.app/en/blog/blur-faces-and-plates-in-a-photo": {
+    "tr": [
+      "Bulanıklaştırma",
+      "Gizlilik",
+      "Sansür",
+      "fotoğraf bulanıklaştırma",
+      "resim bulanıklaştırma",
+      "yüz bulanıklaştırma",
+      "plaka gizleme",
+      "mozaik yapma"
+    ],
+    "en": [
+      "Blur",
+      "Privacy",
+      "Redaction",
+      "blur image online",
+      "blur face in photo",
+      "hide license plate",
+      "redact photo",
+      "pixelate image"
+    ],
+    "tool": "/tools/fotograf-bulaniklastirma"
+  },
+  "https://www.pdfplatform.app/blog/magnet-ve-etiket-baski-sayfasi-a4-dizilimi-kesim-isaretleri": {
+    "tr": [
+      "Magnet Baskı",
+      "Etiket",
+      "A4 Dizilim",
+      "magnet baskı sayfası",
+      "etiket baskı a4",
+      "aynı fotoğrafı a4e dizme",
+      "rozet baskı dizilimi",
+      "kesim işaretli baskı sayfası"
+    ],
+    "en": [
+      "Magnet Print",
+      "Labels",
+      "Sheet Layout",
+      "magnet print template",
+      "sticker sheet printing",
+      "printable magnet template",
+      "repeat photo on a4",
+      "print sheet with crop marks"
+    ],
+    "tool": "/tools/magnet-baski-sayfasi"
+  },
+  "https://www.pdfplatform.app/en/blog/lay-out-magnets-and-labels-on-a-sheet": {
+    "tr": [
+      "Magnet Baskı",
+      "Etiket",
+      "A4 Dizilim",
+      "magnet baskı sayfası",
+      "etiket baskı a4",
+      "aynı fotoğrafı a4e dizme",
+      "rozet baskı dizilimi",
+      "kesim işaretli baskı sayfası"
+    ],
+    "en": [
+      "Magnet Print",
+      "Labels",
+      "Sheet Layout",
+      "magnet print template",
+      "sticker sheet printing",
+      "printable magnet template",
+      "repeat photo on a4",
+      "print sheet with crop marks"
+    ],
+    "tool": "/tools/magnet-baski-sayfasi"
+  },
+  "https://www.pdfplatform.app/blog/kupa-baskisi-icin-fotograf-hazirlama-olcu-tasma-payi-ayna": {
+    "tr": [
+      "Kupa Baskı",
+      "Kişiye Özel",
+      "Baskı Hazırlama",
+      "kupa baskı fotoğraf hazırlama",
+      "kupa baskı ölçüleri",
+      "magnet baskı ölçüsü",
+      "sublimasyon ayna baskı",
+      "rozet baskı ölçüsü"
+    ],
+    "en": [
+      "Mug Print",
+      "Custom Gifts",
+      "Print Prep",
+      "mug print size",
+      "mug print size in pixels",
+      "magnet print template",
+      "sublimation mirrored print",
+      "badge print size"
+    ],
+    "tool": "/tools/kupa-baski-hazirlama"
+  },
+  "https://www.pdfplatform.app/en/blog/prepare-a-photo-for-mug-printing": {
+    "tr": [
+      "Kupa Baskı",
+      "Kişiye Özel",
+      "Baskı Hazırlama",
+      "kupa baskı fotoğraf hazırlama",
+      "kupa baskı ölçüleri",
+      "magnet baskı ölçüsü",
+      "sublimasyon ayna baskı",
+      "rozet baskı ölçüsü"
+    ],
+    "en": [
+      "Mug Print",
+      "Custom Gifts",
+      "Print Prep",
+      "mug print size",
+      "mug print size in pixels",
+      "magnet print template",
+      "sublimation mirrored print",
+      "badge print size"
+    ],
+    "tool": "/tools/kupa-baski-hazirlama"
+  },
+  "https://www.pdfplatform.app/blog/fotografa-telif-hakki-yazma-exif-telif-notu": {
+    "tr": [
+      "Telif Hakkı",
+      "EXIF",
+      "Fotoğrafçı",
+      "fotoğrafa telif hakkı ekleme",
+      "fotoğrafa telif yazma",
+      "exif telif bilgisi",
+      "fotoğrafçı telif notu",
+      "metadata telif"
+    ],
+    "en": [
+      "Copyright",
+      "EXIF",
+      "Photographer",
+      "add copyright to photo",
+      "add copyright to photo metadata",
+      "exif copyright",
+      "photographer metadata",
+      "copyright notice jpg"
+    ],
+    "tool": "/tools/fotografa-telif-hakki-ekleme"
+  },
+  "https://www.pdfplatform.app/en/blog/embed-copyright-info-in-photo-files": {
+    "tr": [
+      "Telif Hakkı",
+      "EXIF",
+      "Fotoğrafçı",
+      "fotoğrafa telif hakkı ekleme",
+      "fotoğrafa telif yazma",
+      "exif telif bilgisi",
+      "fotoğrafçı telif notu",
+      "metadata telif"
+    ],
+    "en": [
+      "Copyright",
+      "EXIF",
+      "Photographer",
+      "add copyright to photo",
+      "add copyright to photo metadata",
+      "exif copyright",
+      "photographer metadata",
+      "copyright notice jpg"
+    ],
+    "tool": "/tools/fotografa-telif-hakki-ekleme"
+  },
+  "https://www.pdfplatform.app/blog/fotograflara-filigran-ekleme-telif-yazisi-tum-gorsele-yayma": {
+    "tr": [
+      "Filigran",
+      "Telif",
+      "Fotoğraf Koruma",
+      "resme filigran ekleme",
+      "fotoğrafa filigran ekleme",
+      "watermark ekleme",
+      "toplu filigran",
+      "resme telif yazısı"
+    ],
+    "en": [
+      "Watermark",
+      "Copyright",
+      "Protect Photos",
+      "add watermark to photo",
+      "add watermark to image",
+      "watermark photos free",
+      "batch watermark"
+    ],
+    "tool": "/tools/resme-filigran-ekleme"
+  },
+  "https://www.pdfplatform.app/en/blog/watermark-your-photos-before-sharing": {
+    "tr": [
+      "Filigran",
+      "Telif",
+      "Fotoğraf Koruma",
+      "resme filigran ekleme",
+      "fotoğrafa filigran ekleme",
+      "watermark ekleme",
+      "toplu filigran",
+      "resme telif yazısı"
+    ],
+    "en": [
+      "Watermark",
+      "Copyright",
+      "Protect Photos",
+      "add watermark to photo",
+      "add watermark to image",
+      "watermark photos free",
+      "batch watermark"
+    ],
+    "tool": "/tools/resme-filigran-ekleme"
+  },
+  "https://www.pdfplatform.app/blog/resme-cerceve-ekleme-polaroid-yuvarlak-kose-golge": {
+    "tr": [
+      "Çerçeve",
+      "Polaroid",
+      "Kenarlık",
+      "resme çerçeve ekleme",
+      "fotoğrafa çerçeve ekleme",
+      "polaroid çerçeve",
+      "resme kenarlık ekleme",
+      "köşe yuvarlatma"
+    ],
+    "en": [
+      "Frame",
+      "Polaroid",
+      "Border",
+      "add border to photo",
+      "add border to photo online",
+      "photo frame online",
+      "polaroid frame",
+      "rounded corners image"
+    ],
+    "tool": "/tools/resme-cerceve-ekleme"
+  },
+  "https://www.pdfplatform.app/en/blog/add-a-polaroid-frame-or-rounded-corners": {
+    "tr": [
+      "Çerçeve",
+      "Polaroid",
+      "Kenarlık",
+      "resme çerçeve ekleme",
+      "fotoğrafa çerçeve ekleme",
+      "polaroid çerçeve",
+      "resme kenarlık ekleme",
+      "köşe yuvarlatma"
+    ],
+    "en": [
+      "Frame",
+      "Polaroid",
+      "Border",
+      "add border to photo",
+      "add border to photo online",
+      "photo frame online",
+      "polaroid frame",
+      "rounded corners image"
+    ],
+    "tool": "/tools/resme-cerceve-ekleme"
+  },
+  "https://www.pdfplatform.app/blog/resme-yazi-ekleme-meme-afis-baslik-emoji": {
+    "tr": [
+      "Resme Yazı Ekleme",
+      "Meme",
+      "Başlık",
+      "fotoğrafa yazı yazma",
+      "resme yazı ekleme online",
+      "meme oluşturma",
+      "görsele emoji ekleme"
+    ],
+    "en": [
+      "Text on Photo",
+      "Captions",
+      "Memes",
+      "add text to photo",
+      "add text to image",
+      "add text to photo online free",
+      "meme maker",
+      "add caption to image"
+    ],
+    "tool": "/tools/resme-yazi-ekleme"
+  },
+  "https://www.pdfplatform.app/en/blog/add-text-to-a-photo-captions-and-memes": {
+    "tr": [
+      "Resme Yazı Ekleme",
+      "Meme",
+      "Başlık",
+      "fotoğrafa yazı yazma",
+      "resme yazı ekleme online",
+      "meme oluşturma",
+      "görsele emoji ekleme"
+    ],
+    "en": [
+      "Text on Photo",
+      "Captions",
+      "Memes",
+      "add text to photo",
+      "add text to image",
+      "add text to photo online free",
+      "meme maker",
+      "add caption to image"
+    ],
+    "tool": "/tools/resme-yazi-ekleme"
+  },
+  "https://www.pdfplatform.app/blog/karanlik-fotograf-aydinlatma-parlaklik-kontrast-ayari": {
+    "tr": [
+      "Fotoğraf Düzenleme",
+      "Parlaklık",
+      "Kontrast",
+      "online fotoğraf düzenleme",
+      "fotoğraf düzenleme programı",
+      "parlaklık ayarlama",
+      "siyah beyaz yapma"
+    ],
+    "en": [
+      "Photo Editing",
+      "Brightness",
+      "Contrast",
+      "photo editor online",
+      "online photo editor",
+      "photo editor online free",
+      "adjust brightness",
+      "black and white photo"
+    ],
+    "tool": "/tools/online-fotograf-duzenleme"
+  },
+  "https://www.pdfplatform.app/en/blog/brighten-a-dark-photo-online": {
+    "tr": [
+      "Fotoğraf Düzenleme",
+      "Parlaklık",
+      "Kontrast",
+      "online fotoğraf düzenleme",
+      "fotoğraf düzenleme programı",
+      "parlaklık ayarlama",
+      "siyah beyaz yapma"
+    ],
+    "en": [
+      "Photo Editing",
+      "Brightness",
+      "Contrast",
+      "photo editor online",
+      "online photo editor",
+      "photo editor online free",
+      "adjust brightness",
+      "black and white photo"
+    ],
+    "tool": "/tools/online-fotograf-duzenleme"
+  },
+  "https://www.pdfplatform.app/blog/yan-yatan-fotograf-nasil-duzeltilir-dondurme-aynalama": {
+    "tr": [
+      "Fotoğraf Döndürme",
+      "Aynalama",
+      "Düzeltme",
+      "resim döndürme",
+      "resim döndürme online",
+      "fotoğraf ters çevirme",
+      "ayna çevirme"
+    ],
+    "en": [
+      "Rotate",
+      "Mirror",
+      "Photos",
+      "rotate image",
+      "rotate image online",
+      "flip image",
+      "flip image online",
+      "mirror image"
+    ],
+    "tool": "/tools/fotograf-dondurme"
+  },
+  "https://www.pdfplatform.app/en/blog/fix-a-sideways-photo-rotate-or-mirror": {
+    "tr": [
+      "Fotoğraf Döndürme",
+      "Aynalama",
+      "Düzeltme",
+      "resim döndürme",
+      "resim döndürme online",
+      "fotoğraf ters çevirme",
+      "ayna çevirme"
+    ],
+    "en": [
+      "Rotate",
+      "Mirror",
+      "Photos",
+      "rotate image",
+      "rotate image online",
+      "flip image",
+      "flip image online",
+      "mirror image"
+    ],
+    "tool": "/tools/fotograf-dondurme"
+  },
+  "https://www.pdfplatform.app/blog/fotograf-kirpma-hazir-oranlar-kare-4-5-9-16": {
+    "tr": [
+      "Fotoğraf Kırpma",
+      "Oran",
+      "Sosyal Medya",
+      "resim kırpma",
+      "fotoğraf kırpma aracı",
+      "resim kırpma online",
+      "kare kırpma"
+    ],
+    "en": [
+      "Crop",
+      "Aspect Ratio",
+      "Photos",
+      "crop image",
+      "crop photo online",
+      "crop image online",
+      "image cropper",
+      "aspect ratio crop"
+    ],
+    "tool": "/tools/fotograf-kirpma"
+  },
+  "https://www.pdfplatform.app/en/blog/crop-a-photo-to-the-right-aspect-ratio": {
+    "tr": [
+      "Fotoğraf Kırpma",
+      "Oran",
+      "Sosyal Medya",
+      "resim kırpma",
+      "fotoğraf kırpma aracı",
+      "resim kırpma online",
+      "kare kırpma"
+    ],
+    "en": [
+      "Crop",
+      "Aspect Ratio",
+      "Photos",
+      "crop image",
+      "crop photo online",
+      "crop image online",
+      "image cropper",
+      "aspect ratio crop"
+    ],
+    "tool": "/tools/fotograf-kirpma"
+  },
+  "https://www.pdfplatform.app/blog/toplu-resim-boyutlandirma-kucultme-nasil-yapilir": {
+    "tr": [
+      "Toplu Resim",
+      "Boyutlandırma",
+      "Fotoğraf",
+      "toplu resim boyutlandırma",
+      "toplu resim küçültme",
+      "toplu fotoğraf düzenleme",
+      "toplu filigran",
+      "toplu resim çevirme"
+    ],
+    "en": [
+      "Batch",
+      "Resize",
+      "Photos",
+      "batch resize images",
+      "bulk image resizer",
+      "bulk image compressor",
+      "batch watermark",
+      "bulk convert images"
+    ],
+    "tool": "/tools/toplu-resim-boyutlandirma"
+  },
+  "https://www.pdfplatform.app/en/blog/how-to-resize-many-images-at-once": {
+    "tr": [
+      "Toplu Resim",
+      "Boyutlandırma",
+      "Fotoğraf",
+      "toplu resim boyutlandırma",
+      "toplu resim küçültme",
+      "toplu fotoğraf düzenleme",
+      "toplu filigran",
+      "toplu resim çevirme"
+    ],
+    "en": [
+      "Batch",
+      "Resize",
+      "Photos",
+      "batch resize images",
+      "bulk image resizer",
+      "bulk image compressor",
+      "batch watermark",
+      "bulk convert images"
+    ],
+    "tool": "/tools/toplu-resim-boyutlandirma"
+  },
   "https://www.pdfplatform.app/blog/kucuk-fotografi-buyutme-bulanik-olmasin": {
     "tr": [
       "Fotoğraf",
@@ -6,21 +1366,21 @@
       "Çözünürlük",
       "resim büyütme",
       "fotoğraf büyütme",
-      "görsel yükseltme",
-      "upscale",
-      "çözünürlük artırma"
+      "resim büyütme online",
+      "çözünürlük artırma",
+      "görsel büyütme"
     ],
     "en": [
       "Photos",
       "Enlarging",
       "Resolution",
       "enlarge image",
+      "enlarge image without losing quality",
       "upscale image",
       "increase image size",
-      "make photo bigger",
       "image enlarger"
     ],
-    "tool": "/tools/gorsel-buyut"
+    "tool": "/tools/resim-buyutme"
   },
   "https://www.pdfplatform.app/en/blog/enlarge-a-small-photo-without-expecting-miracles": {
     "tr": [
@@ -29,67 +1389,67 @@
       "Çözünürlük",
       "resim büyütme",
       "fotoğraf büyütme",
-      "görsel yükseltme",
-      "upscale",
-      "çözünürlük artırma"
+      "resim büyütme online",
+      "çözünürlük artırma",
+      "görsel büyütme"
     ],
     "en": [
       "Photos",
       "Enlarging",
       "Resolution",
       "enlarge image",
+      "enlarge image without losing quality",
       "upscale image",
       "increase image size",
-      "make photo bigger",
       "image enlarger"
     ],
-    "tool": "/tools/gorsel-buyut"
+    "tool": "/tools/resim-buyutme"
   },
   "https://www.pdfplatform.app/blog/baski-icin-fotograf-cozunurlugu-dpi": {
     "tr": [
       "Baskı",
       "DPI",
       "Fotoğraf",
-      "fotoğraf baskı kalitesi",
-      "hangi boyutta basılır",
-      "cmyk kontrol",
-      "dpi kontrol",
-      "baskı çözünürlüğü"
+      "baskı kalitesi",
+      "resim baskıda net çıkar mı",
+      "fotoğraf baskı çözünürlüğü",
+      "fotoğraf kaç piksel olmalı",
+      "baskı kalitesi dpi"
     ],
     "en": [
       "Printing",
       "DPI",
       "Photos",
-      "photo print quality",
-      "what size can I print",
-      "check cmyk",
-      "check dpi",
-      "print resolution check"
+      "print quality check",
+      "print quality checker",
+      "photo resolution for printing",
+      "image resolution check",
+      "will my photo print sharp"
     ],
-    "tool": "/tools/baski-kontrol"
+    "tool": "/tools/resim-baski-kalitesi-kontrol"
   },
   "https://www.pdfplatform.app/en/blog/photo-resolution-and-dpi-for-printing": {
     "tr": [
       "Baskı",
       "DPI",
       "Fotoğraf",
-      "fotoğraf baskı kalitesi",
-      "hangi boyutta basılır",
-      "cmyk kontrol",
-      "dpi kontrol",
-      "baskı çözünürlüğü"
+      "baskı kalitesi",
+      "resim baskıda net çıkar mı",
+      "fotoğraf baskı çözünürlüğü",
+      "fotoğraf kaç piksel olmalı",
+      "baskı kalitesi dpi"
     ],
     "en": [
       "Printing",
       "DPI",
       "Photos",
-      "photo print quality",
-      "what size can I print",
-      "check cmyk",
-      "check dpi",
-      "print resolution check"
+      "print quality check",
+      "print quality checker",
+      "photo resolution for printing",
+      "image resolution check",
+      "will my photo print sharp"
     ],
-    "tool": "/tools/baski-kontrol"
+    "tool": "/tools/resim-baski-kalitesi-kontrol"
   },
   "https://www.pdfplatform.app/blog/fotograftan-konum-bilgisi-silme-exif": {
     "tr": [
@@ -97,9 +1457,9 @@
       "EXIF",
       "Fotoğraf",
       "exif silme",
+      "exif bilgisi silme",
       "fotoğraf konum bilgisi silme",
       "metadata temizleme",
-      "fotoğraftan gps silme",
       "exif verisi kaldırma"
     ],
     "en": [
@@ -107,12 +1467,12 @@
       "EXIF",
       "Photos",
       "remove exif data",
+      "remove exif data from photo",
       "remove location from photo",
       "strip metadata",
-      "delete gps from image",
       "photo privacy"
     ],
-    "tool": "/tools/exif-temizle"
+    "tool": "/tools/exif-silme"
   },
   "https://www.pdfplatform.app/en/blog/remove-location-from-a-photo-exif": {
     "tr": [
@@ -120,9 +1480,9 @@
       "EXIF",
       "Fotoğraf",
       "exif silme",
+      "exif bilgisi silme",
       "fotoğraf konum bilgisi silme",
       "metadata temizleme",
-      "fotoğraftan gps silme",
       "exif verisi kaldırma"
     ],
     "en": [
@@ -130,58 +1490,58 @@
       "EXIF",
       "Photos",
       "remove exif data",
+      "remove exif data from photo",
       "remove location from photo",
       "strip metadata",
-      "delete gps from image",
       "photo privacy"
     ],
-    "tool": "/tools/exif-temizle"
+    "tool": "/tools/exif-silme"
   },
   "https://www.pdfplatform.app/blog/fotograflari-birlestirme-yan-yana-alt-alta": {
     "tr": [
       "Fotoğraf",
       "Birleştirme",
       "Ekran Görüntüsü",
+      "fotoğrafları birleştirme",
       "resim birleştirme",
-      "fotoğraf birleştirme",
-      "ekran görüntüsü birleştirme",
-      "resimleri alt alta birleştir",
-      "iki fotoğrafı yan yana koyma"
+      "fotoğrafları yan yana getirme",
+      "resimleri alt alta birleştirme",
+      "fotoğrafları yan yana birleştirme"
     ],
     "en": [
       "Photos",
       "Merging",
       "Screenshots",
-      "merge images",
       "combine photos",
-      "join screenshots",
-      "stitch images vertically",
-      "put two photos side by side"
+      "combine photos into one",
+      "merge images",
+      "merge images online",
+      "merge images side by side"
     ],
-    "tool": "/tools/gorsel-birlestir"
+    "tool": "/tools/fotograflari-birlestirme"
   },
   "https://www.pdfplatform.app/en/blog/combine-photos-side-by-side-or-stacked": {
     "tr": [
       "Fotoğraf",
       "Birleştirme",
       "Ekran Görüntüsü",
+      "fotoğrafları birleştirme",
       "resim birleştirme",
-      "fotoğraf birleştirme",
-      "ekran görüntüsü birleştirme",
-      "resimleri alt alta birleştir",
-      "iki fotoğrafı yan yana koyma"
+      "fotoğrafları yan yana getirme",
+      "resimleri alt alta birleştirme",
+      "fotoğrafları yan yana birleştirme"
     ],
     "en": [
       "Photos",
       "Merging",
       "Screenshots",
-      "merge images",
       "combine photos",
-      "join screenshots",
-      "stitch images vertically",
-      "put two photos side by side"
+      "combine photos into one",
+      "merge images",
+      "merge images online",
+      "merge images side by side"
     ],
-    "tool": "/tools/gorsel-birlestir"
+    "tool": "/tools/fotograflari-birlestirme"
   },
   "https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir": {
     "tr": [
@@ -189,22 +1549,22 @@
       "Fotoğraf",
       "Metin",
       "resimden yazıya çevirme",
-      "fotoğraftan yazı okuma",
-      "görselden metin çıkarma",
-      "ekran görüntüsünden yazı kopyalama",
-      "ocr online"
+      "resimden yazıya çevir",
+      "ocr türkçe",
+      "fotoğraftan yazı alma",
+      "resimden yazı çıkarma"
     ],
     "en": [
       "OCR",
       "Photos",
       "Text",
       "image to text",
-      "photo to text",
+      "image to text converter",
+      "ocr image to text",
       "extract text from image",
-      "screenshot to text",
-      "ocr online"
+      "ocr image"
     ],
-    "tool": "/tools/resimden-yaziya"
+    "tool": "/tools/resimden-yaziya-cevir"
   },
   "https://www.pdfplatform.app/en/blog/extract-text-from-an-image-ocr": {
     "tr": [
@@ -212,138 +1572,138 @@
       "Fotoğraf",
       "Metin",
       "resimden yazıya çevirme",
-      "fotoğraftan yazı okuma",
-      "görselden metin çıkarma",
-      "ekran görüntüsünden yazı kopyalama",
-      "ocr online"
+      "resimden yazıya çevir",
+      "ocr türkçe",
+      "fotoğraftan yazı alma",
+      "resimden yazı çıkarma"
     ],
     "en": [
       "OCR",
       "Photos",
       "Text",
       "image to text",
-      "photo to text",
+      "image to text converter",
+      "ocr image to text",
       "extract text from image",
-      "screenshot to text",
-      "ocr online"
+      "ocr image"
     ],
-    "tool": "/tools/resimden-yaziya"
+    "tool": "/tools/resimden-yaziya-cevir"
   },
   "https://www.pdfplatform.app/blog/heic-dosyasi-nasil-acilir-jpg-yapma": {
     "tr": [
       "HEIC",
       "iPhone",
       "Fotoğraf",
-      "uzantı değiştirme",
-      "resim uzantısı değiştirme",
       "heic jpg çevirme",
       "png jpg çevirme",
       "webp jpg çevirme",
       "avif jpg çevirme",
-      "fotoğraf formatı değiştirme",
-      "png ico çevirme"
+      "resim dönüştürücü",
+      "resim uzantısı değiştirme",
+      "png ico çevirme",
+      "fotoğraf formatı değiştirme"
     ],
     "en": [
       "HEIC",
       "iPhone",
       "Photos",
-      "change image format",
-      "image converter",
       "heic to jpg",
       "png to jpg",
       "webp to jpg",
       "avif to jpg",
+      "image converter",
       "png to ico",
-      "convert image format"
+      "convert image format",
+      "change image format"
     ],
-    "tool": "/tools/gorsel-cevir"
+    "tool": "/tools/resim-donusturucu"
   },
   "https://www.pdfplatform.app/en/blog/how-to-open-heic-files-and-convert-to-jpg": {
     "tr": [
       "HEIC",
       "iPhone",
       "Fotoğraf",
-      "uzantı değiştirme",
-      "resim uzantısı değiştirme",
       "heic jpg çevirme",
       "png jpg çevirme",
       "webp jpg çevirme",
       "avif jpg çevirme",
-      "fotoğraf formatı değiştirme",
-      "png ico çevirme"
+      "resim dönüştürücü",
+      "resim uzantısı değiştirme",
+      "png ico çevirme",
+      "fotoğraf formatı değiştirme"
     ],
     "en": [
       "HEIC",
       "iPhone",
       "Photos",
-      "change image format",
-      "image converter",
       "heic to jpg",
       "png to jpg",
       "webp to jpg",
       "avif to jpg",
+      "image converter",
       "png to ico",
-      "convert image format"
+      "convert image format",
+      "change image format"
     ],
-    "tool": "/tools/gorsel-cevir"
+    "tool": "/tools/resim-donusturucu"
   },
   "https://www.pdfplatform.app/blog/jpg-png-webp-avif-heic-farki-hangisi-secilmeli": {
     "tr": [
       "Fotoğraf",
       "Dosya Türü",
       "JPG",
-      "uzantı değiştirme",
-      "resim uzantısı değiştirme",
       "heic jpg çevirme",
       "png jpg çevirme",
       "webp jpg çevirme",
       "avif jpg çevirme",
-      "fotoğraf formatı değiştirme",
-      "png ico çevirme"
+      "resim dönüştürücü",
+      "resim uzantısı değiştirme",
+      "png ico çevirme",
+      "fotoğraf formatı değiştirme"
     ],
     "en": [
       "Photos",
       "File Types",
       "JPG",
-      "change image format",
-      "image converter",
       "heic to jpg",
       "png to jpg",
       "webp to jpg",
       "avif to jpg",
+      "image converter",
       "png to ico",
-      "convert image format"
+      "convert image format",
+      "change image format"
     ],
-    "tool": "/tools/gorsel-cevir"
+    "tool": "/tools/resim-donusturucu"
   },
   "https://www.pdfplatform.app/en/blog/jpg-png-webp-avif-heic-which-to-choose": {
     "tr": [
       "Fotoğraf",
       "Dosya Türü",
       "JPG",
-      "uzantı değiştirme",
-      "resim uzantısı değiştirme",
       "heic jpg çevirme",
       "png jpg çevirme",
       "webp jpg çevirme",
       "avif jpg çevirme",
-      "fotoğraf formatı değiştirme",
-      "png ico çevirme"
+      "resim dönüştürücü",
+      "resim uzantısı değiştirme",
+      "png ico çevirme",
+      "fotoğraf formatı değiştirme"
     ],
     "en": [
       "Photos",
       "File Types",
       "JPG",
-      "change image format",
-      "image converter",
       "heic to jpg",
       "png to jpg",
       "webp to jpg",
       "avif to jpg",
+      "image converter",
       "png to ico",
-      "convert image format"
+      "convert image format",
+      "change image format"
     ],
-    "tool": "/tools/gorsel-cevir"
+    "tool": "/tools/resim-donusturucu"
   },
   "https://www.pdfplatform.app/blog/fotograf-kb-kucultme-20-50-100-kb": {
     "tr": [
@@ -5685,7 +7045,7 @@
     ],
     "tool": "/tools/gorsel-boyutlandir"
   },
-  "https://www.pdfplatform.app/tools/basvuru-fotografi": {
+  "https://www.pdfplatform.app/tools/basvuru-fotografi-hazirla": {
     "tr": [
       "başvuru fotoğrafı hazırlama",
       "fotoğraf boyutlandırma başvuru",
@@ -5700,9 +7060,9 @@
       "visa photo prepare",
       "compress photo to 100kb"
     ],
-    "tool": "/tools/basvuru-fotografi"
+    "tool": "/tools/basvuru-fotografi-hazirla"
   },
-  "https://www.pdfplatform.app/en/tools/application-photo": {
+  "https://www.pdfplatform.app/en/tools/application-photo-maker": {
     "tr": [
       "başvuru fotoğrafı hazırlama",
       "fotoğraf boyutlandırma başvuru",
@@ -5717,7 +7077,7 @@
       "visa photo prepare",
       "compress photo to 100kb"
     ],
-    "tool": "/tools/basvuru-fotografi"
+    "tool": "/tools/basvuru-fotografi-hazirla"
   },
   "https://www.pdfplatform.app/tools/pdf-kesit-al": {
     "tr": [
@@ -8263,764 +9623,772 @@
     ],
     "tool": "/tools/pdf-sesli-oku"
   },
-  "https://www.pdfplatform.app/tools/gorsel-cevir": {
+  "https://www.pdfplatform.app/tools/resim-donusturucu": {
     "tr": [
-      "uzantı değiştirme",
-      "resim uzantısı değiştirme",
       "heic jpg çevirme",
       "png jpg çevirme",
       "webp jpg çevirme",
       "avif jpg çevirme",
-      "fotoğraf formatı değiştirme",
-      "png ico çevirme"
+      "resim dönüştürücü",
+      "resim uzantısı değiştirme",
+      "png ico çevirme",
+      "fotoğraf formatı değiştirme"
     ],
     "en": [
-      "change image format",
-      "image converter",
       "heic to jpg",
       "png to jpg",
       "webp to jpg",
       "avif to jpg",
+      "image converter",
       "png to ico",
-      "convert image format"
+      "convert image format",
+      "change image format"
     ],
-    "tool": "/tools/gorsel-cevir"
+    "tool": "/tools/resim-donusturucu"
   },
-  "https://www.pdfplatform.app/en/tools/convert-image": {
+  "https://www.pdfplatform.app/en/tools/image-converter": {
     "tr": [
-      "uzantı değiştirme",
-      "resim uzantısı değiştirme",
       "heic jpg çevirme",
       "png jpg çevirme",
       "webp jpg çevirme",
       "avif jpg çevirme",
-      "fotoğraf formatı değiştirme",
-      "png ico çevirme"
+      "resim dönüştürücü",
+      "resim uzantısı değiştirme",
+      "png ico çevirme",
+      "fotoğraf formatı değiştirme"
     ],
     "en": [
-      "change image format",
-      "image converter",
       "heic to jpg",
       "png to jpg",
       "webp to jpg",
       "avif to jpg",
+      "image converter",
       "png to ico",
-      "convert image format"
+      "convert image format",
+      "change image format"
     ],
-    "tool": "/tools/gorsel-cevir"
+    "tool": "/tools/resim-donusturucu"
   },
-  "https://www.pdfplatform.app/tools/gorsel-buyut": {
+  "https://www.pdfplatform.app/tools/resim-buyutme": {
     "tr": [
       "resim büyütme",
       "fotoğraf büyütme",
-      "görsel yükseltme",
-      "upscale",
-      "çözünürlük artırma"
+      "resim büyütme online",
+      "çözünürlük artırma",
+      "görsel büyütme"
     ],
     "en": [
       "enlarge image",
+      "enlarge image without losing quality",
       "upscale image",
       "increase image size",
-      "make photo bigger",
       "image enlarger"
     ],
-    "tool": "/tools/gorsel-buyut"
+    "tool": "/tools/resim-buyutme"
   },
   "https://www.pdfplatform.app/en/tools/enlarge-image": {
     "tr": [
       "resim büyütme",
       "fotoğraf büyütme",
-      "görsel yükseltme",
-      "upscale",
-      "çözünürlük artırma"
+      "resim büyütme online",
+      "çözünürlük artırma",
+      "görsel büyütme"
     ],
     "en": [
       "enlarge image",
+      "enlarge image without losing quality",
       "upscale image",
       "increase image size",
-      "make photo bigger",
       "image enlarger"
     ],
-    "tool": "/tools/gorsel-buyut"
+    "tool": "/tools/resim-buyutme"
   },
-  "https://www.pdfplatform.app/tools/toplu-gorsel": {
+  "https://www.pdfplatform.app/tools/toplu-resim-boyutlandirma": {
     "tr": [
+      "toplu resim boyutlandırma",
       "toplu resim küçültme",
-      "toplu fotoğraf boyutlandırma",
+      "toplu fotoğraf düzenleme",
       "toplu filigran",
       "toplu resim çevirme"
     ],
     "en": [
       "batch resize images",
+      "bulk image resizer",
       "bulk image compressor",
       "batch watermark",
       "bulk convert images"
     ],
-    "tool": "/tools/toplu-gorsel"
+    "tool": "/tools/toplu-resim-boyutlandirma"
   },
-  "https://www.pdfplatform.app/en/tools/batch-image-tool": {
+  "https://www.pdfplatform.app/en/tools/batch-resize-images": {
     "tr": [
+      "toplu resim boyutlandırma",
       "toplu resim küçültme",
-      "toplu fotoğraf boyutlandırma",
+      "toplu fotoğraf düzenleme",
       "toplu filigran",
       "toplu resim çevirme"
     ],
     "en": [
       "batch resize images",
+      "bulk image resizer",
       "bulk image compressor",
       "batch watermark",
       "bulk convert images"
     ],
-    "tool": "/tools/toplu-gorsel"
+    "tool": "/tools/toplu-resim-boyutlandirma"
   },
-  "https://www.pdfplatform.app/tools/gorsel-kirp": {
+  "https://www.pdfplatform.app/tools/fotograf-kirpma": {
     "tr": [
       "fotoğraf kırpma",
       "resim kırpma",
-      "görsel kırp",
-      "kare kırpma",
-      "online crop"
+      "fotoğraf kırpma aracı",
+      "resim kırpma online",
+      "kare kırpma"
     ],
     "en": [
       "crop image",
       "crop photo online",
+      "crop image online",
       "image cropper",
-      "crop to square",
       "aspect ratio crop"
     ],
-    "tool": "/tools/gorsel-kirp"
+    "tool": "/tools/fotograf-kirpma"
   },
   "https://www.pdfplatform.app/en/tools/crop-image": {
     "tr": [
       "fotoğraf kırpma",
       "resim kırpma",
-      "görsel kırp",
-      "kare kırpma",
-      "online crop"
+      "fotoğraf kırpma aracı",
+      "resim kırpma online",
+      "kare kırpma"
     ],
     "en": [
       "crop image",
       "crop photo online",
+      "crop image online",
       "image cropper",
-      "crop to square",
       "aspect ratio crop"
     ],
-    "tool": "/tools/gorsel-kirp"
+    "tool": "/tools/fotograf-kirpma"
   },
-  "https://www.pdfplatform.app/tools/gorsel-dondur": {
+  "https://www.pdfplatform.app/tools/fotograf-dondurme": {
     "tr": [
       "fotoğraf döndürme",
       "resim döndürme",
+      "resim döndürme online",
       "fotoğraf ters çevirme",
-      "ayna çevirme",
-      "görsel döndür"
+      "ayna çevirme"
     ],
     "en": [
       "rotate image",
-      "rotate photo",
+      "rotate image online",
       "flip image",
-      "mirror image",
-      "fix sideways photo"
+      "flip image online",
+      "mirror image"
     ],
-    "tool": "/tools/gorsel-dondur"
+    "tool": "/tools/fotograf-dondurme"
   },
-  "https://www.pdfplatform.app/en/tools/rotate-flip-image": {
+  "https://www.pdfplatform.app/en/tools/rotate-image": {
     "tr": [
       "fotoğraf döndürme",
       "resim döndürme",
+      "resim döndürme online",
       "fotoğraf ters çevirme",
-      "ayna çevirme",
-      "görsel döndür"
+      "ayna çevirme"
     ],
     "en": [
       "rotate image",
-      "rotate photo",
+      "rotate image online",
       "flip image",
-      "mirror image",
-      "fix sideways photo"
+      "flip image online",
+      "mirror image"
     ],
-    "tool": "/tools/gorsel-dondur"
+    "tool": "/tools/fotograf-dondurme"
   },
-  "https://www.pdfplatform.app/tools/foto-duzenle": {
+  "https://www.pdfplatform.app/tools/online-fotograf-duzenleme": {
     "tr": [
+      "online fotoğraf düzenleme",
       "fotoğraf düzenleme",
-      "online fotoğraf editörü",
+      "fotoğraf düzenleme programı",
       "parlaklık ayarlama",
-      "fotoğraf filtresi",
       "siyah beyaz yapma"
     ],
     "en": [
+      "photo editor online",
       "online photo editor",
+      "photo editor online free",
       "adjust brightness",
-      "photo filters",
-      "black and white photo",
-      "edit photo online"
+      "black and white photo"
     ],
-    "tool": "/tools/foto-duzenle"
+    "tool": "/tools/online-fotograf-duzenleme"
   },
-  "https://www.pdfplatform.app/en/tools/photo-editor": {
+  "https://www.pdfplatform.app/en/tools/photo-editor-online": {
     "tr": [
+      "online fotoğraf düzenleme",
       "fotoğraf düzenleme",
-      "online fotoğraf editörü",
+      "fotoğraf düzenleme programı",
       "parlaklık ayarlama",
-      "fotoğraf filtresi",
       "siyah beyaz yapma"
     ],
     "en": [
+      "photo editor online",
       "online photo editor",
+      "photo editor online free",
       "adjust brightness",
-      "photo filters",
-      "black and white photo",
-      "edit photo online"
+      "black and white photo"
     ],
-    "tool": "/tools/foto-duzenle"
+    "tool": "/tools/online-fotograf-duzenleme"
   },
-  "https://www.pdfplatform.app/tools/gorsel-yazi-ekle": {
+  "https://www.pdfplatform.app/tools/resme-yazi-ekleme": {
     "tr": [
-      "fotoğrafa yazı ekleme",
-      "resme yazı yazma",
+      "resme yazı ekleme",
+      "fotoğrafa yazı yazma",
+      "resme yazı ekleme online",
       "meme oluşturma",
-      "görsele emoji ekleme",
-      "fotoğraf başlık ekleme"
+      "görsele emoji ekleme"
     ],
     "en": [
       "add text to photo",
+      "add text to image",
+      "add text to photo online free",
       "meme maker",
-      "add caption to image",
-      "text on picture",
-      "add emoji to photo"
+      "add caption to image"
     ],
-    "tool": "/tools/gorsel-yazi-ekle"
+    "tool": "/tools/resme-yazi-ekleme"
   },
-  "https://www.pdfplatform.app/en/tools/add-text-to-image": {
+  "https://www.pdfplatform.app/en/tools/add-text-to-photo": {
     "tr": [
-      "fotoğrafa yazı ekleme",
-      "resme yazı yazma",
+      "resme yazı ekleme",
+      "fotoğrafa yazı yazma",
+      "resme yazı ekleme online",
       "meme oluşturma",
-      "görsele emoji ekleme",
-      "fotoğraf başlık ekleme"
+      "görsele emoji ekleme"
     ],
     "en": [
       "add text to photo",
+      "add text to image",
+      "add text to photo online free",
       "meme maker",
-      "add caption to image",
-      "text on picture",
-      "add emoji to photo"
+      "add caption to image"
     ],
-    "tool": "/tools/gorsel-yazi-ekle"
+    "tool": "/tools/resme-yazi-ekleme"
   },
-  "https://www.pdfplatform.app/tools/gorsel-cerceve": {
+  "https://www.pdfplatform.app/tools/resme-cerceve-ekleme": {
     "tr": [
+      "resme çerçeve ekleme",
       "fotoğrafa çerçeve ekleme",
-      "resme kenarlık ekleme",
       "polaroid çerçeve",
+      "resme kenarlık ekleme",
       "köşe yuvarlatma"
     ],
     "en": [
       "add border to photo",
-      "polaroid frame",
+      "add border to photo online",
       "photo frame online",
+      "polaroid frame",
       "rounded corners image"
     ],
-    "tool": "/tools/gorsel-cerceve"
+    "tool": "/tools/resme-cerceve-ekleme"
   },
-  "https://www.pdfplatform.app/en/tools/add-border-to-image": {
+  "https://www.pdfplatform.app/en/tools/add-border-to-photo": {
     "tr": [
+      "resme çerçeve ekleme",
       "fotoğrafa çerçeve ekleme",
-      "resme kenarlık ekleme",
       "polaroid çerçeve",
+      "resme kenarlık ekleme",
       "köşe yuvarlatma"
     ],
     "en": [
       "add border to photo",
-      "polaroid frame",
+      "add border to photo online",
       "photo frame online",
+      "polaroid frame",
       "rounded corners image"
     ],
-    "tool": "/tools/gorsel-cerceve"
+    "tool": "/tools/resme-cerceve-ekleme"
   },
-  "https://www.pdfplatform.app/tools/gorsel-filigran": {
+  "https://www.pdfplatform.app/tools/resme-filigran-ekleme": {
     "tr": [
+      "resme filigran ekleme",
       "fotoğrafa filigran ekleme",
-      "resme telif yazısı",
       "watermark ekleme",
       "toplu filigran",
-      "logo yazısı ekleme"
+      "resme telif yazısı"
     ],
     "en": [
       "add watermark to photo",
-      "watermark image",
-      "copyright text on photo",
+      "add watermark to image",
+      "watermark photos free",
       "batch watermark",
       "protect photos"
     ],
-    "tool": "/tools/gorsel-filigran"
+    "tool": "/tools/resme-filigran-ekleme"
   },
-  "https://www.pdfplatform.app/en/tools/watermark-image": {
+  "https://www.pdfplatform.app/en/tools/add-watermark-to-photo": {
     "tr": [
+      "resme filigran ekleme",
       "fotoğrafa filigran ekleme",
-      "resme telif yazısı",
       "watermark ekleme",
       "toplu filigran",
-      "logo yazısı ekleme"
+      "resme telif yazısı"
     ],
     "en": [
       "add watermark to photo",
-      "watermark image",
-      "copyright text on photo",
+      "add watermark to image",
+      "watermark photos free",
       "batch watermark",
       "protect photos"
     ],
-    "tool": "/tools/gorsel-filigran"
+    "tool": "/tools/resme-filigran-ekleme"
   },
-  "https://www.pdfplatform.app/tools/exif-telif-yaz": {
+  "https://www.pdfplatform.app/tools/fotografa-telif-hakki-ekleme": {
     "tr": [
+      "fotoğrafa telif hakkı ekleme",
       "fotoğrafa telif yazma",
-      "exif telif bilgisi ekleme",
-      "fotoğrafa isim yazma metadata",
+      "exif telif bilgisi",
       "fotoğrafçı telif notu",
-      "copyright exif"
+      "metadata telif"
     ],
     "en": [
       "add copyright to photo",
+      "add copyright to photo metadata",
       "exif copyright",
       "photographer metadata",
-      "embed name in photo",
       "copyright notice jpg"
     ],
-    "tool": "/tools/exif-telif-yaz"
+    "tool": "/tools/fotografa-telif-hakki-ekleme"
   },
   "https://www.pdfplatform.app/en/tools/add-copyright-to-photo": {
     "tr": [
+      "fotoğrafa telif hakkı ekleme",
       "fotoğrafa telif yazma",
-      "exif telif bilgisi ekleme",
-      "fotoğrafa isim yazma metadata",
+      "exif telif bilgisi",
       "fotoğrafçı telif notu",
-      "copyright exif"
+      "metadata telif"
     ],
     "en": [
       "add copyright to photo",
+      "add copyright to photo metadata",
       "exif copyright",
       "photographer metadata",
-      "embed name in photo",
       "copyright notice jpg"
     ],
-    "tool": "/tools/exif-telif-yaz"
+    "tool": "/tools/fotografa-telif-hakki-ekleme"
   },
-  "https://www.pdfplatform.app/tools/urun-baski-hazirla": {
+  "https://www.pdfplatform.app/tools/kupa-baski-hazirlama": {
     "tr": [
       "kupa baskı fotoğraf hazırlama",
+      "kupa baskı ölçüleri",
       "magnet baskı ölçüsü",
-      "kişiye özel ürün baskı dosyası",
       "sublimasyon ayna baskı",
       "rozet baskı ölçüsü"
     ],
     "en": [
-      "prepare photo for mug printing",
-      "magnet print size",
-      "custom gift print file",
+      "mug print size",
+      "mug print size in pixels",
+      "magnet print template",
       "sublimation mirrored print",
       "badge print size"
     ],
-    "tool": "/tools/urun-baski-hazirla"
+    "tool": "/tools/kupa-baski-hazirlama"
   },
-  "https://www.pdfplatform.app/en/tools/prepare-photo-for-product-print": {
+  "https://www.pdfplatform.app/en/tools/mug-print-size": {
     "tr": [
       "kupa baskı fotoğraf hazırlama",
+      "kupa baskı ölçüleri",
       "magnet baskı ölçüsü",
-      "kişiye özel ürün baskı dosyası",
       "sublimasyon ayna baskı",
       "rozet baskı ölçüsü"
     ],
     "en": [
-      "prepare photo for mug printing",
-      "magnet print size",
-      "custom gift print file",
+      "mug print size",
+      "mug print size in pixels",
+      "magnet print template",
       "sublimation mirrored print",
       "badge print size"
     ],
-    "tool": "/tools/urun-baski-hazirla"
+    "tool": "/tools/kupa-baski-hazirlama"
   },
-  "https://www.pdfplatform.app/tools/baski-sayfasi-diz": {
+  "https://www.pdfplatform.app/tools/magnet-baski-sayfasi": {
     "tr": [
       "magnet baskı sayfası",
-      "etiket çoğaltma a4",
+      "etiket baskı a4",
       "aynı fotoğrafı a4e dizme",
       "rozet baskı dizilimi",
       "kesim işaretli baskı sayfası"
     ],
     "en": [
-      "magnet print sheet",
+      "magnet print template",
+      "sticker sheet printing",
+      "printable magnet template",
       "repeat photo on a4",
-      "badge print layout",
-      "label sheet maker",
       "print sheet with crop marks"
     ],
-    "tool": "/tools/baski-sayfasi-diz"
+    "tool": "/tools/magnet-baski-sayfasi"
   },
-  "https://www.pdfplatform.app/en/tools/print-sheet-layout": {
+  "https://www.pdfplatform.app/en/tools/magnet-sticker-print-sheet": {
     "tr": [
       "magnet baskı sayfası",
-      "etiket çoğaltma a4",
+      "etiket baskı a4",
       "aynı fotoğrafı a4e dizme",
       "rozet baskı dizilimi",
       "kesim işaretli baskı sayfası"
     ],
     "en": [
-      "magnet print sheet",
+      "magnet print template",
+      "sticker sheet printing",
+      "printable magnet template",
       "repeat photo on a4",
-      "badge print layout",
-      "label sheet maker",
       "print sheet with crop marks"
     ],
-    "tool": "/tools/baski-sayfasi-diz"
+    "tool": "/tools/magnet-baski-sayfasi"
   },
-  "https://www.pdfplatform.app/tools/exif-temizle": {
+  "https://www.pdfplatform.app/tools/exif-silme": {
     "tr": [
       "exif silme",
+      "exif bilgisi silme",
       "fotoğraf konum bilgisi silme",
       "metadata temizleme",
-      "fotoğraftan gps silme",
       "exif verisi kaldırma"
     ],
     "en": [
       "remove exif data",
+      "remove exif data from photo",
       "remove location from photo",
       "strip metadata",
-      "delete gps from image",
       "photo privacy"
     ],
-    "tool": "/tools/exif-temizle"
+    "tool": "/tools/exif-silme"
   },
-  "https://www.pdfplatform.app/en/tools/remove-photo-metadata": {
+  "https://www.pdfplatform.app/en/tools/remove-exif-data": {
     "tr": [
       "exif silme",
+      "exif bilgisi silme",
       "fotoğraf konum bilgisi silme",
       "metadata temizleme",
-      "fotoğraftan gps silme",
       "exif verisi kaldırma"
     ],
     "en": [
       "remove exif data",
+      "remove exif data from photo",
       "remove location from photo",
       "strip metadata",
-      "delete gps from image",
       "photo privacy"
     ],
-    "tool": "/tools/exif-temizle"
+    "tool": "/tools/exif-silme"
   },
-  "https://www.pdfplatform.app/tools/gorsel-bulaniklastir": {
+  "https://www.pdfplatform.app/tools/fotograf-bulaniklastirma": {
     "tr": [
       "fotoğraf bulanıklaştırma",
+      "resim bulanıklaştırma",
       "yüz bulanıklaştırma",
       "plaka gizleme",
-      "resim sansürleme",
       "mozaik yapma"
     ],
     "en": [
-      "blur image",
-      "blur face",
+      "blur image online",
+      "blur face in photo",
       "hide license plate",
       "redact photo",
       "pixelate image"
     ],
-    "tool": "/tools/gorsel-bulaniklastir"
+    "tool": "/tools/fotograf-bulaniklastirma"
   },
   "https://www.pdfplatform.app/en/tools/blur-image": {
     "tr": [
       "fotoğraf bulanıklaştırma",
+      "resim bulanıklaştırma",
       "yüz bulanıklaştırma",
       "plaka gizleme",
-      "resim sansürleme",
       "mozaik yapma"
     ],
     "en": [
-      "blur image",
-      "blur face",
+      "blur image online",
+      "blur face in photo",
       "hide license plate",
       "redact photo",
       "pixelate image"
     ],
-    "tool": "/tools/gorsel-bulaniklastir"
+    "tool": "/tools/fotograf-bulaniklastirma"
   },
-  "https://www.pdfplatform.app/tools/exif-goruntule": {
+  "https://www.pdfplatform.app/tools/exif-goruntuleyici": {
     "tr": [
       "exif görüntüleyici",
-      "fotoğraf bilgisi okuma",
+      "exif verisi",
       "fotoğraf nerede çekildi",
       "çekim tarihi öğrenme",
       "metadata görüntüleme"
     ],
     "en": [
       "exif viewer",
-      "read photo metadata",
+      "exif viewer online",
+      "view exif data",
       "where was photo taken",
-      "photo date taken",
-      "view image metadata"
+      "read photo metadata"
     ],
-    "tool": "/tools/exif-goruntule"
+    "tool": "/tools/exif-goruntuleyici"
   },
-  "https://www.pdfplatform.app/en/tools/view-exif-data": {
+  "https://www.pdfplatform.app/en/tools/exif-viewer": {
     "tr": [
       "exif görüntüleyici",
-      "fotoğraf bilgisi okuma",
+      "exif verisi",
       "fotoğraf nerede çekildi",
       "çekim tarihi öğrenme",
       "metadata görüntüleme"
     ],
     "en": [
       "exif viewer",
-      "read photo metadata",
+      "exif viewer online",
+      "view exif data",
       "where was photo taken",
-      "photo date taken",
-      "view image metadata"
+      "read photo metadata"
     ],
-    "tool": "/tools/exif-goruntule"
+    "tool": "/tools/exif-goruntuleyici"
   },
-  "https://www.pdfplatform.app/tools/kapak-hazirla": {
+  "https://www.pdfplatform.app/tools/youtube-kucuk-resim-yapma": {
     "tr": [
       "youtube küçük resim yapma",
-      "kapak fotoğrafı hazırlama",
-      "instagram görsel hazırlama",
+      "youtube kapak fotoğrafı",
+      "instagram kapak fotoğrafı",
       "thumbnail oluşturma",
       "pinterest görseli"
     ],
     "en": [
       "youtube thumbnail maker",
+      "youtube thumbnail size",
+      "instagram cover photo size",
       "cover image maker",
-      "instagram post maker",
-      "pinterest pin size",
-      "make thumbnail"
+      "pinterest pin image"
     ],
-    "tool": "/tools/kapak-hazirla"
+    "tool": "/tools/youtube-kucuk-resim-yapma"
   },
-  "https://www.pdfplatform.app/en/tools/cover-image-maker": {
+  "https://www.pdfplatform.app/en/tools/youtube-thumbnail-maker": {
     "tr": [
       "youtube küçük resim yapma",
-      "kapak fotoğrafı hazırlama",
-      "instagram görsel hazırlama",
+      "youtube kapak fotoğrafı",
+      "instagram kapak fotoğrafı",
       "thumbnail oluşturma",
       "pinterest görseli"
     ],
     "en": [
       "youtube thumbnail maker",
+      "youtube thumbnail size",
+      "instagram cover photo size",
       "cover image maker",
-      "instagram post maker",
-      "pinterest pin size",
-      "make thumbnail"
+      "pinterest pin image"
     ],
-    "tool": "/tools/kapak-hazirla"
+    "tool": "/tools/youtube-kucuk-resim-yapma"
   },
-  "https://www.pdfplatform.app/tools/kolaj-yap": {
+  "https://www.pdfplatform.app/tools/fotograf-kolaji-yapma": {
     "tr": [
+      "fotoğraf kolajı yapma",
       "kolaj yapma",
-      "fotoğraf birleştirme",
-      "resim birleştirme",
-      "fotoğraf ızgarası",
-      "kolaj uygulaması"
+      "kolaj yapma online",
+      "kolaj yapma ücretsiz",
+      "fotoğraf kolajı nasıl yapılır"
     ],
     "en": [
       "photo collage maker",
-      "combine photos",
-      "merge pictures",
-      "photo grid",
+      "photo collage maker free",
+      "photo collage maker online free",
+      "collage maker for instagram",
       "make a collage"
     ],
-    "tool": "/tools/kolaj-yap"
+    "tool": "/tools/fotograf-kolaji-yapma"
   },
   "https://www.pdfplatform.app/en/tools/photo-collage-maker": {
     "tr": [
+      "fotoğraf kolajı yapma",
       "kolaj yapma",
-      "fotoğraf birleştirme",
-      "resim birleştirme",
-      "fotoğraf ızgarası",
-      "kolaj uygulaması"
+      "kolaj yapma online",
+      "kolaj yapma ücretsiz",
+      "fotoğraf kolajı nasıl yapılır"
     ],
     "en": [
       "photo collage maker",
-      "combine photos",
-      "merge pictures",
-      "photo grid",
+      "photo collage maker free",
+      "photo collage maker online free",
+      "collage maker for instagram",
       "make a collage"
     ],
-    "tool": "/tools/kolaj-yap"
+    "tool": "/tools/fotograf-kolaji-yapma"
   },
-  "https://www.pdfplatform.app/tools/panorama-bol": {
+  "https://www.pdfplatform.app/tools/instagram-fotograf-bolme": {
     "tr": [
-      "instagram panorama bölme",
-      "kaydırmalı gönderi",
-      "fotoğraf bölme",
-      "carousel panorama",
-      "resmi parçalara ayırma"
+      "instagram fotoğraf bölme",
+      "instagram panorama post",
+      "instagram fotoğraf üçe bölme",
+      "instagram bölmeli fotoğraf",
+      "instagram grid"
     ],
     "en": [
-      "instagram panorama split",
-      "carousel panorama",
-      "split image into parts",
-      "seamless carousel",
-      "panorama splitter"
+      "split image for instagram",
+      "split image for instagram carousel",
+      "instagram grid maker",
+      "instagram panorama",
+      "instagram grid"
     ],
-    "tool": "/tools/panorama-bol"
+    "tool": "/tools/instagram-fotograf-bolme"
   },
-  "https://www.pdfplatform.app/en/tools/split-panorama-for-instagram": {
+  "https://www.pdfplatform.app/en/tools/split-image-for-instagram": {
     "tr": [
-      "instagram panorama bölme",
-      "kaydırmalı gönderi",
-      "fotoğraf bölme",
-      "carousel panorama",
-      "resmi parçalara ayırma"
+      "instagram fotoğraf bölme",
+      "instagram panorama post",
+      "instagram fotoğraf üçe bölme",
+      "instagram bölmeli fotoğraf",
+      "instagram grid"
     ],
     "en": [
-      "instagram panorama split",
-      "carousel panorama",
-      "split image into parts",
-      "seamless carousel",
-      "panorama splitter"
+      "split image for instagram",
+      "split image for instagram carousel",
+      "instagram grid maker",
+      "instagram panorama",
+      "instagram grid"
     ],
-    "tool": "/tools/panorama-bol"
+    "tool": "/tools/instagram-fotograf-bolme"
   },
-  "https://www.pdfplatform.app/tools/profil-yuvarlak": {
+  "https://www.pdfplatform.app/tools/fotografi-yuvarlak-yapma": {
     "tr": [
-      "yuvarlak fotoğraf yapma",
-      "daire kırpma",
-      "profil fotoğrafı kırpma",
-      "yuvarlak resim",
-      "şeffaf profil"
+      "fotoğrafı yuvarlak yapma",
+      "yuvarlak profil fotoğrafı",
+      "kare fotoğrafı yuvarlak yapma",
+      "yuvarlak kırpma",
+      "profil fotoğrafı yuvarlak"
     ],
     "en": [
       "circle crop photo",
+      "circle crop photo online",
       "round profile picture",
-      "make photo circular",
-      "circular image",
-      "transparent profile picture"
+      "round profile picture maker",
+      "crop image to circle"
     ],
-    "tool": "/tools/profil-yuvarlak"
+    "tool": "/tools/fotografi-yuvarlak-yapma"
   },
   "https://www.pdfplatform.app/en/tools/circle-crop-photo": {
     "tr": [
-      "yuvarlak fotoğraf yapma",
-      "daire kırpma",
-      "profil fotoğrafı kırpma",
-      "yuvarlak resim",
-      "şeffaf profil"
+      "fotoğrafı yuvarlak yapma",
+      "yuvarlak profil fotoğrafı",
+      "kare fotoğrafı yuvarlak yapma",
+      "yuvarlak kırpma",
+      "profil fotoğrafı yuvarlak"
     ],
     "en": [
       "circle crop photo",
+      "circle crop photo online",
       "round profile picture",
-      "make photo circular",
-      "circular image",
-      "transparent profile picture"
+      "round profile picture maker",
+      "crop image to circle"
     ],
-    "tool": "/tools/profil-yuvarlak"
+    "tool": "/tools/fotografi-yuvarlak-yapma"
   },
-  "https://www.pdfplatform.app/tools/gif-olustur": {
+  "https://www.pdfplatform.app/tools/fotograftan-gif-yapma": {
     "tr": [
-      "gif oluşturma",
       "fotoğraftan gif yapma",
-      "animasyonlu gif",
-      "gif maker",
+      "gif oluşturma",
+      "fotoğraftan gif oluşturma",
+      "gif oluşturma ücretsiz",
       "resimlerden gif"
     ],
     "en": [
-      "gif maker",
-      "make gif from photos",
-      "animated gif",
-      "images to gif",
-      "create gif"
+      "photos to gif",
+      "photos to gif maker",
+      "gif maker from images",
+      "gif maker online free",
+      "make a gif from photos"
     ],
-    "tool": "/tools/gif-olustur"
+    "tool": "/tools/fotograftan-gif-yapma"
   },
-  "https://www.pdfplatform.app/en/tools/gif-maker": {
+  "https://www.pdfplatform.app/en/tools/photos-to-gif": {
     "tr": [
-      "gif oluşturma",
       "fotoğraftan gif yapma",
-      "animasyonlu gif",
-      "gif maker",
+      "gif oluşturma",
+      "fotoğraftan gif oluşturma",
+      "gif oluşturma ücretsiz",
       "resimlerden gif"
     ],
     "en": [
-      "gif maker",
-      "make gif from photos",
-      "animated gif",
-      "images to gif",
-      "create gif"
+      "photos to gif",
+      "photos to gif maker",
+      "gif maker from images",
+      "gif maker online free",
+      "make a gif from photos"
     ],
-    "tool": "/tools/gif-olustur"
+    "tool": "/tools/fotograftan-gif-yapma"
   },
-  "https://www.pdfplatform.app/tools/qr-olustur": {
+  "https://www.pdfplatform.app/tools/qr-kod-olusturma": {
     "tr": [
       "qr kod oluşturma",
-      "wifi qr kod",
-      "whatsapp qr kod",
-      "qr kod yapma",
-      "ücretsiz qr kod"
+      "qr kod oluşturucu",
+      "qr kod oluştur",
+      "qr kod oluşturma ücretsiz",
+      "wifi qr kod"
     ],
     "en": [
       "qr code generator",
+      "qr code generator free",
       "wifi qr code",
       "whatsapp qr code",
-      "create qr code",
-      "free qr code"
+      "qr code png svg"
     ],
-    "tool": "/tools/qr-olustur"
+    "tool": "/tools/qr-kod-olusturma"
   },
   "https://www.pdfplatform.app/en/tools/qr-code-generator": {
     "tr": [
       "qr kod oluşturma",
-      "wifi qr kod",
-      "whatsapp qr kod",
-      "qr kod yapma",
-      "ücretsiz qr kod"
+      "qr kod oluşturucu",
+      "qr kod oluştur",
+      "qr kod oluşturma ücretsiz",
+      "wifi qr kod"
     ],
     "en": [
       "qr code generator",
+      "qr code generator free",
       "wifi qr code",
       "whatsapp qr code",
-      "create qr code",
-      "free qr code"
+      "qr code png svg"
     ],
-    "tool": "/tools/qr-olustur"
+    "tool": "/tools/qr-kod-olusturma"
   },
-  "https://www.pdfplatform.app/tools/toplu-yeniden-adlandir": {
+  "https://www.pdfplatform.app/tools/toplu-dosya-adi-degistirme": {
     "tr": [
-      "toplu dosya adlandırma",
-      "fotoğraf yeniden adlandırma",
-      "sıralı isim verme",
-      "toplu rename",
-      "dosya adı değiştirme"
+      "toplu dosya adı değiştirme",
+      "toplu yeniden adlandırma",
+      "toplu dosya yeniden adlandırma",
+      "fotoğraf adlarını değiştirme",
+      "dosya adı numaralandırma"
     ],
     "en": [
       "batch rename files",
-      "rename photos in bulk",
-      "sequential file names",
-      "bulk rename",
-      "rename images"
+      "batch rename photos",
+      "rename multiple files",
+      "bulk rename files online",
+      "batch rename files windows"
     ],
-    "tool": "/tools/toplu-yeniden-adlandir"
+    "tool": "/tools/toplu-dosya-adi-degistirme"
   },
   "https://www.pdfplatform.app/en/tools/batch-rename-files": {
     "tr": [
-      "toplu dosya adlandırma",
-      "fotoğraf yeniden adlandırma",
-      "sıralı isim verme",
-      "toplu rename",
-      "dosya adı değiştirme"
+      "toplu dosya adı değiştirme",
+      "toplu yeniden adlandırma",
+      "toplu dosya yeniden adlandırma",
+      "fotoğraf adlarını değiştirme",
+      "dosya adı numaralandırma"
     ],
     "en": [
       "batch rename files",
-      "rename photos in bulk",
-      "sequential file names",
-      "bulk rename",
-      "rename images"
+      "batch rename photos",
+      "rename multiple files",
+      "bulk rename files online",
+      "batch rename files windows"
     ],
-    "tool": "/tools/toplu-yeniden-adlandir"
+    "tool": "/tools/toplu-dosya-adi-degistirme"
   },
-  "https://www.pdfplatform.app/tools/raw-cevir": {
+  "https://www.pdfplatform.app/tools/raw-jpg-cevirme": {
     "tr": [
       "raw jpg çevirme",
-      "cr2 jpg",
-      "nef jpg",
-      "arw jpg",
+      "cr2 jpg çevirme",
+      "nef jpg çevirme",
+      "arw jpg çevirme",
       "dng jpg çevirme"
     ],
     "en": [
@@ -9030,14 +10398,14 @@
       "arw to jpg",
       "dng to jpg"
     ],
-    "tool": "/tools/raw-cevir"
+    "tool": "/tools/raw-jpg-cevirme"
   },
   "https://www.pdfplatform.app/en/tools/raw-to-jpg": {
     "tr": [
       "raw jpg çevirme",
-      "cr2 jpg",
-      "nef jpg",
-      "arw jpg",
+      "cr2 jpg çevirme",
+      "nef jpg çevirme",
+      "arw jpg çevirme",
       "dng jpg çevirme"
     ],
     "en": [
@@ -9047,414 +10415,414 @@
       "arw to jpg",
       "dng to jpg"
     ],
-    "tool": "/tools/raw-cevir"
+    "tool": "/tools/raw-jpg-cevirme"
   },
-  "https://www.pdfplatform.app/tools/renk-paleti": {
+  "https://www.pdfplatform.app/tools/resimden-renk-bulma": {
     "tr": [
-      "fotoğraftan renk bulma",
-      "renk paleti çıkarma",
-      "hex kodu bulma",
-      "resimden renk alma",
-      "color picker"
+      "resimden renk bulma",
+      "resimden renk kodu bulma",
+      "renk paleti oluşturma",
+      "fotoğraftan renk paleti",
+      "hex renk kodu"
     ],
     "en": [
       "color palette from image",
-      "extract colors from photo",
-      "hex color finder",
+      "color palette from image with hex",
+      "extract colors from image",
       "image color picker",
-      "palette generator"
+      "hex color from photo"
     ],
-    "tool": "/tools/renk-paleti"
+    "tool": "/tools/resimden-renk-bulma"
   },
   "https://www.pdfplatform.app/en/tools/color-palette-from-image": {
     "tr": [
-      "fotoğraftan renk bulma",
-      "renk paleti çıkarma",
-      "hex kodu bulma",
-      "resimden renk alma",
-      "color picker"
+      "resimden renk bulma",
+      "resimden renk kodu bulma",
+      "renk paleti oluşturma",
+      "fotoğraftan renk paleti",
+      "hex renk kodu"
     ],
     "en": [
       "color palette from image",
-      "extract colors from photo",
-      "hex color finder",
+      "color palette from image with hex",
+      "extract colors from image",
       "image color picker",
-      "palette generator"
+      "hex color from photo"
     ],
-    "tool": "/tools/renk-paleti"
+    "tool": "/tools/resimden-renk-bulma"
   },
   "https://www.pdfplatform.app/tools/kontak-sayfasi": {
     "tr": [
       "kontak sayfası",
-      "contact sheet",
-      "fotoğraf listesi pdf",
-      "müşteri fotoğraf seçimi",
-      "fotoğrafları pdf'e dizme"
+      "fotoğraflar tek sayfada",
+      "fotoğraf önizleme sayfası",
+      "fotoğrafları pdf yapma",
+      "müşteriye fotoğraf seçtirme"
     ],
     "en": [
       "contact sheet maker",
-      "photo index pdf",
-      "client photo selection",
-      "photos to pdf grid",
-      "proof sheet"
+      "contact sheet",
+      "contact sheet template",
+      "photo proof sheet",
+      "photos to pdf contact sheet"
     ],
     "tool": "/tools/kontak-sayfasi"
   },
   "https://www.pdfplatform.app/en/tools/contact-sheet-maker": {
     "tr": [
       "kontak sayfası",
-      "contact sheet",
-      "fotoğraf listesi pdf",
-      "müşteri fotoğraf seçimi",
-      "fotoğrafları pdf'e dizme"
+      "fotoğraflar tek sayfada",
+      "fotoğraf önizleme sayfası",
+      "fotoğrafları pdf yapma",
+      "müşteriye fotoğraf seçtirme"
     ],
     "en": [
       "contact sheet maker",
-      "photo index pdf",
-      "client photo selection",
-      "photos to pdf grid",
-      "proof sheet"
+      "contact sheet",
+      "contact sheet template",
+      "photo proof sheet",
+      "photos to pdf contact sheet"
     ],
     "tool": "/tools/kontak-sayfasi"
   },
-  "https://www.pdfplatform.app/tools/baski-boyutu": {
+  "https://www.pdfplatform.app/tools/fotograf-baski-boyutu": {
     "tr": [
       "fotoğraf baskı boyutu",
-      "10x15 fotoğraf hazırlama",
-      "300 dpi fotoğraf",
-      "baskıya hazırlama",
-      "13x18 baskı"
+      "fotoğraf ebatları",
+      "10x15 fotoğraf",
+      "fotoğraf baskı ölçüleri",
+      "fotoğrafı 300 dpi yapma"
     ],
     "en": [
-      "photo print size",
-      "10x15 photo prepare",
-      "300 dpi photo",
-      "prepare photo for print",
-      "13x18 print"
+      "photo print sizes",
+      "photo print sizes chart",
+      "fit photo to print size",
+      "print photo 300 dpi",
+      "photo paper sizes"
     ],
-    "tool": "/tools/baski-boyutu"
+    "tool": "/tools/fotograf-baski-boyutu"
   },
-  "https://www.pdfplatform.app/en/tools/print-size-photo": {
+  "https://www.pdfplatform.app/en/tools/photo-print-sizes": {
     "tr": [
       "fotoğraf baskı boyutu",
-      "10x15 fotoğraf hazırlama",
-      "300 dpi fotoğraf",
-      "baskıya hazırlama",
-      "13x18 baskı"
+      "fotoğraf ebatları",
+      "10x15 fotoğraf",
+      "fotoğraf baskı ölçüleri",
+      "fotoğrafı 300 dpi yapma"
     ],
     "en": [
-      "photo print size",
-      "10x15 photo prepare",
-      "300 dpi photo",
-      "prepare photo for print",
-      "13x18 print"
+      "photo print sizes",
+      "photo print sizes chart",
+      "fit photo to print size",
+      "print photo 300 dpi",
+      "photo paper sizes"
     ],
-    "tool": "/tools/baski-boyutu"
+    "tool": "/tools/fotograf-baski-boyutu"
   },
-  "https://www.pdfplatform.app/tools/dpi-degistir": {
+  "https://www.pdfplatform.app/tools/resim-dpi-degistirme": {
     "tr": [
+      "resim dpi değiştirme",
+      "fotoğraf dpi değiştirme",
       "dpi değiştirme",
-      "300 dpi yapma",
-      "dpi kontrol",
-      "72 dpi",
-      "fotoğraf dpi"
+      "resim dpi ayarlama",
+      "300 dpi yapma"
     ],
     "en": [
+      "change dpi of image",
       "change image dpi",
-      "set 300 dpi",
-      "check dpi",
-      "72 dpi to 300 dpi",
-      "image dpi converter"
+      "change dpi online",
+      "300 dpi converter",
+      "set image dpi"
     ],
-    "tool": "/tools/dpi-degistir"
+    "tool": "/tools/resim-dpi-degistirme"
   },
   "https://www.pdfplatform.app/en/tools/change-image-dpi": {
     "tr": [
+      "resim dpi değiştirme",
+      "fotoğraf dpi değiştirme",
       "dpi değiştirme",
-      "300 dpi yapma",
-      "dpi kontrol",
-      "72 dpi",
-      "fotoğraf dpi"
+      "resim dpi ayarlama",
+      "300 dpi yapma"
     ],
     "en": [
+      "change dpi of image",
       "change image dpi",
-      "set 300 dpi",
-      "check dpi",
-      "72 dpi to 300 dpi",
-      "image dpi converter"
+      "change dpi online",
+      "300 dpi converter",
+      "set image dpi"
     ],
-    "tool": "/tools/dpi-degistir"
+    "tool": "/tools/resim-dpi-degistirme"
   },
-  "https://www.pdfplatform.app/tools/vesikalik-sayfasi": {
+  "https://www.pdfplatform.app/tools/vesikalik-fotograf-baski-sayfasi": {
     "tr": [
-      "vesikalık fotoğraf sayfası",
-      "biyometrik fotoğraf basma",
-      "vesikalık dizme",
-      "10x15 vesikalık",
-      "fotoğraf çoğaltma"
+      "vesikalık fotoğraf",
+      "vesikalık fotoğraf ölçüleri",
+      "biyometrik fotoğraf",
+      "vesikalık fotoğraf yapma",
+      "vesikalık fotoğraf sayfası"
     ],
     "en": [
-      "passport photo sheet",
-      "biometric photo print",
-      "tile passport photos",
-      "10x15 passport photo",
-      "photo sheet maker"
+      "passport photo print sheet",
+      "passport photo",
+      "passport photo maker",
+      "print passport photos at home",
+      "passport photo size"
     ],
-    "tool": "/tools/vesikalik-sayfasi"
+    "tool": "/tools/vesikalik-fotograf-baski-sayfasi"
   },
-  "https://www.pdfplatform.app/en/tools/passport-photo-sheet": {
+  "https://www.pdfplatform.app/en/tools/passport-photo-print-sheet": {
     "tr": [
-      "vesikalık fotoğraf sayfası",
-      "biyometrik fotoğraf basma",
-      "vesikalık dizme",
-      "10x15 vesikalık",
-      "fotoğraf çoğaltma"
+      "vesikalık fotoğraf",
+      "vesikalık fotoğraf ölçüleri",
+      "biyometrik fotoğraf",
+      "vesikalık fotoğraf yapma",
+      "vesikalık fotoğraf sayfası"
     ],
     "en": [
-      "passport photo sheet",
-      "biometric photo print",
-      "tile passport photos",
-      "10x15 passport photo",
-      "photo sheet maker"
+      "passport photo print sheet",
+      "passport photo",
+      "passport photo maker",
+      "print passport photos at home",
+      "passport photo size"
     ],
-    "tool": "/tools/vesikalik-sayfasi"
+    "tool": "/tools/vesikalik-fotograf-baski-sayfasi"
   },
-  "https://www.pdfplatform.app/tools/tasma-payi": {
+  "https://www.pdfplatform.app/tools/tasma-payi-verme": {
     "tr": [
-      "taşma payı ekleme",
-      "bleed ekleme",
-      "matbaa görsel hazırlama",
+      "taşma payı",
+      "taşma payı nasıl verilir",
       "kesim payı",
-      "baskı taşma"
+      "taşma payı ekleme",
+      "baskı kenar payı"
     ],
     "en": [
       "add bleed to image",
+      "add bleed to image online",
       "print bleed",
-      "bleed for printing",
-      "trim bleed",
-      "print ready image"
+      "bleed margin",
+      "print bleed margin"
     ],
-    "tool": "/tools/tasma-payi"
+    "tool": "/tools/tasma-payi-verme"
   },
   "https://www.pdfplatform.app/en/tools/add-bleed-to-image": {
     "tr": [
-      "taşma payı ekleme",
-      "bleed ekleme",
-      "matbaa görsel hazırlama",
+      "taşma payı",
+      "taşma payı nasıl verilir",
       "kesim payı",
-      "baskı taşma"
+      "taşma payı ekleme",
+      "baskı kenar payı"
     ],
     "en": [
       "add bleed to image",
+      "add bleed to image online",
       "print bleed",
-      "bleed for printing",
-      "trim bleed",
-      "print ready image"
+      "bleed margin",
+      "print bleed margin"
     ],
-    "tool": "/tools/tasma-payi"
+    "tool": "/tools/tasma-payi-verme"
   },
-  "https://www.pdfplatform.app/tools/baski-kontrol": {
+  "https://www.pdfplatform.app/tools/resim-baski-kalitesi-kontrol": {
     "tr": [
-      "fotoğraf baskı kalitesi",
-      "hangi boyutta basılır",
-      "cmyk kontrol",
-      "dpi kontrol",
-      "baskı çözünürlüğü"
+      "baskı kalitesi",
+      "resim baskıda net çıkar mı",
+      "fotoğraf baskı çözünürlüğü",
+      "fotoğraf kaç piksel olmalı",
+      "baskı kalitesi dpi"
     ],
     "en": [
-      "photo print quality",
-      "what size can I print",
-      "check cmyk",
-      "check dpi",
-      "print resolution check"
+      "print quality check",
+      "print quality checker",
+      "photo resolution for printing",
+      "image resolution check",
+      "will my photo print sharp"
     ],
-    "tool": "/tools/baski-kontrol"
+    "tool": "/tools/resim-baski-kalitesi-kontrol"
   },
   "https://www.pdfplatform.app/en/tools/print-quality-check": {
     "tr": [
-      "fotoğraf baskı kalitesi",
-      "hangi boyutta basılır",
-      "cmyk kontrol",
-      "dpi kontrol",
-      "baskı çözünürlüğü"
+      "baskı kalitesi",
+      "resim baskıda net çıkar mı",
+      "fotoğraf baskı çözünürlüğü",
+      "fotoğraf kaç piksel olmalı",
+      "baskı kalitesi dpi"
     ],
     "en": [
-      "photo print quality",
-      "what size can I print",
-      "check cmyk",
-      "check dpi",
-      "print resolution check"
+      "print quality check",
+      "print quality checker",
+      "photo resolution for printing",
+      "image resolution check",
+      "will my photo print sharp"
     ],
-    "tool": "/tools/baski-kontrol"
+    "tool": "/tools/resim-baski-kalitesi-kontrol"
   },
-  "https://www.pdfplatform.app/tools/urun-fotografi": {
+  "https://www.pdfplatform.app/tools/urun-fotografi-hazirlama": {
     "tr": [
-      "ürün fotoğrafı hazırlama",
-      "beyaz zemin yapma",
+      "ürün fotoğrafı",
+      "ürün fotoğrafı beyaz arka plan",
       "e-ticaret ürün fotoğrafı",
-      "ürün fotoğrafı kare yapma",
-      "trendyol ürün fotoğrafı"
+      "ürün fotoğrafı hazırlama",
+      "ürün fotoğrafı çekimi"
     ],
     "en": [
+      "product photo maker",
       "product photo white background",
-      "ecommerce product photo",
-      "make background white",
-      "square product image",
-      "batch product photos"
+      "ecommerce product photos",
+      "product photography",
+      "white background photo"
     ],
-    "tool": "/tools/urun-fotografi"
+    "tool": "/tools/urun-fotografi-hazirlama"
   },
   "https://www.pdfplatform.app/en/tools/product-photo-maker": {
     "tr": [
-      "ürün fotoğrafı hazırlama",
-      "beyaz zemin yapma",
+      "ürün fotoğrafı",
+      "ürün fotoğrafı beyaz arka plan",
       "e-ticaret ürün fotoğrafı",
-      "ürün fotoğrafı kare yapma",
-      "trendyol ürün fotoğrafı"
+      "ürün fotoğrafı hazırlama",
+      "ürün fotoğrafı çekimi"
     ],
     "en": [
+      "product photo maker",
       "product photo white background",
-      "ecommerce product photo",
-      "make background white",
-      "square product image",
-      "batch product photos"
+      "ecommerce product photos",
+      "product photography",
+      "white background photo"
     ],
-    "tool": "/tools/urun-fotografi"
+    "tool": "/tools/urun-fotografi-hazirlama"
   },
-  "https://www.pdfplatform.app/tools/imza-seffaf": {
+  "https://www.pdfplatform.app/tools/seffaf-imza-yapma": {
     "tr": [
-      "imzayı şeffaf yapma",
+      "şeffaf imza yapma",
+      "imza arka plan silme",
       "imza png",
-      "şeffaf imza oluşturma",
-      "imza fotoğrafı",
-      "imza arka plan silme"
+      "imza şeffaflaştırma",
+      "imza png yapma"
     ],
     "en": [
+      "transparent signature maker",
       "transparent signature",
       "signature png",
-      "remove signature background",
-      "make signature transparent",
-      "signature from photo"
+      "signature png transparent",
+      "remove signature background"
     ],
-    "tool": "/tools/imza-seffaf"
+    "tool": "/tools/seffaf-imza-yapma"
   },
-  "https://www.pdfplatform.app/en/tools/transparent-signature": {
+  "https://www.pdfplatform.app/en/tools/transparent-signature-maker": {
     "tr": [
-      "imzayı şeffaf yapma",
+      "şeffaf imza yapma",
+      "imza arka plan silme",
       "imza png",
-      "şeffaf imza oluşturma",
-      "imza fotoğrafı",
-      "imza arka plan silme"
+      "imza şeffaflaştırma",
+      "imza png yapma"
     ],
     "en": [
+      "transparent signature maker",
       "transparent signature",
       "signature png",
-      "remove signature background",
-      "make signature transparent",
-      "signature from photo"
+      "signature png transparent",
+      "remove signature background"
     ],
-    "tool": "/tools/imza-seffaf"
+    "tool": "/tools/seffaf-imza-yapma"
   },
-  "https://www.pdfplatform.app/tools/belge-duzelt": {
+  "https://www.pdfplatform.app/tools/belge-fotografi-duzeltme": {
     "tr": [
       "belge fotoğrafı düzeltme",
+      "belge fotoğrafı düzleştirme",
       "eğri belge düzeltme",
-      "perspektif düzeltme",
-      "belge tarama fotoğraftan",
-      "kağıt düzleştirme"
+      "belge tarama fotoğraf",
+      "belge perspektif düzeltme"
     ],
     "en": [
       "straighten document photo",
-      "fix perspective document",
-      "document scanner from photo",
-      "deskew photo",
-      "flatten paper photo"
+      "straighten document photo online",
+      "fix skewed document",
+      "flatten document photo",
+      "document perspective correction"
     ],
-    "tool": "/tools/belge-duzelt"
+    "tool": "/tools/belge-fotografi-duzeltme"
   },
   "https://www.pdfplatform.app/en/tools/straighten-document-photo": {
     "tr": [
       "belge fotoğrafı düzeltme",
+      "belge fotoğrafı düzleştirme",
       "eğri belge düzeltme",
-      "perspektif düzeltme",
-      "belge tarama fotoğraftan",
-      "kağıt düzleştirme"
+      "belge tarama fotoğraf",
+      "belge perspektif düzeltme"
     ],
     "en": [
       "straighten document photo",
-      "fix perspective document",
-      "document scanner from photo",
-      "deskew photo",
-      "flatten paper photo"
+      "straighten document photo online",
+      "fix skewed document",
+      "flatten document photo",
+      "document perspective correction"
     ],
-    "tool": "/tools/belge-duzelt"
+    "tool": "/tools/belge-fotografi-duzeltme"
   },
-  "https://www.pdfplatform.app/tools/gorsel-birlestir": {
+  "https://www.pdfplatform.app/tools/fotograflari-birlestirme": {
     "tr": [
+      "fotoğrafları birleştirme",
       "resim birleştirme",
-      "fotoğraf birleştirme",
-      "ekran görüntüsü birleştirme",
-      "resimleri alt alta birleştir",
-      "iki fotoğrafı yan yana koyma"
+      "fotoğrafları yan yana getirme",
+      "resimleri alt alta birleştirme",
+      "fotoğrafları yan yana birleştirme"
     ],
     "en": [
-      "merge images",
       "combine photos",
-      "join screenshots",
-      "stitch images vertically",
-      "put two photos side by side"
+      "combine photos into one",
+      "merge images",
+      "merge images online",
+      "merge images side by side"
     ],
-    "tool": "/tools/gorsel-birlestir"
+    "tool": "/tools/fotograflari-birlestirme"
   },
-  "https://www.pdfplatform.app/en/tools/merge-images": {
+  "https://www.pdfplatform.app/en/tools/combine-photos": {
     "tr": [
+      "fotoğrafları birleştirme",
       "resim birleştirme",
-      "fotoğraf birleştirme",
-      "ekran görüntüsü birleştirme",
-      "resimleri alt alta birleştir",
-      "iki fotoğrafı yan yana koyma"
+      "fotoğrafları yan yana getirme",
+      "resimleri alt alta birleştirme",
+      "fotoğrafları yan yana birleştirme"
     ],
     "en": [
-      "merge images",
       "combine photos",
-      "join screenshots",
-      "stitch images vertically",
-      "put two photos side by side"
+      "combine photos into one",
+      "merge images",
+      "merge images online",
+      "merge images side by side"
     ],
-    "tool": "/tools/gorsel-birlestir"
+    "tool": "/tools/fotograflari-birlestirme"
   },
-  "https://www.pdfplatform.app/tools/resimden-yaziya": {
+  "https://www.pdfplatform.app/tools/resimden-yaziya-cevir": {
     "tr": [
       "resimden yazıya çevirme",
-      "fotoğraftan yazı okuma",
-      "görselden metin çıkarma",
-      "ekran görüntüsünden yazı kopyalama",
-      "ocr online"
+      "resimden yazıya çevir",
+      "ocr türkçe",
+      "fotoğraftan yazı alma",
+      "resimden yazı çıkarma"
     ],
     "en": [
       "image to text",
-      "photo to text",
+      "image to text converter",
+      "ocr image to text",
       "extract text from image",
-      "screenshot to text",
-      "ocr online"
+      "ocr image"
     ],
-    "tool": "/tools/resimden-yaziya"
+    "tool": "/tools/resimden-yaziya-cevir"
   },
   "https://www.pdfplatform.app/en/tools/image-to-text": {
     "tr": [
       "resimden yazıya çevirme",
-      "fotoğraftan yazı okuma",
-      "görselden metin çıkarma",
-      "ekran görüntüsünden yazı kopyalama",
-      "ocr online"
+      "resimden yazıya çevir",
+      "ocr türkçe",
+      "fotoğraftan yazı alma",
+      "resimden yazı çıkarma"
     ],
     "en": [
       "image to text",
-      "photo to text",
+      "image to text converter",
+      "ocr image to text",
       "extract text from image",
-      "screenshot to text",
-      "ocr online"
+      "ocr image"
     ],
-    "tool": "/tools/resimden-yaziya"
+    "tool": "/tools/resimden-yaziya-cevir"
   }
 }

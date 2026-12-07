@@ -106,19 +106,19 @@ export const TOOL_REEL_ABOUT: Record<string, ToolReelAbout> = {
     tr: "Fotoğraf başvuru formuna ya da e-postaya yüklenemeyecek kadar büyükse boyutunu küçültür. Kaliteyi kendin ayarlarsın; ölçüyü küçültüp dosyayı hafifletebilirsin.",
     en: "If a photo is too big to upload to a form or attach to an email, this makes it smaller. You set the quality, and you can reduce the dimensions to make the file lighter.",
   },
-  "gorsel-cevir": {
+  "resim-donusturucu": {
     tr: "Telefonundan gelen fotoğraf bilgisayarda açılmıyor ya da bir form yalnızca JPG istiyor. Fotoğrafın türünü seçtiğin türe çevirirsin; birden çok dosyayı birlikte çevirebilirsin. Dosyanın adını elle değiştirmek türünü değiştirmez.",
     en: "A photo from your phone will not open on your computer, or a form asks for JPG only. Convert the photo to the type you pick; you can convert several files together. Renaming a file by hand does not change its type.",
   },
-  "gorsel-birlestir": {
+  "fotograflari-birlestirme": {
     tr: "Bir forma tek görsel yüklemen gerekiyor ama elinde birkaç fotoğraf ya da ekran görüntüsü var. Hepsini alt alta ya da yan yana tek görselde birleştirirsin; sırayı kendin belirlersin.",
     en: "A form wants one image but you have several photos or screenshots. Join them into one image, top to bottom or side by side, and set the order yourself.",
   },
-  "resimden-yaziya": {
+  "resimden-yaziya-cevir": {
     tr: "Bir notun ya da belgenin fotoğrafındaki yazıyı elle yeniden yazmak yerine araç okur, sen kopyalarsın. Net ve yazısı büyük fotoğraflarda sonuç daha iyi olur; okunan metni göndermeden önce gözden geçir.",
     en: "Instead of retyping the text in a photo of a note or document, the tool reads it and you copy it. Results are better with sharp photos and larger text; review the text before you send it.",
   },
-  "exif-temizle": {
+  "exif-silme": {
     tr: "Telefonla çekilen fotoğraf, çekildiği yerin konumunu, cihaz adını ve zamanı içinde taşıyabilir. Paylaşmadan önce içinde neler olduğunu görür ve bu bilgileri silersin.",
     en: "A photo taken with a phone can carry the location where it was taken, the device name and the time. Before sharing, see what it holds and remove that data.",
   },

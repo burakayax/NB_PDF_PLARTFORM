@@ -41,7 +41,7 @@ export function PrintCheckTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="baski-kontrol"
+      toolId="resim-baski-kalitesi-kontrol"
       language={language}
       onFileChange={(f, dm) => { setFile(f); setDims(dm); }}
       runLabel={{ tr: "Raporu indir (.txt)", en: "Download report (.txt)" }}

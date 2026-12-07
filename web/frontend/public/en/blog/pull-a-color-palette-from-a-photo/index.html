@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <!-- Pinterest site doğrulama (claim). Tüm prerender sayfalarda; Pinterest ana sayfayı okur. -->
+    <meta name="p:domain_verify" content="4d2ff89418f6e0e09f7856f276c42ad3" />
+    <script>
+      // Bakım modu ipucu (localStorage, 5dk TTL) varsa prerender içeriğini GÖRSEL gizle.
+      // React mount edip MaintenancePage gösterene kadar "landing bir an görünüp kaybolma"
+      // (flicker) olmasın. İçerik DOM'da kalır (yalnızca visibility:hidden) → SEO/crawler etkilenmez.
+      try {
+        var h = JSON.parse(localStorage.getItem("nb-maintenance-mode-hint") || "null");
+        if (h && h.active === true && typeof h.ts === "number" && Date.now() - h.ts < 300000) {
+          document.documentElement.className += " nb-maint";
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="application-name" content="PDF Platform" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PDF Platform" />
+    <meta name="msapplication-TileColor" content="#0f172a" />
+    <title>Pull a Colour Palette and HEX Codes From a Photo</title>
+    <meta name="description" content="Find the 3 to 10 dominant colours in a picture, copy each HEX code with a click, and download the palette as PNG for branding, posters or decor." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.pdfplatform.app/en/blog/pull-a-color-palette-from-a-photo" />
+    <!-- Blog beslemesi: okuyucular ve otomasyon araçları bu satırdan bulur. -->
+    <link rel="alternate" type="application/rss+xml" title="PDF Platform Blog" href="https://www.pdfplatform.app/en/rss.xml" />
+    <!-- Çok dilli: TR (öneksiz) + EN (/en/) karşılıklı hreflang; x-default = TR. -->
+    <link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/fotograftan-renk-kodu-bulma-hex-renk-paleti-cikarma" />
+    <link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/pull-a-color-palette-from-a-photo" />
+    <link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/fotograftan-renk-kodu-bulma-hex-renk-paleti-cikarma" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PDF Platform" />
+    <meta property="og:title" content="Pull a Colour Palette and HEX Codes From a Photo" />
+    <meta property="og:description" content="Find the 3 to 10 dominant colours in a picture, copy each HEX code with a click, and download the palette as PNG for branding, posters or decor." />
+    <meta property="og:image" content="https://www.pdfplatform.app/en/covers/pull-a-color-palette-from-a-photo.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pull a Colour Palette and HEX Codes From a Photo" />
+    <meta property="og:url" content="https://www.pdfplatform.app/en/blog/pull-a-color-palette-from-a-photo" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="tr_TR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@nbglobalstudio" />
+    <meta name="twitter:creator" content="@nbglobalstudio" />
+    <meta name="twitter:title" content="Pull a Colour Palette and HEX Codes From a Photo" />
+    <meta name="twitter:description" content="Find the 3 to 10 dominant colours in a picture, copy each HEX code with a click, and download the palette as PNG for branding, posters or decor." />
+    <meta name="twitter:image" content="https://www.pdfplatform.app/en/covers/pull-a-color-palette-from-a-photo.png" />
+    <meta name="twitter:image:alt" content="Pull a Colour Palette and HEX Codes From a Photo" />
+    <!-- Yazı tipleri sitenin kendi sunucusundan gelir (üçüncü tarafa IP gitmez). Yalnızca ilk ekranda görünen Inter önceden yüklenir. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-wght-normal.woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <style>
+      /* Anlık koyu zemin: React yüklenene dek beyaz "flash" olmaz (uygulama bg ile aynı). */
+      html,body{margin:0;background:#0f172a}
+      /* Prerender içeriği YALNIZCA arama motorları / JS'siz botlar için DOM'da durur;
+         kullanıcıya görsel olarak GÖSTERİLMEZ (flash/FOUC önlenir). React hidrasyonunda
+         zaten gerçek arayüzle değiştirilir. SEO KAYBI YOK: metin DOM'da + erişilebilirlik
+         ağacında kalır; Google JS render edince gerçek sayfayı görür (sr-only/clip tekniği). */
+      .seo-prerender{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+    </style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.pdfplatform.app/#website","name":"PDF Platform","url":"https://www.pdfplatform.app","inLanguage":"en-US","description":"PDF to Word, merge, compress, PDF to JPG, edit and 111 tools in total. Free, no sign-up; merge runs in your browser and your files never leave your device.","publisher":{"@id":"https://www.pdfplatform.app/#organization"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://www.pdfplatform.app/#organization","name":"PDF Platform","url":"https://www.pdfplatform.app","logo":{"@type":"ImageObject","url":"https://www.pdfplatform.app/icons/icon-512.png","width":512,"height":512},"description":"Professional PDF merge, convert, compress, and edit platform — built for business document workflows.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","availableLanguage":["Turkish","English"]},"sameAs":["https://www.instagram.com/pdfplatformapp","https://www.facebook.com/pdfplatform","https://x.com/pdfplatformapp","https://www.linkedin.com/company/pdfplatform","https://www.youtube.com/@pdfplatformapp","https://www.tiktok.com/@pdfplatformapp","https://tr.pinterest.com/pdfplatformapp"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PDF Platform","item":"https://www.pdfplatform.app/en"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.pdfplatform.app/en/blog"},{"@type":"ListItem","position":3,"name":"Pull a Colour Palette and HEX Codes From a Photo","item":"https://www.pdfplatform.app/en/blog/pull-a-color-palette-from-a-photo"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Pull a Colour Palette and HEX Codes From a Photo","description":"Find the 3 to 10 dominant colours in a picture, copy each HEX code with a click, and download the palette as PNG for branding, posters or decor.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","mainEntityOfPage":"https://www.pdfplatform.app/en/blog/pull-a-color-palette-from-a-photo","author":{"@type":"Organization","name":"PDF Platform","@id":"https://www.pdfplatform.app/#organization"},"publisher":{"@id":"https://www.pdfplatform.app/#organization"},"image":"https://www.pdfplatform.app/en/covers/pull-a-color-palette-from-a-photo.png"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Pull a Colour Palette and HEX Codes From a Photo","description":"Find the 3 to 10 dominant colours in a picture, copy each HEX code with a click, and download the palette as PNG for branding, posters or decor.","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"name":"Add the photo","text":"Drop the photo you want colours from."},{"@type":"HowToStep","position":2,"name":"Choose how many colours","text":"Pick a number from 3 to 10; the colours appear at once."},{"@type":"HowToStep","position":3,"name":"Copy or download","text":"Click a HEX to copy, or save the palette with «Download palette (PNG)»."}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I copy a HEX code?","acceptedAnswer":{"@type":"Answer","text":"Click the colour's swatch; the code is copied."}},{"@type":"Question","name":"How many colours are extracted?","acceptedAnswer":{"@type":"Answer","text":"You can choose 3 to 10; the default is 6."}},{"@type":"Question","name":"Can I download the palette?","acceptedAnswer":{"@type":"Answer","text":"Yes, as a PNG."}}]}</script>
+  </head>
+  <body>
+    <div id="root"><main class="seo-prerender"><h1>Pull a Colour Palette and HEX Codes From a Photo</h1><p class="seo-intro">Skip the guesswork when matching colours to a photo you love. The tool lists them with codes and shares.</p><figure class="seo-cover"><img src="/en/covers/pull-a-color-palette-from-a-photo.png" width="1200" height="630" loading="lazy" decoding="async" alt="Pull a Colour Palette and HEX Codes From a Photo" /></figure><article class="seo-article"><p class="seo-lead">A sunset, a product shot or a room photo may contain exactly the shades you want elsewhere. Instead of picking by eye, read off the dominant colours with their HEX codes and copy them with one click.</p><h2>What you get</h2><ul><li>Between 3 and 10 dominant colours; the default is 6.</li><li>Each colour&#39;s HEX code and its share of the picture.</li><li>Click a swatch to copy its code.</li><li>Download the palette as a PNG.</li></ul><h2>What a HEX code is</h2><p>A six-character colour name starting with # (for example #1E90FF). Web design, presentations and most design programs accept colours this way.</p><h2>Getting the colours</h2><ol><li><strong>Add the photo:</strong> Drop the photo you want colours from.</li><li><strong>Choose how many colours:</strong> Pick a number from 3 to 10; the colours appear at once.</li><li><strong>Copy or download:</strong> Click a HEX to copy, or save the palette with «Download palette (PNG)».</li></ol><p><a href="/en/tools/color-palette-from-image"><strong>Color Palette from Image</strong> — Finds the dominant colours and HEX codes of a photo, on your own device.</a></p><h2>Choosing a working palette</h2><ul><li>Six colours is often too many; cut to three or four.</li><li>Merge near-identical shades by keeping just one.</li><li>If you pick a text colour, check its contrast against the background separately.</li></ul><h2>What dominant means</h2><p>The colour groups covering the most area. A small but eye-catching detail, such as a red flower, may not make the list.</p><p>If a small detail matters, crop the photo to that area first and extract the palette from the crop.</p></article><nav aria-label="Related PDF tools" class="seo-related-tools"><h2>PDF Tools for This Task</h2><ul><li><a href="/en/tools/color-palette-from-image">Color Palette from Image</a></li><li><a href="/en/tools/photo-editor-online">Photo Editor Online</a></li><li><a href="/en/tools/youtube-thumbnail-maker">YouTube Thumbnail Maker</a></li></ul></nav><nav aria-label="Related guides" class="seo-related-guides"><h2>Related Guides</h2><ul><li><a href="/en/blog/fix-a-sideways-photo-rotate-or-mirror">Why Your Photo Is Sideways, and How to Fix It</a></li><li><a href="/en/blog/brighten-a-dark-photo-online">A Dull or Dark Photo, Rescued in Order: Which Slider First</a></li><li><a href="/en/blog/add-a-polaroid-frame-or-rounded-corners">Choosing a Photo Frame: Polaroid, Rounded, Shadow</a></li></ul></nav><section aria-label="Frequently asked questions" class="seo-faq"><h2>Frequently Asked Questions</h2><div class="seo-faq-item"><h3>How do I copy a HEX code?</h3><p>Click the colour&#39;s swatch; the code is copied.</p></div><div class="seo-faq-item"><h3>How many colours are extracted?</h3><p>You can choose 3 to 10; the default is 6.</p></div><div class="seo-faq-item"><h3>Can I download the palette?</h3><p>Yes, as a PNG.</p></div></section><nav aria-label="Site sections" class="seo-sitenav"><h2>Site Map</h2><ul><li><a href="/en">Home — All PDF Tools</a></li><li><a href="/en/blog">Blog — PDF Guides</a></li><li><a href="/en/pricing">Pricing and Plans</a></li><li><a href="/en/pdf-api">PDF &amp; AI API</a></li><li><a href="/en/pdf-api/docs">API Documentation</a></li><li><a href="/en/about">About</a></li><li><a href="/en/terms">Terms of Service</a></li><li><a href="/en/privacy">Privacy Policy</a></li><li><a href="/en/kvkk">KVKK Notice</a></li></ul></nav></main></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

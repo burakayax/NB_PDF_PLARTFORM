@@ -79,7 +79,7 @@ export function ProductPrintTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="urun-baski-hazirla"
+      toolId="kupa-baski-hazirlama"
       language={language}
       hidePreview
       runLabel={{ tr: "Baskı dosyasını hazırla", en: "Prepare print file" }}

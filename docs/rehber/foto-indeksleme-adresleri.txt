@@ -5,12 +5,12 @@
 # 3) Bing/Yandex için: node scripts/indexnow-gonder.mjs --uygula  (tüm sitemap) ya da aşağıdaki adresleri argüman verin.
 
 ## A) Önce dizine ekleme istenecekler (Türkçe)
-https://www.pdfplatform.app/tools/gorsel-cevir
-https://www.pdfplatform.app/tools/gorsel-birlestir
-https://www.pdfplatform.app/tools/resimden-yaziya
+https://www.pdfplatform.app/tools/resim-donusturucu
+https://www.pdfplatform.app/tools/fotograflari-birlestirme
+https://www.pdfplatform.app/tools/resimden-yaziya-cevir
 https://www.pdfplatform.app/tools/gorsel-sikistir
-https://www.pdfplatform.app/tools/exif-temizle
-https://www.pdfplatform.app/tools/baski-kontrol
+https://www.pdfplatform.app/tools/exif-silme
+https://www.pdfplatform.app/tools/resim-baski-kalitesi-kontrol
 https://www.pdfplatform.app/blog/jpg-png-webp-avif-heic-farki-hangisi-secilmeli
 https://www.pdfplatform.app/blog/heic-dosyasi-nasil-acilir-jpg-yapma
 https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir
@@ -20,36 +20,36 @@ https://www.pdfplatform.app/blog/baski-icin-fotograf-cozunurlugu-dpi
 https://www.pdfplatform.app/blog/kucuk-fotografi-buyutme-bulanik-olmasin
 
 ## B) Sonra (kota yenilenince, günde ~10): kalan Türkçe foto araç sayfaları
-https://www.pdfplatform.app/tools/gorsel-buyut
-https://www.pdfplatform.app/tools/toplu-gorsel
-https://www.pdfplatform.app/tools/gorsel-kirp
-https://www.pdfplatform.app/tools/gorsel-dondur
-https://www.pdfplatform.app/tools/foto-duzenle
-https://www.pdfplatform.app/tools/gorsel-yazi-ekle
-https://www.pdfplatform.app/tools/gorsel-cerceve
-https://www.pdfplatform.app/tools/gorsel-filigran
-https://www.pdfplatform.app/tools/exif-telif-yaz
-https://www.pdfplatform.app/tools/urun-baski-hazirla
-https://www.pdfplatform.app/tools/baski-sayfasi-diz
-https://www.pdfplatform.app/tools/gorsel-bulaniklastir
-https://www.pdfplatform.app/tools/exif-goruntule
-https://www.pdfplatform.app/tools/kapak-hazirla
-https://www.pdfplatform.app/tools/kolaj-yap
-https://www.pdfplatform.app/tools/panorama-bol
-https://www.pdfplatform.app/tools/profil-yuvarlak
-https://www.pdfplatform.app/tools/gif-olustur
-https://www.pdfplatform.app/tools/qr-olustur
-https://www.pdfplatform.app/tools/toplu-yeniden-adlandir
-https://www.pdfplatform.app/tools/raw-cevir
-https://www.pdfplatform.app/tools/renk-paleti
+https://www.pdfplatform.app/tools/resim-buyutme
+https://www.pdfplatform.app/tools/toplu-resim-boyutlandirma
+https://www.pdfplatform.app/tools/fotograf-kirpma
+https://www.pdfplatform.app/tools/fotograf-dondurme
+https://www.pdfplatform.app/tools/online-fotograf-duzenleme
+https://www.pdfplatform.app/tools/resme-yazi-ekleme
+https://www.pdfplatform.app/tools/resme-cerceve-ekleme
+https://www.pdfplatform.app/tools/resme-filigran-ekleme
+https://www.pdfplatform.app/tools/fotografa-telif-hakki-ekleme
+https://www.pdfplatform.app/tools/kupa-baski-hazirlama
+https://www.pdfplatform.app/tools/magnet-baski-sayfasi
+https://www.pdfplatform.app/tools/fotograf-bulaniklastirma
+https://www.pdfplatform.app/tools/exif-goruntuleyici
+https://www.pdfplatform.app/tools/youtube-kucuk-resim-yapma
+https://www.pdfplatform.app/tools/fotograf-kolaji-yapma
+https://www.pdfplatform.app/tools/instagram-fotograf-bolme
+https://www.pdfplatform.app/tools/fotografi-yuvarlak-yapma
+https://www.pdfplatform.app/tools/fotograftan-gif-yapma
+https://www.pdfplatform.app/tools/qr-kod-olusturma
+https://www.pdfplatform.app/tools/toplu-dosya-adi-degistirme
+https://www.pdfplatform.app/tools/raw-jpg-cevirme
+https://www.pdfplatform.app/tools/resimden-renk-bulma
 https://www.pdfplatform.app/tools/kontak-sayfasi
-https://www.pdfplatform.app/tools/baski-boyutu
-https://www.pdfplatform.app/tools/dpi-degistir
-https://www.pdfplatform.app/tools/vesikalik-sayfasi
-https://www.pdfplatform.app/tools/tasma-payi
-https://www.pdfplatform.app/tools/urun-fotografi
-https://www.pdfplatform.app/tools/imza-seffaf
-https://www.pdfplatform.app/tools/belge-duzelt
+https://www.pdfplatform.app/tools/fotograf-baski-boyutu
+https://www.pdfplatform.app/tools/resim-dpi-degistirme
+https://www.pdfplatform.app/tools/vesikalik-fotograf-baski-sayfasi
+https://www.pdfplatform.app/tools/tasma-payi-verme
+https://www.pdfplatform.app/tools/urun-fotografi-hazirlama
+https://www.pdfplatform.app/tools/seffaf-imza-yapma
+https://www.pdfplatform.app/tools/belge-fotografi-duzeltme
 
 ## C) İngilizce sayfalar (sitemap ve hreflang ile bulunur; elle istek gerekmez, isterseniz aşağıdan)
 https://www.pdfplatform.app/en/tools/convert-image

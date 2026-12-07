@@ -25,7 +25,7 @@ export function ImageTextTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="gorsel-yazi-ekle"
+      toolId="resme-yazi-ekleme"
       language={language}
       hidePreview
       runLabel={{ tr: "Yazıyı ekle ve kaydet", en: "Add text and save" }}

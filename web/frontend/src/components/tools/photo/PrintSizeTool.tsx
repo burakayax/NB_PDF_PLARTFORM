@@ -26,7 +26,7 @@ export function PrintSizeTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="baski-boyutu"
+      toolId="fotograf-baski-boyutu"
       language={language}
       multiple
       hidePreview

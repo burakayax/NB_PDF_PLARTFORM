@@ -52,7 +52,7 @@ export function ImageTextExtractTool({ language }: { language: Language }) {
   const tr = language === "tr";
   return (
     <PhotoToolShell
-      toolId="resimden-yaziya"
+      toolId="resimden-yaziya-cevir"
       language={language}
       multiple
       combine

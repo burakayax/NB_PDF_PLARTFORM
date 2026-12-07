@@ -63,7 +63,7 @@ export function IdPhotoSheetTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="vesikalik-sayfasi"
+      toolId="vesikalik-fotograf-baski-sayfasi"
       language={language}
       hidePreview
       runLabel={{ tr: "Sayfayı oluştur", en: "Create sheet" }}

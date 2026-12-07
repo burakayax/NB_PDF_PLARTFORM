@@ -39,7 +39,7 @@ export type SiteFooterProps = {
  * Diğer araçlar ana sayfadaki araç listesinden ve site haritasından erişilir.
  */
 const POPULAR_IDS = ["merge", "compress", "pdf-to-word", "word-to-pdf", "udf-to-pdf", "cv-olustur"];
-const PHOTO_POPULAR_IDS = ["basvuru-fotografi", "gorsel-sikistir", "gorsel-boyutlandir", "gorsel-cevir", "gorsel-kirp", "exif-temizle", "kimlik-karti-tek-sayfa", "cv-olustur"];
+const PHOTO_POPULAR_IDS = ["basvuru-fotografi-hazirla", "gorsel-sikistir", "gorsel-boyutlandir", "resim-donusturucu", "fotograf-kirpma", "exif-silme", "kimlik-karti-tek-sayfa", "cv-olustur"];
 
 type FooterLink = { label: string; href: string; action?: () => void };
 

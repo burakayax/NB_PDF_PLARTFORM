@@ -58,7 +58,7 @@ export function ImageWatermarkTool({ language }: { language: Language }) {
 
   return (
     <PhotoToolShell
-      toolId="gorsel-filigran"
+      toolId="resme-filigran-ekleme"
       language={language}
       multiple
       hidePreview

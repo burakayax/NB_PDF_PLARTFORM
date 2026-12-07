@@ -35,7 +35,7 @@ export function PaletteTool({ language }: { language: Language }) {
   const [k, setK] = useState(6);
   return (
     <PhotoToolShell
-      toolId="renk-paleti"
+      toolId="resimden-renk-bulma"
       language={language}
       runLabel={{ tr: "Paleti indir (PNG)", en: "Download palette (PNG)" }}
       busyLabel={{ tr: "Hazırlanıyor…", en: "Preparing…" }}

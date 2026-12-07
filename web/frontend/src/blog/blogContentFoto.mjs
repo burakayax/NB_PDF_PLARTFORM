@@ -1,16 +1,24 @@
 // ────────────────────────────────────────────────────────────────────────
-// FOTOĞRAF ARAÇLARI REHBERLERİ — Uzantı Değiştir, Resimden Yazıya Çevir,
-// Fotoğrafları Birleştir, Konum ve Kamera Bilgisini Sil, Baskıda Net Çıkar mı?, Fotoğrafı Büyüt.
+// FOTOĞRAF ARAÇLARI REHBERLERİ — Resim Dönüştürücü, Resimden Yazıya Çevirme,
+// Fotoğrafları Birleştirme, EXIF ve Konum Bilgisi Silme, Resim Baskı Kalitesi Kontrolü, Resim Büyütme.
 // Yalnızca aracın GERÇEK özelliklerine ve yaygın olarak bilinen biçim bilgisine dayanır;
 // EN metinler blogContentFotoEn.mjs içinde, TR'den bağımsız ve özgün yazılmıştır (çeviri değil). Kurum/platform sınırı için
 // kesin rakam verilmez: bunlar değişir, kullanıcı kendi ekranındaki şartı esas almalıdır.
 // ────────────────────────────────────────────────────────────────────────
 
 import { FOTO_EN } from "./blogContentFotoEn.mjs";
+import { fotoPosts } from "./fotoAracPostKit.mjs";
+import { FOTO_ARAC_1 } from "./blogContentFotoAraclari1.mjs";
+import { FOTO_ARAC_2 } from "./blogContentFotoAraclari2.mjs";
+import { FOTO_ARAC_3 } from "./blogContentFotoAraclari3.mjs";
+
+// Her foto aracı için kendi rehberi: 30 yazı (TR + özgün EN); önceki 7 yazı ilk altı aracı zaten karşılıyor.
+const ARAC = fotoPosts([...FOTO_ARAC_1, ...FOTO_ARAC_2, ...FOTO_ARAC_3]);
 
 const post = (meta, tr, en) => ({ ...meta, tr, en });
 
 export const FOTO_EN_SLUGS = {
+  ...ARAC.enSlugs,
   "jpg-png-webp-avif-heic-farki-hangisi-secilmeli": "jpg-png-webp-avif-heic-which-to-choose",
   "heic-dosyasi-nasil-acilir-jpg-yapma": "how-to-open-heic-files-and-convert-to-jpg",
   "resimden-yazi-cikarma-ocr-nasil-yapilir": "extract-text-from-an-image-ocr",
@@ -21,6 +29,7 @@ export const FOTO_EN_SLUGS = {
 };
 
 export const FOTO_POSTS = [
+  ...ARAC.posts,
   // ── 1. Biçim karşılaştırması ───────────────────────────────────────────
   post(
     {
@@ -30,7 +39,7 @@ export const FOTO_POSTS = [
       readMinutes: 6,
       tags: { tr: ["Fotoğraf", "Dosya Türü", "JPG"], en: ["Photos", "File Types", "JPG"] },
       accent: "sky",
-      tool: "/tools/gorsel-cevir",
+      tool: "/tools/resim-donusturucu",
     },
     {
       title: "JPG, PNG, WebP, AVIF, HEIC: Farkları ve Hangisini Seçmeli",
@@ -59,7 +68,7 @@ export const FOTO_POSTS = [
           { title: "Şeffaf arka plan gerekiyor mu?", x: "Evet ise PNG, WebP, AVIF ya da GIF. JPG şeffaflık tutmaz; şeffaf yerler beyaza döner." },
           { title: "Dosya küçük mü olmalı?", x: "Fotoğrafsa JPG, WebP ya da AVIF. Ekran görüntüsü ya da logoysa PNG genelde yeterince küçük kalır ve yazılar net çıkar." },
         ] },
-        { t: "cta", title: "Uzantı Değiştir", x: "Fotoğrafı JPG, PNG, WebP, AVIF, GIF, BMP, TIFF ya da ICO olarak kaydedin. Birden çok dosya ZIP olarak iner; işlem cihazınızda yapılır.", btn: "Aracı aç", tool: "/tools/gorsel-cevir" },
+        { t: "cta", title: "Resim Dönüştürücü", x: "Fotoğrafı JPG, PNG, WebP, AVIF, GIF, BMP, TIFF ya da ICO olarak kaydedin. Birden çok dosya ZIP olarak iner; işlem cihazınızda yapılır.", btn: "Aracı aç", tool: "/tools/resim-donusturucu" },
         { t: "h2", x: "Dosyanın adını elle değiştirmek işe yaramaz" },
         { t: "p", x: "Sık yapılan bir hata: foto.png dosyasının adını foto.jpg yapmak. Dosyanın içi hâlâ PNG'dir; bazı programlar yine açar, bazıları ya da yükleme formları hata verir. Gerçek dönüştürme görüntüyü yeni türde baştan kaydeder." },
         { t: "tip", x: "Kayıplı türler arasında (örneğin JPG'den WebP'ye, sonra tekrar JPG'ye) defalarca dönüştürmeyin. Her seferinde biraz kalite kaybolur. Elinizdeki en iyi kaynaktan, mümkünse özgün dosyadan tek bir dönüştürme yapın." },
@@ -71,7 +80,7 @@ export const FOTO_POSTS = [
         { q: "JPG ile JPEG arasında fark var mı?", a: "Hayır, aynı türdür. Eski sistemlerde uzantı üç harfle sınırlı olduğu için .jpg kısaltması yaygınlaştı." },
         { q: "PNG'yi JPG'ye çevirmek kaliteyi düşürür mü?", a: "JPG kayıplı bir türdür; çok az ayrıntı atılır. Fotoğrafta fark edilmez, ama ince yazıda ve keskin kenarlarda hafif bulanıklık görülebilir. Yazılı görsellerde PNG'de kalmak daha iyidir." },
         { q: "WebP ve AVIF her yerde açılır mı?", a: "Güncel tarayıcıların çoğu açar. Eski programlar, bazı yazdırma servisleri ve yükleme formları tanımayabilir; paylaşacağınız dosya için JPG ya da PNG daha güvenlidir." },
-        { q: "Dosyam sunucuya yükleniyor mu?", a: "Hayır. Uzantı Değiştir aracı dönüştürmeyi tarayıcınızda, cihazınızda yapar; fotoğraf internete gönderilmez." },
+        { q: "Dosyam sunucuya yükleniyor mu?", a: "Hayır. Resim Dönüştürücü aracı dönüştürmeyi tarayıcınızda, cihazınızda yapar; fotoğraf internete gönderilmez." },
       ],
     },
     FOTO_EN["jpg-png-webp-avif-heic-farki-hangisi-secilmeli"],
@@ -86,7 +95,7 @@ export const FOTO_POSTS = [
       readMinutes: 5,
       tags: { tr: ["HEIC", "iPhone", "Fotoğraf"], en: ["HEIC", "iPhone", "Photos"] },
       accent: "blue",
-      tool: "/tools/gorsel-cevir",
+      tool: "/tools/resim-donusturucu",
     },
     {
       title: "HEIC Dosyası Nasıl Açılır? JPG'ye Çevirme Yolları",
@@ -104,7 +113,7 @@ export const FOTO_POSTS = [
           { title: "JPG seçili kalsın", x: "«Neye çevirmek istersin?» menüsünde JPG zaten seçilidir." },
           { title: "Dönüştür'e basın", x: "Fotoğraf JPG olarak iner. Birden çok dosya varsa hepsi tek ZIP içinde gelir." },
         ] },
-        { t: "cta", title: "Uzantı Değiştir", x: "HEIC dosyasını tarayıcıda açıp JPG olarak kaydeder; fotoğraf cihazınızdan çıkmaz.", btn: "Aracı aç", tool: "/tools/gorsel-cevir" },
+        { t: "cta", title: "Resim Dönüştürücü", x: "HEIC dosyasını tarayıcıda açıp JPG olarak kaydeder; fotoğraf cihazınızdan çıkmaz.", btn: "Aracı aç", tool: "/tools/resim-donusturucu" },
         { t: "h2", x: "Çözüm 2: iPhone'u baştan JPG'ye ayarlayın" },
         { t: "p", x: "Bundan sonra çekeceğiniz fotoğraflar JPG olsun istiyorsanız iPhone'da Ayarlar > Kamera > Formatlar bölümüne girin ve «En Uyumlu» seçeneğini işaretleyin. «Yüksek Verimlilik» HEIC demektir. Menü adları iOS sürümüne göre küçük farklar gösterebilir. Bu ayar eski fotoğrafları değiştirmez; yalnızca yenileri etkiler." },
         { t: "h2", x: "Çözüm 3: Bilgisayara aktarırken" },
@@ -116,7 +125,7 @@ export const FOTO_POSTS = [
           "Çıkan JPG'nin boyutu form sınırından büyükse ayrıca küçültmeniz gerekebilir.",
           "Sınır ve kabul edilen türler kurumdan kuruma değişir; kesin şartı kendi ekranınızdan okuyun.",
         ] },
-        { t: "tip", x: "Fotoğrafın nerede çekildiğini paylaşmak istemiyorsanız göndermeden önce «Konum ve Kamera Bilgisini Gör» aracıyla içinde konum olup olmadığına bakın; varsa «Konum ve Kamera Bilgisini Sil» ile temizleyin." },
+        { t: "tip", x: "Fotoğrafın nerede çekildiğini paylaşmak istemiyorsanız göndermeden önce «EXIF Görüntüleyici» aracıyla içinde konum olup olmadığına bakın; varsa «EXIF ve Konum Bilgisi Silme» ile temizleyin." },
       ],
       faq: [
         { q: "HEIC dosyası ne demek?", a: "iPhone'ların varsayılan fotoğraf türüdür. JPG'ye göre daha küçük dosya üretir ama her program ve form tanımaz." },
@@ -138,7 +147,7 @@ export const FOTO_POSTS = [
       readMinutes: 5,
       tags: { tr: ["OCR", "Fotoğraf", "Metin"], en: ["OCR", "Photos", "Text"] },
       accent: "violet",
-      tool: "/tools/resimden-yaziya",
+      tool: "/tools/resimden-yaziya-cevir",
     },
     {
       title: "Resimden Yazı Çıkarma (OCR): Fotoğraftaki Yazıyı Kopyalama",
@@ -156,7 +165,7 @@ export const FOTO_POSTS = [
           { title: "«Yazıyı oku»ya basın", x: "Türkçe ve İngilizce okunur. İlk kullanımda dil dosyası indiği için birkaç saniye sürebilir." },
           { title: "Metni alın", x: "«Yazıyı kopyala» ile panoya alın ya da TXT dosyası olarak indirin." },
         ] },
-        { t: "cta", title: "Resimden Yazıya Çevir", x: "Resmin içindeki yazıyı okur, kopyalanabilir metne çevirir. Okuma cihazınızda yapılır; görsel sunucuya gönderilmez.", btn: "Aracı aç", tool: "/tools/resimden-yaziya" },
+        { t: "cta", title: "Resimden Yazıya Çevirme", x: "Resmin içindeki yazıyı okur, kopyalanabilir metne çevirir. Okuma cihazınızda yapılır; görsel sunucuya gönderilmez.", btn: "Aracı aç", tool: "/tools/resimden-yaziya-cevir" },
         { t: "h2", x: "Daha doğru sonuç için beş ipucu" },
         { t: "ul", items: [
           "Mümkünse ekran görüntüsü alın; ekran yazısı kameradan çekilen kâğıttan çok daha temiz okunur.",
@@ -167,12 +176,12 @@ export const FOTO_POSTS = [
         ] },
         { t: "tip", x: "IBAN, telefon, TC kimlik numarası, tutar gibi rakamları okuduktan sonra özgün resimle karşılaştırın. Tek hane hatası bile işlemi bozar." },
         { t: "h2", x: "Gizlilik" },
-        { t: "p", x: "Resimden Yazıya Çevir aracı okumayı tarayıcınızda yapar; görseliniz internete gönderilmez. Yalnızca ilk kullanımda dil dosyası indirilir." },
+        { t: "p", x: "Resimden Yazıya Çevirme aracı okumayı tarayıcınızda yapar; görseliniz internete gönderilmez. Yalnızca ilk kullanımda dil dosyası indirilir." },
         { t: "h2", x: "Resim değil, PDF ise?" },
         { t: "p", x: "Taranmış bir PDF'in tamamını aranabilir ve seçilebilir hâle getirmek istiyorsanız resim aracı yerine PDF'in OCR aracı daha uygundur; sayfaların tamamını tek seferde işler." },
       ],
       faq: [
-        { q: "Resimdeki yazı nasıl kopyalanır?", a: "Resmi Resimden Yazıya Çevir aracına ekleyin, «Yazıyı oku»ya basın, sonra «Yazıyı kopyala»yı kullanın ya da TXT olarak indirin." },
+        { q: "Resimdeki yazı nasıl kopyalanır?", a: "Resmi Resimden Yazıya Çevirme aracına ekleyin, «Yazıyı oku»ya basın, sonra «Yazıyı kopyala»yı kullanın ya da TXT olarak indirin." },
         { q: "Hangi diller okunur?", a: "Türkçe ve İngilizce. Yazı net ve yeterince büyükse sonuç en iyisi olur; el yazısı güvenilir okunmaz." },
         { q: "Çıkan metinde hatalar olur mu?", a: "Olabilir; özellikle bulanık ya da küçük yazıda. Önemli metinlerde ve rakamlarda sonucu özgün resimle karşılaştırın." },
         { q: "Resmim sunucuya yükleniyor mu?", a: "Hayır. Okuma tarayıcınızda yapılır. İlk kullanımda yalnızca dil dosyası indirilir." },
@@ -191,7 +200,7 @@ export const FOTO_POSTS = [
       readMinutes: 5,
       tags: { tr: ["Fotoğraf", "Birleştirme", "Ekran Görüntüsü"], en: ["Photos", "Merging", "Screenshots"] },
       accent: "cyan",
-      tool: "/tools/gorsel-birlestir",
+      tool: "/tools/fotograflari-birlestirme",
     },
     {
       title: "Fotoğrafları Yan Yana ve Alt Alta Birleştirme",
@@ -213,15 +222,15 @@ export const FOTO_POSTS = [
           { title: "Yönü seçin", x: "«Alt alta» ya da «Yan yana». Boyutlar kendiliğinden eşitlenir." },
           { title: "Birleştir'e basın", x: "Sonuç JPG olarak iner. Yazılı ekran görüntülerinde «Boşluk ve dosya türü» bölümünü açıp PNG seçerseniz yazılar net kalır." },
         ] },
-        { t: "cta", title: "Fotoğrafları Birleştir", x: "Birden çok fotoğrafı yan yana ya da alt alta tek görselde toplayın. Sırayı siz seçersiniz; işlem cihazınızda yapılır.", btn: "Aracı aç", tool: "/tools/gorsel-birlestir" },
+        { t: "cta", title: "Fotoğrafları Birleştirme", x: "Birden çok fotoğrafı yan yana ya da alt alta tek görselde toplayın. Sırayı siz seçersiniz; işlem cihazınızda yapılır.", btn: "Aracı aç", tool: "/tools/fotograflari-birlestirme" },
         { t: "h2", x: "Boşluk ve dosya türü" },
         { t: "p", x: "Varsayılan hâliyle görseller bitişik birleşir. İsterseniz aralarına az ya da orta boşluk koyup boşluğun rengini seçebilirsiniz. Fotoğraflarda JPG dosyayı küçük tutar; yazı içeren ekran görüntülerinde PNG kayıpsızdır ve yazılar daha net kalır." },
         { t: "h2", x: "Farklı boyutlu fotoğraflar" },
         { t: "p", x: "Görseller aynı boyutta değilse araç onları ortak bir ölçüye getirir. Birbirine yakın boyutlarda kalite düşmez; çok farklı boyutlarda en küçüğün ölçüsüne indirmek yerine ortanca ölçü kullanılır, yani çok büyük görseller küçülür, çok küçük olanlar büyür. En iyi sonuç için baştan benzer boyutlu görseller kullanın." },
         { t: "h2", x: "Kolaj, PDF ya da birleştirme: hangisi?" },
         { t: "ul", items: [
-          "Birkaç fotoğrafı sade bir şekilde tek görselde istiyorsanız: Fotoğrafları Birleştir.",
-          "Hazır yerleşim, köşe yuvarlatma ya da zemin rengiyle bir kolaj istiyorsanız: Kolaj Yap.",
+          "Birkaç fotoğrafı sade bir şekilde tek görselde istiyorsanız: Fotoğrafları Birleştirme.",
+          "Hazır yerleşim, köşe yuvarlatma ya da zemin rengiyle bir kolaj istiyorsanız: Fotoğraf Kolajı Yapma.",
           "Sonuç PDF olacaksa: Görselden PDF aracı; fotoğrafları sayfa sayfa tek PDF yapar.",
         ] },
         { t: "tip", x: "Ekran görüntülerinde kişisel bilgi (isim, numara, hesap) varsa birleştirmeden önce bulanıklaştırın; birleşik görseli paylaştığınızda hepsi birlikte görünür." },
@@ -246,7 +255,7 @@ export const FOTO_POSTS = [
       readMinutes: 5,
       tags: { tr: ["Gizlilik", "EXIF", "Fotoğraf"], en: ["Privacy", "EXIF", "Photos"] },
       accent: "amber",
-      tool: "/tools/exif-temizle",
+      tool: "/tools/exif-silme",
     },
     {
       title: "Fotoğraftan Konum Bilgisini Silme (EXIF Temizleme)",
@@ -273,12 +282,12 @@ export const FOTO_POSTS = [
           { title: "Neler var görün", x: "Araç silmeden önce fotoğrafın konum, cihaz ve zaman gibi bilgileri taşıyıp taşımadığını gösterir." },
           { title: "«Bilgileri sil»e basın", x: "Temiz fotoğraf iner. JPG ve PNG'de görüntüye dokunulmaz, kalite kaybı olmaz." },
         ] },
-        { t: "cta", title: "Konum ve Kamera Bilgisini Sil", x: "Fotoğraftaki konum, cihaz ve zaman bilgisini paylaşmadan önce silin. İşlem cihazınızda yapılır.", btn: "Aracı aç", tool: "/tools/exif-temizle" },
+        { t: "cta", title: "EXIF ve Konum Bilgisi Silme", x: "Fotoğraftaki konum, cihaz ve zaman bilgisini paylaşmadan önce silin. İşlem cihazınızda yapılır.", btn: "Aracı aç", tool: "/tools/exif-silme" },
         { t: "h2", x: "Bir daha olmasın: kaynakta kapatın" },
         { t: "p", x: "Telefonun kamera ayarlarından konum etiketlemesini kapatabilirsiniz; menünün adı ve yeri telefon modeline göre değişir. iPhone'da fotoğrafı paylaşırken paylaşım ekranındaki «Seçenekler» bölümünde konumu o paylaşım için kapatmak da mümkündür." },
         { t: "tip", x: "Silme işlemi yalnızca gönderdiğiniz kopyayı temizler. Özgün fotoğraf telefonda bilgisiyle birlikte kalır; bu bilgi arama ya da albüm düzenleme için işinize yarayabilir." },
         { t: "h2", x: "Kendi fotoğrafınızda bakmak için" },
-        { t: "p", x: "Yalnızca görmek, silmek istemiyorsanız «Konum ve Kamera Bilgisini Gör» aracı bilgileri listeler ve rapor olarak indirmenizi sağlar. Birinden gelen bir fotoğrafın nerede çekildiğini merak ediyorsanız da buradan bakabilirsiniz; ancak bilgi her zaman bulunmaz." },
+        { t: "p", x: "Yalnızca görmek, silmek istemiyorsanız «EXIF Görüntüleyici» aracı bilgileri listeler ve rapor olarak indirmenizi sağlar. Birinden gelen bir fotoğrafın nerede çekildiğini merak ediyorsanız da buradan bakabilirsiniz; ancak bilgi her zaman bulunmaz." },
       ],
       faq: [
         { q: "Fotoğrafı paylaşınca konumum görünür mü?", a: "Birçok platform paylaşımda bu bilgiyi siler, ama her yerde böyle olmayabilir; e-posta ve bazı sitelerde dosya olduğu gibi gider. Emin olmak için önce silin." },
@@ -300,7 +309,7 @@ export const FOTO_POSTS = [
       readMinutes: 6,
       tags: { tr: ["Baskı", "DPI", "Fotoğraf"], en: ["Printing", "DPI", "Photos"] },
       accent: "fuchsia",
-      tool: "/tools/baski-kontrol",
+      tool: "/tools/resim-baski-kalitesi-kontrol",
     },
     {
       title: "Baskı İçin Fotoğraf Çözünürlüğü: 300 DPI Kaç Piksel?",
@@ -329,11 +338,11 @@ export const FOTO_POSTS = [
         ] },
         { t: "h2", x: "Baskıdan önce kontrol" },
         { t: "steps", items: [
-          { title: "Fotoğrafı ekleyin", x: "Basılacak dosyayı «Baskıda Net Çıkar mı?» aracına bırakın." },
+          { title: "Fotoğrafı ekleyin", x: "Basılacak dosyayı «Resim Baskı Kalitesi Kontrolü» aracına bırakın." },
           { title: "Tabloya bakın", x: "10×15'ten 30×40'a hangi boyutta çok net, iyi, orta ya da bulanık çıkacağı gösterilir; dosyanın piksel ölçüsü, DPI'ı ve renk kipi de yazılır." },
           { title: "İsterseniz raporu indirin", x: "Metin dosyası olarak kaydedip baskı servisine ya da kendinize not olarak saklayın." },
         ] },
-        { t: "cta", title: "Baskıda Net Çıkar mı?", x: "Fotoğrafın piksel sayısına göre hangi boyutta net basılacağını baskıdan önce görün. İşlem cihazınızda yapılır.", btn: "Aracı aç", tool: "/tools/baski-kontrol" },
+        { t: "cta", title: "Resim Baskı Kalitesi Kontrolü", x: "Fotoğrafın piksel sayısına göre hangi boyutta net basılacağını baskıdan önce görün. İşlem cihazınızda yapılır.", btn: "Aracı aç", tool: "/tools/resim-baski-kalitesi-kontrol" },
         { t: "h2", x: "RGB mi CMYK mı?" },
         { t: "p", x: "Ekranlar RGB, matbaa mürekkebi CMYK ile çalışır. CMYK dosyalarda renkler ekranda ve birçok programda farklı görünebilir; araç bu durumda uyarır. Baskıdan önce matbaanıza hangi renk kipini istediğini sorun." },
         { t: "tip", x: "Piksel sayısı yetmiyorsa fotoğrafı yapay olarak büyütmek ayrıntı eklemez. Mümkünse özgün, büyük dosyayı bulun; WhatsApp'tan gelen kopya yerine telefondaki asıl fotoğrafı kullanın." },
@@ -358,7 +367,7 @@ export const FOTO_POSTS = [
       readMinutes: 5,
       tags: { tr: ["Fotoğraf", "Büyütme", "Çözünürlük"], en: ["Photos", "Enlarging", "Resolution"] },
       accent: "blue",
-      tool: "/tools/gorsel-buyut",
+      tool: "/tools/resim-buyutme",
     },
     {
       title: "Küçük Fotoğrafı Büyütme: Ne Yapar, Ne Yapamaz?",
@@ -382,12 +391,12 @@ export const FOTO_POSTS = [
           { title: "Katı seçin", x: "2×, 3× ya da 4×. Her kenar 12.000 pikseli aşmayacak şekilde sınırlıdır." },
           { title: "Büyüt'e basın", x: "Sonuç yeni ölçüde iner; özgün dosyanız değişmez." },
         ] },
-        { t: "cta", title: "Fotoğrafı Büyüt", x: "Küçük bir fotoğrafı 2, 3 ya da 4 kat büyütün; kenarlar keskin kalır. Yapay zekâ değildir, olmayan ayrıntıyı eklemez. İşlem cihazınızda yapılır.", btn: "Aracı aç", tool: "/tools/gorsel-buyut" },
+        { t: "cta", title: "Resim Büyütme", x: "Küçük bir fotoğrafı 2, 3 ya da 4 kat büyütün; kenarlar keskin kalır. Yapay zekâ değildir, olmayan ayrıntıyı eklemez. İşlem cihazınızda yapılır.", btn: "Aracı aç", tool: "/tools/resim-buyutme" },
         { t: "h2", x: "Daha iyi sonuç için alternatifler" },
         { t: "ul", items: [
           "Özgün dosyayı bulun. Mesajlaşma uygulamasından gelen kopya küçültülmüştür; telefondaki ya da gönderenin elindeki asıl fotoğraf çok daha büyüktür.",
           "Mümkünse yeniden çekin ya da yeniden indirin; daha büyük bir sürümü olabilir.",
-          "Baskı için önce «Baskıda Net Çıkar mı?» aracıyla fotoğrafın hangi boyutta kabul edilebilir çıkacağına bakın.",
+          "Baskı için önce «Resim Baskı Kalitesi Kontrolü» aracıyla fotoğrafın hangi boyutta kabul edilebilir çıkacağına bakın.",
           "Küçültmek yerine ihtiyaç duyduğunuz boyuta göre planlayın: bir forma yüklüyorsanız önce istenen ölçüyü okuyun.",
         ] },
         { t: "tip", x: "Büyütmeyi son adım olarak yapın. Önce kırpma, döndürme gibi düzenlemeleri bitirin; en son büyütün. Aksi hâlde büyütülmüş görüntüyü tekrar işlemek kaliteyi daha da düşürür." },
@@ -406,6 +415,7 @@ export const FOTO_POSTS = [
 
 /** Elle yazılmış Instagram slaytları (carouselCopy.mjs'e katılır). */
 export const FOTO_CAROUSELS = {
+  ...ARAC.carousels,
   "jpg-png-webp-avif-heic-farki-hangisi-secilmeli": {
     hook: "JPG mi PNG mi? Hangisini seçmeli",
     slides: [

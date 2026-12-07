@@ -533,18 +533,18 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     },
   },
   {
-    id: "gorsel-cevir",
+    id: "resim-donusturucu",
     tr: {
-      title: "Uzantı Değiştir: HEIC, PNG, WebP, AVIF ve daha fazlasını JPG ya da başka türe çevir",
+      title: "Resim Dönüştürücü: HEIC, PNG, WebP, AVIF ve daha fazlasını JPG ya da başka türe çevir",
       summary:
         "Fotoğrafın türünü değiştir: iPhone'dan gelen HEIC'i JPG yap ya da JPG'yi PNG, WebP, AVIF, GIF, BMP, TIFF, ICO olarak kaydet. Dosyaların cihazında işlenir.",
-      link: "https://www.pdfplatform.app/tools/gorsel-cevir",
+      link: "https://www.pdfplatform.app/tools/resim-donusturucu",
     },
     en: {
-      title: "Change Photo Format: turn HEIC, PNG, WebP, AVIF and more into JPG or another type",
+      title: "Image Converter: turn HEIC, PNG, WebP, AVIF and more into JPG or another type",
       summary:
         "Change a photo's file type: turn an iPhone HEIC into JPG, or save a JPG as PNG, WebP, AVIF, GIF, BMP, TIFF or ICO. Your files are processed on your device.",
-      link: "https://www.pdfplatform.app/en/tools/convert-image",
+      link: "https://www.pdfplatform.app/en/tools/image-converter",
     },
     keywords: {
       tr: ["heic jpg", "uzantı değiştir"],
@@ -554,18 +554,18 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     },
   },
   {
-    id: "gorsel-birlestir",
+    id: "fotograflari-birlestirme",
     tr: {
-      title: "Fotoğrafları Birleştir: Birkaç fotoğrafı yan yana ya da alt alta tek görsel yap",
+      title: "Fotoğrafları Birleştirme: Birkaç fotoğrafı yan yana ya da alt alta tek görsel yap",
       summary:
         "Birkaç fotoğrafı ya da ekran görüntüsünü yan yana veya alt alta tek görselde birleştir. Sırayı sen belirlersin. Dosyaların cihazında işlenir.",
-      link: "https://www.pdfplatform.app/tools/gorsel-birlestir",
+      link: "https://www.pdfplatform.app/tools/fotograflari-birlestirme",
     },
     en: {
-      title: "Merge Photos: Join photos side by side or top to bottom in one image",
+      title: "Combine Photos: Join photos side by side or top to bottom in one image",
       summary:
         "Join several photos or screenshots into one image, side by side or top to bottom. You choose the order. Your files are processed on your device.",
-      link: "https://www.pdfplatform.app/en/tools/merge-images",
+      link: "https://www.pdfplatform.app/en/tools/combine-photos",
     },
     keywords: {
       tr: ["fotoğraf birleştirme", "resim birleştirme"],
@@ -575,12 +575,12 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     },
   },
   {
-    id: "resimden-yaziya",
+    id: "resimden-yaziya-cevir",
     tr: {
-      title: "Resimden Yazıya Çevir: Fotoğraftaki ya da ekran görüntüsündeki yazıyı metne dönüştür",
+      title: "Resimden Yazıya Çevirme: Fotoğraftaki ya da ekran görüntüsündeki yazıyı metne dönüştür",
       summary:
         "Fotoğraf, ekran görüntüsü ya da belge fotoğrafındaki yazıyı okuyup kopyalanabilir metne çevir. Türkçe ve İngilizce okunur. Dosyaların cihazında işlenir.",
-      link: "https://www.pdfplatform.app/tools/resimden-yaziya",
+      link: "https://www.pdfplatform.app/tools/resimden-yaziya-cevir",
     },
     en: {
       title: "Image to Text: Turn the text in a photo or screenshot into copyable text",
@@ -596,18 +596,18 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     },
   },
   {
-    id: "exif-temizle",
+    id: "exif-silme",
     tr: {
-      title: "Konum ve Kamera Bilgisini Sil: Paylaşmadan önce fotoğrafın içindeki gizli bilgileri temizle",
+      title: "EXIF ve Konum Bilgisi Silme: Paylaşmadan önce fotoğrafın içindeki gizli bilgileri temizle",
       summary:
         "Fotoğrafın içindeki konum, cihaz adı ve çekim zamanı gibi gizli bilgileri paylaşmadan önce sil. Önce içinde neler olduğunu görürsün. Dosyaların cihazında işlenir.",
-      link: "https://www.pdfplatform.app/tools/exif-temizle",
+      link: "https://www.pdfplatform.app/tools/exif-silme",
     },
     en: {
-      title: "Remove Location & Camera Info: Clean hidden data from a photo before you share it",
+      title: "Remove EXIF & Location Data: Clean hidden data from a photo before you share it",
       summary:
         "Remove hidden data such as location, device name and time taken before you share a photo. You see what is inside first. Your files are processed on your device.",
-      link: "https://www.pdfplatform.app/en/tools/remove-photo-metadata",
+      link: "https://www.pdfplatform.app/en/tools/remove-exif-data",
     },
     keywords: {
       tr: ["fotoğraf konum silme", "exif temizleme"],
