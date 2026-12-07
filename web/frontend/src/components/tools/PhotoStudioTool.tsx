@@ -46,6 +46,7 @@ import {
   type PresetGroup,
   type SheetId,
 } from "../../lib/photoStudio/presets";
+import { DropMenu } from "./photo/fields";
 
 type Props = {
   language: Language;
@@ -526,11 +527,19 @@ export function PhotoStudioTool({ language, accessToken, onLogin, onUpgrade, com
               </div>
               {format === "jpg" && bg === "transparent" ? <p className="mt-2 text-[12px] text-amber-300/90">{tr ? "JPG şeffaflığı desteklemez; beyaz zemin eklenir. Şeffaflık için PNG seçin." : "JPG can't be transparent; a white background is added. Choose PNG to keep transparency."}</p> : null}
               <div className="mt-3 grid grid-cols-2 gap-3">
-                <label className="text-[12px] text-slate-300">{tr ? "Çözünürlük (dpi)" : "Resolution (dpi)"}
-                  <select value={dpi} onChange={(e) => setDpi(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-white/10 bg-slate-900/60 px-3 py-2 text-sm text-white">
-                    <option value={300}>300 {tr ? "(baskı)" : "(print)"}</option><option value={150}>150</option><option value={96}>96 {tr ? "(ekran)" : "(screen)"}</option>
-                  </select>
-                </label>
+                <div className="col-span-full text-[12px] text-slate-300">{tr ? "Nerede kullanacaksınız?" : "Where will you use it?"}
+                  <div className="mt-1">
+                    <DropMenu
+                      value={String(dpi)}
+                      onChange={(v) => setDpi(Number(v))}
+                      options={[
+                        { id: "300", text: tr ? "Bastıracağım" : "Printing", hint: "300 dpi" },
+                        { id: "150", text: tr ? "Ara kalite" : "Medium", hint: "150 dpi" },
+                        { id: "96", text: tr ? "Yalnız ekranda" : "Screen only", hint: "96 dpi" },
+                      ]}
+                    />
+                  </div>
+                </div>
                 <label className="text-[12px] text-slate-300">{tr ? "En fazla boyut (KB)" : "Max size (KB)"}
                   <input inputMode="numeric" placeholder={tr ? "sınırsız" : "no limit"} value={maxKb} disabled={format === "png"} onChange={(e) => setMaxKb(e.target.value.replace(/\D/g, ""))} className="mt-1 w-full rounded-lg border border-white/10 bg-slate-900/60 px-3 py-2 text-sm text-white disabled:opacity-40" />
                 </label>

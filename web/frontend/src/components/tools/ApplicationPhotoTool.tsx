@@ -672,14 +672,12 @@ function LimitsForm(p: {
                 {tr ? "Yükseklik (piksel)" : "Height (px)"}
                 <input className={`${inp} mt-1`} inputMode="numeric" value={p.hPx} onChange={(e) => p.setHPx(e.target.value.replace(/[^0-9]/g, ""))} placeholder="—" />
               </label>
-              <label className="block text-[12px] font-semibold text-slate-300">
+              <div className="col-span-full block text-[12px] font-semibold text-slate-300">
                 {tr ? "Fotoğraf şekli" : "Photo shape"}
-                <select className={`${inp} mt-1 [color-scheme:dark]`} value={p.aspectId} onChange={(e) => p.setAspectId(e.target.value)}>
-                  {ASPECT_CHOICES.map((a) => (
-                    <option key={a.id} value={a.id} className="bg-slate-900">{tr ? a.tr : a.en}</option>
-                  ))}
-                </select>
-              </label>
+                <div className="mt-1">
+                  <DropMenu value={p.aspectId} onChange={(v) => p.setAspectId(v)} options={ASPECT_CHOICES.map((a) => ({ id: a.id, text: tr ? a.tr : a.en }))} />
+                </div>
+              </div>
             </div>
             <p className="mt-2 text-[12px] text-slate-400">
               {tr
