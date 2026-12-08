@@ -50,6 +50,7 @@ def validate_pdf_before_processing(
     filename: str = "<bilinmiyor>",
     expected_max_bytes: int | None = None,
     client_ip: str = "<bilinmiyor>",
+    allow_damaged: bool = False,
 ) -> None:
     """İşlem başlamadan önce PDF dosyasını doğrula.
 
@@ -104,6 +105,12 @@ def validate_pdf_before_processing(
             detail="Yüklenen dosya geçerli bir PDF değil (%PDF başlığı bulunamadı).",
         )
 
+    # Bozuk/yarım dosya: bazı kitaplıklar bunu "boş sayfa" olarak açıp BAŞARILI sayıyordu;
+    # kullanıcı bomboş bir çıktı alıyordu. Onarım aracı bu kontrolün dışındadır.
+    if not allow_damaged and _is_damaged(path):
+        logger.warning("pdf_validate damaged actual_bytes=%d %s", actual_bytes, _tag)
+        raise HTTPException(status_code=400, detail=DAMAGED_PDF_TR)
+
     # Sayfa sayısı kontrolü — PyMuPDF kullanılabiliyorsa.
     page_count: int | None = _fast_page_count(path, filename=filename, client_ip=client_ip)
 
@@ -138,6 +145,27 @@ def validate_pdf_before_processing(
                     "actual_bytes=%d %s",
                     ratio, page_count, actual_bytes, _tag,
                 )
+
+
+DAMAGED_PDF_TR = (
+    "Bu PDF dosyası bozuk ya da yarım inmiş görünüyor, açılamadı. «PDF Onar» aracını deneyin "
+    "ya da dosyayı yeniden indirip tekrar yükleyin."
+)
+
+
+def _is_damaged(path: Path) -> bool:
+    """PDFium (tarayıcıların da kullandığı okuyucu) dosya yapısını hiç açamıyorsa True.
+
+    Parola isteyen dosya bozuk SAYILMAZ.
+    """
+    try:
+        from src.pdfcore import PdfiumReader
+        PdfiumReader(str(path)).close()
+    except ImportError:
+        return False
+    except Exception as exc:
+        return "data format error" in str(exc).lower()
+    return False
 
 
 def _fast_page_count(path: Path, *, filename: str, client_ip: str) -> int | None:

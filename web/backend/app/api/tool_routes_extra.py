@@ -143,6 +143,8 @@ def _after_save_validate(
     request: Request,
     decision: dict,
     filename: str | None = None,
+    *,
+    allow_damaged: bool = False,
 ) -> None:
     """Dosya diske yazıldıktan sonra ek PDF güvenlik doğrulaması çalıştırır.
 
@@ -155,6 +157,7 @@ def _after_save_validate(
         filename=filename or saved.name,
         expected_max_bytes=max_bytes_from_decision(decision),
         client_ip=ip,
+        allow_damaged=allow_damaged,
     )
 
 
@@ -1326,7 +1329,7 @@ async def tool_repair_pdf(
     workdir = create_workdir()
     try:
         saved = await save_upload(file, workdir, max_bytes=max_bytes_from_decision(decision))
-        _after_save_validate(saved, request, decision, file.filename)
+        _after_save_validate(saved, request, decision, file.filename, allow_damaged=True)
         pwd = password.strip() or None
         sp = str(saved)
         user_id = await saas_current_user_id(token)
