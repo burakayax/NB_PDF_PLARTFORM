@@ -1244,6 +1244,11 @@ async def batch_process(
                 saved = await save_any_upload(upload, workdir, filename=unique_name, max_bytes=max_bytes_from_decision(decision))
             else:
                 saved = await save_upload(upload, workdir, filename=unique_name, max_bytes=max_bytes_from_decision(decision))
+                # Tek dosyalık uçlarla aynı denetim: bozuk PDF boş sayfalarla "başarılı" dönmesin.
+                try:
+                    validate_pdf_before_processing(saved, filename=orig_name, allow_damaged=tool_type == "repair-pdf")
+                except HTTPException as exc:
+                    raise HTTPException(status_code=exc.status_code, detail=f"«{orig_name}»: {exc.detail}") from exc
             total_bytes = add_to_upload_total(total_bytes, saved, max_bytes_from_decision(decision))
             sp = str(saved)
 
