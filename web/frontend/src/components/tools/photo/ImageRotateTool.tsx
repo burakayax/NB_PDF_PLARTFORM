@@ -3,7 +3,6 @@ import { FlipHorizontal2, FlipVertical2, RotateCcw, RotateCw } from "lucide-reac
 import type { Language } from "../../../i18n/landing";
 import { baseName, nextTurn, resolveOutFormat, transformImage, type Turn } from "../../../lib/imageEdit";
 import { PhotoToolShell } from "./PhotoToolShell";
-import { SameTypeNote } from "./fields";
 
 /** DÖNDÜR VE ÇEVİR — 90° adımlar, yatay/dikey ayna. Önizleme anında döner. */
 export function ImageRotateTool({ language }: { language: Language }) {
@@ -59,7 +58,6 @@ export function ImageRotateTool({ language }: { language: Language }) {
               </button>
             </div>
           </div>
-          <SameTypeNote tr={tr} />
         </>
       )}
     </PhotoToolShell>

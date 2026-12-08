@@ -1,7 +1,5 @@
-import { ToolName } from "../../common/ToolName";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AlertTriangle, Check } from "lucide-react";
-import { localizedPath } from "../../../seo/enSlugs.mjs";
 
 const RANGE_STYLE = { padding: 0, border: 0, background: "transparent" } as const;
 
@@ -242,15 +240,5 @@ export function SizeInput({
       </div>
       {bad ? <span className="field-hint ph-warn-text">{tr ? "Geçerli bir sayı yazın (örn. 15,5)." : "Enter a valid number (e.g. 15.5)."}</span> : <span className="field-hint">{wMm / 10} × {hMm / 10} cm</span>}
     </div>
-  );
-}
-
-/** Çıktı yüklenen türde iner; tür değiştirmek isteyen tek bir araca yönlendirilir. */
-export function SameTypeNote({ tr }: { tr: boolean }) {
-  return (
-    <p className="field--full field-hint">
-      {tr ? "Fotoğrafınız yüklediğiniz dosya türünde iner. Türünü değiştirmek isterseniz: " : "Your photo downloads in the same file type you uploaded. To change the type: "}
-      <ToolName name={tr ? "Resim Dönüştürücü" : "Image Converter"} href={localizedPath("/tools/resim-donusturucu", tr ? "tr" : "en")} />
-    </p>
   );
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Language } from "../../../i18n/landing";
 import { baseName, drawWatermark, loadLogo, resolveOutFormat, watermarkImage, type WmPosition } from "../../../lib/imageEdit";
 import { PhotoToolShell } from "./PhotoToolShell";
-import { Chips, PosIcon, SameTypeNote, Slider, Warn } from "./fields";
+import { Chips, PosIcon, Slider, Warn } from "./fields";
 
 
 /** Seçilen görselin üzerinde filigranı canlı gösteren küçük tuval. */
@@ -152,7 +152,6 @@ export function ImageWatermarkTool({ language }: { language: Language }) {
             </label>}
           </div>
 
-          <SameTypeNote tr={tr} />
         </>
       )}
     </PhotoToolShell>

@@ -11,7 +11,7 @@ import {
   type Rect,
 } from "../../../lib/imageEdit";
 import { PhotoToolShell } from "./PhotoToolShell";
-import { Chips, SameTypeNote, ShapeIcon } from "./fields";
+import { Chips, ShapeIcon } from "./fields";
 
 const ASPECTS: { id: AspectId; tr: string; en: string }[] = [
   { id: "free", tr: "İstediğim gibi", en: "Any shape" },
@@ -183,7 +183,6 @@ export function ImageCropTool({ language }: { language: Language }) {
             )}
           </div>
 
-          <SameTypeNote tr={tr} />
         </>
       )}
     </PhotoToolShell>
