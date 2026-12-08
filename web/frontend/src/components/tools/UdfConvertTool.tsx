@@ -216,7 +216,7 @@ export function UdfConvertTool({ language, mode }: { language: Language; mode: U
         <div className="field--full flex flex-wrap gap-2">
           <button
             type="button"
-            className="primary-action"
+            className="primary-action min-w-40 flex-1"
             onClick={() => void navigator.clipboard?.writeText(viewText.text)}
           >
             <span className="inline-flex items-center gap-2">

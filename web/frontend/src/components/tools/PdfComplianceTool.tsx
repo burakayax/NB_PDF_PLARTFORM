@@ -226,11 +226,11 @@ export function PdfComplianceTool({ language }: { language: Language }) {
       )}
 
       <div className="field--full flex flex-wrap gap-2">
-        <button type="button" className="primary-action" onClick={() => void check()} disabled={!file || busy !== null}>
+        <button type="button" className="primary-action min-w-40 flex-1" onClick={() => void check()} disabled={!file || busy !== null}>
           {busy === "check" ? <span className="inline-flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" />{tr ? "Kontrol ediliyor…" : "Checking…"}</span> : tr ? "Kontrol et" : "Check"}
         </button>
         {failedFixable && (
-          <button type="button" className="primary-action" onClick={() => void fix()} disabled={busy !== null}>
+          <button type="button" className="primary-action min-w-40 flex-1" onClick={() => void fix()} disabled={busy !== null}>
             {busy === "fix" ? <span className="inline-flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" />{tr ? "Düzeltiliyor…" : "Fixing…"}</span> : tr ? "Düzelt" : "Fix"}
           </button>
         )}
