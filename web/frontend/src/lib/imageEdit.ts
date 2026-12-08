@@ -274,6 +274,25 @@ export function positionFraction(p: Exclude<WmPosition, "tile">): { fx: number; 
   return { fx: col, fy: row };
 }
 
+/**
+ * Döndürülmüş filigranın (genişlik × yükseklik) fotoğrafın İÇİNDE kalacağı merkez ve küçültme oranı.
+ * NEDEN: yer, yazı yatıkken de düz duruyormuş gibi hesaplanınca büyük/dik yazı kadrajın dışında kalıyordu.
+ */
+export function placeRotated(w: number, h: number, itemW: number, itemH: number, rad: number, fx: number, fy: number, mx: number, my: number) {
+  const cos = Math.abs(Math.cos(rad));
+  const sin = Math.abs(Math.sin(rad));
+  const rw = itemW * cos + itemH * sin;
+  const rh = itemW * sin + itemH * cos;
+  const k = Math.min(1, (w * 0.96) / (rw || 1), (h * 0.96) / (rh || 1));
+  const bw = rw * k;
+  const bh = rh * k;
+  const at = (f: number, size: number, box: number, margin: number) => {
+    const c = f === 0 ? margin + box / 2 : f === 1 ? size - margin - box / 2 : size / 2;
+    return Math.min(size - box / 2, Math.max(box / 2, c));
+  };
+  return { k, cx: at(fx, w, bw, mx), cy: at(fy, h, bh, my), bw, bh };
+}
+
 /** Filigranı verilen tuvale çizer (önizleme ve çıktı aynı kodu kullanır). */
 export function drawWatermark(ctx: CanvasRenderingContext2D, w: number, h: number, o: Pick<WatermarkOptions, "text" | "color" | "opacity" | "sizePct" | "angle" | "position"> & { logo?: LogoSource | null; logoPct?: number }) {
   if (o.logo) {
@@ -308,11 +327,9 @@ export function drawWatermark(ctx: CanvasRenderingContext2D, w: number, h: numbe
     }
   } else {
     const { fx, fy } = positionFraction(o.position);
-    const pad = fontPx * 0.8 + tw / 2;
-    const padY = fontPx;
-    const cx = Math.min(w - pad, Math.max(pad, fx * w + (fx === 0 ? pad : fx === 1 ? -pad : 0)));
-    const cy = Math.min(h - padY, Math.max(padY, fy * h + (fy === 0 ? padY : fy === 1 ? -padY : 0)));
-    ctx.translate(cx, cy);
+    const box = placeRotated(w, h, tw, fontPx, rad, fx, fy, fontPx * 0.8, fontPx * 0.5);
+    ctx.font = `700 ${fontPx * box.k}px "Segoe UI", Arial, Helvetica, sans-serif`;
+    ctx.translate(box.cx, box.cy);
     ctx.rotate(rad);
     ctx.fillText(text, 0, 0);
   }
@@ -341,11 +358,10 @@ function drawLogo(ctx: CanvasRenderingContext2D, w: number, h: number, o: { logo
   } else {
     const { fx, fy } = positionFraction(o.position);
     const pad = Math.min(w, h) * 0.03;
-    const cx = fx === 0 ? pad + lw / 2 : fx === 1 ? w - pad - lw / 2 : w / 2;
-    const cy = fy === 0 ? pad + lh / 2 : fy === 1 ? h - pad - lh / 2 : h / 2;
-    ctx.translate(cx, cy);
+    const box = placeRotated(w, h, lw, lh, rad, fx, fy, pad, pad);
+    ctx.translate(box.cx, box.cy);
     ctx.rotate(rad);
-    ctx.drawImage(o.logo, -lw / 2, -lh / 2, lw, lh);
+    ctx.drawImage(o.logo, (-lw * box.k) / 2, (-lh * box.k) / 2, lw * box.k, lh * box.k);
   }
   ctx.restore();
 }
