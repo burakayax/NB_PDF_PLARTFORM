@@ -251,6 +251,8 @@ export default defineConfig(({ command, mode, isPreview }) => {
     // Arac puanlama — misafire acik, kimlik API'sinde.
     "tool-rating",
   ];
+  // "org" düz önek olursa "/api/organize-pdf" de üyelik sunucusuna gider; yalnız tam yol eşleşsin.
+  const saasKey = (p: string) => (p === "org" ? "^/api/org([/?]|$)" : `/api/${p}`);
 
   const isProd = mode === "production";
   // Obfuscation removed: caused ~30% bundle size increase, broke source maps, provided zero real security
@@ -307,7 +309,7 @@ export default defineConfig(({ command, mode, isPreview }) => {
       port: 5173,
       proxy: {
         ...Object.fromEntries(
-          saasApiPrefixes.map((p) => [`/api/${p}`, saasProxy]),
+          saasApiPrefixes.map((p) => [saasKey(p), saasProxy]),
         ),
         "/api": apiProxy,
       },
@@ -316,7 +318,7 @@ export default defineConfig(({ command, mode, isPreview }) => {
       port: 4173,
       proxy: {
         ...Object.fromEntries(
-          saasApiPrefixes.map((p) => [`/api/${p}`, saasProxy]),
+          saasApiPrefixes.map((p) => [saasKey(p), saasProxy]),
         ),
         "/api": apiProxy,
       },
