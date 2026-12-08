@@ -8,7 +8,8 @@
  * Her şey cihazda yapılır; dosya sunucuya gitmez.
  */
 import QRCode from "qrcode";
-import { PDFArray, PDFDocument, PDFName, PDFString, fill, popGraphicsState, pushGraphicsState, rectangle, rgb, setFillingRgbColor } from "pdf-lib";
+import { PDFArray, PDFDocument, PDFName, PDFString, fill, popGraphicsState, concatTransformationMatrix, pushGraphicsState, rectangle, rgb, setFillingRgbColor } from "pdf-lib";
+import { gorunenBoyut, gorunenMatris } from "./pdfRotatedDraw";
 import fontkit from "@pdf-lib/fontkit";
 
 export type QrKind = "url" | "vcard" | "phone" | "email" | "whatsapp" | "wifi" | "text";
@@ -346,7 +347,11 @@ export async function stampQr(pdfBytes: Uint8Array, o: StampOptions): Promise<Ui
   for (const idx of o.pages) {
     const page = sayfalar[idx];
     if (!page) continue;
-    const { width: W, height: H } = page.getSize();
+    // Konum, kullanıcının ekranda gördüğü sayfaya göredir (dönüş ve kırpma alanı dahil).
+    const alan = page.getCropBox();
+    const aci = page.getRotation().angle;
+    const { en: W, boy: H } = gorunenBoyut(alan.width, alan.height, aci);
+    const [a, b, c, d, e, f] = gorunenMatris(alan, aci);
     const boxW = sidePt;
     const boxH = sidePt + capH;
     const x = Math.max(0, (W - boxW) * Math.min(1, Math.max(0, o.fx)));
@@ -355,6 +360,7 @@ export async function stampQr(pdfBytes: Uint8Array, o: StampOptions): Promise<Ui
     const capBottom = qrBottom - capH;
 
     // Tüm şeritler TEK içerik akışında, tek doldurma komutuyla çizilir (küçük dosya, keskin kenar).
+    page.pushOperators(pushGraphicsState(), concatTransformationMatrix(a, b, c, d, e, f));
     page.pushOperators(
       pushGraphicsState(),
       setFillingRgbColor(bgC[0], bgC[1], bgC[2]),
@@ -399,11 +405,15 @@ export async function stampQr(pdfBytes: Uint8Array, o: StampOptions): Promise<Ui
         color: rgb(...fgC),
       });
     }
+    page.pushOperators(popGraphicsState());
     if (o.link) {
+      const kose = (vx: number, vy: number) => [a * vx + c * vy + e, b * vx + d * vy + f] as const;
+      const p1 = kose(x, qrBottom);
+      const p2 = kose(x + sidePt, qrBottom + sidePt);
       const annot = pdf.context.obj({
         Type: "Annot",
         Subtype: "Link",
-        Rect: [x, qrBottom, x + sidePt, qrBottom + sidePt],
+        Rect: [Math.min(p1[0], p2[0]), Math.min(p1[1], p2[1]), Math.max(p1[0], p2[0]), Math.max(p1[1], p2[1])],
         Border: [0, 0, 0],
         A: { Type: "Action", S: "URI", URI: PDFString.of(o.link) },
       });

@@ -12,6 +12,21 @@ export function gorunenBoyut(en: number, boy: number, aci: number): { en: number
   return donusAcisi(aci) % 180 === 0 ? { en, boy } : { en: boy, boy: en };
 }
 
+type Kutu = { x: number; y: number; width: number; height: number };
+
+/**
+ * Ekranda görünen sayfanın SOL-ALT köşesine göre verilen koordinatı sayfanın kendi
+ * koordinatına çeviren dönüşüm matrisi [a b c d e f]. `alan` = sayfanın CropBox'ı.
+ */
+export function gorunenMatris(alan: Kutu, aci: number): [number, number, number, number, number, number] {
+  const r = donusAcisi(aci);
+  const { x, y, width: w, height: h } = alan;
+  if (r === 90) return [0, 1, -1, 0, x + w, y];
+  if (r === 180) return [-1, 0, 0, -1, x + w, y + h];
+  if (r === 270) return [0, -1, 1, 0, x, y + h];
+  return [1, 0, 0, 1, x, y];
+}
+
 /** Görünen ölçüsüyle `yer` kutusuna oturacak `drawPage` ayarları. */
 export function donukCizim(yer: { x: number; y: number; width: number; height: number }, aci: number) {
   const r = donusAcisi(aci);
