@@ -344,3 +344,16 @@ def test_analiz_aralikli_sayilari_tek_metne_birlestirmez_ama_cumleyi_bozmaz():
     assert [t for t in texts if t in {"1", "2", "3", "4", "5", "6"}] == ["1", "2", "3", "4", "5", "6"]
     # Sıradan cümle tek parça kalır.
     assert "Normal bir cumle" in texts
+
+
+def test_eklenen_yazi_alttaki_icerigi_silmez():
+    d = fitz.open()
+    page = d.new_page()
+    page.insert_text((72, 100), "ALTTAKI YAZI DURMALI", fontsize=14)
+    op = {"added": True, "page": 0, "bbox": [90, 88, 230, 106], "text": "Yeni", "size": 14, "color": "#000000", "font": "sans"}
+    r = client.post("/api/edit-text", files={"file": ("a.pdf", d.tobytes(), "application/pdf")},
+                    headers=_AUTH, data={"edits": json.dumps([op])})
+    assert r.status_code == 200, r.text
+    metin = fitz.open(stream=r.content, filetype="pdf")[0].get_text().replace("\xa0", " ")
+    assert "ALTTAKI YAZI DURMALI" in metin
+    assert "Yeni" in metin

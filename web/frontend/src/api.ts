@@ -118,6 +118,8 @@ export type PdfFontKey = "sans" | "serif" | "mono" | "lato" | "montserrat" | "me
   | "opensans" | "poppins" | "playfair" | "lora" | "ptserif" | "dancing" | "greatvibes" | "pacifico" | "anton";
 
 export type PdfTextEdit = {
+  /** Yeni eklenen yazı: sunucu altındaki içeriği silmez. */
+  added?: boolean;
   page: number;
   bbox: [number, number, number, number];
   /** Yazılacak metin (html op'unda gerekmez — HTML stil taşır). */
