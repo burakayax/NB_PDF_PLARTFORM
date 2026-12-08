@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { FlipHorizontal2, FlipVertical2, RotateCcw, RotateCw } from "lucide-react";
 import type { Language } from "../../../i18n/landing";
-import { Collapsible } from "../../common/Collapsible";
 import { baseName, nextTurn, resolveOutFormat, transformImage, type Turn } from "../../../lib/imageEdit";
 import { PhotoToolShell } from "./PhotoToolShell";
-import { FormatFields, type FormatChoice } from "./fields";
+import { SameTypeNote } from "./fields";
 
 /** DÖNDÜR VE ÇEVİR — 90° adımlar, yatay/dikey ayna. Önizleme anında döner. */
 export function ImageRotateTool({ language }: { language: Language }) {
@@ -12,9 +11,7 @@ export function ImageRotateTool({ language }: { language: Language }) {
   const [turn, setTurn] = useState<Turn>(0);
   const [flipH, setFlipH] = useState(false);
   const [flipV, setFlipV] = useState(false);
-  const [format, setFormat] = useState<FormatChoice>("auto");
   const quality = 100; // kullanıcıya sorulmaz: her zaman en iyi kalite
-  const [background, setBackground] = useState("#ffffff");
 
   const btn = "ph-btn";
 
@@ -26,8 +23,8 @@ export function ImageRotateTool({ language }: { language: Language }) {
       runLabel={{ tr: "Uygula", en: "Apply" }}
       busyLabel={{ tr: "Uygulanıyor…", en: "Applying…" }}
       run={async (file) => {
-        const out = resolveOutFormat(format, file!);
-        const r = await transformImage(file!, { turn, flipH, flipV, format: out, quality: quality / 100, background });
+        const out = resolveOutFormat("auto", file!);
+        const r = await transformImage(file!, { turn, flipH, flipV, format: out, quality: quality / 100, background: "#ffffff" });
         return { blob: r.blob, filename: `${baseName(file!.name)}-duzeltilmis.${r.ext}`, note: `${r.width} × ${r.height} px` };
       }}
     >
@@ -62,11 +59,7 @@ export function ImageRotateTool({ language }: { language: Language }) {
               </button>
             </div>
           </div>
-          <div className="field--full">
-            <Collapsible title={tr ? "Dosya türünü değiştir (isteğe bağlı)" : "Change file type (optional)"} summary={format === "auto" ? (tr ? "aynı tür" : "same type") : format.replace("image/", "").toUpperCase()}>
-              <FormatFields tr={tr} format={format} setFormat={setFormat} background={background} setBackground={setBackground} />
-            </Collapsible>
-          </div>
+          <SameTypeNote tr={tr} />
         </>
       )}
     </PhotoToolShell>

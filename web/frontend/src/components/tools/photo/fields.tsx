@@ -1,51 +1,6 @@
-import type { OutputFormat } from "../../../lib/imageCompress";
-
-export type FormatChoice = OutputFormat | "auto";
-
-/** Dosya türü (+ şeffaf yer rengi). Kalite her zaman en yüksektir; kullanıcıya sorulmaz. */
-export function FormatFields({
-  tr,
-  format,
-  setFormat,
-  autoLabel,
-  background,
-  setBackground,
-}: {
-  tr: boolean;
-  format: FormatChoice;
-  setFormat: (f: FormatChoice) => void;
-  autoLabel?: { tr: string; en: string };
-  background?: string;
-  setBackground?: (c: string) => void;
-}) {
-  const showBg = setBackground && (format === "image/jpeg" || format === "auto");
-  return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      <div className="field">
-        <span>{tr ? "Dosya türü" : "File type"}</span>
-        <DropMenu
-          value={format}
-          onChange={(v) => setFormat(v as FormatChoice)}
-          options={[
-            { id: "auto", text: tr ? (autoLabel?.tr ?? "Yüklediğinizle aynı (önerilen)") : (autoLabel?.en ?? "Same as uploaded (recommended)") },
-            { id: "image/jpeg", text: tr ? "JPG" : "JPG", hint: tr ? "Her yerde açılır" : "Opens everywhere" },
-            { id: "image/png", text: "PNG", hint: tr ? "Kayıpsız, şeffaflığı korur" : "Lossless, keeps transparency" },
-            { id: "image/webp", text: "WebP", hint: tr ? "Web için küçük dosya" : "Small file for the web" },
-          ]}
-        />
-      </div>
-      {showBg ? (
-        <label className="field">
-          <span>{tr ? "Şeffaf yerlerin rengi (JPG için)" : "Colour for transparent areas (JPG)"}</span>
-          <input type="color" value={background} onChange={(e) => setBackground!(e.target.value)} className="h-[46px] cursor-pointer p-1" />
-        </label>
-      ) : null}
-    </div>
-  );
-}
-
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AlertTriangle, Check } from "lucide-react";
+import { localizedPath } from "../../../seo/enSlugs.mjs";
 
 const RANGE_STYLE = { padding: 0, border: 0, background: "transparent" } as const;
 
@@ -286,5 +241,17 @@ export function SizeInput({
       </div>
       {bad ? <span className="field-hint ph-warn-text">{tr ? "Geçerli bir sayı yazın (örn. 15,5)." : "Enter a valid number (e.g. 15.5)."}</span> : <span className="field-hint">{wMm / 10} × {hMm / 10} cm</span>}
     </div>
+  );
+}
+
+/** Çıktı yüklenen türde iner; tür değiştirmek isteyen tek bir araca yönlendirilir. */
+export function SameTypeNote({ tr }: { tr: boolean }) {
+  return (
+    <p className="field--full field-hint">
+      {tr ? "Fotoğrafınız yüklediğiniz dosya türünde iner. Türünü değiştirmek isterseniz: " : "Your photo downloads in the same file type you uploaded. To change the type: "}
+      <a href={localizedPath("/tools/resim-donusturucu", tr ? "tr" : "en")} className="font-semibold text-teal-300 hover:underline">
+        {tr ? "Resim Dönüştürücü →" : "Image Converter →"}
+      </a>
+    </p>
   );
 }

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import type { Language } from "../../../i18n/landing";
-import { Collapsible } from "../../common/Collapsible";
 import {
   aspectValue,
   baseName,
@@ -12,8 +11,7 @@ import {
   type Rect,
 } from "../../../lib/imageEdit";
 import { PhotoToolShell } from "./PhotoToolShell";
-import { Chips, ShapeIcon } from "./fields";
-import { FormatFields, type FormatChoice } from "./fields";
+import { Chips, SameTypeNote, ShapeIcon } from "./fields";
 
 const ASPECTS: { id: AspectId; tr: string; en: string }[] = [
   { id: "free", tr: "İstediğim gibi", en: "Any shape" },
@@ -42,9 +40,7 @@ export function ImageCropTool({ language }: { language: Language }) {
   const [cRh, setCRh] = useState("21");
   const [rect, setRect] = useState<Rect | null>(null);
   const [src, setSrc] = useState<{ w: number; h: number } | null>(null);
-  const [format, setFormat] = useState<FormatChoice>("auto");
   const quality = 100; // kullanıcıya sorulmaz: her zaman en iyi kalite
-  const [background, setBackground] = useState("#ffffff");
   const imgRef = useRef<HTMLImageElement>(null);
   const drag = useRef<Drag | null>(null);
 
@@ -113,8 +109,8 @@ export function ImageCropTool({ language }: { language: Language }) {
       busyLabel={{ tr: "Kırpılıyor…", en: "Cropping…" }}
       run={async (file) => {
         if (!rect) throw new Error(tr ? "user:Kırpılacak alan seçilmedi." : "user:No crop area selected.");
-        const out = resolveOutFormat(format, file!);
-        const r = await cropImage(file!, rect, { format: out, quality: quality / 100, background });
+        const out = resolveOutFormat("auto", file!);
+        const r = await cropImage(file!, rect, { format: out, quality: quality / 100, background: "#ffffff" });
         return { blob: r.blob, filename: `${baseName(file!.name)}-kirpilmis.${r.ext}`, note: `${r.width} × ${r.height} px` };
       }}
     >
@@ -176,11 +172,7 @@ export function ImageCropTool({ language }: { language: Language }) {
             )}
           </div>
 
-          <div className="field--full">
-            <Collapsible title={tr ? "Dosya türünü değiştir (isteğe bağlı)" : "Change file type (optional)"} summary={format === "auto" ? (tr ? "aynı tür" : "same type") : format.replace("image/", "").toUpperCase()}>
-              <FormatFields tr={tr} format={format} setFormat={setFormat} background={background} setBackground={setBackground} />
-            </Collapsible>
-          </div>
+          <SameTypeNote tr={tr} />
         </>
       )}
     </PhotoToolShell>

@@ -15,6 +15,7 @@ import { ValueMomentNudge } from "./ValueMomentNudge";
 import { extForFormat, ImageDamagedError, type OutputFormat } from "../../lib/imageCompress";
 import { planGeometry, resizeImage, SIZE_PRESETS, type FitMode, type SizePreset } from "../../lib/imageResize";
 import { localizedPath } from "../../seo/enSlugs.mjs";
+import { SameTypeNote } from "./photo/fields";
 
 const PRESET_GROUPS: { id: SizePreset["group"] | "custom"; tr: string; en: string }[] = [
   { id: "custom", tr: "Kendi ölçüm", en: "My own size" },
@@ -535,12 +536,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
               </div>
             ) : null}
 
-            <p className="field--full field-hint">
-              {tr ? "Fotoğrafınız yüklediğiniz dosya türünde iner. Türünü değiştirmek isterseniz: " : "Your photo downloads in the same file type you uploaded. To change the type: "}
-              <a href={localizedPath("/tools/resim-donusturucu", tr ? "tr" : "en")} className="font-semibold text-teal-300 hover:underline">
-                {tr ? "Resim Dönüştürücü →" : "Image Converter →"}
-              </a>
-            </p>
+            <SameTypeNote tr={tr} />
 
             {srcDims && enlargeFactor > 1.1 ? (
               <p role="note" className="field--full ph-alert ph-alert--warn">
