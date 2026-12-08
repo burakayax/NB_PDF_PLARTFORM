@@ -985,15 +985,17 @@ def add_page_numbers(
         align = horiz if horiz in ("left", "right") else "center"
         first = max(1, int(from_page))
         last = total if int(to_page) <= 0 else min(total, int(to_page))
+        # "n / toplam" biçiminde toplam, basılan SON numaradır (başlangıç ve aralık hesaba katılır).
+        last_no = num + (last - first)
 
         def _sayfa_ciz(no: int):
             def _ciz(cv: "_ov.Canvas2D") -> None:
                 if fmt == "page":
                     label = f"Sayfa {no}"
                 elif fmt == "of":
-                    label = f"{no} / {total}"
+                    label = f"{no} / {last_no}"
                 elif fmt == "page-of":
-                    label = f"Sayfa {no} / {total}"
+                    label = f"Sayfa {no} / {last_no}"
                 else:
                     label = str(no)
                 if vert == "header":

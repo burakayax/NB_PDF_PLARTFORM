@@ -69,7 +69,7 @@ def test_sayfa_numarasi_alanlari_motora_ulasir(yakala):
     )
     assert r.status_code == 200, r.text
     m = _metinler(yakala)
-    assert "Sayfa 5 / 4" in m[1] and "Sayfa 6 / 4" in m[2]
+    assert "Sayfa 5 / 6" in m[1] and "Sayfa 6 / 6" in m[2]
     assert "Sayfa" not in m[0] and "Sayfa" not in m[3]
 
 
