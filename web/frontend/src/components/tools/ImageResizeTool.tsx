@@ -413,7 +413,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
 
             {/* Küçük, yan yana iki kutu: rakam 5 haneyi geçmez, tam genişlik gerekmez. */}
             <div className="field field--full">
-              <span>{tr ? "Ölçü (piksel — ekrandaki nokta sayısı)" : "Size (pixels)"}</span>
+              <span>{tr ? "Ölçü (piksel)" : "Size (pixels)"}</span>
               <div className="flex flex-wrap items-end gap-2.5">
                 {([
                   [tr ? "Genişlik" : "Width", width, onWidth],
