@@ -1,3 +1,4 @@
+import { damagedMessage, splitDamaged } from "../../lib/imageCheck";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, Loader2, SlidersHorizontal, Trash2 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
@@ -136,16 +137,19 @@ export function ImageCompressTool({ language }: { language: Language }) {
   }, [files.length]);
 
 
-  const addFiles = useCallback((incoming: FileList | File[]) => {
+  const addFiles = useCallback(async (incoming: FileList | File[]) => {
     setError(null);
     const imgs = Array.from(incoming).filter((f) => f.type.startsWith("image/"));
     if (imgs.length === 0) {
       setError(tr ? "Lütfen görsel (JPG/PNG/WebP) ekleyin." : "Please add image files (JPG/PNG/WebP).");
       return;
     }
+    const { good, damaged } = await splitDamaged(imgs);
+    if (damaged.length) setError(damagedMessage(damaged, tr));
+    if (!good.length) return;
     setFiles((prev) => {
       const next = [...prev];
-      for (const f of imgs) {
+      for (const f of good) {
         if (next.length >= MAX_FILES) break;
         next.push({ id: uid(), file: f, previewUrl: URL.createObjectURL(f) });
       }
@@ -153,7 +157,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
     });
   }, [tr]);
 
-  usePhotoHandoff("gorsel-sikistir", addFiles);
+  usePhotoHandoff("gorsel-sikistir", (incoming) => void addFiles(incoming));
 
   const remove = (id: string) =>
     setFiles((prev) => {
@@ -355,7 +359,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
           note="JPG, PNG, WebP"
           limitMB={limitMB}
           hideHeader={describesTool}
-          onFiles={(fl) => addFiles(fl)}
+          onFiles={(fl) => void addFiles(fl)}
         />
 
         {files.length > 0 && (

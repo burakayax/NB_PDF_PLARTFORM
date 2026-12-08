@@ -12,6 +12,7 @@ import { PhotoFileCard, PhotoResultSummary, SizeGainTiles } from "./photoKit";
 import { ProBatchHint, ProBatchNotice, ProRemainingCard } from "../ProBatchNotice";
 import { canBatchProcess, useCurrentPlan } from "../../../lib/currentPlan";
 import { batchAllowance } from "../../../lib/photoBatch";
+import { damagedMessage, splitDamaged } from "../../../lib/imageCheck";
 import { humanSize, isImageFile, MAX_INPUT_BYTES, normalizeInput } from "../../../lib/imageEdit";
 
 /**
@@ -124,10 +125,16 @@ export function PhotoToolShell({
         setError(tr ? "Bu araç için uygun bir dosya ekleyin." : "Please add a supported file.");
         return;
       }
-      const chosen = multiple ? ok : [ok[0]!];
+      let chosen = multiple ? ok : [ok[0]!];
       if (chosen.some((f) => f.size > MAX_INPUT_BYTES)) {
         setError(tr ? "Dosya 80 MB'ı aşıyor." : "A file exceeds 80 MB.");
         return;
+      }
+      if (!skipProbe) {
+        const { good, damaged } = await splitDamaged(chosen);
+        if (damaged.length) setError(damagedMessage(damaged, tr));
+        if (!good.length) return;
+        chosen = good;
       }
       setResult(null);
       setFiles((old) => (multiple ? [...old, ...chosen] : chosen));
