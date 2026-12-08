@@ -15,7 +15,6 @@ import { ValueMomentNudge } from "./ValueMomentNudge";
 import { extForFormat, ImageDamagedError, type OutputFormat } from "../../lib/imageCompress";
 import { planGeometry, resizeImage, SIZE_PRESETS, type FitMode, type SizePreset } from "../../lib/imageResize";
 import { localizedPath } from "../../seo/enSlugs.mjs";
-import { SameTypeNote } from "./photo/fields";
 import { PhotoNextSteps } from "./photo/PhotoNextSteps";
 import { usePhotoHandoff } from "../../lib/usePhotoHandoff";
 
@@ -539,8 +538,6 @@ export function ImageResizeTool({ language }: { language: Language }) {
                 ) : null}
               </div>
             ) : null}
-
-            <SameTypeNote tr={tr} />
 
             {srcDims && enlargeFactor > 1.1 ? (
               <p role="note" className="field--full ph-alert ph-alert--warn">
