@@ -1,3 +1,4 @@
+import { ToolText } from "../common/ToolName";
 import { isDemoLocked } from "../../lib/demoLock";
 import { EDITOR_SERVER_MAX_MB, useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useId, Fragment, useEffect, useRef, useState, useCallback, useMemo, type ReactNode } from "react";
@@ -1982,7 +1983,7 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
             <h3 className="mt-4 text-lg font-bold text-white">{tr ? "Günlük kullanım hakkınıza ulaştınız" : "You've reached your daily limit"}</h3>
             <p className="mt-2 text-[13.5px] leading-relaxed text-slate-300">
               {quotaPopup.limit === 0
-                ? (tr ? "PDF Düzenle şu an bu hesap türü için geçici olarak kapalı. Plus ve üzeri planlarda düzenleme kullanılabilir." : "PDF Edit is temporarily unavailable for this account type. It is available on Plus and above.")
+                ? <ToolText text={tr ? "«PDF Düzenle» şu an bu hesap türü için geçici olarak kapalı. Plus ve üzeri planlarda düzenleme kullanılabilir." : "«PDF Edit» is temporarily unavailable for this account type. It is available on Plus and above."} />
                 : tr
                 ? (quotaPopup.guest
                   ? `Bugünkü ücretsiz düzenleme hakkınızı (${quotaPopup.limit}/gün) kullandınız. Ücretsiz hesap açarak günde ${EL.free} düzenleme yapabilir, Başlangıç ile günde ${EL.starter}, Plus ve üzeri planlarla sınırsız düzenleyebilirsiniz.`

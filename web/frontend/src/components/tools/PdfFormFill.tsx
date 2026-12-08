@@ -7,6 +7,7 @@
  * "Kilitle" seçeneği alanları kalıcı içeriğe çevirir (düzleştirme): karşı taraf
  * belgeyi açtığında yazdıklarını değiştiremez ve belge her okuyucuda aynı görünür.
  */
+import { ToolText } from "../common/ToolName";
 import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useCallback, useState } from "react";
 import { FileText, Loader2, Lock, Sparkles } from "lucide-react";
@@ -31,7 +32,7 @@ const METIN = {
     chipNoInstall: "Kurulum yok",
     reading: "Form alanları okunuyor…",
     noFields:
-      "Bu PDF'te doldurulabilir alan yok. Belge düz bir PDF ise üzerine yazmak için PDF Düzenle ya da PDF İşaretle araçlarını kullanabilirsin.",
+      "Bu PDF'te doldurulabilir alan yok. Belge düz bir PDF ise üzerine yazmak için «PDF Düzenle» ya da «PDF İşaretle» araçlarını kullanabilirsin.",
     xfa: "Bu dosya eski tip (XFA) bir Adobe formu. Bu formlar tarayıcıda doldurulamıyor; dosyayı Adobe Acrobat ile açman gerekir.",
     failed: "Form okunamadı. Dosya bozuk ya da şifreli olabilir.",
     fillFailed: "Form doldurulamadı.",
@@ -216,7 +217,7 @@ export function PdfFormFill({
     return (
       <div className="w-full">
         <p className="rounded-xl border border-amber-400/25 bg-amber-500/[0.08] px-4 py-3 text-[13px] leading-relaxed text-amber-200">
-          {t.noFields}
+          <ToolText text={t.noFields} />
         </p>
         <button
           type="button"

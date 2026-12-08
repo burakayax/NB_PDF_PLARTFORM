@@ -5,6 +5,7 @@
  * PDF'te ayrı sayfa olur, sıra korunur. Birden çok TIFF seçilirse dosya sırasıyla tek PDF'te birleşir.
  * Motor "Görselden PDF'e" ile aynıdır (`filesToImageInputs` + `imagesToPdf`).
  */
+import { ToolText } from "../common/ToolName";
 import { useState } from "react";
 import { ArrowDown, ArrowUp, FileType2, Loader2, Trash2 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
@@ -43,7 +44,7 @@ export function TiffToPdfTool({ language }: { language: Language }) {
     const room = MAX_FILES - items.length;
     const take = tiffs.slice(0, Math.max(0, room));
     if (take.length === 0) {
-      setError(tr ? "Lütfen TIFF (.tif / .tiff) dosyası seçin. JPG, PNG ve WebP için «Görselden PDF'e» aracını kullanın." : "Please choose a TIFF (.tif / .tiff) file. For JPG, PNG and WebP use the Image to PDF tool.");
+      setError(tr ? "Lütfen TIFF (.tif / .tiff) dosyası seçin. JPG, PNG ve WebP için «Görselden PDF'e» aracını kullanın." : "Please choose a TIFF (.tif / .tiff) file. For JPG, PNG and WebP use the «Image to PDF» tool.");
       return;
     }
     if (skipped > 0 || tiffs.length > take.length) {
@@ -175,7 +176,7 @@ export function TiffToPdfTool({ language }: { language: Language }) {
       </div>
       )}
 
-      {error && <p className="field--full mt-2 rounded-xl border border-amber-500/20 bg-amber-500/[0.06] px-4 py-2.5 text-[13px] text-amber-200" role="alert">{error}</p>}
+      {error && <p className="field--full mt-2 rounded-xl border border-amber-500/20 bg-amber-500/[0.06] px-4 py-2.5 text-[13px] text-amber-200" role="alert"><ToolText text={error} /></p>}
 
       <TotalSizeWarning message={totalSizeError} className="field--full mt-3" />
 

@@ -142,7 +142,19 @@ export function ImageCropTool({ language }: { language: Language }) {
                   <img ref={imgRef} src={ctx.previewUrl} alt="" draggable={false} className="block max-h-[420px] max-w-full" onLoad={() => setRect((r) => r)} />
                   {rect && src && (
                     <>
-                      {/* Çerçevenin dışını karart: dev gölgeli kutu */}
+                      {/* Çerçevenin dışını karart: dev gölgeli kutu. Karartma fotoğrafın dışına taşmasın diye kırpılır. */}
+                      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+                        <div
+                          className="absolute"
+                          style={{
+                            left: `${(rect.x / src.w) * 100}%`,
+                            top: `${(rect.y / src.h) * 100}%`,
+                            width: `${(rect.w / src.w) * 100}%`,
+                            height: `${(rect.h / src.h) * 100}%`,
+                            boxShadow: "0 0 0 9999px rgba(2,6,23,0.62)",
+                          }}
+                        />
+                      </div>
                       <div
                         onPointerDown={onDown("move")}
                         className="absolute cursor-move touch-none border-2 border-cyan-400"
@@ -151,7 +163,6 @@ export function ImageCropTool({ language }: { language: Language }) {
                           top: `${(rect.y / src.h) * 100}%`,
                           width: `${(rect.w / src.w) * 100}%`,
                           height: `${(rect.h / src.h) * 100}%`,
-                          boxShadow: "0 0 0 9999px rgba(2,6,23,0.62)",
                         }}
                       >
                         <span className={`${handle} -left-2 -top-2 cursor-nwse-resize`} onPointerDown={onDown("nw")} />

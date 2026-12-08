@@ -1,3 +1,4 @@
+import { ToolText } from "../common/ToolName";
 import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useEffect, useRef, useState } from "react";
 import { Download, Loader2, Pause, Play, Square } from "lucide-react";
@@ -249,7 +250,7 @@ export function TtsReadTool({ language }: { language: Language }) {
         </p>
       )}
 
-      {msg && <p className="field--full rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300" role="alert">{msg}</p>}
+      {msg && <p className="field--full rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300" role="alert"><ToolText text={msg} /></p>}
 
       <div className="field--full flex flex-wrap gap-2">
         {!running ? (

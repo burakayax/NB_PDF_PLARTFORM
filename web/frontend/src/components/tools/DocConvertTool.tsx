@@ -1,3 +1,4 @@
+import { ToolText } from "../common/ToolName";
 import {
   TEXT_CONVERT_MAX_MB,
   TXT_PHONE_NOTE_BYTES,
@@ -234,7 +235,7 @@ export function DocConvertTool({ language, mode }: { language: Language; mode: D
 
         {error && (
           <p className="field--full rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300" role="alert">
-            {error}
+            <ToolText text={error} />
           </p>
         )}
 

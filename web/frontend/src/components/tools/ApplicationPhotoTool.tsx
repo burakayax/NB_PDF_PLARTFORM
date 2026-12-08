@@ -1,3 +1,4 @@
+import { ToolText } from "../common/ToolName";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
@@ -1026,7 +1027,7 @@ function DoneView({ language, rule, prepared, original, originalDims, backToCv, 
       key: "cv",
       icon: FileUser,
       title: tr ? "Bu fotoğrafla CV hazırla" : "Build a CV with this photo",
-      desc: tr ? "22 şablonlu CV Oluştur'a fotoğraf yerleşmiş olarak geçin." : "Open the CV maker with the photo already placed.",
+      desc: tr ? "22 şablonlu «CV Oluştur» aracına fotoğraf yerleşmiş olarak geçin." : "Open the CV maker with the photo already placed.",
       onClick: goCv,
     });
   }
@@ -1073,7 +1074,7 @@ function DoneView({ language, rule, prepared, original, originalDims, backToCv, 
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[14px] font-bold text-white">{n.title}</span>
-                  <span className="mt-0.5 block text-[12px] leading-snug text-slate-400">{n.desc}</span>
+                  <span className="mt-0.5 block text-[12px] leading-snug text-slate-400"><ToolText text={n.desc} /></span>
                 </span>
                 <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-slate-200" aria-hidden />
               </>
@@ -1092,7 +1093,7 @@ function DoneView({ language, rule, prepared, original, originalDims, backToCv, 
         )}
         {handoffErr && (
           <p role="alert" className="ph-alert ph-alert--warn mt-2.5">
-            {tr ? "Fotoğraf CV'ye otomatik aktarılamadı. Önce «İndir» ile kaydedin, sonra CV Oluştur'da fotoğraf alanından ekleyin." : "The photo couldn't be passed to the CV automatically. Download it first, then add it from the CV photo slot."}
+            <ToolText text={tr ? "Fotoğraf CV'ye otomatik aktarılamadı. Önce «İndir» ile kaydedin, sonra «CV Oluştur» aracında fotoğraf alanından ekleyin." : "The photo couldn't be passed to the CV automatically. Download it first, then add it from the CV photo slot."} />
           </p>
         )}
       </div>}

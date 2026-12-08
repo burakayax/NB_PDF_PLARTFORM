@@ -1,3 +1,4 @@
+import { ToolName } from "../common/ToolName";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight, BadgeCheck, CircleUserRound, Clapperboard, Facebook, GraduationCap, IdCard, Image as ImageIcon, Instagram, Link2,
@@ -405,9 +406,8 @@ export function ImageResizeTool({ language }: { language: Language }) {
                 {tr
                   ? "Resmî başvuruda kurumun güncel şartı esastır; bu araç yalnızca ölçüyü ayarlar, arka planı değiştirmez."
                   : "For official applications the institution's current requirement governs; this tool only sets the size, it does not change the background."}{" "}
-                <a href={localizedPath("/tools/basvuru-fotografi-hazirla", tr ? "tr" : "en")} className="font-semibold text-teal-300 hover:underline">
-                  {tr ? "Sınav, vize ve iş başvurusu için Başvuru Fotoğrafı aracını deneyin →" : "For exams, visas and job applications, try the Application Photo Maker →"}
-                </a>
+                {tr ? "Sınav, vize ve iş başvurusu için şu aracı deneyin:" : "For exams, visas and job applications, try:"}{" "}
+                <ToolName name={tr ? "Başvuru Fotoğrafı Hazırla" : "Application Photo Maker"} href={localizedPath("/tools/basvuru-fotografi-hazirla", tr ? "tr" : "en")} />
               </span>
             </div>
 

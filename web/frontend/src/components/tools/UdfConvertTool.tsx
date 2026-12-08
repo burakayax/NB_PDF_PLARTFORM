@@ -1,3 +1,4 @@
+import { ToolText } from "../common/ToolName";
 import { useState } from "react";
 import { AlertTriangle, Copy, FileText, Loader2, Trash2 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
@@ -274,7 +275,7 @@ export function UdfConvertTool({ language, mode }: { language: Language; mode: U
 
         {error && (
           <p className="field--full rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300" role="alert">
-            {error}
+            <ToolText text={error} />
           </p>
         )}
 

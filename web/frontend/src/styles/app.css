@@ -5094,3 +5094,10 @@ html[data-auth-hide="1"] #root {
 .ph-tile--on { border-color: var(--ph-accent); background: color-mix(in srgb, var(--ph-accent) 14%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ph-accent) 20%, transparent); }
 .ph-tile--off { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
 .ph-tile:focus-visible { outline: 3px solid color-mix(in srgb, var(--ph-accent) 55%, transparent); outline-offset: 2px; }
+
+/* Cümle içinde araç adı (components/common/ToolName.tsx) */
+.tool-name { display: inline-flex; align-items: center; gap: 0.3em; margin: 0 0.1em; padding: 0.1em 0.55em; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 0.5em; background: color-mix(in srgb, currentColor 12%, transparent); font-weight: 800; line-height: 1.5; white-space: nowrap; vertical-align: baseline; }
+.tool-name--link { color: #5eead4; transition: background 0.15s; }
+.tool-name--link:hover { background: color-mix(in srgb, currentColor 22%, transparent); }
+[data-theme="light"] .tool-name--link { color: #0f766e; }
+.tool-name__icon { width: 1em; height: 1em; flex: none; }

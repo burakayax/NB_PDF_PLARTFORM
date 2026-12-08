@@ -1,3 +1,4 @@
+import { ToolName } from "../../common/ToolName";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AlertTriangle, Check } from "lucide-react";
 import { localizedPath } from "../../../seo/enSlugs.mjs";
@@ -9,7 +10,7 @@ export function Slider({
   label, value, min, max, step = 1, onChange, unit = "", hint, disabled, format,
 }: {
   label: string; value: number; min: number; max: number; step?: number;
-  onChange: (v: number) => void; unit?: string; hint?: string; disabled?: boolean;
+  onChange: (v: number) => void; unit?: string; hint?: ReactNode; disabled?: boolean;
   /** Sayıyı sade göstermek için (ör. 600 ms yerine "0,6 saniye"). */
   format?: (v: number) => string;
 }) {
@@ -249,9 +250,7 @@ export function SameTypeNote({ tr }: { tr: boolean }) {
   return (
     <p className="field--full field-hint">
       {tr ? "Fotoğrafınız yüklediğiniz dosya türünde iner. Türünü değiştirmek isterseniz: " : "Your photo downloads in the same file type you uploaded. To change the type: "}
-      <a href={localizedPath("/tools/resim-donusturucu", tr ? "tr" : "en")} className="font-semibold text-teal-300 hover:underline">
-        {tr ? "Resim Dönüştürücü →" : "Image Converter →"}
-      </a>
+      <ToolName name={tr ? "Resim Dönüştürücü" : "Image Converter"} href={localizedPath("/tools/resim-donusturucu", tr ? "tr" : "en")} />
     </p>
   );
 }

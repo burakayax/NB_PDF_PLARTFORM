@@ -1,3 +1,4 @@
+import { ToolText } from "../../common/ToolName";
 import { useState } from "react";
 import type { Language } from "../../../i18n/landing";
 import { baseName } from "../../../lib/imageEdit";
@@ -97,7 +98,7 @@ export function ProductPhotoTool({ language }: { language: Language }) {
           </div>
           <div className="field--full">
             <label className="flex items-center gap-2 text-[13px] text-nb-muted"><input type="checkbox" checked={clean} onChange={(e) => setClean(e.target.checked)} style={{ width: "1rem" }} />{tr ? "Düz arka planı sil (tek renk duvar ya da kâğıt önünde çekildiyse)" : "Remove a plain background (single-colour wall or paper)"}</label>
-            {clean && <div className="mt-3"><Slider label={tr ? "Silme ne kadar güçlü olsun?" : "How strong should removal be?"} value={tol} min={8} max={70} onChange={setTol} hint={tr ? "Ürünün bir kısmı da siliniyorsa azaltın, arka plan kalıyorsa artırın. Desenli arka planlarda AI Fotoğraf Stüdyosu daha iyi sonuç verir." : "Lower it if the product is eaten, raise it if background stays. For busy backgrounds the AI Photo Studio is better."} /></div>}
+            {clean && <div className="mt-3"><Slider label={tr ? "Silme ne kadar güçlü olsun?" : "How strong should removal be?"} value={tol} min={8} max={70} onChange={setTol} hint={<ToolText text={tr ? "Ürünün bir kısmı da siliniyorsa azaltın, arka plan kalıyorsa artırın. Desenli arka planlarda «AI Fotoğraf Stüdyosu» daha iyi sonuç verir." : "Lower it if the product is eaten, raise it if background stays. For busy backgrounds the «AI Photo Studio» is better."} />} /></div>}
           </div>
         </>
       )}

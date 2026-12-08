@@ -1,3 +1,4 @@
+import { ToolText } from "../../common/ToolName";
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, HelpCircle, LayoutTemplate, ListRestart, Download, Eye, FileDown, Loader2, Lock, PencilLine, Palette, ScanSearch, Upload, Sparkles, Trash2, Wand2, FileUser, FileText, FileType2, ListChecks } from "lucide-react";
 import type { Language } from "../../../i18n/landing";
@@ -279,7 +280,7 @@ function CvMakerInner({ language, accessToken, onLogin, onRegister, onUpgrade, i
     if (f.size > 25 * 1024 * 1024) { setError(tr ? "Dosya çok büyük." : "The file is too large."); return; }
     const own = await readCvFromPdf(new Uint8Array(await f.arrayBuffer()));
     if (!own) {
-      setError(tr ? "Bu PDF bizim uygulamamızla hazırlanmış bir CV değil, bu yüzden yüklenemedi. Yalnızca CV Oluştur ile indirdiğiniz PDF'ler yüklenebilir." : "This PDF wasn't made with this tool, so it can't be loaded. Only PDFs downloaded from CV Maker can be uploaded.");
+      setError(tr ? "Bu PDF bizim uygulamamızla hazırlanmış bir CV değil, bu yüzden yüklenemedi. Yalnızca «CV Oluştur» ile indirdiğiniz PDF'ler yüklenebilir." : "This PDF wasn't made with this tool, so it can't be loaded. Only PDFs downloaded from «CV Maker» can be uploaded.");
       return;
     }
     if (adopt(own.data, own.templateId)) {
@@ -479,7 +480,7 @@ function CvMakerInner({ language, accessToken, onLogin, onRegister, onUpgrade, i
                   </div>
                 ) : null}
                 {emptyCv && !locked ? <p className="mt-2 text-[12px] text-amber-300/90">{tr ? "CV'niz henüz boş. Aşağıdaki alanları doldurun; CV'niz canlı oluşur." : "Your CV is still empty. Fill in the fields below; it builds live."}</p> : null}
-                {error ? <p className="mt-2 rounded-lg border border-red-500/25 bg-red-500/[0.07] px-3 py-2 text-[12.5px] text-red-300">{error}</p> : null}
+                {error ? <p className="mt-2 rounded-lg border border-red-500/25 bg-red-500/[0.07] px-3 py-2 text-[12.5px] text-red-300"><ToolText text={error} /></p> : null}
                 {done ? <p className="mt-2 rounded-lg border border-emerald-400/25 bg-emerald-500/[0.07] px-3 py-2 text-[12.5px] text-emerald-200">{done}</p> : null}
                 {done && !aiComingSoon && rightTab !== "ai" ? <div className="mt-2"><CvAiNudge compact title={tr ? "CV'niz hazır. Peki ilana özel mi?" : "Your CV is ready. Tailored to the job?"} text={tr ? "İlanı yapıştırın; yapay zekâ CV'nizi o ilana göre uyarlasın ve ön yazıyı da yazsın." : "Paste the job ad: AI tailors your CV to it and writes the cover letter too."} cta={tr ? "Dene" : "Try it"} onClick={() => setRightTab("ai")} /></div> : null}
               </div>
