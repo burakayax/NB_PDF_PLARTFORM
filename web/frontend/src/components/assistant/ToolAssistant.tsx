@@ -13,6 +13,7 @@ import { HUES, TOOLS, TOOL_HUE, type Tool } from "../../lib/toolCatalog";
 import { accessLine } from "../../lib/toolFinder/access";
 import { findTools } from "../../lib/toolFinder/engine";
 import { NOT_OFFERED, type TopicId } from "../../lib/toolFinder/lexicon";
+import { SITUATIONS } from "../../lib/toolFinder/situations";
 import { RobotMascot } from "./RobotMascot";
 import "./assistant.css";
 
@@ -69,7 +70,7 @@ export function ToolAssistant({ language, onOpenTool, onContact, onOpenPrivacy }
   const [draft, setDraft] = useState("");
   const [plans, setPlans] = useState<PlanDefinition[] | null>(null);
   const nextId = useRef(1);
-  const listEnd = useRef<HTMLDivElement>(null);
+  const lastQuestion = useRef<HTMLParagraphElement>(null);
 
   const open = useCallback(() => {
     markSeen();
@@ -129,7 +130,8 @@ export function ToolAssistant({ language, onOpenTool, onContact, onOpenPrivacy }
   }, [mode, close]);
 
   useEffect(() => {
-    if (messages.length) listEnd.current?.scrollIntoView?.({ block: "end", behavior: "smooth" });
+    // Sorunun başına kaydır: uzun cevap alttan değil, ilk satırından okunsun.
+    if (messages.length) lastQuestion.current?.scrollIntoView?.({ block: "start", behavior: "smooth" });
   }, [messages]);
 
   const openTool = (id: string) => {
@@ -184,6 +186,10 @@ export function ToolAssistant({ language, onOpenTool, onContact, onOpenPrivacy }
             : tr ? "Memnuniyetle! İhtiyacınız olan araç bu:" : "Happy to help! This is the tool you need:",
           toolIds: result.ids,
         };
+      case "advice":
+        return { text: SITUATIONS.find((s) => s.id === result.id)![language], toolIds: result.ids };
+      case "guess":
+        return { text: tr ? "Tam emin olamadım; aradığınız bunlardan biri olabilir. Değilse biraz farklı yazar mısınız?" : "I'm not sure; it may be one of these. If not, could you rephrase?", toolIds: result.ids };
       case "convert-ask":
         return { text: tr ? "Hangi biçime çevirmek istiyorsunuz? Birini seçin ya da yazın (ör. “PDF'yi Excel'e”)." : "Which format do you want? Pick one or type it (e.g. “PDF to Excel”).", toolIds: result.ids };
       case "not-offered":
@@ -255,7 +261,7 @@ export function ToolAssistant({ language, onOpenTool, onContact, onOpenPrivacy }
   return (
     <div data-theme="dark">
       {mode !== "open" ? (
-        <div className="nb-above-cookie fixed bottom-[max(4.25rem,calc(env(safe-area-inset-bottom)+4rem))] right-3 z-[56] flex items-end gap-2 sm:bottom-24 sm:right-6">
+        <div className="nb-assistant-launcher nb-above-cookie fixed bottom-[max(4.25rem,calc(env(safe-area-inset-bottom)+4rem))] right-3 z-[56] flex items-end gap-2 sm:bottom-24 sm:right-6">
           {mode === "teaser" ? (
             <div className="nb-assistant-in mb-1 flex max-w-[220px] items-start gap-1 rounded-2xl rounded-br-sm border border-white/15 bg-slate-900 py-2 pl-3 pr-1 shadow-xl">
               <button type="button" onClick={open} className="text-left text-[13px] font-semibold leading-snug text-white">
@@ -299,14 +305,14 @@ export function ToolAssistant({ language, onOpenTool, onContact, onOpenPrivacy }
                 </button>
               ))}
             </div>
-            {messages.map((m) =>
+            {messages.map((m, i) =>
               m.from === "user" ? (
-                <p key={m.id} className="ml-auto w-fit max-w-[88%] break-words rounded-2xl rounded-tr-sm bg-indigo-600 px-3 py-2 text-[13.5px] leading-snug text-white">
+                <p key={m.id} ref={i === messages.length - 2 ? lastQuestion : undefined} className="ml-auto w-fit max-w-[88%] break-words rounded-2xl rounded-tr-sm bg-indigo-600 px-3 py-2 text-[13.5px] leading-snug text-white">
                   {m.text}
                 </p>
               ) : (
                 <div key={m.id} className="space-y-2">
-                  <p className="w-fit max-w-[92%] rounded-2xl rounded-tl-sm bg-white/[0.07] px-3 py-2 text-[13.5px] leading-snug">{m.text}</p>
+                  <p className="w-fit max-w-[92%] whitespace-pre-line rounded-2xl rounded-tl-sm bg-white/[0.07] px-3 py-2 text-[13.5px] leading-snug">{m.text}</p>
                   {m.toolIds?.map(card)}
                   {m.action ? (
                     <button type="button" onClick={m.action.run} className="rounded-xl border border-white/15 bg-white/[0.05] px-3 py-2 text-[12.5px] font-bold text-cyan-300 hover:bg-white/10">
@@ -316,7 +322,6 @@ export function ToolAssistant({ language, onOpenTool, onContact, onOpenPrivacy }
                 </div>
               ),
             )}
-            <div ref={listEnd} />
           </div>
 
           <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-white/10 p-2.5">

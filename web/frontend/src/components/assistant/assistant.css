@@ -17,4 +17,9 @@
   .nb-assistant-halo { display: none; }
 }
 
-html.nb-assistant-open .pwa-install-banner { display: none; }
+/* Masaüstünde robot sağda, "uygulamayı yükle" kartı solda durur. Telefonda o kart alt kenarı
+   kapladığı için: robot açıkken kart bekler; kart dururken robot düğmesi onun üstüne çıkar. */
+@media (max-width: 639px) {
+  html.nb-assistant-open .pwa-install-banner { display: none; }
+  html:has(.pwa-install-banner) .nb-assistant-launcher { bottom: calc(env(safe-area-inset-bottom) + 6.5rem); }
+}

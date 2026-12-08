@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { findTools } from "../lib/toolFinder/engine";
 import { NOT_OFFERED, PHRASES } from "../lib/toolFinder/lexicon";
+import { SITUATIONS } from "../lib/toolFinder/situations";
 import { TOOLS } from "../lib/toolCatalog";
 
 /** [ziyaretçinin cümlesi, ilk sırada beklenen araç] */
@@ -110,6 +111,36 @@ describe("araç bulucu", () => {
     expect(findTools("pdf filigran kaldırma")).toMatchObject({ kind: "not-offered", id: "watermark-remove" });
     expect(findTools("pdf şifresini unuttum")).toMatchObject({ kind: "not-offered", id: "password-recover" });
     expect(findTools("e-imza ile imzalamak istiyorum")).toMatchObject({ kind: "not-offered", id: "e-signature" });
+  });
+
+  it.each([
+    ["Elimde bir pdf dosyası var ve yazıları küçük onları büyütmek istiyorum", "text-too-small"],
+    ["pdf deki yazılar çok küçük", "text-too-small"],
+    ["punto büyütmek istiyorum", "text-too-small"],
+    ["yazı boyutunu küçültmek istiyorum", "text-too-big"],
+    ["telefonda okuyamıyorum sürekli yaklaştırıyorum", "phone-reading"],
+    ["belge çok uzun okumaya vaktim yok", "too-long"],
+    ["belge ingilizce anlamıyorum", "foreign-language"],
+    ["yazdırırken çok kağıt harcıyor", "print-cheaper"],
+    ["çıktıda kenarlar kesiliyor", "print-cut-off"],
+    ["yazıyı kopyalayamıyorum", "cannot-copy"],
+    ["belgede ismim yanlış yazılmış", "mistake"],
+    ["kimse değiştiremesin istiyorum", "protect-from-change"],
+    ["sistem dosyamı kabul etmiyor", "upload-rejected"],
+    ["iş başvurusu yapacağım", "job-application"],
+    ["tarama çok soluk çıkmış", "faint-scan"],
+    ["pdf'ime sayfa eklemek istiyorum", "add-page"],
+    ["yazıcım yok ama imzalamam lazım", "sign-without-printer"],
+    ["elimde kağıt evrak var", "paper-to-digital"],
+    ["çok fazla dosya göndereceğim", "many-files"],
+    ["sınava çalışıyorum", "study"],
+  ])("dert cümlesi: %s → %s", (text, id) => {
+    expect(findTools(text)).toMatchObject({ kind: "advice", id });
+  });
+
+  it("durumlardaki araçların hepsi katalogda", () => {
+    const catalog = new Set(TOOLS.map((t) => t.id));
+    expect(SITUATIONS.flatMap((s) => s.tools).filter((id) => !catalog.has(id))).toEqual([]);
   });
 
   it("belirsiz dönüştürmede hangi biçim olduğunu sorar", () => {

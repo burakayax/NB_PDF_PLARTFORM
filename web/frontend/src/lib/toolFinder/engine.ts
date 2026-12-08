@@ -4,11 +4,14 @@
 import { TOOLS } from "../toolCatalog";
 import { normalizeSearch } from "../toolSearch";
 import { NOT_OFFERED, PHRASES, STOP_WORDS, TOPICS, type NotOfferedId, type TopicId } from "./lexicon";
+import { SITUATIONS } from "./situations";
 
 export type FinderResult =
   | { kind: "tools"; ids: string[] }
   | { kind: "convert-ask"; ids: string[] }
   | { kind: "not-offered"; id: NotOfferedId; ids: string[] }
+  | { kind: "advice"; id: string; ids: string[] }
+  | { kind: "guess"; ids: string[] }
   | { kind: "topic"; id: TopicId }
   | { kind: "none" };
 
@@ -218,6 +221,25 @@ function detectConversion(tokens: string[]): { id?: string; ask?: string[] } | n
   return null;
 }
 
+// ── Tahmin: hiçbir ifade tutmadıysa araç adı/açıklamasıyla ortak kelime ara ──
+
+const TOOL_WORDS = TOOLS.map((t) => ({
+  id: t.id,
+  words: tokenize(`${t.tr.name} ${t.tr.desc} ${t.en.name} ${t.en.desc}`).filter((w) => w.length >= 5 && !STOP_WORDS.has(w)),
+}));
+
+function guessTools(tokens: string[]): string[] {
+  const useful = tokens.filter((t) => t.length >= 5 && !STOP_WORDS.has(t));
+  return TOOL_WORDS.map(({ id, words }) => ({
+    id,
+    hits: useful.filter((t) => words.some((w) => w.slice(0, 5) === t.slice(0, 5))).length,
+  }))
+    .filter((x) => x.hits > 0)
+    .sort((a, b) => b.hits - a.hits)
+    .slice(0, 3)
+    .map((x) => x.id);
+}
+
 // ── Ana giriş ───────────────────────────────────────────────────────────────
 
 const MIN_SCORE = 0.95;
@@ -229,6 +251,12 @@ export function findTools(text: string): FinderResult {
   for (const [id, entry] of Object.entries(NOT_OFFERED) as [NotOfferedId, (typeof NOT_OFFERED)[NotOfferedId]][]) {
     if (entry.phrases.some((p) => phraseScore(tokens, p) > 0)) return { kind: "not-offered", id, ids: entry.instead };
   }
+
+  // Derdini anlatan cümle ("yazılar küçük") araç puanlamasından önce açıklamalı cevap alır.
+  const situation = SITUATIONS.map((s) => ({ s, score: bestScore(tokens, s.phrases) }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)[0]?.s;
+  if (situation) return { kind: "advice", id: situation.id, ids: situation.tools };
 
   const scores = new Map<string, number>();
   for (const [id, phrases] of Object.entries(ALL_PHRASES)) {
@@ -252,7 +280,12 @@ export function findTools(text: string): FinderResult {
     return { kind: "topic", id: topic };
   }
 
-  if (top < MIN_SCORE * 0.7) return { kind: "none" };
+  if (top < MIN_SCORE * 0.7) {
+    const guess = guessTools(tokens);
+    // Tek bir ortak kelime tesadüf olabilir; en az bir iş fiili/dosya sözcüğü de geçmeli.
+    const aboutFiles = tokens.some((t) => /^(pdf|dosya|belge|evrak|sayfa|file|document|page)/.test(t));
+    return guess.length && aboutFiles ? { kind: "guess", ids: guess } : { kind: "none" };
+  }
   // En iyiye yakın olanlar "bunlar da olabilir" diye gösterilir; en çok 3.
   return { kind: "tools", ids: ranked.filter(([, s]) => s >= top * 0.6).slice(0, 3).map(([id]) => id) };
 }
