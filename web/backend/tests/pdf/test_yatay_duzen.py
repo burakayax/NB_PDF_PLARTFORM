@@ -114,3 +114,36 @@ def test_tek_sutuna_sigan_icerik_iki_sutuna_dengelenir(tmp_path):
         sol = [w for w in p.pages[0].extract_words() if w["x1"] < orta]
         sag = [w for w in p.pages[0].extract_words() if w["x0"] > orta]
     assert sol and sag and abs(len(sol) - len(sag)) <= 12
+
+
+@pytest.mark.parametrize("donus", [90, 180, 270])
+@pytest.mark.parametrize("mod", ["fit", "split", "auto"])
+def test_dondurulmus_dikey_sayfada_yazi_kaybolmaz(tmp_path, donus, mod):
+    # Ekranda DİKEY görünen ama /Rotate ile döndürülmüş sayfa (telefon/tarayıcı çıktısı)
+    yol = tmp_path / "donmus.pdf"
+    w, h = A4
+    boyut = (w, h) if donus == 180 else (h, w)
+    c = canvas.Canvas(str(yol), pagesize=boyut)
+    # Yazı, dönüş uygulandığında ekranda düz okunacak biçimde ters yönde çizilir
+    if donus == 90:
+        c.translate(h, 0); c.rotate(90)
+    elif donus == 180:
+        c.translate(w, h); c.rotate(180)
+    else:
+        c.translate(0, w); c.rotate(-90)
+    for i in range(40):
+        c.drawString(60, h - 60 - i * 17, f"SATIR{i:02d} deneme metni")
+    c.showPage()
+    c.save()
+    with pikepdf.open(str(yol), allow_overwriting_input=True) as pdf:
+        pdf.pages[0].obj.Rotate = donus
+        pdf.save(str(yol))
+
+    cikis = tmp_path / "yatay.pdf"
+    sonuc = yatay_duzene_cevir(str(yol), str(cikis), mod=mod)
+
+    assert sonuc["degisen"] == 1
+    with pdfplumber.open(str(cikis)) as d:
+        assert all(p.width > p.height for p in d.pages)
+        metin = " ".join((p.extract_text() or "") for p in d.pages)
+    assert [i for i in range(40) if f"SATIR{i:02d}" not in metin] == []

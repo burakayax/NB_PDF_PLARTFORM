@@ -19,6 +19,7 @@ Zaten yatay olan sayfalar aynen korunur.
 
 from __future__ import annotations
 
+import io
 from dataclasses import dataclass
 from typing import Optional
 
@@ -66,6 +67,56 @@ class _Sayfa:
         return self.bb[3] - satir_px * self.ky
 
 
+def _donus(kaynak) -> int:
+    """Sayfanın görüntülenme dönüşü (/Rotate üst düğümden de miras alınabilir)."""
+    dugum = kaynak.obj
+    while dugum is not None:
+        if "/Rotate" in dugum:
+            return int(dugum.Rotate) % 360
+        dugum = dugum.get("/Parent")
+    return 0
+
+
+def _gorunen_kutu(kaynak) -> list:
+    return [float(v) for v in kaynak.cropbox]
+
+
+def _donusu_icerige_isle(pdf: pikepdf.Pdf, kaynak) -> bool:
+    """Döndürülerek DİKEY görünen sayfayı, görünüşü aynı kalacak biçimde dönüşsüz sayfaya çevirir.
+
+    NEDEN: aşağıdaki ölçüm ve kesim, sayfanın ham koordinatlarıyla ekrandaki görüntüsünün aynı
+    yönde olduğunu varsayar; /Rotate kaldığında yazının bir kısmı çıktıdan düşüyordu.
+    """
+    donus = _donus(kaynak)
+    if donus not in (90, 180, 270):
+        return False
+    x0, y0, x1, y1 = _gorunen_kutu(kaynak)
+    w, h = x1 - x0, y1 - y0
+    gw, gh = (w, h) if donus == 180 else (h, w)   # ekranda görünen ölçü
+    if gw >= gh:
+        return False  # yatay görünüyor: zaten dokunulmayacak
+    a, b, c, d, e, f = {90: (0, -1, 1, 0, -y0, x1), 180: (-1, 0, 0, -1, x1, y1), 270: (0, 1, -1, 0, y1, -x0)}[donus]
+    kaynak.contents_add(pdf.make_stream(f"q {a} {b} {c} {d} {e:.4f} {f:.4f} cm\n".encode("ascii")), prepend=True)
+    kaynak.contents_add(pdf.make_stream(b"\nQ"), prepend=False)
+    for an in (kaynak.obj.get("/Annots") or []):
+        try:
+            r = [float(v) for v in an.Rect]
+        except Exception:
+            continue
+        xs = [a * x + c * y + e for x, y in ((r[0], r[1]), (r[2], r[3]))]
+        ys = [b * x + d * y + f for x, y in ((r[0], r[1]), (r[2], r[3]))]
+        an.Rect = pikepdf.Array([min(xs), min(ys), max(xs), max(ys)])
+        if "/QuadPoints" in an:
+            del an["/QuadPoints"]
+    kaynak.obj.MediaBox = pikepdf.Array([0, 0, gw, gh])
+    kaynak.obj.CropBox = pikepdf.Array([0, 0, gw, gh])
+    for ad in ("/TrimBox", "/BleedBox", "/ArtBox"):
+        if ad in kaynak.obj:
+            del kaynak.obj[ad]
+    kaynak.obj.Rotate = 0
+    return True
+
+
 def _gri(pdfium_sayfa) -> np.ndarray:
     bmp = pdfium_sayfa.render(scale=_RENDER_OLCEK, grayscale=True)
     return np.asarray(bmp.to_numpy()).reshape(bmp.height, bmp.width)
@@ -76,7 +127,8 @@ def _sayfa_analiz(pdfi, i, kaynak) -> Optional[_Sayfa]:
     fx = kaynak.as_form_xobject()
     bb = [float(v) for v in fx.BBox]
     sw, sh = bb[2] - bb[0], bb[3] - bb[1]
-    if sw >= sh:
+    # Dönüşü kalan sayfa ekranda yatay görünüyordur (dikey görünenler önceden düzleştirildi)
+    if _donus(kaynak) or sw >= sh:
         return _Sayfa(kaynak, bb, 1.0, 1.0)
 
     gri = _gri(pdfi[i])
@@ -308,11 +360,16 @@ def yatay_duzene_cevir(
     except pikepdf.PasswordError as exc:
         raise YatayDuzenHatasi("PDF parola korumalı veya parola hatalı.") from exc
 
-    with open(giris_yolu, "rb") as fh:
-        veri = fh.read()
-    pdfi = pdfium.PdfDocument(veri, password=sifre or None)
-
     kaynaklar = list(pdf.pages)
+    if any([_donusu_icerige_isle(pdf, k) for k in kaynaklar]):
+        # Ölçüm, düzleştirilmiş kopyanın görüntüsünden yapılır
+        tampon = io.BytesIO()
+        pdf.save(tampon, encryption=False)
+        pdfi = pdfium.PdfDocument(tampon.getvalue())
+    else:
+        with open(giris_yolu, "rb") as fh:
+            veri = fh.read()
+        pdfi = pdfium.PdfDocument(veri, password=sifre or None)
     sonuc = {"sayfa": len(kaynaklar), "cikis_sayfa": 0, "degisen": 0, "bos_sayfa": 0, "moda_gore": []}
 
     try:
