@@ -1,12 +1,9 @@
 import { useState } from "react";
 import QRCode from "qrcode";
 import type { Language } from "../../../i18n/landing";
+import { qrInputProblem, qrPayload, type QrKind as Kind } from "../../../lib/qrPayload";
 import { PhotoToolShell } from "./PhotoToolShell";
 import { Chips, ColorField } from "./fields";
-
-type Kind = "url" | "text" | "wifi" | "tel" | "mail" | "wa";
-
-const esc = (s: string) => s.replace(/([\;,:"])/g, "\\$1");
 
 /** QR KOD OLUŞTUR — bağlantı, metin, Wi‑Fi, telefon, e‑posta, WhatsApp. PNG ya da SVG. */
 export function QrMakerTool({ language }: { language: Language }) {
@@ -21,17 +18,7 @@ export function QrMakerTool({ language }: { language: Language }) {
   const [svg, setSvg] = useState(false);
   const [ecc, setEcc] = useState<"L" | "M" | "Q" | "H">("M");
 
-  const payload = (): string => {
-    const v = a.trim();
-    switch (kind) {
-      case "wifi": return `WIFI:T:${sec};S:${esc(v)};P:${esc(b)};;`;
-      case "tel": return `tel:${v.replace(/\s+/g, "")}`;
-      case "mail": return `mailto:${v}${b.trim() ? `?subject=${encodeURIComponent(b.trim())}` : ""}`;
-      case "wa": return `https://wa.me/${v.replace(/\D+/g, "")}${b.trim() ? `?text=${encodeURIComponent(b.trim())}` : ""}`;
-      case "url": return /^[a-z][a-z0-9+.-]*:/i.test(v) ? v : `https://${v}`;
-      default: return a;
-    }
-  };
+  const payload = () => qrPayload(kind, a, b, sec);
 
   return (
     <PhotoToolShell
@@ -41,7 +28,8 @@ export function QrMakerTool({ language }: { language: Language }) {
       runLabel={{ tr: "QR kodu oluştur", en: "Create QR code" }}
       busyLabel={{ tr: "Oluşturuluyor…", en: "Creating…" }}
       run={async () => {
-        if (!a.trim()) throw new Error(tr ? "user:İçeriği doldurun." : "user:Fill in the content.");
+        const problem = qrInputProblem(kind, a, tr);
+        if (problem) throw new Error(`user:${problem}`);
         const opts = { errorCorrectionLevel: ecc, margin: 2, color: { dark: fg, light: bg } } as const;
         if (svg) {
           const s = await QRCode.toString(payload(), { ...opts, type: "svg" });

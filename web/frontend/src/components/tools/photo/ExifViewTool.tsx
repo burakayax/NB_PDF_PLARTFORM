@@ -23,10 +23,14 @@ export function ExifViewTool({ language }: { language: Language }) {
   const rows = (): [string, string][] => {
     if (!info || !file) return [];
     const { e, p } = info;
+    // Telefon fotoğrafı yan kaydedilip "döndür" işaretiyle gelir: ekranda görünen ölçü yazılır
+    const turned = (e.orientation ?? 1) >= 5;
+    const w = turned ? p.height : p.width;
+    const h = turned ? p.width : p.height;
     const r: [string, string | number | undefined][] = [
       [tr ? "Dosya" : "File", file.name],
       [tr ? "Boyut" : "Size", humanSize(file.size)],
-      [tr ? "En × boy" : "Width × height", p.width && p.height ? `${p.width} × ${p.height} px` : undefined],
+      [tr ? "En × boy" : "Width × height", w && h ? `${w} × ${h} px` : undefined],
       [tr ? "Cihaz" : "Device", [e.make, e.model].filter(Boolean).join(" ")],
       [tr ? "Objektif" : "Lens", e.lens],
       [tr ? "Çekim zamanı" : "Taken", e.dateTime],
