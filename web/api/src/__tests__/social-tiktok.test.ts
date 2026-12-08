@@ -212,7 +212,7 @@ describe("TikTok video yayını", () => {
     socialConfig = { tiktokPublic: false, tiktokBrandOrganic: true };
     await publishToTiktok({ body: "Açıklama", imageUrl: VIDEO, item, secrets });
     expect(initPrivacies).toEqual(["SELF_ONLY"]);
-    expect(initBodies[0]?.post_info).toMatchObject({ brand_organic_toggle: true, brand_content_toggle: false });
+    expect(initBodies[0]?.post_info).toMatchObject({ brand_organic_toggle: true, brand_content_toggle: false, video_cover_timestamp_ms: 2000 });
   });
 
   it("marka işareti ayardan kapatılabilir", async () => {
