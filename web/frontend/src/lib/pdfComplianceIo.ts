@@ -6,6 +6,7 @@
  */
 import type { Limits, PdfFacts } from "./pdfCompliance";
 import { A4_H, A4_W, isA4 } from "./pdfCompliance";
+import { donukCizim, gorunenBoyut } from "./pdfRotatedDraw";
 
 async function loadPdfjs() {
   const lib = await import("pdfjs-dist");
@@ -48,11 +49,14 @@ export async function fixToA4(file: File): Promise<Uint8Array> {
   const src = await PDFDocument.load(await file.arrayBuffer());
   const out = await PDFDocument.create();
   for (const p of src.getPages()) {
-    const { width: w, height: h } = p.getSize();
+    const size = p.getSize();
+    const angle = p.getRotation().angle;
+    // Görünen ölçü: çevrilmiş sayfada en ile boy yer değiştirir.
+    const { en: w, boy: h } = gorunenBoyut(size.width, size.height, angle);
     const embedded = await out.embedPage(p);
     if (isA4(w, h)) {
       const pg = out.addPage([w, h]);
-      pg.drawPage(embedded);
+      pg.drawPage(embedded, donukCizim({ x: 0, y: 0, width: w, height: h }, angle));
       continue;
     }
     const landscape = w > h;
@@ -60,7 +64,7 @@ export async function fixToA4(file: File): Promise<Uint8Array> {
     const ph = landscape ? A4_W : A4_H;
     const k = Math.min(pw / w, ph / h);
     const pg = out.addPage([pw, ph]);
-    pg.drawPage(embedded, { x: (pw - w * k) / 2, y: (ph - h * k) / 2, width: w * k, height: h * k });
+    pg.drawPage(embedded, donukCizim({ x: (pw - w * k) / 2, y: (ph - h * k) / 2, width: w * k, height: h * k }, angle));
   }
   return out.save();
 }
