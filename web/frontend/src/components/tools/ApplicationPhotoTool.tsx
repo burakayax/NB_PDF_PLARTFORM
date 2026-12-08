@@ -32,6 +32,7 @@ import { DropMenu } from "./photo/fields";
 import { PickerButton, PickerDialog, type PickerGroup, type PickerItem } from "../common/PickerDialog";
 import { useToolPageContext } from "../common/toolPageContext";
 import { ToolResultPanel } from "../common/ToolResultPanel";
+import { PhotoNextSteps } from "./photo/PhotoNextSteps";
 import { ValueMomentNudge } from "./ValueMomentNudge";
 import { localizedPath } from "../../seo/enSlugs.mjs";
 import {
@@ -1029,14 +1030,6 @@ function DoneView({ language, rule, prepared, original, originalDims, backToCv, 
       onClick: goCv,
     });
   }
-  next.push({ key: "pdf", icon: FileImage, title: tr ? "Fotoğrafı PDF yap" : "Turn it into a PDF", desc: tr ? "Başvuru için PDF istiyorsa görseli PDF'e çevirin." : "If the application wants a PDF, convert the image.", href: link("image-to-pdf") });
-  if (rule.group === "exam" || rule.group === "public" || rule.group === "school") {
-    next.push({ key: "kontrol", icon: ShieldCheck, title: tr ? "Belgeleriniz PDF ise denetleyin" : "Check your PDF documents", desc: tr ? "E-başvuru uyumluluk kontrolü: boyut ve sayfa sınırını denetler." : "Filing compliance check for size and page limits.", href: link("e-basvuru-uyumluluk") });
-  }
-  if (rule.group === "public" || rule.group === "visa") {
-    next.push({ key: "kimlik", icon: IdCard, title: tr ? "Kimliğinizin ön-arka yüzünü tek sayfaya alın" : "Put your ID front and back on one page", desc: tr ? "Başvurularda sıkça istenen tek sayfa kimlik çıktısı." : "The one-page ID copy that applications often ask for.", href: link("kimlik-karti-tek-sayfa") });
-  }
-
   return (
     <ToolResultPanel
       blob={prepared.blob}
@@ -1065,7 +1058,7 @@ function DoneView({ language, rule, prepared, original, originalDims, backToCv, 
         </p>
       </div>
 
-      <div className="mt-6 text-left">
+      {next.length > 0 && <div className="mt-6 text-left">
         <p className="text-[13px] font-bold uppercase tracking-wide text-slate-400">{tr ? "Sıradaki adım" : "Next step"}</p>
         <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
           {next.map((n) => {
@@ -1102,7 +1095,8 @@ function DoneView({ language, rule, prepared, original, originalDims, backToCv, 
             {tr ? "Fotoğraf CV'ye otomatik aktarılamadı. Önce «İndir» ile kaydedin, sonra CV Oluştur'da fotoğraf alanından ekleyin." : "The photo couldn't be passed to the CV automatically. Download it first, then add it from the CV photo slot."}
           </p>
         )}
-      </div>
+      </div>}
+      <PhotoNextSteps toolId="basvuru-fotografi-hazirla" language={language} outputs={[new File([prepared.blob], outputFileName(rule.id), { type: prepared.blob.type })]} />
       <ValueMomentNudge language={language} source="application_photo_success" />
     </ToolResultPanel>
   );

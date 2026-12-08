@@ -6,6 +6,8 @@ import { WorkspaceUploadField } from "../../common/WorkspaceUploadField";
 import { useToolPageContext } from "../../common/toolPageContext";
 import { ToolResultPanel } from "../../common/ToolResultPanel";
 import { ValueMomentNudge } from "../ValueMomentNudge";
+import { PhotoNextSteps } from "./PhotoNextSteps";
+import { usePhotoHandoff } from "../../../lib/usePhotoHandoff";
 import { PhotoFileCard, PhotoResultSummary, SizeGainTiles } from "./photoKit";
 import { ProBatchHint, ProBatchNotice, ProRemainingCard } from "../ProBatchNotice";
 import { canBatchProcess, useCurrentPlan } from "../../../lib/currentPlan";
@@ -72,6 +74,8 @@ type Props = {
 
 const IMG_ACCEPT = "image/png,image/jpeg,image/jpg,image/webp,image/gif,image/bmp,image/heic,image/heif,.heic,.heif";
 
+const asFile = (o: ShellOut) => new File([o.blob], o.filename, { type: o.blob.type });
+
 export function PhotoToolShell({
   toolId,
   language,
@@ -103,7 +107,7 @@ export function PhotoToolShell({
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<{ i: number; n: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<{ out: ShellOut; ctx: ShellCtx } | null>(null);
+  const [result, setResult] = useState<{ out: ShellOut; ctx: ShellCtx; outputs: File[] } | null>(null);
   const settingsRef = useRef<HTMLDivElement>(null);
   const onFileChangeRef = useRef(onFileChange);
   onFileChangeRef.current = onFileChange;
@@ -159,6 +163,8 @@ export function PhotoToolShell({
     [tr, multiple, files.length],
   );
 
+  usePhotoHandoff(toolId, (incoming) => void addFiles(incoming));
+
   useEffect(() => {
     if (files.length) settingsRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [files.length]);
@@ -189,12 +195,15 @@ export function PhotoToolShell({
     try {
       setBusy(true);
       if (noFile || (optionalFile && !files.length)) {
-        setResult({ out: await run(null, ctx, 0), ctx });
+        const o = await run(null, ctx, 0);
+        setResult({ out: o, ctx, outputs: [asFile(o)] });
       } else if (active.length === 1 || combine) {
-        setResult({ out: await run(active[0]!, ctx, 0), ctx });
+        const o = await run(active[0]!, ctx, 0);
+        setResult({ out: o, ctx, outputs: [asFile(o)] });
       } else {
         const entries: Record<string, Uint8Array> = {};
         const used = new Set<string>();
+        const outputs: File[] = [];
         for (let i = 0; i < active.length; i++) {
           setProgress({ i: i + 1, n: active.length });
           // Tarayıcı ekranı yenileyebilsin (ilerleme sayısı görünsün, sayfa donmasın).
@@ -204,6 +213,7 @@ export function PhotoToolShell({
           let n = 2;
           while (used.has(name)) name = o.filename.replace(/(\.[^.]+)$/, `-${n++}$1`);
           used.add(name);
+          outputs.push(asFile({ ...o, filename: name }));
           entries[name] = new Uint8Array(await o.blob.arrayBuffer());
         }
         const zip = zipSync(entries, { level: 0 });
@@ -214,6 +224,7 @@ export function PhotoToolShell({
             note: tr ? `${active.length} dosya işlendi` : `${active.length} files processed`,
           },
           ctx,
+          outputs,
         });
       }
     } catch (e) {
@@ -257,6 +268,7 @@ export function PhotoToolShell({
           </div>
         )}
         {resultExtra?.(result.out, result.ctx)}
+        <PhotoNextSteps toolId={toolId} language={language} outputs={result.outputs} originals={result.ctx.files} />
         <ProRemainingCard language={language} remaining={files.length - result.ctx.files.length} source={`photo_${toolId}`} />
         <ValueMomentNudge language={language} source={nudge ?? "photo_success"} />
       </ToolResultPanel>

@@ -9,13 +9,15 @@ import type { Language } from "../../i18n/landing";
 import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
 import { PickerDialog, type PickerGroup, type PickerItem } from "../common/PickerDialog";
 import { useToolPageContext } from "../common/toolPageContext";
-import { PhotoFileCard, PhotoResultSummary } from "./photo/photoKit";
+import { PhotoFileCard } from "./photo/photoKit";
 import { ToolResultPanel } from "../common/ToolResultPanel";
 import { ValueMomentNudge } from "./ValueMomentNudge";
 import { extForFormat, ImageDamagedError, type OutputFormat } from "../../lib/imageCompress";
 import { planGeometry, resizeImage, SIZE_PRESETS, type FitMode, type SizePreset } from "../../lib/imageResize";
 import { localizedPath } from "../../seo/enSlugs.mjs";
 import { SameTypeNote } from "./photo/fields";
+import { PhotoNextSteps } from "./photo/PhotoNextSteps";
+import { usePhotoHandoff } from "../../lib/usePhotoHandoff";
 
 const PRESET_GROUPS: { id: SizePreset["group"] | "custom"; tr: string; en: string }[] = [
   { id: "custom", tr: "Kendi ölçüm", en: "My own size" },
@@ -154,6 +156,8 @@ export function ImageResizeTool({ language }: { language: Language }) {
     probe.src = probeUrl;
   }, [tr]);
 
+  usePhotoHandoff("gorsel-boyutlandir", addFiles);
+
   useEffect(() => {
     if (file) settingsRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [file]);
@@ -284,7 +288,6 @@ export function ImageResizeTool({ language }: { language: Language }) {
         processedOnDevice
         onClose={() => setResult(null)}
       >
-        <PhotoResultSummary tr={tr} beforeUrl={previewUrl} afterBlob={result.blob} beforeBytes={result.inBytes} beforeDims={srcDims} />
         {result.upscaled && (
           <p className="ph-alert ph-alert--warn mt-4 text-left">
             {tr
@@ -292,6 +295,7 @@ export function ImageResizeTool({ language }: { language: Language }) {
               : "Your photo was enlarged; up close it may look a little blurry."}
           </p>
         )}
+        <PhotoNextSteps toolId="gorsel-boyutlandir" language={language} outputs={[new File([result.blob], result.filename, { type: result.blob.type })]} originals={file ? [file] : []} />
         <ValueMomentNudge language={language} source="resize_success" />
       </ToolResultPanel>
     );

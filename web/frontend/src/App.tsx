@@ -17,6 +17,7 @@ import {
 import { createPortal } from "react-dom";
 import { lazyWithRetry } from "./lib/lazyWithRetry";
 import { PhotoToolHost, isPhotoHostSlug } from "./components/tools/photo/photoToolHost";
+import { OPEN_PHOTO_TOOL_EVENT } from "./lib/photoNext";
 import { loadLastPhotoTool, loadWorkspaceMedia, saveLastPhotoTool, saveWorkspaceMedia, type WorkspaceMedia } from "./components/dashboard/WorkspaceMediaNav";
 import {
   ModalSkeleton,
@@ -4427,6 +4428,30 @@ function App() {
     setView("web");
     window.scrollTo({ top: 0, behavior: "instant" });
   }
+
+  // Fotoğraf aracının bitiş ekranından sıradaki araca geçiş (dosya bellekte bekler, hedef araç alır).
+  const openNextPhotoToolRef = useRef<(slug: string, count: number) => void>(() => {});
+  const [, setPhotoNavTick] = useState(0);
+  openNextPhotoToolRef.current = (slug, count) => {
+    navigateToTool(slug as FeatureId);
+    window.history.replaceState({}, "", withLangPrefix(`/tools/${slug}`, language));
+    setPhotoNavTick((n) => n + 1);
+    showToast(
+      "success",
+      language === "tr" ? "Fotoğraf taşındı" : "Photo carried over",
+      language === "tr"
+        ? `${count === 1 ? "Fotoğrafınız" : `${count} fotoğraf`} bu araca aktarıldı.`
+        : `${count === 1 ? "Your photo is" : `${count} photos are`} now in this tool.`,
+    );
+  };
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const d = (e as CustomEvent<{ slug: string; count: number }>).detail;
+      openNextPhotoToolRef.current(d.slug, d.count);
+    };
+    window.addEventListener(OPEN_PHOTO_TOOL_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_PHOTO_TOOL_EVENT, onOpen);
+  }, []);
 
   // PDF Merkezi'nde bir araç seçilince: PDF'i koru (IndexedDB) + o araca git.
   async function handlePickFromHub(toolId: string) {

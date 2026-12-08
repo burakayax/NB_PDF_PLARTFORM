@@ -8,6 +8,8 @@ import { useToolPageContext } from "../common/toolPageContext";
 import { PhotoFileCard, PhotoResultSummary, SizeGainTiles } from "./photo/photoKit";
 import { ToolResultPanel } from "../common/ToolResultPanel";
 import { ValueMomentNudge } from "./ValueMomentNudge";
+import { PhotoNextSteps } from "./photo/PhotoNextSteps";
+import { usePhotoHandoff } from "../../lib/usePhotoHandoff";
 import { zipStore } from "../../lib/zipStore";
 import {
   compressImage,
@@ -32,6 +34,7 @@ import { ProBatchHint, ProBatchNotice, ProRemainingCard } from "./ProBatchNotice
 type Format = OutputFormat | "auto";
 type Picked = { id: string; file: File; previewUrl: string };
 type Result = {
+  outputs: File[];
   blob: Blob;
   filename: string;
   count: number;
@@ -150,6 +153,8 @@ export function ImageCompressTool({ language }: { language: Language }) {
     });
   }, [tr]);
 
+  usePhotoHandoff("gorsel-sikistir", addFiles);
+
   const remove = (id: string) =>
     setFiles((prev) => {
       const it = prev.find((p) => p.id === id);
@@ -208,6 +213,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
 
       let outBlob: Blob;
       let filename: string;
+      let outputs: File[];
       if (multi) {
         const entries = await Promise.all(
           outcomes.map(async (o, i) => {
@@ -217,6 +223,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
         );
         outBlob = new Blob([zipStore(entries) as BlobPart], { type: "application/zip" });
         filename = outName;
+        outputs = entries.map((e, i) => new File([outcomes[i]!.blob], e.name, { type: outcomes[i]!.blob.type }));
       } else {
         const single = outcomes[0]!;
         outBlob = single.blob;
@@ -224,6 +231,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
         filename = single.kept
           ? first.name
           : `${(first.name || "gorsel").replace(/\.[^.]+$/, "")}-sikistirilmis.${single.ext}`;
+        outputs = [new File([single.blob], filename, { type: single.blob.type })];
       }
 
       // Kalite bilgisi dürüstlük için taşınır: kullanıcı hedefi tutturmak uğruna
@@ -232,6 +240,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
       setResult({
         blob: outBlob,
         filename,
+        outputs,
         count: active.length,
         inBytes: activeIn,
         outBytes: multi ? outBlob.size : outSum,
@@ -326,6 +335,7 @@ export function ImageCompressTool({ language }: { language: Language }) {
           </p>
         ) : null}
         <ProRemainingCard language={language} remaining={files.length - result.count} source="gorsel-sikistir" />
+        <PhotoNextSteps toolId="gorsel-sikistir" language={language} outputs={result.outputs} originals={files.map((f) => f.file)} />
         <ValueMomentNudge language={language} source="image_compress_success" />
       </ToolResultPanel>
     );
