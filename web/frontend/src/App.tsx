@@ -91,6 +91,9 @@ import { ChangePasswordModal } from "./components/dashboard/ChangePasswordModal"
 import { CheckoutCurrencyProvider } from "./contexts/CheckoutCurrencyContext";
 import { UserProfilePanel } from "./components/dashboard/UserProfilePanel";
 // PDF okuyucu + OCR motorunu çeken ağır bileşenler: ana sayfa açılışında yüklenmesin (yalnızca kullanılınca gelir).
+const ToolAssistant = lazyWithRetry(() =>
+  import("./components/assistant/ToolAssistant").then((m) => ({ default: m.ToolAssistant })),
+);
 const DashboardScannedDocs = lazyWithRetry(() =>
   import("./components/dashboard/DashboardScannedDocs").then((module) => ({
     default: module.DashboardScannedDocs,
@@ -6809,6 +6812,14 @@ function App() {
             />
           </Suspense>
           {scannerAuthOverlay}
+          <Suspense fallback={null}>
+            <ToolAssistant
+              language={language}
+              onOpenTool={navigateToTool}
+              onContact={openContactModal}
+              onOpenPrivacy={() => openLegalPage("privacy")}
+            />
+          </Suspense>
           {/* Toast landing'de de gösterilir: logout sonrası kullanıcı buraya döndüğünde
               "Oturum kapatıldı" bildirimi anında görünür (önceden yalnız giriş ekranında çıkıyordu). */}
           {toast ? (
