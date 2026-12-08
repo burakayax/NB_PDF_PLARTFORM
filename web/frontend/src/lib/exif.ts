@@ -253,3 +253,13 @@ export function writeJpegExifText(bytes: Uint8Array, fields: ExifTextFields): Ui
   out.set(clean.subarray(2), 2 + seg.length);
   return out;
 }
+
+/** Fotoğrafın doğru görünmesi için saat yönünde çevrilmesi gereken açı (EXIF yön bilgisi). */
+export function exifAcisi(data: ArrayBuffer | Uint8Array): number {
+  try {
+    const o = readExif(data instanceof Uint8Array ? data : new Uint8Array(data)).orientation ?? 1;
+    return o === 3 || o === 4 ? 180 : o === 5 || o === 6 ? 90 : o === 7 || o === 8 ? 270 : 0;
+  } catch {
+    return 0;
+  }
+}

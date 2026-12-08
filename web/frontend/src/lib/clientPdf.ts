@@ -13,6 +13,8 @@ import fontkit from "@pdf-lib/fontkit";
 import { zipSync, strToU8 } from "fflate";
 import { PdfEncryptedError } from "./clientPdfCore";
 import { pageFrame, uprightPlacement } from "./pdfPageFrame";
+import { donukCizim, gorunenBoyut } from "./pdfRotatedDraw";
+import { exifAcisi } from "./exif";
 import { PDF_SAVE_OPTIONS } from "./pdfSaveOptions";
 import { birlesikYerImleriniAktar, yerImleriniAktar } from "./pdfOutlines";
 import type { SearchablePage, SignatureItem, AnnotationItem } from "./clientPdfCore";
@@ -186,19 +188,23 @@ export async function imagesToPdf(
       ? await out.embedPng(img.bytes)
       : await out.embedJpg(img.bytes);
 
+    // Telefon fotoğrafı yan kaydedilip "çevirerek göster" notu (EXIF) taşır; PDF bu notu okumaz.
+    const aci = isPng ? 0 : exifAcisi(img.bytes);
+    const gorunen = gorunenBoyut(embedded.width, embedded.height, aci);
+
     if (pageSize === "original") {
       // Çözünürlük biliniyorsa (taranmış TIFF) sayfa gerçek kâğıt ölçüsünde olur: 300 dpi'lik A4 tarama
       // 2480x3508 punto (87x124 cm) değil, 595x842 punto (A4) çıkar. Bilinmiyorsa piksel = punto.
       const k = img.dpi ? 72 / img.dpi : 1;
-      const w = embedded.width * k;
-      const h = embedded.height * k;
+      const w = gorunen.en * k;
+      const h = gorunen.boy * k;
       const page = out.addPage([w, h]);
-      page.drawImage(embedded, { x: 0, y: 0, width: w, height: h });
+      page.drawImage(embedded, donukCizim({ x: 0, y: 0, width: w, height: h }, aci));
       continue;
     }
 
     // Yatay görsel yatay A4'e, dikey görsel dikey A4'e gider.
-    const yatay = embedded.width > embedded.height;
+    const yatay = gorunen.en > gorunen.boy;
     const sayfaW = yatay ? A4_PT.h : A4_PT.w;
     const sayfaH = yatay ? A4_PT.w : A4_PT.h;
     const page = out.addPage([sayfaW, sayfaH]);
@@ -206,17 +212,12 @@ export async function imagesToPdf(
     // Oran korunur, kenarlarda ince bir boşluk bırakılır.
     const bosluk = 18;
     const olcek = Math.min(
-      (sayfaW - bosluk * 2) / embedded.width,
-      (sayfaH - bosluk * 2) / embedded.height,
+      (sayfaW - bosluk * 2) / gorunen.en,
+      (sayfaH - bosluk * 2) / gorunen.boy,
     );
-    const w = embedded.width * olcek;
-    const h = embedded.height * olcek;
-    page.drawImage(embedded, {
-      x: (sayfaW - w) / 2,
-      y: (sayfaH - h) / 2,
-      width: w,
-      height: h,
-    });
+    const w = gorunen.en * olcek;
+    const h = gorunen.boy * olcek;
+    page.drawImage(embedded, donukCizim({ x: (sayfaW - w) / 2, y: (sayfaH - h) / 2, width: w, height: h }, aci));
   }
   markaKunyesi(out);
   return out.save(PDF_SAVE_OPTIONS);
