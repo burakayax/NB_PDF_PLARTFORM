@@ -565,6 +565,7 @@ const pdfInspectionFeatures: FeatureId[] = [
   "resize-pdf",
   "flip-pdf",
   "pdf-yatay-yap",
+  "pdf-tablo-buyut",
   "alternate-mix-pdf",
   "deskew-pdf",
   "pdf-to-pdfa",
@@ -3791,6 +3792,7 @@ function App() {
     "resize-pdf",
     "flip-pdf",
     "pdf-yatay-yap",
+    "pdf-tablo-buyut",
     "deskew-pdf",
     "split",
     "pdf-to-word",
@@ -3810,6 +3812,7 @@ function App() {
     "resize-pdf",
     "flip-pdf",
     "pdf-yatay-yap",
+    "pdf-tablo-buyut",
     "alternate-mix-pdf",
     "deskew-pdf",
     "pdf-to-pdfa",
@@ -9070,6 +9073,46 @@ function App() {
                                 : "Content is never retyped, only moved. Pages that are already landscape are left untouched."}
                             </small>
                           </div>
+                        ) : null}
+
+                        {selectedFeature.id === "pdf-tablo-buyut" ? (
+                          <>
+                            <div className="field field--full">
+                              <span>{language === "tr" ? "Sayfa nasıl olsun?" : "Which page shape?"}</span>
+                              <DropMenu
+                                value={miniOptions.tableOrientation}
+                                onChange={(v) => setMiniOptions((m) => ({ ...m, tableOrientation: v as MiniToolOptions["tableOrientation"] }))}
+                                options={[
+                                  { id: "portrait", text: language === "tr" ? "Dikey sayfa" : "Portrait page", hint: language === "tr" ? "Yazı büyür, sayfa sayısı az artar (önerilen)" : "Bigger text with only a few more pages (recommended)" },
+                                  { id: "landscape", text: language === "tr" ? "Yatay sayfa" : "Landscape page", hint: language === "tr" ? "Yazı en büyük olur, sayfa sayısı daha çok artar" : "Biggest text, noticeably more pages" },
+                                ]}
+                              />
+                            </div>
+                            <div className="field field--full">
+                              <span>{language === "tr" ? "Sütunlardaki boşluklar" : "Empty space inside columns"}</span>
+                              <DropMenu
+                                value={miniOptions.tableTighten ? "tight" : "keep"}
+                                onChange={(v) => setMiniOptions((m) => ({ ...m, tableTighten: v === "tight" }))}
+                                options={[
+                                  { id: "tight", text: language === "tr" ? "Daralt" : "Tighten", hint: language === "tr" ? "Yazı daha da büyür (önerilen)" : "Makes the text even bigger (recommended)" },
+                                  { id: "keep", text: language === "tr" ? "Olduğu gibi kalsın" : "Keep as is", hint: language === "tr" ? "Tablonun görünüşü değişmez" : "The table keeps its original look" },
+                                ]}
+                              />
+                            </div>
+                            <label className="field field--full" style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                              <input
+                                type="checkbox"
+                                checked={miniOptions.tableRepeatHeader}
+                                onChange={(e) => setMiniOptions((m) => ({ ...m, tableRepeatHeader: e.target.checked }))}
+                              />
+                              <span>{language === "tr" ? "İlk satırı (sütun başlıkları) her sayfada tekrarla" : "Repeat the first row (column headings) on every page"}</span>
+                            </label>
+                            <small className="field--full">
+                              {language === "tr"
+                                ? "Satır çizgileri olan tablolarda çalışır, en çok 40 sayfa. Yazılar yeniden yazılmaz."
+                                : "Works on tables with row lines, up to 40 pages. Nothing is retyped."}
+                            </small>
+                          </>
                         ) : null}
 
                         {selectedFeature.id === "flip-pdf" ? (

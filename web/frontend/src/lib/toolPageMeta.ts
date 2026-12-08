@@ -339,6 +339,18 @@ const META: Record<FeatureKey, Record<Language, SeoPair>> = {
         "Place portrait PDF pages onto landscape sheets without just rotating them: text, tables and images stay exactly as they are, laid out in two columns.",
     },
   },
+  "pdf-tablo-buyut": {
+    tr: {
+      title: "PDF tablo büyütme: küçük yazılı tabloyu büyüt | PDF Platform",
+      description:
+        "PDF'teki küçücük tabloyu sayfaya büyütün: kenar ve sütun boşlukları azalır, satırlar bölünmeden yeni sayfalara akar, yazılar yeniden yazılmaz.",
+    },
+    en: {
+      title: "Enlarge a PDF table with tiny text | PDF Platform",
+      description:
+        "Blow a tiny table in a PDF up to fill the page: margins and column gaps shrink, rows flow onto new pages without being cut, nothing is retyped.",
+    },
+  },
   "alternate-mix-pdf": {
     tr: {
       title: "PDF dönüşümlü birleştirme | PDF Platform",

@@ -65,6 +65,7 @@ export const TOOL_SLUGS = [
   "resize-pdf",
   "flip-pdf",
   "pdf-yatay-yap",
+  "pdf-tablo-buyut",
   "alternate-mix-pdf",
   "deskew-pdf",
   "extract-images",

@@ -448,6 +448,20 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
       EN_DOWNLOAD,
     ],
   ),
+  "pdf-tablo-buyut": S(
+    [
+      PICK_TR(),
+      { title: "Sayfa yönünü seç", detail: "«Dikey sayfa» önerilir. Yazı daha da büyük olsun istersen «Yatay sayfa»yı seç." },
+      { title: "«Tabloyu Büyüt» düğmesine bas", detail: "Tablo sayfaya büyütülür, satırlar bölünmeden yeni sayfalara akar. Yazı ve rakamlar yeniden yazılmaz." },
+      TR_DOWNLOAD,
+    ],
+    [
+      PICK_EN(),
+      { title: "Choose the page shape", detail: "«Portrait page» is recommended. Pick «Landscape page» for even bigger text." },
+      { title: "Click «Enlarge Table»", detail: "The table is blown up to the page and rows flow onto new pages without being cut. Nothing is retyped." },
+      EN_DOWNLOAD,
+    ],
+  ),
   "alternate-mix-pdf": S(
     [
       { title: "İki (ya da daha fazla) PDF seç", detail: "İlk seçtiğin belgenin sayfaları 1., 3., 5. sıraya; ikincinin sayfaları 2., 4., 6. sıraya yerleşir." },

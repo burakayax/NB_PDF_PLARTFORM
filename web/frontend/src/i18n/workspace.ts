@@ -23,6 +23,7 @@ export const SIDEBAR_TOOL_ORDER: FeatureKey[] = [
   "resize-pdf",
   "flip-pdf",
   "pdf-yatay-yap",
+  "pdf-tablo-buyut",
   "alternate-mix-pdf",
   "deskew-pdf",
   "form-doldur",
@@ -68,7 +69,7 @@ export const TOOL_CATEGORY_LABELS: Record<
 export const TOOL_CATEGORIES: { id: ToolCategoryId; tools: FeatureKey[] }[] = [
   {
     id: "organize",
-    tools: ["merge", "split", "organize-pdf", "delete-pages", "rotate-pdf", "resize-pdf", "flip-pdf", "pdf-yatay-yap", "alternate-mix-pdf", "sayfa-duzeni"],
+    tools: ["merge", "split", "organize-pdf", "delete-pages", "rotate-pdf", "resize-pdf", "flip-pdf", "pdf-yatay-yap", "pdf-tablo-buyut", "alternate-mix-pdf", "sayfa-duzeni"],
   },
   {
     id: "convert",
@@ -160,6 +161,7 @@ const SB: Record<FeatureKey, { tr: string; en: string }> = {
   "resize-pdf": { tr: "PDF Sayfa Boyutunu Değiştir", en: "Resize PDF Pages" },
   "flip-pdf": { tr: "PDF Çevir (Ayna)", en: "Flip PDF" },
   "pdf-yatay-yap": { tr: "PDF Yatay Yap", en: "PDF to Landscape" },
+  "pdf-tablo-buyut": { tr: "PDF Tablo Büyüt", en: "Enlarge PDF Table" },
   "alternate-mix-pdf": { tr: "PDF Sırayla Birleştir", en: "Alternate & Mix PDF" },
   "deskew-pdf": { tr: "PDF Eğri Taramayı Düzelt", en: "Deskew PDF" },
   "form-doldur": { tr: "PDF Form Doldur", en: "Fill PDF Form" },
@@ -758,6 +760,13 @@ export function featureCopy(
         ? "Dik duran sayfaları yan (yatay) kâğıda yerleştirir; yazılar dönmez, düz okunur."
         : "Puts upright pages onto landscape paper; text stays the right way up.",
       button: tr ? "Yatay Yap" : "Make Landscape",
+    },
+    "pdf-tablo-buyut": {
+      title: tr ? "PDF Tablo Büyüt" : "Enlarge PDF Table",
+      description: tr
+        ? "Küçücük yazılı tabloyu sayfaya büyütür; satırlar bölünmeden sonraki sayfalara akar."
+        : "Blows a tiny-print table up to fill the page; rows flow onto new pages without being cut.",
+      button: tr ? "Tabloyu Büyüt" : "Enlarge Table",
     },
     "alternate-mix-pdf": {
       title: tr ? "PDF Sırayla Birleştir" : "Alternate & Mix PDF",

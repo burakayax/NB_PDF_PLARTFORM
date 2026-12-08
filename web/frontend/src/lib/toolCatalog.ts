@@ -18,7 +18,7 @@ import {
   Shuffle,
   Scaling,
   FlipHorizontal2,
-  RectangleHorizontal,
+  RectangleHorizontal, ZoomIn,
   ArrowRightLeft,
   Camera,
   Combine,
@@ -307,6 +307,11 @@ export const TOOLS: Tool[] = [
     id: "pdf-yatay-yap", cat: "edit", Icon: RectangleHorizontal,
     tr: { name: "PDF Yatay Yap", desc: "Dik duran sayfaları yan (yatay) kâğıda yerleştirir; yazılar dönmez, düz okunur." },
     en: { name: "PDF to Landscape", desc: "Puts upright pages onto landscape paper; text stays the right way up." },
+  },
+  {
+    id: "pdf-tablo-buyut", cat: "edit", Icon: ZoomIn,
+    tr: { name: "PDF Tablo Büyüt", desc: "Küçücük yazılı tabloyu sayfaya büyütür; satırlar bölünmeden sonraki sayfalara akar." },
+    en: { name: "Enlarge PDF Table", desc: "Blows a tiny-print table up to fill the page; rows flow onto new pages without being cut." },
   },
   {
     id: "alternate-mix-pdf", cat: "edit", Icon: Shuffle,
@@ -606,6 +611,7 @@ export const TOOL_HUE: Record<string, HueId> = {
   "resize-pdf": "orange",
   "flip-pdf": "fuchsia",
   "pdf-yatay-yap": "amber",
+  "pdf-tablo-buyut": "sky",
   "alternate-mix-pdf": "violet",
   "deskew-pdf": "cyan",
   "form-doldur": "emerald",

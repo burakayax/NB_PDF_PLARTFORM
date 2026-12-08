@@ -92,6 +92,7 @@ export const TOOL_BOARD: Record<string, PinBoardKey> = {
   "resize-pdf": "pdf-duzenleme",
   "flip-pdf": "pdf-duzenleme",
   "pdf-yatay-yap": "pdf-duzenleme",
+  "pdf-tablo-buyut": "pdf-duzenleme",
   "flatten-pdf": "pdf-duzenleme",
   "grayscale-pdf": "pdf-duzenleme",
   "repair-pdf": "pdf-duzenleme",

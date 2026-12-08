@@ -1027,6 +1027,39 @@ export const TOOL_SEO = {
     ),
   },
 
+  "pdf-tablo-buyut": {
+    tr: T(
+      "PDF Tablo Büyütme — Küçük Yazılı Tabloyu Büyüt",
+      "PDF'teki küçücük tabloyu sayfaya büyütün: kenar ve sütun boşlukları azalır, satırlar bölünmeden yeni sayfalara akar, yazılar yeniden yazılmaz.",
+      "PDF'te Küçük Yazılı Tabloyu Büyütme",
+      "Kontenjan listesi, fiyat tablosu ya da sonuç listesi gibi PDF'lerde tablo çoğu zaman sayfanın ortasında ince ve küçük kalır; yakınlaştırmadan okunmaz. Bu araç tabloyu sayfanın enine büyütür, isterseniz sütunlardaki boşlukları da daraltır ve satırları ortadan bölmeden yeni sayfalara dizer. Belge adı ve sütun başlıkları her sayfada tekrarlanır. Yazılar ve rakamlar yeniden yazılmaz; aslındaki harfler büyütülerek yerleştirilir.",
+      ["pdf tablo büyütme", "pdf yazı büyütme", "pdf'te yazıları büyütme", "pdf tablo yazıları küçük", "pdf sayfaya sığdırma büyütme", "pdf punto büyütme"],
+      [
+        { q: "Yazılarda ya da rakamlarda değişiklik olur mu?", a: "Hayır. İçerik okunup yeniden yazılmaz (OCR ya da yapay zekâ kullanılmaz). Aslındaki harfler büyütülüp yeni sayfaya yerleştirilir." },
+        { q: "Yazı ne kadar büyür?", a: "Tablonun sayfada ne kadar boşluk bıraktığına bağlıdır. Dar bir tabloda dikey sayfada yaklaşık bir buçuk kat, yatay sayfada iki katın üstünde büyüme görülebilir." },
+        { q: "Her PDF'te çalışır mı?", a: "Satır çizgileri olan, metin içeren tablolarda çalışır. Taranmış (resim) belgelerde ve çizgisiz tablolarda çalışmaz; araç bunu açıkça söyler. En çok 40 sayfa işlenir." },
+        { q: "Birleştirilmiş hücreli tablolarda ne olur?", a: "Tablo yine büyütülür, ancak yazıların kesilmemesi için sütun boşlukları daraltılmaz." },
+        { q: "Sayfa sayısı değişir mi?", a: "Evet. Yazı büyüdüğü için satırlar daha fazla sayfaya dağılır. Yatay sayfa seçeneği daha büyük yazı ve daha çok sayfa demektir." },
+        { q: "Bu araç hangi planlarda var?", a: "PDF Tablo Büyüt, Plus, Pro ve İşletme planlarına dahildir." },
+      ],
+    ),
+    en: T(
+      "Enlarge a PDF Table — Make Tiny Table Text Bigger",
+      "Blow a tiny table in a PDF up to fill the page: margins and column gaps shrink, rows flow onto new pages without being cut, nothing is retyped.",
+      "Enlarge a Table with Tiny Text in a PDF",
+      "In quota lists, price lists and result sheets the table often sits small and thin in the middle of the page and cannot be read without zooming. This tool blows the table up to the page width, optionally tightens the empty space inside columns, and flows rows onto new pages without cutting any of them. The document title and column headings repeat on every page. Letters and digits are not retyped; the originals are scaled and placed.",
+      ["enlarge pdf table", "make pdf text bigger", "increase font size pdf table", "pdf table too small", "fit pdf table to page"],
+      [
+        { q: "Can letters or numbers change?", a: "No. Nothing is read and typed again (no OCR, no AI). The original characters are scaled and placed on new pages." },
+        { q: "How much bigger does the text get?", a: "It depends on how much empty space the table leaves. A narrow table can grow about one and a half times on portrait pages and more than twice on landscape pages." },
+        { q: "Does it work on every PDF?", a: "It works on text-based tables with row lines. It does not work on scanned images or tables without lines, and says so clearly. Up to 40 pages." },
+        { q: "What about merged cells?", a: "The table is still enlarged, but column space is not tightened so that no text gets cut." },
+        { q: "Does the page count change?", a: "Yes. Bigger text means rows spread over more pages. Landscape gives bigger text and more pages." },
+        { q: "Which plans include this tool?", a: "Enlarge PDF Table is included in the Plus, Pro and Business plans." },
+      ],
+    ),
+  },
+
   "alternate-mix-pdf": {
     tr: T(
       "PDF Sırayla Birleştirme — sayfaları sırayla serpiştir",
@@ -2520,6 +2553,7 @@ export const RELATED_TOOLS = {
   "resize-pdf": ["compress", "page-numbers", "merge-pdf"],
   "flip-pdf": ["rotate-pdf", "compress", "merge-pdf"],
   "pdf-yatay-yap": ["rotate-pdf", "resize-pdf", "compress", "merge-pdf"],
+  "pdf-tablo-buyut": ["pdf-yatay-yap", "resize-pdf", "compress", "merge-pdf"],
   "alternate-mix-pdf": ["merge-pdf", "organize-pdf", "rotate-pdf", "compress"],
   "deskew-pdf": ["aranabilir-pdf", "rotate-pdf", "compress", "merge-pdf"],
   "extract-images": ["pdf-to-image", "image-to-pdf", "compress", "pdf-to-word"],

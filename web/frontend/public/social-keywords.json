@@ -8009,6 +8009,42 @@
     ],
     "tool": "/tools/pdf-yatay-yap"
   },
+  "https://www.pdfplatform.app/tools/pdf-tablo-buyut": {
+    "tr": [
+      "pdf tablo büyütme",
+      "pdf yazı büyütme",
+      "pdf'te yazıları büyütme",
+      "pdf tablo yazıları küçük",
+      "pdf sayfaya sığdırma büyütme",
+      "pdf punto büyütme"
+    ],
+    "en": [
+      "enlarge pdf table",
+      "make pdf text bigger",
+      "increase font size pdf table",
+      "pdf table too small",
+      "fit pdf table to page"
+    ],
+    "tool": "/tools/pdf-tablo-buyut"
+  },
+  "https://www.pdfplatform.app/en/tools/enlarge-pdf-table": {
+    "tr": [
+      "pdf tablo büyütme",
+      "pdf yazı büyütme",
+      "pdf'te yazıları büyütme",
+      "pdf tablo yazıları küçük",
+      "pdf sayfaya sığdırma büyütme",
+      "pdf punto büyütme"
+    ],
+    "en": [
+      "enlarge pdf table",
+      "make pdf text bigger",
+      "increase font size pdf table",
+      "pdf table too small",
+      "fit pdf table to page"
+    ],
+    "tool": "/tools/pdf-tablo-buyut"
+  },
   "https://www.pdfplatform.app/tools/alternate-mix-pdf": {
     "tr": [
       "pdf dönüşümlü birleştirme",

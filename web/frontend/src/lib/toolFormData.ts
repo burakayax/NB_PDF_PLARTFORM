@@ -25,6 +25,9 @@ export type MiniToolOptions = {
   flipTo: string;
   landscapeLayout: "auto" | "fit" | "split";
   mixReverse: boolean;
+  tableOrientation: "portrait" | "landscape";
+  tableTighten: boolean;
+  tableRepeatHeader: boolean;
 };
 
 export const DEFAULT_MINI_OPTIONS: MiniToolOptions = {
@@ -39,6 +42,9 @@ export const DEFAULT_MINI_OPTIONS: MiniToolOptions = {
   flipTo: "",
   landscapeLayout: "auto",
   mixReverse: false,
+  tableOrientation: "portrait",
+  tableTighten: true,
+  tableRepeatHeader: true,
 };
 
 /** Boş olmayan üst/alt bilgi metinlerini JSON'a çevirir; hiç yoksa "". */
@@ -269,6 +275,14 @@ export function buildToolFormData(
       case "pdf-yatay-yap": {
         const m = s.miniOptions ?? DEFAULT_MINI_OPTIONS;
         formData.append("layout", m.landscapeLayout);
+        if (s.password.trim()) formData.append("password", s.password.trim());
+        break;
+      }
+      case "pdf-tablo-buyut": {
+        const m = s.miniOptions ?? DEFAULT_MINI_OPTIONS;
+        formData.append("orientation", m.tableOrientation);
+        formData.append("tighten", String(m.tableTighten));
+        formData.append("repeat_header", String(m.tableRepeatHeader));
         if (s.password.trim()) formData.append("password", s.password.trim());
         break;
       }

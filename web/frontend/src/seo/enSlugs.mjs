@@ -24,6 +24,7 @@ import { FOTO_EN_SLUGS } from "../blog/blogContentFoto.mjs";
 /** TR araç slug'ı → EN araç slug'ı. Listede olmayan slug zaten İngilizce. */
 export const EN_TOOL_SLUGS = {
   "pdf-yatay-yap": "portrait-to-landscape-pdf",
+  "pdf-tablo-buyut": "enlarge-pdf-table",
   "gorsel-sikistir": "compress-image",
   "gorsel-boyutlandir": "resize-image",
   "basvuru-fotografi-hazirla": "application-photo-maker",

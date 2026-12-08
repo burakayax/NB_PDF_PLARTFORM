@@ -25,6 +25,7 @@ const PDF_TOOL_LABELS_TR: Record<string, string> = {
   "resize-pdf": "PDF Sayfa Boyutunu Değiştir",
   "flip-pdf": "PDF Çevir (Ayna)",
   "pdf-yatay-yap": "PDF Yatay Yap",
+  "pdf-tablo-buyut": "PDF Tablo Büyüt",
   "alternate-mix-pdf": "PDF Sırayla Birleştir",
   "deskew-pdf": "PDF Eğri Taramayı Düzelt",
   "form-doldur": "PDF Form Doldur",
