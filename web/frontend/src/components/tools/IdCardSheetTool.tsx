@@ -210,7 +210,7 @@ export function IdCardSheetTool({ language }: { language: Language }) {
 
   if (result) {
     return (
-      <ToolResultPanel ratingToolSlug="kimlik-karti-tek-sayfa" blob={result} filename="kimlik-on-arka.pdf" language={language} processedOnDevice onClose={finish}>
+      <ToolResultPanel ratingToolSlug="kimlik-karti-tek-sayfa" blob={result} filename={kind === "id3" ? "pasaport.pdf" : mode === "one" ? "kimlik.pdf" : "kimlik-on-arka.pdf"} language={language} processedOnDevice onClose={finish}>
         <p className="ph-result__note mt-4">
           {tr ? "Kimlik sayfanız hazır: belge gerçek boyutunda tek A4 sayfada." : "Your ID page is ready: the document at real size on one A4 page."}
         </p>
