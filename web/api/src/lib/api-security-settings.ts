@@ -53,7 +53,14 @@ function defaultsFromEnv(): ApiSecurityResolved {
  */
 export async function getApiSecurityResolved(): Promise<ApiSecurityResolved> {
   const base = defaultsFromEnv();
-  const siteRaw = await getSetting(SITE_SETTING_KEYS.SITE_SETTINGS);
+  // Veritabanı kısa süre kopsa (bakım/yeniden başlatma) istek sınırı okunamaz; bu durumda
+  // istek hataya düşmesin, hazır varsayılan sınırlarla devam etsin.
+  let siteRaw: unknown;
+  try {
+    siteRaw = await getSetting(SITE_SETTING_KEYS.SITE_SETTINGS);
+  } catch {
+    return base;
+  }
   if (siteRaw == null || typeof siteRaw !== "object" || Array.isArray(siteRaw)) {
     return base;
   }
