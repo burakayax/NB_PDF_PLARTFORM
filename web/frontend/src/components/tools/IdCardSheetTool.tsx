@@ -11,6 +11,8 @@ import { IdCropDialog } from "./IdCropDialog";
 import { DropMenu } from "./photo/fields";
 import { alignmentsConflict, buildIdSheetPdf, CARD_MM, defaultAligns, layoutSheet, sameAlign, type AlignH, type AlignV, type CardKind, type SheetAlign, type SheetAligns, type SheetMode } from "../../lib/idCardSheet";
 import { isTiffFile } from "../../lib/tiffPages";
+import { isHeic } from "../../lib/imageEdit";
+import { OPEN_PHOTO_TOOL_EVENT, setPhotoHandoff } from "../../lib/photoNext";
 import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 
 /** `original`: kullanıcının yüklediği dosya (yeniden kırpmak için), `cropped`: kırpılmış hali. */
@@ -90,6 +92,8 @@ export function IdCardSheetTool({ language }: { language: Language }) {
   const [wmText, setWmText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** Tarayıcının açamadığı HEIC fotoğraf: kullanıcı Resim Dönüştürücü'ye bu dosyayla yönlendirilir. */
+  const [heicFile, setHeicFile] = useState<File | null>(null);
   const [result, setResult] = useState<Blob | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewBusy, setPreviewBusy] = useState(false);
@@ -131,11 +135,18 @@ export function IdCardSheetTool({ language }: { language: Language }) {
     const other = count === 2 ? slots[i === 0 ? 1 : 0]?.original : undefined;
     if (sizeLimit.reject(other ? [other, f] : [f])) return;
     setError(null);
+    setHeicFile(null);
     setCrop({ i, file: f });
   };
   const unreadable = () => {
     const name = crop?.file.name;
+    const bad = crop?.file;
     setCrop(null);
+    if (bad && isHeic(bad)) {
+      setError(null);
+      setHeicFile(bad);
+      return;
+    }
     setError(
       tr
         ? `${name ? `«${name}»` : "Bu fotoğraf"} açılamadı. Dosya bozuk olabilir ya da bu tür tarayıcıda açılmıyor (iPhone HEIC gibi). JPG veya PNG olarak kaydedip tekrar deneyin.`
@@ -389,6 +400,22 @@ export function IdCardSheetTool({ language }: { language: Language }) {
         document.body,
       )}
 
+      {heicFile && (
+        <p className="field--full ph-alert ph-alert--error" role="alert" data-testid="heic-yonlendirme">
+          {tr ? "Bu fotoğraf HEIC türünde, tarayıcınız açamıyor. Önce " : "This photo is a HEIC file your browser cannot open. First convert it to JPG with "}
+          <button
+            type="button"
+            className="tool-name tool-name--link"
+            onClick={() => {
+              setPhotoHandoff("resim-donusturucu", [heicFile]);
+              window.dispatchEvent(new CustomEvent(OPEN_PHOTO_TOOL_EVENT, { detail: { slug: "resim-donusturucu", count: 1 } }));
+            }}
+          >
+            {tr ? "Resim Dönüştürücü" : "Image Converter"}
+          </button>
+          {tr ? " ile JPG yapın. Fotoğrafınız yeniden yüklemeden oraya gider." : ". Your photo goes there without uploading again."}
+        </p>
+      )}
       {error && <p className="field--full ph-alert ph-alert--error" role="alert">{error}</p>}
 
       <button type="button" className="primary-action" data-busy={busy ? "true" : undefined} onClick={() => void run()} disabled={busy || !ready || (wm && !wmText.trim())}>
