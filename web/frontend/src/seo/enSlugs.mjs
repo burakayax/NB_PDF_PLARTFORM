@@ -49,6 +49,7 @@ export const EN_TOOL_SLUGS = {
   "form-doldur": "fill-pdf-form",
   "ustveri-temizle": "remove-pdf-metadata",
   "pdf-qr-ekle": "add-qr-code-to-pdf",
+  "yazi-editoru": "write-pdf-document-editor",
   "pdf-birlestir-icindekiler": "merge-pdf-table-of-contents",
   "sayfa-duzeni": "pdf-page-layout",
   "imza-iste": "request-signature",

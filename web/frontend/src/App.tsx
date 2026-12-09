@@ -402,6 +402,9 @@ const PdfFormFill = lazyWithRetry(() =>
 const PdfMergeTocTool = lazyWithRetry(() =>
   import("./components/tools/PdfMergeTocTool").then((m) => ({ default: m.PdfMergeTocTool })),
 );
+const DocWriterTool = lazyWithRetry(() =>
+  import("./components/tools/docwriter/DocWriterTool").then((m) => ({ default: m.DocWriterTool })),
+);
 const PdfQrTool = lazyWithRetry(() =>
   import("./components/tools/PdfQrTool").then((m) => ({ default: m.PdfQrTool })),
 );
@@ -3397,6 +3400,7 @@ function App() {
         p === "/tools/form-doldur" ||
         p === "/tools/ustveri-temizle" ||
         p === "/tools/pdf-qr-ekle" ||
+        p === "/tools/yazi-editoru" ||
         p === "/tools/pdf-birlestir-icindekiler" ||
         p === "/tools/sayfa-duzeni" ||
         p === "/tools/imza-iste" ||
@@ -6256,6 +6260,15 @@ function App() {
         </GuestSeoToolPage>
       );
     }
+    if (seoSlug === "yazi-editoru") {
+      return (
+        <GuestSeoToolPage slug="yazi-editoru" language={language} onLogin={goLogin} onRegister={goRegister} isAuthenticated={isAuthenticated} onOpenApp={goToWorkspaceApp} userName={user?.name ?? null} overlay={scanTransferModal}>
+          <Suspense fallback={<PageSkeleton />}>
+            <DocWriterTool language={language} accessToken={accessToken} isSignedIn={isAuthenticated} onLogin={goRegister} />
+          </Suspense>
+        </GuestSeoToolPage>
+      );
+    }
     if (seoSlug === "pdf-qr-ekle") {
       return (
         <GuestSeoToolPage slug="pdf-qr-ekle" language={language} onLogin={goLogin} onRegister={goRegister} isAuthenticated={isAuthenticated} onOpenApp={goToWorkspaceApp} userName={user?.name ?? null} overlay={scanTransferModal}>
@@ -7490,6 +7503,7 @@ function App() {
           onOpenSignRequest={demoMenu("imza-iste", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("imza-iste"); setContentPanel("signrequest"); })}
           onOpenMetadata={demoMenu("ustveri-temizle", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("ustveri-temizle"); setContentPanel("metadata"); })}
           onOpenQr={demoMenu("pdf-qr-ekle", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-qr-ekle"); setContentPanel("qr"); })}
+          onOpenDocWriter={demoMenu("yazi-editoru", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("yazi-editoru"); setContentPanel("docwriter"); })}
           onOpenToc={demoMenu("pdf-birlestir-icindekiler", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-birlestir-icindekiler"); setContentPanel("toc"); })}
           onOpenScan={demoMenu("belge-tara", openScannerFromMenu)}
           onScansClick={accessToken ? handleNavScans : undefined}
@@ -7543,6 +7557,7 @@ function App() {
           onOpenSignRequest={demoMenu("imza-iste", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("imza-iste"); setContentPanel("signrequest"); })}
           onOpenMetadata={demoMenu("ustveri-temizle", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("ustveri-temizle"); setContentPanel("metadata"); })}
           onOpenQr={demoMenu("pdf-qr-ekle", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-qr-ekle"); setContentPanel("qr"); })}
+          onOpenDocWriter={demoMenu("yazi-editoru", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("yazi-editoru"); setContentPanel("docwriter"); })}
           onOpenToc={demoMenu("pdf-birlestir-icindekiler", () => { setMergeShareReady(null); setMergeShare(null); pushToolPath("pdf-birlestir-icindekiler"); setContentPanel("toc"); })}
           onOpenScan={demoMenu("belge-tara", openScannerFromMenu)}
           onScansClick={accessToken ? handleNavScans : undefined}
@@ -7689,6 +7704,14 @@ function App() {
                     <PdfMergeTocTool language={language} accessToken={accessToken} initialFile={pendingToolFile} isSignedIn={isAuthenticated} />
                   </Suspense>
                 </ToolPageContext.Provider>
+              </WorkspaceToolShell>
+            ) : null}
+
+            {contentPanel === "docwriter" ? (
+              <WorkspaceToolShell id="yazi-editoru" language={language} full>
+                <Suspense fallback={<PageSkeleton />}>
+                  <DocWriterTool language={language} accessToken={accessToken} isSignedIn={isAuthenticated} />
+                </Suspense>
               </WorkspaceToolShell>
             ) : null}
 

@@ -65,6 +65,7 @@ import {
   ListTree,
   type LucideIcon,
   Gavel,
+  FilePen,
   FileUser,
   UserRound,
   ListChecks,
@@ -152,6 +153,11 @@ export const TOOLS: Tool[] = [
     id: "pdf-duzenle", cat: "edit", Icon: FileType2,
     tr: { name: "PDF Düzenle", desc: "PDF'in içindeki yazıyı siler, düzeltir ya da yerine yenisini yazar." },
     en: { name: "Edit PDF", desc: "Deletes, fixes or replaces the text inside a PDF." },
+  },
+  {
+    id: "yazi-editoru", cat: "edit", Icon: FilePen, account: true,
+    tr: { name: "PDF Yaz (Yazı Editörü)", desc: "Word gibi sıfırdan yaz: tablo, grafik, simge, resim ekle, istediğin yere sürükle; PDF olarak indir." },
+    en: { name: "Write PDF (Document Editor)", desc: "Write from scratch like Word: add tables, charts, symbols and images, drag them anywhere, and download a PDF." },
   },
   {
     id: "cv-olustur", cat: "edit", Icon: FileUser, account: true,
@@ -591,6 +597,7 @@ export const TOOL_HUE: Record<string, HueId> = {
   // Düzenle
   "pdf-duzenle": "amber",
   "cv-olustur": "sky",
+  "yazi-editoru": "violet",
   "pdf-imzala": "rose",
   "pdf-yorumla": "amber",
   merge: "violet",

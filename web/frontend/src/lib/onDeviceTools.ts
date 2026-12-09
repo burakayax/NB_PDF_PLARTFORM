@@ -28,6 +28,7 @@ export const ON_DEVICE_SEO_TOOLS: ReadonlySet<string> = new Set([
   "form-doldur",
   "ustveri-temizle",
   "pdf-qr-ekle",
+  "yazi-editoru",
   "pdf-birlestir-icindekiler",
   "sayfa-duzeni",
   "udf-to-pdf",

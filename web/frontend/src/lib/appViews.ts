@@ -49,6 +49,7 @@ export type ContentPanel =
   | "formfill"
   | "metadata"
   | "qr"
+  | "docwriter"
   | "toc"
   | "layout"
   | "signrequest"

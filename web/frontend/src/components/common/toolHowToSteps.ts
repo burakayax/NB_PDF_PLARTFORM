@@ -342,6 +342,18 @@ export const TOOL_HOW_TO: Record<string, Entry> = {
       EN_DOWNLOAD,
     ],
   ),
+  "yazi-editoru": S(
+    [
+      { title: "Yaz ve biçimlendir", detail: "Sayfaya yazmaya başla; üstteki şeritten yazı tipi, renk, liste ve hizalamayı seç." },
+      { title: "Tablo, grafik, simge, resim ekle", detail: "«Ekle» sekmesinden tablo, grafik ya da simge ekle. Resmi sayfaya sürükleyip bırak; tutup istediğin yere taşı, köşesinden büyüt." },
+      { title: "PDF olarak indir", detail: "Sayfa düzeninden kâğıt boyutunu ve sayfa numarasını ayarla, sonra «PDF olarak indir» düğmesine bas." },
+    ],
+    [
+      { title: "Write and format", detail: "Start typing on the page; use the ribbon on top for fonts, colours, lists and alignment." },
+      { title: "Add tables, charts, symbols, images", detail: "Use the “Insert” tab for a table, chart or symbol. Drag an image onto the page; grab it to move it anywhere and resize from a corner." },
+      { title: "Download as PDF", detail: "Set paper size and page numbers in Page layout, then press “Download as PDF”." },
+    ],
+  ),
   "pdf-qr-ekle": S(
     [
       PICK_TR(),

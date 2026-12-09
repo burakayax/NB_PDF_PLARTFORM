@@ -196,6 +196,7 @@ export function getInitialViewFromLocation(): AppView {
     rawPath === "/tools/form-doldur" ||
     rawPath === "/tools/ustveri-temizle" ||
     rawPath === "/tools/pdf-qr-ekle" ||
+    rawPath === "/tools/yazi-editoru" ||
     rawPath === "/tools/pdf-birlestir-icindekiler" ||
     rawPath === "/tools/imza-iste" ||
     rawPath === "/pdf-api" ||
@@ -309,7 +310,7 @@ export const FULLPAGE_SEO_TOOL_PATHS: ReadonlySet<string> = new Set([
   "/tools/gorsel-boyutlandir", "/tools/basvuru-fotografi-hazirla", "/tools/pdf-kesit-al", "/tools/udf-to-pdf",
   "/tools/txt-to-pdf", "/tools/markdown-to-pdf", "/tools/rtf-to-pdf", "/tools/odt-to-pdf", "/tools/epub-to-pdf", "/tools/pdf-to-epub", "/tools/pdf-to-markdown", "/tools/pdf-to-udf", "/tools/word-to-udf", "/tools/udf-to-word", "/tools/udf-viewer", "/tools/image-to-udf", "/tools/e-basvuru-uyumluluk", "/tools/dilekce-sablonlari", "/tools/kimlik-karti-tek-sayfa", "/tools/pdf-sesli-oku", "/tools/pdf-ust-alt-bilgi", "/tools/tiff-to-pdf",
   "/tools/sayfa-duzeni", "/tools/form-doldur", "/tools/ustveri-temizle",
-  "/tools/pdf-qr-ekle", "/tools/pdf-birlestir-icindekiler",
+  "/tools/pdf-qr-ekle", "/tools/yazi-editoru", "/tools/pdf-birlestir-icindekiler",
   "/tools/imza-iste",
   // Yeni fotoğraf araçları (seo/photoTools.mjs)
   ...PHOTO_TOOL_SLUGS.map((slug) => `/tools/${slug}`),
@@ -329,6 +330,7 @@ export const SPECIAL_TOOL_PANELS: Record<string, ContentPanel> = {
   "form-doldur": "formfill",
   "ustveri-temizle": "metadata",
   "pdf-qr-ekle": "qr",
+  "yazi-editoru": "docwriter",
   "pdf-birlestir-icindekiler": "toc",
   "sayfa-duzeni": "layout",
   "imza-iste": "signrequest",

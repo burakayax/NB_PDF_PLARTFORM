@@ -76,6 +76,7 @@ export const TOOL_SLUGS = [
   "form-doldur",
   "ustveri-temizle",
   "pdf-qr-ekle",
+  "yazi-editoru",
   "pdf-birlestir-icindekiler",
   "pdf-to-pdfa",
   "sayfa-duzeni",

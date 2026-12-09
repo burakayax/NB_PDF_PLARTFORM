@@ -186,6 +186,12 @@ const CUSTOM: Record<string, Benefit[]> = {
     { icon: Zap, tr: "Uygunluk denetimi", trDesc: "Baş oranı, ifade ve ışığı kontrol edip uyarır.", en: "Suitability check", enDesc: "Checks head size, expression and light, and warns you." },
     { icon: Lock, tr: "Fotoğraf cihazından çıkmaz", trDesc: "Yapay zekâ cihazında çalışır; fotoğrafın sunucuya yüklenmez, saklanmaz.", en: "Photo stays on your device", enDesc: "The AI runs on your device; your photo is never uploaded or stored." },
   ],
+  "yazi-editoru": [
+    { icon: Zap, tr: "Word gibi tam donanım", trDesc: "Yazı tipi, renk, liste, tablo, grafik, simge ve resim — hepsi tek ekranda.", en: "Word-like toolkit", enDesc: "Fonts, colours, lists, tables, charts, symbols and images on one screen." },
+    { icon: Zap, tr: "Her şeyi sürükle, istediğin yere koy", trDesc: "Fotoğraf, grafik ve metin kutusunu tutup sayfada istediğin yere taşı, köşeden büyüt.", en: "Drag anything anywhere", enDesc: "Grab a photo, chart or text box, drop it where you want and resize from the corners." },
+    { icon: Zap, tr: "Gerçek, aranabilir PDF", trDesc: "Yazılar seçilebilir ve aranabilir kalır; grafikler bulanıklaşmaz; Türkçe karakterler eksiksiz.", en: "A real, searchable PDF", enDesc: "Text stays selectable and searchable, charts stay sharp, Turkish characters are complete." },
+    { icon: Lock, tr: "Yazdıkların cihazında kalır", trDesc: "Belge tarayıcında hazırlanır; sunucuya gönderilmez.", en: "Your writing stays yours", enDesc: "The document is built in your browser and never sent to a server." },
+  ],
   "cv-olustur": [
     { icon: Zap, tr: "Canlı önizleme, 30 şablon", trDesc: "Yazdıkça CV'niz yanda anında oluşur; Europass tarzı dahil 30 hazır şablon.", en: "Live preview, 30 templates", enDesc: "Your CV builds beside the form as you type; 30 ready templates incl. Europass-style." },
     { icon: Zap, tr: "İşe alım programı kontrolü ve ilan eşleştirici", trDesc: "PDF'inizin başvuru sistemlerince nasıl okunduğunu görün; ilandaki eksik anahtar kelimeleri bulun.", en: "ATS X-ray and job matcher", enDesc: "See how hiring systems read your PDF and find the keywords your CV is missing." },

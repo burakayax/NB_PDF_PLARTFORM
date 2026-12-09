@@ -1447,6 +1447,40 @@ export const TOOL_SEO = {
       ],
     ),
   },
+  "yazi-editoru": {
+    tr: T(
+      "PDF Yaz — Belge Yaz, Tablo ve Grafik Ekle, PDF İndir",
+      "Word'e gerek kalmadan tarayıcıda yazın: tablo, grafik, simge, resim ekleyin, istediğiniz yere sürükleyin, PDF indirin. Cihazınızdan çıkmaz.",
+      "Sıfırdan Belge Yaz ve PDF Olarak İndir",
+      "Elinizde hazır bir dosya yok, doğrudan yazıp PDF üretmek istiyorsunuz: dilekçe, rapor, teklif, ders notu, menü, davetiye. Bu editör Word'ün alışkın olduğunuz araçlarını sunar: yazı tipi, boyut, renk, kalın-italik, listeler, başlıklar, hizalama; birleştirilebilir hücreli tablolar; sütun, çizgi, pasta gibi grafikler; matematik, ok ve para birimi simgeleri; sayfa numarası, üst-alt bilgi ve filigran. Fotoğrafı sayfaya sürükleyip bırakın, tutup istediğiniz yere taşıyın, köşesinden büyütün. Çıktı gerçek, aranabilir bir PDF'tir; Türkçe karakterler eksiksiz basılır ve her şey tarayıcınızda hazırlanır.",
+      ["pdf yazma", "sıfırdan pdf oluştur", "online belge yazma", "tablo grafik ekleyerek pdf yap", "word olmadan pdf yazma", "pdf editör yazı yaz", "ücretsiz belge editörü pdf", "dilekçe yazıp pdf indir", "rapor yazıp pdf yap"],
+      [
+        { q: "Word'e gerek var mı?", a: "Hayır. Yazı yazar, biçimlendirir, tablo ve grafik ekler, doğrudan PDF olarak indirirsiniz; Word'e ya da başka bir programa ihtiyaç yoktur." },
+        { q: "Hangi özellikler var?", a: "Yazı tipi ve boyut, renk, vurgu, kalın/italik/altı çizili, alt-üst simge, listeler ve yapılacaklar listesi, başlıklar, hizalama, satır aralığı, bağlantı, tablolar (hücre birleştirme ve renklendirme), grafikler, simgeler, şekiller, metin kutuları, resimler, sayfa numarası, üst-alt bilgi ve filigran." },
+        { q: "Fotoğrafı istediğim yere koyabilir miyim?", a: "Evet. Fotoğrafı sayfaya sürükleyip bırakın ya da Ekle sekmesinden seçin; tutup sayfada istediğiniz yere taşıyın, köşelerinden büyütün. Dilerseniz metnin içine satır olarak da yerleştirebilirsiniz." },
+        { q: "Grafik nasıl eklenir?", a: "Ekle sekmesinden Grafik'i seçin; türü (sütun, çizgi, pasta vb.) belirleyip veriyi tabloya yazın ya da Excel'den yapıştırın. Grafik PDF'te vektör kalır, bulanıklaşmaz." },
+        { q: "Yazdıklarım sunucuya gönderiliyor mu?", a: "Hayır. Belge tamamen tarayıcınızda hazırlanır; metniniz ve resimleriniz cihazınızdan çıkmaz. Çalışmanız bu cihazda otomatik kaydedilir." },
+        { q: "Türkçe karakterler PDF'te düzgün çıkar mı?", a: "Evet. Yazı tipleri PDF'e gömülür; ğ, ü, ş, ı, ö, ç, İ eksiksiz basılır. Renkli emoji desteklenmez; simge penceresindeki işaretler desteklenir." },
+        { q: "Üye olmam gerekir mi?", a: "Evet, bu araç üyelere açıktır; ücretsiz hesap yeterlidir." },
+      ],
+    ),
+    en: T(
+      "Write PDF — Type, Add Tables and Charts, Download PDF",
+      "Write in your browser without Word: add tables, charts, symbols and images, drag them anywhere, download a PDF. Never leaves your device.",
+      "Write a Document from Scratch and Download It as PDF",
+      "No file to start from — you just want to type and get a PDF: a petition, report, quote, lecture notes, menu or invitation. This editor gives you the tools you know from Word: fonts, sizes, colours, bold and italic, lists, headings, alignment; tables with mergeable cells; column, line and pie charts; maths, arrow and currency symbols; page numbers, headers, footers and a watermark. Drop a photo on the page, grab it to move it anywhere and resize from a corner. The output is a real, searchable PDF with full Turkish character support, built entirely in your browser.",
+      ["write pdf online", "create pdf from scratch", "document editor to pdf", "add table and chart to pdf", "type and download pdf", "free online document writer", "write a report and save as pdf"],
+      [
+        { q: "Do I need Word?", a: "No. You write, format, add tables and charts and download a PDF directly; no Word or other program is needed." },
+        { q: "What features are included?", a: "Fonts and sizes, colours, highlight, bold/italic/underline, sub/superscript, bullet, numbered and to-do lists, headings, alignment, line spacing, links, tables (merge and colour cells), charts, symbols, shapes, text boxes, images, page numbers, headers, footers and a watermark." },
+        { q: "Can I place a photo anywhere?", a: "Yes. Drop a photo on the page or pick it from the Insert tab, then drag it anywhere and resize from the corners. You can also place it inline within the text." },
+        { q: "How do I add a chart?", a: "Choose Chart on the Insert tab, pick the type (column, line, pie…) and type the data or paste it from Excel. Charts stay vector in the PDF and never blur." },
+        { q: "Is my writing sent to a server?", a: "No. The document is built entirely in your browser; your text and images never leave your device. Your work is autosaved on this device." },
+        { q: "Do Turkish characters come out correctly?", a: "Yes. Fonts are embedded in the PDF, so ğ, ü, ş, ı, ö, ç and İ are complete. Colour emoji are not supported; the marks in the symbol dialog are." },
+        { q: "Do I need an account?", a: "Yes, this tool is for members; a free account is enough." },
+      ],
+    ),
+  },
   "pdf-birlestir-icindekiler": {
     tr: T(
       "PDF Birleştir + Tıklanabilir İçindekiler — Yer İmli, Cihazda",
@@ -2520,6 +2554,7 @@ export function getToolSeo(slug, language) {
 /** Araç slug → tematik ilgili araçlar (curated iç link). */
 export const RELATED_TOOLS = {
   "pdf-qr-ekle": ["pdf-yorumla", "page-numbers", "watermark", "compress"],
+  "yazi-editoru": ["pdf-duzenle", "cv-olustur", "page-numbers", "watermark", "word-to-pdf"],
   "pdf-birlestir-icindekiler": ["merge-pdf", "page-numbers", "organize-pdf", "compress"],
   "split-pdf": ["merge-pdf", "organize-pdf", "delete-pages", "rotate-pdf"],
   "merge-pdf": ["pdf-birlestir-icindekiler", "split-pdf", "organize-pdf", "compress", "page-numbers"],

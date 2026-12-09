@@ -2,7 +2,7 @@ import { ACCOUNT_PANEL_TITLES } from "../../lib/accountPaths";
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
-import { ChevronLeft, ChevronRight, Crop, Eraser, FileSearch, FileType2, FileUser, Hash, Highlighter, ImageDown, LayoutGrid, ListTree, Pencil, PenLine, QrCode, Scale, Scaling, ScanFace, ScanLine, Scissors, Search, Send, Sparkles, TextCursorInput, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Crop, Eraser, FilePen, FileSearch, FileType2, FileUser, Hash, Highlighter, ImageDown, LayoutGrid, ListTree, Pencil, PenLine, QrCode, Scale, Scaling, ScanFace, ScanLine, Scissors, Search, Send, Sparkles, TextCursorInput, X } from "lucide-react";
 import type { FeatureKey } from "../../api/subscription";
 import type { UserBalance } from "../../api/entitlement";
 import type { Language } from "../../i18n/landing";
@@ -147,7 +147,7 @@ const SCAN_FAV_ID = "scan-doc";
 const aiFavId = (mode: AiToolMode) => `ai:${mode}`;
 
 /** FeatureKey olmayan, kendi paneliyle açılan araçlar — favori yıldızı + kategori yerleşimi tek yerden. */
-type CustomToolKey = "snip" | "compress-image" | "resize-image" | "application-photo-maker" | "cv" | "udf" | "idcard" | "tts" | "headerfooter" | "tiff" | "docconv" | "searchable" | "formfill" | "metadata" | "layout" | "signrequest" | "qr" | "toc";
+type CustomToolKey = "docwriter" | "snip" | "compress-image" | "resize-image" | "application-photo-maker" | "cv" | "udf" | "idcard" | "tts" | "headerfooter" | "tiff" | "docconv" | "searchable" | "formfill" | "metadata" | "layout" | "signrequest" | "qr" | "toc";
 const CUSTOM_TOOLS: {
   key: CustomToolKey;
   favId: string;
@@ -168,6 +168,7 @@ const CUSTOM_TOOLS: {
   { key: "resize-image", favId: "resize-image", group: "optimize", tr: "Fotoğraf Boyutlandır", en: "Resize Photo", Icon: Scaling, iconClass: "text-cyan-300" },
   { key: "application-photo-maker", favId: "application-photo-maker", group: "optimize", tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker", Icon: ScanFace, iconClass: "text-teal-300" },
   { key: "searchable", favId: "searchable-pdf", group: "convert", tr: "Aranabilir PDF", en: "Searchable PDF", Icon: FileSearch, iconClass: "text-cyan-300" },
+  { key: "docwriter", favId: "yazi-editoru", group: "organize", tr: "PDF Yaz (Yazı Editörü)", en: "Write PDF (Document Editor)", Icon: FilePen, iconClass: "text-violet-300" },
   { key: "cv", favId: "cv-maker", group: "organize", tr: "CV Oluştur", en: "CV Maker", Icon: FileUser, iconClass: "text-sky-300" },
   { key: "layout", favId: "page-layout", group: "organize", tr: "Sayfa Düzeni", en: "Page Layout", Icon: LayoutGrid, iconClass: "text-cyan-300" },
   { key: "formfill", favId: "form-fill", group: "annotate", tr: "Form Doldur", en: "Fill Form", Icon: TextCursorInput, iconClass: "text-cyan-300" },
@@ -229,6 +230,7 @@ type DashboardSidebarProps = {
   onOpenMetadata?: () => void;
   onOpenQr?: () => void;
   onOpenToc?: () => void;
+  onOpenDocWriter?: () => void;
   onOpenDocConv?: () => void;
   /** Belge Tara aracını aç (kamerayla tarama — cihazda). */
   onOpenScan?: () => void;
@@ -303,6 +305,7 @@ export function DashboardSidebar({
   onOpenMetadata,
   onOpenQr,
   onOpenToc,
+  onOpenDocWriter,
   onOpenDocConv,
   contentPanel,
   overlay = false,
@@ -358,6 +361,7 @@ export function DashboardSidebar({
     metadata: onOpenMetadata,
     qr: onOpenQr,
     toc: onOpenToc,
+    docwriter: onOpenDocWriter,
     docconv: onOpenDocConv,
   };
   const favCustomTools = CUSTOM_TOOLS.filter((t) => customHandlers[t.key] && isFavorite(t.favId));
@@ -1050,6 +1054,7 @@ export function DashboardSidebarMobileLauncher({
   onOpenMetadata,
   onOpenQr,
   onOpenToc,
+  onOpenDocWriter,
   onOpenDocConv,
   contentPanel,
   aiMode,
@@ -1083,6 +1088,8 @@ export function DashboardSidebarMobileLauncher({
       ? tr ? "Form Doldur" : "Fill Form"
       : contentPanel === "signrequest"
       ? tr ? "İmza İste" : "Request Signature"
+      : contentPanel === "docwriter"
+      ? tr ? "PDF Yaz (Yazı Editörü)" : "Write PDF (Document Editor)"
       : contentPanel === "qr"
       ? tr ? "PDF'ye QR Kod Ekle" : "Add QR Code to PDF"
       : contentPanel === "docconv"
@@ -1155,6 +1162,7 @@ export function DashboardSidebarMobileLauncher({
     metadata: onOpenMetadata,
     qr: onOpenQr,
     toc: onOpenToc,
+    docwriter: onOpenDocWriter,
     docconv: onOpenDocConv,
   };
   const favCustomTools = CUSTOM_TOOLS.filter((t) => customHandlers[t.key] && isFavorite(t.favId));

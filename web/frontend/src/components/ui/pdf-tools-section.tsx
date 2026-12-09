@@ -42,6 +42,7 @@ const SEO_SLUG_TOOLS = new Set<string>([
   "sozlesme-denetci",
   "ai-fotograf-studyosu",
   "cv-olustur",
+  "yazi-editoru",
   "taranmis-pdf-ocr",
   "aranabilir-pdf",
   "belge-tara",
