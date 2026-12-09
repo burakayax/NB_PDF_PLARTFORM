@@ -67,6 +67,17 @@ type AuthResponse = {
   user: AuthUser;
 };
 
+/** Yönetici hesabı: ilk adım geçildi, oturum AÇILMADI; e-posta kodu istenir. */
+export class AdminChallengeError extends Error {
+  constructor(
+    public readonly pendingToken: string,
+    public readonly email: string,
+    public readonly cooldownSeconds: number,
+  ) {
+    super("Admin e-posta doğrulaması gerekli.");
+  }
+}
+
 export type RegisterResponse = {
   message: string;
   verificationRequired: true;
@@ -230,6 +241,10 @@ export async function loginAuthUser(email: string, password: string, isAdmin = f
     throw new Error("Login response was empty.");
   }
   setCaptchaNeeded(false);
+  const ch = response as unknown as { twoFactorRequired?: boolean; pendingToken?: string; email?: string; cooldownSeconds?: number };
+  if (ch.twoFactorRequired && ch.pendingToken) {
+    throw new AdminChallengeError(ch.pendingToken, ch.email ?? "", ch.cooldownSeconds ?? 60);
+  }
   return response;
 }
 

@@ -27,6 +27,8 @@ import { hashPassword, verifyPassword } from "../../lib/password.js";
 import { prisma } from "../../lib/prisma.js";
 import { resolveRoleFromEmail } from "../../lib/role-policy.js";
 import { isAdminUser } from "../../lib/user-role.js";
+import { adminPasswordLoginAllowed, hasValidProof, isAdmin2faEnabled } from "./admin-2fa.service.js";
+import { getSettingDirect, setSetting } from "../../lib/site-config.service.js";
 import { ensureDesktopDeviceAccess } from "../device/device.service.js";
 import { normalizeEmailForStorage } from "../../lib/email-identity-normalize.js";
 import { normalizeToE164 } from "../../lib/phone-e164.js";
@@ -234,7 +236,26 @@ export type OturumBilgisi = {
   userAgent?: string | null;
   ip?: string | null;
   isDesktop?: boolean;
+  /** Yenileme isteğindeki "yönetici kodu doğrulandı" kanıt çerezi (yalnız ADMIN için aranır). */
+  adminProof?: string;
 };
+
+/**
+ * ADMIN hesabı için ilk adım (Google/şifre) geçildi ama e-posta kodu henüz doğrulanmadı:
+ * OTURUM AÇILMAZ. Çağıran kodu yollayıp "bekleyen doğrulama" yanıtı verir.
+ */
+export class AdminSecondFactorRequired extends Error {
+  constructor(
+    public readonly user: Pick<User, "id" | "email">,
+    public readonly rememberMe: boolean,
+  ) {
+    super("Admin second factor required");
+  }
+}
+
+function adminNeedsSecondFactor(user: Pick<User, "role" | "email">): boolean {
+  return isAdmin2faEnabled() && (user.role === "ADMIN" || isAdminUser(user));
+}
 
 /**
  * Sınırı aşan EN ESKİ oturumları kapatır (en son kullanılana dokunmaz).
@@ -268,7 +289,13 @@ async function issueSession(
   bilgi: OturumBilgisi,
   rotateFrom?: { id: string; persistent: boolean; absoluteExpiresAt: Date | null },
   rememberMe?: boolean,
+  adminVerified = false,
 ): Promise<AuthSessionResult | null> {
+  // Tek geçit: kod doğrulanmadan ADMIN için erişim belirteci / yenileme çerezi ÜRETİLMEZ.
+  if (!adminVerified && !rotateFrom && adminNeedsSecondFactor(user)) {
+    throw new AdminSecondFactorRequired(user, rememberMe ?? true);
+  }
+  // Yenileme: refreshSession kanıt çerezini zaten denetledi (rotateFrom varken buraya ancak oradan gelinir).
   // Yenileme oturum SAYISINI değiştirmez; yalnız yeni giriş sınırı zorlar.
   if (!rotateFrom) await eskiOturumlariBudaOturum(user.id);
 
@@ -347,8 +374,9 @@ async function createSession(
   isDesktop = false,
   bilgi: OturumBilgisi = {},
   rememberMe?: boolean,
+  adminVerified = false,
 ): Promise<AuthSessionResult> {
-  return (await issueSession(user, isDesktop, bilgi, undefined, rememberMe))!;
+  return (await issueSession(user, isDesktop, bilgi, undefined, rememberMe, adminVerified))!;
 }
 
 /** İade hakkı hangi hesabın ödemesine bakar: ekip üyesinde yok, yöneticide paket sahibi. */
@@ -835,6 +863,13 @@ export async function loginUser(
     throw new HttpError(401, "Invalid email or password.");
   }
 
+  // ADMIN hesabı yalnız Google ile girer (şifreyle giriş kapalı; yalnız geliştirmede bayrakla açılır).
+  // Şifre kapısı 2FA acil anahtarından BAĞIMSIZDIR: ADMIN_2FA_DISABLED şifreyle girişi açmaz.
+  if ((user.role === "ADMIN" || isAdminUser(user)) && !adminPasswordLoginAllowed()) {
+    authLog.warn("login rejected: admin password login disabled", { userId: user.id });
+    throw new HttpError(401, "Invalid email or password.");
+  }
+
   if (!user.passwordHash) {
     authLog.warn("login failed: oauth-only account", {
       userId: user.id,
@@ -912,6 +947,16 @@ export async function refreshSession(
 
   if (!storedToken) {
     throw new HttpError(401, "Session refresh token has expired.");
+  }
+
+  // ADMIN: yenileme de kod doğrulanmış tarayıcı kanıtı ister; yoksa oturum kapatılır (çalıntı yenileme anahtarı işe yaramaz).
+  {
+    const sahip = await prisma.user.findUnique({ where: { id: storedToken.userId }, select: { role: true, email: true } });
+    if (sahip && adminNeedsSecondFactor(sahip) && !hasValidProof(bilgi.adminProof, storedToken.userId)) {
+      authLog.warn("refresh rejected: admin without 2fa proof", { userId: storedToken.userId });
+      await prisma.refreshToken.updateMany({ where: { id: storedToken.id, revokedAt: null }, data: { revokedAt: new Date() } });
+      throw new HttpError(401, "Session was ended. Please sign in again.");
+    }
   }
 
   /**
@@ -1656,4 +1701,34 @@ export async function kapatDigerOturumlar(
     data: { revokedAt: new Date() },
   });
   return sonuc.count;
+}
+
+/** Kod doğrulandıktan sonra ADMIN için asıl oturumu açar (tek giriş noktası). */
+export async function completeAdminLogin(
+  userId: string,
+  rememberMe: boolean,
+  bilgi: OturumBilgisi = {},
+): Promise<AuthSessionResult> {
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!user || !user.isVerified || !adminNeedsSecondFactor(user)) {
+    throw new HttpError(401, "Doğrulama oturumunun süresi doldu. Lütfen yeniden giriş yapın.");
+  }
+  return createSession(user, false, bilgi, rememberMe, true);
+}
+
+const ADMIN_REVOKE_FLAG = "admin2fa.legacySessionsRevoked.v1";
+
+/**
+ * Tek seferlik geçiş: kod-öncesi dönemden kalan TÜM ADMIN yenileme anahtarlarını iptal eder.
+ * Sunucu açılışında otomatik çalışır; bayrak yazıldığı için bir daha tekrarlamaz.
+ */
+export async function revokeLegacyAdminSessionsOnce(): Promise<number> {
+  if (await getSettingDirect(ADMIN_REVOKE_FLAG)) return 0;
+  const r = await prisma.refreshToken.updateMany({
+    where: { revokedAt: null, user: { role: "ADMIN" } },
+    data: { revokedAt: new Date() },
+  });
+  await setSetting(ADMIN_REVOKE_FLAG, { at: new Date().toISOString(), revoked: r.count });
+  authLog.info("admin legacy sessions revoked", { count: r.count });
+  return r.count;
 }

@@ -1,4 +1,5 @@
 import { registerDemoJobs } from "./jobs/demoJobs.js";
+import { cloudflareIpMiddleware } from "./lib/client-ip.js";
 import compression from "compression";
 import cookieParser from "cookie-parser";
 import cors from "cors";
@@ -86,6 +87,8 @@ if (trust === "true" || trust === "1") {
 } else if (env.NODE_ENV === "production") {
   app.set("trust proxy", 1);
 }
+// Her şeyden ÖNCE: hız sınırı / günlük / güvenlik kodu req.ip'yi gerçek ziyaretçi adresi olarak görsün.
+app.use(cloudflareIpMiddleware);
 
 if (env.NODE_ENV === "production") {
   app.use(

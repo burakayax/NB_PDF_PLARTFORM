@@ -380,6 +380,8 @@ export function isPublicApiPath(method: string, path: string): boolean {
     if (p === "/auth/register" && method === "POST") return true;
     if ((p === "/auth/login" || p === "/auth/nbadmin") && method === "POST") return true;
     if (p === "/auth/refresh" && method === "POST") return true;
+    // Yönetici girişinin 2. adımı: oturum henüz yok; "bekleyen doğrulama" belirteci + e-posta kodu ile çalışır.
+    if ((p === "/auth/admin-2fa/verify" || p === "/auth/admin-2fa/resend") && method === "POST") return true;
     if (p === "/auth/logout" && method === "POST") return true;
     if (p === "/auth/google" && method === "GET") return true;
     if (p === "/auth/google/callback" && method === "GET") return true;

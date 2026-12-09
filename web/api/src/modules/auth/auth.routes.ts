@@ -31,7 +31,7 @@ import {
 } from "../email/marketing-consent.controller.js";
 import { deleteAccountLimiter, forgotPasswordLimiter, loginLimiter, registerLimiter, resendVerificationLimiter } from "./auth.rate-limit.js";
 import {
-  adminTwoFactorSendController,
+  adminTwoFactorResendController,
   adminTwoFactorStatusController,
   adminTwoFactorVerifyController,
 } from "./admin-2fa.controller.js";
@@ -58,8 +58,9 @@ authRouter.post("/login", loginLimiter, asyncHandler(loginController));
 authRouter.post("/nbadmin", loginLimiter, asyncHandler(loginController));
 // Yönetici ikinci doğrulama (e-posta kodu): durum / kod gönder / kodu doğrula.
 authRouter.get("/admin-2fa/status", requireAuth, asyncHandler(adminTwoFactorStatusController));
-authRouter.post("/admin-2fa/send", csrfOriginCheck, requireAuth, loginLimiter, asyncHandler(adminTwoFactorSendController));
-authRouter.post("/admin-2fa/verify", csrfOriginCheck, requireAuth, loginLimiter, asyncHandler(adminTwoFactorVerifyController));
+// Kod, hesaba GİRİŞİN parçasıdır: oturum yokken "bekleyen doğrulama" belirteciyle çalışır.
+authRouter.post("/admin-2fa/resend", loginLimiter, asyncHandler(adminTwoFactorResendController));
+authRouter.post("/admin-2fa/verify", loginLimiter, asyncHandler(adminTwoFactorVerifyController));
 authRouter.post("/refresh", csrfOriginCheck, asyncHandler(refreshController));
 authRouter.post("/logout", csrfOriginCheck, asyncHandler(logoutController));
 // Kimlik doğrulama gerektiren endpoint'lere açık requireAuth eklendi (defense-in-depth).
