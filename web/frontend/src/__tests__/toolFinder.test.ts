@@ -6,6 +6,8 @@ import { TOOLS } from "../lib/toolCatalog";
 
 /** [ziyaretçinin cümlesi, ilk sırada beklenen araç] */
 const CASES: [string, string][] = [
+  ["PDF dosyam var içerisinde fotoğrafları almak istiyorum", "extract-images"],
+  ["pdf içindeki resimleri kaydetmek", "extract-images"],
   ["Elimde bir pdf dosyası var bundaki sayfaları ayrı ayrı almak istiyorum", "split"],
   ["pdf sayfa ayırma", "split"],
   ["pdf'i ikiye bölmek istiyorum", "split"],

@@ -81,6 +81,8 @@ export const PHRASES: Record<string, string[]> = {
   "extract-images": [
     "resim|foto|gorsel cikar|cikart|cikarma|ayikla", "icindeki|icinden|icerisindeki resim|foto|gorsel", "pdften|pdfden resim|foto|gorsel al|kaydet|indir",
     "extract image|photo|picture",
+    "icinde|icerisinde|icindeki|icinden|icerisindeki resim|resimleri|foto|fotograf|fotograflari|gorsel|gorselleri", "pdf resimleri|fotograflari|gorselleri|resimlerini|fotograflarini al|almak|cikar|kaydet|indir|kopyala",
+    "images|photos|pictures from|in|inside|out pdf", "save|get|take|grab|download images|photos|pictures pdf",
   ],
   "page-numbers": [
     "sayfa numara|numarasi|numaralandir", "numara ekle|ver|koy", "page number",
