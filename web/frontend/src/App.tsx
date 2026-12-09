@@ -10020,6 +10020,9 @@ function App() {
         {contactModalEl}
 
         {scanTransferModal}
+        <Suspense fallback={null}>
+          <ToolAssistant language={language} autoOpen={false} onOpenTool={navigateToTool} onContact={openContactModal} onOpenPrivacy={() => openLegalPage("privacy")} />
+        </Suspense>
       </div>
     </CheckoutCurrencyProvider>
   );
