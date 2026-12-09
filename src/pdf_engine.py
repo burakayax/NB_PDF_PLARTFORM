@@ -625,7 +625,7 @@ def _is_scanned_pdf(pdf_path: str, password: Optional[str] = None) -> bool:
         scanned_pages = 0
         for i in range(n):
             # Sayfa taranmış mı: görsel var AND metin çok az (sayfa başına <30 karakter)
-            if r.has_images(i) and r.text_len(i) < 30:
+            if r.has_images(i) and r.visible_text_len(i) < 30:
                 scanned_pages += 1
         return scanned_pages >= max(1, n * 0.5)
 
