@@ -24,7 +24,7 @@ export function RawPreviewTool({ language }: { language: Language }) {
       busyLabel={{ tr: "Çıkarılıyor…", en: "Extracting…" }}
       run={async (file) => {
         const jpg = extractLargestJpeg(new Uint8Array(await file!.arrayBuffer()));
-        if (!jpg) throw new Error(tr ? "user:Bu dosyada gömülü JPG önizleme bulunamadı. Dosya RAW değil ya da bozuk olabilir." : "user:No embedded JPG preview found in this file. It may not be a RAW file or it may be damaged.");
+        if (!jpg) throw new Error(tr ? "user:Bu RAW dosyasında makinenin hazırladığı JPG resim yok, bu yüzden bu araçla çevrilemiyor. Dosyanız bozuk değil; bu araç yalnızca makinenin dosyaya koyduğu hazır JPG'yi çıkarabilir (eski makinelerin dosyalarında bu bulunmayabilir)." : "user:This RAW file has no ready-made JPG from the camera, so this tool cannot convert it. Your file is not damaged; the tool can only extract the JPG a camera embeds (older cameras often do not include one).");
         try { const bmp = await createImageBitmap(new Blob([jpg as BlobPart], { type: "image/jpeg" })); bmp.close(); }
         catch { throw new Error(tr ? "user:Gömülü önizleme açılamadı." : "user:The embedded preview could not be opened."); }
         return { blob: new Blob([jpg as BlobPart], { type: "image/jpeg" }), filename: `${baseName(file!.name)}.jpg` };
