@@ -57,6 +57,7 @@ export function DocWriterTool({ language }: Props) {
   const [err, setErr] = useState<string | null>(null);
   const [result, setResult] = useState<{ blob: Blob; name: string } | null>(null);
   const [pages, setPages] = useState(1);
+  const [showGuides, setShowGuides] = useState(true);
   const [find, setFind] = useState<null | { q: string; r: string }>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -517,10 +518,28 @@ export function DocWriterTool({ language }: Props) {
               {Array.from({ length: pages }, (_, i) => (
                 <div key={i} className="dw-guide" style={{ top: `${mt + (i + 1) * ch}pt` }}><span>Sayfa {i + 1} sonu</span></div>
               ))}
-              {settings.headerText && <div className="dw-hf" style={{ top: `${Math.max(8, mt / 2 - 6)}pt`, left: `${ml}pt`, right: `${settings.margins.right * MM_TO_PT}pt` }}>{settings.headerText}</div>}
-              {(settings.footerText || settings.pageNumbers !== "none") && (
-                <div className="dw-hf" style={{ top: `${mt + ch + settings.margins.bottom * MM_TO_PT / 2 - 6}pt`, left: `${ml}pt`, right: `${settings.margins.right * MM_TO_PT}pt` }}>
-                  {settings.footerText}{settings.pageNumbers !== "none" && <div style={{ textAlign: settings.pageNumberAlign }}>{settings.pageNumbers === "n" ? "1" : settings.pageNumbers === "page-n" ? "Sayfa 1" : settings.pageNumbers === "n-of-m" ? `1 / ${pages}` : `Sayfa 1 / ${pages}`}</div>}
+              {showGuides && <div className="dw-margins" style={{ left: `${ml}pt`, top: `${mt}pt`, width: `${cw}pt`, height: `${pages * ch}pt` }} aria-hidden />}
+              <input
+                className="dw-hf dw-hf-in"
+                aria-label="Üst bilgi"
+                placeholder="Üst bilgi eklemek için tıklayın"
+                value={settings.headerText}
+                maxLength={200}
+                onChange={(ev) => patchSettings({ headerText: ev.target.value })}
+                style={{ top: `${Math.max(8, mt / 2 - 8)}pt`, left: `${ml}pt`, width: `${cw}pt` }}
+              />
+              <input
+                className="dw-hf dw-hf-in"
+                aria-label="Alt bilgi"
+                placeholder="Alt bilgi eklemek için tıklayın"
+                value={settings.footerText}
+                maxLength={200}
+                onChange={(ev) => patchSettings({ footerText: ev.target.value })}
+                style={{ top: `${mt + ch + Math.max(4, (settings.margins.bottom * MM_TO_PT) / 2 - 14)}pt`, left: `${ml}pt`, width: `${cw}pt` }}
+              />
+              {settings.pageNumbers !== "none" && (
+                <div className="dw-hf" style={{ top: `${mt + ch + Math.max(4, (settings.margins.bottom * MM_TO_PT) / 2 - 14) + 14}pt`, left: `${ml}pt`, width: `${cw}pt`, textAlign: settings.pageNumberAlign }}>
+                  {settings.pageNumbers === "n" ? "1" : settings.pageNumbers === "page-n" ? "Sayfa 1" : settings.pageNumbers === "n-of-m" ? `1 / ${pages}` : `Sayfa 1 / ${pages}`}
                 </div>
               )}
               {settings.watermark.trim() && <div className="dw-watermark" style={{ top: `${mt + ch / 2}pt` }}>{settings.watermark}</div>}
@@ -591,6 +610,7 @@ export function DocWriterTool({ language }: Props) {
         <span>{words} kelime</span>
         <span>{chars} karakter</span>
         <span className="hidden sm:inline">Kenar kılavuzları yaklaşıktır; kesin görünüm için PDF'i indirip açın.</span>
+        <label className="flex items-center gap-1.5"><input type="checkbox" checked={showGuides} onChange={(ev) => setShowGuides(ev.target.checked)} />Kenar kılavuzları</label>
         <span className="ml-auto flex items-center gap-2">
           <button type="button" className="rounded px-1.5 hover:bg-white/10" onClick={() => setZoom((z) => Math.max(0.4, Math.round((z - 0.1) * 10) / 10))} aria-label="Uzaklaştır">−</button>
           <input type="range" min={40} max={200} value={Math.round(zoom * 100)} onChange={(ev) => setZoom(Number(ev.target.value) / 100)} className="w-28" aria-label="Yakınlaştırma" />

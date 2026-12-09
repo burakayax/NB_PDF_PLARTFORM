@@ -57,7 +57,12 @@
 .dw-pagebreak::before, .dw-pagebreak::after { content: ""; flex: 1; border-top: 1pt dashed #9ca3af; }
 .dw-guide { position: absolute; left: 0; right: 0; border-top: 1px dashed #c4b5fd; pointer-events: none; z-index: 5; }
 .dw-guide span { position: absolute; right: 6px; top: 2px; font: 600 8px/1 sans-serif; color: #a78bfa; background: #fff; padding: 1px 4px; }
-.dw-hf { position: absolute; font: 9pt "Carlito", sans-serif; color: #6b7280; pointer-events: none; z-index: 5; }
+.dw-hf { position: absolute; font: 9pt "Carlito", sans-serif; color: #6b7280; z-index: 6; }
+.dw-hf-in { background: transparent; border: 1px dashed transparent; border-radius: 2px; padding: 1px 3px; outline: none; box-sizing: border-box; height: 14pt; }
+.dw-hf-in:hover, .dw-hf-in:focus { border-color: #c4b5fd; background: rgba(245, 243, 255, 0.7); }
+.dw-hf-in::placeholder { color: transparent; }
+.dw-hf-in:hover::placeholder, .dw-hf-in:focus::placeholder { color: #a78bfa; }
+.dw-margins { position: absolute; border: 1px dashed rgba(124, 58, 237, 0.28); pointer-events: none; z-index: 5; box-sizing: border-box; }
 .dw-watermark { position: absolute; left: 0; right: 0; text-align: center; font: 700 72pt "Carlito", sans-serif; color: rgba(0, 0, 0, 0.07); transform: translateY(-50%) rotate(-45deg); pointer-events: none; z-index: 4; white-space: nowrap; overflow: hidden; }
 .dw-layer { position: absolute; pointer-events: none; height: 0; }
 .dw-float.is-selected { outline: 1.5px solid #7c3aed; }
