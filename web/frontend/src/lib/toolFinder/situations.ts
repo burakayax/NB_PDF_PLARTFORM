@@ -278,4 +278,14 @@ export const SITUATIONS: Situation[] = [
     en: "You can use the site right away in your phone's browser, no install needed. If you like, “Install the app” adds it to your home screen like an app.",
     tools: [],
   },
+  {
+    id: "create-from-scratch",
+    phrases: [
+      "sifirdan pdf|belge|dokuman", "bos pdf|sayfa|belge", "yazi =yazip pdf", "=yazip pdf", "direkt|dogrudan pdf yazmak|olusturmak|hazirlamak|yazabilir",
+      "pdf|belge|yazi sifirdan|bastan", "create|write|make pdf scratch", "blank pdf", "type text pdf",
+    ],
+    tr: "Sitede boş bir sayfaya yazıp doğrudan PDF üreten bir araç yok. Şu yollar var:\n• Metni Not Defteri'nde ya da Word'de yazın, sonra Word'den PDF'e ile PDF yapın. Düz metin (.txt) kaydederseniz TXT'den PDF'e de olur.\n• Özgeçmiş için CV Oluştur, dilekçe için Dilekçe Şablonları doğrudan PDF verir.\n• Zaten bir PDF'iniz varsa PDF Düzenle ile üstüne yazabilirsiniz.",
+    en: "There's no tool here where you type on a blank page and get a PDF directly. Your options:\n• Write the text in Notepad or Word, then use Word to PDF (or TXT to PDF if you save plain text).\n• Create CV and Petition Templates produce a PDF directly.\n• If you already have a PDF, Edit PDF lets you write on it.",
+    tools: ["word-to-pdf", "txt-to-pdf", "cv-olustur", "dilekce-sablonlari", "pdf-duzenle"],
+  },
 ];
