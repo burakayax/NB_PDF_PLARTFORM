@@ -178,7 +178,7 @@ function medianCutPalette(rgba: Uint8ClampedArray, maxColors: number): Uint8Arra
   const keys = [...counts.keys()];
   if (keys.length === 0) keys.push(0);
   const rgbOf = (k: number) => [((k >> 10) & 31) << 3 | 4, ((k >> 5) & 31) << 3 | 4, (k & 31) << 3 | 4];
-  let boxes: number[][] = [keys];
+  const boxes: number[][] = [keys];
   while (boxes.length < maxColors) {
     // En çok pikseli olan ve bölünebilen kutuyu böl
     let bi = -1, best = 0;

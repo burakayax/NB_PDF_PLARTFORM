@@ -5,6 +5,7 @@
  * burada böyle bir hata, video üretilmeden önce testi düşürür.
  */
 import { describe, expect, it } from "vitest";
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — jsdom'un tip paketi kurulu değil
 import { JSDOM, VirtualConsole } from "jsdom";
 // @ts-expect-error — tip tanımı olmayan üretim betiği
