@@ -1,6 +1,7 @@
 /**
  * ARAÇ BULUCU ROBOT — ziyaretçi ne yapmak istediğini yazar, doğru araca yönlendirilir.
- * Yapay zekâ yoktur; eşleştirme tarayıcıda yapılır ve yazılan metin hiçbir yere gönderilmez.
+ * Yapay zekâ yoktur; eşleştirme tarayıcıda yapılır. Yalnız ANLAŞILAMAYAN cümleler (kişisel veri izi
+ * taşımayanlar) isimsiz olarak deftere yazılır; Patron panelden bunları araca bağlar (bkz. assistantApi.ts).
  */
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, SendHorizontal, X } from "lucide-react";
@@ -11,6 +12,7 @@ import { trackGAEvent } from "../../lib/analytics";
 import { ON_DEVICE_TOOLS } from "../../lib/onDeviceTools";
 import { HUES, TOOLS, TOOL_HUE, type Tool } from "../../lib/toolCatalog";
 import { accessLine } from "../../lib/toolFinder/access";
+import { loadLearnedRules, reportMiss } from "../../lib/toolFinder/assistantApi";
 import { findTools } from "../../lib/toolFinder/engine";
 import { NOT_OFFERED, type TopicId } from "../../lib/toolFinder/lexicon";
 import { SITUATIONS } from "../../lib/toolFinder/situations";
@@ -123,6 +125,10 @@ export function ToolAssistant({ language, onOpenTool, onContact, onOpenPrivacy }
   }, [mode, plans]);
 
   useEffect(() => {
+    if (mode === "open") void loadLearnedRules();
+  }, [mode]);
+
+  useEffect(() => {
     if (mode !== "open") return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     window.addEventListener("keydown", onKey);
@@ -176,7 +182,9 @@ export function ToolAssistant({ language, onOpenTool, onContact, onOpenPrivacy }
 
   const answer = (text: string): Omit<Message, "id" | "from"> => {
     const result = findTools(text);
-    // Yazılan metin gönderilmez; yalnız sonucun türü sayılır (robot ne sıklıkla anlayamıyor?).
+    // Google Analytics'e yazılan metin gitmez; yalnız sonucun türü sayılır.
+    // Robot anlayamazsa cümle, panelde Patron'a gösterilmek üzere isimsiz deftere yazılır.
+    if (result.kind === "none" || result.kind === "guess") reportMiss(text);
     trackGAEvent("assistant_query", { result: result.kind, tool: result.kind === "tools" ? result.ids[0] : undefined });
     switch (result.kind) {
       case "tools":
@@ -338,6 +346,11 @@ export function ToolAssistant({ language, onOpenTool, onContact, onOpenPrivacy }
               <SendHorizontal className="h-5 w-5" aria-hidden="true" />
             </button>
           </form>
+          <p className="px-3 pb-2 text-[11px] leading-snug text-slate-500">
+            {tr
+              ? "Anlayamadığım sorular, robotu geliştirmek için isimsiz kaydedilir. Lütfen kişisel bilgi yazmayın."
+              : "Questions I can't answer are saved anonymously to improve the assistant. Please don't type personal information."}
+          </p>
         </section>
       )}
     </div>

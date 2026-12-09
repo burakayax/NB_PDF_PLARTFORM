@@ -140,6 +140,7 @@ const READ_TIER_PREFIXES = [
   "/auth/sessions",
   "/auth/me",
   "/tool-rating/",
+  "/assistant/rules",
   "/entitlement/balance",
   "/subscription/current",
   "/subscription/status",

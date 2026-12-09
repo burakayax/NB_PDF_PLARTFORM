@@ -107,6 +107,7 @@ import {
   type AdminTabId,
   type PanelPageId,
 } from "./shell/panelNav";
+import { AssistantMissesTab } from "./assistant/AssistantMissesTab";
 import { ToolRatingsTab } from "./ratings/ToolRatingsTab";
 import { UserJourneyTab } from "./journey/UserJourneyTab";
 import { ConsentLogTab } from "./compliance/ConsentLogTab";
@@ -532,6 +533,7 @@ export function AdminPanel({
         {tab === "blocked" ? <BlockedEmailsTab accessToken={accessToken} /> : null}
         {tab === "analytics" ? <AnalyticsTab accessToken={accessToken} overview={overview} uiMode={uiMode} /> : null}
         {tab === "ratings" ? <ToolRatingsTab accessToken={accessToken} /> : null}
+        {tab === "assistant" ? <AssistantMissesTab accessToken={accessToken} /> : null}
         {tab === "journeys" ? <UserJourneyTab accessToken={accessToken} /> : null}
         {tab === "consents" ? <ConsentLogTab accessToken={accessToken} /> : null}
         {tab === "autoheal" ? (

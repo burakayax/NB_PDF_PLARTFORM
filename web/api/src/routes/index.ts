@@ -27,6 +27,8 @@ import { creditCheckoutRouter } from "../modules/credit-checkout/credit-checkout
 import { aiRouter } from "../modules/ai/ai.routes.js";
 import { apiKeysRouter } from "../modules/api-keys/api-keys.routes.js";
 import { emailRouter } from "../modules/email/email.routes.js";
+import { assistantAdminRouter } from "../modules/assistant/assistant.admin.routes.js";
+import { assistantRouter } from "../modules/assistant/assistant.routes.js";
 import { toolRatingAdminRouter } from "../modules/tool-rating/tool-rating.admin.routes.js";
 import { emailComplianceAdminRouter } from "../modules/email/email-compliance.admin.routes.js";
 import { toolRatingRouter } from "../modules/tool-rating/tool-rating.routes.js";
@@ -93,6 +95,7 @@ apiRouter.use("/access", accessRouter);
 // Sosyal medya otomasyonu admin yolunun ALTINDA duruyor: hem Vite vekili
 // (/api/admin* → auth API) hem de paneldeki admin istemcisi bu önekle çalışıyor.
 apiRouter.use("/admin/tool-ratings", toolRatingAdminRouter);
+apiRouter.use("/admin/assistant", assistantAdminRouter);
 apiRouter.use("/admin/email-compliance", emailComplianceAdminRouter);
 apiRouter.use("/admin/social", socialRouter);
 apiRouter.use("/admin/guest-compress", guestCompressAdminRouter);
@@ -124,6 +127,7 @@ apiRouter.use("/payments", paymentsRouter);
 apiRouter.use("/license", licenseRouter);
 apiRouter.use("/subscription", subscriptionRouter);
 apiRouter.use("/tool-rating", toolRatingRouter);
+apiRouter.use("/assistant", assistantRouter);
 apiRouter.use("/user", userRouter);
 // İmza istekleri: /signatures oturum ister, /sign bağlantı anahtarıyla gelir.
 apiRouter.use("/signatures", signatureRouter);

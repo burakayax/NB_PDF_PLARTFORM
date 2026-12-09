@@ -244,9 +244,25 @@ function guessTools(tokens: string[]): string[] {
 
 const MIN_SCORE = 0.95;
 
+// ── Panelden öğretilen kurallar: "bu cümle şu araca gitsin" ─────────────────
+export type LearnedRule = { phrase: string; toolIds: string[] };
+let learned: { phrase: string; ids: string[] }[] = [];
+
+/** Sunucudan gelen kuralları hazırlar; silinmiş bir aracı gösteren kural atlanır. */
+export function setLearnedRules(rules: LearnedRule[]): void {
+  const known = new Set(TOOLS.map((t) => t.id));
+  learned = rules
+    .map((r) => ({ phrase: tokenize(r.phrase).join(" "), ids: r.toolIds.filter((id) => known.has(id)) }))
+    .filter((r) => r.phrase && r.ids.length > 0);
+}
+
 export function findTools(text: string): FinderResult {
   const tokens = tokenize(text);
   if (tokens.length === 0) return { kind: "none" };
+
+  // Patron'un öğrettiği kural her şeyden önce gelir.
+  const taught = learned.map((r) => ({ r, score: phraseScore(tokens, r.phrase) })).filter((x) => x.score > 0).sort((a, b) => b.score - a.score)[0];
+  if (taught) return { kind: "tools", ids: taught.r.ids };
 
   for (const [id, entry] of Object.entries(NOT_OFFERED) as [NotOfferedId, (typeof NOT_OFFERED)[NotOfferedId]][]) {
     if (entry.phrases.some((p) => phraseScore(tokens, p) > 0)) return { kind: "not-offered", id, ids: entry.instead };

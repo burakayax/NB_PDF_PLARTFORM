@@ -1039,6 +1039,24 @@ model SocialExclusion {
   @@map("social_exclusions")
 }
 
+/// Robotun anlayamadığı sorular + Patron'un "bu soru şu araca gitsin" kuralları.
+/// KİŞİSEL VERİ YOK: yalnız (maskelenmiş) soru metni ve sayaç tutulur; kullanıcı, IP, çerez saklanmaz.
+/// status: open (karar bekliyor) | mapped (araca bağlandı, robot kullanır) | ignored (yok sayıldı).
+model AssistantMiss {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  text      String
+  count     Int      @default(1)
+  status    String   @default("open")
+  phrase    String   @default("")
+  toolIds   String   @default("") @map("tool_ids")
+  createdAt DateTime @default(now()) @map("created_at")
+  lastAt    DateTime @default(now()) @map("last_at")
+
+  @@index([status, count])
+  @@map("assistant_misses")
+}
+
 /// Bir yazı için bulunmuş anahtar kelimeler — yazı başına BİR kez araştırılır.
 /// NEDEN ÖNBELLEK: Eski yazılar tekrar gündeme geldiğinde aynı araştırmayı
 /// yeniden yapmak hem para hem de gereksiz gecikme demek. Terimler `ttlDays`

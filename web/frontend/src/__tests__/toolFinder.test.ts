@@ -17,7 +17,6 @@ const CASES: [string, string][] = [
   ["sayfalar yan duruyor", "rotate-pdf"],
   ["pdf döndürme ve kaydetme", "rotate-pdf"],
   ["pdf boyutu küçültme 1 mb olarak", "compress"],
-  ["dosyam çok büyük mail ile gönderemiyorum", "compress"],
   ["pdf sıkıştır", "compress"],
   ["compress pdf", "compress"],
   ["pfd kucultme", "compress"],
@@ -134,6 +133,23 @@ describe("araç bulucu", () => {
     ["elimde kağıt evrak var", "paper-to-digital"],
     ["çok fazla dosya göndereceğim", "many-files"],
     ["sınava çalışıyorum", "study"],
+    ["yazdıramıyorum yazıcı hata veriyor", "cannot-print"],
+    ["dosya maile sığmıyor", "email-too-big"],
+    ["pdf çok yavaş açılıyor", "slow-to-open"],
+    ["taradığım dosya çok büyük", "scan-too-big"],
+    ["tarama eğri çıktı", "bad-scan"],
+    ["dosyam çok büyük mail ile gönderemiyorum", "email-too-big"],
+    ["içinde kelime arayamıyorum", "search-in-scan"],
+    ["sözleşmeyi anlamıyorum imzalamadan önce kontrol etmek istiyorum", "contract-risk"],
+    ["form doldurmam lazım", "fill-form"],
+    ["dilekçe yazmam lazım", "petition"],
+    ["uyap yükleyemiyorum", "uyap-upload"],
+    ["e-devlet dosya kabul etmiyor", "official-upload"],
+    ["çift taraflı taradım sayfalar ayrı", "duplex-scan"],
+    ["boş sayfaları silmek istiyorum", "blank-pages"],
+    ["belgeye onaylandı damgası basmak istiyorum", "stamp-approved"],
+    ["gözlerim yoruluyor dinlemek istiyorum", "eyes-tired"],
+    ["telefon uygulaması var mı", "mobile-app"],
   ])("dert cümlesi: %s → %s", (text, id) => {
     expect(findTools(text)).toMatchObject({ kind: "advice", id });
   });
@@ -176,5 +192,17 @@ describe("araç bulucu", () => {
       }
     }
     expect(misses).toEqual([]);
+  });
+});
+
+describe("panelden öğretilen kurallar", () => {
+  it("öğretilen cümle araca gider, benzer yazım da yakalanır; sıfırlanınca kaybolur", async () => {
+    const { setLearnedRules } = await import("../lib/toolFinder/engine");
+    expect(findTools("faturamı kâğıda dökemiyorum").kind).toBe("none");
+    setLearnedRules([{ phrase: "faturamı kâğıda dökemiyorum", toolIds: ["merge", "silinmis-arac"] }]);
+    const r = findTools("Faturami kagida dokemiyorum!");
+    expect(r.kind === "tools" ? r.ids : r).toEqual(["merge"]);
+    setLearnedRules([]);
+    expect(findTools("faturamı kâğıda dökemiyorum").kind).toBe("none");
   });
 });

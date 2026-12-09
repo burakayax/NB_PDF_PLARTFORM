@@ -20,6 +20,7 @@ export type AdminTabId =
   | "settings-advanced"
   | "analytics"
   | "ratings"
+  | "assistant"
   | "blocked"
   | "journeys"
   | "consents"
@@ -48,6 +49,7 @@ export const PANEL_PAGES: PanelPage[] = [
       { id: "users", label: "Kullanıcılar" },
       { id: "demo", label: "Demo hesapları" },
       { id: "ratings", label: "Puan ve yorumlar" },
+      { id: "assistant", label: "Robot soruları" },
       { id: "blocked", label: "Engellenenler" },
     ],
   },
@@ -114,6 +116,7 @@ const LEAF_TO_PAGE: Record<AdminTabId, PanelPageId> = {
   users: "musteriler",
   demo: "musteriler",
   ratings: "musteriler",
+  assistant: "musteriler",
   blocked: "musteriler",
   payments: "satislar",
   packages: "satislar",
