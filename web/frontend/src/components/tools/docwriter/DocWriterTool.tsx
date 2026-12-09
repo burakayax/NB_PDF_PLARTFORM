@@ -307,6 +307,7 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
   const e = editor;
   const ts = e.getAttributes("textStyle") as Record<string, string | undefined>;
   const inTable = e.isActive("table");
+  const activeTab: Tab = tab === "table" && !inTable ? "home" : tab;
   const curStyle = e.isActive("heading", { level: 1 }) ? "h1" : e.isActive("heading", { level: 2 }) ? "h2" : e.isActive("heading", { level: 3 }) ? "h3" : e.isActive("heading", { level: 4 }) ? "h4" : e.isActive("blockquote") ? "quote" : e.isActive("codeBlock") ? "code" : "p";
   const curFont = FONTS.find((f) => ts.fontFamily && ts.fontFamily.replace(/["']/g, "").toLowerCase().startsWith(f.id.toLowerCase()))?.id ?? settings.defaultFont;
   const curSize = ts.fontSize ? parseFloat(ts.fontSize) : settings.defaultSize;
@@ -345,8 +346,8 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
         <div className="flex items-center gap-1 border-b border-white/10 px-2 pt-1.5">
           <button type="button" onClick={onClose} className="mr-2 mb-1 inline-flex items-center gap-1 rounded-md bg-white/10 px-2.5 py-1.5 text-xs font-medium text-slate-100 hover:bg-white/15" title="Editörden çık (çalışmanız kaydedilir)"><ArrowLeft className="h-3.5 w-3.5" />Çık</button>
           <span className="mr-3 hidden text-sm font-semibold text-white sm:inline">PDF Yaz</span>
-          {([["home", "Giriş"], ["insert", "Ekle"], ["table", "Tablo"], ["page", "Sayfa düzeni"]] as [Tab, string][]).map(([id, label]) => (
-            <button key={id} type="button" onClick={() => setTab(id)} className={`rounded-t-md px-3 py-1.5 text-xs font-medium ${tab === id ? "bg-slate-800 text-white" : "text-slate-400 hover:text-slate-200"}`}>{label}{id === "table" && inTable ? " •" : ""}</button>
+          {([["home", "Giriş"], ["insert", "Ekle"], ["table", "Tablo düzeni"], ["page", "Sayfa düzeni"]] as [Tab, string][]).filter(([id]) => id !== "table" || inTable).map(([id, label]) => (
+            <button key={id} type="button" onClick={() => setTab(id)} className={`rounded-t-md px-3 py-1.5 text-xs font-medium ${activeTab === id ? (id === "table" ? "bg-violet-600/30 text-violet-100" : "bg-slate-800 text-white") : id === "table" ? "text-violet-300 hover:text-violet-100" : "text-slate-400 hover:text-slate-200"}`}>{label}</button>
           ))}
           <div className="ml-auto flex items-center gap-1 pb-1">
             <Btn icon={<Search className="h-4 w-4" />} title="Bul ve değiştir (Ctrl+F)" onClick={() => setFind((f) => (f ? null : { q: "", r: "" }))} active={!!find} />
@@ -358,7 +359,7 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
         </div>
 
         <div className="flex min-h-[64px] items-stretch overflow-x-auto bg-slate-800/60 px-1 py-1.5">
-          {tab === "home" && (
+          {activeTab === "home" && (
             <>
               <Group title="Geri al">
                 <Btn icon={<Undo2 className="h-4 w-4" />} title="Geri al (Ctrl+Z)" disabled={!e.can().undo()} onClick={() => run.undo().run()} />
@@ -395,7 +396,7 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
             </>
           )}
 
-          {tab === "insert" && (
+          {activeTab === "insert" && (
             <>
               <Group title="Tablolar">
                 <Menu icon={<Table2 className="h-5 w-5" />} label="Tablo">{(close) => <TableGrid onPick={(r, c) => { run.insertTable({ rows: r, cols: c, withHeaderRow: true }).run(); close(); setTab("table"); }} />}</Menu>
@@ -439,7 +440,7 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
             </>
           )}
 
-          {tab === "table" && (
+          {activeTab === "table" && (
             <>
               <Group title="Satır">
                 <Btn wide icon={<BetweenHorizontalStart className="h-5 w-5" />} label="Üste ekle" disabled={!inTable} onClick={() => run.addRowBefore().run()} />
@@ -464,7 +465,7 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
             </>
           )}
 
-          {tab === "page" && (
+          {activeTab === "page" && (
             <>
               <Group title="Sayfa">
                 <Sel title="Kâğıt" value={settings.size} onChange={(v: PageSizeId) => patchSettings({ size: v })} width="w-44" options={(Object.keys(PAGE_SIZES) as PageSizeId[]).map((k) => ({ value: k, label: PAGE_SIZES[k].label }))} />
