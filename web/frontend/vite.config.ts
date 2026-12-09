@@ -250,6 +250,8 @@ export default defineConfig(({ command, mode, isPreview }) => {
     "payments",
     // Arac puanlama — misafire acik, kimlik API'sinde.
     "tool-rating",
+    // Araç asistanı (robot) — anlayamadığı soruları yazar, öğretilmiş kuralları okur.
+    "assistant",
   ];
   // "org" düz önek olursa "/api/organize-pdf" de üyelik sunucusuna gider; yalnız tam yol eşleşsin.
   const saasKey = (p: string) => (p === "org" ? "^/api/org([/?]|$)" : `/api/${p}`);
