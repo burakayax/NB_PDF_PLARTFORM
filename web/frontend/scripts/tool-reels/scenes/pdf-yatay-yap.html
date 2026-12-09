@@ -1,62 +1,92 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* PERDE: dikey sayfa sunum perdesinde minik kalır; ikiye bölününce yatay sayfalara yayılır. */
-.perde{position:absolute;left:60px;top:760px;width:960px;height:560px;border-radius:18px;background:#000;border:8px solid #3f3f46;overflow:hidden}.dk{position:absolute;width:340px;height:520px;background:#fff;color:#0b1220;overflow:hidden}.yt{position:absolute;width:900px;height:500px;background:#fff;color:#0b1220;padding:44px 60px;overflow:hidden}
+/* BICIM: yatay-seritler */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#1c1917;color:#fafaf9;font-family:PJS,sans-serif}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300;color:#fafaf9}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#haplar{position:absolute;inset:0;z-index:90;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0e9f6e;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#cap{position:absolute;left:70px;top:200px;z-index:70;max-width:940px;font-size:58px;line-height:1.14;font-weight:800;letter-spacing:-1.6px}
+#cap b{color:#fbbf24}#cap em{font-style:normal;color:#fb7185}
+.x{position:absolute;opacity:0;background:#e11d48;color:#fff;font-size:34px;font-weight:800;padding:10px 22px;border-radius:12px;z-index:62;white-space:nowrap}
+.ok{background:#0e7a52}
+.uy{position:absolute;left:70px;right:70px;opacity:0;background:#fff3c4;border:4px solid #f0b400;color:#6b4700;border-radius:18px;padding:18px 26px;font-size:30px;font-weight:800;line-height:1.3;z-index:60}
+#son{position:absolute;inset:0;z-index:100;display:none;background:#1c1917}
+#sk{position:absolute;left:80px;right:80px;top:460px;height:770px;padding:56px;background:#fff;color:#0f172a;border-radius:40px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+#sk .ad{font-size:88px;line-height:1.04;font-weight:800;letter-spacing:-3px}
+#sk .tx{margin-top:26px;font-size:40px;font-weight:700;line-height:1.32;opacity:.85}
+#sk .gz{margin-top:26px;font-size:40px;font-weight:800;line-height:1.3;color:#0e9f6e}
+#sonsite{position:absolute;left:80px;top:1275px;font-size:52px;font-weight:800;padding:20px 48px;border-radius:99px;background:#fbbf24;color:#1c1917}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#1c1917;color:#fafaf9}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:32px;font-weight:800;letter-spacing:10px;color:#fcd34d}
+#vBuyuk{position:absolute;left:0;right:0;top:238px;text-align:center;font-size:140px;font-weight:800;letter-spacing:-4px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:40px;font-weight:700;color:#fcd34d}
+#vCta{position:absolute;left:0;right:0;top:1480px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;font-size:37px;font-weight:800;padding:28px 40px;background:#fbbf24;color:#1c1917;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+#vBag{position:absolute;left:0;right:0;top:1596px;font-size:36px;font-weight:700;opacity:0;text-align:center;color:#fcd34d}
+#vAdres{position:absolute;left:170px;right:170px;top:1650px;height:112px;border-radius:99px;font-size:50px;font-weight:800;padding:24px 0;text-align:center;background:#fff;color:#111}
+.scr{position:absolute;left:80px;top:620px;width:920px;height:540px;background:#000;border:10px solid #44403c;border-radius:18px;z-index:10;overflow:hidden;opacity:0}
+.pgd{position:absolute;left:300px;top:0;width:300px;height:520px;background:#fff;color:#0c0a09;padding:24px;overflow:hidden}
+.pgd h4{font-size:26px;font-weight:900}.pgd p{margin-top:12px;font-size:20px;font-weight:700;line-height:1.5}
+.pgl{position:absolute;left:0;top:0;width:900px;height:520px;background:#fff;color:#0c0a09;padding:40px 52px;display:flex;gap:56px;opacity:0}
+.pgl div{flex:1}.pgl h4{font-size:46px;font-weight:900}.pgl p{margin-top:16px;font-size:34px;font-weight:700;line-height:1.5}
+#cut{position:absolute;left:300px;width:300px;top:258px;border-top:6px dashed #fb7185;opacity:0;z-index:9}
+.ch{position:absolute;top:1440px;width:420px;height:104px;border-radius:26px;background:#292524;color:#d6d3d1;font-size:38px;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0;z-index:50}
+.vk{position:absolute;left:90px;width:900px;height:100px;border-radius:14px;background:#292524;border:3px solid #fbbf24;font-size:40px;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0;white-space:nowrap}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<div class="scr" id="scr"><div class="pgd" id="pgd"><h4>Bahçe Planı</h4><p>• Sebze alanı<br>• Oturma köşesi<br>• Yağmur suyu deposu</p><h4 style="margin-top:30px">Takvim</h4><p>• Mart: toprak<br>• Nisan: ekim<br>• Haziran: hasat</p></div><div id="cut"></div><div class="pgl" id="pgl"><div><h4>Bahçe Planı</h4><p>• Sebze alanı<br>• Oturma köşesi<br>• Yağmur suyu deposu</p></div><div><h4>Takvim</h4><p>• Mart: toprak hazırlığı<br>• Nisan: ekim<br>• Haziran: ilk hasat</p></div></div></div>
+<div class="ch" id="c0" style="left:80px">Sığdır</div><div class="ch" id="c1" style="left:580px">İkiye böl</div>
+<div class="x" id="x0" style="left:150px;top:1230px">✕ Arka sıra hiçbir şey okuyamıyor</div>
+<div class="x ok" id="ok" style="left:150px;top:1300px">✓ Arka sıradan da okunuyor</div>
+<div class="uy" id="u0" style="top:1480px">⚠ Bölme yerini kontrol et; yazılar yeniden dizilmez.</div>
+<div id="cap"></div>
+<div id="son"><div id="sk"><div class="ad">PDF<br>Yatay Yap</div><div class="tx">Dikey sayfaları yatay kâğıda yerleştir ya da ikiye bölerek çevir.</div><div class="gz">PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.</div></div><div id="sonsite">pdfplatform.app</div></div>
+<div id="vitrin"><div id="vUst">YATAY SUNUM</div><div id="vBuyuk"><span id="vSay">0</span> araç</div><div id="vAlt">tek sitede, tarayıcında</div><div id="vRows"></div><div id="vCta"><span>↗ Sunum yapacak birine gönder</span></div><div id="vBag"></div><div id="vAdres"></div></div>
+<div id="haplar"><span style="left:60px;top:1640px">✓ PDF'in bizden silinir</span><span style="left:560px;top:1640px">✓ Sendeki dosya kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
 <script>
-const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
-const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
-const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
-const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
-const UST = '<div style="font-size:44px;font-weight:900">Mahalle Bahçesi Planı</div><div style="margin-top:26px;font-size:32px;font-weight:700;line-height:1.8">• Sebze alanı<br>• Oturma köşesi<br>• Yağmur suyu deposu</div>';
-const ALT = '<div style="font-size:44px;font-weight:900">Takvim</div><div style="margin-top:26px;font-size:32px;font-weight:700;line-height:1.8">• Mart: toprak hazırlığı<br>• Nisan: ekim<br>• Haziran: ilk hasat</div>';
-const DIKEY = (st) => `<div class="dk" style="${st}"><div style="padding:24px;transform-origin:0 0;transform:scale(.42);width:760px">${UST}<div style="height:60px"></div>${ALT}</div></div>`;
-const PERDE = (ic) => `<div class="perde">${ic}</div><div class="k" style="left:500px;top:1320px;width:80px;height:150px;background:#3f3f46"></div>`;
-KIT.kur({
-  ad: "PDF Yatay Yap",
-  renk: {"zemin":"#111111","yazi":"#ffffff","vurgu":"#7dd3fc","kotu":"#fb7185","leke":"rgba(125,211,252,.12)","vzemin":"linear-gradient(#0c4a6e,#041824)","vyazi":"#ffffff","vvurgu":"#0ea5e9"},
-  html: `
-  
-  ${SAH(0.3, 6.4, "alt", PERDE(DIKEY("left:302px;top:12px")))}
-  ${SAH(6.5, 9.4, "sag", PERDE('<div style="position:absolute;left:302px;top:12px;width:340px;height:520px;rotate:90deg">' + DIKEY("left:0;top:0") + '</div>'))}
-  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Döndürdün, yazı yan yattı</span></div>
-  ${SAH(9.5, 12.8, "sag", PERDE('<div style="position:absolute;left:0;top:0;width:944px;height:544px;background:#fff;color:#0b1220;overflow:hidden"><div style="font-size:120px;font-weight:900;line-height:1.5;white-space:nowrap">Mahalle Bahç<br>• Sebze alan<br>• Oturma kö</div></div>'))}
-  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Yakınlaştırınca taşıyor</span></div>
-  ${SAH(12.9, 16.0, "sag", DERT("🎨", "Sunumu baştan tasarla", "Toplantı yarım saat sonra."))}
-  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ O kadar vaktin yok</span></div>
-  <div id="is" class="k" style="inset:0">${PERDE(`<div class="yt" id="y1" style="left:22px;top:22px">${UST}</div><div class="yt" id="y2" style="left:22px;top:22px">${ALT}</div><div id="dk">${DIKEY("left:302px;top:12px")}</div><div id="kes" style="position:absolute;left:272px;width:400px;top:272px;border-top:8px dashed #e11d48"></div>`) + `<div class="k" id="mod" style="left:0;right:0;top:1520px;display:flex;justify-content:center;gap:26px">${["Otomatik", "Sığdır", "Böl"].map((b, i) => `<div id="m${i}" style="border-radius:99px;font-size:38px;font-weight:900;padding:20px 40px">${b}</div>`).join("")}</div>`}</div>
-  ${SAH(30.1, 99, "alt", PERDE(`<div class="yt" style="left:22px;top:22px">${UST}</div>`))}
-  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ Perdeye yayıldı</span></div>`,
-  metin: [[0,3.2,"Sunum perdesinde<br><em>dikey sayfa.</em>"],[3.2,6.4,"Arka sıra<br><b>hiçbir şey okuyamıyor.</b>"],[6.4,9.4,"“Yan<br>döndürsem?”"],[9.4,12.8,"“Yakınlaştırsam?”"],[12.8,16,"“Baştan<br>hazırlasam?”"],[16,20.6,"Yatay kâğıda<br><em>yerleştir.</em>"],[20.6,26.2,"“Böl” ile sayfa<br><em>ikiye ayrılır.</em>"],[26.2,30,"Her yarı<br><em>yatay bir sayfa.</em>"],[30,35,"PDF'in bizden silinir.<br><em>Sendeki dosya kalır.</em>"]],
-  cozum: 17.2,
-  haplar: { bas: 22.4, bit: 30.0, liste: ["PDF'in bizden silinir","Sendeki dosya kalır"], yer: [[90,1660],["sag",1700]] },
-  sonBas: 33.2,
-  sonBitis: 37.2,
-  son: {"baslik":"Dikey sayfayı<br><em>yatay sun.</em>","rozet":"PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.","not":"Yazılar yeniden dizilmez; sayfa yatay kâğıda yerleştirilir. Bölme yerini kontrol et."},
-  vitrin: {"bicim":"yatir","ust":"Yatay yapmak sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Sunum yapacak birine gönder","araclar":["PDF Döndür","PDF Boyutlandır","Sayfa Düzeni","Sayfaları Çevir","PDF'ten PowerPoint'e","PowerPoint'ten PDF'e","Sayfa Numarası","PDF Böl","PDF Birleştir","PDF Sıkıştır","Sayfa Sırala","PDF'ten Görsele"]},
-  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.4, "tik"], [20.6, "tik"], [21.5, "gecis"], [24.2, "basari"], [26.6, "gecis"], [31.7, "basari"]],
-  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
-  ciz(t, u) {
-    const acik = t >= 16.0 && t < 29.8;
-    u.$("is").style.display = acik ? "block" : "none";
-    if (!acik) return;
-    const gir = u.yay(u.gec(t, 16.2, 17.3));
-    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
-    const sec = t >= 20.6 ? 2 : -1;
-    for (let i = 0; i < 3; i++) { const e = u.$("m" + i); e.style.background = i === sec ? "#0ea5e9" : "#27272a"; e.style.color = "#fff"; e.style.transform = `scale(${u.yay(u.gec(t, 18.4 + i * 0.15, 19.3 + i * 0.15)) * (i === sec ? 1.1 : 1)})`; }
-    const k = u.$("kes");
-    k.style.opacity = u.gec(t, 21.4, 21.8) * (1 - u.gec(t, 22.8, 23.1)); k.style.clipPath = `inset(-10px ${100 - 100 * u.gec(t, 21.4, 22.6)}% -10px 0)`;
-    const gec = u.yum2(u.gec(t, 23.0, 24.2));
-    u.$("dk").style.opacity = 1 - u.gec(gec, 0, 0.4);
-    u.$("dk").style.transform = `scale(${1 + 0.25 * gec})`; u.$("dk").style.transformOrigin = "472px 272px";
-    const ikinci = u.yum2(u.gec(t, 26.4, 27.4));
-    const y1 = u.$("y1"), y2 = u.$("y2");
-    y1.style.opacity = u.gec(gec, 0.25, 0.8); y1.style.transform = `translateX(${-960 * ikinci}px) scaleX(${u.ara(0.38, 1, gec)})`;
-    y2.style.opacity = u.gec(t, 26.4, 26.6); y2.style.transform = `translateX(${960 * (1 - ikinci)}px)`;
-  },
-});
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 34.0;
+const VITRIN_ADLARI = ["PDF Döndür", "PDF Boyutlandır", "Sayfa Düzeni", "Sayfaları Çevir", "PDF'ten PowerPoint'e", "PowerPoint'ten PDF'e", "Sayfa Numarası", "PDF Böl"];
+const METIN = [[0.3, 5.6, "Sunum perdesinde<br><b>dikey sayfa.</b>"], [5.6, 11.0, "Arka sıra<br><em>hiçbir şey okuyamıyor.</em>"], [11.0, 17.0, "Sayfayı <b>yatay kâğıda</b><br>yerleştir."], [17.0, 25.0, "“İkiye böl” ile<br><b>iki sütun olur.</b>"], [25.0, 31.0, "Her yarı<br><b>perdeyi doldurur.</b>"]];
+
+let T = 0;
+const ac = (id, a, b = 31.2) => { const v = T >= a && T < b ? yum(gec(T, a, a + 0.5)) * (1 - gec(T, b - 0.3, b)) : 0; $(id).style.opacity = v; return v; };
+const gir = (a, d = 0.9) => yay(gec(T, a, a + d));
+const git = (a, b) => yum2(gec(T, a, b));
+function govde(t) {
+  T = t;
+  ORTAK.altyazi(t, METIN, $("cap"), "sol");
+  $("cap").style.display = t < 31.2 ? "block" : "none";
+  const sc = $("scr"); sc.style.opacity = yum(gec(t, 0.3, 0.9)); sc.style.transform = `scale(${0.85 + 0.15 * gir(0.3, 1.0)})`;
+  const k = git(22.4, 23.8);
+  const ct = $("cut"); ct.style.opacity = gec(t, 20.6, 21.0) * (1 - gec(t, 22.4, 22.8)); ct.style.clipPath = `inset(0 ${100 - 100 * gec(t, 20.6, 21.8)}% 0 0)`;
+  $("pgd").style.opacity = 1 - gec(k, 0, 0.5); $("pgd").style.transform = `scale(${1 + 0.4 * k})`;
+  $("pgl").style.opacity = gec(k, 0.4, 1); const pl = $("pgl").children; pl[0].style.transform = `translateX(${(1 - k) * 260}px)`; pl[1].style.transform = `translateX(${-(1 - k) * 260}px)`;
+  ac("x0", 7.0, 11.0); ac("ok", 26.0); ac("u0", 28.0);
+  [0, 1].forEach((i) => { const v = ac("c" + i, 11.4 + i * 0.2, 25.0); const on = i === 1 && t >= 18.0; const e = $("c" + i); e.style.background = on ? "#fbbf24" : "#292524"; e.style.color = on ? "#1c1917" : "#d6d3d1"; e.style.transform = `scale(${v > 0 ? 1 + (on ? 0.07 * yay(gec(t, 18, 18.8)) : 0) : 0.8})`; });
+  $("son").style.display = t >= 31.0 ? "block" : "none";
+  const g = gir(31.2, 1.2); $("sk").style.transform = `translateX(${(1 - g) * 1100}px) scaleX(${0.6 + 0.4 * g})`; $("sonsite").style.opacity = yum(gec(t, 33.2, 33.8));
+  ORTAK.hapCiz(t, $("haplar"), 14.6, 31.0);
+}
+const VR = $("vRows");
+VITRIN_ADLARI.forEach((a, i) => { const d = document.createElement("div"); d.className = "vk"; d.id = "vk" + i; d.innerHTML = a; d.style.top = (560 + i * 112) + "px"; VR.appendChild(d); });
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  ORTAK.vitrinOrtak(x);
+  $("vitrin").style.clipPath = `inset(${50 - 50 * yum2(kis(x / 0.6))}% 0 ${50 - 50 * yum2(kis(x / 0.6))}% 0)`;
+  VITRIN_ADLARI.forEach((a, i) => { const e = $("vk" + i); const d = 0.4 + i * 0.14, p = yay(gec(x, d, d + 0.9)); e.style.opacity = x >= d ? 1 : 0; e.style.transform = `translateX(${(1 - kis(p)) * (i % 2 ? 1200 : -1200)}px)`; });
+}
+window.META = {
+  sure: S + 5.5, cozum: 11.0, hap: 14.6, son: 31.0, vitrin: S,
+  sesler: [[0.9, "tik"], [7.2, "olumsuz"], [11.5, "gecis"], [18.2, "tik"], [20.8, "gecis"], [23.2, "basari"], [26.1, "basari"], [31.3, "tik"], [S + 1.8, "gecis"], [S + 2.6, "basari"]],
+  kontrol: [1.8, 4.0, 8.0, 12.5, 15.5, 19.5, 22.0, 24.5, 27.0, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
 </script>
