@@ -1,64 +1,166 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* İMZA ÇİZGİSİ: yazıcısı olmayan biri sözleşmeyi telefondan imzalayıp geri gönderir. */
-.imza{fill:none;stroke:#1d4ed8;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+/* BICIM: yolda-imza — hareket eden trenin penceresi; yazıcı yok. Telefonda parmakla çizilen imza mürekkep şeridi gibi havalanıp sözleşmedeki yerine konar. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#2a2140;color:#fff;font-family:INT,sans-serif}
+#manzara{position:absolute;left:0;top:0}
+#cerceve{position:absolute;left:0;top:0}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300}
+#marka img{width:76px;height:76px}#marka span{font-family:PJS,sans-serif;font-size:36px;font-weight:800}
+#cap{position:absolute;left:80px;right:80px;top:240px;font-family:PJS,sans-serif;font-size:72px;line-height:1.14;font-weight:800;letter-spacing:-2px;z-index:50;text-shadow:0 6px 24px rgba(30,12,50,.7)}
+#cap em{font-style:normal;color:#ffe08a}#cap b{color:#ffd0c2}
+#tel{position:absolute;left:230px;top:630px;width:620px;height:1130px;border-radius:84px;background:#0d0b16;padding:20px;z-index:20;box-shadow:0 50px 90px rgba(10,0,30,.6)}
+#ekran{position:relative;width:100%;height:100%;border-radius:66px;overflow:hidden;background:#eceaf3;color:#1d1933}
+.bel{position:absolute;left:40px;top:150px;width:500px;height:720px;background:#fff;border-radius:12px;padding:40px;box-shadow:0 16px 34px rgba(30,20,60,.18)}
+.bel h5{font-size:30px;font-weight:800}.bel i{display:block;height:13px;border-radius:7px;background:#d9d6e6;margin-top:24px}
+#yer{position:absolute;right:40px;bottom:60px;width:270px;height:120px;border-bottom:4px solid #1d1933}
+#yer small{position:absolute;left:0;bottom:-40px;font-size:24px;color:#6d6888}
+#bar{position:absolute;left:0;right:0;top:0;height:110px;background:#fff;text-align:center;font-size:27px;font-weight:700;padding-top:50px}
+#pad{position:absolute;left:0;right:0;bottom:0;height:520px;background:#fff;border-radius:50px 50px 0 0;box-shadow:0 -20px 50px rgba(30,20,60,.28);text-align:center}
+#pad b{display:block;padding-top:34px;font-size:32px}
+#pad .alan{position:absolute;left:34px;right:34px;top:100px;height:270px;border:4px dashed #b8b3d0;border-radius:24px}
+#pad .dg{position:absolute;left:60px;right:60px;bottom:34px;border-radius:99px;background:#3b2fd0;color:#fff;font-size:34px;font-weight:800;padding:24px 0}
+#imzaSvg{position:absolute;left:0;top:0;z-index:30;overflow:visible}
+#parmak{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(59,47,208,.28);border:7px solid #fff;z-index:35;box-shadow:0 10px 26px rgba(20,10,60,.45)}
+#balon{position:absolute;left:90px;width:900px;top:660px;border-radius:30px;background:#fff;color:#1d1933;padding:34px 40px;font-size:36px;line-height:1.4;z-index:40;box-shadow:0 26px 50px rgba(20,10,50,.4)}
+#balon small{display:block;font-size:25px;font-weight:800;color:#e0603f;letter-spacing:2px;margin-bottom:6px}
+#haplar{position:absolute;inset:0;z-index:80;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#10b981;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;box-shadow:0 20px 40px rgba(10,0,30,.45)}
+#kartim{position:absolute;left:80px;top:620px;width:920px;height:900px;border-radius:200px;border:26px solid #e9e6f2;background:linear-gradient(#3b2fd0,#1d1666);z-index:100;text-align:center;box-shadow:0 50px 90px rgba(10,0,30,.6)}
+#kartim img{position:absolute;left:344px;top:90px;width:180px;height:180px}
+#kartim h2{position:absolute;left:0;right:0;top:320px;font-family:PJS,sans-serif;font-size:100px;font-weight:800;letter-spacing:-4px}
+#kartim p{position:absolute;left:60px;right:60px;top:464px;font-size:40px;line-height:1.4}
+#kartim .n{position:absolute;left:70px;right:70px;top:630px;background:#fff3cd;color:#7a4d00;border-radius:18px;font-size:29px;font-weight:700;padding:20px 24px;line-height:1.4}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:linear-gradient(#ff9d6c,#c4557c 45%,#2a2140 80%)}
+#vYol{position:absolute;left:0;top:0}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:34px;font-weight:800;letter-spacing:5px}
+#vBuyuk{position:absolute;left:0;right:0;top:236px;text-align:center;font-family:PJS,sans-serif;font-size:156px;font-weight:800;letter-spacing:-5px;line-height:1.15}
+#vAlt{position:absolute;left:0;right:0;top:436px;text-align:center;font-size:42px;font-weight:700}
+.lev{position:absolute;left:0;top:0;white-space:nowrap;border-radius:14px;background:#fff;color:#2a2140;border:6px solid #2a2140;font-size:42px;font-weight:800;padding:20px 30px;transform-origin:center}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center;z-index:20}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;background:#ffe08a;color:#2a2140;font-size:36px;font-weight:800;padding:28px 40px}
+#vBag{position:absolute;left:0;right:0;top:1498px;text-align:center;font-size:36px;font-weight:700;opacity:0;z-index:20}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;background:#fff;color:#2a2140;font-size:52px;font-weight:800;padding:30px 0;text-align:center;z-index:20}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<svg id="manzara" width="1080" height="1920"></svg>
+<svg id="cerceve" width="1080" height="1920"><path fill-rule="evenodd" fill="#2a2140" d="M0 0H1080V1920H0ZM110 530H970Q1040 530 1040 600V1380Q1040 1450 970 1450H110Q40 1450 40 1380V600Q40 530 110 530Z" opacity=".96"/><rect x="40" y="530" width="1000" height="920" rx="70" fill="none" stroke="#d9d4ea" stroke-width="16"/></svg>
+<div id="tel"><div id="ekran">
+  <div id="bar">Freelance_Sozlesme_Aras.pdf</div>
+  <div class="bel"><h5>TASARIM HİZMET SÖZLEŞMESİ</h5><i></i><i style="width:80%"></i><i></i><i style="width:65%"></i><i></i><i style="width:90%"></i><i></i><i style="width:50%"></i><div id="yer"><small>İmza</small></div></div>
+  <div id="pad"><b>İmzanı çiz</b><div class="alan"></div><div class="dg">Belgeye yerleştir</div></div>
+</div></div>
+<svg id="imzaSvg" width="400" height="150" viewBox="0 0 400 150" fill="none" stroke="#2a1fb8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path id="cizgi" d="M18 112C44 30 70 18 74 40C80 66 46 128 40 118C34 100 92 70 108 82C118 90 96 118 110 114C128 108 136 72 148 76C158 82 138 112 154 110C174 106 188 60 200 64C210 70 186 116 204 112C228 104 236 40 252 20C262 10 262 40 250 76C240 106 232 124 244 112C262 94 280 80 292 88C300 96 284 112 300 108C322 102 340 84 386 70"/></svg>
+<div id="parmak"></div>
+<div id="balon"></div>
+<div id="cap"></div>
+<div id="haplar"><span style="left:60px;top:455px">✓ Cihazından çıkmaz</span><span style="right:60px;top:455px">✓ Yeri sen seçersin</span><span style="left:300px;top:540px">✓ Sadece sende kalır</span></div>
+<div id="kartim"><img src="__EMBLEM__"><h2>PDF İmzala</h2><p>İmzanı parmağınla çiz,<br>belgedeki yerine koy.</p><div class="n">Çizilen imza, nitelikli elektronik imza yerine geçmez.</div></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<div id="vitrin">
+  <svg id="vYol" width="1080" height="1920"></svg>
+  <div id="vUst">YOL BOYUNCA</div>
+  <div id="vBuyuk"><span id="vSay">0</span> araç</div>
+  <div id="vAlt">tek sitede, tarayıcında</div>
+  <div id="vLevhalar"></div>
+  <div id="vCta"><span>↗ İmza bekleyen arkadaşına gönder</span></div>
+  <div id="vBag"></div><div id="vAdres"></div>
+</div>
 <script>
-const YOL = "M14 96 C40 20 72 14 66 74 C62 120 34 128 52 84 C74 36 108 52 104 92 C102 116 122 60 142 62 C158 66 138 104 160 98 C184 90 188 54 206 60 C224 68 196 106 224 96 C248 84 252 40 270 52 C292 70 262 112 300 88 C330 70 352 96 388 58";
-const IMZA = (id, w) => `<svg width="${w}" height="${w * 0.36}" viewBox="0 0 400 144"><path ${id ? `id="${id}"` : ""} class="imza" d="${YOL}"/></svg>`;
-const BELGE = (ek) => `<div style="font-size:40px;font-weight:900">HİZMET SÖZLEŞMESİ</div>${'<div class="satir"></div>'.repeat(8)}<div style="margin-top:60px;display:flex;justify-content:flex-end"><div style="width:360px;text-align:center"><div style="height:140px;position:relative">${ek || ""}</div><div style="border-top:4px solid #0b1220;padding-top:14px;font-size:28px;font-weight:800">İmza</div></div></div>`;
-const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
-KIT.kur({
-  ad: "PDF İmzala",
-  renk: { zemin: "#f1f5f9", yazi: "#0f172a", vurgu: "#1d4ed8", kotu: "#be123c", leke: "rgba(29,78,216,.14)", vzemin: "linear-gradient(#eff6ff,#bfdbfe)", vyazi: "#0b1a3a", vvurgu: "#1d4ed8", vadres: "#0b1a3a", vadresyazi: "#fff" },
-  html: `
-  ${SAH(0.3, 6.4, "alt", `<div class="kagit k" style="left:210px;top:620px;width:660px;height:860px;padding:56px">${BELGE()}</div><div class="k" id="burada" style="left:560px;top:1130px;font-size:36px;font-weight:900;color:#be123c">imzan buraya ↓</div>`)}
-  ${SAH(6.5, 9.4, "sag", `<div class="kagit k" style="left:240px;top:720px;width:600px;height:520px;padding:50px;text-align:center"><div style="font-size:120px">🖨️</div><div style="margin-top:20px;font-size:44px;font-weight:900">Yazıcı arıyorsun</div><div style="margin-top:18px;font-size:34px;color:#64748b">Kırtasiye de kapanmış.</div></div>`)}
-  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1360px"><span>✕ Yarına kalır</span></div>
-  ${SAH(9.5, 12.8, "sag", `<div class="kagit k" style="left:240px;top:720px;width:600px;height:520px;padding:60px;rotate:-7deg;filter:brightness(.82) contrast(.85)"><div style="font-size:30px;color:#64748b;font-weight:800">peçeteye attığın imzanın fotoğrafı</div><div style="margin-top:60px;background:#e7e5e4;padding:30px;border-radius:10px">${IMZA("", 420)}</div></div>`)}
-  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1360px"><span>✕ Gri kutu gibi duruyor</span></div>
-  ${SAH(12.9, 16.0, "sag", `<div class="kagit k" style="left:240px;top:680px;width:600px;height:680px;padding:50px">${BELGE('<div style="font:italic 52px cursive;color:#1d4ed8;padding-top:60px">Deniz Kaya</div>')}</div>`)}
-  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1440px"><span>✕ Adını yazmak imza değil</span></div>
-
-  ${SAH(16.1, 29.8, "alt", `<div class="kagit k" id="soz" style="left:210px;top:620px;width:660px;height:860px;padding:56px">${BELGE('<div id="yerlesen" style="position:absolute;left:20px;top:10px">' + IMZA("", 320) + "</div>")}</div><div class="kart k" id="pad" style="left:100px;top:1010px;width:880px;height:520px;padding:44px"><div style="font-size:36px;font-weight:900">İmzanı çiz</div><div style="margin-top:26px;border:4px dashed #93c5fd;border-radius:26px;height:340px;display:flex;align-items:center;justify-content:center">${IMZA("cizgi", 720)}</div></div>`)}
-
-  ${SAH(30.1, 99, "alt", `<div class="kagit k" style="left:210px;top:620px;width:660px;height:760px;padding:56px">${BELGE('<div style="position:absolute;left:20px;top:10px">' + IMZA("", 320) + "</div>")}</div>`)}
-  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1460px"><span>✓ İmzalı dosya hazır</span></div>`,
-  metin: [
-    [0, 3.2, "“İmzalayıp<br><em>geri gönderin.</em>”"],
-    [3.2, 6.4, "Elinde yalnız<br><b>telefonun</b> var."],
-    [6.4, 9.4, "“Yazdırıp<br>imzalasam?”"],
-    [9.4, 12.8, "“İmzamın fotoğrafını<br>yapıştırsam?”"],
-    [12.8, 16.0, "“Adımı<br>yazıversem?”"],
-    [16.0, 18.7, "Parmağınla<br><em>doğrudan üstüne.</em>"],
-    [18.7, 24.2, "İmzanı<br><em>bir kez çiz.</em>"],
-    [24.2, 30.0, "Sonra yerine<br><em>sürükle.</em>"],
-    [30.0, 35, "Yazıcısız,<br><em>tarayıcısız.</em>"],
-  ],
-  cozum: 17.2,
-  haplar: { bas: 22.0, bit: 30.0, liste: ["Cihazından çıkmaz", "Yeri sen belirlersin", "Sadece sende kalır"], yer: [[110, 1565], ["sag", 1660], [90, 1750]] },
-  sonBas: 33.2,
-  sonBitis: 37.2,
-  son: { baslik: "İmza için<br><em>yazıcı arama.</em>", rozet: "Sözleşmen cihazından çıkmaz.<br>Sadece sende kalır.", not: "Çizilen imza, nitelikli elektronik imza yerine geçmez." },
-  vitrin: { bicim: "kalem", ust: "İmzalamak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ İmza bekleyen arkadaşına gönder", araclar: ["İmza İste", "Form Doldur", "PDF Yorumla", "PDF Şifrele", "PDF Düzenle", "Filigran Ekle", "PDF'ye QR Kod Ekle", "PDF Birleştir", "PDF Sıkıştır", "Belge Tarayıcı", "PDF Karşılaştır", "Sayfa Numarası"] },
-  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [23.4, "tik"], [26.6, "basari"], [31.7, "basari"]],
-  kontrol: [1.8, 5.4, 11.9, 15.1, 20.8, 23.0, 27.8, 32.8, 34.8],
-  ciz(t, u) {
-    u.$("burada").style.translate = `0 ${Math.sin(t * 5) * 10}px`;
-    const yol = u.$("cizgi"), boy = yol.getTotalLength();
-    yol.style.strokeDasharray = boy; yol.style.strokeDashoffset = boy * (1 - u.gec(t, 19.4, 23.2));
-    const in_ = u.yay(u.gec(t, 18.2, 19.2)), kapan = u.yum2(u.gec(t, 24.2, 25.0));
-    u.$("pad").style.transform = `translateY(${(1 - in_) * 900 + kapan * 1000}px)`;
-    u.$("pad").style.opacity = 1 - kapan;
-    const git = u.yum2(u.gec(t, 24.8, 26.6));
-    const el = u.$("yerlesen");
-    el.style.opacity = u.gec(t, 24.8, 25.1);
-    el.style.transform = `translate(${(1 - git) * -300}px, ${(1 - git) * -380}px) scale(${1 + (1 - git) * 0.7})`;
-    el.style.outline = t >= 25.0 && t < 27.6 ? "4px dashed #2563eb" : "none";
-  },
-});
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum, altyazi } = ORTAK;
+const S = 31.0;
+const VITRIN_ADLARI = ["İmza İste", "Form Doldur", "PDF Yorumla", "PDF Şifrele", "PDF Düzenle", "Belge Tarayıcı", "PDF Birleştir", "PDF'ye QR Kod Ekle"];
+const METIN = [
+  [0, 3.8, "Trendesin.<br><em>Sözleşme geldi.</em>"],
+  [3.8, 8.6, "“Bugün imzalı<br><b>geri gönderin.</b>”"],
+  [8.6, 13.0, "Yazıcı mı?<br><b>Bir sonraki şehirde.</b>"],
+  [13.0, 16.6, "Gerek yok.<br><em>Telefonunda aç.</em>"],
+  [16.6, 21.8, "Parmağınla<br><em>imzanı çiz.</em>"],
+  [21.8, 27.0, "Kaldır, taşı,<br><em>yerine koy.</em>"],
+];
+// akan manzara: üç uzaklık katmanı
+function manzara(t) {
+  const hiz = t < 27 ? t : 27;
+  let g = `<defs><linearGradient id="gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3f86"/><stop offset=".45" stop-color="#ff8f6a"/><stop offset=".7" stop-color="#ffd08a"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#gok)"/><circle cx="${820 - hiz * 3}" cy="${760 + hiz * 6}" r="110" fill="#ffeab0"/>`;
+  const tepe = (kay, y, genlik, renk, adim) => {
+    let d = `M-20 1600`;
+    const o = (hiz * kay) % adim;
+    for (let i = -1; i * adim - o < 1100; i++) d += `L${i * adim - o} ${y}Q${i * adim - o + adim / 2} ${y - genlik} ${i * adim - o + adim} ${y}`;
+    return `<path d="${d}L1120 1600Z" fill="${renk}"/>`;
+  };
+  g += tepe(40, 1100, 260, "#a34f7e", 520) + tepe(110, 1220, 170, "#6d3a72", 360);
+  for (let i = 0; i < 6; i++) { const x = ((i * 260 - hiz * 620) % 1560 + 1560) % 1560 - 200; g += `<rect x="${x}" y="640" width="22" height="900" fill="#2d1c48"/><rect x="${x - 50}" y="680" width="122" height="14" fill="#2d1c48"/>`; }
+  g += `<path d="M0 690Q540 760 1080 690" stroke="#2d1c48" stroke-width="5" fill="none"/>`;
+  $("manzara").innerHTML = g;
+}
+const yol = $("cizgi"), BOY = yol.getTotalLength();
+const PX = 340, PY = 1405; // imza alanındaki çizim yeri
+function govde(t) {
+  if (t < 27.2) manzara(t);
+  altyazi(t, METIN, $("cap"), "sag");
+  $("cap").style.display = t < 27.0 ? "block" : "none";
+  const salin = Math.sin(t * 7.5) * 2.5 + Math.sin(t * 2.1) * 3;
+  const gir = yay(gec(t, 0.6, 1.8)), cik = yum2(gec(t, 26.6, 27.3));
+  $("tel").style.transform = `translate(${cik * -1100}px, ${(1 - gir) * 1300 + salin}px) rotate(${salin * 0.12 + (1 - yum2(gec(t, 13.2, 14.4))) * -5}deg) scale(${0.92 + 0.08 * yum2(gec(t, 13.2, 14.4))})`;
+  const pad = yay(gec(t, 15.6, 16.8)), kapa = yum2(gec(t, 22.6, 23.4));
+  $("pad").style.transform = `translateY(${(1 - pad) * 600 + kapa * 600}px)`;
+  const bv = t >= 4.0 && t < 13.0;
+  $("balon").style.display = bv ? "block" : "none";
+  if (bv) {
+    const [a, ic] = t < 8.8 ? [4.0, "<small>MÜŞTERİ · örnek mesaj</small>Sözleşme ekte. İmzalayıp bugün gönderebilir misiniz? İş pazartesi başlıyor."] : [8.8, "<small>SEN · örnek mesaj</small>Yoldayım, yanımda yazıcı da tarayıcı da yok…"];
+    $("balon").innerHTML = ic;
+    $("balon").style.transform = `translateY(${(1 - yay(gec(t, a, a + 0.8))) * -250 + salin}px) scale(${1 - 0.15 * yum2(gec(t, 12.4, 13.0))})`;
+    $("balon").style.opacity = gec(t, a, a + 0.2) * (1 - gec(t, 12.6, 13.0));
+  }
+  // imza: çizilir (17.2–20.8), havalanır (22.4), yerine konar (24.6)
+  const ciz = gec(t, 17.2, 20.8);
+  yol.style.strokeDasharray = BOY; yol.style.strokeDashoffset = BOY * (1 - ciz);
+  const uc = yum2(gec(t, 22.4, 23.6)), kon = yum2(gec(t, 23.8, 24.8));
+  let x = PX, y = PY, s = 1.0, r = 0;
+  x = ara(x, 250, uc); y = ara(y, 900, uc); s = ara(s, 1.5, uc); r = -9 * uc;
+  x = ara(x, 479, kon); y = ara(y, 1378, kon); s = ara(s, 0.64, kon); r = ara(r, 0, kon);
+  $("imzaSvg").style.opacity = t >= 17.2 && t < 26.6 ? 1 : 0;
+  $("imzaSvg").style.transformOrigin = "0 0";
+  $("imzaSvg").style.transform = `translate(${x - cik * 1100}px, ${y + salin + Math.sin(Math.PI * kon) * -60}px) rotate(${r}deg) scale(${s})`;
+  $("imzaSvg").style.filter = uc > 0 && kon < 1 ? "drop-shadow(0 30px 18px rgba(20,10,60,.45))" : "none";
+  // parmak çizginin ucunu izler, sonra imzayı taşır
+  let px = 0, py = 0, pg = 0;
+  if (t >= 16.8 && t < 21.2) { const n = yol.getPointAtLength(BOY * ciz); px = PX + n.x; py = PY + n.y + salin; pg = 1; }
+  else if (t >= 22.0 && t < 25.2) { px = x + 200 * s; py = y + 90 * s + salin; pg = 1; }
+  $("parmak").style.opacity = pg; $("parmak").style.left = px + "px"; $("parmak").style.top = py + "px";
+  const onay = yay(gec(t, 25.0, 25.8));
+  $("bar").textContent = t < 25.0 ? "Freelance_Sozlesme_Aras.pdf" : "✓ İmzalı dosya hazır";
+  $("bar").style.background = t < 25.0 ? "#fff" : "#d1fae5"; $("bar").style.color = t < 25.0 ? "#1d1933" : "#047857";
+  $("bar").style.fontSize = 27 + onay * 6 + "px";
+  ORTAK.hapCiz(t, $("haplar"), 18.4, 26.6);
+  const kv = t >= 27.0;
+  $("kartim").style.display = kv ? "block" : "none";
+  if (kv) $("kartim").style.transform = `translateX(${(1 - yay(gec(t, 27.0, 28.1))) * 1100}px)`;
+}
+// kapanış: yol kenarı tabelaları gibi ufuktan yaklaşıp yanlardan geçen araç adları, sonunda ikili sıraya dizilir
+$("vLevhalar").innerHTML = VITRIN_ADLARI.map((a) => `<div class="lev">${a}</div>`).join("");
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  $("vitrin").style.transform = `translateX(${(1 - yum2(kis(x / 0.5))) * 1080}px)`;
+  ORTAK.vitrinOrtak(x);
+  let g = `<path d="M470 600L610 600L820 1340L260 1340Z" fill="#221a36"/>`;
+  for (let i = 0; i < 7; i++) { const p = ((i / 7 + x * 0.45) % 1), y = 600 + p * p * 620, w = 4 + p * 26; g += `<rect x="${540 - w / 2}" y="${y}" width="${w}" height="${20 + p * 90}" fill="#ffe08a" opacity="${p}"/>`; }
+  $("vYol").innerHTML = g;
+  [...$("vLevhalar").children].forEach((e, i) => {
+    const a = 0.45 + i * 0.22, p = yum(gec(x, a, a + 0.8));
+    const hx = i % 2 ? 795 : 285, hy = 640 + Math.floor(i / 2) * 185;
+    e.style.opacity = kis((x - a) / 0.12);
+    e.style.transform = `translate(${ara(540, hx, p)}px, ${ara(600, hy, p) + Math.sin(x * 3 + i) * 5}px) translate(-50%,-50%) scale(${ara(0.1, 0.92, p)})`;
+  });
+}
+window.META = {
+  sure: S + 5.5, cozum: 13.0, hap: 18.4, vitrin: S,
+  sesler: [[0.8, "tik"], [4.0, "tik"], [8.8, "olumsuz"], [13.2, "gecis"], [15.8, "tik"], [22.4, "gecis"], [24.9, "basari"], [27.0, "gecis"]],
+  kontrol: [2.4, 6.4, 11.0, 15.0, 18.8, 20.9, 23.5, 25.8, 29.4, S + 4.4],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
 </script>

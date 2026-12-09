@@ -1,65 +1,175 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* TARAMA IŞIĞI: eski tutanağın üstünden geçen ışık, resimdeki yazıyı seçilebilir metne çevirir. */
-.eski{position:absolute;background:#e9e3d3;color:#3f3a30;font-family:Georgia,'Liberation Serif',serif;box-shadow:0 30px 60px rgba(0,0,0,.45);filter:contrast(.92) sepia(.15)}
-.oku{font-size:33px;line-height:1.9;white-space:nowrap}
+/* BICIM: miknatis — taranmış sayfa bir resimdir; at nalı mıknatıs üstünden geçerken kelimeleri tek tek resimden söker, temiz bir metin kâğıdına dizer. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#10151c;color:#eef2f7;font-family:INT,sans-serif}
+#fon{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#243041,#0b0f15 70%)}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300}
+#marka img{width:76px;height:76px}#marka span{font-family:PJS,sans-serif;font-size:36px;font-weight:800}
+#cap{position:absolute;left:60px;right:60px;top:222px;text-align:center;font-family:PJS,sans-serif;font-size:76px;line-height:1.12;font-weight:800;letter-spacing:-2.5px;z-index:50}
+#cap em{font-style:normal;color:#ff4d4d}#cap b{color:#ffcf4a}
+.kagit{position:absolute;border-radius:10px}
+#tarama{left:130px;top:600px;width:820px;height:600px;background:#d9ceb0;transform:rotate(-2deg);box-shadow:0 40px 80px rgba(0,0,0,.6)}
+#tarama:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(120,90,40,.28),transparent 40%),linear-gradient(100deg,transparent 45%,rgba(90,70,30,.18) 52%,transparent 60%)}
+#temiz{left:100px;top:1290px;width:880px;height:420px;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+#temiz .bas{position:absolute;left:40px;top:18px;font-size:24px;font-weight:800;color:#7a8596;letter-spacing:2px}
+.kel{position:absolute;white-space:nowrap;font-family:'Courier New',monospace;font-weight:700;font-size:34px;color:#3c3527;z-index:20;padding:2px 4px;border-radius:6px}
+#mik{position:absolute;left:0;top:0;width:300px;height:340px;margin:-300px 0 0 -150px;z-index:30;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6))}
+#alan{position:absolute;left:0;top:0;z-index:25}
+#imlec{position:absolute;z-index:40;width:60px;height:80px}
+#uyari{position:absolute;left:0;right:0;top:1330px;text-align:center;z-index:45}
+#uyari span{display:inline-block;white-space:nowrap;border-radius:99px;background:#ffcf4a;color:#2b2000;font-size:36px;font-weight:800;padding:22px 38px}
+#secim{position:absolute;border:4px solid #4f9dff;background:rgba(79,157,255,.25);z-index:35}
+#haplar{position:absolute;inset:0;z-index:80;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#10b981;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+#plaka{position:absolute;left:90px;top:600px;width:900px;height:900px;border-radius:40px;z-index:100;text-align:center;padding-top:90px;background:linear-gradient(#eef2f7,#c9d2de);color:#141b26;border-top:60px solid #ff4d4d}
+#plaka img{width:180px;height:180px}#plaka h2{font-family:PJS,sans-serif;font-size:76px;font-weight:800;letter-spacing:-3px;margin-top:40px;line-height:1.1}
+#plaka p{font-size:40px;line-height:1.4;margin-top:24px;padding:0 60px}
+#plaka .n{display:inline-block;margin-top:44px;background:#fff3cd;border:3px solid #f2b431;color:#7a4d00;border-radius:18px;font-size:29px;font-weight:700;padding:20px 28px;max-width:760px;line-height:1.35}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#ff4d4d;color:#fff}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:34px;font-weight:800;letter-spacing:5px}
+#vBuyuk{position:absolute;left:0;right:0;top:236px;text-align:center;font-family:PJS,sans-serif;font-size:156px;font-weight:800;letter-spacing:-5px;line-height:1.15}
+#vAlt{position:absolute;left:0;right:0;top:436px;text-align:center;font-size:42px;font-weight:700}
+.cek{position:absolute;left:0;top:0;white-space:nowrap;border-radius:14px;background:#fff;color:#10151c;font-size:33px;font-weight:800;padding:18px 26px;box-shadow:0 16px 30px rgba(80,0,0,.35)}
+#vMik{position:absolute;left:390px;top:820px;width:300px;height:340px}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;background:#10151c;color:#fff;font-size:36px;font-weight:800;padding:28px 40px}
+#vBag{position:absolute;left:0;right:0;top:1498px;text-align:center;font-size:36px;font-weight:700;opacity:0}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;background:#fff;color:#10151c;font-size:52px;font-weight:800;padding:30px 0;text-align:center}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<div id="fon"></div>
+<div class="kagit" id="tarama"></div>
+<div class="kagit" id="temiz"><div class="bas">DÜZ METİN</div></div>
+<svg id="alan" width="1080" height="1920" fill="none" stroke="#7fb4ff" stroke-width="5"></svg>
+<div id="kelimeler"></div>
+<div id="secim"></div>
+<svg id="imlec" viewBox="0 0 30 40"><path d="M2 2v30l8-7 5 13 7-3-5-12h11z" fill="#fff" stroke="#10151c" stroke-width="2.5"/></svg>
+<svg id="mik" viewBox="0 0 100 114"><path d="M8 108V50a42 42 0 0 1 84 0v58H64V50a14 14 0 0 0-28 0v58z" fill="#e63232" stroke="#fff" stroke-width="3"/><path d="M8 84h28v24H8zM64 84h28v24H64z" fill="#dfe6ee" stroke="#fff" stroke-width="3"/></svg>
+<div id="uyari"><span id="uyariY"></span></div>
+<div id="cap"></div>
+<div id="haplar"><span style="left:60px;top:452px">✓ Cihazından çıkmaz</span><span style="right:60px;top:452px">✓ Kontrol sende</span><span style="left:330px;top:540px">✓ Sadece sende kalır</span></div>
+<div id="plaka"><img src="__EMBLEM__"><h2>Taranmış PDF'ten<br>Metne (OCR)</h2><p>Resimdeki yazıyı çek,<br>kopyalanır metin olsun.</p><div class="n">Okuma hatalı olabilir. Ad, tarih ve rakamları aslıyla karşılaştır.</div></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<div id="vitrin">
+  <div id="vUst">HEPSİNİ ÇEKİYOR</div>
+  <div id="vBuyuk"><span id="vSay">0</span> araç</div>
+  <div id="vAlt">tek sitede, tarayıcında</div>
+  <svg id="vMik" viewBox="0 0 100 114"><path d="M8 108V50a42 42 0 0 1 84 0v58H64V50a14 14 0 0 0-28 0v58z" fill="#10151c"/><path d="M8 84h28v24H8zM64 84h28v24H64z" fill="#fff"/></svg>
+  <div id="vCekler"></div>
+  <div id="vCta"><span>↗ Elle yazan arkadaşına gönder</span></div>
+  <div id="vBag"></div><div id="vAdres"></div>
+</div>
 <script>
-const METIN = ["Toplantı 12 Mart günü saat", "19.00'da yapılmıştır. Bina", "girişinin boyanmasına ve", "asansör bakımının yıllık", "sözleşmeye bağlanmasına", "oy birliğiyle karar", "verilmiştir."];
-const TUTANAK = `<div style="font-size:42px;font-weight:700;text-align:center">KARAR TUTANAĞI</div><div style="margin-top:34px">${METIN.map((s) => `<div class="oku">${s}</div>`).join("")}</div><div style="text-align:right;margin-top:40px;font-size:30px">İmzalar ✍︎ ✍︎</div>`;
-const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
-KIT.kur({
-  ad: "Taranmış PDF'ten Metne (OCR)",
-  renk: { zemin: "#12141c", yazi: "#ffffff", vurgu: "#2dd4bf", kotu: "#fb7185", leke: "rgba(45,212,191,.16)", vzemin: "linear-gradient(#f0fdfa,#99f6e4)", vyazi: "#08201d", vvurgu: "#0f766e", vadres: "#08201d", vadresyazi: "#fff" },
-  html: `
-  ${SAH(0.3, 3.2, "alt", `<div class="eski" style="left:190px;top:640px;width:700px;height:860px;padding:60px;rotate:-2deg">${TUTANAK}</div>`)}
-  ${SAH(3.3, 9.3, "sag", `<div class="eski" style="left:190px;top:640px;width:700px;height:860px;padding:60px;rotate:-2deg">${TUTANAK}</div><div class="k" id="sec" style="left:240px;top:800px;border:5px solid #3b82f6;background:rgba(59,130,246,.24)"></div><div class="k" id="el" style="font-size:100px">👆</div>`)}
-  <div class="damga" data-gir="6.8" data-cik="9.3" data-fx="pat" style="top:1520px"><span>✕ Yazı seçilmiyor: bu bir resim</span></div>
-  ${SAH(9.4, 12.8, "sag", `<div class="kart k" style="left:120px;top:680px;width:840px;height:600px;padding:54px"><div style="font-size:30px;color:#64748b;font-weight:700">Yeni belge</div><div id="elle" style="font-size:40px;font-weight:700;margin-top:34px;line-height:1.7"></div></div>`)}
-  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1360px"><span>✕ 9 sayfa baştan mı yazılacak?</span></div>
-  ${SAH(12.9, 16.0, "sag", `<div class="dosya" style="left:150px;top:820px;width:780px"><i style="--r:#475569">DOCX</i><div><b>tutanak.docx</b><small>içinde yalnızca sayfanın resmi var</small></div></div>`)}
-  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1140px"><span>✕ Resim yine resim kaldı</span></div>
-
-  ${SAH(18.6, 30.0, "alt", `<div class="eski" id="tara" style="left:110px;top:620px;width:640px;height:600px;padding:40px;overflow:hidden"><div style="zoom:.82">${TUTANAK}</div><div class="k" id="isik" style="left:0;width:640px;height:12px;background:#2dd4bf;box-shadow:0 0 40px 18px rgba(45,212,191,.65)"></div></div><div class="kart k" style="left:250px;top:1090px;width:740px;height:560px;padding:40px 48px"><div style="font-size:28px;font-weight:900;color:#0f766e">📄 Tanınan metin</div><div style="margin-top:14px">${METIN.map((s) => `<div class="cikan" style="font-size:34px;font-weight:700;line-height:1.75;white-space:nowrap">${s}</div>`).join("")}</div></div>`)}
-
-  ${SAH(30.1, 99, "alt", `<div class="kart k" style="left:120px;top:640px;width:840px;height:760px;padding:54px"><div style="font-size:34px;font-weight:900">Yeni toplantı gündemi</div><div style="font-size:30px;color:#64748b;margin-top:30px">Geçen karar:</div><div id="yapistir" style="margin-top:18px;background:#ccfbf1;border-radius:20px;padding:30px;font-size:38px;font-weight:700;line-height:1.6">“${METIN.join(" ")}”</div></div>`)}
-  <div class="damga iyi" data-gir="31.9" data-fx="pat" style="top:1480px"><span>✓ Kopyala, yapıştır, devam et</span></div>`,
-  metin: [
-    [0, 3.2, "Elinde yalnız<br><em>tarama var.</em>"],
-    [3.2, 6.4, "Bir paragrafı<br>kopyalayacaksın…"],
-    [6.4, 9.3, "<b>Seçilmiyor.</b>"],
-    [9.3, 12.8, "“Bakıp bakıp<br>yazsam?”"],
-    [12.8, 16.0, "“Word'e<br>atsam?”"],
-    [16.0, 18.7, "Resimdeki yazıyı<br><em>tanıt.</em>"],
-    [18.7, 21.6, "Sayfa<br><em>taranır,</em>"],
-    [21.6, 26.8, "Okuma cihazında olur.<br><em>Belgen cihazından çıkmaz.</em>"],
-    [26.8, 30.0, "Yazı artık<br><em>seçilebilir.</em>"],
-    [30.0, 35, "Yeniden yazma.<br><em>Yalnızca kontrol et.</em>"],
-  ],
-  cozum: 18.6,
-  haplar: { bas: 21.8, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [["sag", 640], [70, 1700], [560, 1760]] },
-  sonBas: 33.4,
-  sonBitis: 37.6,
-  son: { baslik: "Taramayı<br><em>elle yazma.</em>", rozet: "Taraman cihazından çıkmaz.", not: "Okuma hatalı olabilir. Ad, tarih ve rakamları aslıyla karşılaştır." },
-  vitrin: { bicim: "kure", ust: "Yazı tanıma sadece biri.", alt: "tek sitede, tarayıcında.", cta: "★ Kaydet, taramayla karşılaşınca aç", araclar: ["Aranabilir PDF (OCR)", "Belge Tarayıcı", "Eğri Taramayı Düzelt", "PDF'ten Metne", "PDF'ten Word'e", "PDF Çeviri", "PDF Özetle", "Sesli Okuma", "PDF Birleştir", "PDF Sıkıştır", "Veri Çıkar", "PDF ile Sohbet"] },
-  sesler: [[3.6, "tik"], [6.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [21.0, "tik"], [22.0, "tik"], [23.0, "tik"], [24.0, "tik"], [25.0, "tik"], [26.6, "basari"], [31.9, "basari"]],
-  kontrol: [1.8, 7.6, 11.9, 15.1, 20.6, 23.8, 28.4, 32.8, 34.6],
-  ciz(t, u) {
-    const s = u.gec(t, 4.0, 6.4), tekrar = (s * 2) % 1;
-    u.$("sec").style.width = tekrar * 560 + "px"; u.$("sec").style.height = tekrar * 300 + "px";
-    u.$("sec").style.opacity = t >= 4.0 && t < 6.6 ? 1 : 0;
-    u.$("el").style.left = 240 + tekrar * 560 + "px"; u.$("el").style.top = 800 + tekrar * 300 + "px";
-    const y = "Toplantı 12 Mart günü saat 19.0";
-    u.$("elle").textContent = y.slice(0, Math.floor(u.gec(t, 9.8, 12.6) * y.length)) + "|";
-    const p = u.gec(t, 20.2, 26.4);
-    u.$("isik").style.top = u.ara(60, 560, p) + "px";
-    u.$("isik").style.opacity = t >= 19.8 && t < 26.8 ? 1 : 0;
-    document.querySelectorAll(".cikan").forEach((el, i) => { const a = 21.0 + i * 0.75; el.style.clipPath = `inset(0 ${100 - u.gec(t, a, a + 0.7) * 100}% 0 0)`; });
-    u.$("yapistir").style.transform = `scale(${u.yay(u.gec(t, 30.8, 31.7))})`;
-  },
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum, altyazi } = ORTAK;
+const S = 31.4;
+const VITRIN_ADLARI = ["Aranabilir PDF (OCR)", "PDF'ten Metne", "Belge Tarayıcı", "Eğri Taramayı Düzelt", "PDF'ten Word'e", "Sesli Okuma", "PDF Düzenle", "PDF Birleştir", "PDF'ten Excel'e", "PDF İmzala"];
+const SATIR = ["TOPLANTI TUTANAĞI", "Yönetim kurulu, çatı", "onarımı için üç ayrı", "teklif alınmasına ve", "masrafın eşit olarak", "paylaşılmasına oy", "birliğiyle karar verdi."];
+// kelimeler: tarama üzerindeki yeri ve temiz kâğıttaki yeri
+const olc = document.createElement("canvas").getContext("2d");
+const KW = 20.45, K = [];
+SATIR.forEach((s, r) => {
+  let x = r === 0 ? 235 : 190;
+  s.split(" ").forEach((w) => { K.push({ w, r, x0: x, y0: 650 + r * 74 + (r ? 30 : 0) }); x += (w.length + 1) * KW; });
 });
+$("kelimeler").innerHTML = K.map((k) => `<div class="kel">${k.w}</div>`).join("");
+const kel = [...$("kelimeler").children];
+// temiz kâğıttaki dizilişi tarayıcının kendisi hesaplar: başlık tek satır, gerisi düz paragraf
+$("temiz").insertAdjacentHTML("afterend", `<div id="dizgi" style="position:absolute;left:140px;top:1360px;width:810px;visibility:hidden;display:flex;flex-wrap:wrap;column-gap:6px;row-gap:12px">${K.map((k, i) => `<span style="font:700 31px/40px INT,sans-serif;padding:2px 4px;white-space:nowrap">${k.w}</span>${i === 1 ? '<i style="width:100%;height:0"></i>' : ""}`).join("")}</div>`);
+const yerlesim = () => { const kutu = $("dizgi"); [...kutu.querySelectorAll("span")].forEach((e, i) => { K[i].x1 = 140 + e.offsetLeft - (e.offsetParent === kutu ? 0 : kutu.offsetLeft); K[i].y1 = 1360 + e.offsetTop - (e.offsetParent === kutu ? 0 : kutu.offsetTop); }); };
+const BAS = 17.0, ADIM = 0.24;
+const METIN = [
+  [0, 3.8, "Elinde<br><em>eski bir tutanak.</em>"],
+  [3.8, 9.2, "Bir cümlesi lazım.<br><b>Seçilmiyor.</b>"],
+  [9.2, 13.2, "Bakıp bakıp<br><b>elle mi yazacaksın?</b>"],
+  [13.2, 17.0, "O sayfa bir resim.<br><em>Yazıyı çek al.</em>"],
+  [17.0, 23.4, "Kelime kelime<br><em>sökülüyor.</em>"],
+  [23.4, 27.2, "Artık<br><em>kopyalanıyor.</em>"],
+];
+// mıknatısın o anki yeri
+function miknatis(t) {
+  const i = (t - BAS) / ADIM;
+  if (t < BAS) { const p = yay(gec(t, 13.4, 14.8)); return [ara(1300, 540, p) + Math.sin(t * 2) * 30, ara(300, 770, p)]; }
+  if (i < K.length) { const a = K[Math.min(K.length - 1, Math.max(0, Math.floor(i)))], b = K[Math.min(K.length - 1, Math.floor(i) + 1)], p = yum2(i % 1); return [ara(a.x0, b.x0, p) + 60, ara(a.y0, b.y0, p) - 20]; }
+  const c = yum2(gec(t, BAS + K.length * ADIM, BAS + K.length * ADIM + 1));
+  const son = K[K.length - 1];
+  return [ara(son.x0 + 60, 1300, c), ara(son.y0 - 20, 500, c)];
+}
+function govde(t) {
+  yerlesim();
+  altyazi(t, METIN, $("cap"), "buyu");
+  $("cap").style.display = t < 27.2 ? "block" : "none";
+  const gir = yay(gec(t, 0.3, 1.4));
+  const sars = (a) => (t >= a && t < a + 0.6 ? Math.sin((t - a) * 50) * 16 * (1 - (t - a) / 0.6) : 0);
+  $("tarama").style.transform = `translate(${sars(7.0)}px, ${(1 - gir) * 1300}px) rotate(-2deg)`;
+  const tg = yay(gec(t, 15.4, 16.6));
+  $("temiz").style.opacity = t >= 15.4 ? 1 : 0;
+  $("temiz").style.transform = `translateY(${(1 - tg) * 700}px)`;
+  const [mx, my] = miknatis(t);
+  $("mik").style.opacity = t >= 13.4 && t < 24 ? 1 : 0;
+  $("mik").style.transform = `translate(${mx}px, ${my}px) rotate(${Math.sin(t * 9) * (t >= BAS && t < 23 ? 5 : 3)}deg)`;
+  let alan = "";
+  if (t >= BAS - 0.6 && t < BAS + K.length * ADIM) for (let i = 0; i < 3; i++) { const r = 70 + (((t * 1.8 + i / 3) % 1) * 90); alan += `<path d="M${mx - r} ${my}a${r} ${r * 0.75} 0 0 0 ${2 * r} 0" opacity="${1 - (r - 70) / 90}"/>`; }
+  $("alan").innerHTML = alan;
+  kel.forEach((e, i) => {
+    const k = K[i], a = BAS + i * ADIM + 0.12;
+    const cek = yum2(gec(t, a, a + 0.22)), in_ = yum2(gec(t, a + 0.3, a + 0.95));
+    let x = ara(k.x0, mx - 40, cek), y = ara(k.y0, my - 10, cek);
+    x = ara(x, k.x1, in_); y = ara(y, k.y1, in_);
+    e.style.left = x + (in_ === 0 ? sars(7.0) : 0) + "px";
+    e.style.top = y + (t < 1.5 ? (1 - gir) * 1300 : 0) + "px";
+    e.style.transform = `rotate(${(1 - cek) * -2 + Math.sin(Math.PI * in_) * (tohum(i) - 0.5) * 40}deg) scale(${1 + 0.25 * Math.sin(Math.PI * cek)})`;
+    e.style.color = in_ > 0 ? "#10151c" : "#3c3527";
+    e.style.fontFamily = in_ >= 1 ? "INT,sans-serif" : "'Courier New',monospace";
+    e.style.fontSize = in_ >= 1 ? "31px" : "34px";
+    e.style.lineHeight = in_ >= 1 ? "40px" : "normal";
+    e.style.background = t >= 24.4 && t < 27.2 && k.r >= 1 && k.r <= 3 && t >= 24.4 + i * 0.06 ? "#a9d0ff" : cek > 0 && in_ < 1 ? "#ffd9d9" : "transparent";
+    e.style.display = t >= 26.9 ? "none" : "block";
+  });
+  // boşuna seçme denemesi
+  const sv = t >= 4.4 && t < 9.0;
+  const p = yum2(gec(t, 4.9, 6.6));
+  $("imlec").style.display = sv ? "block" : "none";
+  $("secim").style.display = sv ? "block" : "none";
+  if (sv) {
+    const tum = t >= 7.0;
+    Object.assign($("secim").style, tum ? { left: "134px", top: "604px", width: "812px", height: "592px" } : { left: "200px", top: "760px", width: p * 560 + "px", height: p * 150 + "px" });
+    $("imlec").style.left = 200 + p * 560 + "px"; $("imlec").style.top = 760 + p * 150 + "px";
+  }
+  const uv = (t >= 7.1 && t < 9.2) || (t >= 9.8 && t < 13.2) || (t >= 25.4 && t < 27.2);
+  $("uyari").style.display = uv ? "block" : "none";
+  $("uyariY").textContent = t < 9.3 ? "Bütün sayfa tek parça resim" : t < 14 ? `Elle yazılan: ${Math.min(2, Math.floor(gec(t, 10, 13) * 3))} satır · kalan: çok` : "✓ Panoya kopyalandı";
+  $("uyari").style.top = t >= 25 ? "1200px" : "1330px";
+  $("temiz").style.visibility = t >= 26.9 ? "hidden" : "visible";
+  $("tarama").style.visibility = t >= 26.9 ? "hidden" : "visible";
+  ORTAK.hapCiz(t, $("haplar"), 18.4, 27.0);
+  const pv = t >= 26.9;
+  $("plaka").style.display = pv ? "block" : "none";
+  if (pv) { const q = yay(gec(t, 26.9, 27.9)); $("plaka").style.transform = `translateY(${(1 - q) * -1500}px)`; }
+}
+// kapanış: araç adları dört yandan mıknatısa doğru fırlar ve çevresine yapışır
+const VY = [[300, 640], [790, 680], [270, 760], [800, 820], [235, 910], [840, 960], [250, 1080], [825, 1100], [300, 1230], [785, 1250]];
+$("vCekler").innerHTML = VITRIN_ADLARI.map((a) => `<div class="cek">${a}</div>`).join("");
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  $("vitrin").style.clipPath = `circle(${yum2(kis(x / 0.5)) * 1600}px at 540px 980px)`;
+  ORTAK.vitrinOrtak(x);
+  $("vMik").style.transform = `translateY(${(1 - yay(gec(x, 0.2, 1.1))) * -600}px) rotate(${Math.sin(x * 7) * 5}deg)`;
+  [...$("vCekler").children].forEach((e, i) => {
+    const a = 0.6 + i * 0.17, p = yum2(gec(x, a, a + 0.45)), q = yay(gec(x, a + 0.4, a + 0.9));
+    const [hx, hy] = VY[i], sx = hx < 540 ? -500 : 1580, sy = hy + (tohum(i) - 0.5) * 700;
+    e.style.opacity = kis((x - a) / 0.1);
+    e.style.transform = `translate(${ara(sx, hx, p)}px, ${ara(sy, hy, p)}px) translate(-50%,-50%) rotate(${(tohum(i * 3) - 0.5) * 12}deg) scale(${p >= 1 ? 1.12 - 0.12 * q : 1})`;
+  });
+}
+window.META = {
+  sure: S + 5.5, cozum: 13.2, hap: 18.4, vitrin: S,
+  sesler: [[0.6, "tik"], [7.0, "olumsuz"], [10.0, "tik"], [11.4, "olumsuz"], [13.4, "gecis"], [17.1, "tik"], [18.5, "tik"], [19.9, "tik"], [21.3, "tik"], [23.4, "basari"], [25.4, "basari"], [26.9, "gecis"]],
+  kontrol: [2.2, 6.0, 11.2, 15.8, 18.4, 20.6, 23.8, 25.8, 29.6, S + 4.2],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
 </script>

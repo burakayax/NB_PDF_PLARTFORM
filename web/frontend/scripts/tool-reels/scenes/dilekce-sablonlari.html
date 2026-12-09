@@ -1,63 +1,89 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* BOŞLUKLARI DOLDUR: boş sayfada takılan abonelik iptali, üç kutu doldurulunca dilekçeye döner. */
-.kutu{position:absolute;left:130px;width:820px;height:150px;border-radius:26px;background:#fff;border:4px solid #fcd34d;color:#0b1220;padding:20px 36px;box-shadow:0 14px 30px rgba(120,53,15,.18)}.kutu small{display:block;font-size:28px;font-weight:700;color:#78716c}.kutu b{font-size:44px;white-space:nowrap}
+/* BICIM: bos-satir-doldurma */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#f5f3ff;color:#2e1065;font-family:PJS,sans-serif}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300;color:#2e1065}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#haplar{position:absolute;inset:0;z-index:90;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0e9f6e;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#cap{position:absolute;left:70px;top:200px;z-index:70;max-width:940px;font-size:58px;line-height:1.14;font-weight:800;letter-spacing:-1.6px}
+#cap b{color:#6d28d9}#cap em{font-style:normal;color:#be123c}
+.x{position:absolute;opacity:0;background:#e11d48;color:#fff;font-size:34px;font-weight:800;padding:10px 22px;border-radius:12px;z-index:62;white-space:nowrap}
+.ok{background:#0e7a52}
+.uy{position:absolute;left:70px;right:70px;opacity:0;background:#fff3c4;border:4px solid #f0b400;color:#6b4700;border-radius:18px;padding:18px 26px;font-size:30px;font-weight:800;line-height:1.3;z-index:60}
+#son{position:absolute;inset:0;z-index:100;display:none;background:#f5f3ff}
+#sk{position:absolute;left:80px;right:80px;top:460px;height:770px;padding:56px;background:#fff;color:#0f172a;border-radius:40px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+#sk .ad{font-size:88px;line-height:1.04;font-weight:800;letter-spacing:-3px}
+#sk .tx{margin-top:26px;font-size:40px;font-weight:700;line-height:1.32;opacity:.85}
+#sk .gz{margin-top:26px;font-size:40px;font-weight:800;line-height:1.3;color:#0e9f6e}
+#sonsite{position:absolute;left:80px;top:1275px;font-size:52px;font-weight:800;padding:20px 48px;border-radius:99px;background:#6d28d9;color:#fff}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#f5f3ff;color:#2e1065}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:32px;font-weight:800;letter-spacing:10px;color:#6d28d9}
+#vBuyuk{position:absolute;left:0;right:0;top:238px;text-align:center;font-size:140px;font-weight:800;letter-spacing:-4px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:40px;font-weight:700;color:#6d28d9}
+#vCta{position:absolute;left:0;right:0;top:1480px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;font-size:37px;font-weight:800;padding:28px 40px;background:#6d28d9;color:#fff;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+#vBag{position:absolute;left:0;right:0;top:1596px;font-size:36px;font-weight:700;opacity:0;text-align:center;color:#6d28d9}
+#vAdres{position:absolute;left:170px;right:170px;top:1650px;height:112px;border-radius:99px;font-size:50px;font-weight:800;padding:24px 0;text-align:center;background:#fff;color:#111}
+.kg{position:absolute;left:90px;top:520px;width:560px;height:760px;background:#fff;box-shadow:0 24px 50px rgba(46,16,101,.3);z-index:10;opacity:0;padding:40px 36px;font-size:27px;font-weight:700;line-height:2.0}
+.kg h4{font-size:34px;font-weight:900;text-align:center;margin-bottom:10px}
+.bs{display:inline-block;min-width:150px;border-bottom:4px solid #94a3b8;color:#6d28d9;font-weight:900;text-align:center;height:36px;line-height:30px;vertical-align:bottom}
+.sc{position:absolute;left:690px;width:300px;height:120px;border-radius:22px;background:#ede9fe;border:4px solid #a78bfa;color:#4c1d95;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:0 14px;opacity:0;z-index:20}
+.dg{position:absolute;top:1440px;width:430px;height:112px;border-radius:28px;color:#fff;font-size:44px;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0;z-index:50}
+.vk{position:absolute;left:100px;width:880px;height:96px;font-size:38px;font-weight:800;display:flex;align-items:flex-end;padding:0 10px 8px;white-space:nowrap;border-bottom:5px solid #a78bfa;opacity:0;color:#4c1d95}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<div class="kg" id="kg"><h4>ABONELİK İPTAL DİLEKÇESİ</h4>Sayın <span class="bs" id="b0"></span> Yetkilisi,<br><span class="bs" id="b1" style="min-width:230px"></span> numaralı aboneliğimin<br><span class="bs" id="b2"></span> tarihinden itibaren iptalini talep ederim.<br>Gereğini arz ederim.<br><br>Ad Soyad: <span class="bs" id="b3" style="min-width:230px"></span></div>
+<div class="sc" id="s0" style="top:540px">Abonelik iptali</div><div class="sc" id="s1" style="top:700px">İtiraz dilekçesi</div><div class="sc" id="s2" style="top:860px">Kira bildirimi</div>
+<div class="dg" id="d0" style="left:90px;background:#dc2626">PDF indir</div><div class="dg" id="d1" style="left:560px;background:#b45309">UDF indir</div>
+<div class="x" id="x0" style="left:130px;top:1350px">✕ Boş sayfa, ne yazacağım?</div>
+<div class="x ok" id="ok" style="left:150px;top:1350px">✓ Dilekçen karşında</div>
+<div class="uy" id="u0" style="top:1470px">⚠ Genel bilgilendirme amaçlıdır, hukuki danışmanlık değildir. İmzalamadan önce oku.</div>
+<div id="cap"></div>
+<div id="son"><div id="sk"><div class="ad">Dilekçe<br>Şablonları</div><div class="tx">Şablonu seç, boşlukları doldur, PDF ya da UDF olarak al.</div><div class="gz">Bilgilerin cihazından çıkmaz.<br>Sadece sende kalır.</div></div><div id="sonsite">pdfplatform.app</div></div>
+<div id="vitrin"><div id="vUst">BOŞLUKLARI DOLDUR</div><div id="vBuyuk"><span id="vSay">0</span> araç</div><div id="vAlt">tek sitede, tarayıcında</div><div id="vRows"></div><div id="vCta"><span>↗ Dilekçe yazacak birine gönder</span></div><div id="vBag"></div><div id="vAdres"></div></div>
+<div id="haplar"><span style="left:60px;top:1620px">✓ Cihazından çıkmaz</span><span style="left:560px;top:1620px">✓ Kontrol sende</span><span style="left:60px;top:1700px">✓ Sadece sende kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
 <script>
-const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
-const DERT = (ikon, buyuk, kucuk) => `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">${ikon}</div><div style="margin-top:20px;font-size:44px;font-weight:900">${buyuk}</div><div style="margin-top:18px;font-size:34px;color:#64748b">${kucuk}</div></div>`;
-const MESAJ = (kim, renk, metin) => `<div class="kart k" style="left:100px;top:740px;width:880px;height:400px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">${kim}</div><div style="margin-top:30px;border-radius:30px;background:${renk};padding:36px;font-size:42px;font-weight:800">${metin}</div></div>`;
-const DOSYA = (tur, renk, ad, alt, y) => `<div class="dosya k" style="left:150px;top:${y}px;width:780px"><i style="--r:${renk}">${tur}</i><div><b>${ad}</b><small>${alt}</small></div></div>`;
-const ALAN = [["Ad soyad", "Deniz Örnek"], ["Firma", "Örnek İnternet A.Ş."], ["Abone numarası", "000 123 456"]];
-const SABLON = ["Genel Dilekçe", "Bilgi Edinme Başvurusu", "İstifa Dilekçesi", "Ürün İade Talebi", "Abonelik İptal Talebi", "Kiracı Tahliye Bildirimi"];
-const METIN = `<div style="font-size:36px;font-weight:900;text-align:center">ÖRNEK İNTERNET A.Ş.'YE</div><div style="margin-top:40px;font-size:33px;font-weight:600;line-height:1.8">000 123 456 numaralı<br>aboneliğimin iptal edilmesini<br>talep ederim.</div><div style="margin-top:50px;text-align:right;font-size:33px;font-weight:800">Deniz Örnek<br><span style="color:#94a3b8">İmza</span></div>`;
-KIT.kur({
-  ad: "Dilekçe Şablonları",
-  renk: {"zemin":"#fffbeb","yazi":"#1c1917","vurgu":"#b45309","kotu":"#be123c","leke":"rgba(180,83,9,.13)","vzemin":"radial-gradient(circle at 50% 55%,#7c2d12,#2a0f05)","vyazi":"#ffffff","vvurgu":"#d97706"},
-  html: `
-  
-  ${SAH(0.3, 6.4, "alt", `<div class="kagit k" style="left:210px;top:630px;width:660px;height:780px;padding:56px"><div style="width:6px;height:60px;background:#0b1220"></div></div>`)}
-  ${SAH(6.5, 9.4, "sag", DERT("📄", "Boş sayfaya yaz", "İlk cümle bile gelmiyor."))}
-  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1400px"><span>✕ Nereden başlanır?</span></div>
-  ${SAH(9.5, 12.8, "sag", DERT("📑", "Hazır metin kopyala", "İçinde başkasının adı kalmış."))}
-  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1400px"><span>✕ Yanlışlıkla öyle gider</span></div>
-  ${SAH(12.9, 16.0, "sag", MESAJ("ÖRNEK MÜŞTERİ HATTI", "#fef3c7", "İptal için yazılı talebinizi iletmeniz gerekiyor."))}
-  <div class="damga" data-gir="14.4" data-cik="16" data-fx="pat" style="top:1400px"><span>✕ Yine yazmak lazım</span></div>
-  <div id="is" class="k" style="inset:0">${`<div id="liste" class="k" style="inset:0">${SABLON.map((s, i) => `<div class="kutu" id="sb${i}" style="top:${640 + i * 130}px;height:108px;display:flex;align-items:center"><b>${s}</b></div>`).join("")}</div><div id="form" class="k" style="inset:0">${ALAN.map((a, i) => `<div class="kutu" style="top:${660 + i * 190}px"><small>${a[0]}</small><b id="al${i}"></b></div>`).join("")}<div class="k" id="cikti" style="left:0;right:0;top:1260px;display:flex;justify-content:center;gap:30px">${["PDF", "UDF"].map((c) => `<div style="border-radius:99px;background:#b45309;color:#fff;font-size:44px;font-weight:900;padding:26px 70px">${c}</div>`).join("")}</div></div>`}</div>
-  ${SAH(30.1, 99, "alt", `<div class="kagit k" style="left:170px;top:640px;width:740px;height:780px;padding:60px">${METIN}</div>`)}
-  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1500px"><span>✓ İmzalamaya hazır</span></div>`,
-  metin: [[0,3.2,"Aboneliği<br><em>iptal edeceksin.</em>"],[3.2,6.4,"Dilekçe lazım,<br><b>sayfa bomboş.</b>"],[6.4,9.4,"“Kafadan<br>yazsam?”"],[9.4,12.8,"“İnternetten<br>kopyalasam?”"],[12.8,16,"“Telefonla<br>halletsem?”"],[16,21,"Şablonunu<br><em>seç.</em>"],[21,26.6,"Boşlukları<br><em>doldur.</em>"],[26.6,30,"PDF ya da<br><em>UDF olarak al.</em>"],[30,35,"Dilekçen<br><em>karşında.</em>"]],
-  cozum: 17.2,
-  haplar: { bas: 22.4, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90,1540],["sag",1630],[300,1725]] },
-  sonBas: 33.2,
-  sonBitis: 37.2,
-  son: {"baslik":"Boş sayfaya<br><em>bakıp kalma.</em>","rozet":"Bilgilerin cihazından çıkmaz.<br>Sadece sende kalır.","not":"Genel bilgilendirme amaçlıdır, hukuki danışmanlık değildir. İmzalamadan önce oku."},
-  vitrin: {"bicim":"zarf","ust":"Dilekçe sadece biri.","alt":"tek sitede, tarayıcında.","cta":"↗ Dilekçe yazacak birine gönder","araclar":["PDF İmzala","İmza İste","CV Oluştur","Word'den PDF'e","PDF'ten UDF'ye","Word'den UDF'ye","UDF Görüntüleyici","PDF Düzenle","PDF Birleştir","Form Doldur","E-başvuru Uyumluluk Kontrolü","Belge Tarayıcı"]},
-  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.9, "tik"], [21.0, "gecis"], [22.0, "tik"], [23.5, "tik"], [25.0, "tik"], [26.9, "basari"], [31.7, "basari"]],
-  kontrol: [1.8, 7.9, 11.9, 15.1, 20.6, 24.0, 28.2, 32.8, 34.8],
-  ciz(t, u) {
-    const acik = t >= 16.0 && t < 29.8;
-    u.$("is").style.display = acik ? "block" : "none";
-    if (!acik) return;
-    const gir = u.yay(u.gec(t, 16.2, 17.3));
-    u.$("is").style.transform = `translateY(${(1 - gir) * 1300}px)`;
-    const sec = t < 21.0;
-    u.$("liste").style.display = sec ? "block" : "none"; u.$("form").style.display = sec ? "none" : "block";
-    for (let i = 0; i < 6; i++) {
-      const el = u.$("sb" + i), s = i === 4 && t >= 19.9;
-      el.style.background = s ? "#fde68a" : "#fff";
-      el.style.opacity = t >= 19.9 && !s ? 1 - 0.65 * u.gec(t, 19.9, 20.4) : 1;
-      el.style.transform = `translateX(${(1 - u.yay(u.gec(t, 17.4 + i * 0.1, 18.4 + i * 0.1))) * -1100}px) scale(${s ? 1 + 0.06 * u.yay(u.gec(t, 19.9, 20.6)) : 1})`;
-    }
-    for (let i = 0; i < 3; i++) {
-      const a = 21.8 + i * 1.5, m = ALAN[i][1];
-      u.$("al" + i).textContent = m.slice(0, Math.round(m.length * u.gec(t, a, a + 1.1))) + (t >= a && t < a + 1.2 ? "|" : "");
-    }
-    u.$("cikti").style.transform = `scale(${u.yay(u.gec(t, 26.8, 27.7))})`; u.$("cikti").style.opacity = u.gec(t, 26.8, 27.0);
-  },
-});
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 34.0;
+const VITRIN_ADLARI = ["PDF'ten UDF'ye", "Word'den UDF'ye", "UDF Görüntüleyici", "PDF Düzenle", "PDF İmzala", "Word'den PDF'e", "PDF Birleştir", "PDF Sıkıştır"];
+const METIN = [[0.3, 5.6, "Aboneliği<br><b>iptal edeceksin.</b>"], [5.6, 11.0, "Dilekçe lazım,<br><em>sayfa bomboş.</em>"], [11.0, 17.0, "Şablonunu <b>seç.</b>"], [17.0, 24.0, "Boşlukları <b>doldur.</b>"], [24.0, 31.0, "<b>PDF</b> ya da <b>UDF</b><br>olarak al."]];
+const FILL = ["Telekom", "2024-118", "14 Mart 2026", "Ayşe Yılmaz"];
+let T = 0;
+const ac = (id, a, b = 31.2) => { const v = T >= a && T < b ? yum(gec(T, a, a + 0.5)) * (1 - gec(T, b - 0.3, b)) : 0; $(id).style.opacity = v; return v; };
+const gir = (a, d = 0.9) => yay(gec(T, a, a + d));
+const git = (a, b) => yum2(gec(T, a, b));
+function govde(t) {
+  T = t;
+  ORTAK.altyazi(t, METIN, $("cap"), "sol");
+  $("cap").style.display = t < 31.2 ? "block" : "none";
+  const kg = $("kg"), d = gir(0.3, 1.0); kg.style.opacity = t < 31 ? yum(gec(t, 0.3, 0.9)) : 0; kg.style.transform = `translateY(${(1 - d) * 900}px) rotate(${(1 - d) * -4}deg)`;
+  [0, 1, 2].forEach((i) => { const v = ac("s" + i, 11.4 + i * 0.2, 17.0); const on = i === 0 && t >= 14.4; const e = $("s" + i); e.style.background = on ? "#6d28d9" : "#ede9fe"; e.style.color = on ? "#fff" : "#4c1d95"; e.style.transform = `translateX(${(1 - kis(v)) * 300}px) scale(${on ? 1.06 : 1})`; });
+  FILL.forEach((tx, i) => { const a = 17.4 + i * 1.5, p = gec(t, a, a + 1.2), b = $("b" + i); b.textContent = tx.slice(0, Math.round(tx.length * p)); b.style.background = p > 0 && p < 1 ? "rgba(167,139,250,.35)" : "transparent"; });
+  [0, 1].forEach((i) => { const v = ac("d" + i, 24.0 + i * 0.3, 31.0); $("d" + i).style.transform = `scale(${0.6 + 0.4 * yay(gec(t, 24.0 + i * 0.3, 24.9 + i * 0.3))})`; });
+  ac("x0", 7.2, 11.0); ac("ok", 27.6); ac("u0", 29.2);
+  $("son").style.display = t >= 31.0 ? "block" : "none";
+  const g = gir(31.2, 1.2); $("sk").style.transform = `translateY(${(1 - g) * 900}px) rotate(${(1 - g) * 8}deg)`; $("sonsite").style.opacity = yum(gec(t, 33.2, 33.8));
+  ORTAK.hapCiz(t, $("haplar"), 14.6, 31.0);
+}
+const VR = $("vRows");
+VITRIN_ADLARI.forEach((a, i) => { const d = document.createElement("div"); d.className = "vk"; d.id = "vk" + i; d.innerHTML = a; d.style.top = (560 + i * 108) + "px"; VR.appendChild(d); });
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  ORTAK.vitrinOrtak(x);
+  $("vitrin").style.clipPath = `inset(0 0 ${100 - 100 * yum2(kis(x / 0.6))}% 0)`;
+  VITRIN_ADLARI.forEach((a, i) => { const e = $("vk" + i); const d = 0.4 + i * 0.14, p = kis((x - d) / 0.9), n = Math.round(a.length * p); e.style.opacity = x >= d ? 1 : 0; e.textContent = a.slice(0, n); e.style.minHeight = "96px"; });
+}
+window.META = {
+  sure: S + 5.5, cozum: 11.0, hap: 14.6, son: 31.0, vitrin: S,
+  sesler: [[0.9, "tik"], [7.4, "olumsuz"], [11.5, "gecis"], [14.4, "tik"], [17.6, "tik"], [19.1, "tik"], [20.6, "tik"], [22.1, "basari"], [24.1, "gecis"], [27.7, "basari"], [31.3, "tik"], [S + 1.8, "gecis"], [S + 2.6, "basari"]],
+  kontrol: [1.8, 4.0, 8.0, 12.5, 15.5, 18.5, 21.0, 25.0, 28.0, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
 </script>
