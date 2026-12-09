@@ -1,79 +1,93 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* GECE MASASI: boş sayfada yanıp sönen imleç; sonra yazdıkça şekillenen CV. */
-.cvb{font-size:25px;font-weight:900;letter-spacing:2px;color:var(--cv,#4f46e5);margin-top:34px;border-bottom:3px solid var(--cv,#4f46e5);padding-bottom:8px}
-.cvs{font-size:28px;line-height:1.45;margin-top:14px;color:#334155;min-height:41px;white-space:nowrap}
+/* BICIM: bos-sayfa-dolum */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#faf5ff;color:#3b0764;font-family:PJS,sans-serif}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300;color:#3b0764}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#haplar{position:absolute;inset:0;z-index:90;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0e9f6e;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#cap{position:absolute;left:70px;top:200px;z-index:70;max-width:940px;font-size:58px;line-height:1.14;font-weight:800;letter-spacing:-1.6px}
+#cap b{color:#7e22ce}#cap em{font-style:normal;color:#be123c}
+.x{position:absolute;opacity:0;background:#e11d48;color:#fff;font-size:34px;font-weight:800;padding:10px 22px;border-radius:12px;z-index:62;white-space:nowrap}
+.ok{background:#0e7a52}
+.uy{position:absolute;left:70px;right:70px;opacity:0;background:#fff3c4;border:4px solid #f0b400;color:#6b4700;border-radius:18px;padding:18px 26px;font-size:30px;font-weight:800;line-height:1.3;z-index:60}
+#son{position:absolute;inset:0;z-index:100;display:none;background:#faf5ff}
+#sk{position:absolute;left:80px;right:80px;top:460px;height:770px;padding:56px;background:#fff;color:#0f172a;border-radius:40px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+#sk .ad{font-size:88px;line-height:1.04;font-weight:800;letter-spacing:-3px}
+#sk .tx{margin-top:26px;font-size:40px;font-weight:700;line-height:1.32;opacity:.85}
+#sk .gz{margin-top:26px;font-size:40px;font-weight:800;line-height:1.3;color:#0e9f6e}
+#sonsite{position:absolute;left:80px;top:1275px;font-size:52px;font-weight:800;padding:20px 48px;border-radius:99px;background:#7e22ce;color:#fff}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#faf5ff;color:#3b0764}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:32px;font-weight:800;letter-spacing:10px;color:#7e22ce}
+#vBuyuk{position:absolute;left:0;right:0;top:238px;text-align:center;font-size:140px;font-weight:800;letter-spacing:-4px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:40px;font-weight:700;color:#7e22ce}
+#vCta{position:absolute;left:0;right:0;top:1480px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;font-size:37px;font-weight:800;padding:28px 40px;background:#7e22ce;color:#fff;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+#vBag{position:absolute;left:0;right:0;top:1596px;font-size:36px;font-weight:700;opacity:0;text-align:center;color:#7e22ce}
+#vAdres{position:absolute;left:170px;right:170px;top:1650px;height:112px;border-radius:99px;font-size:50px;font-weight:800;padding:24px 0;text-align:center;background:#fff;color:#111}
+.tp{position:absolute;top:540px;width:250px;height:340px;background:#fff;border:5px solid #d8b4fe;z-index:10;opacity:0;padding:18px;box-shadow:0 14px 28px rgba(59,7,100,.2)}
+.tp b{display:block;height:36px;border-radius:6px;margin-bottom:14px}.tp i{display:block;height:8px;background:#e9d5ff;margin:10px 0;border-radius:4px}
+.cvp{position:absolute;left:90px;top:520px;width:500px;height:800px;background:#fff;z-index:12;opacity:0;padding:34px;box-shadow:0 24px 50px rgba(59,7,100,.3);font-weight:800}
+.cvp h4{font-size:44px;font-weight:900;color:#7e22ce;min-height:54px}.cvp p{font-size:26px;margin:8px 0;min-height:32px;color:#44403c}.cvp .sc{font-size:28px;font-weight:900;color:#7e22ce;margin-top:20px;border-bottom:3px solid #e9d5ff}
+.fm{position:absolute;left:630px;width:360px;height:88px;border-radius:16px;background:#fff;border:4px solid #d8b4fe;z-index:12;opacity:0;padding:8px 18px;font-size:22px;font-weight:800;color:#7e22ce}.fm span{display:block;font-size:28px;color:#3b0764;min-height:34px}.bt{position:absolute;left:260px;top:1440px;width:560px;height:112px;border-radius:30px;background:#7e22ce;color:#fff;font-size:42px;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0;z-index:50}
+.vk{position:absolute;left:100px;width:880px;height:96px;background:#fff;border:3px solid #d8b4fe;border-radius:12px;font-size:38px;font-weight:800;display:flex;align-items:center;padding:0 30px;opacity:0;white-space:nowrap}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<div class="tp" id="t0" style="left:70px"><b style="background:#7e22ce"></b><i></i><i></i><i></i><i></i></div><div class="tp" id="t1" style="left:415px"><b style="background:#0f766e"></b><i></i><i></i><i></i><i></i></div><div class="tp" id="t2" style="left:760px"><b style="background:#be123c"></b><i></i><i></i><i></i><i></i></div>
+<div class="cvp" id="cp"><h4 id="cn"></h4><p id="cr"></p><div class="sc">Deneyim</div><p id="c1"></p><p id="c2"></p><div class="sc">Eğitim</div><p id="c3"></p></div>
+<div class="fm" id="f0" style="top:540px">Ad Soyad<span id="v0"></span></div><div class="fm" id="f1" style="top:660px">Unvan<span id="v1"></span></div><div class="fm" id="f2" style="top:780px">Son iş<span id="v2"></span></div><div class="fm" id="f3" style="top:900px">Okul<span id="v3"></span></div>
+<div class="bt" id="bt">PDF Olarak İndir</div>
+<div class="x" id="x0" style="left:130px;top:1400px">✕ Boş sayfa, nereden başlamalı?</div>
+<div class="x ok" id="ok" style="left:150px;top:1400px">✓ CV'n hazır</div>
+
+<div id="cap"></div>
+<div id="son"><div id="sk"><div class="ad">CV<br>Oluştur</div><div class="tx">Şablonu seç, bilgini yaz, CV'n yazdıkça oluşsun; PDF olarak indir.</div><div class="gz">Şablonu seç, bilgini yaz,<br>PDF olarak indir.</div></div><div id="sonsite">pdfplatform.app</div></div>
+<div id="vitrin"><div id="vUst">BOŞ SAYFAYA BAKMA</div><div id="vBuyuk"><span id="vSay">0</span> araç</div><div id="vAlt">tek sitede, tarayıcında</div><div id="vRows"></div><div id="vCta"><span>↗ İş arayan arkadaşına gönder</span></div><div id="vBag"></div><div id="vAdres"></div></div>
+<div id="haplar"><span style="left:60px;top:1620px">✓ Hazır şablonlar</span><span style="left:560px;top:1620px">✓ Yazdıkça görünür</span><span style="left:60px;top:1700px">✓ PDF olarak iner</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
 <script>
-const BOS = (id, gir, cik, ic) => `<div class="kagit k" id="${id}" data-gir="${gir}" data-cik="${cik}" data-fx="alt" style="left:190px;top:620px;width:700px;height:900px;padding:64px">${ic}</div>`;
-KIT.kur({
-  ad: "CV Oluştur",
-  renk: { zemin: "#141033", yazi: "#ffffff", vurgu: "#a5b4fc", kotu: "#fb7185", leke: "rgba(129,140,248,.24)", vzemin: "linear-gradient(160deg,#1e1b4b,#312e81)", vyazi: "#ffffff", vvurgu: "#6366f1" },
-  html: `
-  <div class="k" data-gir="0.2" data-cik="9.2" data-fx="pat" style="left:700px;top:520px;border-radius:99px;background:#fbbf24;color:#422006;font-size:36px;font-weight:900;padding:16px 36px;z-index:9">00:47</div>
-  ${BOS("bos", 0.3, 9.2, `<div style="font-size:48px;font-weight:800" id="yazilan"></div>`)}
-  <div class="damga" data-gir="6.8" data-cik="9.2" data-fx="pat" style="top:1320px"><span>✕ Bir saattir tek satır yok</span></div>
-
-  ${BOS("ornek", 9.3, 12.8, `<div style="font-size:40px;font-weight:800">İnternetten bulunan örnek</div><div id="kayik">${[88, 64, 92, 40, 76, 83, 55, 90].map((w) => `<div class="satir" style="width:${w}%;height:24px;margin-top:38px"></div>`).join("")}</div>`)}
-  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1360px"><span>✕ Bir satır sildin, hepsi kaydı</span></div>
-
-  ${BOS("hizala", 12.9, 16.2, `<div style="font-size:40px;font-weight:800">Boşlukla hizalama denemesi</div><div style="font-size:34px;line-height:2.1;margin-top:34px;white-space:pre;font-family:monospace">2023 – 2026    Satış Uzmanı\n2021 – 2023        Kasiyer\n  2019 – 2021  Stajyer\n\n   Eğitim:\n        İşletme</div>`)}
-  <div class="damga" data-gir="14.4" data-cik="16.2" data-fx="pat" style="top:1360px"><span>✕ Yine yamuk</span></div>
-
-  <div class="k" data-gir="19.0" data-cik="31.2" data-fx="alt" style="left:0;top:0;width:1080px">
-    <div id="cvKagit" class="kagit" style="left:150px;top:610px;width:780px;height:940px;overflow:hidden;--cv:#4f46e5">
-      <div id="cvUst" style="background:var(--cv);color:#fff;padding:46px 56px"><div style="font-size:60px;font-weight:900;min-height:76px" id="f0"></div><div style="font-size:32px;min-height:46px;opacity:.9" id="f1"></div></div>
-      <div style="padding:6px 56px"><div class="cvb">DENEYİM</div><div class="cvs" id="f2"></div><div class="cvs" id="f3"></div><div class="cvb">EĞİTİM</div><div class="cvs" id="f4"></div><div class="cvb">YETENEKLER</div><div class="cvs" id="f5"></div></div>
-    </div>
-    <div class="k" style="left:250px;top:1575px;width:580px;display:flex;gap:30px;justify-content:center" id="renkler">${["#4f46e5", "#0f766e", "#be123c", "#334155"].map((r) => `<span style="width:76px;height:76px;border-radius:50%;background:${r};border:6px solid #fff"></span>`).join("")}</div>
-  </div>
-
-  <div class="kart k" data-gir="31.3" data-fx="sag" style="left:90px;top:700px;width:900px;height:520px;padding:56px">
-    <div style="font-size:30px;font-weight:700;color:#64748b">SABAH · 08:15</div><div style="font-size:50px;font-weight:800;margin-top:18px">Başvuruna CV ekle</div>
-    <div style="margin-top:44px;border:4px solid #34d399;border-radius:26px;padding:36px;font-size:36px;font-weight:800">📄 Deniz Korkmaz - CV.pdf</div>
-  </div>
-  <div class="damga iyi" data-gir="32.7" data-fx="pat" style="top:1180px"><span>✓ CV'n gönderildi</span></div>`,
-  metin: [
-    [0, 3.1, "Yarın son<br><em>başvuru günü.</em>"],
-    [3.1, 6.4, "CV'ye<br>başlıyorsun…"],
-    [6.4, 9.2, "Boş sayfa<br><b>sana bakıyor.</b>"],
-    [9.2, 12.8, "“Hazır bir örneği<br>değiştirsem?”"],
-    [12.8, 16.2, "“Boşlukla<br>hizalasam?”"],
-    [16.2, 19.0, "Sen tasarımla değil,<br><em>kendini anlat.</em>"],
-    [19.0, 25.0, "Bilgini yaz,<br><em>CV'n oluşsun.</em>"],
-    [25.0, 31.2, "Görünümü<br><em>sen seç.</em>"],
-    [31.2, 36, "Sabaha<br><em>hazır.</em>"],
-  ],
-  cozum: 19.0,
-  haplar: { bas: 22.4, liste: ["Hazır şablonlar", "Yazdıkça görünür", "PDF olarak iner"] },
-  sonBas: 34.2,
-  sonBitis: 38.4,
-  son: { baslik: "Boş sayfaya<br><em>bakma.</em>", rozet: "Şablonu seç, bilgini yaz,<br>PDF olarak indir.", kilit: false },
-  vitrin: { bicim: "kartlar", ust: "CV sadece başlangıç.", alt: "tek sitede, tarayıcında.", cta: "↗ İş arayan arkadaşına gönder", araclar: ["Fotoğraf Stüdyosu", "Görsel Sıkıştır", "Görsel Boyutlandır", "PDF Birleştir", "Word'den PDF'e", "PDF Sıkıştır", "PDF İmzala", "Belge Tarayıcı", "Form Doldur", "PDF Düzenle"] },
-  sesler: [[3.2, "tik"], [6.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [19.0, "gecis"], [19.9, "tik"], [21.0, "tik"], [22.4, "tik"], [25.6, "tik"], [26.9, "tik"], [28.2, "tik"], [32.7, "basari"]],
-  kontrol: [1.8, 7.6, 11.8, 15.2, 21.4, 24.4, 27.6, 33.2, 35.8],
-  ciz(t, u) {
-    const imlec = Math.floor(t * 2.4) % 2 === 0 ? "|" : " ";
-    const dene = ["Ben…", "Merhaba, ben", ""];
-    let metin = "";
-    if (t >= 3.4 && t < 6.4) { const k = Math.floor((t - 3.4) / 1.0); const x = (t - 3.4) % 1.0; const s = dene[Math.min(k, 1)]; metin = s.slice(0, Math.round(s.length * (x < 0.55 ? x / 0.55 : Math.max(0, 1 - (x - 0.7) / 0.3)))); }
-    u.$("yazilan").textContent = metin + imlec;
-    document.querySelectorAll("#kayik .satir").forEach((el, i) => {
-      const p = u.yay(u.gec(t, 10.6 + i * 0.05, 11.6 + i * 0.05));
-      el.style.transform = i > 1 ? `translate(${p * (i % 2 ? 90 : -70)}px, ${p * (i - 1) * 9}px) rotate(${p * (i % 3 - 1) * 5}deg)` : "none";
-    });
-    const ALAN = ["Deniz Korkmaz", "Satış ve Müşteri İlişkileri", "Satış Uzmanı · 2023 – 2026", "Kasiyer · 2021 – 2023", "İşletme Lisansı · 2021", "İkna · Excel · İngilizce"];
-    const BASLA = [19.9, 21.0, 22.0, 22.9, 23.7, 24.4];
-    ALAN.forEach((s, i) => { const p = u.gec(t, BASLA[i], BASLA[i] + 0.75); u.$("f" + i).textContent = s.slice(0, Math.round(s.length * p)) + (p > 0 && p < 1 ? "|" : ""); });
-    const renk = ["#4f46e5", "#0f766e", "#be123c", "#334155"];
-    const sec = t < 25.6 ? 0 : t < 26.9 ? 1 : t < 28.2 ? 2 : 0;
-    u.$("cvKagit").style.setProperty("--cv", renk[sec]);
-    [...u.$("renkler").children].forEach((el, i) => { el.style.opacity = t >= 25.0 ? 1 : 0; el.style.transform = `scale(${(i === sec ? 1.28 : 1) * u.yay(u.gec(t, 25.0 + i * 0.1, 25.7 + i * 0.1))})`; });
-    u.$("cvKagit").style.transform = `rotate(${Math.sin(t * 1.3) * 0.8}deg) scale(${1 + 0.035 * [25.6, 26.9, 28.2].reduce((m, a) => m + Math.sin(Math.PI * u.gec(t, a, a + 0.45)), 0)})`;
-  },
-});
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 34.0;
+const VITRIN_ADLARI = ["Fotoğraf Stüdyosu", "PDF Düzenle", "PDF Birleştir", "Dilekçe Şablonları", "PDF Sıkıştır", "Word'den PDF'e", "PDF İmzala", "Sayfa Numarası"];
+const METIN = [[0.3, 5.6, "Yarın son<br><b>başvuru günü.</b>"], [5.6, 11.0, "Boş sayfa<br><em>sana bakıyor.</em>"], [11.0, 17.0, "Hazır şablonu <b>seç.</b>"], [17.0, 26.0, "Bilgini yaz,<br><b>CV’n oluşsun.</b>"], [26.0, 31.0, "PDF olarak <b>indir.</b>"]];
+const VAL = ["Ayşe Yılmaz", "Muhasebe Uzmanı", "ABC Ltd. 2021-2025", "Ege Üniversitesi"];
+let T = 0;
+const ac = (id, a, b = 31.2) => { const v = T >= a && T < b ? yum(gec(T, a, a + 0.5)) * (1 - gec(T, b - 0.3, b)) : 0; $(id).style.opacity = v; return v; };
+const gir = (a, d = 0.9) => yay(gec(T, a, a + d));
+const git = (a, b) => yum2(gec(T, a, b));
+function govde(t) {
+  T = t;
+  ORTAK.altyazi(t, METIN, $("cap"), "sag");
+  $("cap").style.display = t < 31.2 ? "block" : "none";
+  [0, 1, 2].forEach((i) => { const d = gir(11.4 + i * 0.3, 1.0), e = $("t" + i); const pick = i === 0 && t >= 14.6; e.style.opacity = t >= 11.2 && t < 17.0 ? kis(d * 3) : (t >= 17.0 ? 0 : 0); e.style.transform = `translateY(${(1 - d) * 800}px) scale(${pick ? 1.06 : 1})`; e.style.borderColor = pick ? "#7e22ce" : "#d8b4fe"; });
+  const cp = $("cp"), co = (t >= 6.0 && t < 11.0) ? yum(gec(t, 6.0, 6.8)) : (t >= 17.0 && t < 31 ? yum(gec(t, 17.0, 17.6)) : 0); cp.style.opacity = co; cp.style.transform = `translateX(${t < 11.0 ? 0 : t < 17.0 ? 0 : 0}px)`;
+  cp.style.left = (t < 17.0 ? 290 : 90) + "px";
+  const ids = ["cn", "cr", "c1", "c2", "c3"], txt = [VAL[0], VAL[1], VAL[2], "Bütçe ve rapor yönetimi", VAL[3]];
+  [0, 1, 2, 3].forEach((i) => { const a = 17.6 + i * 1.5, p = gec(t, a, a + 1.2), f = $("f" + i), vv = $("v" + i); f.style.opacity = t >= 17.0 && t < 31 ? yum(gec(t, 17.0, 17.6)) : 0; vv.textContent = VAL[i].slice(0, Math.round(VAL[i].length * p)); f.style.borderColor = p > 0 && p < 1 ? "#7e22ce" : "#d8b4fe"; });
+  const fill = [gec(t, 17.6, 18.8), gec(t, 19.1, 20.3), gec(t, 20.6, 21.8), gec(t, 20.6, 22.8), gec(t, 22.1, 23.3)];
+  ids.forEach((id, i) => { $(id).textContent = txt[i].slice(0, Math.round(txt[i].length * fill[i])); });
+  ac("x0", 7.2, 11.0); ac("bt", 11.4, 26.0); ac("ok", 26.6);
+  $("son").style.display = t >= 31.0 ? "block" : "none";
+  const g = gir(31.2, 1.2); $("sk").style.transform = `translateY(${(1 - g) * -900}px) rotate(${(1 - g) * 10}deg)`; $("sonsite").style.opacity = yum(gec(t, 33.2, 33.8));
+  ORTAK.hapCiz(t, $("haplar"), 14.6, 31.0);
+}
+const VR = $("vRows");
+VITRIN_ADLARI.forEach((a, i) => { const d = document.createElement("div"); d.className = "vk"; d.id = "vk" + i; d.innerHTML = a; d.style.top = (560 + i * 108) + "px"; VR.appendChild(d); });
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  ORTAK.vitrinOrtak(x);
+  $("vitrin").style.clipPath = `inset(0 0 0 0)`;
+  VITRIN_ADLARI.forEach((a, i) => { const e = $("vk" + i); const d = 0.4 + i * 0.13, p = kis((x - d) / 0.5), n = Math.round(a.length * p); e.style.opacity = x >= d ? 1 : 0; e.textContent = a.slice(0, n); e.style.minHeight = "96px"; });
+}
+window.META = {
+  sure: S + 5.5, cozum: 11.0, hap: 14.6, son: 31.0, vitrin: S,
+  sesler: [[0.9, "tik"], [7.4, "olumsuz"], [11.5, "gecis"], [15.8, "tik"], [18.0, "gecis"], [20.5, "tik"], [22.5, "tik"], [24.5, "basari"], [26.7, "basari"], [31.3, "tik"], [S + 1.8, "gecis"], [S + 2.6, "basari"]],
+  kontrol: [1.8, 4.0, 8.0, 12.5, 16.5, 19.5, 22.0, 25.0, 27.5, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
 </script>

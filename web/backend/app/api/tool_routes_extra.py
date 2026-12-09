@@ -143,6 +143,8 @@ def _after_save_validate(
     request: Request,
     decision: dict,
     filename: str | None = None,
+    *,
+    allow_damaged: bool = False,
 ) -> None:
     """Dosya diske yazıldıktan sonra ek PDF güvenlik doğrulaması çalıştırır.
 
@@ -155,6 +157,7 @@ def _after_save_validate(
         filename=filename or saved.name,
         expected_max_bytes=max_bytes_from_decision(decision),
         client_ip=ip,
+        allow_damaged=allow_damaged,
     )
 
 
@@ -1326,7 +1329,7 @@ async def tool_repair_pdf(
     workdir = create_workdir()
     try:
         saved = await save_upload(file, workdir, max_bytes=max_bytes_from_decision(decision))
-        _after_save_validate(saved, request, decision, file.filename)
+        _after_save_validate(saved, request, decision, file.filename, allow_damaged=True)
         pwd = password.strip() or None
         sp = str(saved)
         user_id = await saas_current_user_id(token)
@@ -1999,6 +2002,51 @@ async def tool_pdf_yatay_yap(
         raise
     except Exception as e:
         cleanup_and_raise(workdir, e, filename=getattr(file, "filename", "<?>") or "<?>", client_ip=_client_ip(request), operation="pdf-yatay-yap")
+    finally:
+        if workdir.exists():
+            cleanup_path(workdir)
+
+
+@router.post("/pdf-tablo-buyut")
+@limiter.limit("10/minute")
+async def tool_pdf_tablo_buyut(
+    request: Request,
+    token: Annotated[str, Depends(extract_pdf_access_token)],
+    file: UploadFile = File(...),
+    password: str = Form(""),
+    orientation: str = Form("portrait"),
+    tighten: str = Form("true"),
+    repeat_header: str = Form("true"),
+):
+    """Küçük yazılı tabloyu sayfaya büyütür (yazı yeniden yazılmaz)."""
+    decision = await entitlement_check(token, "pdf-tablo-buyut")
+    workdir = create_workdir()
+    try:
+        user_id = await saas_current_user_id(token)
+        sp = await save_upload(file, workdir, max_bytes=max_bytes_from_decision(decision))
+        _after_save_validate(sp, request, decision, file.filename)
+        out_p = workdir / "buyutulmus.pdf"
+        pwd = (password or "").strip() or None
+        yon = "yatay" if (orientation or "").strip().lower() == "landscape" else "dikey"
+        daralt = (tighten or "").strip().lower() != "false"
+        tekrar = (repeat_header or "").strip().lower() != "false"
+        out_n = format_derived_filename(file.filename or "dosya.pdf", "buyutulmus", ".pdf")
+
+        def _run():
+            from src.pdf_tablo_buyut import tablo_buyut
+
+            tablo_buyut(str(sp), str(out_p), yon=yon, daralt=daralt, baslik_tekrar=tekrar, sifre=pwd)
+            _maybe_watermark_pdf(out_p, bool(decision.get("watermarkEnabled", False)))
+            return _pack_pdf_result_file(out_p, out_n, user_id, "pdf-tablo-buyut")
+
+        body = await run_sandboxed(_run)
+        body["saasGating"] = _g_check(decision)
+        return body
+    except CpuCapacityTimeout:
+        cleanup_path(workdir)
+        raise
+    except Exception as e:
+        cleanup_and_raise(workdir, e, filename=getattr(file, "filename", "<?>") or "<?>", client_ip=_client_ip(request), operation="pdf-tablo-buyut")
     finally:
         if workdir.exists():
             cleanup_path(workdir)

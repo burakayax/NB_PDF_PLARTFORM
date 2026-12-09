@@ -136,6 +136,8 @@ export type AdminUserRow = {
   city: string | null;
   isTeamMember: boolean;
   teamOwnerId: string | null;
+  /** Son 10 dakikada giriş yapmış hâlde sitede bir sayfa açtıysa true. */
+  onlineNow?: boolean;
   /** Süreli (geçici) plan bitiş tarihi (ISO) — yoksa null. */
   overrideExpiresAt: string | null;
   /** Geçici plan bitince dönülecek plan — yoksa null. */

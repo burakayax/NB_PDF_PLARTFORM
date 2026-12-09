@@ -59,6 +59,7 @@ function isFeatureKey(v: unknown): v is FeatureKey {
     "resize-pdf",
     "flip-pdf",
     "pdf-yatay-yap",
+    "pdf-tablo-buyut",
     "alternate-mix-pdf",
     "deskew-pdf",
     "form-doldur",

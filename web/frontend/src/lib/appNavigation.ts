@@ -7,6 +7,7 @@
  * bulmayı zorlaştırıyordu.
  */
 import { accountPanelFromPath } from "./accountPaths";
+import { PHOTO_TOOL_SLUGS } from "../seo/photoTools.mjs";
 import type { FeatureKey } from "../api/subscription";
 import { stripLangPrefix } from "../hooks/usePreferredLanguage";
 import { parseWorkspaceToolPath, toolSlugForFeature } from "./toolRoutes";
@@ -50,6 +51,10 @@ export function getTrackedViewName(view: AppView) {
   switch (view) {
     case "landing":
       return "landing";
+    case "photo-home":
+      return "photo-home";
+    case "video-home":
+      return "video-home";
     case "login":
       return "auth-login";
     case "register":
@@ -85,6 +90,10 @@ export function getTrackedPath(view: AppView) {
   switch (view) {
     case "landing":
       return "/";
+    case "photo-home":
+      return "/fotograf";
+    case "video-home":
+      return "/video";
     case "login":
       return "/login";
     case "register":
@@ -155,8 +164,10 @@ export function getInitialViewFromLocation(): AppView {
     rawPath === "/tools/cv-olustur" ||
     rawPath === "/tools/belge-tara" ||
     rawPath === "/tools/aranabilir-pdf" ||
+    PHOTO_TOOL_SLUGS.some((slug) => rawPath === `/tools/${slug}`) ||
     rawPath === "/tools/gorsel-sikistir" ||
     rawPath === "/tools/gorsel-boyutlandir" ||
+    rawPath === "/tools/basvuru-fotografi-hazirla" ||
     rawPath === "/tools/pdf-kesit-al" ||
     rawPath === "/tools/udf-to-pdf" ||
     rawPath === "/tools/pdf-to-udf" ||
@@ -185,6 +196,7 @@ export function getInitialViewFromLocation(): AppView {
     rawPath === "/tools/form-doldur" ||
     rawPath === "/tools/ustveri-temizle" ||
     rawPath === "/tools/pdf-qr-ekle" ||
+    rawPath === "/tools/yazi-editoru" ||
     rawPath === "/tools/pdf-birlestir-icindekiler" ||
     rawPath === "/tools/imza-iste" ||
     rawPath === "/pdf-api" ||
@@ -206,6 +218,10 @@ export function getInitialViewFromLocation(): AppView {
       return "forgot_password";
     case "/about":
       return "about";
+    case "/fotograf":
+      return "photo-home";
+    case "/video":
+      return "video-home";
     case "/terms":
       return "terms";
     case "/privacy":
@@ -263,7 +279,7 @@ export function getInitialViewFromLocation(): AppView {
  * `/tools/<slug>` (kendi 404 kontrolü var) her zaman geçerli sayılır.
  */
 const KNOWN_EXACT_PATHS: ReadonlySet<string> = new Set([
-  "/", "/login", "/register", "/forgot-password", "/about", "/terms", "/privacy", "/kvkk",
+  "/", "/fotograf", "/video", "/login", "/register", "/forgot-password", "/about", "/terms", "/privacy", "/kvkk",
   "/workspace", "/nbadmin", "/admin", "/team-invite", "/pricing", "/contact", "/pdf-api",
   "/blog", "/taramalarim", "/login-success", "/login-error", "/google-signup", "/index.html",
   "/reset-password", "/verify-email",
@@ -291,11 +307,13 @@ export const FULLPAGE_SEO_TOOL_PATHS: ReadonlySet<string> = new Set([
   "/tools/pdf-yorumla", "/tools/taranmis-pdf-ocr", "/tools/pdf-veri-cikar", "/tools/pdf-ceviri", "/tools/pdf-sinav-olustur",
   "/tools/ai-toplu-islem", "/tools/pdf-karsilastir", "/tools/hassas-veri-gizle", "/tools/sozlesme-denetci", "/tools/ai-fotograf-studyosu", "/tools/cv-olustur",
   "/tools/belge-tara", "/tools/aranabilir-pdf", "/tools/gorsel-sikistir",
-  "/tools/gorsel-boyutlandir", "/tools/pdf-kesit-al", "/tools/udf-to-pdf",
+  "/tools/gorsel-boyutlandir", "/tools/basvuru-fotografi-hazirla", "/tools/pdf-kesit-al", "/tools/udf-to-pdf",
   "/tools/txt-to-pdf", "/tools/markdown-to-pdf", "/tools/rtf-to-pdf", "/tools/odt-to-pdf", "/tools/epub-to-pdf", "/tools/pdf-to-epub", "/tools/pdf-to-markdown", "/tools/pdf-to-udf", "/tools/word-to-udf", "/tools/udf-to-word", "/tools/udf-viewer", "/tools/image-to-udf", "/tools/e-basvuru-uyumluluk", "/tools/dilekce-sablonlari", "/tools/kimlik-karti-tek-sayfa", "/tools/pdf-sesli-oku", "/tools/pdf-ust-alt-bilgi", "/tools/tiff-to-pdf",
   "/tools/sayfa-duzeni", "/tools/form-doldur", "/tools/ustveri-temizle",
-  "/tools/pdf-qr-ekle", "/tools/pdf-birlestir-icindekiler",
+  "/tools/pdf-qr-ekle", "/tools/yazi-editoru", "/tools/pdf-birlestir-icindekiler",
   "/tools/imza-iste",
+  // Yeni fotoğraf araçları (seo/photoTools.mjs)
+  ...PHOTO_TOOL_SLUGS.map((slug) => `/tools/${slug}`),
 ]);
 export function isFullPageSeoToolPath(p: string): boolean {
   return FULLPAGE_SEO_TOOL_PATHS.has(p);
@@ -312,12 +330,14 @@ export const SPECIAL_TOOL_PANELS: Record<string, ContentPanel> = {
   "form-doldur": "formfill",
   "ustveri-temizle": "metadata",
   "pdf-qr-ekle": "qr",
+  "yazi-editoru": "docwriter",
   "pdf-birlestir-icindekiler": "toc",
   "sayfa-duzeni": "layout",
   "imza-iste": "signrequest",
   "pdf-yorumla": "annotate",
   "gorsel-sikistir": "compress-image",
   "gorsel-boyutlandir": "resize-image",
+  "basvuru-fotografi-hazirla": "application-photo-maker",
   "pdf-kesit-al": "snip",
   "udf-to-pdf": "udf",
   "pdf-to-udf": "udf",

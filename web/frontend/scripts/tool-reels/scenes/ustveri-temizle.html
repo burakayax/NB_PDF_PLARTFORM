@@ -1,76 +1,91 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* BÜYÜTEÇ: dosyanın görünmeyen bilgi kartı açılır; satırlar tek tek silinir. */
-.bilgi{position:absolute;left:120px;width:840px;height:112px;border-radius:24px;background:#111827;color:#e5e7eb;border:3px solid #334155;padding:0 36px;display:flex;align-items:center;justify-content:space-between;font-size:34px;font-weight:700;overflow:hidden}
-.bilgi b{color:#fca5a5}
-.cizik{position:absolute;left:26px;top:52px;height:8px;border-radius:4px;background:#34d399}
+/* BICIM: gizli-etiket-soyma */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0f172a;color:#f8fafc;font-family:PJS,sans-serif}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300;color:#f8fafc}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#haplar{position:absolute;inset:0;z-index:90;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0e9f6e;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#cap{position:absolute;left:70px;top:200px;z-index:70;max-width:940px;font-size:58px;line-height:1.14;font-weight:800;letter-spacing:-1.6px}
+#cap b{color:#f472b6}#cap em{font-style:normal;color:#fcd34d}
+.x{position:absolute;opacity:0;background:#e11d48;color:#fff;font-size:34px;font-weight:800;padding:10px 22px;border-radius:12px;z-index:62;white-space:nowrap}
+.ok{background:#0e7a52}
+.uy{position:absolute;left:70px;right:70px;opacity:0;background:#fff3c4;border:4px solid #f0b400;color:#6b4700;border-radius:18px;padding:18px 26px;font-size:30px;font-weight:800;line-height:1.3;z-index:60}
+#son{position:absolute;inset:0;z-index:100;display:none;background:#0f172a}
+#sk{position:absolute;left:80px;right:80px;top:460px;height:770px;padding:56px;background:#fff;color:#0f172a;border-radius:40px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+#sk .ad{font-size:88px;line-height:1.04;font-weight:800;letter-spacing:-3px}
+#sk .tx{margin-top:26px;font-size:40px;font-weight:700;line-height:1.32;opacity:.85}
+#sk .gz{margin-top:26px;font-size:40px;font-weight:800;line-height:1.3;color:#0e9f6e}
+#sonsite{position:absolute;left:80px;top:1275px;font-size:52px;font-weight:800;padding:20px 48px;border-radius:99px;background:#f472b6;color:#0f172a}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#0f172a;color:#f8fafc}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:32px;font-weight:800;letter-spacing:10px;color:#f9a8d4}
+#vBuyuk{position:absolute;left:0;right:0;top:238px;text-align:center;font-size:140px;font-weight:800;letter-spacing:-4px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:40px;font-weight:700;color:#f9a8d4}
+#vCta{position:absolute;left:0;right:0;top:1480px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;font-size:37px;font-weight:800;padding:28px 40px;background:#f472b6;color:#0f172a;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+#vBag{position:absolute;left:0;right:0;top:1596px;font-size:36px;font-weight:700;opacity:0;text-align:center;color:#f9a8d4}
+#vAdres{position:absolute;left:170px;right:170px;top:1650px;height:112px;border-radius:99px;font-size:50px;font-weight:800;padding:24px 0;text-align:center;background:#fff;color:#111}
+.dk{position:absolute;left:300px;top:540px;width:480px;height:620px;background:#fff;color:#0f172a;z-index:10;opacity:0;padding:34px;font-size:30px;font-weight:900;box-shadow:0 24px 50px rgba(0,0,0,.6)}
+.dk i{display:block;height:9px;background:#cbd5e1;margin:14px 0;border-radius:4px}
+.tg{position:absolute;padding:10px 20px;background:#fde047;color:#422006;border-radius:6px 20px 20px 6px;font-size:26px;font-weight:900;z-index:14;opacity:0;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.tg::before{content:"";position:absolute;left:-26px;top:50%;width:26px;height:3px;background:#fde047}
+.tg.rd{background:#fb7185;color:#fff}
+#ls{position:absolute;left:150px;top:1200px;width:780px;height:150px;z-index:12;opacity:0}
+#ls div{font-size:30px;font-weight:800;color:#86efac;margin:6px 0}.bt{position:absolute;left:260px;top:1440px;width:560px;height:112px;border-radius:30px;background:#db2777;color:#fff;font-size:42px;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0;z-index:50}
+.vk{position:absolute;left:100px;width:880px;height:96px;background:#1e293b;border-radius:14px;border:3px solid #f472b6;font-size:38px;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0;white-space:nowrap}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<div class="dk" id="dk">Teklif<i></i><i></i><i></i><i></i><i></i></div>
+<div class="tg" id="g0" style="left:90px;top:600px">Yazar: Eski Şirket</div><div class="tg rd" id="g1" style="left:650px;top:760px">Program: Taslak.exe</div><div class="tg" id="g2" style="left:90px;top:920px">Konum: Ev Bilgisayarı</div><div class="tg rd" id="g3" style="left:640px;top:1060px">Son kayıt: 02.03</div>
+<div id="ls"><div>✓ Yazar bilgisi silindi</div><div>✓ Program izi silindi</div></div><div class="bt" id="bt">Temizle</div>
+<div class="x" id="x0" style="left:130px;top:1400px">✕ Müşteri eski şirketi gördü</div>
+<div class="x ok" id="ok" style="left:150px;top:1400px">✓ Dosyan sade ve temiz</div>
+<div class="uy" id="u0" style="top:1470px">⚠ Sayfada görünen yazıları silmez; yalnızca dosya bilgilerini temizler.</div>
+<div id="cap"></div>
+<div id="son"><div id="sk"><div class="ad">Gizli Bilgi<br>Temizle</div><div class="tx">Göndermeden önce dosyanın içindeki yazar, program ve konum izlerini sil.</div><div class="gz">Belgen cihazından çıkmaz.<br>Sadece sende kalır.</div></div><div id="sonsite">pdfplatform.app</div></div>
+<div id="vitrin"><div id="vUst">GÖNDERMEDEN ÖNCE</div><div id="vBuyuk"><span id="vSay">0</span> araç</div><div id="vAlt">tek sitede, tarayıcında</div><div id="vRows"></div><div id="vCta"><span>↗ Teklif hazırlayan birine gönder</span></div><div id="vBag"></div><div id="vAdres"></div></div>
+<div id="haplar"><span style="left:60px;top:1620px">✓ Cihazından çıkmaz</span><span style="left:560px;top:1620px">✓ Kontrol sende</span><span style="left:60px;top:1700px">✓ Sadece sende kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
 <script>
-const SATIR = [["👤 Yazar", "Eski Şirket · M. K."], ["🖥️ Üreten program", "Ofis programı 2019"], ["🕒 Oluşturma tarihi", "14.03.2019"], ["🏷️ Başlık", "taslak_v7_GİZLİ"], ["📍 Fotoğraf konumu", "41.0…, 29.0…"]];
-const TEKLIF = `<div style="font-size:48px;font-weight:900">Hizmet Teklifi</div><div style="font-size:30px;color:#64748b;margin-top:8px">Yeni müşteri · 2026</div>${'<div class="satir"></div>'.repeat(6)}<div style="height:170px;border-radius:14px;margin-top:30px;background:linear-gradient(135deg,#bae6fd,#38bdf8)"></div>`;
-KIT.kur({
-  ad: "Gizli Bilgi Temizle",
-  renk: { zemin: "#07140f", yazi: "#ffffff", vurgu: "#34d399", kotu: "#fb7185", leke: "rgba(52,211,153,.15)", vzemin: "linear-gradient(#ecfdf5,#a7f3d0)", vyazi: "#052e21", vvurgu: "#047857", vadres: "#052e21", vadresyazi: "#fff" },
-  html: `
-  <div class="kagit k" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:220px;top:640px;width:640px;height:800px;padding:56px">${TEKLIF}</div>
-  <div class="kart k" data-gir="3.3" data-cik="9.3" data-fx="sag" style="left:120px;top:660px;width:840px;height:640px;padding:54px"><div style="font-size:30px;color:#64748b;font-weight:700">Müşteriden mesaj</div><div class="soru" style="margin-top:34px;background:#f1f5f9;border-radius:28px;padding:34px;font-size:38px;font-weight:700">Belgede yazar olarak başka bir şirket görünüyor?</div><div class="soru" style="margin-top:30px;background:#f1f5f9;border-radius:28px;padding:34px;font-size:38px;font-weight:700">“taslak_v7_GİZLİ” nedir? 🤨</div></div>
-  <div class="damga" data-gir="6.8" data-cik="9.3" data-fx="pat" style="top:1390px"><span>✕ Görmediğin bilgi gitmiş</span></div>
-  <div class="k" data-gir="9.4" data-cik="12.8" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px"><div class="dosya" style="left:150px;top:760px;width:780px"><i style="--r:#475569">PDF</i><div><b id="yeniAd">Teklif.pdf</b><small>yalnızca adı değişti</small></div></div><div class="bilgi" style="top:980px"><span>👤 Yazar</span><b>Eski Şirket · M. K.</b></div></div>
-  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1260px"><span>✕ İçindeki bilgi aynen duruyor</span></div>
-  <div class="k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px"><div class="kagit k" style="left:260px;top:660px;width:560px;height:720px;padding:46px;filter:blur(2.5px);rotate:4deg">${TEKLIF}</div></div>
-  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1450px"><span>✕ Ekran görüntüsü teklif olmaz</span></div>
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 34.0;
+const VITRIN_ADLARI = ["Hassas Veri Gizle", "PDF Şifrele", "PDF Düzenle", "PDF Şifre Kaldır", "Filigran Ekle", "PDF Birleştir", "PDF Sıkıştır", "PDF İmzala"];
+const METIN = [[0.3, 5.6, "Teklifi<br><b>gönderiyorsun.</b>"], [5.6, 11.0, "Müşteri dosya bilgisine baktı:<br><em>eski şirket çıktı.</em>"], [11.0, 17.0, "Göndermeden önce<br><b>içine bak.</b>"], [17.0, 26.0, "Önce <b>ne taşıdığını</b><br>gör, sonra sil."], [26.0, 31.0, "Dosyan senden fazlasını<br><b>anlatmasın.</b>"]];
 
-  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
-    <div class="k" style="left:0;right:0;top:590px;text-align:center;font-size:40px;font-weight:900;color:#a7f3d0">🔎 Dosyanın taşıdığı bilgiler</div>
-    ${SATIR.map((s, i) => `<div class="bilgi sil" style="top:${690 + i * 140}px"><span>${s[0]}</span><b>${s[1]}</b><div class="cizik"></div></div>`).join("")}
-    <div class="k" id="buyutec" style="font-size:170px">🔍</div>
-  </div>
-
-  <div class="kagit k" data-gir="30.1" data-fx="alt" style="left:220px;top:630px;width:640px;height:780px;padding:56px">${TEKLIF}</div>
-  <div class="damga iyi" data-gir="31.8" data-fx="pat" style="top:1480px"><span>✓ Temiz kopya gitti</span></div>`,
-  metin: [
-    [0, 3.2, "Teklifi<br><em>gönderiyorsun.</em>"],
-    [3.2, 6.4, "Müşteri dosya<br>bilgisine baktı…"],
-    [6.4, 9.3, "<b>Eski şirket çıktı.</b>"],
-    [9.3, 12.8, "“Dosya adını<br>değiştirsem?”"],
-    [12.8, 16.0, "“Ekran görüntüsü<br>yollasam?”"],
-    [16.0, 18.7, "Göndermeden önce<br><em>dosyanın içine bak.</em>"],
-    [18.7, 21.6, "Önce ne taşıdığını<br><em>gör.</em>"],
-    [21.6, 26.8, "Sonra<br><em>temizle.</em>"],
-    [26.8, 30.0, "Hepsi<br><em>cihazında olur.</em>"],
-    [30.0, 35, "Görünen aynı.<br><em>Gizli izler yok.</em>"],
-  ],
-  cozum: 18.6,
-  haplar: { bas: 21.8, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [["sol", 1450], ["sag", 1540], [300, 1650]] },
-  sonBas: 33.2,
-  sonBitis: 37.4,
-  son: { baslik: "Dosyan senden<br><em>fazlasını anlatmasın.</em>", rozet: "Belgen cihazından çıkmaz.", not: "Sayfada görünen yazıları silmez; yalnızca dosya bilgilerini temizler." },
-  vitrin: { bicim: "capraz", ust: "İz temizlemek sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Teklif hazırlayan birine gönder", araclar: ["Hassas Veri Gizle", "PDF Şifrele", "PDF Düzleştir", "Filigran Ekle", "PDF İmzala", "PDF Sıkıştır", "Sayfa Sil", "PDF Düzenle", "PDF Birleştir", "İmza İste"] },
-  sesler: [[4.0, "tik"], [5.3, "tik"], [6.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [22.6, "tik"], [23.4, "tik"], [24.2, "tik"], [25.0, "tik"], [25.8, "tik"], [26.8, "basari"], [31.8, "basari"]],
-  kontrol: [1.8, 7.6, 11.9, 15.1, 20.6, 23.8, 28.4, 32.8, 34.6],
-  ciz(t, u) {
-    document.querySelectorAll(".soru").forEach((el, i) => { el.style.transform = `scale(${u.yay(u.gec(t, 3.9 + i * 1.3, 4.7 + i * 1.3))})`; });
-    const ad = "Teklif_SON.pdf";
-    u.$("yeniAd").textContent = ad.slice(0, Math.max(7, Math.floor(u.gec(t, 9.8, 10.9) * ad.length)));
-    document.querySelectorAll(".sil").forEach((el, i) => {
-      const gir = u.yay(u.gec(t, 19.2 + i * 0.3, 20.0 + i * 0.3));
-      const a = 22.4 + i * 0.8;
-      const p = u.yum(u.gec(t, a, a + 0.5));
-      el.style.transform = `translateX(${(1 - gir) * (i % 2 ? 900 : -900)}px)`;
-      el.querySelector(".cizik").style.width = p * 780 + "px";
-      const bitti = u.gec(t, a + 0.5, a + 1.0);
-      el.querySelector("b").textContent = bitti > 0.3 ? "silindi ✓" : SATIR[i][1];
-      el.querySelector("b").style.color = bitti > 0.3 ? "#34d399" : "#fca5a5";
-      el.querySelector(".cizik").style.opacity = 1 - bitti;
-    });
-    u.$("buyutec").style.left = 620 + Math.sin(t * 2.2) * 220 + "px";
-    u.$("buyutec").style.top = 720 + (Math.sin(t * 1.3) + 1) * 250 + "px";
-    u.$("buyutec").style.opacity = t >= 20.2 && t < 22.2 ? 1 : 0;
-    u.$("buyutec").style.zIndex = "10";
-  },
-});
+let T = 0;
+const ac = (id, a, b = 31.2) => { const v = T >= a && T < b ? yum(gec(T, a, a + 0.5)) * (1 - gec(T, b - 0.3, b)) : 0; $(id).style.opacity = v; return v; };
+const gir = (a, d = 0.9) => yay(gec(T, a, a + d));
+const git = (a, b) => yum2(gec(T, a, b));
+function govde(t) {
+  T = t;
+  ORTAK.altyazi(t, METIN, $("cap"), "ust");
+  $("cap").style.display = t < 31.2 ? "block" : "none";
+  const dk = $("dk"), d = gir(0.3, 1.0); dk.style.opacity = t < 31 ? yum(gec(t, 0.3, 0.9)) : 0; dk.style.transform = `translateY(${(1 - d) * 900}px)`;
+  [0, 1, 2, 3].forEach((i) => { const a = 5.4 + i * 0.5, o = t >= a && t < 31 ? 1 : 0, r = git(17.6 + i * 1.3, 18.8 + i * 1.3), e = $("g" + i); const dir = i % 2 ? 1 : -1;
+    e.style.opacity = o * (1 - Math.max(0, r - 0.6) / 0.4); e.style.transform = `translateX(${r * dir * 700}px) rotate(${r * dir * 25}deg) scale(${yay(gec(t, a, a + 0.5))})`; });
+  $("ls").style.opacity = t >= 23.4 && t < 31 ? 1 : 0;
+  ac("x0", 7.2, 11.0); ac("bt", 11.4, 26.0); ac("ok", 26.6);
+  $("son").style.display = t >= 31.0 ? "block" : "none";
+  const g = gir(31.2, 1.2); $("sk").style.transform = `scale(${1.5 - 0.5 * g}) translateY(${(1 - g) * -900}px)`; $("sonsite").style.opacity = yum(gec(t, 33.2, 33.8));
+  ORTAK.hapCiz(t, $("haplar"), 14.6, 31.0);
+}
+const VR = $("vRows");
+VITRIN_ADLARI.forEach((a, i) => { const d = document.createElement("div"); d.className = "vk"; d.id = "vk" + i; d.innerHTML = a; d.style.top = (560 + i * 108) + "px"; VR.appendChild(d); });
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  ORTAK.vitrinOrtak(x);
+  $("vitrin").style.clipPath = `inset(0 0 0 0)`;
+  VITRIN_ADLARI.forEach((a, i) => { const e = $("vk" + i); const d = 0.4 + i * 0.13, p = yay(gec(x, d, d + 0.8)); e.style.opacity = x >= d ? 1 : 0; e.style.transform = `translateX(${(1 - kis(p)) * (i % 2 ? -1100 : 1100)}px) rotate(${(1 - kis(p)) * (i % 2 ? -10 : 10)}deg)`; });
+}
+window.META = {
+  sure: S + 5.5, cozum: 11.0, hap: 14.6, son: 31.0, vitrin: S,
+  sesler: [[0.9, "tik"], [7.4, "olumsuz"], [11.5, "gecis"], [15.8, "tik"], [18.0, "gecis"], [20.5, "tik"], [22.5, "tik"], [24.5, "basari"], [26.7, "basari"], [31.3, "tik"], [S + 1.8, "gecis"], [S + 2.6, "basari"]],
+  kontrol: [1.8, 4.0, 8.0, 12.5, 16.5, 19.5, 22.0, 25.0, 27.5, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
 </script>

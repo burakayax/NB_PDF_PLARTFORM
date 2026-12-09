@@ -72,6 +72,48 @@ export const COVER_SPECS = {
   "deskew-pdf": { design: "grid", l1: "Eğri taranmış", l2: "sayfayı düzelt", toolIcon: "rotate", toolLabel: "Eğri Düzelt" },
   "pdf-to-image": { design: "grid", l1: "Her sayfa", l2: "bir fotoğraf olsun", toolIcon: "image", toolLabel: "PDF'den Görsel" },
 
+  // ── Fotoğraf araçları (2026-12) ──
+  "resim-donusturucu": { design: "dark", l1: "Fotoğraf açılmıyor mu?", l2: "Uzantısını değiştir", from: "HEIC", to: "JPG", caption: "JPG, PNG, WebP, AVIF ve daha fazlasına çevir" },
+  "fotograflari-birlestirme": { design: "poster", lines: ["ÇOK", "FOTOĞRAF"], word: "tek görsel", hero: "merge", icon: "merge", sub: "Alt alta ya da yan yana birleştir" },
+  "resimden-yaziya-cevir": { design: "steps", hero: "ocr", top: "Resimdeki yazıyı", hl: "metne çevir", steps: [step("Fotoğrafı ekle", "Not, belge ya da ekran görüntüsü", "image"), step("Yazıyı oku", "Türkçe ve İngilizce okunur", "search"), step("Kopyala", "Metni istediğin yere yapıştır", "check")] },
+  "exif-silme": { design: "grid", hero: "shield", l1: "Paylaşmadan önce", l2: "konumu sil", toolIcon: "eraser", toolLabel: "EXIF ve Konum Bilgisi Silme" },
+
+  "basvuru-fotografi-hazirla": { design: "steps", hero: "photo", top: "Başvuru fotoğrafın", hl: "ölçüye uysun", steps: [step("Kurumu seç", "ÖSYM, vize, kimlik ya da CV", "list"), step("Yüzünü ortala", "Çerçeveyi kaydır", "image"), step("Hazır, indir", "Ölçüyü araç ayarlar", "check")] },
+  "qr-kod-olusturma": { design: "dark", l1: "Wi-Fi şifresini", l2: "her gün söyleme", from: "şifre", to: "QR", caption: "Ağ adını yaz, QR kodu masaya koy" },
+  "resim-buyutme": { design: "dark", l1: "Küçük logoyu", l2: "kareli çıkmadan büyüt", from: "1×", to: "4×", caption: "2, 3 ya da 4 kat büyüt; kenarlar net kalsın" },
+
+  "fotograf-kirpma": { design: "poster", hero: "photo", lines: ["FOTOĞRAFI", "KIRP"], word: "yalnız sen", icon: "crop", sub: "Kare, 4:5 ya da 9:16 hazır oran" },
+  "fotograf-dondurme": { design: "poster", hero: "photo", lines: ["YAN ÇIKAN", "FOTOĞRAF"], word: "doğrult", icon: "rotate", sub: "90 derece çevir ya da ayna gibi döndür" },
+  "online-fotograf-duzenleme": { design: "grid", hero: "photo", l1: "Soluk fotoğrafı", l2: "canlandır", toolIcon: "edit", toolLabel: "Online Fotoğraf Düzenleme" },
+  "resme-yazi-ekleme": { design: "grid", hero: "photo", l1: "Fotoğrafa", l2: "başlık yaz", toolIcon: "edit", toolLabel: "Resme Yazı Ekleme" },
+  "resme-cerceve-ekleme": { design: "poster", hero: "photo", lines: ["FOTOĞRAFA", "ÇERÇEVE"], word: "polaroid", icon: "image", sub: "Polaroid, çift çizgili ya da gölgeli çerçeve" },
+  "resme-filigran-ekleme": { design: "grid", hero: "photo", l1: "Fotoğrafın", l2: "çalınmasın", toolIcon: "drop", toolLabel: "Resme Filigran Ekleme" },
+  "fotograf-bulaniklastirma": { design: "grid", hero: "photo", l1: "Plakayı ve numarayı", l2: "paylaşmadan gizle", toolIcon: "eyeoff", toolLabel: "Fotoğraf Bulanıklaştırma" },
+  "fotograf-kolaji-yapma": { design: "poster", hero: "photo", lines: ["ALTI", "FOTOĞRAF"], word: "tek görsel", icon: "layers", sub: "Hazır yerleşimle kolaj yap" },
+  "youtube-kucuk-resim-yapma": { design: "grid", hero: "photo", l1: "Videon için", l2: "küçük resim yap", toolIcon: "image", toolLabel: "YouTube Küçük Resim Yapma" },
+
+  "exif-goruntuleyici": { design: "poster", hero: "photo", lines: ["FOTOĞRAF", "NEREDE"], word: "çekildi", icon: "search", sub: "Cihaz, tarih, ayar ve konum bilgisi" },
+  "fotografi-yuvarlak-yapma": { design: "grid", hero: "photo", l1: "Profil fotoğrafın", l2: "yuvarlak olsun", toolIcon: "image", toolLabel: "Fotoğrafı Yuvarlak Yapma" },
+  "fotograftan-gif-yapma": { design: "poster", hero: "photo", lines: ["FOTOĞRAFLAR", "HAREKETLENSİN"], word: "GIF", icon: "layers", sub: "Kare süresini seç, döngülü GIF al" },
+  "instagram-fotograf-bolme": { design: "grid", hero: "photo", l1: "Tek fotoğraf", l2: "kaydırdıkça aksın", toolIcon: "split", toolLabel: "Instagram Fotoğraf Bölme" },
+  "toplu-resim-boyutlandirma": { design: "poster", hero: "photo", lines: ["YÜZ", "FOTOĞRAF"], word: "tek seferde", icon: "layers", sub: "Küçült, çevir, filigranla; tek ZIP" },
+  "raw-jpg-cevirme": { design: "grid", hero: "photo", l1: "RAW dosyayı", l2: "JPG olarak al", toolIcon: "image", toolLabel: "RAW JPG Çevirme" },
+  "fotograf-baski-boyutu": { design: "poster", hero: "photo", lines: ["FOTOĞRAF", "BASKIYA"], word: "hazır", icon: "image", sub: "10×15, 13×18, A4 için 300 DPI" },
+  "vesikalik-fotograf-baski-sayfasi": { design: "grid", hero: "photo", l1: "Tek vesikalık,", l2: "bir sayfa dolusu", toolIcon: "list", toolLabel: "Vesikalık Fotoğraf Baskı Sayfası" },
+  "seffaf-imza-yapma": { design: "poster", hero: "photo", lines: ["İMZAN", "ŞEFFAF"], word: "PNG", icon: "edit", sub: "Kâğıdı sil, imzayı belgeye koy" },
+
+  "toplu-dosya-adi-degistirme": { design: "grid", hero: "photo", l1: "IMG_4821 değil", l2: "tatil-001 olsun", toolIcon: "list", toolLabel: "Toplu Dosya Adı Değiştirme" },
+  "fotografa-telif-hakki-ekleme": { design: "poster", hero: "photo", lines: ["FOTOĞRAF", "KİMİN"], word: "senin", icon: "edit", sub: "Adını ve telif notunu dosyaya yaz" },
+  "resimden-renk-bulma": { design: "grid", hero: "photo", l1: "Bu renk", l2: "hangi kod?", toolIcon: "drop", toolLabel: "Resimden Renk Bulma" },
+  "kontak-sayfasi": { design: "poster", hero: "photo", lines: ["YÜZLERCE", "FOTOĞRAF"], word: "tek sayfada", icon: "table", sub: "Adlarıyla birlikte A4 PDF" },
+  "resim-dpi-degistirme": { design: "grid", hero: "photo", l1: "Matbaa", l2: "300 DPI istiyor", toolIcon: "hash", toolLabel: "Resim DPI Değiştirme" },
+  "resim-baski-kalitesi-kontrol": { design: "poster", hero: "photo", lines: ["BASINCA", "NASIL"], word: "görünecek", icon: "search", sub: "Net, iyi ya da bulanık: önceden gör" },
+  "kupa-baski-hazirlama": { design: "grid", hero: "photo", l1: "Fotoğraflı kupa", l2: "ölçüsünde olsun", toolIcon: "image", toolLabel: "Kupa ve Magnet Baskı Hazırlama" },
+  "magnet-baski-sayfasi": { design: "poster", hero: "photo", lines: ["TEK KÂĞIT", "ÇOK"], word: "magnet", icon: "layers", sub: "Kesim işaretli baskı sayfası" },
+  "tasma-payi-verme": { design: "grid", hero: "photo", l1: "Kesimde", l2: "beyaz kenar yok", toolIcon: "crop", toolLabel: "Taşma Payı Ekleme" },
+  "belge-fotografi-duzeltme": { design: "poster", hero: "photo", lines: ["EĞRİ", "BELGE"], word: "dümdüz", icon: "crop", sub: "Dört köşeyi işaretle, düzelsin" },
+  "urun-fotografi-hazirlama": { design: "grid", hero: "photo", l1: "Ürünün", l2: "vitrine hazır", toolIcon: "image", toolLabel: "Ürün Fotoğrafı Hazırlama" },
+
   // ── Henüz video senaryosu olmayan araçlar ──
   // Kimlik = site araç sayfası adı. Video eklenirken katalog kimliği farklıysa (ör. merge / merge-pdf) satır kopyalanır.
   // Metinler aracın adından ve bilinen davranışından türetildi; yapay zekâ araçlarında iddia kasıtlı olarak genel tutuldu.
@@ -109,6 +151,7 @@ export const COVER_SPECS = {
   "pdf-qr-ekle": { design: "poster", lines: ["PDF'E", "QR KOD"], word: "ekle", icon: "image", sub: "Bağlantıyı koda çevirip sayfaya yerleştir" },
   "pdf-birlestir-icindekiler": { design: "poster", lines: ["ÇOK", "DOSYA"], word: "içindekiler", icon: "list", sub: "Birleştir ve içindekiler sayfası ekle" },
   "pdf-yatay-yap": { design: "poster", lines: ["DİKEY", "SAYFA"], word: "yatay yap", icon: "rotate", sub: "Sayfayı yatay kâğıda yerleştir" },
+  "pdf-tablo-buyut": { design: "poster", lines: ["KÜÇÜK", "TABLO"], word: "büyüt", icon: "resize", sub: "Tabloyu sayfaya doldur, yazılar iri olsun" },
   "pdf-sesli-oku": { design: "poster", lines: ["PDF'İ", "DİNLE"], word: "sesli oku", icon: "text", sub: "Belgedeki yazıyı sesli dinle" },
   "pdf-ust-alt-bilgi": { design: "poster", lines: ["HER", "SAYFAYA"], word: "bilgi ekle", icon: "hash", sub: "Üst ve alt bilgi yerleştir" },
   "kimlik-karti-tek-sayfa": { design: "poster", lines: ["KİMLİK", "ÖN ARKA"], word: "tek sayfa", icon: "layers", sub: "İki yüzü bir A4 sayfada topla" },

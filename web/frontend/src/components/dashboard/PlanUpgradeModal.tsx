@@ -36,6 +36,7 @@ const GATED_TOOL_LABELS: Record<string, { tr: string; en: string }> = {
   "resize-pdf": { tr: "PDF Sayfa Boyutunu Değiştir", en: "Resize PDF Pages" },
   "flip-pdf": { tr: "PDF Çevir (Ayna)", en: "Flip PDF" },
   "pdf-yatay-yap": { tr: "PDF Yatay Yap", en: "PDF to Landscape" },
+  "pdf-tablo-buyut": { tr: "PDF Tablo Büyüt", en: "Enlarge PDF Table" },
   "alternate-mix-pdf": { tr: "PDF Sırayla Birleştir", en: "Alternate & Mix PDF" },
   "deskew-pdf": { tr: "PDF Eğri Taramayı Düzelt", en: "Deskew PDF" },
   "form-doldur": { tr: "PDF Form Doldur", en: "Fill PDF Form" },

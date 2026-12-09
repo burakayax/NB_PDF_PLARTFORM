@@ -349,8 +349,8 @@ export function AdminUserManagement({ accessToken, uiMode }: Props) {
             {rows.map((u) => {
               const st = userStatus(u, blockedSet);
               const ownerRow = u.isTeamMember && u.teamOwnerId ? rows.find((r) => r.id === u.teamOwnerId) : null;
-              const statusText = st.label === "Yönetici" || st.label === "Kara liste" ? st.label : !u.isVerified ? "Onay bekliyor" : "Aktif";
-              const tone: PillTone = st.label === "Kara liste" ? "red" : st.label === "Yönetici" ? "blue" : !u.isVerified ? "amber" : "green";
+              const statusText = st.label === "Yönetici" || st.label === "Kara liste" ? st.label : !u.isVerified ? "Onay bekliyor" : u.onlineNow ? "Aktif" : "Sitede değil";
+              const tone: PillTone = st.label === "Kara liste" ? "red" : st.label === "Yönetici" ? "blue" : !u.isVerified ? "amber" : u.onlineNow ? "green" : "gray";
               return (
                 <li key={u.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[var(--pv-cizgi)] px-4 py-3 last:border-0 md:flex-nowrap">
                   <input type="checkbox" className="h-4 w-4 shrink-0" aria-label={`${u.email} seç`} checked={selected.has(u.id)}

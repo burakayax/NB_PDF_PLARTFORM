@@ -24,6 +24,7 @@
  */
 import { PDFDocument, StandardFonts, rgb, type PDFEmbeddedPage } from "pdf-lib";
 import type { NumaraKutusu } from "./pdfPageNumberMask";
+import { donukCizim, gorunenBoyut } from "./pdfRotatedDraw";
 
 /** A4 dikey (nokta cinsinden, 72 nokta = 1 inç). */
 export const A4 = { en: 595.28, boy: 841.89 };
@@ -129,9 +130,9 @@ async function sayfalariGom(
   return sonuc;
 }
 
-/** Gömülü sayfayı verilen kutuya, oranını BOZMADAN ortalayarak yerleştirir. */
+/** Gömülü sayfayı (görünen ölçüsüyle) verilen kutuya, oranını BOZMADAN ortalayarak yerleştirir. */
 function kutuyaYerlestir(
-  gomulu: PDFEmbeddedPage,
+  gomulu: { width: number; height: number },
   kutu: { x: number; y: number; en: number; boy: number },
 ) {
   const olcek = Math.min(kutu.en / gomulu.width, kutu.boy / gomulu.height);
@@ -143,6 +144,15 @@ function kutuyaYerlestir(
     width: en,
     height: boy,
   };
+}
+
+/** Her kaynak sayfanın dönüş açısı ve ekranda görünen ölçüsü. */
+function gorunumler(kaynak: PDFDocument) {
+  return kaynak.getPages().map((p) => {
+    const aci = p.getRotation().angle;
+    const { en, boy } = gorunenBoyut(p.getWidth(), p.getHeight(), aci);
+    return { aci, width: en, height: boy };
+  });
 }
 
 /**
@@ -162,8 +172,8 @@ export async function nUpYap(
   const toplam = kaynak.getPageCount();
   if (toplam === 0) throw new Error("Belgede sayfa yok.");
 
-  const ilk = kaynak.getPage(0);
-  const kaynakYatay = ilk.getWidth() > ilk.getHeight();
+  const gorunum = gorunumler(kaynak);
+  const kaynakYatay = gorunum[0]!.width > gorunum[0]!.height;
   // 2'li düzende kâğıdı çevirmek en verimlisi: iki dikey sayfa yan yana sığar.
   const yaprakYatay = adet === 2 ? !kaynakYatay : kaynakYatay;
   const yaprakEn = yaprakYatay ? A4.boy : A4.en;
@@ -193,8 +203,8 @@ export async function nUpYap(
       };
       const g = gomulu[i + j];
       if (g) {
-        const yer = kutuyaYerlestir(g, kutu);
-        yaprak.drawPage(g, yer);
+        const yer = kutuyaYerlestir(gorunum[i + j]!, kutu);
+        yaprak.drawPage(g, donukCizim(yer, gorunum[i + j]!.aci));
         // Belgenin kendi sayfa numarasını beyazla kapat (kutular sayfa köşesine göre).
         const olcek = yer.width / g.width;
         for (const k of secenekler.kapatilacakNumaralar?.[i + j] ?? []) {
@@ -248,10 +258,10 @@ export async function kitapcikYap(bytes: ArrayBuffer | Uint8Array): Promise<Uint
   const toplam = kaynak.getPageCount();
   if (toplam === 0) throw new Error("Belgede sayfa yok.");
 
-  const ilk = kaynak.getPage(0);
+  const gorunum = gorunumler(kaynak);
   // Yaprak: kaynak sayfanın iki katı genişlikte, aynı yükseklikte.
-  const yaprakEn = ilk.getWidth() * 2;
-  const yaprakBoy = ilk.getHeight();
+  const yaprakEn = gorunum[0]!.width * 2;
+  const yaprakBoy = gorunum[0]!.height;
 
   const cikti = await PDFDocument.create();
   const gomulu = await sayfalariGom(cikti, kaynak);
@@ -264,7 +274,8 @@ export async function kitapcikYap(bytes: ArrayBuffer | Uint8Array): Promise<Uint
       const g = gomulu[sayfaNo - 1];
       if (!g) return;
       const kutu = { x: sira * (yaprakEn / 2), y: 0, en: yaprakEn / 2, boy: yaprakBoy };
-      yaprak.drawPage(g, kutuyaYerlestir(g, kutu));
+      const v = gorunum[sayfaNo - 1]!;
+      yaprak.drawPage(g, donukCizim(kutuyaYerlestir(v, kutu), v.aci));
     });
   }
 

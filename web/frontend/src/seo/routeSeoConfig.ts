@@ -5,7 +5,7 @@ import { toolSlugForFeature } from "../lib/toolRoutes";
 import type { FeatureKey } from "../api/subscription";
 // Tek gerçek SEO içerik kaynağı — statik prerender (generate-seo-files.mjs) ile
 // runtime'ın aynı metni kullanmasını garanti eder.
-import { LANDING_SEO, LEGAL_SEO, PRICING_SEO } from "./seoLight.mjs";
+import { LANDING_SEO, LEGAL_SEO, PHOTO_HOME_SEO, PRICING_SEO } from "./seoLight.mjs";
 import { getToolSeo } from "./toolSeoRuntime";
 import { toolSlugToTr } from "./enSlugs.mjs";
 
@@ -190,6 +190,37 @@ export function resolveRouteSeo(context: SeoRouteContext): SeoRouteConfig {
       ...landingSeo(context.language),
       canonicalPath: "/",
       index: true,
+      follow: true,
+      ogImage: "/og-image.png",
+      ogLocale: locale,
+      ogLocaleAlternate: localeAlt,
+    };
+  }
+
+  // ── Fotoğraf / Video ana sayfaları ─────────────────────────────────────────
+  // Video sayfası "yakında" içeriği taşıdığı için dizine alınmaz (ince içerik).
+  if (context.view === "photo-home" || pathname === "/fotograf" || pathname === "/en/fotograf") {
+    return {
+      // Başlık/açıklama prerender ile AYNI kaynaktan (seoLight.mjs PHOTO_HOME_SEO)
+      title: PHOTO_HOME_SEO[context.language].title,
+      description: PHOTO_HOME_SEO[context.language].description,
+      canonicalPath: "/fotograf",
+      index: true,
+      follow: true,
+      ogImage: "/og-image.png",
+      ogLocale: locale,
+      ogLocaleAlternate: localeAlt,
+    };
+  }
+  if (context.view === "video-home" || pathname === "/video" || pathname === "/en/video") {
+    return {
+      title: context.language === "tr" ? `Video Araçları | ${BRAND}` : `Video Tools | ${BRAND}`,
+      description:
+        context.language === "tr"
+          ? "Video araçları yakında."
+          : "Video tools are coming soon.",
+      canonicalPath: "/video",
+      index: false,
       follow: true,
       ogImage: "/og-image.png",
       ogLocale: locale,

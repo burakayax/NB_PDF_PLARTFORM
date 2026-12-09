@@ -42,3 +42,7 @@ export const TIFF_EN_SLUGS = {
 export const PDF_HEDEF_EN_SLUGS = {
   "pdf-1-mb-alti-kucultme-hedef-boyut": "compress-pdf-under-1-mb-target-size",
 };
+
+export const TABLO_EN_SLUGS = {
+  "pdf-tablo-yazisi-kucuk-buyutme": "enlarge-small-text-in-pdf-table",
+};

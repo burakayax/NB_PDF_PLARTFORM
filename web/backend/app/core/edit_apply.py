@@ -256,7 +256,8 @@ def apply_edit_ops(
 
         # 1a) VEKTÖR yazı (op.vt): taban çizgisi etrafında ince ŞERİT; dolgu yok.
         vt_ops = [o for o in text_ops if o.get("vt") and o.get("by") is not None]
-        other_ops = [o for o in text_ops if not (o.get("vt") and o.get("by") is not None)]
+        # "added" = kullanıcının YENİ eklediği yazı: altındaki hiçbir içerik silinmez ya da örtülmez.
+        other_ops = [o for o in text_ops if not o.get("added") and not (o.get("vt") and o.get("by") is not None)]
         strips: list[Rect] = []
         for op in vt_ops:
             cb = op.get("clear") or op["bbox"]

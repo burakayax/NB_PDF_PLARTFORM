@@ -28,14 +28,17 @@ export function pagesToBlocks(pages: PdfPara[][]): Block[] {
     edge.forEach((k) => counts.set(k, (counts.get(k) ?? 0) + 1));
   });
   const repeated = (k: string) => pages.length >= 3 && (counts.get(k) ?? 0) >= Math.max(3, Math.ceil(pages.length * 0.4));
-  const filtered = pages.map((ps) =>
+  const cleaned = pages.map((ps) =>
     ps.filter((p, i) => {
       const edge = i === 0 || i === ps.length - 1;
       if (!edge) return true;
       if (/^\s*(sayfa|page)?\s*\d{1,4}(\s*\/\s*\d{1,4})?\s*$/i.test(p.text)) return false;
-      return !repeated(normKey(p.text));
+      // Üst/alt bilgi kısadır; uzun bir gövde paragrafı sayfalar benzese de atılmaz.
+      return p.text.length > 100 || !repeated(normKey(p.text));
     }),
   );
+  // Ayıklama her şeyi götürüyorsa tekrar eden satırlar belgenin kendisidir.
+  const filtered = cleaned.some((ps) => ps.length) ? cleaned : pages;
 
   // Gövde boyutu: en çok karakterin yazıldığı yükseklik (0,5 pt yuvarlama).
   const weight = new Map<number, number>();

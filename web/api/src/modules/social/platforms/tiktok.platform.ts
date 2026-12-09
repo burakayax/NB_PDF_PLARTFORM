@@ -180,6 +180,11 @@ const MAX_SINGLE_CHUNK = 64 * 1024 * 1024;
 const UPLOAD_TIMEOUT_MS = 5 * 60_000;
 /** Başlık (açıklama) sınırı: TikTok 2.200 karakter. */
 const MAX_TITLE = 2200;
+/**
+ * Kapak: TikTok API ayrı kapak görseli KABUL ETMEZ, yalnız videodan bir an seçilir; seçilmezse ilk kare kapak olur.
+ * Araç videolarının ilk karesi boştur (yalnız logo); açılış başlığı 2. saniyede ekrandadır.
+ */
+const COVER_TIMESTAMP_MS = 2000;
 
 /**
  * Yenileme anahtarı DÖNER: her başarılı yenileme yeni bir yenileme anahtarı verir ve eskisini hemen
@@ -418,6 +423,7 @@ async function initUpload(
           // Kendi markamızı tanıtan içerik: TikTok videoya "Tanıtım içeriği" etiketi koyar.
           brand_organic_toggle: opts.brandOrganic,
           brand_content_toggle: opts.brandContent === true,
+          video_cover_timestamp_ms: COVER_TIMESTAMP_MS,
         },
         source_info: { source: "FILE_UPLOAD", video_size: size, chunk_size: size, total_chunk_count: 1 },
       },

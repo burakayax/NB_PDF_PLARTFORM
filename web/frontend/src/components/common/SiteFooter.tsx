@@ -30,6 +30,8 @@ export type SiteFooterProps = {
   workspace?: boolean;
   /** Çalışma alanında sayfa içeriğinin sütun sınıfları: alt bilgi kartlarla aynı hizada durur. */
   columnClass?: string;
+  /** Ana sayfa türü: fotoğraf sayfasında araç sütunu fotoğraf araçlarını listeler, video sayfasında araç sütunu yoktur. */
+  media?: "pdf" | "photo" | "video";
 };
 
 /**
@@ -37,6 +39,7 @@ export type SiteFooterProps = {
  * Diğer araçlar ana sayfadaki araç listesinden ve site haritasından erişilir.
  */
 const POPULAR_IDS = ["merge", "compress", "pdf-to-word", "word-to-pdf", "udf-to-pdf", "cv-olustur"];
+const PHOTO_POPULAR_IDS = ["basvuru-fotografi-hazirla", "gorsel-sikistir", "gorsel-boyutlandir", "resim-donusturucu", "fotograf-kirpma", "exif-silme", "kimlik-karti-tek-sayfa", "cv-olustur"];
 
 type FooterLink = { label: string; href: string; action?: () => void };
 
@@ -93,6 +96,7 @@ export function SiteFooter({
   onOpenPrivacy,
   onOpenKvkk,
   workspace = false,
+  media = "pdf",
   columnClass = "mx-auto w-full max-w-5xl px-2 sm:px-4 md:px-8 lg:max-w-6xl xl:max-w-7xl",
 }: SiteFooterProps) {
   const tr = language === "tr";
@@ -101,7 +105,7 @@ export function SiteFooter({
   const { site } = useSettings();
   const socialLinks = site.socialLinks ?? [];
 
-  const popular: FooterLink[] = POPULAR_IDS.map((id) => TOOLS.find((t) => t.id === id))
+  const popular: FooterLink[] = (media === "photo" ? PHOTO_POPULAR_IDS : POPULAR_IDS).map((id) => TOOLS.find((t) => t.id === id))
     .filter((t): t is (typeof TOOLS)[number] => Boolean(t))
     .map((t) => ({
       label: tr ? t.tr.name : t.en.name,
@@ -231,7 +235,7 @@ export function SiteFooter({
         </div>
 
         <div className="grid grid-cols-2 content-start gap-x-6 gap-y-8 py-9 sm:grid-cols-3 sm:gap-x-8 lg:py-14 lg:pl-12">
-          <FooterColumn title={tr ? "Araçlar" : "Tools"} links={popular} more={allTools} />
+          <FooterColumn title={media === "photo" ? (tr ? "Fotoğraf araçları" : "Photo tools") : tr ? "Araçlar" : "Tools"} links={popular} more={allTools} />
           <FooterColumn title={tr ? "Şirket" : "Company"} links={company} />
           <FooterColumn title={tr ? "Yasal" : "Legal"} links={legal} className="col-span-2 sm:col-span-1" />
         </div>

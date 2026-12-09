@@ -1,8 +1,10 @@
+import { PHOTO_TOOL_EN_SLUGS } from "./photoTools.mjs";
 import { CV_PROFESSION_EN_SLUGS } from "../blog/blogSlugTables.mjs";
 import { QR_TOC_EN_SLUGS } from "../blog/blogSlugTables.mjs";
 import { TIFF_EN_SLUGS } from "../blog/blogSlugTables.mjs";
-import { YATAY_EN_SLUGS } from "../blog/blogSlugTables.mjs";
+import { YATAY_EN_SLUGS, TABLO_EN_SLUGS } from "../blog/blogSlugTables.mjs";
 import { PDF_HEDEF_EN_SLUGS } from "../blog/blogSlugTables.mjs";
+import { FOTO_EN_SLUGS } from "../blog/blogContentFoto.mjs";
 // ─────────────────────────────────────────────────────────────────────────────
 //  İNGİLİZCE URL SLUG'LARI — TEK GERÇEK KAYNAK
 // ─────────────────────────────────────────────────────────────────────────────
@@ -22,8 +24,10 @@ import { PDF_HEDEF_EN_SLUGS } from "../blog/blogSlugTables.mjs";
 /** TR araç slug'ı → EN araç slug'ı. Listede olmayan slug zaten İngilizce. */
 export const EN_TOOL_SLUGS = {
   "pdf-yatay-yap": "portrait-to-landscape-pdf",
+  "pdf-tablo-buyut": "enlarge-pdf-table",
   "gorsel-sikistir": "compress-image",
   "gorsel-boyutlandir": "resize-image",
+  "basvuru-fotografi-hazirla": "application-photo-maker",
   "pdf-kesit-al": "crop-pdf-to-image",
   "belge-tara": "scan-document",
   "aranabilir-pdf": "searchable-pdf",
@@ -45,10 +49,13 @@ export const EN_TOOL_SLUGS = {
   "form-doldur": "fill-pdf-form",
   "ustveri-temizle": "remove-pdf-metadata",
   "pdf-qr-ekle": "add-qr-code-to-pdf",
+  "yazi-editoru": "write-pdf-document-editor",
   "pdf-birlestir-icindekiler": "merge-pdf-table-of-contents",
   "sayfa-duzeni": "pdf-page-layout",
   "imza-iste": "request-signature",
 };
+Object.assign(EN_TOOL_SLUGS, PHOTO_TOOL_EN_SLUGS);
+
 
 /** TR blog slug'ı → EN blog slug'ı. */
 export const EN_BLOG_SLUGS = {
@@ -56,6 +63,8 @@ export const EN_BLOG_SLUGS = {
   ...QR_TOC_EN_SLUGS,
   ...TIFF_EN_SLUGS,
   ...YATAY_EN_SLUGS,
+  ...TABLO_EN_SLUGS,
+  ...FOTO_EN_SLUGS,
   ...PDF_HEDEF_EN_SLUGS,
   "cv-nasil-hazirlanir": "how-to-write-a-cv",
   "ats-uyumlu-cv-nasil-yazilir": "ats-friendly-cv",

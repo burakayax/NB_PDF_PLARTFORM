@@ -1,3 +1,4 @@
+import { ToolText } from "../common/ToolName";
 import { isDemoLocked } from "../../lib/demoLock";
 import { EDITOR_SERVER_MAX_MB, useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useId, Fragment, useEffect, useRef, useState, useCallback, useMemo, type ReactNode } from "react";
@@ -1770,7 +1771,7 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
         }
       }
     }
-    for (const a of added) if (a.text.trim()) ops.push({ page: a.page, bbox: a.bbox, text: a.text, size: a.size, color: a.color, font: a.font, bold: a.bold || undefined, italic: a.italic || undefined, underline: a.underline || undefined, strike: a.strike || undefined });
+    for (const a of added) if (a.text.trim()) ops.push({ added: true, page: a.page, bbox: a.bbox, text: a.text, size: a.size, color: a.color, font: a.font, bold: a.bold || undefined, italic: a.italic || undefined, underline: a.underline || undefined, strike: a.strike || undefined });
     for (const im of addedImages) ops.push({ page: im.page, bbox: im.bbox, text: "", size: 0, image: im.dataUrl, rotate: im.rotate });
     if (ops.length === 0) { setError(tr ? "Henüz bir düzenleme yapmadınız." : "No edits yet."); return; }
     try {
@@ -1824,7 +1825,7 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
     { selector: "[data-tour='editor-add-text']", title: tr ? "Metin ekle" : "Add text", body: tr ? "Sayfaya yeni yazı eklemek için bu düğmeye basın, sonra sayfada bir yere tıklayın. Her yeni kutu için düğmeye yeniden basın. Yazıyı çerçevesinden tutup sürükleyerek taşıyın." : "Press this button, then click anywhere on the page to add new text. Press it again for each new box. Drag the text by its frame to move it." },
     { selector: "[data-tour='editor-add-image']", title: tr ? "Görsel / imza ekle" : "Add image / signature", body: tr ? "İmza, logo veya herhangi bir görsel ekleyin; köşeden boyutlandırın, üstten döndürün, tutup istediğiniz yere taşıyın." : "Add a signature, logo or any image; resize from the corner, rotate from the top, and drag it anywhere." },
     { selector: "[data-tour='editor-canvas']", title: tr ? "Yazıları ve görselleri düzenle" : "Edit text and images", body: tr ? "Bir yazıya tıklayın → değiştirin. Boş alanda sürükleyerek birden çok öğeyi (ayrık harfler dahil) seçin; Ctrl+A ile hepsini seçin. Seçili öğeyi çerçevesinden tutup taşıyın — hizalama çizgileri yardımcı olur. Delete ile silin, Ctrl+Z ile geri alın." : "Click text to change it. Drag on empty space to select many items (even separated letters); Ctrl+A selects everything. Drag a selected item by its frame — guide lines help you align. Delete removes it, Ctrl+Z undoes." },
-    { selector: "[data-tour='editor-format']", title: tr ? "Biçim araçları" : "Formatting tools", body: tr ? "Renk, font, boyut, kalın/italik/altı çizili ve hizalama burada. Hizalama sayfaya göredir: sola yasla, ortala ya da sağa yasla." : "Color, font, size, bold/italic/underline and alignment live here. Alignment is relative to the page: left, center or right." },
+    { selector: "[data-tour='editor-format']", title: tr ? "Biçim araçları" : "Formatting tools", body: tr ? "Renk, yazı tipi, boyut, kalın/italik/altı çizili ve hizalama burada. Hizalama sayfaya göredir: sola yasla, ortala ya da sağa yasla." : "Color, font, size, bold/italic/underline and alignment live here. Alignment is relative to the page: left, center or right." },
     { selector: "[data-tour='editor-zoom']", title: tr ? "Yakınlaştır" : "Zoom", body: tr ? "Detaylı düzenleme için yakınlaştırın/uzaklaştırın; % ile genişliğe sığdırın." : "Zoom in/out for precise editing; the % button fits to width." },
     { selector: "[data-tour='editor-done']", title: tr ? "Bitir ve indir" : "Finish & download", body: unlimitedPlan
       ? (tr ? "«Tamam» → «PDF'i Hazırla» → «İndir/Aç/Paylaş». Planınızda düzenleme sayısı sınırsızdır." : "«Done» → «Prepare PDF» → «Download/Open/Share». Your plan has unlimited edits.")
@@ -1956,7 +1957,7 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
             </div>
             <h3 className="mt-5 text-lg font-bold text-white">{tr ? "Taranmış belge algılandı" : "Scanned document detected"}</h3>
             <p className="mx-auto mt-2 max-w-sm text-[13px] leading-relaxed text-slate-300">{tr
-              ? "PDF dosyanız taranmış bir belge. Düzenleme yapabilmeniz için en iyi şekilde hazırlıyoruz: OCR (yazı tanıma) sistemini etkinleştiriyoruz."
+              ? "PDF dosyanız taranmış bir belge. Düzenleme yapabilmeniz için en iyi şekilde hazırlıyoruz: yazı tanımayı (OCR) açıyoruz."
               : "Your PDF is a scanned document. To let you edit it, we're preparing it the best way we can: activating the OCR (text recognition) system."}</p>
             <div className="mt-5 h-3 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={ocrPct}>
               <div className="nb-bar-flow h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-[width] duration-300" style={{ width: `${Math.max(6, ocrPct)}%` }} />
@@ -1982,7 +1983,7 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
             <h3 className="mt-4 text-lg font-bold text-white">{tr ? "Günlük kullanım hakkınıza ulaştınız" : "You've reached your daily limit"}</h3>
             <p className="mt-2 text-[13.5px] leading-relaxed text-slate-300">
               {quotaPopup.limit === 0
-                ? (tr ? "PDF Düzenle şu an bu hesap türü için geçici olarak kapalı. Plus ve üzeri planlarda düzenleme kullanılabilir." : "PDF Edit is temporarily unavailable for this account type. It is available on Plus and above.")
+                ? <ToolText text={tr ? "«PDF Düzenle» şu an bu hesap türü için geçici olarak kapalı. Plus ve üzeri planlarda düzenleme kullanılabilir." : "«PDF Edit» is temporarily unavailable for this account type. It is available on Plus and above."} />
                 : tr
                 ? (quotaPopup.guest
                   ? `Bugünkü ücretsiz düzenleme hakkınızı (${quotaPopup.limit}/gün) kullandınız. Ücretsiz hesap açarak günde ${EL.free} düzenleme yapabilir, Başlangıç ile günde ${EL.starter}, Plus ve üzeri planlarla sınırsız düzenleyebilirsiniz.`
@@ -2470,7 +2471,7 @@ export function PdfEditor({ language, accessToken, initialFile, belowHeader }: {
                           onInput={(t) => setAdded((arr) => arr.map((x) => (x.id === a.id ? { ...x, text: t } : x)))}
                           onClick={(e) => { e.stopPropagation(); if (!(e.ctrlKey || e.metaKey || e.shiftKey)) setMultiSel(new Set()); setSelected(a.id); setColor(a.color); setSize(a.size); setFont(a.font); setAlign(a.align ?? "left"); setAddMode(false); }}
                           onFocus={() => { if (!multiSel.size) { setSelected(a.id); setColor(a.color); setSize(a.size); setFont(a.font); setAlign(a.align ?? "left"); } }}
-                          className={`bg-white/90 leading-none outline-none ${sel ? "ring-2 ring-cyan-500" : "ring-1 ring-cyan-400/50"}`}
+                          className={`bg-transparent leading-none outline-none ${sel ? "ring-2 ring-cyan-500" : "ring-1 ring-cyan-400/50"}`}
                           style={{ position: "absolute", left: 0, top: 0, color: a.color, fontSize: `${a.size * scale}px`, fontFamily: FONT_CSS[a.font], padding: 0, fontWeight: a.bold ? 700 : 400, fontStyle: a.italic ? "italic" : "normal", textDecoration: [a.underline ? "underline" : "", a.strike ? "line-through" : ""].filter(Boolean).join(" ") || "none", textAlign: a.align ?? "left" }} />
                       </div>
                     );

@@ -1,75 +1,156 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* TELEFONDAKİ TEKLİF: müşterinin ekranında kesilen tablo, tek sayfalık teklife dönüşür. */
-.tablo{border-collapse:collapse;font-size:26px;background:#fff;color:#0b1220}
-.tablo td{border:2px solid #cbd5e1;padding:16px 18px;white-space:nowrap}
-.tablo tr:first-child td{background:#14532d;color:#fff;font-weight:900}
-.tel{position:absolute;left:260px;top:600px;width:560px;height:930px;border-radius:70px;border:16px solid #0b1220;background:#f8fafc;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+/* BICIM: yapboz-parcalari — müşterinin ekranında tablo dört kopuk yapboz parçası; PDF'e çevrilince girintiler birbirine kilitlenip tek sayfa olur. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0f3d2e;color:#f1f7ee;font-family:DMS,sans-serif}
+#iz{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 78px,rgba(255,255,255,.05) 78px 81px),repeating-linear-gradient(90deg,transparent 0 178px,rgba(255,255,255,.05) 178px 181px)}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#cap{position:absolute;left:70px;right:70px;top:226px;font-size:82px;line-height:1.08;font-weight:800;letter-spacing:-2.5px;z-index:50}
+#cap em{font-style:normal;color:#ffd166}#cap b{color:#ff9b85}
+.parca{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 22px 24px rgba(0,0,0,.45))}
+#pencere{position:absolute;border:14px solid #0b1512;border-radius:56px;box-shadow:0 0 0 2000px rgba(5,25,18,.72);z-index:20}
+#pencere span{position:absolute;left:0;right:0;bottom:-66px;text-align:center;font-size:32px;font-weight:800}
+#parla{position:absolute;left:110px;top:640px;width:860px;height:760px;z-index:15;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.85) 50%,transparent 58%);background-size:300% 100%}
+#balon{position:absolute;left:100px;width:880px;top:1540px;background:#f1f7ee;color:#0f3d2e;border-radius:30px;padding:26px 36px;font-size:36px;line-height:1.35;z-index:40}
+#balon small{display:block;font-size:25px;font-weight:800;color:#c0432b;letter-spacing:2px}
+#ad{position:absolute;left:0;right:0;top:1450px;text-align:center;z-index:25}#ad span{background:#082219;border-radius:14px;font-size:30px;font-weight:800;padding:14px 26px;white-space:nowrap}
+#haplar{position:absolute;inset:0;z-index:80;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#10b981;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+#kartim{position:absolute;left:90px;top:610px;width:900px;height:900px;border-radius:36px;background:#f1f7ee;color:#0f3d2e;z-index:100;text-align:center;padding-top:90px;box-shadow:0 50px 90px rgba(0,0,0,.5)}
+#kartim img{width:190px;height:190px}#kartim h2{font-size:94px;font-weight:800;letter-spacing:-3px;margin-top:44px}
+#kartim p{font-size:42px;line-height:1.4;margin-top:22px;padding:0 60px}
+#kartim .n{display:inline-block;margin-top:50px;background:#fff3cd;border:3px solid #f2b431;color:#7a4d00;border-radius:18px;font-size:30px;font-weight:700;padding:20px 28px;max-width:760px;line-height:1.35}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#ffd166;color:#0f3d2e}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:34px;font-weight:800;letter-spacing:5px}
+#vBuyuk{position:absolute;left:0;right:0;top:234px;text-align:center;font-size:166px;font-weight:800;letter-spacing:-6px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:440px;text-align:center;font-size:42px;font-weight:700}
+.yp{position:absolute;left:0;top:0;width:450px;height:150px}
+.yp svg{position:absolute;left:0;top:0;overflow:visible}.yp span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:34px;font-weight:800;color:#fff;padding:0 40px;line-height:1.15}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;background:#0f3d2e;color:#fff;font-size:36px;font-weight:800;padding:28px 40px}
+#vBag{position:absolute;left:0;right:0;top:1498px;text-align:center;font-size:36px;font-weight:700;opacity:0}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;background:#fff;color:#0f3d2e;font-size:52px;font-weight:800;padding:30px 0;text-align:center}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<div id="iz"></div>
+<div id="parcalar"></div>
+<div id="parla"></div>
+<div id="pencere"><span>müşterinin telefonu</span></div>
+<div id="ad"><span id="adY"></span></div>
+<div id="balon"></div>
+<div id="cap"></div>
+<div id="haplar"><span style="left:60px;top:462px">✓ Dosyan bizden silinir</span><span style="right:60px;top:548px">✓ Sendeki Excel kalır</span></div>
+<div id="kartim"><img src="__EMBLEM__"><h2>Excel'den PDF'e</h2><p>Tablonu değil,<br>teklifini gönder.</p><div class="n">Çok geniş tablolarda göndermeden önce PDF'e bir göz at.</div></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<div id="vitrin">
+  <div id="vUst">PARÇALAR TAMAMLANIYOR</div>
+  <div id="vBuyuk"><span id="vSay">0</span> araç</div>
+  <div id="vAlt">tek sitede, tarayıcında</div>
+  <div id="vYp"></div>
+  <div id="vCta"><span>↗ Teklif hazırlayan arkadaşına gönder</span></div>
+  <div id="vBag"></div><div id="vAdres"></div>
+</div>
 <script>
-const SATIR = [["Kalem", "Adet", "Birim fiyat", "Toplam"], ["Ofis koltuğu", "12", "3.450 ₺", "41.400 ₺"], ["Çalışma masası", "12", "4.900 ₺", "58.800 ₺"], ["Toplantı masası", "1", "14.750 ₺", "14.750 ₺"], ["Dolap", "6", "5.200 ₺", "31.200 ₺"], ["Montaj", "1", "6.000 ₺", "6.000 ₺"], ["GENEL TOPLAM", "", "", "152.150 ₺"]];
-const T = (n = 4) => `<table class="tablo">${SATIR.map((s) => `<tr>${s.slice(0, n).map((h) => `<td>${h}</td>`).join("")}</tr>`).join("")}</table>`;
-const TELEFON = (gir, cik, baslik, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px"><div class="tel"><div style="padding:34px 30px 20px;font-size:26px;font-weight:800;color:#64748b">${baslik}</div>${ic}</div></div>`;
-KIT.kur({
-  ad: "Excel'den PDF'e",
-  renk: { zemin: "#0c2417", yazi: "#ffffff", vurgu: "#86efac", kotu: "#f87171", leke: "rgba(74,222,128,.2)", vzemin: "linear-gradient(#f7fee7,#d9f99d)", vyazi: "#14210b", vvurgu: "#15803d", vadres: "#14210b", vadresyazi: "#fff" },
-  html: `
-  <div class="kart k" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:110px;top:720px;width:860px;padding:34px"><div style="font-size:30px;font-weight:900;color:#15803d;margin-bottom:22px">Teklif_Ofis_Mobilya.xlsx</div>${T(4)}</div>
-  ${TELEFON(3.3, 9.3, "Müşterinin telefonu", `<div id="kes" style="padding-left:24px;zoom:1.35">${T(4)}</div>`)}
-  <div class="damga" data-gir="6.9" data-cik="9.3" data-fx="pat" style="top:1380px"><span>✕ “Toplam sütunu nerede?”</span></div>
-
-  ${TELEFON(9.4, 12.8, "Ekran görüntüsü · 1/3", `<div style="padding-left:24px;zoom:1.35;filter:blur(1.6px);rotate:-3deg">${T(2)}</div><div style="margin:40px 30px;border-radius:20px;background:#e2e8f0;padding:30px;font-size:28px;font-weight:800;text-align:center">2/3 ve 3/3 ayrı resimlerde</div>`)}
-  <div class="damga" data-gir="11.0" data-cik="12.8" data-fx="pat" style="top:1380px"><span>✕ Parça parça teklif olmaz</span></div>
-
-  <div class="kart k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:110px;top:720px;width:860px;padding:34px"><div style="font-size:30px;font-weight:900;color:#b91c1c;margin-bottom:22px">Excel dosyasını gönderdin</div><div id="degisen">${T(4)}</div></div>
-  <div class="damga" data-gir="14.5" data-cik="16.0" data-fx="pat" style="top:1380px"><span>✕ Yanlışlıkla bir rakam değişti</span></div>
-
-  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
-    <div class="kagit k" id="sayfa" style="left:150px;top:640px;width:780px;height:820px;padding:54px 40px"><div style="font-size:40px;font-weight:900;color:#14532d">FİYAT TEKLİFİ</div><div style="font-size:26px;color:#64748b;margin:8px 0 36px">Örnek Mimarlık için</div>
-      <div id="satirlar">${T(4)}</div><div class="satir" style="width:70%;margin-top:60px"></div><div class="satir" style="width:50%"></div></div>
-    <div class="k" id="rozetPdf" style="left:800px;top:600px;width:190px;height:190px;border-radius:50%;background:#dc2626;color:#fff;font-size:54px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 40px rgba(0,0,0,.4)">PDF</div>
-  </div>
-
-  ${TELEFON(30.1, 99, "Müşterinin telefonu", `<div style="margin:16px;background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:22px 12px"><div style="font-size:28px;font-weight:900;color:#14532d;margin-bottom:16px">FİYAT TEKLİFİ</div><div style="zoom:.72">${T(4)}</div></div>`)}
-  <div class="damga iyi" data-gir="31.8" data-fx="pat" style="top:1360px"><span>✓ “Teklif tam geldi, onaylıyoruz.”</span></div>`,
-  metin: [
-    [0, 3.2, "Teklif tablon<br><em>hazır.</em>"],
-    [3.2, 6.5, "Excel'i olduğu gibi<br>gönderdin."],
-    [6.5, 9.3, "Telefonda<br><b>yarısı görünmüyor.</b>"],
-    [9.3, 12.8, "“Ekran görüntüsü<br>atsam?”"],
-    [12.8, 16.0, "“Boş ver, dosya<br>olarak kalsın.”"],
-    [16.0, 18.7, "Teklif, bakılan<br><em>bir sayfa</em> olmalı."],
-    [18.7, 21.8, "Excel'i<br><em>PDF yap.</em>"],
-    [21.8, 26.8, "Çevirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
-    [26.8, 30.0, "Teklif<br><em>sayfa oldu.</em>"],
-    [30.0, 35, "Müşteri açar,<br><em>okur, onaylar.</em>"],
-  ],
-  cozum: 18.6,
-  haplar: { bas: 22.0, bit: 30.0, liste: ["Dosyan bizden silinir", "Sendeki Excel dosyası kalır", "PDF olarak iner"] },
-  sonBas: 33.4,
-  sonBitis: 37.6,
-  son: { baslik: "Tablonu değil,<br><em>teklifini</em> gönder.", rozet: "Dosyan iş bitince bizden silinir.<br>Sendeki Excel dosyası kalır.", not: "Çok geniş tablolarda göndermeden önce PDF'e bir göz at." },
-  vitrin: { bicim: "mozaik", ust: "Teklif sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Teklif hazırlayan birine gönder", araclar: ["PDF'ten Excel'e", "Word'den PDF'e", "PowerPoint'ten PDF'e", "PDF Birleştir", "PDF İmzala", "İmza İste", "PDF Sıkıştır", "PDF Şifrele", "Filigran Ekle", "Sayfa Numarası", "Veri Çıkar", "PDF Yatay Yap"] },
-  sesler: [[3.4, "tik"], [7.0, "olumsuz"], [11.0, "olumsuz"], [14.5, "olumsuz"], [18.6, "gecis"], [26.0, "basari"], [31.8, "basari"]],
-  kontrol: [1.8, 7.8, 11.8, 15.3, 20.8, 24.2, 28.6, 32.6, 34.8],
-  ciz(t, u) {
-    u.$("kes").style.transform = `translateX(${Math.sin(u.gec(t, 4.6, 8.6) * Math.PI * 3) * -150}px)`;
-    const h = document.querySelector("#degisen tr:last-child td:last-child");
-    h.textContent = t < 14.0 ? "152.150 ₺" : "15.215 ₺";
-    h.style.background = t >= 14.0 ? "#fecaca" : "#fff";
-    document.querySelectorAll("#satirlar tr").forEach((el, i) => {
-      const a = 21.6 + i * 0.55;
-      const p = u.yay(u.gec(t, a, a + 0.8));
-      el.style.opacity = u.kis((t - a) / 0.2);
-      el.style.transform = `translateX(${(1 - p) * (i % 2 ? 700 : -700)}px)`;
-    });
-    const r = u.yay(u.gec(t, 25.9, 26.8));
-    u.$("rozetPdf").style.transform = `scale(${r}) rotate(${12 * r}deg)`;
-    u.$("sayfa").style.rotate = `${Math.sin(t * 1.2) * 0.7}deg`;
-  },
-});
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum, altyazi } = ORTAK;
+const S = 31.2;
+const VITRIN_ADLARI = ["PDF'ten Excel'e", "Word'den PDF'e", "PowerPoint'ten PDF'e", "HTML'den PDF'e", "PDF Birleştir", "PDF Sıkıştır", "PDF İmzala", "PDF Şifrele", "PDF'ten Word'e", "Sayfa Numarası"];
+const W = 860, H = 760, X0 = 110, Y0 = 640;
+const TABLO = (() => {
+  const sat = [["Kalem", "Adet", "Birim fiyat", "Tutar"], ["Mutfak dolabı", "1", "18.500", "18.500"], ["Tezgâh", "3 m", "2.400", "7.200"], ["Evye ve batarya", "1", "3.900", "3.900"], ["Montaj", "1", "2.500", "2.500"], ["Nakliye", "1", "900", "900"], ["Ara toplam", "", "", "33.000"], ["KDV", "", "", "6.600"], ["GENEL TOPLAM", "", "", "39.600"]];
+  let g = `<rect width="${W}" height="${H}" fill="#fff"/><text x="40" y="70" font-size="40" font-weight="800" fill="#0f3d2e" font-family="DMS">MUTFAK YENİLEME TEKLİFİ</text>`;
+  sat.forEach((r, i) => {
+    const y = 110 + i * 70;
+    if (i === 0 || i === 8) g += `<rect x="30" y="${y}" width="800" height="70" fill="${i ? "#ffd166" : "#dcefe4"}"/>`;
+    g += `<path d="M30 ${y + 70}H830" stroke="#b9d3c5" stroke-width="3"/>`;
+    [[50, "start"], [440, "middle"], [640, "end"], [810, "end"]].forEach(([x, an], j) => { g += `<text x="${x}" y="${y + 46}" text-anchor="${an}" font-size="30" font-family="DMS" font-weight="${i === 0 || i === 8 ? 800 : 500}" fill="#16301f">${r[j]}</text>`; });
+  });
+  return g;
+})();
+// yapboz kenarı: a'dan b'ye, ortada girinti/çıkıntı (yon = ±1)
+const kenar = (ax, ay, bx, by, yon) => {
+  if (!yon) return `L${bx} ${by}`;
+  const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = uy * yon, ny = -ux * yon;
+  const P = (s, n) => `${ax + ux * s + nx * n} ${ay + uy * s + ny * n}`;
+  return `L${P(L / 2 - 45, 0)}C${P(L / 2 - 20, 0)} ${P(L / 2 - 75, 70)} ${P(L / 2, 70)}C${P(L / 2 + 75, 70)} ${P(L / 2 + 20, 0)} ${P(L / 2 + 45, 0)}L${bx} ${by}`;
+};
+const mx = W / 2, my = H / 2;
+const PARCA = [
+  [`M0 0L${mx} 0${kenar(mx, 0, mx, my, 1)}${kenar(mx, my, 0, my, -1)}Z`, -1, -1],
+  [`M${mx} 0L${W} 0L${W} ${my}${kenar(W, my, mx, my, 1)}${kenar(mx, my, mx, 0, -1)}Z`, 1, -1],
+  [`M0 ${my}${kenar(0, my, mx, my, 1)}${kenar(mx, my, mx, H, -1)}L0 ${H}Z`, -1, 1],
+  [`M${mx} ${my}${kenar(mx, my, W, my, -1)}L${W} ${H}L${mx} ${H}${kenar(mx, H, mx, my, 1)}Z`, 1, 1],
+];
+$("parcalar").innerHTML = PARCA.map((p, i) => `<svg class="parca" width="${W}" height="${H}"><defs><clipPath id="k${i}"><path d="${p[0]}"/></clipPath></defs><g clip-path="url(#k${i})">${TABLO}</g><path class="cz" d="${p[0]}" fill="none" stroke="#0f3d2e" stroke-width="5"/></svg>`).join("");
+const parca = [...$("parcalar").children];
+const METIN = [
+  [0, 4.0, "Teklif tablon<br><em>hazır.</em>"],
+  [4.0, 9.2, "Excel'i yolladın.<br>Müşteri <b>parçasını</b> görüyor."],
+  [9.2, 13.4, "“Toplam nerede?<br><b>Göremiyorum.</b>”"],
+  [13.4, 17.6, "Göndermeden<br><em>PDF yap.</em>"],
+  [17.6, 22.6, "Çevirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+  [22.6, 27.0, "Dört parça,<br><em>tek sayfa.</em>"],
+];
+function govde(t) {
+  altyazi(t, METIN, $("cap"), "ust");
+  $("cap").style.display = t < 27.0 ? "block" : "none";
+  $("cap").style.fontSize = t >= 17.6 && t < 22.6 ? "62px" : t >= 4 && t < 9.2 ? "70px" : "82px";
+  const ayril = yum2(gec(t, 4.3, 5.4));
+  const KILIT = [17.8, 19.0, 20.2, 21.4];
+  parca.forEach((e, i) => {
+    const [, sx, sy] = PARCA[i];
+    const k = yay(gec(t, KILIT[i], KILIT[i] + 1.0));
+    const d = ayril * (1 - k);
+    const gir = yay(gec(t, 0.4, 1.6));
+    e.style.transform = `translate(${X0 + sx * d * 96 + Math.sin(t * 1.5 + i * 2) * 12 * d}px, ${Y0 + sy * d * 74 + Math.cos(t * 1.3 + i) * 12 * d + (1 - gir) * 1400}px) rotate(${sx * sy * d * 6}deg)`;
+    e.querySelector(".cz").style.opacity = 1 - gec(t, 22.6, 23.4);
+    e.style.display = t < 27.1 ? "block" : "none";
+    e.style.filter = t >= 22.9 ? "none" : "";
+  });
+  // telefon penceresi parçalar arasında gezinir
+  const pv = t >= 5.0 && t < 13.6;
+  $("pencere").style.display = pv ? "block" : "none";
+  if (pv) {
+    const NOKTA = [[40, 620], [520, 650], [60, 980], [300, 800]];
+    const k = Math.min(2.999, Math.max(0, (t - 6.2) / 2.1)), i = Math.floor(k), p = yum2(kis(((k % 1) - 0.4) / 0.6));
+    Object.assign($("pencere").style, { left: ara(NOKTA[i][0], NOKTA[i + 1][0], p) + "px", top: ara(NOKTA[i][1], NOKTA[i + 1][1], p) + "px", width: "470px", height: "430px", opacity: yum(gec(t, 5.0, 5.8)) * (1 - gec(t, 13.0, 13.6)) });
+  }
+  const parla = gec(t, 22.7, 24.0);
+  $("parla").style.display = parla > 0 && parla < 1 ? "block" : "none";
+  $("parla").style.backgroundPosition = `${100 - parla * 100}% 0`;
+  $("ad").style.display = t >= 1.4 && t < 27 && !(t >= 5.0 && t < 13.6) ? "block" : "none";
+  $("ad").style.top = t >= 17.6 || t < 4.3 ? "1450px" : "1480px";
+  $("adY").textContent = t < 21.8 ? "Mutfak_Teklifi_Demir.xlsx" : "Mutfak_Teklifi_Demir.pdf";
+  const bv = (t >= 9.4 && t < 13.4) || (t >= 24.0 && t < 27.0);
+  $("balon").style.display = bv ? "block" : "none";
+  if (bv) { const a = t < 14 ? 9.4 : 24.0; $("balon").innerHTML = `<small>MÜŞTERİ · örnek mesaj</small>${t < 14 ? "Sağa kaydırınca kalemler kayboluyor, toplam kaç?" : "Tek sayfada gördüm, onaylıyorum."}`; $("balon").style.transform = `translateY(${(1 - yay(gec(t, a, a + 0.7))) * 400}px)`; }
+  ORTAK.hapCiz(t, $("haplar"), 18.2, 26.8);
+  const kv = t >= 27.1;
+  $("kartim").style.display = kv ? "block" : "none";
+  if (kv) { const p = yay(gec(t, 27.1, 28.2)); $("kartim").style.transform = `rotate(${(1 - p) * 10}deg) scale(${0.5 + 0.5 * p})`; }
+}
+const YPR = ["#0f3d2e", "#1f6f54", "#c0432b", "#14573f"];
+const YOL = `M0 0H180C170 -34 270 -34 270 0H450V50C490 36 490 114 450 100V150H0V100C34 114 34 36 0 50Z`;
+$("vYp").innerHTML = VITRIN_ADLARI.map((a, i) => `<div class="yp"><svg width="450" height="150"><path d="${YOL}" fill="${YPR[(i + Math.floor(i / 2)) % 4]}" stroke="#ffd166" stroke-width="5"/></svg><span>${a}</span></div>`).join("");
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  $("vitrin").style.clipPath = `circle(${yum2(kis(x / 0.5)) * 1600}px at 540px 960px)`;
+  ORTAK.vitrinOrtak(x);
+  [...$("vYp").children].forEach((e, i) => {
+    const a = 0.45 + i * 0.17, p = yum2(gec(x, a, a + 0.6)), s = i % 2 ? 1 : -1;
+    const hx = i % 2 ? 540 : 90, hy = 560 + Math.floor(i / 2) * 156;
+    e.style.opacity = kis((x - a) / 0.1);
+    e.style.transform = `translate(${hx + s * (1 - p) * 520}px, ${hy + (tohum(i) - 0.5) * 300 * (1 - p)}px) rotate(${s * 30 * (1 - p)}deg) scale(${1 + 0.06 * Math.sin(Math.PI * gec(x, a + 0.55, a + 0.8))})`;
+  });
+}
+window.META = {
+  sure: S + 5.5, cozum: 13.4, hap: 18.2, vitrin: S,
+  sesler: [[0.8, "tik"], [4.4, "gecis"], [9.4, "olumsuz"], [13.6, "gecis"], [18.3, "tik"], [19.5, "tik"], [20.7, "tik"], [21.9, "tik"], [22.8, "basari"], [24.0, "tik"], [27.1, "gecis"]],
+  kontrol: [2.6, 7.0, 11.4, 16.0, 19.6, 21.0, 23.3, 25.6, 29.6, S + 4.4],
+};
+window.render = (t) => { $("marka").style.color = "#f1f7ee"; govde(Math.min(t, S - 0.001)); vitrin(t - S); if (t >= S) $("marka").style.color = "#0f3d2e"; };
 </script>

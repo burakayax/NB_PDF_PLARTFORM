@@ -554,10 +554,25 @@ export async function listUsersForAdmin(params: {
     }
   }
 
+  /**
+   * "SİTEDE" = son 10 dakikada giriş yapmış hâlde bir sayfa açmış. Sayfa açılışı
+   * `PageView` kaydına kullanıcı kimliğiyle yazılır; ayrı bir canlılık sinyali yoktur.
+   */
+  const onlineSince = new Date(Date.now() - 10 * 60 * 1000);
+  const recentViews = userIds.length
+    ? await prisma.pageView.findMany({
+        where: { userId: { in: userIds }, createdAt: { gte: onlineSince } },
+        distinct: ["userId"],
+        select: { userId: true },
+      })
+    : [];
+  const onlineIds = new Set(recentViews.map((v) => v.userId));
+
   const items = rows.map((u) => {
     const d = todayByUser.get(u.id);
     return {
       id: u.id,
+      onlineNow: onlineIds.has(u.id),
       email: u.email,
       firstName: u.firstName,
       lastName: u.lastName,

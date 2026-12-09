@@ -1,73 +1,102 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* SU TERAZİSİ: mühendislik zemini; yamuk taramalar kılavuz çizgilerine göre hizaya gelir. */
-.izgara{position:absolute;inset:0;background-image:linear-gradient(rgba(56,189,248,.14) 2px,transparent 2px),linear-gradient(90deg,rgba(56,189,248,.14) 2px,transparent 2px);background-size:90px 90px}
-.tarama{position:absolute;width:560px;height:760px;padding:56px;background:#f5f3ee;color:#1f2937;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+/* BICIM: su-terazisi-hizalama */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#3b1d0f;color:#fff7ed;font-family:PJS,sans-serif}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300;color:#fff7ed}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#haplar{position:absolute;inset:0;z-index:90;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0e9f6e;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#cap{position:absolute;left:70px;top:200px;z-index:70;max-width:940px;font-size:58px;line-height:1.14;font-weight:800;letter-spacing:-1.6px}
+#cap b{color:#fdba74}#cap em{font-style:normal;color:#fca5a5}
+.x{position:absolute;opacity:0;background:#e11d48;color:#fff;font-size:34px;font-weight:800;padding:10px 22px;border-radius:12px;z-index:62;white-space:nowrap}
+.ok{background:#0e7a52}
+.uy{position:absolute;left:70px;right:70px;opacity:0;background:#fff3c4;border:4px solid #f0b400;color:#6b4700;border-radius:18px;padding:18px 26px;font-size:30px;font-weight:800;line-height:1.3;z-index:60}
+#son{position:absolute;inset:0;z-index:100;display:none;background:#3b1d0f}
+#sk{position:absolute;left:80px;right:80px;top:460px;height:770px;padding:56px;background:#fff;color:#0f172a;border-radius:40px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+#sk .ad{font-size:88px;line-height:1.04;font-weight:800;letter-spacing:-3px}
+#sk .tx{margin-top:26px;font-size:40px;font-weight:700;line-height:1.32;opacity:.85}
+#sk .gz{margin-top:26px;font-size:40px;font-weight:800;line-height:1.3;color:#0e9f6e}
+#sonsite{position:absolute;left:80px;top:1275px;font-size:52px;font-weight:800;padding:20px 48px;border-radius:99px;background:#fdba74;color:#3b1d0f}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#3b1d0f;color:#fff7ed}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:32px;font-weight:800;letter-spacing:10px;color:#fdba74}
+#vBuyuk{position:absolute;left:0;right:0;top:238px;text-align:center;font-size:140px;font-weight:800;letter-spacing:-4px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:40px;font-weight:700;color:#fdba74}
+#vCta{position:absolute;left:0;right:0;top:1480px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;font-size:37px;font-weight:800;padding:28px 40px;background:#fdba74;color:#3b1d0f;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+#vBag{position:absolute;left:0;right:0;top:1596px;font-size:36px;font-weight:700;opacity:0;text-align:center;color:#fdba74}
+#vAdres{position:absolute;left:170px;right:170px;top:1650px;height:112px;border-radius:99px;font-size:50px;font-weight:800;padding:24px 0;text-align:center;background:#fff;color:#111}
+.sp{position:absolute;width:300px;height:390px;background:#fffdf7;box-shadow:0 18px 34px rgba(0,0,0,.5);z-index:20;opacity:0;overflow:hidden}
+.sp:before{content:"";position:absolute;left:28px;right:28px;top:40px;bottom:40px;background:repeating-linear-gradient(#57534e 0 5px,transparent 5px 24px)}
+.sp b{position:absolute;left:12px;top:8px;font-size:26px;font-weight:900;color:#b91c1c;z-index:2}
+#gl{position:absolute;left:100px;right:100px;height:0;border-top:5px dashed #86efac;z-index:40;opacity:0}
+#nv{position:absolute;left:440px;top:1380px;width:200px;height:54px;border-radius:27px;background:#78350f;z-index:30;opacity:0;overflow:hidden}
+#nv i{position:absolute;top:8px;width:38px;height:38px;border-radius:50%;background:#fde68a}
+#bt{position:absolute;left:260px;top:1450px;width:560px;height:110px;border-radius:30px;background:#f97316;color:#431407;font-size:42px;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0;z-index:50}
+.vk{position:absolute;left:110px;width:860px;height:98px;border-radius:18px;background:#78350f;border:3px solid #fdba74;font-size:38px;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0;white-space:nowrap;transform-origin:50% 50%}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<div id="gl"></div><div id="sps"></div><div id="nv"><i id="nb"></i></div>
+<div id="bt">Eğriliği Düzelt</div>
+<div class="x" id="x0" style="left:150px;top:1380px">✕ Sayfalar yamuk geldi</div>
+<div class="x ok" id="ok" style="left:150px;top:1380px">✓ Hepsi dik duruyor</div>
+<div class="uy" id="u0" style="top:1480px">⚠ Yalnızca taranmış sayfalar düzeltilir; yazılı sayfalara dokunulmaz.</div>
+<div id="cap"></div>
+<div id="son"><div id="sk"><div class="ad">Eğri Taramayı<br>Düzelt</div><div class="tx">Yamuk taranmış sayfaları yeniden taramadan dik hâle getir.</div><div class="gz">PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.</div></div><div id="sonsite">pdfplatform.app</div></div>
+<div id="vitrin"><div id="vUst">DİK DURUŞ</div><div id="vBuyuk"><span id="vSay">0</span> araç</div><div id="vAlt">tek sitede, tarayıcında</div><div id="vRows"></div><div id="vCta"><span>★ Kaydet, taramadan sonra lazım olur</span></div><div id="vBag"></div><div id="vAdres"></div></div>
+<div id="haplar"><span style="left:60px;top:1620px">✓ PDF'in bizden silinir</span><span style="left:560px;top:1620px">✓ Sendeki dosya kalır</span><span style="left:60px;top:1700px">✓ Yeniden tarama yok</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
 <script>
-const S = (b) => `<div style="font-size:34px;font-weight:900;text-align:center">${b}</div>${Array.from({ length: 13 }, (_, i) => `<div class="satir" style="width:${60 + ((i * 37) % 40)}%;background:#9ca3af"></div>`).join("")}`;
-KIT.kur({
-  ad: "Eğri Taramayı Düzelt",
-  renk: { zemin: "#082235", yazi: "#ffffff", vurgu: "#38bdf8", kotu: "#fb7185", leke: "rgba(56,189,248,.18)", vzemin: "linear-gradient(#e0f2fe,#bae6fd)", vyazi: "#082235", vvurgu: "#0369a1", vadres: "#082235", vadresyazi: "#fff" },
-  html: `<div class="izgara"></div>
-  <div class="tarama k" data-gir="0.3" data-cik="9.3" data-fx="alt" style="left:260px;top:650px;rotate:8deg">${S("KİRA KONTRATI")}</div>
-  <div class="damga" data-gir="6.8" data-cik="9.3" data-fx="pat" style="top:1450px"><span>✕ “Düzgün tarayıp tekrar yollayın”</span></div>
-
-  <div class="tarama k" data-gir="9.4" data-cik="12.8" data-fx="sag" style="left:260px;top:650px;rotate:-7deg">${S("KİRA KONTRATI")}</div>
-  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1450px"><span>✕ Bu kez öbür tarafa yamuk</span></div>
-
-  <div class="k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px"><div class="tarama" style="left:260px;top:650px;transform:rotate(6deg)"></div><div class="k" id="dondur" style="left:290px;top:690px;width:500px;height:680px;border:6px dashed #38bdf8"></div><div class="dugme" style="left:290px;top:560px;width:500px">↻ 90° döndür</div></div>
-  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1450px"><span>✕ Döndürmek birkaç dereceyi çözmez</span></div>
-
-  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
-    <div class="tarama k duz" style="left:110px;top:640px;scale:.78">${S("Sayfa 1")}</div>
-    <div class="tarama k duz" style="left:420px;top:690px;scale:.78">${S("Sayfa 2")}</div>
-    <div class="tarama k duz" style="left:260px;top:760px">${S("KİRA KONTRATI")}</div>
-    ${[700, 940, 1180, 1420].map((y) => `<div class="k lazer" style="left:60px;width:960px;top:${y}px;height:4px;background:#38bdf8;box-shadow:0 0 18px 4px rgba(56,189,248,.7)"></div>`).join("")}
-    <div class="k" id="aci" style="left:0;right:0;top:575px;text-align:center;font-size:44px;font-weight:900;font-variant-numeric:tabular-nums"></div>
-  </div>
-
-  <div class="tarama k" data-gir="30.1" data-fx="alt" style="left:260px;top:650px">${S("KİRA KONTRATI")}</div>
-  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1450px"><span>✓ “Bu sefer tertemiz, teşekkürler.”</span></div>`,
-  metin: [
-    [0, 3.2, "Taradın,<br><em>gönderdin.</em>"],
-    [3.2, 6.4, "Ama sayfalar<br>yan yatmış."],
-    [6.4, 9.3, "Geri<br><b>geldi.</b>"],
-    [9.3, 12.8, "“Yeniden<br>tarasam?”"],
-    [12.8, 16.0, "“Döndür tuşuna<br>bassam?”"],
-    [16.0, 18.7, "Yeniden tarama.<br><em>Eğriliği düzelt.</em>"],
-    [18.7, 21.6, "Eğri sayfalar<br><em>bulunur,</em>"],
-    [21.6, 26.8, "Düzeltmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
-    [26.8, 30.0, "Ve<br><em>hizaya gelir.</em>"],
-    [30.0, 35, "Aynı tarama.<br><em>Bu kez dümdüz.</em>"],
-  ],
-  cozum: 18.6,
-  haplar: { bas: 21.8, bit: 30.0, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "Yeniden tarama yok"], yer: [["sol", 1540], ["sag", 1580], [330, 1680]] },
-  sonBas: 33.2,
-  sonBitis: 37.4,
-  son: { baslik: "Yamuk taramayı<br><em>baştan yapma.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Yalnızca taranmış sayfalar düzeltilir; yazılı sayfalara dokunulmaz." },
-  vitrin: { bicim: "domino", ust: "Hizalamak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "★ Kaydet, taramadan sonra lazım olur", araclar: ["Belge Tarayıcı", "PDF Döndür", "PDF Kesit Al", "Aranabilir PDF (OCR)", "PDF Sıkıştır", "Sayfa Sırala", "Sayfa Sil", "PDF Boyutlandır", "Siyah-Beyaz Yap", "PDF Birleştir"] },
-  sesler: [[3.4, "tik"], [6.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [22.6, "tik"], [23.8, "tik"], [25.0, "tik"], [26.4, "basari"], [31.7, "basari"]],
-  kontrol: [1.8, 7.6, 11.9, 15.1, 20.6, 23.4, 28.4, 32.6, 34.6],
-  ciz(t, u) {
-    u.$("dondur").style.transform = `rotate(${u.yum2(u.gec(t, 13.5, 14.3)) * 90 + 6}deg)`;
-    const EGRI = [-9, 6.4, 8.2];
-    let gosterilen = 0;
-    document.querySelectorAll(".duz").forEach((el, i) => {
-      const a = 22.0 + i * 1.2;
-      const p = u.yay(u.gec(t, a, a + 1.5));
-      const aci = EGRI[i] * (1 - p);
-      el.style.transform = `rotate(${aci}deg)`;
-      el.style.outline = t >= a + 1.0 ? "8px solid #34d399" : "8px solid transparent";
-      if (i === 2) gosterilen = Math.abs(aci);
-    });
-    u.$("aci").textContent = gosterilen < 0.15 ? "✓ Düz" : "Eğrilik: " + gosterilen.toFixed(1).replace(".", ",") + "°";
-    u.$("aci").style.color = gosterilen < 0.15 ? "#34d399" : "#fff";
-    document.querySelectorAll(".lazer").forEach((el, i) => { el.style.opacity = u.gec(t, 19.6 + i * 0.25, 20.0 + i * 0.25) * (0.55 + 0.35 * Math.sin(t * 4 + i)); el.style.transform = `translateX(${(1 - u.yum(u.gec(t, 19.6 + i * 0.25, 20.5 + i * 0.25))) * (i % 2 ? 1000 : -1000)}px)`; });
-  },
-});
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 34.0;
+const VITRIN_ADLARI = ["PDF Döndür", "Sayfa Düzeni", "PDF Boyutlandır", "Sayfaları Çevir", "PDF Birleştir", "Siyah-Beyaz Yap", "PDF Sıkıştır", "Sayfa Sırala"];
+const METIN = [[0.3, 5.6, "Taradın,<br><b>gönderdin.</b>"], [5.6, 11.0, "Sayfalar <em>yan yatmış,</em><br>geri geldi."], [11.0, 17.0, "Yeniden tarama yok:<br><b>eğriliği düzelt.</b>"], [17.0, 26.0, "Her sayfa<br><b>kendi açısını bulur.</b>"], [26.0, 31.0, "Hepsi <b>dik,</b><br>okumaya hazır."]];
+const POS = [[190, 530], [590, 530], [190, 950], [590, 950]], AN = [-8, 6, -4, 9];
+const sps = $("sps");
+POS.forEach((p, i) => { const d = document.createElement("div"); d.className = "sp"; d.id = "s" + i; d.style.left = p[0] + "px"; d.style.top = p[1] + "px"; d.innerHTML = `<b id="a${i}"></b>`; sps.appendChild(d); });
+let T = 0;
+const ac = (id, a, b = 31.2) => { const v = T >= a && T < b ? yum(gec(T, a, a + 0.5)) * (1 - gec(T, b - 0.3, b)) : 0; $(id).style.opacity = v; return v; };
+const gir = (a, d = 0.9) => yay(gec(T, a, a + d));
+const git = (a, b) => yum2(gec(T, a, b));
+function govde(t) {
+  T = t;
+  ORTAK.altyazi(t, METIN, $("cap"), "ust");
+  $("cap").style.display = t < 31.2 ? "block" : "none";
+  const gl = $("gl");
+  POS.forEach((p, i) => {
+    const e = $("s" + i), a = 17.2 + i * 1.7, f = yay(gec(t, a, a + 1.3)), d = gir(0.4 + i * 0.3, 1.0);
+    const ang = AN[i] * (1 - kis(f)) + Math.sin(t * 2.2 + i) * 0.8 * (1 - kis(f));
+    e.style.opacity = t < 31 ? kis(d * 3) : 0;
+    e.style.transform = `translateY(${(1 - d) * -900}px) rotate(${ang}deg)`;
+    $("a" + i).textContent = Math.round(AN[i] * (1 - kis(f))) + "°";
+    $("a" + i).style.color = kis(f) > 0.98 ? "#15803d" : "#b91c1c";
+  });
+  const k = Math.floor((t - 17.2) / 1.7), on = t >= 17.2 && t < 24.4 && k >= 0 && k < 4;
+  if (on) { gl.style.top = (POS[k][1] + 195) + "px"; gl.style.left = (POS[k][0] - 60) + "px"; gl.style.right = (1080 - POS[k][0] - 360) + "px"; }
+  gl.style.opacity = on ? 0.9 : 0;
+  const nv = $("nv"); nv.style.opacity = ac("nv", 5.6, 11.0); $("nb").style.left = (20 + 70 * (0.5 + 0.5 * Math.sin(t * 2.4))) + "px";
+  ac("x0", 7.4, 11.0); const bt = $("bt"), bv = ac("bt", 11.4, 25.0); bt.style.transform = `scale(${bv > 0 ? 1 - 0.07 * Math.sin(kis((t - 14.0) / 0.4) * 3.14) : 0.8})`;
+  ac("ok", 27.0); ac("u0", 28.6);
+  $("son").style.display = t >= 31.0 ? "block" : "none";
+  const g = gir(31.2, 1.2); $("sk").style.transform = `rotate(${(1 - g) * 14}deg) translateY(${(1 - g) * 900}px)`; $("sonsite").style.opacity = yum(gec(t, 33.2, 33.8));
+  ORTAK.hapCiz(t, $("haplar"), 14.6, 31.0);
+}
+const VR = $("vRows");
+VITRIN_ADLARI.forEach((a, i) => { const d = document.createElement("div"); d.className = "vk"; d.id = "vk" + i; d.innerHTML = a; d.style.top = (560 + i * 112) + "px"; VR.appendChild(d); });
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  ORTAK.vitrinOrtak(x);
+  $("vitrin").style.clipPath = `circle(${yum2(kis(x / 0.7)) * 1700}px at 50% 100%)`;
+  VITRIN_ADLARI.forEach((a, i) => { const e = $("vk" + i); const d = 0.4 + i * 0.12, p = yay(gec(x, d + 0.6, d + 1.6)); e.style.opacity = x >= d ? 1 : 0; e.style.transform = `rotate(${(i % 2 ? 7 : -7) * (1 - kis(p))}deg)`; });
+}
+window.META = {
+  sure: S + 5.5, cozum: 11.0, hap: 14.6, son: 31.0, vitrin: S,
+  sesler: [[0.9, "tik"], [1.6, "tik"], [7.4, "olumsuz"], [11.5, "gecis"], [14.0, "tik"], [18.4, "tik"], [20.1, "tik"], [21.8, "tik"], [23.5, "tik"], [25.0, "basari"], [27.1, "basari"], [31.3, "tik"], [S + 1.8, "gecis"], [S + 2.6, "basari"]],
+  kontrol: [1.8, 4.0, 8.0, 12.5, 15.5, 19.0, 22.0, 25.5, 28.5, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
 </script>

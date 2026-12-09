@@ -23,6 +23,7 @@ const PRO_TOOLS: Set<FeatureKey> = new Set([
   "resize-pdf",
   "flip-pdf",
   "pdf-yatay-yap",
+  "pdf-tablo-buyut",
   "alternate-mix-pdf",
   "deskew-pdf",
   // NOT: form-doldur, ustveri-temizle ve sayfa-duzeni ücretsizdir (cihazda

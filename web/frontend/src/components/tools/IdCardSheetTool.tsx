@@ -1,4 +1,3 @@
-import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Crop, LayoutTemplate, Eye, Loader2, Trash2, X } from "lucide-react";
@@ -6,10 +5,15 @@ import type { Language } from "../../i18n/landing";
 import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
 import { useToolPageContext } from "../common/toolPageContext";
 import { ToolResultPanel } from "../common/ToolResultPanel";
+import { PhotoNextSteps } from "./photo/PhotoNextSteps";
 import { ValueMomentNudge } from "./ValueMomentNudge";
 import { IdCropDialog } from "./IdCropDialog";
+import { DropMenu } from "./photo/fields";
 import { alignmentsConflict, buildIdSheetPdf, CARD_MM, defaultAligns, layoutSheet, sameAlign, type AlignH, type AlignV, type CardKind, type SheetAlign, type SheetAligns, type SheetMode } from "../../lib/idCardSheet";
 import { isTiffFile } from "../../lib/tiffPages";
+import { isHeic } from "../../lib/imageEdit";
+import { OPEN_PHOTO_TOOL_EVENT, setPhotoHandoff } from "../../lib/photoNext";
+import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 
 /** `original`: kullanıcının yüklediği dosya (yeniden kırpmak için), `cropped`: kırpılmış hali. */
 type Slot = { original: File; cropped: Blob; url: string } | null;
@@ -65,30 +69,12 @@ function PageThumb({ kind, mode, front, back }: { kind: CardKind; mode: SheetMod
   );
 }
 
-/** Seçenekleri doğrudan gösteren düğme grubu (açılır liste yerine). */
+/** Açılır seçenek menüsü (etiketli). */
 function Segmented({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: { value: string; label: string }[] }) {
   return (
     <div className="min-w-0 space-y-1.5">
       <p className="text-[13px] font-semibold text-slate-300">{label}</p>
-      <div className="flex gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-1.5" role="radiogroup" aria-label={label}>
-        {options.map((o) => {
-          const on = o.value === value;
-          return (
-            <button
-              key={o.value}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              onClick={() => onChange(o.value)}
-              className={`min-h-[44px] flex-1 rounded-lg px-3 text-[13px] font-semibold transition ${
-                on ? "bg-cyan-400/15 text-cyan-100 shadow-[0_0_0_1px_rgba(34,211,238,0.5)]" : "text-slate-300 hover:bg-white/[0.06]"
-              }`}
-            >
-              {o.label}
-            </button>
-          );
-        })}
-      </div>
+      <DropMenu value={value} onChange={onChange} options={options.map((o) => ({ id: o.value, text: o.label }))} />
     </div>
   );
 }
@@ -106,6 +92,8 @@ export function IdCardSheetTool({ language }: { language: Language }) {
   const [wmText, setWmText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** Tarayıcının açamadığı HEIC fotoğraf: kullanıcı Resim Dönüştürücü'ye bu dosyayla yönlendirilir. */
+  const [heicFile, setHeicFile] = useState<File | null>(null);
   const [result, setResult] = useState<Blob | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewBusy, setPreviewBusy] = useState(false);
@@ -147,7 +135,23 @@ export function IdCardSheetTool({ language }: { language: Language }) {
     const other = count === 2 ? slots[i === 0 ? 1 : 0]?.original : undefined;
     if (sizeLimit.reject(other ? [other, f] : [f])) return;
     setError(null);
+    setHeicFile(null);
     setCrop({ i, file: f });
+  };
+  const unreadable = () => {
+    const name = crop?.file.name;
+    const bad = crop?.file;
+    setCrop(null);
+    if (bad && isHeic(bad)) {
+      setError(null);
+      setHeicFile(bad);
+      return;
+    }
+    setError(
+      tr
+        ? `${name ? `«${name}»` : "Bu fotoğraf"} açılamadı. Dosya bozuk olabilir ya da bu tür tarayıcıda açılmıyor (iPhone HEIC gibi). JPG veya PNG olarak kaydedip tekrar deneyin.`
+        : `${name ? `“${name}”` : "This photo"} could not be opened. It may be damaged or a type the browser cannot open (such as iPhone HEIC). Save it as JPG or PNG and try again.`,
+    );
   };
   const applyCrop = (blob: Blob) => {
     if (!crop) return;
@@ -226,17 +230,19 @@ export function IdCardSheetTool({ language }: { language: Language }) {
 
   if (result) {
     return (
-      <ToolResultPanel ratingToolSlug="kimlik-karti-tek-sayfa" blob={result} filename="kimlik-on-arka.pdf" language={language} processedOnDevice onClose={finish}>
-        <p className="mt-5 text-[13px] font-semibold text-emerald-200">
+      <ToolResultPanel ratingToolSlug="kimlik-karti-tek-sayfa" blob={result} filename={kind === "id3" ? "pasaport.pdf" : mode === "one" ? "kimlik.pdf" : "kimlik-on-arka.pdf"} language={language} processedOnDevice onClose={finish}>
+        <p className="ph-result__note mt-4">
           {tr ? "Kimlik sayfanız hazır: belge gerçek boyutunda tek A4 sayfada." : "Your ID page is ready: the document at real size on one A4 page."}
         </p>
+        {/* Kimliğin kırpılmış ön yüzü sıradaki fotoğraf aracına gönderilebilir. */}
+        <PhotoNextSteps toolId="kimlik-karti-tek-sayfa" language={language} originals={slots[0] ? [new File([slots[0].cropped], "kimlik-on-yuz.jpg", { type: slots[0].cropped.type || "image/jpeg" })] : []} />
         <ValueMomentNudge language={language} source="idcard_success" />
       </ToolResultPanel>
     );
   }
 
   return (
-    <div className="tool-form">
+    <div className="tool-form photo-skin">
       <div className="field--full grid gap-4 sm:grid-cols-2">
         <Segmented
           label={tr ? "Belge türü" : "Document type"}
@@ -260,7 +266,7 @@ export function IdCardSheetTool({ language }: { language: Language }) {
         ) : (
           <div className="min-w-0 space-y-1.5">
             <p className="text-[13px] font-semibold text-slate-300">{tr ? "Pasaportta ne kopyalanır?" : "What is copied for a passport?"}</p>
-            <p className="flex min-h-[56px] items-center rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 text-[13px] leading-snug text-slate-300">
+            <p className="ph-card flex min-h-[56px] items-center !p-3 text-[13px] leading-snug text-slate-300">
               {tr ? "Yalnızca fotoğraflı bilgi sayfası (tek sayfa). Ön/arka yüz yoktur." : "Only the photo data page (a single page). There is no front/back."}
             </p>
           </div>
@@ -272,15 +278,15 @@ export function IdCardSheetTool({ language }: { language: Language }) {
         <div key={`${kind}-${mode}-${i}`} className="field min-w-0">
           <span>{mode === "one" ? (kind === "id3" ? (tr ? "Bilgi sayfası (fotoğraflı sayfa)" : "Data page (photo page)") : tr ? "Fotoğraf" : "Photo") : labels[i]}</span>
           {slots[i] ? (
-            <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.03]">
+            <div className="ph-card !p-0 overflow-hidden">
               <img src={slots[i]!.url} alt="" className="block aspect-[1.586/1] w-full bg-slate-900 object-contain" />
               <div className="flex items-center gap-2 p-2.5">
                 <p className="min-w-0 flex-1 truncate text-[13px] text-slate-200">{slots[i]!.original.name}</p>
-                <button type="button" onClick={() => setCrop({ i, file: slots[i]!.original })} className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[12px] font-semibold text-cyan-200 hover:bg-white/5">
+                <button type="button" onClick={() => setCrop({ i, file: slots[i]!.original })} className="ph-btn">
                   <Crop className="h-4 w-4" />
                   {tr ? "Yeniden kırp" : "Re-crop"}
                 </button>
-                <button type="button" onClick={() => clear(i)} aria-label={tr ? "Kaldır" : "Remove"} className="rounded-md p-1.5 text-slate-400 hover:bg-red-500/10 hover:text-red-400"><Trash2 className="h-4 w-4" /></button>
+                <button type="button" onClick={() => clear(i)} aria-label={tr ? "Kaldır" : "Remove"} className="ph-iconbtn ph-iconbtn--danger"><Trash2 className="h-4 w-4" /></button>
               </div>
             </div>
           ) : (
@@ -304,9 +310,7 @@ export function IdCardSheetTool({ language }: { language: Language }) {
 
       <div className="field--full space-y-2.5">
         <label
-          className={`inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border px-4 text-[13px] font-semibold transition ${
-            wm ? "border-cyan-400/50 bg-cyan-400/10 text-cyan-100" : "border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25"
-          }`}
+          className={`ph-pill !min-h-[48px] cursor-pointer !rounded-2xl !px-4 ${wm ? "ph-btn--on" : ""}`}
         >
           <input type="checkbox" className="h-4 w-4 cursor-pointer accent-cyan-400" checked={wm} onChange={(e) => setWm(e.target.checked)} />
           {tr ? "Filigran ekle (kimliğin kötüye kullanımına karşı)" : "Add a watermark (against misuse of the ID)"}
@@ -360,13 +364,7 @@ export function IdCardSheetTool({ language }: { language: Language }) {
                 disabled={!fits}
                 title={!fits ? (tr ? "Bu belge bu düzene sığmaz" : "This document does not fit this layout") : undefined}
                 onClick={() => setAligns({ front: p.front, back: p.back })}
-                className={`flex flex-col items-center gap-2 rounded-xl border px-2 py-3 text-center transition ${
-                  active
-                    ? "border-cyan-400/60 bg-cyan-400/10 shadow-[0_0_0_1px_rgba(34,211,238,0.35)]"
-                    : fits
-                      ? "border-white/10 bg-white/[0.04] hover:border-white/30 hover:bg-white/[0.07]"
-                      : "cursor-not-allowed border-white/5 opacity-40"
-                }`}
+                className={`ph-tile ${active ? "ph-tile--on" : ""} ${fits ? "" : "ph-tile--off"}`}
               >
                 <PageThumb kind={kind} mode={mode} front={p.front} back={p.back} />
                 <span className={`text-[12px] font-semibold leading-tight ${active ? "text-cyan-100" : "text-slate-300"} ${fits ? "" : "line-through"}`}>{tr ? p.tr : p.en}</span>
@@ -378,7 +376,7 @@ export function IdCardSheetTool({ language }: { language: Language }) {
 
       <button
         type="button"
-        className="field--full inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-400/[0.07] px-4 text-[14px] font-semibold text-cyan-100 transition hover:bg-cyan-400/15 disabled:cursor-not-allowed disabled:opacity-50"
+        className="ph-btn ph-btn--wide field--full disabled:cursor-not-allowed disabled:opacity-50"
         onClick={() => void preview()}
         disabled={busy || previewBusy || !ready || (wm && !wmText.trim())}
       >
@@ -402,12 +400,28 @@ export function IdCardSheetTool({ language }: { language: Language }) {
         document.body,
       )}
 
-      {error && <p className="field--full rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300" role="alert">{error}</p>}
+      {heicFile && (
+        <p className="field--full ph-alert ph-alert--error" role="alert" data-testid="heic-yonlendirme">
+          {tr ? "Bu fotoğraf HEIC türünde, tarayıcınız açamıyor. Önce " : "This photo is a HEIC file your browser cannot open. First convert it to JPG with "}
+          <button
+            type="button"
+            className="tool-name tool-name--link"
+            onClick={() => {
+              setPhotoHandoff("resim-donusturucu", [heicFile]);
+              window.dispatchEvent(new CustomEvent(OPEN_PHOTO_TOOL_EVENT, { detail: { slug: "resim-donusturucu", count: 1 } }));
+            }}
+          >
+            {tr ? "Resim Dönüştürücü" : "Image Converter"}
+          </button>
+          {tr ? " ile JPG yapın. Fotoğrafınız yeniden yüklemeden oraya gider." : ". Your photo goes there without uploading again."}
+        </p>
+      )}
+      {error && <p className="field--full ph-alert ph-alert--error" role="alert">{error}</p>}
 
-      <button type="button" className="primary-action" onClick={() => void run()} disabled={busy || !ready || (wm && !wmText.trim())}>
+      <button type="button" className="primary-action" data-busy={busy ? "true" : undefined} onClick={() => void run()} disabled={busy || !ready || (wm && !wmText.trim())}>
         {busy ? <span className="inline-flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" />{tr ? "Hazırlanıyor…" : "Preparing…"}</span> : tr ? "Tek sayfa PDF oluştur" : "Create one-page PDF"}
       </button>
-      {crop && <IdCropDialog file={crop.file} aspect={aspect} tr={tr} onCancel={() => setCrop(null)} onDone={applyCrop} />}
+      {crop && <IdCropDialog file={crop.file} aspect={aspect} tr={tr} onCancel={() => setCrop(null)} onDone={applyCrop} onUnreadable={unreadable} />}
       <p className="field--full text-center text-[12px] text-slate-400">
         {tr ? "Fotoğraflarınız tarayıcınızda işlenir — sunucumuza yüklenmez." : "Your photos are processed in your browser — never uploaded."}
       </p>

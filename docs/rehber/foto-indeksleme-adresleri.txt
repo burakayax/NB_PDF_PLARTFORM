@@ -1,0 +1,71 @@
+# Foto araçları yayını sonrası arama motoru adresleri
+# Canlıya çıktıktan sonra kullanılır. Hazırlanma tarihi 2026-12-06.
+# 1) Search Console > URL Denetimi > "Dizine eklenmesini iste": yalnız A bölümü (günlük kota küçüktür, günde ~10 adres).
+# 2) Kalanlar için sitemap yeterli: Search Console > Site Haritaları > sitemap.xml > yeniden gönder (458 adres olmalı).
+# 3) Bing/Yandex için: node scripts/indexnow-gonder.mjs --uygula  (tüm sitemap) ya da aşağıdaki adresleri argüman verin.
+
+## A) Önce dizine ekleme istenecekler (Türkçe)
+https://www.pdfplatform.app/tools/resim-donusturucu
+https://www.pdfplatform.app/tools/fotograflari-birlestirme
+https://www.pdfplatform.app/tools/resimden-yaziya-cevir
+https://www.pdfplatform.app/tools/gorsel-sikistir
+https://www.pdfplatform.app/tools/exif-silme
+https://www.pdfplatform.app/tools/resim-baski-kalitesi-kontrol
+https://www.pdfplatform.app/blog/jpg-png-webp-avif-heic-farki-hangisi-secilmeli
+https://www.pdfplatform.app/blog/heic-dosyasi-nasil-acilir-jpg-yapma
+https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir
+https://www.pdfplatform.app/blog/fotograflari-birlestirme-yan-yana-alt-alta
+https://www.pdfplatform.app/blog/fotograftan-konum-bilgisi-silme-exif
+https://www.pdfplatform.app/blog/baski-icin-fotograf-cozunurlugu-dpi
+https://www.pdfplatform.app/blog/kucuk-fotografi-buyutme-bulanik-olmasin
+
+## B) Sonra (kota yenilenince, günde ~10): kalan Türkçe foto araç sayfaları
+https://www.pdfplatform.app/tools/resim-buyutme
+https://www.pdfplatform.app/tools/toplu-resim-boyutlandirma
+https://www.pdfplatform.app/tools/fotograf-kirpma
+https://www.pdfplatform.app/tools/fotograf-dondurme
+https://www.pdfplatform.app/tools/online-fotograf-duzenleme
+https://www.pdfplatform.app/tools/resme-yazi-ekleme
+https://www.pdfplatform.app/tools/resme-cerceve-ekleme
+https://www.pdfplatform.app/tools/resme-filigran-ekleme
+https://www.pdfplatform.app/tools/fotografa-telif-hakki-ekleme
+https://www.pdfplatform.app/tools/kupa-baski-hazirlama
+https://www.pdfplatform.app/tools/magnet-baski-sayfasi
+https://www.pdfplatform.app/tools/fotograf-bulaniklastirma
+https://www.pdfplatform.app/tools/exif-goruntuleyici
+https://www.pdfplatform.app/tools/youtube-kucuk-resim-yapma
+https://www.pdfplatform.app/tools/fotograf-kolaji-yapma
+https://www.pdfplatform.app/tools/instagram-fotograf-bolme
+https://www.pdfplatform.app/tools/fotografi-yuvarlak-yapma
+https://www.pdfplatform.app/tools/fotograftan-gif-yapma
+https://www.pdfplatform.app/tools/qr-kod-olusturma
+https://www.pdfplatform.app/tools/toplu-dosya-adi-degistirme
+https://www.pdfplatform.app/tools/raw-jpg-cevirme
+https://www.pdfplatform.app/tools/resimden-renk-bulma
+https://www.pdfplatform.app/tools/kontak-sayfasi
+https://www.pdfplatform.app/tools/fotograf-baski-boyutu
+https://www.pdfplatform.app/tools/resim-dpi-degistirme
+https://www.pdfplatform.app/tools/vesikalik-fotograf-baski-sayfasi
+https://www.pdfplatform.app/tools/tasma-payi-verme
+https://www.pdfplatform.app/tools/urun-fotografi-hazirlama
+https://www.pdfplatform.app/tools/seffaf-imza-yapma
+https://www.pdfplatform.app/tools/belge-fotografi-duzeltme
+
+## C) İngilizce sayfalar (sitemap ve hreflang ile bulunur; elle istek gerekmez, isterseniz aşağıdan)
+https://www.pdfplatform.app/en/tools/convert-image
+https://www.pdfplatform.app/en/tools/merge-images
+https://www.pdfplatform.app/en/tools/image-to-text
+https://www.pdfplatform.app/en/tools/compress-image
+https://www.pdfplatform.app/en/tools/remove-photo-metadata
+https://www.pdfplatform.app/en/tools/print-quality-check
+https://www.pdfplatform.app/en/blog/jpg-png-webp-avif-heic-which-to-choose
+https://www.pdfplatform.app/en/blog/how-to-open-heic-files-and-convert-to-jpg
+https://www.pdfplatform.app/en/blog/extract-text-from-an-image-ocr
+https://www.pdfplatform.app/en/blog/combine-photos-side-by-side-or-stacked
+https://www.pdfplatform.app/en/blog/remove-location-from-a-photo-exif
+https://www.pdfplatform.app/en/blog/photo-resolution-and-dpi-for-printing
+https://www.pdfplatform.app/en/blog/enlarge-a-small-photo-without-expecting-miracles
+
+## D) Blog liste sayfası (yeni yazılar listelendi)
+https://www.pdfplatform.app/blog
+https://www.pdfplatform.app/en/blog

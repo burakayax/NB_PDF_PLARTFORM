@@ -678,7 +678,7 @@ export const TOOL_GUIDE_EXTRA = {
     tr: {
       steps: [
         { title: "PDF'i yükleyin", x: "Yatay yapmak istediğiniz dikey PDF'i «Dosya Seç» ile seçin." },
-        { title: "Yerleşimi seçin", x: "«Otomatik» çoğu belgede en iyisidir. İçeriği iki sütuna akıtmak için «Yan yana», sayfayı olduğu gibi küçültmek için «Sığdır» seçin." },
+        { title: "Yerleşimi seçin", x: "«Kendisi karar versin» çoğu belgede en iyisidir. İçeriği iki sütuna ayırmak için «İki sütuna ayır», sayfayı bölmeden yerleştirmek için «Bütün olarak yerleştir» seçin." },
         { title: "Yatay Yap'a basın", x: "Yazı, tablo ve görseller yeniden yazılmadan yatay sayfaya yerleştirilir." },
         { title: "Kontrol edip indirin", x: "Sonucu önizlemede gözden geçirin. Dosya işlem için sunucuya yüklenir ve işlem bitince silinir; yatay kopyayı kaydedin." },
       ],
@@ -707,6 +707,43 @@ export const TOOL_GUIDE_EXTRA = {
       faq: [
         { q: "Is this different from rotating?", a: "Yes. Rotating lays the page on its side; this tool places the content on a landscape sheet and the text reads normally." },
         { q: "Can digits or letters be wrong afterwards?", a: "No. The content is not retyped; the page itself is moved and only position and scale change." },
+      ],
+    },
+  },
+
+  "pdf-tablo-buyut": {
+    tr: {
+      steps: [
+        { title: "PDF'i yükleyin", x: "Yazıları küçük kalan tablo PDF'inizi «Dosya Seç» ile seçin." },
+        { title: "Sayfa yönünü seçin", x: "«Dikey sayfa» çoğu belge için yeterlidir; daha büyük yazı için «Yatay sayfa»yı seçin. Sütun boşluklarını daraltmak yazıyı biraz daha büyütür." },
+        { title: "Tabloyu Büyüt'e basın", x: "Satırlar bölünmeden yeni sayfalara dizilir, sütun başlıkları her sayfada tekrarlanır." },
+        { title: "Kontrol edip indirin", x: "Sonucu önizlemede gözden geçirin. Dosya işlem için sunucuya yüklenir ve işlem bitince silinir." },
+      ],
+      useCases: [
+        { title: "Kontenjan ve yerleştirme listeleri", x: "Yüzlerce satırlık listeyi telefonda ya da çıktıda rahat okunur hale getirin." },
+        { title: "Fiyat ve stok tabloları", x: "Dar kalan fiyat listesini sayfanın tamamını kullanacak biçimde büyütün." },
+        { title: "Yazdırmadan önce", x: "Küçük puntolu tabloyu kâğıda basmadan önce okunur boyuta getirin." },
+      ],
+      faq: [
+        { q: "Veri kaybı olur mu?", a: "Satırlar yeniden yazılmaz ve bölünmez; aslındaki yazı büyütülerek yerleştirilir. Eski sayfa numaraları yerine yenileri yazılır." },
+        { q: "Taranmış belgede çalışır mı?", a: "Hayır. Araç metin içeren ve satır çizgileri olan tablolarda çalışır." },
+      ],
+    },
+    en: {
+      steps: [
+        { title: "Upload the PDF", x: "Choose the table PDF with tiny text using «Choose file»." },
+        { title: "Pick the page shape", x: "«Portrait page» is enough for most files; choose «Landscape page» for bigger text. Tightening column space makes it a bit bigger still." },
+        { title: "Press Enlarge Table", x: "Rows are laid onto new pages without being cut and column headings repeat on every page." },
+        { title: "Check and download", x: "Review the result in the preview. The file is uploaded for processing and deleted when it finishes." },
+      ],
+      useCases: [
+        { title: "Quota and placement lists", x: "Make a list with hundreds of rows comfortable to read on a phone or on paper." },
+        { title: "Price and stock tables", x: "Blow a narrow price list up so that it uses the whole page." },
+        { title: "Before printing", x: "Bring a small-print table to a readable size before putting it on paper." },
+      ],
+      faq: [
+        { q: "Is any data lost?", a: "Rows are neither retyped nor split; the original text is scaled and placed. Old page numbers are replaced with new ones." },
+        { q: "Does it work on scans?", a: "No. It works on text-based tables with row lines." },
       ],
     },
   },

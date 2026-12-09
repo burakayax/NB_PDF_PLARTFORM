@@ -65,6 +65,7 @@ export type FeatureKey =
   | "resize-pdf"
   | "flip-pdf"
   | "pdf-yatay-yap"
+  | "pdf-tablo-buyut"
   | "alternate-mix-pdf"
   | "deskew-pdf"
   | "form-doldur"

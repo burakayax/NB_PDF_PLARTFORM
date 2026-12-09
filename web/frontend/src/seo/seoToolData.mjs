@@ -3,14 +3,15 @@
 // (src/seo/toolSeoRuntime.ts). Node betikleri ve testler seoContent.mjs üzerinden ikisini birlikte alır.
 import { CV_PROFESSION_SLUGS } from "../blog/blogSlugTables.mjs";
 import { TOOL_GUIDE, getToolGuide as _getToolGuide } from "./toolGuides.mjs";
-import { T } from "./seoLight.mjs";
+import { T, markaEkle } from "./seoLight.mjs";
+import { PHOTO_TOOL_SEO_RAW, PHOTO_TOOL_RELATED } from "./photoTools.mjs";
 export const getToolGuide = _getToolGuide;
 
 // ─── Araç SEO içeriği (slug bazlı, TR + EN) ──────────────────────────────────
 export const TOOL_SEO = {
   "gorsel-sikistir": {
     tr: T(
-      "Görsel Sıkıştırma — Fotoğraf Boyutu KB Düşürme",
+      "Fotoğraf Sıkıştırma — Fotoğraf Boyutu KB Düşürme",
       "Fotoğrafı 50, 100 veya 200 KB'a düşürün. Hedef boyutu yazın, kaliteyi biz ayarlayalım — görseliniz cihazınızdan çıkmaz, üyeliksiz ve ücretsiz.",
       "Fotoğraf Boyutu Küçültme — KB ve MB Düşürme",
       "Bir kurum «en fazla 100 KB» diyorsa kalite yüzdesiyle uğraşmanıza gerek yok: hedef boyutu yazın, o sınırın altında kalan en yüksek kaliteyi biz buluruz. 20 KB, 50 KB, 100 KB, 200 KB, 500 KB ve 1 MB için hazır düğmeler var; dilediğiniz rakamı da elle girebilirsiniz. Kaç kalite kullanıldığını ve gerekirse ölçünün küçültüldüğünü sonuç ekranında açıkça yazarız — sürpriz olmaz. Boyut düşürmek için görseli KIRPMAYIN; kırpmak görüntünün bir kısmını kaybettirir. Her şey tarayıcınızda çalışır, görseliniz sunucuya yüklenmez.",
@@ -21,6 +22,7 @@ export const TOOL_SEO = {
         { q: "Kalite ne kadar düşer?", a: "Hedefe ulaşmak için kullanılan kalite sonuç ekranında yüzde olarak yazar ve ne anlama geldiği düz Türkçe açıklanır. %80 üzeri kayıp gözle fark edilmez; %45 altında yazılar ve ince ayrıntılar bozulmaya başlar." },
         { q: "Hedefe inilemezse ne olur?", a: "Size bunu açıkça söyleriz ve elde edilen en küçük hâli veririz — sessizce hedefin üstünde bir dosya vermeyiz. Böyle bir durumda ölçüyü düşürmeyi ya da hedefi biraz yükseltmeyi deneyin." },
         { q: "Boyutu düşürmek için fotoğrafı kırpmalı mıyım?", a: "Hayır. Kırpmak görüntünün bir kısmını kalıcı olarak atar ve çoğu zaman gereksizdir. Hedef boyut modu görüntünün tamamını koruyarak dosyayı küçültür." },
+        { q: "Birden çok fotoğrafı aynı anda sıkıştırabilir miyim?", a: "Evet, Pro üyelikle: hepsi tek seferde işlenir ve ZIP olarak iner. Üyeliksiz ve ücretsiz kullanımda her seferinde bir fotoğraf sıkıştırılır." },
         { q: "Görselim sunucuya yüklenir mi?", a: "Hayır. Sıkıştırma tamamen tarayıcınızda (cihazınızda) çalışır; görseliniz internete hiç gönderilmez, üyelik de gerekmez." },
       ],
     ),
@@ -36,39 +38,72 @@ export const TOOL_SEO = {
         { q: "How much quality is lost?", a: "The quality used to reach your target is shown as a percentage on the result screen, with a plain-language note on what it means. Above 80% the loss is invisible; below 45% text and fine detail start to degrade." },
         { q: "What if the target cannot be reached?", a: "We say so plainly and give you the smallest version achieved — we never quietly hand back a file above your target. When that happens, try lowering the dimensions or raising the target slightly." },
         { q: "Should I crop the photo to make it smaller?", a: "No. Cropping permanently discards part of the picture and is usually unnecessary. Target-size mode shrinks the file while keeping the whole image." },
+        { q: "Can I compress several photos at once?", a: "Yes, with Pro: they are all processed together and download as a ZIP. Free use without an account compresses one photo at a time." },
         { q: "Is my image uploaded to a server?", a: "No. Compression runs entirely in your browser (on your device); your image is never sent to the internet and no account is needed." },
       ],
     ),
   },
   "gorsel-boyutlandir": {
     tr: T(
-      "Görsel Boyutlandırma — istediğin piksel ölçüsüne getir",
+      "Fotoğraf Boyutlandırma — istediğin piksel ölçüsüne getir",
       "JPG, PNG ve WebP görselleri istediğiniz piksel ölçüsüne getirin. Instagram, X ve LinkedIn için hazır ölçüler — görseliniz cihazınızdan çıkmaz.",
-      "Görsel Boyutlandırma",
+      "Fotoğraf Boyutlandırma",
       "Bir görseli tam olarak istediğiniz piksel ölçüsüne getirin: genişlik-yükseklik yazın ya da Instagram gönderi, hikâye, Facebook kapak, X başlık, LinkedIn gönderi, YouTube küçük resmi gibi hazır ölçülerden seçin. Oranı koruyabilir, ölçüyü doldurabilir (ortadan kırpma), boşluklu sığdırabilir veya esnetebilirsiniz. Ölçekleme Lanczos (mks2013) süzgeciyle yapılır — tarayıcının kendi ölçeklemesine göre belirgin biçimde daha net sonuç verir. Tüm işlem tarayıcınızda çalışır; görseliniz sunucuya yüklenmez, üyelik ve kurulum gerekmez.",
       ["görsel boyutlandırma", "resim boyutlandırma", "fotoğraf boyutu değiştirme", "instagram görsel boyutu", "sosyal medya görsel ölçüleri", "resim yeniden boyutlandırma", "online resize"],
       [
         { q: "Görsel boyutu nasıl değiştirilir?", a: "Görselinizi ekleyin, genişlik ve yüksekliği yazın (ya da hazır bir sosyal medya ölçüsü seçin) ve 'Boyutlandır' deyin. Sonuç anında indirilir; işlem cihazınızda yapılır." },
-        { q: "Oranı bozmadan boyutlandırabilir miyim?", a: "Evet. 'Oranı koru' seçiliyken bir kenarı yazdığınızda diğeri otomatik hesaplanır. Sabit bir ölçüye oran bozulmadan oturması için 'Doldur' (ortadan kırpar) veya 'Sığdır' (boşluk ekler) modunu kullanın." },
-        { q: "Instagram, Facebook ve YouTube için doğru ölçüler neler?", a: "Araçta hazır olarak Instagram gönderi 1080×1080, dikey 1080×1350, hikâye/Reels 1080×1920, Facebook paylaşım 1200×630, kapak 851×315, X gönderi 1600×900, başlık 1500×500, LinkedIn gönderi 1200×1200, YouTube küçük resmi 1280×720 ve kanal başlığı 2560×1440 bulunur." },
+        { q: "Oranı bozmadan boyutlandırabilir miyim?", a: "Evet. 'Orantılı' seçiliyken bir kenarı yazdığınızda diğeri otomatik hesaplanır. Sabit bir ölçüye oran bozulmadan oturması için 'Kenarları kes' (ortadan kırpar) veya 'Boşluk ekle' seçeneğini kullanın." },
+        { q: "Instagram, Facebook ve YouTube için doğru ölçüler neler?", a: "Araçta hazır olarak Instagram gönderi 1080×1080, dikey 1080×1350 ve 1080×1440, hikâye/Reels 1080×1920, Facebook paylaşım 1200×630, kapak 851×315, X gönderi 1600×900, başlık 1500×500, LinkedIn gönderi 1200×627, YouTube küçük resmi 3840×2160 ve kanal başlığı 2560×1440 bulunur." },
         { q: "Kalite düşer mi?", a: "Küçültmede Lanczos süzgeci kullanıldığı için sonuç tarayıcının varsayılan ölçeklemesinden daha nettir. Büyütmede ise hiçbir araç yeni detay yaratamaz; araç sizi bu durumda uyarır." },
         { q: "Görselim sunucuya yüklenir mi?", a: "Hayır. Boyutlandırma tamamen tarayıcınızda çalışır; görseliniz internete hiç gönderilmez." },
         { q: "Görsel boyutlandırmak ücretsiz mi?", a: "Evet. Üyeliksiz ve ücretsizdir, kurulum gerekmez; telefon, tablet ve bilgisayarda doğrudan tarayıcıda çalışır." },
       ],
     ),
     en: T(
-      "Resize Image — set any pixel size, online and free",
+      "Resize Photo — set any pixel size, online and free",
       "Resize JPG, PNG and WebP images to any pixel size. Ready-made sizes for Instagram, X and LinkedIn — your image never leaves your device.",
-      "Resize Image",
+      "Resize Photo",
       "Set an image to exactly the pixel size you need: type a width and height, or pick a ready-made size such as an Instagram post or story, Facebook cover, X header, LinkedIn post or YouTube thumbnail. Keep the aspect ratio, fill the size (centre crop), fit it with padding, or stretch it. Scaling uses a Lanczos (mks2013) filter — noticeably sharper than the browser's built-in scaling. Everything runs in your browser; your image is never uploaded, and no signup or installation is needed.",
       ["resize image", "image resizer", "change image size", "instagram image size", "social media image sizes", "resize photo online", "image dimensions"],
       [
         { q: "How do I resize an image?", a: "Add your image, type a width and height (or pick a ready-made social size) and click 'Resize'. The result downloads instantly and the work happens on your device." },
-        { q: "Can I resize without distorting the image?", a: "Yes. With 'Keep aspect ratio' on, typing one side computes the other. To hit a fixed size without distortion, use 'Fill' (centre crop) or 'Fit' (adds padding)." },
-        { q: "What are the right sizes for Instagram, Facebook and YouTube?", a: "Built-in presets include Instagram post 1080×1080, portrait 1080×1350, story/Reels 1080×1920, Facebook shared 1200×630, cover 851×315, X in-stream 1600×900, header 1500×500, LinkedIn post 1200×1200, YouTube thumbnail 1280×720 and channel banner 2560×1440." },
+        { q: "Can I resize without distorting the image?", a: "Yes. With 'Proportional' on, typing one side computes the other. To hit a fixed size without distortion, use 'Crop the edges' (centre crop) or 'Add bands' (adds padding)." },
+        { q: "What are the right sizes for Instagram, Facebook and YouTube?", a: "Built-in presets include Instagram post 1080×1080, portrait 1080×1350 and 1080×1440, story/Reels 1080×1920, Facebook shared 1200×630, cover 851×315, X in-stream 1600×900, header 1500×500, LinkedIn post 1200×627, YouTube thumbnail 3840×2160 and channel banner 2560×1440." },
         { q: "Will quality drop?", a: "Downscaling uses a Lanczos filter, so results are sharper than the browser's default scaling. Enlarging cannot create new detail in any tool — you'll be warned when your target is larger than the source." },
         { q: "Is my image uploaded to a server?", a: "No. Resizing runs entirely in your browser; your image is never sent to the internet and stays 100% private." },
         { q: "Is resizing images free?", a: "Yes. It's free with no signup or installation and runs directly in the browser on phones, tablets and computers." },
+      ],
+    ),
+  },
+  "basvuru-fotografi-hazirla": {
+    tr: T(
+      "Başvuru Fotoğrafı Hazırla — Sınav, Vize, KB Sınırı",
+      "Sınav, vize ve iş başvurusu fotoğrafını kırpın, boyutlandırın, KB sınırına sığdırın; kurala uyup uymadığını gösterir. Cihazınızdan çıkmaz.",
+      "Başvuru Fotoğrafı Hazırla",
+      "Başvuracağınız yeri seçin; araç fotoğrafı kırpar, ölçüyü ayarlar, dosya boyutunu sınıra sığdırır ve hazırladığı dosyayı kurala karşı denetleyip uyan ve uymayan maddeleri gösterir. Birleşik Krallık pasaportu, Hindistan e-vizesi ve LinkedIn kapağı gibi resmî sayfasında rakamı yayımlanmış kurallar hazırdır; ÖSYM ve benzeri sistemlerin sınırını başvuru ekranında gördüğünüz değerle siz girersiniz. Fotoğrafınız tarayıcınızda işlenir, sunucuya yüklenmez; üyelik gerekmez.",
+      ["başvuru fotoğrafı hazırlama", "fotoğraf boyutlandırma başvuru", "başvuru fotoğrafı kb sınırı", "başvuru fotoğrafı yükleme hatası", "vize fotoğrafı hazırlama"],
+      [
+        { q: "Başvuru fotoğrafı nasıl hazırlanır?", a: "Başvuracağınız yeri listeden seçin, fotoğrafınızı yükleyin, sürükleyip yakınlaştırarak kadrajı ayarlayın. Araç ölçüyü ve dosya boyutunu kurala göre hazırlar ve sonucu denetler; uymayan madde varsa kırmızı gösterir." },
+        { q: "ÖSYM başvurusu için fotoğraf kaç piksel ve kaç KB olmalı?", a: "ÖSYM'nin başvuru kılavuzları piksel veya KB sınırı belirtmez; fotoğrafın adayın fiziksel olarak tanınmasını sağlayacak nitelikte olmasını ister. Yükleme ekranında yazan sınırı araca girin, dosya ona göre hazırlanır." },
+        { q: "Fotoğrafı belirli bir KB sınırına nasıl sığdırırım?", a: "Kuralı seçip ekrandaki KB sınırını girin. Araç önce kaliteyi, gerekirse ölçüyü kademeli azaltır. Sınıra ulaşılamazsa bunu açıkça söyler; kurala uymayan dosyayı uygun göstermez. Yalnızca küçültme için Fotoğraf Sıkıştır aracını da kullanabilirsiniz." },
+        { q: "Yabancı vize ve pasaport fotoğraflarında hangi ölçüler kullanılır?", a: "Araçta Birleşik Krallık pasaportu ve Hindistan e-vizesi için resmî sayfalarda yayımlanan değerlere göre ön ayarlar vardır. Kurallar değişebildiği için başvuru ekranındaki ve resmî sayfadaki güncel şart esastır; araç her ön ayarın kaynağını ve kontrol tarihini gösterir." },
+        { q: "Fotoğrafım sunucuya yüklenir mi?", a: "Hayır. Kırpma, ölçekleme ve sıkıştırma tarayıcınızda yapılır; fotoğrafınız cihazınızdan çıkmaz." },
+        { q: "Başvuru fotoğrafı hazırlamak ücretsiz mi?", a: "Tek fotoğraf için üyeliksiz ve ücretsizdir; telefon ve bilgisayarda doğrudan tarayıcıda çalışır." },
+      ],
+    ),
+    en: T(
+      "Application Photo Maker — Exam, Visa, KB Limit",
+      "Crop, resize and compress your exam, visa or job application photo to the limit, and see whether it meets the rule. Never leaves your device.",
+      "Application Photo Maker",
+      "Pick where you are applying; the tool crops the photo, sets the size, fits the file under the size limit and then checks the file it made against the rule, showing what passes and what fails. Rules whose official pages publish the numbers, such as the UK passport, India e-Visa and the LinkedIn cover, are ready; for systems like ÖSYM that do not publish limits, you enter the value shown on the application screen. Your photo is processed in your browser, not uploaded, and no account is needed.",
+      ["application photo maker", "resize photo for application", "photo kb limit", "visa photo prepare", "compress photo to 100kb"],
+      [
+        { q: "How do I prepare an application photo?", a: "Choose where you are applying, upload your photo and adjust the framing by dragging and zooming. The tool sets the size and file size to the rule and checks the result; any failing item is shown in red." },
+        { q: "What size should an ÖSYM application photo be?", a: "ÖSYM's application guides do not state pixel or KB limits; they ask for a photo that allows the candidate to be recognised physically. Enter the limit shown on the upload screen and the file is prepared to match." },
+        { q: "How do I fit a photo under a KB limit?", a: "Pick the rule and enter the KB limit from the screen. The tool lowers quality first and the size in steps if needed. If the limit cannot be met it says so and never presents the file as valid. For shrinking alone you can also use Compress Photo." },
+        { q: "Which sizes are used for visa and passport photos?", a: "Presets exist for the UK passport and the India e-Visa, based on values published on the official pages. Rules change, so the current requirement on the application screen and official page governs; the tool shows each preset's source and check date." },
+        { q: "Is my photo uploaded to a server?", a: "No. Cropping, scaling and compression run in your browser; your photo never leaves your device." },
+        { q: "Is it free?", a: "A single photo is free with no signup, and it works directly in the browser on phones and computers." },
       ],
     ),
   },
@@ -992,6 +1027,39 @@ export const TOOL_SEO = {
     ),
   },
 
+  "pdf-tablo-buyut": {
+    tr: T(
+      "PDF Tablo Büyütme — Küçük Yazılı Tabloyu Büyüt",
+      "PDF'teki küçücük tabloyu sayfaya büyütün: kenar ve sütun boşlukları azalır, satırlar bölünmeden yeni sayfalara akar, yazılar yeniden yazılmaz.",
+      "PDF'te Küçük Yazılı Tabloyu Büyütme",
+      "Kontenjan listesi, fiyat tablosu ya da sonuç listesi gibi PDF'lerde tablo çoğu zaman sayfanın ortasında ince ve küçük kalır; yakınlaştırmadan okunmaz. Bu araç tabloyu sayfanın enine büyütür, isterseniz sütunlardaki boşlukları da daraltır ve satırları ortadan bölmeden yeni sayfalara dizer. Belge adı ve sütun başlıkları her sayfada tekrarlanır. Yazılar ve rakamlar yeniden yazılmaz; aslındaki harfler büyütülerek yerleştirilir.",
+      ["pdf tablo büyütme", "pdf yazı büyütme", "pdf'te yazıları büyütme", "pdf tablo yazıları küçük", "pdf sayfaya sığdırma büyütme", "pdf punto büyütme"],
+      [
+        { q: "Yazılarda ya da rakamlarda değişiklik olur mu?", a: "Hayır. İçerik okunup yeniden yazılmaz (OCR ya da yapay zekâ kullanılmaz). Aslındaki harfler büyütülüp yeni sayfaya yerleştirilir." },
+        { q: "Yazı ne kadar büyür?", a: "Tablonun sayfada ne kadar boşluk bıraktığına bağlıdır. Dar bir tabloda dikey sayfada yaklaşık bir buçuk kat, yatay sayfada iki katın üstünde büyüme görülebilir." },
+        { q: "Her PDF'te çalışır mı?", a: "Satır çizgileri olan, metin içeren tablolarda çalışır. Taranmış (resim) belgelerde ve çizgisiz tablolarda çalışmaz; araç bunu açıkça söyler. En çok 40 sayfa işlenir." },
+        { q: "Birleştirilmiş hücreli tablolarda ne olur?", a: "Tablo yine büyütülür, ancak yazıların kesilmemesi için sütun boşlukları daraltılmaz." },
+        { q: "Sayfa sayısı değişir mi?", a: "Evet. Yazı büyüdüğü için satırlar daha fazla sayfaya dağılır. Yatay sayfa seçeneği daha büyük yazı ve daha çok sayfa demektir." },
+        { q: "Bu araç hangi planlarda var?", a: "PDF Tablo Büyüt, Plus, Pro ve İşletme planlarına dahildir." },
+      ],
+    ),
+    en: T(
+      "Enlarge a PDF Table — Make Tiny Table Text Bigger",
+      "Blow a tiny table in a PDF up to fill the page: margins and column gaps shrink, rows flow onto new pages without being cut, nothing is retyped.",
+      "Enlarge a Table with Tiny Text in a PDF",
+      "In quota lists, price lists and result sheets the table often sits small and thin in the middle of the page and cannot be read without zooming. This tool blows the table up to the page width, optionally tightens the empty space inside columns, and flows rows onto new pages without cutting any of them. The document title and column headings repeat on every page. Letters and digits are not retyped; the originals are scaled and placed.",
+      ["enlarge pdf table", "make pdf text bigger", "increase font size pdf table", "pdf table too small", "fit pdf table to page"],
+      [
+        { q: "Can letters or numbers change?", a: "No. Nothing is read and typed again (no OCR, no AI). The original characters are scaled and placed on new pages." },
+        { q: "How much bigger does the text get?", a: "It depends on how much empty space the table leaves. A narrow table can grow about one and a half times on portrait pages and more than twice on landscape pages." },
+        { q: "Does it work on every PDF?", a: "It works on text-based tables with row lines. It does not work on scanned images or tables without lines, and says so clearly. Up to 40 pages." },
+        { q: "What about merged cells?", a: "The table is still enlarged, but column space is not tightened so that no text gets cut." },
+        { q: "Does the page count change?", a: "Yes. Bigger text means rows spread over more pages. Landscape gives bigger text and more pages." },
+        { q: "Which plans include this tool?", a: "Enlarge PDF Table is included in the Plus, Pro and Business plans." },
+      ],
+    ),
+  },
+
   "alternate-mix-pdf": {
     tr: T(
       "PDF Sırayla Birleştirme — sayfaları sırayla serpiştir",
@@ -1376,6 +1444,40 @@ export const TOOL_SEO = {
         { q: "Do I need an account?", a: "Yes, this tool is for members; a free account is enough. Your file still never leaves your device." },
         { q: "Can I put a different QR on each page?", a: "Yes. Turn on 'A different QR on each page' and write 'pages | content' on each line, for example '1 | example.com/a' and '2,4-6 | example.com/b'." },
         { q: "How do I find free space for the QR?", a: "'Suggest free spot' scans the page and shows the best corner that will not cover text or images. Ready-made templates for business cards, menus and invoices are included." },
+      ],
+    ),
+  },
+  "yazi-editoru": {
+    tr: T(
+      "PDF Yaz — Belge Yaz, Tablo ve Grafik Ekle, PDF İndir",
+      "Word'e gerek kalmadan tarayıcıda yazın: tablo, grafik, simge, resim ekleyin, istediğiniz yere sürükleyin, PDF indirin. Cihazınızdan çıkmaz.",
+      "Sıfırdan Belge Yaz ve PDF Olarak İndir",
+      "Elinizde hazır bir dosya yok, doğrudan yazıp PDF üretmek istiyorsunuz: dilekçe, rapor, teklif, ders notu, menü, davetiye. Bu editör Word'ün alışkın olduğunuz araçlarını sunar: yazı tipi, boyut, renk, kalın-italik, listeler, başlıklar, hizalama; birleştirilebilir hücreli tablolar; sütun, çizgi, pasta gibi grafikler; matematik, ok ve para birimi simgeleri; sayfa numarası, üst-alt bilgi ve filigran. Fotoğrafı sayfaya sürükleyip bırakın, tutup istediğiniz yere taşıyın, köşesinden büyütün. Çıktı gerçek, aranabilir bir PDF'tir; Türkçe karakterler eksiksiz basılır ve her şey tarayıcınızda hazırlanır.",
+      ["pdf yazma", "sıfırdan pdf oluştur", "online belge yazma", "tablo grafik ekleyerek pdf yap", "word olmadan pdf yazma", "pdf editör yazı yaz", "ücretsiz belge editörü pdf", "dilekçe yazıp pdf indir", "rapor yazıp pdf yap"],
+      [
+        { q: "Word'e gerek var mı?", a: "Hayır. Yazı yazar, biçimlendirir, tablo ve grafik ekler, doğrudan PDF olarak indirirsiniz; Word'e ya da başka bir programa ihtiyaç yoktur." },
+        { q: "Hangi özellikler var?", a: "Yazı tipi ve boyut, renk, vurgu, kalın/italik/altı çizili, alt-üst simge, listeler ve yapılacaklar listesi, başlıklar, hizalama, satır aralığı, bağlantı, tablolar (hücre birleştirme ve renklendirme), grafikler, simgeler, şekiller, metin kutuları, resimler, sayfa numarası, üst-alt bilgi ve filigran." },
+        { q: "Fotoğrafı istediğim yere koyabilir miyim?", a: "Evet. Fotoğrafı sayfaya sürükleyip bırakın ya da Ekle sekmesinden seçin; tutup sayfada istediğiniz yere taşıyın, köşelerinden büyütün. Dilerseniz metnin içine satır olarak da yerleştirebilirsiniz." },
+        { q: "Grafik nasıl eklenir?", a: "Ekle sekmesinden Grafik'i seçin; türü (sütun, çizgi, pasta vb.) belirleyip veriyi tabloya yazın ya da Excel'den yapıştırın. Grafik PDF'te vektör kalır, bulanıklaşmaz." },
+        { q: "Yazdıklarım sunucuya gönderiliyor mu?", a: "Hayır. Belge tamamen tarayıcınızda hazırlanır; metniniz ve resimleriniz cihazınızdan çıkmaz. Çalışmanız bu cihazda otomatik kaydedilir." },
+        { q: "Türkçe karakterler PDF'te düzgün çıkar mı?", a: "Evet. Yazı tipleri PDF'e gömülür; ğ, ü, ş, ı, ö, ç, İ eksiksiz basılır. Renkli emoji desteklenmez; simge penceresindeki işaretler desteklenir." },
+        { q: "Üye olmam gerekir mi?", a: "Evet, bu araç üyelere açıktır; ücretsiz hesap yeterlidir." },
+      ],
+    ),
+    en: T(
+      "Write PDF — Type, Add Tables and Charts, Download PDF",
+      "Write in your browser without Word: add tables, charts, symbols and images, drag them anywhere, download a PDF. Never leaves your device.",
+      "Write a Document from Scratch and Download It as PDF",
+      "No file to start from — you just want to type and get a PDF: a petition, report, quote, lecture notes, menu or invitation. This editor gives you the tools you know from Word: fonts, sizes, colours, bold and italic, lists, headings, alignment; tables with mergeable cells; column, line and pie charts; maths, arrow and currency symbols; page numbers, headers, footers and a watermark. Drop a photo on the page, grab it to move it anywhere and resize from a corner. The output is a real, searchable PDF with full Turkish character support, built entirely in your browser.",
+      ["write pdf online", "create pdf from scratch", "document editor to pdf", "add table and chart to pdf", "type and download pdf", "free online document writer", "write a report and save as pdf"],
+      [
+        { q: "Do I need Word?", a: "No. You write, format, add tables and charts and download a PDF directly; no Word or other program is needed." },
+        { q: "What features are included?", a: "Fonts and sizes, colours, highlight, bold/italic/underline, sub/superscript, bullet, numbered and to-do lists, headings, alignment, line spacing, links, tables (merge and colour cells), charts, symbols, shapes, text boxes, images, page numbers, headers, footers and a watermark." },
+        { q: "Can I place a photo anywhere?", a: "Yes. Drop a photo on the page or pick it from the Insert tab, then drag it anywhere and resize from the corners. You can also place it inline within the text." },
+        { q: "How do I add a chart?", a: "Choose Chart on the Insert tab, pick the type (column, line, pie…) and type the data or paste it from Excel. Charts stay vector in the PDF and never blur." },
+        { q: "Is my writing sent to a server?", a: "No. The document is built entirely in your browser; your text and images never leave your device. Your work is autosaved on this device." },
+        { q: "Do Turkish characters come out correctly?", a: "Yes. Fonts are embedded in the PDF, so ğ, ü, ş, ı, ö, ç and İ are complete. Colour emoji are not supported; the marks in the symbol dialog are." },
+        { q: "Do I need an account?", a: "Yes, this tool is for members; a free account is enough." },
       ],
     ),
   },
@@ -2452,6 +2554,7 @@ export function getToolSeo(slug, language) {
 /** Araç slug → tematik ilgili araçlar (curated iç link). */
 export const RELATED_TOOLS = {
   "pdf-qr-ekle": ["pdf-yorumla", "page-numbers", "watermark", "compress"],
+  "yazi-editoru": ["pdf-duzenle", "cv-olustur", "page-numbers", "watermark", "word-to-pdf"],
   "pdf-birlestir-icindekiler": ["merge-pdf", "page-numbers", "organize-pdf", "compress"],
   "split-pdf": ["merge-pdf", "organize-pdf", "delete-pages", "rotate-pdf"],
   "merge-pdf": ["pdf-birlestir-icindekiler", "split-pdf", "organize-pdf", "compress", "page-numbers"],
@@ -2485,6 +2588,7 @@ export const RELATED_TOOLS = {
   "resize-pdf": ["compress", "page-numbers", "merge-pdf"],
   "flip-pdf": ["rotate-pdf", "compress", "merge-pdf"],
   "pdf-yatay-yap": ["rotate-pdf", "resize-pdf", "compress", "merge-pdf"],
+  "pdf-tablo-buyut": ["pdf-yatay-yap", "resize-pdf", "compress", "merge-pdf"],
   "alternate-mix-pdf": ["merge-pdf", "organize-pdf", "rotate-pdf", "compress"],
   "deskew-pdf": ["aranabilir-pdf", "rotate-pdf", "compress", "merge-pdf"],
   "extract-images": ["pdf-to-image", "image-to-pdf", "compress", "pdf-to-word"],
@@ -2519,6 +2623,7 @@ export const RELATED_TOOLS = {
   "e-basvuru-uyumluluk": ["compress", "udf-to-pdf", "split-pdf", "taranmis-pdf-ocr"],
   "dilekce-sablonlari": ["udf-to-pdf", "pdf-imzala", "e-basvuru-uyumluluk", "compress"],
   "kimlik-karti-tek-sayfa": ["belge-tara", "image-to-pdf", "compress", "encrypt"],
+  "basvuru-fotografi-hazirla": ["gorsel-sikistir", "gorsel-boyutlandir", "cv-olustur", "image-to-pdf"],
   "pdf-sesli-oku": ["taranmis-pdf-ocr", "pdf-ozetle", "pdf-to-text", "pdf-ceviri"],
   "pdf-ust-alt-bilgi": ["page-numbers", "watermark", "compress", "merge-pdf"],
   "ai-fotograf-studyosu": ["cv-olustur", "gorsel-boyutlandir", "gorsel-sikistir", "image-to-pdf"],
@@ -2527,6 +2632,43 @@ export const RELATED_TOOLS = {
 
 /** Blog yazısı slug → o işi yapan araçlar (yazı içi CTA + araç→rehber ters harita). */
 export const BLOG_RELATED_TOOLS = {
+  "toplu-resim-boyutlandirma-kucultme-nasil-yapilir": ["toplu-resim-boyutlandirma","gorsel-sikistir","resme-filigran-ekleme"],
+  "fotograf-kirpma-hazir-oranlar-kare-4-5-9-16": ["fotograf-kirpma","gorsel-boyutlandir","fotograf-dondurme"],
+  "yan-yatan-fotograf-nasil-duzeltilir-dondurme-aynalama": ["fotograf-dondurme","fotograf-kirpma","online-fotograf-duzenleme"],
+  "karanlik-fotograf-aydinlatma-parlaklik-kontrast-ayari": ["online-fotograf-duzenleme","fotograf-kirpma","fotograf-dondurme"],
+  "resme-yazi-ekleme-meme-afis-baslik-emoji": ["resme-yazi-ekleme","resme-filigran-ekleme","resme-cerceve-ekleme"],
+  "resme-cerceve-ekleme-polaroid-yuvarlak-kose-golge": ["resme-cerceve-ekleme","resme-yazi-ekleme","online-fotograf-duzenleme"],
+  "fotograflara-filigran-ekleme-telif-yazisi-tum-gorsele-yayma": ["resme-filigran-ekleme","toplu-resim-boyutlandirma","resme-yazi-ekleme"],
+  "fotografa-telif-hakki-yazma-exif-telif-notu": ["fotografa-telif-hakki-ekleme","resme-filigran-ekleme","exif-goruntuleyici"],
+  "kupa-baskisi-icin-fotograf-hazirlama-olcu-tasma-payi-ayna": ["kupa-baski-hazirlama","magnet-baski-sayfasi","tasma-payi-verme"],
+  "magnet-ve-etiket-baski-sayfasi-a4-dizilimi-kesim-isaretleri": ["magnet-baski-sayfasi","kupa-baski-hazirlama","vesikalik-fotograf-baski-sayfasi"],
+  "fotograftaki-yuz-plaka-kimlik-numarasi-nasil-bulaniklastirilir": ["fotograf-bulaniklastirma","exif-silme","belge-fotografi-duzeltme"],
+  "fotograf-nerede-ve-ne-zaman-cekildi-exif-bilgisi-okuma": ["exif-goruntuleyici","exif-silme","resim-baski-kalitesi-kontrol"],
+  "youtube-kucuk-resim-nasil-yapilir-kapak-gorseli-hazirlama": ["youtube-kucuk-resim-yapma","resme-yazi-ekleme","gorsel-boyutlandir"],
+  "fotograf-kolaji-nasil-yapilir-hazir-yerlesim-bosluk-kose": ["fotograf-kolaji-yapma","resme-cerceve-ekleme","youtube-kucuk-resim-yapma"],
+  "instagram-panorama-gonderi-fotograf-bolme-kaydirmali": ["instagram-fotograf-bolme","fotograf-kirpma","fotograf-kolaji-yapma"],
+  "yuvarlak-profil-fotografi-nasil-yapilir-daire-kirpma-png": ["fotografi-yuvarlak-yapma","fotograf-kirpma","basvuru-fotografi-hazirla"],
+  "fotograflardan-gif-nasil-yapilir-kare-suresi-boyut": ["fotograftan-gif-yapma","fotograf-kolaji-yapma","gorsel-boyutlandir"],
+  "wifi-qr-kod-nasil-olusturulur-misafir-icin": ["qr-kod-olusturma","youtube-kucuk-resim-yapma","resme-yazi-ekleme"],
+  "fotograflari-toplu-yeniden-adlandirma-sirali-dosya-adi": ["toplu-dosya-adi-degistirme","toplu-resim-boyutlandirma","kontak-sayfasi"],
+  "raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme": ["raw-jpg-cevirme","resim-donusturucu","toplu-resim-boyutlandirma"],
+  "fotograftan-renk-kodu-bulma-hex-renk-paleti-cikarma": ["resimden-renk-bulma","online-fotograf-duzenleme","youtube-kucuk-resim-yapma"],
+  "kontak-sayfasi-nedir-musteriye-fotograf-sectirme-pdf": ["kontak-sayfasi","toplu-dosya-adi-degistirme","toplu-resim-boyutlandirma"],
+  "fotograf-baski-boyutlari-10x15-13x18-a4-hazirlama-300-dpi": ["fotograf-baski-boyutu","resim-baski-kalitesi-kontrol","resim-dpi-degistirme"],
+  "resim-dpi-nasil-degistirilir-300-dpi-yapma-kalite-kaybi": ["resim-dpi-degistirme","fotograf-baski-boyutu","resim-baski-kalitesi-kontrol"],
+  "vesikalik-fotografi-10x15-kagida-dizme-evde-baski": ["vesikalik-fotograf-baski-sayfasi","basvuru-fotografi-hazirla","fotograf-baski-boyutu"],
+  "tasma-payi-nedir-nasil-verilir-matbaa-icin-gorsel": ["tasma-payi-verme","fotograf-baski-boyutu","resim-baski-kalitesi-kontrol"],
+  "urun-fotografi-beyaz-zemin-kare-tuval-e-ticaret": ["urun-fotografi-hazirlama","ai-fotograf-studyosu","toplu-resim-boyutlandirma"],
+  "imza-arka-plani-silme-seffaf-imza-png-yapma": ["seffaf-imza-yapma","pdf-imzala","belge-fotografi-duzeltme"],
+  "egri-cekilmis-belge-fotografi-duzeltme-dort-kose": ["belge-fotografi-duzeltme","seffaf-imza-yapma","image-to-pdf"],
+  "basvuru-fotografi-yukleme-hatasi-boyut-kb-siniri-cozumu": ["basvuru-fotografi-hazirla","gorsel-sikistir","gorsel-boyutlandir"],
+  "jpg-png-webp-avif-heic-farki-hangisi-secilmeli": ["resim-donusturucu", "gorsel-sikistir", "gorsel-boyutlandir"],
+  "heic-dosyasi-nasil-acilir-jpg-yapma": ["resim-donusturucu", "exif-silme", "gorsel-sikistir"],
+  "resimden-yazi-cikarma-ocr-nasil-yapilir": ["resimden-yaziya-cevir", "taranmis-pdf-ocr", "fotograf-kirpma"],
+  "fotograflari-birlestirme-yan-yana-alt-alta": ["fotograflari-birlestirme", "fotograf-kolaji-yapma", "image-to-pdf"],
+  "fotograftan-konum-bilgisi-silme-exif": ["exif-silme", "exif-goruntuleyici", "fotograf-bulaniklastirma"],
+  "baski-icin-fotograf-cozunurlugu-dpi": ["resim-baski-kalitesi-kontrol", "fotograf-baski-boyutu", "resim-dpi-degistirme"],
+  "kucuk-fotografi-buyutme-bulanik-olmasin": ["resim-buyutme", "resim-baski-kalitesi-kontrol", "gorsel-boyutlandir"],
   "pdf-yatay-yapma-dikey-pdf-yatay-sayfa": ["pdf-yatay-yap", "rotate-pdf", "resize-pdf"],
   "dikey-sayfada-kucuk-kalan-tablo-yatay-pdf": ["pdf-yatay-yap", "aranabilir-pdf", "compress"],
   "dikey-yatay-karisik-pdf-sayfa-yonu": ["pdf-yatay-yap", "rotate-pdf", "merge-pdf"],
@@ -2610,6 +2752,19 @@ export const BLOG_RELATED_TOOLS = {
   "europass-tarzi-cv-nasil-hazirlanir": ["cv-olustur", "ai-fotograf-studyosu", "compress"],
   "cv-on-yazi-nasil-yazilir": ["cv-olustur", "pdf-duzenle", "compress"],
 };
+
+/** Fotoğraf araçlarının SEO içeriği ve ilgili araçları kayıt dosyasından eklenir. */
+for (const [slug, v] of Object.entries(PHOTO_TOOL_SEO_RAW)) {
+  TOOL_SEO[slug] = {
+    tr: { ...v.tr, title: markaEkle(v.tr.title) },
+    en: { ...v.en, title: markaEkle(v.en.title) },
+  };
+}
+Object.assign(RELATED_TOOLS, PHOTO_TOOL_RELATED);
+// Mevcut görsel araçlarından yeni araçlara iç bağlantı.
+for (const s of ["gorsel-sikistir", "gorsel-boyutlandir"]) {
+  RELATED_TOOLS[s] = [...new Set([...(RELATED_TOOLS[s] || []), "resim-donusturucu", "fotograf-kirpma"])];
+}
 
 /** Araç kısa etiketi — SEO title'ın "—" öncesi (ör. "PDF Birleştir"). */
 export function toolShortLabel(slug, language = "tr") {

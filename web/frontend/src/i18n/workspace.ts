@@ -23,6 +23,7 @@ export const SIDEBAR_TOOL_ORDER: FeatureKey[] = [
   "resize-pdf",
   "flip-pdf",
   "pdf-yatay-yap",
+  "pdf-tablo-buyut",
   "alternate-mix-pdf",
   "deskew-pdf",
   "form-doldur",
@@ -68,7 +69,7 @@ export const TOOL_CATEGORY_LABELS: Record<
 export const TOOL_CATEGORIES: { id: ToolCategoryId; tools: FeatureKey[] }[] = [
   {
     id: "organize",
-    tools: ["merge", "split", "organize-pdf", "delete-pages", "rotate-pdf", "resize-pdf", "flip-pdf", "pdf-yatay-yap", "alternate-mix-pdf", "sayfa-duzeni"],
+    tools: ["merge", "split", "organize-pdf", "delete-pages", "rotate-pdf", "resize-pdf", "flip-pdf", "pdf-yatay-yap", "pdf-tablo-buyut", "alternate-mix-pdf", "sayfa-duzeni"],
   },
   {
     id: "convert",
@@ -160,6 +161,7 @@ const SB: Record<FeatureKey, { tr: string; en: string }> = {
   "resize-pdf": { tr: "PDF Sayfa Boyutunu Değiştir", en: "Resize PDF Pages" },
   "flip-pdf": { tr: "PDF Çevir (Ayna)", en: "Flip PDF" },
   "pdf-yatay-yap": { tr: "PDF Yatay Yap", en: "PDF to Landscape" },
+  "pdf-tablo-buyut": { tr: "PDF Tablo Büyüt", en: "Enlarge PDF Table" },
   "alternate-mix-pdf": { tr: "PDF Sırayla Birleştir", en: "Alternate & Mix PDF" },
   "deskew-pdf": { tr: "PDF Eğri Taramayı Düzelt", en: "Deskew PDF" },
   "form-doldur": { tr: "PDF Form Doldur", en: "Fill PDF Form" },
@@ -552,239 +554,246 @@ export function featureCopy(
     split: {
       title: tr ? "PDF Böl" : "Split PDF",
       description: tr
-        ? "Seçilen PDF içinden istediğiniz sayfaları düzenli ve güvenli biçimde ayırır."
-        : "Extract selected pages from your PDF safely.",
+        ? "Uzun bir PDF'ten yalnız ihtiyacınız olan sayfaları alıp ayrı bir dosya yapar."
+        : "Takes just the pages you need out of a long PDF and saves them as a new file.",
       button: tr ? "Sayfaları Ayır" : "Split Pages",
     },
     merge: {
       title: tr ? "PDF Birleştir" : "Merge PDF",
       description: tr
-        ? "Birden fazla PDF dosyasını istediğiniz sıraya göre tek dosyada birleştirir."
-        : "Combine multiple PDFs in your chosen order.",
+        ? "Ayrı ayrı duran PDF dosyalarını sizin dizdiğiniz sırayla tek dosya yapar."
+        : "Joins separate PDF files into one, in the order you choose.",
       button: tr ? "PDF'leri Birleştir" : "Merge PDFs",
     },
     "pdf-to-word": {
       title: tr ? "PDF'ten Word'e" : "PDF to Word",
       description: tr
-        ? "PDF dosyasını düzenlenebilir Word belgesine dönüştürür (metin tabanlı PDF'ler)."
-        : "Convert PDF to an editable Word document (text-based PDFs).",
+        ? "PDF'i, yazılarını değiştirebileceğiniz bir Word dosyasına çevirir."
+        : "Turns a PDF into a Word file whose text you can edit.",
       button: tr ? "Word'e Çevir" : "Convert to Word",
     },
     "word-to-pdf": {
       title: tr ? "Word'den PDF'e" : "Word to PDF",
       description: tr
-        ? "Word belgesini PDF biçiminde dışa aktarır."
-        : "Export a Word document to PDF.",
+        ? "Word dosyasını, her cihazda aynı görünen bir PDF yapar."
+        : "Turns a Word file into a PDF that looks the same on every device.",
       button: tr ? "PDF'e Çevir" : "Convert to PDF",
     },
     "excel-to-pdf": {
       title: tr ? "Excel'den PDF'e" : "Excel to PDF",
       description: tr
-        ? "Excel tablolarını PDF biçimine dönüştürür."
-        : "Convert Excel spreadsheets to PDF.",
+        ? "Excel tablonuzu, gönderince bozulmayan bir PDF yapar."
+        : "Turns your spreadsheet into a PDF that keeps its layout when shared.",
       button: tr ? "PDF'e Çevir" : "Convert to PDF",
     },
     "pdf-to-excel": {
       title: tr ? "PDF'ten Excel'e" : "PDF to Excel",
       description: tr
-        ? "PDF tablo yapısını korumaya odaklanarak Excel çıktısı oluşturur."
-        : "Build an Excel file while preserving table structure where possible.",
+        ? "PDF'teki tabloları, hesap yapabileceğiniz Excel dosyasına aktarır."
+        : "Moves tables from a PDF into an Excel file you can calculate with.",
       button: tr ? "Excel'e Çevir" : "Convert to Excel",
     },
     compress: {
       title: tr ? "PDF Sıkıştır" : "Compress PDF",
       description: tr
-        ? "PDF akışını optimize ederek dosya boyutunu küçültmeye çalışır."
-        : "Optimize the PDF stream to reduce file size.",
+        ? "PDF dosyasının boyutunu (MB) küçültür; e-postaya ya da başvuru sitesine sığsın diye."
+        : "Makes a PDF file smaller in MB so it fits in an email or upload form.",
       button: tr ? "PDF'i Sıkıştır" : "Compress PDF",
     },
     encrypt: {
       title: tr ? "PDF Şifrele" : "Encrypt PDF",
       description: tr
-        ? "PDF dosyasına güvenli bir açılış parolası uygular."
-        : "Apply an open password to protect the PDF.",
+        ? "PDF'e parola koyar; parolayı bilmeyen dosyayı açamaz."
+        : "Puts a password on a PDF so only people who know it can open it.",
       button: tr ? "PDF'i Şifrele" : "Encrypt PDF",
     },
     "delete-pages": {
       title: tr ? "Sayfa Sil" : "Delete Pages",
       description: tr
-        ? "Belirttiğiniz sayfaları PDF’den kaldırır, geri kalanı yeni dosya olarak verir."
-        : "Remove the pages you specify and output the rest as a new file.",
+        ? "PDF'teki gereksiz sayfaları atar; kalan sayfalar yeni dosya olarak iner."
+        : "Throws away pages you do not need and gives you the rest as a new file.",
       button: tr ? "Sayfaları Sil" : "Delete Pages",
     },
     "rotate-pdf": {
       title: tr ? "PDF Döndür" : "Rotate PDF",
       description: tr
-        ? "Seçili veya tüm sayfalarda 90° / 180° / 270° dönüş uygular."
-        : "Rotate selected or all pages by 90°, 180°, or 270°.",
+        ? "Yan ya da ters duran sayfaları okunacak şekilde düz çevirir."
+        : "Turns sideways or upside-down pages so you can read them.",
       button: tr ? "Sayfaları Döndür" : "Rotate Pages",
     },
     "organize-pdf": {
       title: tr ? "Sayfa Sırala" : "Reorder Pages",
       description: tr
-        ? "Sayfa sırasını virgülle (ör. 3,1,2,4) belirterek yeniden düzenler."
-        : "Reorder pages by listing the new 1-based order (e.g. 3,1,2,4).",
+        ? "PDF'in sayfalarının yerini değiştirir. Örneğin sondaki sayfayı en başa alabilirsiniz."
+        : "Changes the order of pages, for example moving the last page to the front.",
       button: tr ? "Sayfaları Sırala" : "Reorder Pages",
     },
     "unlock-pdf": {
       title: tr ? "Şifre Kaldır" : "Unlock PDF",
       description: tr
-        ? "Bilinen açılış parolası ile korumayı kaldırır; yalnızca yetkili belgeler için."
-        : "Remove open-password protection if you supply the correct password.",
+        ? "Parolasını bildiğiniz PDF'in şifresini kaldırır; bir daha sormaz."
+        : "Removes the password from a PDF you know the password to.",
       button: tr ? "Kilidi Aç" : "Unlock PDF",
     },
     watermark: {
       title: tr ? "Filigran Ekle" : "Add Watermark",
       description: tr
-        ? "Tüm sayfalara metin filigranı ekler."
-        : "Add a text watermark on every page.",
+        ? "Her sayfanın üzerine «GİZLİ», «TASLAK» ya da adınız gibi bir yazı basar."
+        : "Stamps text such as CONFIDENTIAL, DRAFT or your name on every page.",
       button: tr ? "Filigran Ekle" : "Add Watermark",
     },
     "page-numbers": {
       title: tr ? "Sayfa Numarası" : "Page Numbers",
       description: tr
-        ? "Alt veya üst bilgiye otomatik sayfa numarası basar."
-        : "Add automatic page numbers in the header or footer.",
+        ? "Her sayfanın altına ya da üstüne 1, 2, 3 diye sayfa numarası yazar."
+        : "Writes 1, 2, 3 page numbers at the top or bottom of every page.",
       button: tr ? "Sayfa Numarası Ekle" : "Add Page Numbers",
     },
     "repair-pdf": {
       title: tr ? "PDF Onar" : "Repair PDF",
       description: tr
-        ? "Bozuk veya açılması zor dosyalarda temel kurtarma dener."
-        : "Basic recovery for damaged or hard-to-open PDFs.",
+        ? "Açılmayan ya da hata veren PDF dosyasını kurtarmayı dener."
+        : "Tries to rescue a PDF that will not open or shows errors.",
       button: tr ? "PDF'i Onar" : "Repair PDF",
     },
     "pdf-to-ppt": {
       title: tr ? "PDF'ten PowerPoint'e" : "PDF to PowerPoint",
       description: tr
-        ? "Sayfaları slayt görsellerine dönüştürerek PPTX üretir."
-        : "Render pages as slide images and build a PPTX.",
+        ? "PDF'in her sayfasını bir sunum slaytı yapar. Sayfalar resim olarak konur, yazıları değiştirilemez."
+        : "Makes each PDF page a slide. Pages are placed as pictures, so their text cannot be edited.",
       button: tr ? "PowerPoint'e Çevir" : "Convert to PowerPoint",
     },
     "ppt-to-pdf": {
       title: tr ? "PowerPoint'ten PDF'e" : "PowerPoint to PDF",
       description: tr
-        ? "Sunumu PDF’e aktarır (Windows + PowerPoint ortamında en iyi sonuç)."
-        : "Convert a presentation to PDF (best on Windows with PowerPoint).",
+        ? "PowerPoint sunumunu, her cihazda aynı görünen PDF yapar."
+        : "Turns a PowerPoint presentation into a PDF that looks the same everywhere.",
       button: tr ? "PDF'e Çevir" : "Convert to PDF",
     },
     "pdf-to-image": {
       title: tr ? "PDF'ten Görsele" : "PDF to Image",
       description: tr
-        ? "Her sayfayı JPG veya PNG olarak ZIP içinde dışa aktarır."
-        : "Export each page as JPG/PNG in a ZIP file.",
+        ? "PDF'in her sayfasını ayrı bir resim (JPG veya PNG) olarak kaydeder."
+        : "Saves every PDF page as a separate JPG or PNG picture.",
       button: tr ? "Görsellere Çevir" : "Convert to Images",
     },
     "image-to-pdf": {
       title: tr ? "Görselden PDF'e" : "Image to PDF",
       description: tr
-        ? "Birden çok görüntüyü tek PDF’e birleştirir."
-        : "Combine multiple images into one PDF.",
+        ? "Fotoğraflarınızı sırayla dizip tek bir PDF dosyası yapar."
+        : "Puts your photos in order into a single PDF file.",
       button: tr ? "PDF'e Çevir" : "Convert to PDF",
     },
     "html-to-pdf": {
       title: tr ? "HTML'den PDF'e" : "HTML to PDF",
       description: tr
-        ? "Bir web adresini veya HTML parçasını PDF’e çevirir."
-        : "Turn a web URL or HTML snippet into a PDF.",
+        ? "Bir web sayfasının adresini yazarsınız, sayfa PDF olarak iner."
+        : "Type a web page address and download the page as a PDF.",
       button: tr ? "PDF Oluştur" : "Create PDF",
     },
     "pdf-to-text": {
       title: tr ? "PDF'ten Metne" : "PDF to Text",
       description: tr
-        ? "PDF içindeki metin katmanını düz metin dosyasına aktarır."
-        : "Extract the text layer from a PDF as a plain text file.",
+        ? "PDF'teki yazıları, kopyalayıp kullanabileceğiniz düz metin olarak verir."
+        : "Gives you the writing in a PDF as plain text you can copy.",
       button: tr ? "Metin Çıkar" : "Extract Text",
     },
     "imza-iste": {
       title: tr ? "İmza İste" : "Request Signature",
       description: tr
-        ? "Belgeyi karşı tarafa imzalatır; imzalı kopya denetim sertifikasıyla gelir."
-        : "Sends a document out for signature; the signed copy arrives with an audit certificate.",
+        ? "Belgeyi imzalaması için başka birine bağlantı olarak gönderir; imzalanmış hali size gelir."
+        : "Sends a document to someone else to sign by link; the signed copy comes back to you.",
       button: tr ? "İmza İste" : "Request Signature",
     },
     "sayfa-duzeni": {
       title: tr ? "PDF Sayfa Düzeni" : "PDF Page Layout",
       description: tr
-        ? "Birden çok sayfayı tek kâğıda sığdırır ya da katlanınca okunan kitapçık dizer."
-        : "Fits several pages on one sheet, or imposes a foldable booklet.",
+        ? "Birkaç sayfayı tek kâğıda küçülterek basar (kâğıt tasarrufu) ya da katlanınca kitapçık olacak şekilde dizer."
+        : "Prints several pages on one sheet to save paper, or lays them out as a foldable booklet.",
       button: tr ? "Sayfaları Düzenle" : "Apply Layout",
     },
     "pdf-to-pdfa": {
       title: tr ? "PDF'ten PDF/A'ya (Arşiv)" : "PDF to PDF/A (Archive)",
       description: tr
-        ? "Belgeyi arşiv biçimine çevirir: yazı tipleri gömülür, yıllar sonra da aynı görünür."
-        : "Converts to the archival format: fonts are embedded so it looks the same years later.",
+        ? "Resmi kurumların arşiv için istediği PDF/A biçimine çevirir; belge yıllar sonra da aynı görünür."
+        : "Converts to the PDF/A archive format offices ask for, so it looks the same years later.",
       button: tr ? "PDF/A'ya Çevir" : "Convert to PDF/A",
     },
     "ustveri-temizle": {
       title: tr ? "PDF Gizli Bilgi Temizle" : "Remove PDF Metadata",
       description: tr
-        ? "Yazar adı, program bilgisi, tarihler, XMP bloğu ve fotoğraf EXIF/GPS izlerini siler."
-        : "Removes author name, software info, dates, the XMP block and photo EXIF/GPS traces.",
+        ? "Dosyanın içinde görünmeden duran yazar adı, tarih ve program bilgilerini siler."
+        : "Removes hidden details inside the file such as author name, dates and software.",
       button: tr ? "Üstverileri Temizle" : "Clean Metadata",
     },
     "form-doldur": {
       title: tr ? "PDF Form Doldur" : "Fill PDF Form",
       description: tr
-        ? "Doldurulabilir PDF formlarının alanlarını bulur, doldurur ve isterseniz kilitler."
-        : "Detects fillable PDF form fields, fills them in and optionally locks them.",
+        ? "PDF formundaki boş kutuları ekranda yazarak doldurur; yazıcıya ve kaleme gerek kalmaz."
+        : "Fill in the blank boxes of a PDF form on screen, no printer or pen needed.",
       button: tr ? "Form Doldur" : "Fill Form",
     },
     "grayscale-pdf": {
       title: tr ? "PDF Siyah-Beyaz Yap" : "Grayscale PDF",
       description: tr
-        ? "Renkli PDF'i siyah-beyaza çevirir; metin seçilebilir kalır."
-        : "Turns a colour PDF black-and-white; text stays selectable.",
+        ? "Renkli PDF'i siyah-beyaz yapar; yazıcıda renkli mürekkep harcanmaz."
+        : "Turns a colour PDF black and white so printing uses no colour ink.",
       button: tr ? "Griye Çevir" : "Convert to Grayscale",
     },
     "resize-pdf": {
       title: tr ? "PDF Sayfa Boyutunu Değiştir" : "Resize PDF Pages",
       description: tr
-        ? "Sayfaları A4, A5, Letter veya özel ölçüye getirir."
-        : "Fits pages to A4, A5, Letter or a custom size.",
+        ? "Sayfaların kâğıt ölçüsünü değiştirir: örneğin farklı boydaki sayfaları A4 yapar."
+        : "Changes the paper size of pages, for example making mixed pages all A4.",
       button: tr ? "Boyutlandır" : "Resize",
     },
     "flip-pdf": {
       title: tr ? "PDF Çevir (Ayna)" : "Flip PDF",
       description: tr
-        ? "Sayfaları yatay veya dikey ayna gibi çevirir."
-        : "Mirrors pages horizontally or vertically.",
+        ? "Sayfaları aynadaki görüntü gibi ters çevirir; transfer baskı gibi işler için."
+        : "Mirrors pages, for jobs such as transfer printing.",
       button: tr ? "Sayfaları Çevir" : "Flip Pages",
     },
     "pdf-yatay-yap": {
       title: tr ? "PDF Yatay Yap" : "PDF to Landscape",
       description: tr
-        ? "Dikey PDF'i içeriği bozmadan yatay sayfaya yerleştirir; sadece döndürmez."
-        : "Places portrait PDF pages onto landscape sheets without altering the content; not just a rotation.",
+        ? "Dik duran sayfaları yan (yatay) kâğıda yerleştirir; yazılar dönmez, düz okunur."
+        : "Puts upright pages onto landscape paper; text stays the right way up.",
       button: tr ? "Yatay Yap" : "Make Landscape",
+    },
+    "pdf-tablo-buyut": {
+      title: tr ? "PDF Tablo Büyüt" : "Enlarge PDF Table",
+      description: tr
+        ? "Küçücük yazılı tabloyu sayfaya büyütür; satırlar bölünmeden sonraki sayfalara akar."
+        : "Blows a tiny-print table up to fill the page; rows flow onto new pages without being cut.",
+      button: tr ? "Tabloyu Büyüt" : "Enlarge Table",
     },
     "alternate-mix-pdf": {
       title: tr ? "PDF Sırayla Birleştir" : "Alternate & Mix PDF",
       description: tr
-        ? "İki PDF'in sayfalarını sırayla serpiştirir (çift taraflı tarama)."
-        : "Interleaves the pages of two PDFs (double-sided scans).",
+        ? "Ön yüzleri ve arka yüzleri ayrı taranmış iki PDF'i doğru sayfa sırasıyla birleştirir."
+        : "Combines two PDFs of separately scanned fronts and backs into the correct page order.",
       button: tr ? "Sırayla Birleştir" : "Interleave",
     },
     "deskew-pdf": {
       title: tr ? "PDF Eğri Taramayı Düzelt" : "Deskew PDF",
       description: tr
-        ? "Eğri taranmış sayfaları düzeltir; yazı katmanlı sayfalara dokunmaz."
-        : "Straightens crooked scanned pages; leaves text-layer pages alone.",
+        ? "Tarayıcıdan yamuk çıkmış sayfaları düzeltir."
+        : "Straightens pages that came out crooked from the scanner.",
       button: tr ? "Eğriliği Düzelt" : "Straighten",
     },
     "flatten-pdf": {
       title: tr ? "PDF Düzleştir" : "Flatten PDF",
       description: tr
-        ? "Etkileşimli form alanlarını ve açıklamaları sayfaya gömer, düzenlenemez hale getirir."
-        : "Embed interactive form fields and annotations into the page permanently.",
+        ? "Doldurduğunuz formu ve eklediğiniz notları sayfaya yapıştırır; kimse kolayca değiştiremez."
+        : "Fixes your filled form and notes onto the page so they cannot easily be changed.",
       button: tr ? "Düzleştir" : "Flatten",
     },
     "extract-images": {
       title: tr ? "Görselleri Çıkar" : "Extract Images",
       description: tr
-        ? "PDF içindeki gömülü fotoğraf ve logoları özgün formatında çıkarır, ZIP olarak indirir."
-        : "Pull embedded photos and logos out of the PDF in their original format as a ZIP.",
+        ? "PDF'in içindeki fotoğraf ve logoları tek tek dosya olarak çıkarır."
+        : "Pulls the photos and logos out of a PDF as separate files.",
       button: tr ? "Görselleri Çıkar" : "Extract Images",
     },
   };

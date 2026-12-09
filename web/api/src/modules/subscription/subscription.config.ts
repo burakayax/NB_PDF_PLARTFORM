@@ -33,6 +33,7 @@ export const featureCatalog = [
   "alternate-mix-pdf",
   "deskew-pdf",
   "pdf-yatay-yap",
+  "pdf-tablo-buyut",
   "form-doldur",
   "ustveri-temizle",
   "pdf-to-pdfa",

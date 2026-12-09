@@ -1,3 +1,4 @@
+import { ToolText } from "../common/ToolName";
 import { useToolSizeLimit } from "../../lib/toolSizeLimit";
 import { useEffect, useRef, useState } from "react";
 import { Download, Loader2, Pause, Play, Square } from "lucide-react";
@@ -6,6 +7,7 @@ import { WorkspaceUploadField } from "../common/WorkspaceUploadField";
 import { useToolPageContext } from "../common/toolPageContext";
 import { readPdfPageTexts } from "../../lib/pdfSpeechText";
 import { RATE, loadAntalia, toWavBlob, type TtsEngine } from "../../lib/antaliaTts";
+import { DropMenu } from "./photo/fields";
 
 /**
  * Sesli Okuma (PDF/metin → Türkçe ses) — yapay zekâ sesi TAMAMEN cihazda çalışır (Antalia-2 Mini).
@@ -95,7 +97,7 @@ export function TtsReadTool({ language }: { language: Language }) {
     } catch {
       engine.current = null;
       setPhase("error");
-      return setMsg(tr ? "Ses modeli yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin; bu tarayıcı desteklemiyor olabilir." : "Could not load the voice model. Check your connection and retry; this browser may not support it.");
+      return setMsg(tr ? "Ses indirilemedi. Bağlantınızı kontrol edip tekrar deneyin; bu tarayıcı desteklemiyor olabilir." : "Could not load the voice model. Check your connection and retry; this browser may not support it.");
     }
 
     const token = { cancelled: false };
@@ -180,9 +182,16 @@ export function TtsReadTool({ language }: { language: Language }) {
 
   return (
     <div className="tool-form">
-      <div className="field field--full flex gap-4 text-[13px] text-slate-200">
-        <label className="flex items-center gap-1.5"><input type="radio" checked={src === "pdf"} onChange={() => setSrc("pdf")} disabled={running} />PDF</label>
-        <label className="flex items-center gap-1.5"><input type="radio" checked={src === "text"} onChange={() => setSrc("text")} disabled={running} />{tr ? "Metin yaz / yapıştır" : "Type / paste text"}</label>
+      <div className="field field--full">
+        <span>{tr ? "Ne okunsun?" : "What should be read?"}</span>
+        <DropMenu
+          value={src}
+          onChange={(v) => { if (!running) setSrc(v); }}
+          options={[
+            { id: "pdf", text: tr ? "PDF dosyası" : "A PDF file", hint: tr ? "Dosyadaki yazılar okunur" : "Reads the text in the file" },
+            { id: "text", text: tr ? "Kendi yazım" : "My own text", hint: tr ? "Yazıp ya da yapıştırıp dinleyin" : "Type or paste, then listen" },
+          ]}
+        />
       </div>
 
       {src === "pdf" ? (
@@ -227,7 +236,7 @@ export function TtsReadTool({ language }: { language: Language }) {
 
       {phase === "loading" && (
         <div className="field field--full">
-          <span>{tr ? "Ses modeli hazırlanıyor (yalnız ilk kullanımda ~49 MB iner)…" : "Preparing the voice model (~49 MB, first use only)…"}</span>
+          <span>{tr ? "Ses hazırlanıyor (yalnız ilk kullanımda ~49 MB iner)…" : "Preparing the voice model (~49 MB, first use only)…"}</span>
           <div className="mt-1 h-2 overflow-hidden rounded bg-white/10"><div className="h-full bg-nb-accent transition-all" style={{ width: `${pct}%` }} /></div>
         </div>
       )}
@@ -241,7 +250,7 @@ export function TtsReadTool({ language }: { language: Language }) {
         </p>
       )}
 
-      {msg && <p className="field--full rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300" role="alert">{msg}</p>}
+      {msg && <p className="field--full rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300" role="alert"><ToolText text={msg} /></p>}
 
       <div className="field--full flex flex-wrap gap-2">
         {!running ? (
@@ -260,7 +269,7 @@ export function TtsReadTool({ language }: { language: Language }) {
         )}
         {phase === "done" && collected.current.length > 0 && !wav && (
           <button type="button" className="rounded-lg px-3 py-2 text-[13px] font-semibold text-slate-300 hover:bg-white/5" onClick={makeWav}>
-            {tr ? "Ses dosyası hazırla (WAV)" : "Prepare audio file (WAV)"}
+            {tr ? "Ses kaydını indir (WAV)" : "Prepare audio file (WAV)"}
           </button>
         )}
         {wav && (

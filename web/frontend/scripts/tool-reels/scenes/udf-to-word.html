@@ -1,67 +1,97 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* İMLEÇ: gelen UDF'deki metnin üstünde değişiklik yapabilmek için belge Word'e döner. */
-.imlec{display:inline-block;width:6px;height:44px;background:#2563eb;vertical-align:-8px;margin-left:4px}
+/* BICIM: imlec-duzeltme */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#eff6ff;color:#0c1e4a;font-family:PJS,sans-serif}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300;color:#0c1e4a}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#haplar{position:absolute;inset:0;z-index:90;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0e9f6e;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#cap{position:absolute;left:70px;top:200px;z-index:70;max-width:940px;font-size:58px;line-height:1.14;font-weight:800;letter-spacing:-1.6px}
+#cap b{color:#1d4ed8}#cap em{font-style:normal;color:#be123c}
+.x{position:absolute;opacity:0;background:#e11d48;color:#fff;font-size:34px;font-weight:800;padding:10px 22px;border-radius:12px;z-index:62;white-space:nowrap}
+.ok{background:#0e7a52}
+.uy{position:absolute;left:70px;right:70px;opacity:0;background:#fff3c4;border:4px solid #f0b400;color:#6b4700;border-radius:18px;padding:18px 26px;font-size:30px;font-weight:800;line-height:1.3;z-index:60}
+#son{position:absolute;inset:0;z-index:100;display:none;background:#eff6ff}
+#sk{position:absolute;left:80px;right:80px;top:460px;height:770px;padding:56px;background:#fff;color:#0f172a;border-radius:40px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+#sk .ad{font-size:88px;line-height:1.04;font-weight:800;letter-spacing:-3px}
+#sk .tx{margin-top:26px;font-size:40px;font-weight:700;line-height:1.32;opacity:.85}
+#sk .gz{margin-top:26px;font-size:40px;font-weight:800;line-height:1.3;color:#0e9f6e}
+#sonsite{position:absolute;left:80px;top:1275px;font-size:52px;font-weight:800;padding:20px 48px;border-radius:99px;background:#1d4ed8;color:#fff}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#eff6ff;color:#0c1e4a}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:32px;font-weight:800;letter-spacing:10px;color:#1d4ed8}
+#vBuyuk{position:absolute;left:0;right:0;top:238px;text-align:center;font-size:140px;font-weight:800;letter-spacing:-4px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:40px;font-weight:700;color:#1d4ed8}
+#vCta{position:absolute;left:0;right:0;top:1480px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;font-size:37px;font-weight:800;padding:28px 40px;background:#1d4ed8;color:#fff;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+#vBag{position:absolute;left:0;right:0;top:1596px;font-size:36px;font-weight:700;opacity:0;text-align:center;color:#1d4ed8}
+#vAdres{position:absolute;left:170px;right:170px;top:1650px;height:112px;border-radius:99px;font-size:50px;font-weight:800;padding:24px 0;text-align:center;background:#fff;color:#111}
+.dk{position:absolute;left:150px;top:530px;width:780px;height:840px;background:#fffbeb;color:#451a03;border:6px solid #b45309;z-index:10;opacity:0;overflow:hidden;box-shadow:0 26px 54px rgba(12,30,74,.3)}
+.rb{position:absolute;left:0;right:0;top:0;height:0;background:#1d4ed8;color:#fff;overflow:hidden;font-size:26px;font-weight:800;display:flex;align-items:center;gap:30px;padding:0 24px;z-index:3}
+.bd{position:absolute;left:46px;right:46px;top:110px;font-size:32px;font-weight:700;line-height:1.7}
+.bd mark{background:transparent;color:inherit}
+#hl{position:absolute;height:48px;background:rgba(29,78,216,.28);z-index:4;opacity:0}
+#cr{position:absolute;width:4px;height:44px;background:#1d4ed8;z-index:5;opacity:0}
+#tg{position:absolute;right:20px;top:14px;padding:6px 14px;border-radius:8px;font-size:24px;font-weight:900;color:#fff;background:#b45309;z-index:6}
+#bt{position:absolute;left:240px;top:1440px;width:600px;height:112px;border-radius:30px;background:#1d4ed8;color:#fff;font-size:42px;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0;z-index:50}
+.vk{position:absolute;left:100px;width:880px;height:96px;background:#fff;border-radius:12px;border:3px solid #1d4ed8;font-size:38px;font-weight:800;display:flex;align-items:center;padding:0 30px;opacity:0;white-space:nowrap}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<div class="dk" id="dk"><div id="tg">UDF</div><div class="rb" id="rb"><span>Dosya</span><span>Giriş</span><span>Ekle</span><span>Düzen</span></div>
+<div class="bd" id="bd">Sayın Hakim,<br>Duruşma tarihi <span id="dt">5 Mart</span> olarak bildirilmiştir.<br>Tarafımca sunulan belgeler ekte yer almaktadır.<br>Gereğinin yapılmasını arz ederim.</div><div id="hl"></div><div id="cr"></div></div>
+<div id="bt">Word'e Çevir</div>
+<div class="x" id="x0" style="left:130px;top:1400px">✕ Bu dosya Word'de açılmıyor</div>
+<div class="x ok" id="ok" style="left:150px;top:1400px">✓ Tek satır düzeltildi</div>
+<div class="uy" id="u0" style="top:1480px">⚠ E-imza kopyaya taşınmaz. Resmî UYAP hizmeti değildir.</div>
+<div id="cap"></div>
+<div id="son"><div id="sk"><div class="ad">UDF'den<br>Word'e</div><div class="tx">UDF dosyasını düzenlenebilir Word belgesine çevir.</div><div class="gz">Belgen cihazından çıkmaz.<br>Sadece sende kalır.</div></div><div id="sonsite">pdfplatform.app</div></div>
+<div id="vitrin"><div id="vUst">DÜZELTİLEBİLİR</div><div id="vBuyuk"><span id="vSay">0</span> araç</div><div id="vAlt">tek sitede, tarayıcında</div><div id="vRows"></div><div id="vCta"><span>↗ UDF gönderilen birine ilet</span></div><div id="vBag"></div><div id="vAdres"></div></div>
+<div id="haplar"><span style="left:60px;top:1620px">✓ Cihazından çıkmaz</span><span style="left:560px;top:1620px">✓ Kontrol sende</span><span style="left:60px;top:1700px">✓ Sadece sende kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
 <script>
-const METIN = (adres) => `<div style="font-size:38px;font-weight:900;text-align:center">CEVAP DİLEKÇESİ</div><div style="margin-top:36px;font-size:32px;font-weight:700;line-height:2;color:#334155">Davalının tebligat adresi:<br>${adres}<br>Süresi içinde cevaplarımızı<br>sunarız.</div>`;
-const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
-KIT.kur({
-  ad: "UDF'den Word'e",
-  renk: { zemin: "#eff6ff", yazi: "#0f172a", vurgu: "#1d4ed8", kotu: "#be123c", leke: "rgba(29,78,216,.16)", vzemin: "linear-gradient(#1e3a8a,#0c1a45)", vyazi: "#ffffff", vvurgu: "#3b82f6", vadres: "#fff", vadresyazi: "#0c1a45" },
-  html: `
-  ${SAH(0.3, 6.4, "alt", `<div class="dosya k" style="left:150px;top:690px;width:780px"><i style="--r:#475569">UDF</i><div><b>Cevap_Dilekcesi.udf</b><small>sana taslak olarak geldi</small></div></div><div class="kart k" style="left:150px;top:960px;width:780px;height:290px;padding:44px"><div style="border-radius:30px;background:#dbeafe;padding:36px;font-size:42px;font-weight:800">Adres değişti, düzeltip geri yollar mısın?</div></div>`)}
-  ${SAH(6.5, 9.4, "sag", `<div class="kart k" style="left:140px;top:760px;width:800px;height:340px;padding:60px;text-align:center"><div style="font-size:90px">⚠️</div><div style="margin-top:20px;font-size:40px;font-weight:800">Bu dosya açılamıyor</div></div>`)}
-  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1220px"><span>✕ Word UDF tanımıyor</span></div>
-  ${SAH(9.5, 12.8, "sag", `<div class="kagit k" style="left:240px;top:720px;width:600px;height:540px;padding:50px;text-align:center"><div style="font-size:120px">📲</div><div style="margin-top:20px;font-size:44px;font-weight:900">Program ara, kur, dene</div><div style="margin-top:18px;font-size:34px;color:#64748b">Tek satır düzeltmek için.</div></div>`)}
-  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1380px"><span>✕ Bu bilgisayarda yetkin yok</span></div>
-  ${SAH(12.9, 16.0, "sag", `<div class="kart k" style="left:100px;top:760px;width:880px;height:330px;padding:52px"><div style="font-size:30px;font-weight:700;color:#64748b">YAZDIĞIN MESAJ</div><div style="margin-top:28px;border-radius:30px;background:#f1f5f9;padding:36px;font-size:40px;font-weight:800">Yeni adres şu, sen düzeltsen? 😅</div></div>`)}
-  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1220px"><span>✕ İş yine başkasına kaldı</span></div>
-
-  <div id="donus" class="k" style="inset:0"><div id="kutu" class="dosya k" style="left:150px;top:640px;width:780px"><i id="rz" style="--r:#475569">UDF</i><div><b id="ad">Cevap_Dilekcesi.udf</b><small id="al">dönüştürülüyor</small></div></div><div class="kagit k" id="sayfa" style="left:150px;top:850px;width:780px;height:580px;padding:56px">${METIN('<span id="adres"></span>')}</div></div>
-
-  ${SAH(30.1, 99, "alt", `<div class="kagit k" style="left:150px;top:660px;width:780px;height:660px;padding:56px">${METIN('<span style="background:#dcfce7">Yeni Mah. 12/4</span>')}</div>`)}
-  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1420px"><span>✓ Düzeltildi, gönderildi</span></div>`,
-  metin: [
-    [0, 3.2, "Sana bir<br><em>UDF taslağı</em> geldi."],
-    [3.2, 6.4, "İçinde bir satır<br><b>değişecek.</b>"],
-    [6.4, 9.4, "“Word'de<br>açsam?”"],
-    [9.4, 12.8, "“Program<br>kursam?”"],
-    [12.8, 16.0, "“Karşı tarafa<br>yaptırsam?”"],
-    [16.0, 18.7, "UDF'yi<br><em>Word belgesine çevir.</em>"],
-    [18.7, 23.0, "Dosyayı bırak,<br><em>Word olarak al.</em>"],
-    [23.0, 30.0, "İmleci koy,<br><em>düzelt.</em>"],
-    [30.0, 35, "Alıştığın yerde<br><em>düzenle.</em>"],
-  ],
-  cozum: 17.2,
-  haplar: { bas: 21.0, bit: 30.0, liste: ["Cihazından çıkmaz", "Kontrol sende", "Sadece sende kalır"], yer: [[90, 1500], ["sag", 1590], [300, 1690]] },
-  sonBas: 33.2,
-  sonBitis: 37.2,
-  son: { baslik: "Düzeltilecek UDF mi?<br><em>Word'e çevir.</em>", rozet: "Belgen cihazından çıkmaz.<br>Sadece sende kalır.", not: "E-imza kopyaya taşınmaz. Resmî UYAP hizmeti değildir." },
-  vitrin: { bicim: "cevir", ust: "Word'e çevirmek sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ UDF gönderilen birine ilet", araclar: ["Word'den UDF'ye", "UDF'den PDF'e", "UDF Görüntüleyici", "PDF'ten UDF'ye", "PDF'ten Word'e", "Word'den PDF'e", "Dilekçe Şablonları", "ODT'den PDF'e", "RTF'den PDF'e", "PDF İmzala", "E-başvuru Uyumluluk Kontrolü", "PDF Karşılaştır"] },
-  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [21.2, "basari"], [23.4, "tik"], [24.0, "tik"], [24.6, "tik"], [25.4, "tik"], [26.2, "tik"], [31.7, "basari"]],
-  kontrol: [1.8, 7.9, 11.9, 15.1, 20.2, 24.0, 28.0, 32.8, 34.8],
-  ciz(t, u) {
-    const acik = t >= 16.0 && t < 29.8;
-    u.$("donus").style.display = acik ? "block" : "none";
-    if (!acik) return;
-    const gir = u.yay(u.gec(t, 16.2, 17.2)), cevir = u.gec(t, 20.2, 21.4), word = cevir >= 0.5;
-    u.$("kutu").style.transform = `translateY(${(1 - gir) * -700}px) scaleX(${Math.max(0.04, Math.abs(Math.cos(Math.PI * cevir)))})`;
-    u.$("rz").textContent = word ? "W" : "UDF";
-    u.$("rz").style.setProperty("--r", word ? "#1d4ed8" : "#475569");
-    u.$("ad").textContent = word ? "Cevap_Dilekcesi.docx" : "Cevap_Dilekcesi.udf";
-    u.$("al").textContent = word ? "Word belgesi hazır" : "dönüştürülüyor";
-    const s = u.yay(u.gec(t, 21.4, 22.5));
-    u.$("sayfa").style.opacity = u.gec(t, 21.4, 21.7);
-    u.$("sayfa").style.transform = `translateY(${(1 - s) * 800}px)`;
-    const ESKI = "Eski Sok. 3/1", YENI = "Yeni Mah. 12/4";
-    const sil = u.gec(t, 23.4, 24.8), yaz = u.gec(t, 25.0, 27.0);
-    const m = yaz > 0 ? YENI.slice(0, Math.round(YENI.length * yaz)) : ESKI.slice(0, Math.round(ESKI.length * (1 - sil)));
-    u.$("adres").innerHTML = `<span style="background:${yaz >= 1 ? "#dcfce7" : "#fef9c3"}">${m}</span>${t >= 22.8 && t < 28.4 && Math.floor(t * 3) % 2 === 0 ? '<i class="imlec"></i>' : ""}`;
-  },
-});
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 34.0;
+const VITRIN_ADLARI = ["Word'den UDF'ye", "PDF'ten UDF'ye", "UDF Görüntüleyici", "Word'den PDF'e", "PDF'ten Word'e", "Dilekçe Şablonları", "Görsel ve TIFF'ten UDF'ye", "PDF Birleştir"];
+const METIN = [[0.3, 5.6, "Sana bir <b>UDF</b><br>taslağı geldi."], [5.6, 11.0, "İçinde <em>bir satır</em><br>değişecek."], [11.0, 17.0, "Dosyayı bırak,<br><b>Word olarak al.</b>"], [17.0, 26.0, "İmleç satırda,<br><b>düzeltme senin.</b>"], [26.0, 31.0, "Yerine koy,<br><b>gönder.</b>"]];
+const YENI = "12 Mart";
+let T = 0;
+const ac = (id, a, b = 31.2) => { const v = T >= a && T < b ? yum(gec(T, a, a + 0.5)) * (1 - gec(T, b - 0.3, b)) : 0; $(id).style.opacity = v; return v; };
+const gir = (a, d = 0.9) => yay(gec(T, a, a + d));
+const git = (a, b) => yum2(gec(T, a, b));
+function govde(t) {
+  T = t;
+  ORTAK.altyazi(t, METIN, $("cap"), "sag");
+  $("cap").style.display = t < 31.2 ? "block" : "none";
+  const dk = $("dk"), d = gir(0.3, 1.0);
+  dk.style.opacity = t < 31 ? yum(gec(t, 0.3, 0.9)) : 0; dk.style.transform = `translateY(${(1 - d) * 900}px)`;
+  const rb = $("rb"), w = git(15.2, 16.4); rb.style.height = (54 * w) + "px"; $("bd").style.top = (110 + 54 * w) + "px";
+  dk.style.borderColor = w > 0.5 ? "#1d4ed8" : "#b45309"; dk.style.background = w > 0.5 ? "#fff" : "#fffbeb"; $("tg").textContent = w > 0.5 ? "DOCX" : "UDF"; $("tg").style.background = w > 0.5 ? "#1d4ed8" : "#b45309";
+  const hl = $("hl"), cr = $("cr"), y0 = 110 + 54 + 52 * 1 + 0;
+  const sel = gec(t, 18.0, 19.0), tp = gec(t, 20.2, 22.4);
+  hl.style.opacity = t >= 18.0 && t < 20.2 ? 1 : 0; hl.style.left = "290px"; hl.style.top = (530 + 110 + 54 + 52 - 6) + "px"; hl.style.width = (150 * sel) + "px";
+  const dt = $("dt"); dt.textContent = t < 20.2 ? "5 Mart" : YENI.slice(0, Math.max(1, Math.round(YENI.length * tp))); dt.style.color = t >= 20.2 ? "#1d4ed8" : "inherit";
+  cr.style.opacity = t >= 17.4 && t < 26.0 ? (Math.floor(t * 2.5) % 2 === 0 ? 1 : 0.1) : 0; cr.style.left = (290 + (t < 18 ? 0 : t < 20.2 ? 150 * sel : 22 * YENI.length * tp * 0.8 + 0)) + "px"; cr.style.top = (530 + 110 + 54 + 52 - 4) + "px";
+  ac("x0", 7.2, 11.0); ac("bt", 11.4, 26.0); ac("ok", 26.6); ac("u0", 28.8);
+  $("son").style.display = t >= 31.0 ? "block" : "none";
+  const g = gir(31.2, 1.2); $("sk").style.transform = `rotateX(${(1 - g) * 70}deg) scale(${0.8 + 0.2 * g})`; $("sonsite").style.opacity = yum(gec(t, 33.2, 33.8));
+  ORTAK.hapCiz(t, $("haplar"), 14.6, 31.0);
+}
+const VR = $("vRows");
+VITRIN_ADLARI.forEach((a, i) => { const d = document.createElement("div"); d.className = "vk"; d.id = "vk" + i; d.innerHTML = a; d.style.top = (560 + i * 112) + "px"; VR.appendChild(d); });
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  ORTAK.vitrinOrtak(x);
+  $("vitrin").style.clipPath = `inset(0 0 ${100 - 100 * yum2(kis(x / 0.6))}% 0)`;
+  VITRIN_ADLARI.forEach((a, i) => { const e = $("vk" + i); const d = 0.4 + i * 0.16, p = kis((x - d) / 0.9), n = Math.round(a.length * p); e.style.opacity = x >= d ? 1 : 0; e.textContent = a.slice(0, n) + (p < 1 && x >= d ? "▏" : ""); });
+}
+window.META = {
+  sure: S + 5.5, cozum: 11.0, hap: 14.6, son: 31.0, vitrin: S,
+  sesler: [[0.9, "tik"], [7.4, "olumsuz"], [11.5, "gecis"], [15.3, "gecis"], [18.1, "tik"], [20.4, "tik"], [21.0, "tik"], [21.6, "tik"], [22.4, "basari"], [26.7, "basari"], [31.3, "tik"], [S + 1.8, "gecis"], [S + 2.6, "basari"]],
+  kontrol: [1.8, 4.0, 8.0, 12.5, 15.8, 19.0, 21.6, 24.5, 27.5, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
 </script>

@@ -55,6 +55,7 @@ import { TopUpModal } from "./TopUpModal";
 import { AiResultNotice } from "./AiResultNotice";
 import { AiScopeWarning } from "./AiScopeWarning";
 import { AI_MAX_DOC_CHARS, AI_QUIZ_CHARS, AI_UNIT_CHARS, docCreditUnits, quizCreditUnits } from "../../lib/aiScope";
+import { DropMenu } from "./photo/fields";
 
 type AiMode = "summarize" | "chat" | "extract" | "translate" | "quiz";
 
@@ -492,7 +493,7 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
         });
       });
       if (blocks.length === 0) {
-        setError(tr ? "Bu PDF'te çevrilecek metin katmanı yok (taranmış olabilir)." : "No translatable text layer in this PDF (it may be scanned).");
+        setError(tr ? "Bu PDF'te çevrilecek yazı bulunamadı (sayfalar resim olabilir)." : "No translatable text layer in this PDF (it may be scanned).");
         return;
       }
       // Hizalama: ortalı başlık (dar+sayfa-merkezli tek satır) / justify (çok satır) / left.
@@ -745,7 +746,7 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
       : mode === "summarize"
       ? tr ? "PDF'inizi baştan sona okumadan; başlık, ana konular ve önemli noktalarıyla profesyonel bir özete çevirir." : "Turns your PDF into a professional summary — title, key topics and key points — without reading it end to end."
       : mode === "extract"
-        ? tr ? "Fatura, ihale, sözleşme ya da tablodaki bilgileri otomatik olarak yapılandırılmış veriye çevirir — alanlar + kalemler, tabloya dök, CSV indir." : "Turns invoices, tenders, contracts or tables into structured data — fields + line items, view as a table, export CSV."
+        ? tr ? "Fatura, ihale, sözleşme ya da tablodaki bilgileri bulup düzenli bir tabloya dizer; Excel'de açabileceğiniz dosya olarak indirirsiniz." : "Turns invoices, tenders, contracts or tables into structured data — fields + line items, view as a table, export CSV."
         : mode === "translate"
           ? tr ? "PDF'inizi seçtiğiniz dile çevirir — anlam, ton ve yapı korunur; sonucu PDF olarak indirin." : "Translates your PDF into the language you choose — meaning, tone and structure preserved; download as PDF."
           : tr ? "PDF'inize doğal dille soru sorun; yapay zekâ yalnızca belgedeki bilgiye dayanarak anında yanıtlar." : "Ask your PDF questions in plain language; the AI answers instantly, based only on the document.";
@@ -760,13 +761,13 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
       : mode === "summarize"
       ? [
           { icon: Zap, title: tr ? "Saniyeler içinde kavra" : "Grasp it in seconds", desc: tr ? "Uzun raporu, sözleşmeyi ya da makaleyi baştan sona okumadan ana fikri al." : "Get the gist of a long report, contract or article without reading it all." },
-          { icon: ListChecks, title: tr ? "Yapılandırılmış özet" : "Structured output", desc: tr ? "Başlık, ana konular, önemli noktalar ve sonuç — düzenli ve profesyonel." : "Title, key topics, key points and conclusion — clean and professional." },
+          { icon: ListChecks, title: tr ? "Düzenli özet" : "Structured output", desc: tr ? "Başlık, ana konular, önemli noktalar ve sonuç — düzenli ve profesyonel." : "Title, key topics, key points and conclusion — clean and professional." },
           { icon: ShieldCheck, title: tr ? "Gizli & güvenli" : "Private & secure", desc: tr ? "Belgen cihazından çıkmaz; yalnızca metni yapay zekâya gönderilir." : "Your file stays on device; only its text is sent to the AI." },
         ]
       : mode === "extract"
       ? [
           { icon: Table2, title: tr ? "Alanlar + kalemler" : "Fields + line items", desc: tr ? "Fatura no, tarih, taraflar, toplam, KDV ve satır kalemlerini otomatik ayıklar." : "Auto-extracts invoice no, date, parties, total, VAT and line items." },
-          { icon: Download, title: tr ? "CSV / JSON dışa aktar" : "Export CSV / JSON", desc: tr ? "Çıkan veriyi Excel'e ya da sistemine tek tıkla aktar." : "Push the extracted data to Excel or your system in one click." },
+          { icon: Download, title: tr ? "Dosya olarak indir (CSV / JSON)" : "Export CSV / JSON", desc: tr ? "Çıkan veriyi Excel'e ya da sistemine tek tıkla aktar." : "Push the extracted data to Excel or your system in one click." },
           { icon: ShieldCheck, title: tr ? "Yalnızca belgeden" : "Only from the document", desc: tr ? "Yalnızca belgedeki bilgi kullanılır — uydurma yok; dosya cihazından çıkmaz." : "Uses only what's in the document — no made-up data; file stays on device." },
         ]
       : mode === "translate"
@@ -834,7 +835,7 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
                 : mode === "summarize"
                 ? tr ? "Uzun belgeleri saniyeler içinde özetleyen yapay zekâ çok yakında açılıyor. Hazırlıkların son aşamasındayız." : "AI that summarizes long documents in seconds is coming very soon. We're putting on the finishing touches."
                 : mode === "extract"
-                ? tr ? "Fatura, ihale ve tablolardan yapılandırılmış veri çıkaran yapay zekâ çok yakında açılıyor. Hazırlıkların son aşamasındayız." : "AI that extracts structured data from invoices, tenders and tables is coming very soon. We're putting on the finishing touches."
+                ? tr ? "Fatura, ihale ve tablolardaki bilgileri tabloya döken yapay zekâ çok yakında açılıyor. Hazırlıkların son aşamasındayız." : "AI that extracts structured data from invoices, tenders and tables is coming very soon. We're putting on the finishing touches."
                 : mode === "translate"
                 ? tr ? "PDF'inizi anlamı ve yapısı korunarak istediğiniz dile çeviren yapay zekâ çok yakında açılıyor. Hazırlıkların son aşamasındayız." : "AI that translates your PDF into any language while preserving meaning and structure is coming very soon. We're putting on the finishing touches."
                 : tr ? "Belgelerinle sohbet edip anında cevap alacağın yapay zekâ çok yakında açılıyor. Hazırlıkların son aşamasındayız." : "AI that lets you chat with your documents is coming very soon. We're putting on the finishing touches."}
@@ -1080,7 +1081,7 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
                     </div>
                   ))}
                   {extracted.fields.length === 0 && extracted.tables.length === 0 && (
-                    <p className="text-center text-[13px] text-slate-400">{tr ? "Bu belgeden yapılandırılmış veri bulunamadı." : "No structured data found in this document."}</p>
+                    <p className="text-center text-[13px] text-slate-400">{tr ? "Bu belgede tabloya dökülecek bilgi bulunamadı." : "No structured data found in this document."}</p>
                   )}
                   {extracted.note && <p className="text-[12px] italic text-slate-400">{extracted.note}</p>}
                 </div>
@@ -1112,11 +1113,15 @@ export function AiPdfTool({ mode, language, accessToken, onLogin, onUpgrade, com
             ) : (
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-4 py-3">
-                  <span className="text-[13px] font-semibold text-slate-300">{tr ? "Hedef dil:" : "Target language:"}</span>
-                  <select value={targetLang} onChange={(e) => setTargetLang(e.target.value)}
-                    className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[13px] text-white">
-                    {TRANSLATE_TARGETS.map((l) => <option key={l.code} value={l.code} className="text-black">{tr ? l.tr : l.en}</option>)}
-                  </select>
+                  <span className="text-[13px] font-semibold text-slate-300">{tr ? "Hangi dile çevrilsin?" : "Translate into"}</span>
+                  <div className="w-full">
+                <DropMenu
+                  label={tr ? "Hangi dile çevrilsin?" : "Translate into"}
+                  value={targetLang}
+                  onChange={(v) => { setTargetLang(v); }}
+                  options={TRANSLATE_TARGETS.map((l) => ({ id: l.code, text: tr ? l.tr : l.en }))}
+                />
+              </div>
                 </div>
                 {translateTooLong ? (
                   <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-[13px] leading-relaxed text-amber-200">

@@ -1,3 +1,4 @@
+import { ToolText } from "../common/ToolName";
 import { type Dispatch, type SetStateAction, useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, Reorder, useDragControls } from "framer-motion";
 import {
@@ -157,7 +158,7 @@ function FileRow({
                 }}
                 className="underline decoration-amber-400/50 underline-offset-2 hover:text-amber-100"
               >
-                {tr ? "«PDF Kilidini Aç» aracını kullanın" : "use the «Unlock PDF» tool"}
+                <ToolText text={tr ? "«PDF Kilidini Aç» aracını kullanın" : "use the «Unlock PDF» tool"} />
               </button>
               {/* Tıklamadan önce nereye gideceğini netleştirir: "üyelik gerekir" tek
                   başına ücretli izlenimi verebiliyordu; yanına "ücretsiz" eklendi. */}
@@ -271,7 +272,7 @@ export function GuestToolCore({ tool, language, autoDetect, onRegister, filesSta
       const accepted = wantImages ? imgs : pdfs;
       const wrongType = wantImages ? pdfs : imgs; // aracın istemediği ama bilinen tür
       if (accepted.length === 0 && tiffHint) {
-        setError(tr ? "TIFF dosyaları için «TIFF'ten PDF'e» aracını kullanın." : "For TIFF files use the TIFF to PDF tool.");
+        setError(tr ? "TIFF dosyaları için «TIFF'ten PDF'e» aracını kullanın." : "For TIFF files use the «TIFF to PDF» tool.");
         return;
       }
       if (accepted.length === 0) {
@@ -289,7 +290,7 @@ export function GuestToolCore({ tool, language, autoDetect, onRegister, filesSta
       if (rejected.length || wrongType.length) {
         setError(tr
           ? `${rejected.length + wrongType.length} dosya atlandı — bu araç yalnız ${wantImages ? "görsel (JPG, PNG, WebP)" : "PDF"} kabul eder.${tiffHint ? " TIFF için «TIFF'ten PDF'e» aracını kullanın." : ""}`
-          : `${rejected.length + wrongType.length} file(s) skipped — this tool only accepts ${wantImages ? "images (JPG, PNG, WebP)" : "PDF"}.${tiffHint ? " For TIFF use the TIFF to PDF tool." : ""}`);
+          : `${rejected.length + wrongType.length} file(s) skipped — this tool only accepts ${wantImages ? "images (JPG, PNG, WebP)" : "PDF"}.${tiffHint ? " For TIFF use the «TIFF to PDF» tool." : ""}`);
       }
       // Görseller: hafif kontrol (0 bayt engelle). PDF'ler: cihazda denetle (boş/bozuk/şifreli/sayfa).
       const fresh: Picked[] = accepted.map((file) => ({
@@ -510,7 +511,7 @@ export function GuestToolCore({ tool, language, autoDetect, onRegister, filesSta
 
       {error && (
         <p className="mt-3 rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300">
-          {error}
+          <ToolText text={error} />
         </p>
       )}
 

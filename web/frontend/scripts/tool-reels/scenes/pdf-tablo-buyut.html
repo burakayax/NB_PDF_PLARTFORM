@@ -1,0 +1,138 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/* BICIM: satir-buyumesi */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0c1f3a;color:#fff;font-family:PJS,sans-serif}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300;color:#fff}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#haplar{position:absolute;inset:0;z-index:90;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0e9f6e;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+#cap{position:absolute;left:70px;top:200px;z-index:70;max-width:940px;font-size:58px;line-height:1.14;font-weight:800;letter-spacing:-1.6px}
+#cap b{color:#38bdf8}#cap em{font-style:normal;color:#fb7185}
+.a{position:absolute;opacity:0}
+#kap{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:10}
+.pg{position:absolute;background:#fff;color:#111827;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);transform-origin:50% 50%}
+.tb{position:absolute;left:0;top:0;width:400px;transform-origin:0 0}
+.tt{height:20px;font-size:11px;font-weight:800;line-height:20px;color:#0f172a}
+.th,.rw{display:flex;border-bottom:1px solid #6b7280;height:16px;align-items:center}
+.th{height:18px;background:rgba(250,204,21,var(--h,0));border-top:1px solid #6b7280}
+.th b{font-size:9px;font-weight:800}
+.rw span,.th b{display:block;padding:0 3px;white-space:nowrap;overflow:hidden}
+.rw span{font-size:9px;font-weight:400;color:#374151}
+.c0{width:200px}.c1{width:100px}.c2{width:100px}
+.bnd{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(251,113,133,.28) 0 8px,rgba(251,113,133,.06) 8px 16px);z-index:4;display:flex;align-items:center;justify-content:center;color:#be123c;font-size:26px;font-weight:800}
+.bnd i{font-style:normal;writing-mode:vertical-rl;letter-spacing:6px}
+.x{position:absolute;opacity:0;background:#e11d48;color:#fff;font-size:34px;font-weight:800;padding:10px 22px;border-radius:12px;z-index:62;white-space:nowrap}
+.uy{position:absolute;left:70px;right:70px;opacity:0;background:#fff3c4;border:4px solid #f0b400;color:#6b4700;border-radius:18px;padding:18px 26px;font-size:30px;font-weight:800;line-height:1.3;z-index:60}
+.op{position:absolute;top:1440px;width:400px;height:112px;border-radius:26px;background:#1e3a5f;color:#cbd5e1;font-size:38px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:16px;opacity:0;z-index:50;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.op s{display:block;width:60px;height:78px;border:5px solid currentColor;border-radius:6px;text-decoration:none}
+.op s.y{width:78px;height:60px}
+#ok{left:120px;top:1420px;background:#0e7a52}
+#son{position:absolute;inset:0;z-index:100;display:none;background:#0c1f3a}
+#sk{position:absolute;left:80px;right:80px;top:460px;height:770px;padding:56px;background:#fff;color:#0f172a;border-radius:40px;box-shadow:0 30px 60px rgba(0,0,0,.5);transform-origin:50% 0}
+#sk .ad{font-size:92px;line-height:1.04;font-weight:800;letter-spacing:-3px}
+#sk .tx{margin-top:26px;font-size:40px;font-weight:700;line-height:1.32;opacity:.85}
+#sk .gz{margin-top:26px;font-size:40px;font-weight:800;line-height:1.3;color:#0e9f6e}
+#sonsite{position:absolute;left:80px;top:1275px;font-size:52px;font-weight:800;padding:20px 48px;border-radius:99px;background:#0ea5e9;color:#fff}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#0c1f3a;color:#fff}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:32px;font-weight:800;letter-spacing:10px;color:#7dd3fc}
+#vBuyuk{position:absolute;left:0;right:0;top:238px;text-align:center;font-size:140px;font-weight:800;letter-spacing:-4px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:40px;font-weight:700;color:#7dd3fc}
+.vr{position:absolute;left:90px;width:900px;height:118px;border-top:3px solid #38bdf8;display:flex;align-items:center;padding:0 10px;font-weight:800;white-space:nowrap;transform-origin:0 50%;opacity:0}
+#vCta{position:absolute;left:0;right:0;top:1480px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;font-size:37px;font-weight:800;padding:28px 40px;background:#0ea5e9;color:#fff;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+#vBag{position:absolute;left:0;right:0;top:1596px;font-size:36px;font-weight:700;opacity:0;text-align:center;color:#cbd5e1}
+#vAdres{position:absolute;left:170px;right:170px;top:1650px;height:112px;border-radius:99px;font-size:50px;font-weight:800;padding:24px 0;text-align:center;background:#fff;color:#111}
+</style>
+<body>
+<script>/*ORTAK*/</script>
+<div id="kap">
+  <div class="pg" id="pg"><div class="tb" id="tb"></div><div class="bnd" id="bl"><i>BOŞ</i></div><div class="bnd" id="br"><i>BOŞ</i></div></div>
+  <div class="pg" id="pg2"><div class="tb" id="tb2"></div></div>
+</div>
+<div class="x" id="x0" style="left:130px;top:1300px">✕ Yazılar çok ince</div>
+<div class="x" id="x1" style="left:140px;top:1320px">✕ Sağdaki sütunlar ekrandan taştı</div>
+<div class="op" id="o0" style="left:100px"><s></s>Dikey sayfa</div><div class="op" id="o1" style="left:580px"><s class="y"></s>Yatay sayfa</div>
+<div class="x" id="ok" style="background:#0e7a52">✓ Tüm satırlar yerinde</div>
+<div class="uy" id="u0" style="top:1500px">⚠ Çizgili tablolar için; taranmış belgede çalışmaz.</div>
+<div id="cap"></div>
+<div id="son"><div id="sk"><div class="ad">PDF Tablo<br>Büyüt</div><div class="tx">Küçük yazılı tabloyu sayfaya doldur; yazılar yeniden yazılmaz.</div><div class="gz">PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.</div></div><div id="sonsite">pdfplatform.app</div></div>
+<div id="vitrin"><div id="vUst">KÜÇÜK SATIRLAR</div><div id="vBuyuk"><span id="vSay">0</span> araç</div><div id="vAlt">tek sitede, tarayıcında</div><div id="vRows"></div><div id="vCta"><span>↗ Tabloyla boğuşan birine gönder</span></div><div id="vBag"></div><div id="vAdres"></div></div>
+<div id="haplar"><span style="left:60px;top:1620px">✓ PDF'in bizden silinir</span><span style="left:560px;top:1620px">✓ Sendeki dosya kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<script>
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 34.0;
+const VITRIN_ADLARI = ["PDF Yatay Yap", "PDF Boyutlandır", "PDF Döndür", "Sayfa Düzeni", "PDF Böl", "PDF Birleştir", "PDF Sıkıştır", "Sayfa Sırala"];
+const METIN = [[0.3, 5.0, "Kontenjan listesi geldi:<br><b>yazılar karınca.</b>"], [5.0, 10.4, "Büyütsen<br><em>yarısı ekrandan taşıyor.</em>"], [10.4, 17.0, "Tabloyu bul,<br><b>boşlukları at.</b>"], [17.0, 22.4, "Başlık satırı<br><b>her sayfada.</b>"], [22.4, 27.0, "İstersen <b>yatay sayfa:</b><br>yazı daha da iri."], [27.0, 31.0, "Yazı yeniden yazılmaz,<br><b>satır eksilmez.</b>"]];
+const PROG = ["Hemşirelik", "Makine Müh.", "Hukuk", "Tıp", "Psikoloji", "İşletme", "Mimarlık", "Bilgisayar Müh.", "Eczacılık", "Diş Hekimliği", "İktisat", "Öğretmenlik"];
+const tablo = (el, bas, adet, baslik) => {
+  let h = baslik ? '<div class="tt">Kontenjan Tablosu 2026</div>' : "";
+  h += '<div class="th"><b class="c0">Program</b><b class="c1">Kontenjan</b><b class="c2">Puan</b></div>';
+  for (let i = 0; i < adet; i++) { const k = bas + i; h += `<div class="rw"><span class="c0">${PROG[k % PROG.length]} ${Math.floor(k / PROG.length) + 1}. Sınıf</span><span class="c1">${20 + Math.floor(tohum(k) * 80)}</span><span class="c2">${(300 + tohum(k + 9) * 200).toFixed(1)}</span></div>`; }
+  el.innerHTML = h;
+};
+tablo($("tb"), 0, 46, true);
+tablo($("tb2"), 30, 46, false);
+let T = 0;
+const ac = (id, a, b = 31.2) => { const v = T >= a && T < b ? yum(gec(T, a, a + 0.5)) * (1 - gec(T, b - 0.3, b)) : 0; $(id).style.opacity = v; return v; };
+const gir = (a, d = 0.9) => yay(gec(T, a, a + d));
+
+function govde(t) {
+  T = t;
+  ORTAK.altyazi(t, METIN, $("cap"), "alt");
+  $("cap").style.display = t < 31.2 ? "block" : "none";
+  // sayfa ölçüleri: dikey → yatay
+  const yatay = yum2(gec(t, 24.4, 25.8));
+  const w = ara(620, 880, yatay), h = ara(877, 620, yatay);
+  const fill = yay(gec(t, 12.6, 14.0));
+  const zoom = yum2(gec(t, 5.4, 6.6)) * (1 - yum2(gec(t, 10.5, 11.4)));
+  const s0 = ara(1, w / 400, fill), l0 = ara(110, 0, fill);
+  const s = ara(s0, 2.9, zoom), left = ara(l0, 0, zoom), top = ara(0, -70, zoom);
+  const kayma = yum2(gec(t, 17.2, 18.4)) * (1 - yum2(gec(t, 22.4, 23.2)));
+  const giris = gir(0.3, 1.0);
+  const cy = 958;
+  const pg = $("pg"), pg2 = $("pg2");
+  pg.style.width = w + "px"; pg.style.height = h + "px"; pg.style.left = (540 - w / 2) + "px"; pg.style.top = (cy - h / 2) + "px";
+  pg.style.transform = `translate(${-270 * kayma}px, ${(1 - giris) * 1100}px) scale(${1 - 0.2 * kayma})`;
+  pg2.style.width = w + "px"; pg2.style.height = h + "px"; pg2.style.left = (540 - w / 2) + "px"; pg2.style.top = (cy - h / 2) + "px";
+  pg2.style.transform = `translateX(${ara(900, 270, kayma)}px) scale(0.8)`; pg2.style.opacity = kayma > 0.01 ? 1 : 0;
+  const tb = $("tb"), tb2 = $("tb2");
+  tb.style.transform = `translate(${left}px, ${top}px) scale(${s})`;
+  tb2.style.transform = `translate(0px, 0px) scale(${s0})`;
+  // kenar boşlukları
+  const bw = Math.max(0, l0);
+  const bandOp = yum(gec(t, 1.6, 2.4)) * (1 - gec(t, 13.4, 14.0)) * (1 - zoom);
+  ["bl", "br"].forEach((id, i) => { const b = $(id); b.style.width = bw + "px"; b.style[i ? "right" : "left"] = "0"; b.style.opacity = bandOp; });
+  // başlık vurgusu
+  const hl = gec(t, 19.0, 19.6) * (1 - gec(t, 21.8, 22.2));
+  pg.style.setProperty("--h", hl.toFixed(3)); pg2.style.setProperty("--h", hl.toFixed(3));
+  // etiketler
+  ac("x0", 2.6, 5.0); ac("x1", 7.4, 10.4);
+  // seçenek kartları
+  const sec = t >= 24.2;
+  ["o0", "o1"].forEach((id, i) => { const e = $(id); const v = ac(id, 22.8, 27.0); const on = i === (sec ? 1 : 0); e.style.background = on ? "#0ea5e9" : "#1e3a5f"; e.style.color = on ? "#fff" : "#cbd5e1"; e.style.transform = `scale(${v > 0 ? (on ? 1 + 0.06 * yay(gec(t, 24.2, 24.9)) * i : 1) : 0.8})`; });
+  ac("ok", 28.2); ac("u0", 29.4);
+  $("son").style.display = t >= 31.0 ? "block" : "none";
+  const g = gir(31.2, 1.2); $("sk").style.transform = `rotate(${Math.sin((1 - g) * 6) * 14}deg) translateY(${(1 - g) * -900}px)`; $("sonsite").style.opacity = yum(gec(t, 33.2, 33.8));
+  $("kap").style.display = t < 31.0 ? "block" : "none";
+  ORTAK.hapCiz(t, $("haplar"), 14.6, 31.0);
+}
+const VR = $("vRows");
+VITRIN_ADLARI.forEach((a, i) => { const d = document.createElement("div"); d.className = "vr"; d.id = "vr" + i; d.style.top = (520 + i * 118) + "px"; d.textContent = a; VR.appendChild(d); });
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  ORTAK.vitrinOrtak(x);
+  $("vitrin").style.clipPath = `inset(0 0 ${100 - 100 * yum2(kis(x / 0.6))}% 0)`;
+  VITRIN_ADLARI.forEach((a, i) => { const d = 0.5 + i * 0.2, p = yay(gec(x, d, d + 1.0)), e = $("vr" + i); e.style.opacity = x >= d ? 1 : 0; e.style.fontSize = ara(15, 46, p) + "px"; e.style.transform = `translateX(${(1 - kis(p)) * -60}px)`; e.style.color = i % 2 ? "#e0f2fe" : "#ffffff"; });
+}
+window.META = {
+  sure: S + 5.5, cozum: 10.4, hap: 14.6, son: 31.0, vitrin: S,
+  sesler: [[1.0, "tik"], [5.5, "gecis"], [7.6, "olumsuz"], [10.5, "gecis"], [13.0, "basari"], [15.0, "basari"], [17.4, "gecis"], [19.2, "tik"], [22.8, "gecis"], [24.2, "tik"], [25.0, "gecis"], [28.3, "basari"], [31.3, "tik"], [S + 1.2, "tik"], [S + 2.4, "basari"]],
+  kontrol: [1.8, 3.8, 8.0, 12.0, 15.8, 19.4, 24.0, 26.0, 29.6, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
+</script>

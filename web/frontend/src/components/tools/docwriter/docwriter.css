@@ -1,0 +1,71 @@
+/* Yazı editörü — kâğıt görünümü. Ölçüler pt: PDF ile aynı büyüklükte. */
+@font-face { font-family: "Carlito"; src: url("/fonts/docwriter/Carlito-Regular.ttf"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Carlito"; src: url("/fonts/docwriter/Carlito-Bold.ttf"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Carlito"; src: url("/fonts/docwriter/Carlito-Italic.ttf"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Carlito"; src: url("/fonts/docwriter/Carlito-BoldItalic.ttf"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Liberation Sans"; src: url("/fonts/docwriter/LiberationSans-Regular.ttf"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Liberation Sans"; src: url("/fonts/docwriter/LiberationSans-Bold.ttf"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Liberation Sans"; src: url("/fonts/docwriter/LiberationSans-Italic.ttf"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Liberation Sans"; src: url("/fonts/docwriter/LiberationSans-BoldItalic.ttf"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Liberation Serif"; src: url("/fonts/docwriter/LiberationSerif-Regular.ttf"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Liberation Serif"; src: url("/fonts/docwriter/LiberationSerif-Bold.ttf"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Liberation Serif"; src: url("/fonts/docwriter/LiberationSerif-Italic.ttf"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Liberation Serif"; src: url("/fonts/docwriter/LiberationSerif-BoldItalic.ttf"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Liberation Mono"; src: url("/fonts/docwriter/LiberationMono-Regular.ttf"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Liberation Mono"; src: url("/fonts/docwriter/LiberationMono-Bold.ttf"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Liberation Mono"; src: url("/fonts/docwriter/LiberationMono-Italic.ttf"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Liberation Mono"; src: url("/fonts/docwriter/LiberationMono-BoldItalic.ttf"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "DejaVu Sans"; src: url("/fonts/docwriter/DejaVuSans.ttf"); font-display: swap; }
+
+.dw-sheet { position: relative; background: #fff; color: #111827; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45); box-sizing: border-box; font-family: "Carlito", sans-serif; }
+.dw-sheet .dw-prose { outline: none; min-height: 40pt; line-height: 1.2; word-wrap: break-word; font-family: inherit; font-synthesis: none; }
+.dw-prose p { margin: 0 0 6pt; }
+.dw-prose p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: #9ca3af; float: left; height: 0; pointer-events: none; }
+.dw-prose h1 { font-size: 2em; font-weight: 700; margin: 10pt 0 8pt; line-height: 1.2; }
+.dw-prose h2 { font-size: 1.6em; font-weight: 700; margin: 10pt 0 8pt; line-height: 1.2; }
+.dw-prose h3 { font-size: 1.3em; font-weight: 700; margin: 6pt 0 6pt; line-height: 1.2; }
+.dw-prose h4 { font-size: 1.15em; font-weight: 700; margin: 6pt 0 6pt; line-height: 1.2; }
+.dw-prose ul, .dw-prose ol { margin: 0 0 6pt; padding-left: 20pt; }
+.dw-prose ul { list-style: disc; }
+.dw-prose ol { list-style: decimal; }
+.dw-prose li > p { margin: 0 0 2pt; }
+.dw-prose ul[data-type="taskList"] { list-style: none; padding-left: 4pt; }
+.dw-prose ul[data-type="taskList"] li { display: flex; gap: 6pt; align-items: flex-start; }
+.dw-prose ul[data-type="taskList"] li > label { margin-top: 2pt; user-select: none; }
+.dw-prose ul[data-type="taskList"] li > div { flex: 1; }
+.dw-prose blockquote { margin: 2pt 0 8pt 8pt; padding-left: 10pt; border-left: 3pt solid #a5b4fc; font-style: italic; }
+.dw-prose pre { background: #f3f4f6; padding: 6pt 8pt; margin: 2pt 0 8pt; border-radius: 3pt; font-family: "Liberation Mono", monospace; font-size: 0.9em; white-space: pre-wrap; }
+.dw-prose code { background: #f3f4f6; border-radius: 3pt; padding: 0 2pt; font-family: "Liberation Mono", monospace; }
+.dw-prose pre code { background: none; padding: 0; }
+.dw-prose hr { border: 0; border-top: 1pt solid #9ca3af; margin: 6pt 0 10pt; }
+.dw-prose a { color: #1d4ed8; text-decoration: underline; cursor: pointer; }
+.dw-prose mark { border-radius: 1pt; }
+.dw-prose table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 2pt 0 8pt; overflow: hidden; }
+.dw-prose td, .dw-prose th { border: 0.7pt solid #9ca3af; padding: 3pt 5pt; vertical-align: top; position: relative; min-width: 1em; box-sizing: border-box; }
+.dw-prose th { background: #f3f4f6; font-weight: 700; text-align: left; }
+.dw-prose td > p, .dw-prose th > p { margin: 0; }
+.dw-prose .selectedCell::after { content: ""; position: absolute; inset: 0; background: rgba(124, 58, 237, 0.18); pointer-events: none; z-index: 2; }
+.dw-prose .column-resize-handle { position: absolute; right: -2px; top: 0; bottom: -2px; width: 4px; background: #7c3aed; pointer-events: none; z-index: 3; }
+.dw-prose.resize-cursor { cursor: col-resize; }
+.dw-prose .tableWrapper { overflow-x: auto; }
+.dw-prose .ProseMirror-selectednode, .dw-prose .dw-obj.is-selected .dw-obj-box { outline: 2px solid #7c3aed; outline-offset: 1px; }
+.dw-obj { margin: 2pt 0 8pt; }
+.dw-obj-box { cursor: grab; line-height: 0; }
+.dw-obj img { max-width: 100%; height: auto; }
+.dw-handle { position: absolute; right: -6px; bottom: -6px; width: 12px; height: 12px; background: #7c3aed; border: 2px solid #fff; border-radius: 3px; cursor: nwse-resize; touch-action: none; }
+.dw-pagebreak { display: flex; align-items: center; gap: 8pt; margin: 6pt 0; color: #6b7280; font: 600 8pt "Carlito", sans-serif; text-transform: uppercase; letter-spacing: 0.08em; user-select: none; }
+.dw-pagebreak::before, .dw-pagebreak::after { content: ""; flex: 1; border-top: 1pt dashed #9ca3af; }
+.dw-guide { position: absolute; left: 0; right: 0; border-top: 1px dashed #c4b5fd; pointer-events: none; z-index: 5; }
+.dw-guide span { position: absolute; right: 6px; top: 2px; font: 600 11px/1 sans-serif; color: #a78bfa; background: #fff; padding: 1px 4px; }
+.dw-hf { position: absolute; font: 9pt "Carlito", sans-serif; color: #6b7280; z-index: 6; }
+.dw-hf-in { background: transparent; border: 1px dashed transparent; border-radius: 2px; padding: 1px 3px; outline: none; box-sizing: border-box; height: 14pt; }
+.dw-hf-in:hover, .dw-hf-in:focus { border-color: #c4b5fd; background: rgba(245, 243, 255, 0.7); }
+.dw-hf-in::placeholder { color: transparent; }
+.dw-hf-in:hover::placeholder, .dw-hf-in:focus::placeholder { color: #a78bfa; }
+.dw-margins { position: absolute; border: 1px dashed rgba(124, 58, 237, 0.28); pointer-events: none; z-index: 5; box-sizing: border-box; }
+.dw-watermark { position: absolute; left: 0; right: 0; text-align: center; font: 700 72pt "Carlito", sans-serif; color: rgba(0, 0, 0, 0.07); transform: translateY(-50%) rotate(-45deg); pointer-events: none; z-index: 4; white-space: nowrap; overflow: hidden; }
+.dw-layer { position: absolute; pointer-events: none; height: 0; }
+.dw-float.is-selected { outline: 1.5px solid #7c3aed; }
+.dw-fh { position: absolute; width: 10px; height: 10px; background: #fff; border: 2px solid #7c3aed; border-radius: 2px; touch-action: none; }
+.dw-scroll { height: 100%; }
+@media print { .dw-root { display: none; } }

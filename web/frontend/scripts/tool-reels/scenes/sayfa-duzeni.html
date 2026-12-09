@@ -1,78 +1,91 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* KIRTASİYE FİŞİ: 48 sayfalık not, bir yaprağa dörder sayfa dizilince kâğıt yığını incelir. */
-.mini{position:absolute;width:250px;height:340px;border-radius:12px;background:#fff;color:#0b1220;box-shadow:0 14px 30px rgba(0,0,0,.3);padding:22px;font-size:26px;font-weight:900}
-.mini .satir{height:9px;margin-top:15px}
-.sec{position:absolute;top:1440px;border-radius:99px;background:#fff;color:#0b1220;font-size:34px;font-weight:900;padding:22px 34px;box-shadow:0 16px 36px rgba(0,0,0,.35)}
+/* BICIM: yaprak-dizilimi */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#eef2ff;color:#1e1b4b;font-family:PJS,sans-serif}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300;color:#1e1b4b}
+#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#haplar{position:absolute;inset:0;z-index:90;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#0e9f6e;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#cap{position:absolute;left:70px;top:200px;z-index:70;max-width:940px;font-size:58px;line-height:1.14;font-weight:800;letter-spacing:-1.6px}
+#cap b{color:#4338ca}#cap em{font-style:normal;color:#be123c}
+.x{position:absolute;opacity:0;background:#e11d48;color:#fff;font-size:34px;font-weight:800;padding:10px 22px;border-radius:12px;z-index:62;white-space:nowrap}
+.ok{background:#0e7a52}
+.uy{position:absolute;left:70px;right:70px;opacity:0;background:#fff3c4;border:4px solid #f0b400;color:#6b4700;border-radius:18px;padding:18px 26px;font-size:30px;font-weight:800;line-height:1.3;z-index:60}
+#son{position:absolute;inset:0;z-index:100;display:none;background:#eef2ff}
+#sk{position:absolute;left:80px;right:80px;top:460px;height:770px;padding:56px;background:#fff;color:#0f172a;border-radius:40px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+#sk .ad{font-size:88px;line-height:1.04;font-weight:800;letter-spacing:-3px}
+#sk .tx{margin-top:26px;font-size:40px;font-weight:700;line-height:1.32;opacity:.85}
+#sk .gz{margin-top:26px;font-size:40px;font-weight:800;line-height:1.3;color:#0e9f6e}
+#sonsite{position:absolute;left:80px;top:1275px;font-size:52px;font-weight:800;padding:20px 48px;border-radius:99px;background:#4338ca;color:#fff}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#eef2ff;color:#1e1b4b}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:32px;font-weight:800;letter-spacing:10px;color:#4338ca}
+#vBuyuk{position:absolute;left:0;right:0;top:238px;text-align:center;font-size:140px;font-weight:800;letter-spacing:-4px;line-height:1.1}
+#vAlt{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:40px;font-weight:700;color:#4338ca}
+#vCta{position:absolute;left:0;right:0;top:1480px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;font-size:37px;font-weight:800;padding:28px 40px;background:#4338ca;color:#fff;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+#vBag{position:absolute;left:0;right:0;top:1596px;font-size:36px;font-weight:700;opacity:0;text-align:center;color:#4338ca}
+#vAdres{position:absolute;left:170px;right:170px;top:1650px;height:112px;border-radius:99px;font-size:50px;font-weight:800;padding:24px 0;text-align:center;background:#fff;color:#111}
+.sh{position:absolute;left:130px;top:520px;width:480px;height:680px;background:#fff;border:5px solid #4338ca;z-index:10;opacity:0;box-shadow:0 22px 46px rgba(30,27,75,.3);padding:14px;display:grid;gap:12px}
+.mp{background:#e0e7ff;border:3px solid #818cf8;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#4338ca}
+.op{position:absolute;left:660px;width:320px;height:100px;border-radius:20px;background:#fff;border:4px solid #a5b4fc;z-index:12;opacity:0;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#4338ca}
+#st{position:absolute;left:660px;top:1060px;width:320px;text-align:center;font-size:36px;font-weight:900;color:#4338ca;opacity:0;z-index:12}
+#st b{display:block;font-size:90px;line-height:1;color:#1e1b4b}.bt{position:absolute;left:260px;top:1440px;width:560px;height:112px;border-radius:30px;background:#4338ca;color:#fff;font-size:42px;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0;z-index:50}
+.vk{position:absolute;left:100px;width:880px;height:96px;background:#fff;border:3px solid #818cf8;border-radius:12px;font-size:38px;font-weight:800;display:flex;align-items:center;padding:0 30px;opacity:0;white-space:nowrap}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<div class="sh" id="sh"></div>
+<div class="op" id="o1" style="top:540px">1 sayfa</div><div class="op" id="o2" style="top:670px">2 sayfa</div><div class="op" id="o4" style="top:800px">4 sayfa</div><div class="op" id="o6" style="top:930px">6 sayfa</div>
+<div id="st"><b id="sn">48</b>sayfa → <span id="sy">48</span> yaprak</div><div class="bt" id="bt">Düzeni Uygula</div>
+<div class="x" id="x0" style="left:130px;top:1400px">✕ 48 sayfa, 48 kâğıt</div>
+<div class="x ok" id="ok" style="left:150px;top:1400px">✓ 48 sayfa, 8 yaprak</div>
+<div class="uy" id="u0" style="top:1480px">⚠ Kitapçık düzeni de var.</div>
+<div id="cap"></div>
+<div id="son"><div id="sk"><div class="ad">Sayfa<br>Düzeni</div><div class="tx">Sayfaları bir yaprağa dizip önizle; basmadan önce kâğıttan kazan.</div><div class="gz">Notların cihazından çıkmaz.<br>Sadece sende kalır.</div></div><div id="sonsite">pdfplatform.app</div></div>
+<div id="vitrin"><div id="vUst">BASMADAN ÖNCE</div><div id="vBuyuk"><span id="vSay">0</span> araç</div><div id="vAlt">tek sitede, tarayıcında</div><div id="vRows"></div><div id="vCta"><span>↗ Sınav haftasındaki arkadaşına gönder</span></div><div id="vBag"></div><div id="vAdres"></div></div>
+<div id="haplar"><span style="left:60px;top:1620px">✓ Cihazından çıkmaz</span><span style="left:560px;top:1620px">✓ Kontrol sende</span><span style="left:60px;top:1700px">✓ Sadece sende kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
 <script>
-const MINI = (no) => `Sayfa ${no}${'<div class="satir"></div>'.repeat(8)}`;
-const YIGIN = (n, x, y, ad) => Array.from({ length: n }, (_, i) => `<div class="kagit k" style="left:${x + (i % 3) * 7}px;top:${y - i * 15}px;width:440px;height:80px;border-bottom:5px solid #cbd5e1;rotate:${((i * 7) % 5) - 2}deg"></div>`).join("") + `<div class="k" style="left:${x}px;width:440px;top:${y + 110}px;text-align:center;font-size:40px;font-weight:900">${ad}</div>`;
-const SAH = (gir, cik, fx, ic) => `<div class="k" data-gir="${gir}" data-cik="${cik}" data-fx="${fx}" style="left:0;top:0;width:1080px;height:1920px">${ic}</div>`;
-KIT.kur({
-  ad: "Sayfa Düzeni",
-  renk: { zemin: "#365314", yazi: "#ffffff", vurgu: "#fde047", kotu: "#fda4af", leke: "rgba(253,224,71,.14)", vzemin: "linear-gradient(#fefce8,#fde68a)", vyazi: "#2a2203", vvurgu: "#a16207", vadres: "#2a2203", vadresyazi: "#fff" },
-  html: `
-  <style>.damga:not(.iyi) span{color:#3b0a12}</style>
-  ${SAH(0.3, 6.4, "alt", YIGIN(30, 320, 1300, "48 sayfa ders notu"))}
-  ${SAH(6.5, 9.4, "sag", `<div class="kart k" style="left:180px;top:700px;width:720px;height:560px;padding:56px;text-align:center"><div style="font-size:30px;font-weight:700;color:#64748b">ÖRNEK KIRTASİYE FİŞİ</div><div style="margin-top:40px;font-size:150px">🧾</div><div style="margin-top:30px;font-size:56px;font-weight:900">48 sayfa çıktı</div></div>`)}
-  <div class="damga" data-gir="7.8" data-cik="9.4" data-fx="pat" style="top:1380px"><span>✕ Her hafta bu fiş</span></div>
-  ${SAH(9.5, 12.8, "sag", `<div class="kagit k" style="left:240px;top:700px;width:600px;height:600px;padding:50px;text-align:center"><div style="font-size:110px">🔍</div><div style="margin-top:20px;font-size:44px;font-weight:900">Yazıcı ayarlarında kaybol</div><div style="margin-top:22px;font-size:32px;color:#64748b">Çıkan sonuç önceden görünmüyor.</div></div>`)}
-  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1420px"><span>✕ Bir deneme daha, bir fiş daha</span></div>
-  ${SAH(12.9, 16.0, "sag", `<div class="kagit k" style="left:340px;top:760px;width:400px;height:560px;padding:30px;text-align:center"><div style="font-size:80px;margin-top:100px">👀</div><div style="margin-top:20px;font-size:38px;font-weight:900">“Ekrandan çalışırım”</div></div>`)}
-  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1440px"><span>✕ Sınavdan önce göz kalmaz</span></div>
-
-  <div id="duzen" class="k" style="inset:0"><div class="kagit k" id="yaprak" style="left:240px;top:640px;width:600px;height:770px"></div>${[1, 2, 3, 4].map((n) => `<div class="mini" id="m${n}">${MINI(n)}</div>`).join("")}<div class="sec" id="s0" style="left:150px">Yaprağa 2 sayfa</div><div class="sec" id="s1" style="left:590px">Yaprağa 4 sayfa</div></div>
-
-  ${SAH(30.1, 99, "alt", YIGIN(30, 70, 1300, "Önce: 48 yüz") + YIGIN(8, 580, 1300, "Sonra: 12 yüz"))}
-  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1560px"><span>✓ Dörtte bir kâğıt yüzü</span></div>`,
-  metin: [
-    [0, 3.2, "Sınav haftası.<br><em>48 sayfa</em> not."],
-    [3.2, 6.4, "Hepsini<br><b>yazdıracaksın.</b>"],
-    [6.4, 9.4, "“Olduğu gibi<br>bassam?”"],
-    [9.4, 12.8, "“Yazıcıdan<br>ayarlasam?”"],
-    [12.8, 16.0, "“Hiç<br>yazdırmasam?”"],
-    [16.0, 18.7, "Sayfaları<br><em>tek yaprağa diz.</em>"],
-    [18.7, 25.0, "Kaç sayfa sığsın?<br><em>Sen seç.</em>"],
-    [25.0, 30.0, "Sonucu görmeden<br><em>basma.</em>"],
-    [30.0, 35, "48 sayfa,<br><em>12 yaprak yüzü.</em>"],
-  ],
-  cozum: 17.2,
-  haplar: { bas: 23.4, bit: 30.0, liste: ["Notların cihazından çıkmaz", "Önce önizleme", "Sadece sende kalır"], yer: [[90, 1580], ["sag", 1660], [320, 1760]] },
-  sonBas: 33.2,
-  sonBitis: 37.2,
-  son: { baslik: "Basmadan önce<br><em>sayfaları diz.</em>", rozet: "Notların cihazından çıkmaz.<br>Sadece sende kalır.", not: "Kitapçık düzeni de var." },
-  vitrin: { bicim: "formalar", ust: "Sayfa düzeni sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Sınav haftasındaki arkadaşına gönder", araclar: ["Siyah-Beyaz Yap", "PDF Boyutlandır", "PDF Yatay Yap", "PDF Sıkıştır", "Sayfa Numarası", "PDF Birleştir", "Sayfa Sil", "PDF Böl", "PDF Özetle", "Soru / Test Oluştur", "PDF Kesit Al", "PDF Yorumla"] },
-  sesler: [[3.4, "tik"], [7.8, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [17.2, "gecis"], [19.4, "tik"], [22.2, "tik"], [26.0, "basari"], [31.7, "basari"]],
-  kontrol: [1.8, 7.9, 11.9, 15.1, 21.0, 24.2, 28.0, 32.8, 34.8],
-  ciz(t, u) {
-    const acik = t >= 16.0 && t < 29.8;
-    u.$("duzen").style.display = acik ? "block" : "none";
-    if (!acik) return;
-    const iki = u.yum2(u.gec(t, 19.4, 20.8)), dort = u.yum2(u.gec(t, 22.2, 23.6));
-    u.$("yaprak").style.opacity = u.gec(t, 19.4, 20.0);
-    u.$("yaprak").style.transform = `scale(${u.ara(0.8, 1, iki) + 0.02 * Math.sin(Math.PI * u.gec(t, 26.0, 26.8))})`;
-    u.$("yaprak").style.outline = t >= 26.0 ? "10px solid #facc15" : "none";
-    const BAS = [[150, 660], [690, 690], [130, 1060], [690, 1040]];
-    const IKI = [[275, 740], [555, 740], [1300, 760], [1300, 1100]];
-    const DORT = [[275, 665], [555, 665], [275, 1040], [555, 1040]];
-    for (let i = 0; i < 4; i++) {
-      const el = u.$("m" + (i + 1)), gir = u.yay(u.gec(t, 16.2 + i * 0.12, 17.2 + i * 0.12));
-      let [x, y] = BAS[i].map((v, k) => u.ara(u.ara(v, IKI[i][k], iki), DORT[i][k], dort));
-      const olc = u.ara(u.ara(1, 1.02, iki), 1, dort);
-      el.style.left = x + "px"; el.style.top = y + (1 - gir) * 1300 + "px";
-      el.style.transform = `scale(${olc}) rotate(${(1 - iki) * (i % 2 ? 7 : -7)}deg) translateY(${(1 - iki) * Math.sin(t * 2.2 + i) * 14}px)`;
-      el.style.zIndex = 3;
-    }
-    [["s0", 19.2, 22.0], ["s1", 22.0, 29.8]].forEach(([id, a, b], i) => {
-      const el = u.$(id), sec = t >= a && t < b;
-      el.style.background = sec ? "#facc15" : "#fff";
-      el.style.transform = `translateY(${(1 - u.yay(u.gec(t, 17.9 + i * 0.15, 18.8 + i * 0.15))) * 600 - (sec ? 14 : 0)}px) scale(${sec ? 1.07 : 1})`;
-    });
-  },
-});
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 34.0;
+const VITRIN_ADLARI = ["PDF Birleştir", "PDF Böl", "Sayfa Sırala", "PDF Döndür", "PDF Yatay Yap", "PDF Kesit Al", "PDF Sıkıştır", "Sayfa Numarası"];
+const METIN = [[0.3, 5.6, "Sınav haftası.<br><b>48 sayfa not.</b>"], [5.6, 11.0, "Hepsini <em>yazdıracaksın.</em>"], [11.0, 17.0, "Sayfaları <b>tek yaprağa</b><br>diz."], [17.0, 26.0, "Kaç sayfa sığsın?<br><b>Sen seç.</b>"], [26.0, 31.0, "Sonucu görmeden<br><b>basma.</b>"]];
+const sh = $("sh");
+function lay(n) { const c = n === 1 ? 1 : n === 2 ? 1 : n === 4 ? 2 : 2, r = n === 1 ? 1 : n === 2 ? 2 : n === 4 ? 2 : 3; sh.style.gridTemplateColumns = `repeat(${c}, 1fr)`; sh.style.gridTemplateRows = `repeat(${r}, 1fr)`; sh.innerHTML = Array.from({ length: n }, (_, i) => `<div class="mp">${i + 1}</div>`).join(""); }
+let cur = 0;
+let T = 0;
+const ac = (id, a, b = 31.2) => { const v = T >= a && T < b ? yum(gec(T, a, a + 0.5)) * (1 - gec(T, b - 0.3, b)) : 0; $(id).style.opacity = v; return v; };
+const gir = (a, d = 0.9) => yay(gec(T, a, a + d));
+const git = (a, b) => yum2(gec(T, a, b));
+function govde(t) {
+  T = t;
+  ORTAK.altyazi(t, METIN, $("cap"), "buyu");
+  $("cap").style.display = t < 31.2 ? "block" : "none";
+  const d = gir(0.3, 1.0); sh.style.opacity = t < 31 ? yum(gec(t, 0.3, 0.9)) : 0; sh.style.transform = `translateY(${(1 - d) * 900}px)`;
+  const n = t < 17.4 ? 1 : t < 20.0 ? 2 : t < 22.5 ? 4 : 6; if (n !== cur) { cur = n; lay(n); }
+  [1, 2, 4, 6].forEach((k, i) => { const v = ac("o" + k, 11.4 + i * 0.2, 31.0); const on = k === n && t >= 17.4; const e = $("o" + k); e.style.background = on ? "#4338ca" : "#fff"; e.style.color = on ? "#fff" : "#4338ca"; e.style.transform = `translateX(${(1 - kis(v)) * 400}px) scale(${on ? 1.06 : 1})`; });
+  const st = $("st"); st.style.opacity = t >= 17.4 && t < 31 ? 1 : 0; $("sy").textContent = Math.ceil(48 / n); $("sn").textContent = "48";
+  ac("x0", 7.2, 11.0); ac("bt", 11.4, 26.0); ac("ok", 26.6);
+  $("son").style.display = t >= 31.0 ? "block" : "none";
+  const g = gir(31.2, 1.2); $("sk").style.transform = `scale(${0.5 + 0.5 * g}) rotate(${(1 - g) * -10}deg)`; $("sonsite").style.opacity = yum(gec(t, 33.2, 33.8));
+  ORTAK.hapCiz(t, $("haplar"), 14.6, 31.0);
+}
+const VR = $("vRows");
+VITRIN_ADLARI.forEach((a, i) => { const d = document.createElement("div"); d.className = "vk"; d.id = "vk" + i; d.innerHTML = a; d.style.top = (560 + i * 108) + "px"; VR.appendChild(d); });
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  ORTAK.vitrinOrtak(x);
+  $("vitrin").style.clipPath = `inset(0 0 0 0)`;
+  VITRIN_ADLARI.forEach((a, i) => { const e = $("vk" + i); const d = 0.4 + i * 0.13, p = yay(gec(x, d, d + 0.8)); e.style.opacity = x >= d ? 1 : 0; e.style.transform = `scale(${kis(p)}) rotate(${(1 - kis(p)) * 20}deg)`; });
+}
+window.META = {
+  sure: S + 5.5, cozum: 11.0, hap: 14.6, son: 31.0, vitrin: S,
+  sesler: [[0.9, "tik"], [7.4, "olumsuz"], [11.5, "gecis"], [15.8, "tik"], [18.0, "gecis"], [20.5, "tik"], [22.5, "tik"], [24.5, "basari"], [26.7, "basari"], [31.3, "tik"], [S + 1.8, "gecis"], [S + 2.6, "basari"]],
+  kontrol: [1.8, 4.0, 8.0, 12.5, 16.5, 19.5, 22.0, 25.0, 27.5, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
 </script>

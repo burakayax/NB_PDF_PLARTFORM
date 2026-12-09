@@ -1,6 +1,7 @@
 import cron from "node-cron";
 import { prisma } from "../lib/prisma.js";
 import { logError } from "../lib/app-logger.js";
+import { purgeOldMisses } from "../modules/assistant/assistant.service.js";
 
 const OPERATION_LOG_RETENTION_DAYS = 90;
 const DOWNLOAD_LOG_RETENTION_DAYS = 90;
@@ -301,6 +302,9 @@ export function registerDataRetentionJobs() {
     safeRun("purgeOldServiceHealth", purgeOldServiceHealth);
     safeRun("purgeExpiredConsentLogs", purgeExpiredConsentLogs);
     safeRun("purgeOldRatingComments", purgeOldRatingComments);
+    safeRun("purgeOldAssistantMisses", async () => {
+      await purgeOldMisses();
+    });
     safeRun("purgeExpiredCardBins", purgeExpiredCardBins);
   });
 }

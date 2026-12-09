@@ -1,3 +1,4 @@
+import { ToolText } from "../common/ToolName";
 import { TriangleAlert } from "lucide-react";
 import type { Language } from "../../i18n/landing";
 
@@ -27,7 +28,7 @@ export function AiScopeWarning({ language, kind, units = 1 }: { language: Langua
       ? `Uzun belge: tamamı okunur. İlk soru ${units} hak harcar; hemen ardından (yaklaşık 5 dakika içinde) sorulan sorular genellikle 1 hak harcar.`
       : `Long document: it is read in full. The first question uses ${units} credits; follow-ups asked within about 5 minutes usually use 1.`,
     tooLong: tr
-      ? "Bu belge tek işlemde okunabilecek sınırı aşıyor (360 bin karakter, yaklaşık 120 sayfa). PDF Böl ile parçalayıp parça parça işleyin."
+      ? "Bu belge tek işlemde okunabilecek sınırı aşıyor (360 bin karakter, yaklaşık 120 sayfa). «PDF Böl» aracıyla parçalayıp parça parça işleyin."
       : "This document exceeds the single-operation limit (360,000 characters, about 120 pages). Split it and process each part.",
     compareTooLong: tr
       ? "Karşılaştırmada her belge en çok 180 bin karakter (yaklaşık 60 sayfa) olabilir. Belgeleri aynı bölümlerden bölüp parça parça karşılaştırın."
@@ -48,7 +49,7 @@ export function AiScopeWarning({ language, kind, units = 1 }: { language: Langua
       className="mb-3 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-left text-[12px] leading-relaxed text-amber-300"
     >
       <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-      <span>{text[kind]}</span>
+      <span><ToolText text={text[kind]} /></span>
     </p>
   );
 }

@@ -332,7 +332,7 @@ export function AiRedactTool({ language, accessToken, onLogin, onUpgrade, coming
                   </ul>
                 </>
               ) : busy ? null : (
-                <p className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 text-center text-[13px] text-slate-400">{tr ? "Yapılandırılmış veri bulunamadı. İsim/adres için «AI ile bul»u deneyin." : "No structured data found. Try «Find with AI» for names/addresses."}</p>
+                <p className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 text-center text-[13px] text-slate-400">{tr ? "TC kimlik, telefon, IBAN gibi bir bilgi bulunamadı. İsim/adres için «AI ile bul»u deneyin." : "No structured data found. Try «Find with AI» for names/addresses."}</p>
               )}
 
               {error && <p className="mt-3 rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300">{error}</p>}

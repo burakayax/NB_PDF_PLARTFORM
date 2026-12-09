@@ -35,7 +35,7 @@ import { TOOLS as TOOL_CATALOG } from "../lib/toolCatalog";
 import { resolveCmsAssetUrl } from "../lib/landingCmsMerge";
 import { landingTranslations } from "../i18n/landing";
 import { fillToolCount } from "../lib/useToolCount";
-import { ARAC_SAYISI } from "../seo/seoLight.mjs";
+import { TOPLAM_ARAC_SAYISI } from "../seo/seoLight.mjs";
 import { TOOLS } from "../lib/toolCatalog";
 
 const FREE_COUNT_DEFAULT = TOOLS.filter((t) => t.free).length;
@@ -107,6 +107,7 @@ import {
   type AdminTabId,
   type PanelPageId,
 } from "./shell/panelNav";
+import { AssistantMissesTab } from "./assistant/AssistantMissesTab";
 import { ToolRatingsTab } from "./ratings/ToolRatingsTab";
 import { UserJourneyTab } from "./journey/UserJourneyTab";
 import { ConsentLogTab } from "./compliance/ConsentLogTab";
@@ -532,6 +533,7 @@ export function AdminPanel({
         {tab === "blocked" ? <BlockedEmailsTab accessToken={accessToken} /> : null}
         {tab === "analytics" ? <AnalyticsTab accessToken={accessToken} overview={overview} uiMode={uiMode} /> : null}
         {tab === "ratings" ? <ToolRatingsTab accessToken={accessToken} /> : null}
+        {tab === "assistant" ? <AssistantMissesTab accessToken={accessToken} /> : null}
         {tab === "journeys" ? <UserJourneyTab accessToken={accessToken} /> : null}
         {tab === "consents" ? <ConsentLogTab accessToken={accessToken} /> : null}
         {tab === "autoheal" ? (
@@ -556,9 +558,10 @@ const PACKAGE_TOOL_CATEGORY_LABEL: Record<string, string> = {
   convert: "Dönüştür",
   legal: "Hukuk / UYAP",
   security: "Güvenlik",
+  photo: "Fotoğraf",
   other: "Diğer",
 };
-const PACKAGE_TOOL_CATEGORY_ORDER = ["ai", "edit", "scan", "convert", "legal", "security", "other"];
+const PACKAGE_TOOL_CATEGORY_ORDER = ["ai", "edit", "scan", "convert", "legal", "security", "photo", "other"];
 const PACKAGE_TOOL_CATEGORY_BY_ID = new Map(TOOL_CATALOG.map((t) => [t.id, t.cat] as const));
 
 function groupFeatureKeysByCategory(
@@ -1366,8 +1369,8 @@ function ContentTab({
                 <input
                   id="cms-hero-sub"
                   className={cmsInputClass}
-                  placeholder={fillToolCount(LIVE.hero.description, ARAC_SAYISI, FREE_COUNT_DEFAULT)}
-                  value={cmsGetStr(cms, ["homepage", "heroSubtitle"]) || fillToolCount(LIVE.hero.description, ARAC_SAYISI, FREE_COUNT_DEFAULT)}
+                  placeholder={fillToolCount(LIVE.hero.description, TOPLAM_ARAC_SAYISI, FREE_COUNT_DEFAULT)}
+                  value={cmsGetStr(cms, ["homepage", "heroSubtitle"]) || fillToolCount(LIVE.hero.description, TOPLAM_ARAC_SAYISI, FREE_COUNT_DEFAULT)}
                   onChange={(e) => patch((p) => cmsSetStr(p, ["homepage", "heroSubtitle"], e.target.value))}
                 />
               </AdminField>

@@ -92,7 +92,7 @@ describe("ContractReviewTool — iki seçenek ve açık bilgilendirme", () => {
     expect(fullBtn).toBeDisabled();
     expect(screen.getByText(/Başlamadan önce yukarıda hangi tarafta olduğunuzu seçin/)).toBeInTheDocument();
 
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "satici" } });
+    fireEvent.click(screen.getByRole("radio", { name: /^Satıcı/ }));
     expect(quickBtn).toBeEnabled();
     fireEvent.click(quickBtn);
 
@@ -153,7 +153,7 @@ describe("ContractReviewTool — iki seçenek ve açık bilgilendirme", () => {
     startContractReview.mockResolvedValue({ jobId: "j2", units: 90, mode: "full", quota: quotaUser });
     renderTool();
     await uploadAndWaitForForm();
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "alici" } });
+    fireEvent.click(screen.getByRole("radio", { name: /^Alıcı/ }));
     fireEvent.click(screen.getByRole("button", { name: /Detaylı denetle/ }));
     await confirmDialog();
     await waitFor(() => expect(startContractReview).toHaveBeenCalled());
@@ -167,7 +167,7 @@ describe("ContractReviewTool — iki seçenek ve açık bilgilendirme", () => {
     renderTool();
     await uploadAndWaitForForm();
     expect(screen.queryByText(/yetmiyor/)).not.toBeInTheDocument();
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "satici" } });
+    fireEvent.click(screen.getByRole("radio", { name: /^Satıcı/ }));
     expect(screen.getByRole("button", { name: "Hızlı tara" })).toBeEnabled();
     expect(screen.getByRole("button", { name: /Detaylı denetle/ })).toBeEnabled();
   });
@@ -191,7 +191,7 @@ describe("ContractReviewTool — iki seçenek ve açık bilgilendirme", () => {
     fetchAiQuota.mockResolvedValue({ ...quotaUser, bonus: 125, remaining: 155 }); // aylık 30, kredi 125
     renderTool();
     await uploadAndWaitForForm();
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "satici" } });
+    fireEvent.click(screen.getByRole("radio", { name: /^Satıcı/ }));
     fireEvent.click(screen.getByRole("button", { name: /Detaylı denetle/ }));
     const dlg = await screen.findByRole("dialog", { name: /İşlemi onaylayın/ });
     const t = dlg.textContent ?? "";
@@ -211,7 +211,7 @@ describe("ContractReviewTool — iki seçenek ve açık bilgilendirme", () => {
   it("hızlı tarama onayında düşüm sırası (önce aylık hak) ve eksik özellikler yazar", async () => {
     renderTool(); // aylık 30, kredi 0
     await uploadAndWaitForForm();
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "satici" } });
+    fireEvent.click(screen.getByRole("radio", { name: /^Satıcı/ }));
     fireEvent.click(screen.getByRole("button", { name: "Hızlı tara" }));
     const t = (await screen.findByRole("dialog", { name: /İşlemi onaylayın/ })).textContent ?? "";
     expect(t).toMatch(/9 hak/);
@@ -223,7 +223,7 @@ describe("ContractReviewTool — iki seçenek ve açık bilgilendirme", () => {
   it("Vazgeç denirse hiçbir istek gitmez ve hak düşmez", async () => {
     renderTool();
     await uploadAndWaitForForm();
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "satici" } });
+    fireEvent.click(screen.getByRole("radio", { name: /^Satıcı/ }));
     fireEvent.click(screen.getByRole("button", { name: "Hızlı tara" }));
     await screen.findByRole("dialog", { name: /İşlemi onaylayın/ });
     fireEvent.click(screen.getByRole("button", { name: "Vazgeç" }));
@@ -235,7 +235,7 @@ describe("ContractReviewTool — iki seçenek ve açık bilgilendirme", () => {
     startContractReview.mockRejectedValueOnce(Object.assign(new Error("Bedel güncellendi: bu işlem 11 hak harcar."), { status: 409, code: "price_changed", units: 11 }));
     renderTool();
     await uploadAndWaitForForm();
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "satici" } });
+    fireEvent.click(screen.getByRole("radio", { name: /^Satıcı/ }));
     fireEvent.click(screen.getByRole("button", { name: "Hızlı tara" }));
     await confirmDialog();
     // Yeni bedelle pencere yeniden açılır
@@ -253,7 +253,7 @@ describe("ContractReviewTool — iki seçenek ve açık bilgilendirme", () => {
     fetchAiQuota.mockResolvedValue({ used: 0, limit: null, remaining: null, monthlyRemaining: null, bonus: 0, unlimited: true, resetAt: "" });
     renderTool();
     await uploadAndWaitForForm();
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "satici" } });
+    fireEvent.click(screen.getByRole("radio", { name: /^Satıcı/ }));
     fireEvent.click(screen.getByRole("button", { name: /Detaylı denetle/ }));
     const t = (await screen.findByRole("dialog", { name: /İşlemi onaylayın/ })).textContent ?? "";
     expect(t).toMatch(/Yönetici hesabı: hiçbir şey düşülmez/);

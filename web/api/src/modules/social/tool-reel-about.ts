@@ -106,6 +106,150 @@ export const TOOL_REEL_ABOUT: Record<string, ToolReelAbout> = {
     tr: "Fotoğraf başvuru formuna ya da e-postaya yüklenemeyecek kadar büyükse boyutunu küçültür. Kaliteyi kendin ayarlarsın; ölçüyü küçültüp dosyayı hafifletebilirsin.",
     en: "If a photo is too big to upload to a form or attach to an email, this makes it smaller. You set the quality, and you can reduce the dimensions to make the file lighter.",
   },
+  "resim-donusturucu": {
+    tr: "Telefonundan gelen fotoğraf bilgisayarda açılmıyor ya da bir form yalnızca JPG istiyor. Fotoğrafın türünü seçtiğin türe çevirirsin; birden çok dosyayı birlikte çevirebilirsin. Dosyanın adını elle değiştirmek türünü değiştirmez.",
+    en: "A photo from your phone will not open on your computer, or a form asks for JPG only. Convert the photo to the type you pick; you can convert several files together. Renaming a file by hand does not change its type.",
+  },
+  "fotograflari-birlestirme": {
+    tr: "Bir forma tek görsel yüklemen gerekiyor ama elinde birkaç fotoğraf ya da ekran görüntüsü var. Hepsini alt alta ya da yan yana tek görselde birleştirirsin; sırayı kendin belirlersin.",
+    en: "A form wants one image but you have several photos or screenshots. Join them into one image, top to bottom or side by side, and set the order yourself.",
+  },
+  "resimden-yaziya-cevir": {
+    tr: "Bir notun ya da belgenin fotoğrafındaki yazıyı elle yeniden yazmak yerine araç okur, sen kopyalarsın. Net ve yazısı büyük fotoğraflarda sonuç daha iyi olur; okunan metni göndermeden önce gözden geçir.",
+    en: "Instead of retyping the text in a photo of a note or document, the tool reads it and you copy it. Results are better with sharp photos and larger text; review the text before you send it.",
+  },
+  "exif-silme": {
+    tr: "Telefonla çekilen fotoğraf, çekildiği yerin konumunu, cihaz adını ve zamanı içinde taşıyabilir. Paylaşmadan önce içinde neler olduğunu görür ve bu bilgileri silersin.",
+    en: "A photo taken with a phone can carry the location where it was taken, the device name and the time. Before sharing, see what it holds and remove that data.",
+  },
+  "basvuru-fotografi-hazirla": {
+    tr: "Sınav, vize, kimlik ya da iş başvurusu fotoğrafı reddedildiğinde ölçüyü elle tutturmak zor. Listeden kurumu seçersin, ölçüyü araç ayarlar; yüzünü çerçeveye sen ortalarsın.",
+    en: "When an exam, visa, ID or job application rejects your photo, matching the size by hand is hard. Pick the organisation from the list and the tool sets the size; you centre your face in the frame.",
+  },
+  "qr-kod-olusturma": {
+    tr: "Müşteri ya da misafir Wi-Fi şifresini her seferinde soruyor. Ağ adını ve şifreyi yazarsın, QR kod oluşur; masaya koyarsın, telefonunu okutan bağlanır. Web sitesi, telefon ve WhatsApp için de yapılır.",
+    en: "Customers and guests keep asking for the Wi-Fi password. Type the network name and password to get a QR code; put it on the table and anyone who scans it can connect. Works for websites, phone numbers and WhatsApp too.",
+  },
+  "resim-buyutme": {
+    tr: "Küçük bir logo ya da fotoğraf büyütülünce kareli görünür. 2, 3 ya da 4 kat büyütürsün; kenarlar net kalır. Büyütme olmayan ayrıntıyı yaratmaz, çok küçük görselden mucize beklenmez.",
+    en: "A small logo or photo looks blocky when enlarged. Enlarge it 2, 3 or 4 times and the edges stay crisp. Enlarging cannot create missing detail, so do not expect miracles from a very small image.",
+  },
+  "fotograf-kirpma": {
+    tr: "Profil alanı kare ister ama fotoğraf yatay ve içinde herkes var. Çerçeveyi fotoğraf üstünde sürüklersin, kare ya da 4:5 gibi hazır oran seçersin; çıkacak parça anında görünür.",
+    en: "A profile slot wants a square but your photo is wide and full of people. Drag the frame over the photo and pick a ratio such as square or 4:5; the result shows instantly.",
+  },
+  "fotograf-dondurme": {
+    tr: "Telefonla çekilen fotoğraf yan ya da ters görünüyor. 90 derece sola ya da sağa döndürür, ayna gibi çevirir ya da baş aşağı yaparsın; önizleme anında değişir, memnun kalınca kaydedersin.",
+    en: "A phone photo shows up sideways or upside down. Rotate it 90 degrees either way, mirror it or flip it; the preview changes instantly and you save when happy.",
+  },
+  "online-fotograf-duzenleme": {
+    tr: "Soluk ya da karanlık kalmış fotoğrafı parlaklık, kontrast, renk canlılığı, sıcaklık ve keskinlik çubuklarıyla canlandırırsın. Siyah-beyaz, sepya gibi hazır görünümler de vardır.",
+    en: "Bring a dull or dark photo back to life with brightness, contrast, vibrance, warmth and sharpness sliders. Ready-made looks such as black and white or sepia are included.",
+  },
+  "resme-yazi-ekleme": {
+    tr: "Fotoğrafın üzerine başlık, söz ya da emoji yazarsın. Yazıyı sürükleyerek istediğin yere koyar; boyutunu, rengini, kenar çizgisini ve arka kutusunu ayarlarsın.",
+    en: "Write a title, a quote or an emoji on your photo. Drag the text where you want it and adjust its size, colour, outline and background box.",
+  },
+  "resme-cerceve-ekleme": {
+    tr: "Düz fotoğrafa düz kenarlık, polaroid, çift çizgili, yuvarlak köşeli ya da gölgeli çerçeve eklersin. Kalınlığı ve rengi seçer, önizlemede görürsün.",
+    en: "Add a plain border, polaroid, double line, rounded or shadow frame to a flat photo. Pick thickness and colour and see it in the preview.",
+  },
+  "resme-filigran-ekleme": {
+    tr: "Fotoğrafını izinsiz kullanıma karşı yazı filigranıyla işaretlersin. Köşe, orta ya da tüm görsele tekrar eden desen seçer; eğimi, saydamlığı ve boyutu ayarlarsın. Tek fotoğraf ücretsizdir, çok fotoğrafı tek seferde işlemek Pro'dur.",
+    en: "Mark your photo with a text watermark against unauthorised use. Choose corner, centre or a repeating pattern, and adjust tilt, transparency and size. One photo is free; processing many at once is Pro.",
+  },
+  "fotograf-bulaniklastirma": {
+    tr: "Paylaşmadan önce yüzü, araç plakasını ya da kimlik numarasını gizlersin. Fotoğraf üzerinde dikdörtgen çizer, mozaik, bulanıklık ya da siyah kutu seçersin. Gizlenen alan geri getirilemez.",
+    en: "Hide faces, number plates or ID numbers before sharing. Draw a rectangle on the photo and choose mosaic, blur or a black box. The hidden area cannot be brought back.",
+  },
+  "fotograf-kolaji-yapma": {
+    tr: "Birkaç fotoğrafı seçer, yan yana, ızgara ya da bir büyük birkaç küçük gibi hazır yerleşimle tek görselde toplarsın. Boşluğu, köşe yuvarlaklığını ve zemin rengini ayarlarsın.",
+    en: "Pick several photos and join them in one image with a ready layout: side by side, grid, or one large and a few small. Adjust gap, corner radius and background colour.",
+  },
+  "youtube-kucuk-resim-yapma": {
+    tr: "Platformu seçer, başlığını yazar, istersen arka plana fotoğraf eklersin; YouTube küçük resmi, Instagram gönderisi ve hikâyesi, Pinterest, Facebook ve LinkedIn kapağı için başlıklı görsel hazır olur. Ölçüler yaygın değerlerdir, platformlar değiştirebilir.",
+    en: "Pick a platform, type your title and optionally add a background photo to get a titled image for a YouTube thumbnail, Instagram post or story, Pinterest, Facebook or LinkedIn cover. Sizes are common values; platforms may change them.",
+  },
+  "exif-goruntuleyici": {
+    tr: "Fotoğrafın içine gömülü kayıt cihazı, çekim zamanını, pozlama ayarlarını ve varsa konumu gösterir. Ekran görüntülerinde ve paylaşılmış fotoğraflarda bu bilgi çoğu zaman bulunmaz; rapor .txt olarak iner.",
+    en: "The record embedded in a photo shows device, capture time, exposure settings and location if present. Screenshots and shared photos often lack it; the report downloads as .txt.",
+  },
+  "fotografi-yuvarlak-yapma": {
+    tr: "Fotoğrafı daire biçiminde kırpar; yakınlaştırıp kaydırarak yüzü ortalarsın, istersen renkli halka eklersin. Çıktı köşeleri şeffaf PNG olur.",
+    en: "Crops a photo into a circle; zoom and drag to centre the face and optionally add a coloured ring. The output is a PNG with transparent corners.",
+  },
+  "fotograftan-gif-yapma": {
+    tr: "Birkaç fotoğrafı sırayla ekler, her karenin süresini ve boyutu seçersin; döngülü GIF hazır olur. GIF en çok 256 renkle sınırlıdır, fotoğraflarda hafif bantlaşma olabilir.",
+    en: "Add a few photos in order, pick frame time and size, and get a looping GIF. GIF is limited to 256 colours, so photos may show slight banding.",
+  },
+  "instagram-fotograf-bolme": {
+    tr: "Geniş fotoğrafı 2 ile 10 eşit parçaya böler; oranı (1:1, 4:5, 3:4) seçer, kesim çizgilerini önizlemede görürsün. Parçaları numara sırasıyla yüklersin.",
+    en: "Splits a wide photo into 2 to 10 equal pieces; pick the ratio (1:1, 4:5, 3:4) and see the cut lines in the preview. Upload the pieces in number order.",
+  },
+  "toplu-resim-boyutlandirma": {
+    tr: "Çok sayıda fotoğrafı tek seferde ayarlarsın: en uzun kenarı sınırlar, JPG, PNG ya da WebP'ye çevirir, isterse filigran eklersin; sonuç tek ZIP. Tek fotoğraf ücretsiz, çok fotoğrafı tek seferde işlemek Pro'dur.",
+    en: "Set many photos at once: limit the longest edge, convert to JPG, PNG or WebP and optionally add a watermark; the result is one ZIP. One photo is free; processing many at once is Pro.",
+  },
+  "raw-jpg-cevirme": {
+    tr: "Canon, Nikon, Sony gibi kameraların RAW dosyasının içine koyduğu hazır JPG önizlemeyi çıkarır. RAW'ı yeniden işlemez; pozlama ve renk düzeltmesi için Lightroom gibi bir program gerekir.",
+    en: "Extracts the ready JPG preview that cameras such as Canon, Nikon and Sony embed in the RAW file. It does not reprocess the RAW; exposure and colour work needs a program like Lightroom.",
+  },
+  "fotograf-baski-boyutu": {
+    tr: "Fotoğrafı 9×13'ten A3'e kâğıt boyutuna ve 300 DPI'a oturtur. Kâğıdı doldurur ya da tamamını gösterir; fotoğraf bu boyutta küçükse seni uyarır.",
+    en: "Fits a photo to paper from 9x13 to A3 at 300 DPI. It either fills the paper or shows the whole photo, and warns you if the photo is too small for that size.",
+  },
+  "vesikalik-fotograf-baski-sayfasi": {
+    tr: "Hazır fotoğrafı seçtiğin ebatta çoğaltıp tek sayfaya dizer; 4,5×6, 5×6, 3,5×4,5 cm gibi ebatlar, 10×15, 13×18 ya da A4 kâğıt. Yalnızca dizer, kurala uygunluğu denetlemez.",
+    en: "Multiplies your ready photo at the chosen size and tiles it on one sheet; sizes such as 4.5x6, 5x6 and 3.5x4.5 cm on 10x15, 13x18 or A4 paper. It only tiles; it does not check rule compliance.",
+  },
+  "seffaf-imza-yapma": {
+    tr: "Beyaz kâğıda attığın imzanın fotoğrafını çeker; araç kâğıdı siler, imzayı şeffaf PNG yapar ve boş kenarları kırpar. Mürekkep rengini siyah ya da mavi seçersin.",
+    en: "Take a photo of your signature on white paper; the tool removes the paper, makes the signature a transparent PNG and trims empty edges. Pick black or blue ink.",
+  },
+  "toplu-dosya-adi-degistirme": {
+    tr: "Yeni ad, başlangıç numarası ve rakam sayısını seçersin; dosyalar sırayla yeniden adlandırılıp ZIP olarak iner. İstersen ada tarih eklenir; dosyaların içeriği değişmez.",
+    en: "Pick a new name, start number and digit count; files are renamed in order and downloaded as a ZIP. A date can be added; file contents do not change.",
+  },
+  "fotografa-telif-hakki-ekleme": {
+    tr: "Fotoğrafçı adı ve telif notu dosyanın içine yazılır; JPG'de görüntüye dokunulmaz, eski kamera ve konum bilgileri silinir. Not hukuki koruma sağlamaz ve silinebilir.",
+    en: "Photographer name and copyright note are written inside the file; JPG pixels are untouched and old camera and location data are removed. The note is not legal protection and can be deleted.",
+  },
+  "resimden-renk-bulma": {
+    tr: "Fotoğrafın en baskın renklerini HEX kodu ve yüzdesiyle listeler; renge tıklayınca kod kopyalanır, palet PNG olarak iner.",
+    en: "Lists the dominant colours with HEX codes and percentages; click a colour to copy it and download the palette as PNG.",
+  },
+  "kontak-sayfasi": {
+    tr: "Fotoğrafları küçük önizlemeler halinde A4 PDF sayfalarına dizer; satırdaki fotoğraf sayısını seçer, dosya adlarını altına yazdırabilirsin.",
+    en: "Arranges photos as thumbnails on A4 PDF pages; choose photos per row and print file names below.",
+  },
+  "resim-dpi-degistirme": {
+    tr: "DPI bilgisini 72, 96, 150, 300 ya da 600 olarak yazar ve kaç santimetre basılacağını gösterir. DPI yalnız baskı boyutunu belirler; görüntü kalitesi değişmez.",
+    en: "Writes the DPI as 72, 96, 150, 300 or 600 and shows the print size in centimetres. DPI only sets print size; image quality does not change.",
+  },
+  "resim-baski-kalitesi-kontrol": {
+    tr: "Piksel sayısına göre hangi boyutta net, iyi ya da bulanık basılacağını, DPI, renk kipi ve renk profilini gösterir; CMYK dosyalarda uyarır.",
+    en: "Shows which print sizes will be sharp, fine or blurry based on pixels, plus DPI, colour mode and profile; warns on CMYK files.",
+  },
+  "kupa-baski-hazirlama": {
+    tr: "Fotoğrafı basılacağı ürünün ölçüsüne getirir; isim ya da tarih yazabilir, transfer baskı için ayna çıktı alabilirsin. Ölçüler yaygın kullanıma dayanır; baskı firmanın şablonu esastır.",
+    en: "Fits a photo to the product size; add a name or date and mirror the output for transfer printing. Sizes follow common use; your printer's template prevails.",
+  },
+  "magnet-baski-sayfasi": {
+    tr: "Bir fotoğraf eklersen hepsi aynı olur, birkaç fotoğraf eklersen sırayla dağıtılır; köşe kesim işaretli PDF çıkar. Ölçüler yaygın kullanıma dayanır.",
+    en: "One photo repeats across the sheet; several photos are distributed in turn; exports a PDF with corner cut marks. Sizes follow common use.",
+  },
+  "tasma-payi-verme": {
+    tr: "Bitmiş boyutu ve payı seçersin; pay fotoğrafın kendisiyle ya da kenarların aynalanmasıyla doldurulur. Matbaan farklı bir pay isteyebilir.",
+    en: "Choose trim size and bleed; it is filled with the photo or mirrored edges. Your printer may ask for a different bleed.",
+  },
+  "belge-fotografi-duzeltme": {
+    tr: "Dört köşeyi sürükleyip işaretlersin; araç perspektifi düzeltip dikdörtgen belge çıkarır. Renkli, gri ya da siyah-beyaz görünüm seçilebilir.",
+    en: "Drag the four corners; the tool corrects perspective into a rectangle. Colour, grey or black-and-white looks are available.",
+  },
+  "urun-fotografi-hazirlama": {
+    tr: "Düz (stüdyo, kâğıt ya da tek renk) zemini beyaza çevirir, ürünü kare ya da orijinal oranlı tuvale ortalar. Tek ürün ücretsiz, çok ürünü birlikte işlemek Pro'dur; desenli zemine uygun değildir.",
+    en: "Turns a plain backdrop white and centres the product on a square or original-ratio canvas. One product is free, batches are Pro; not for patterned backgrounds.",
+  },
   "gorsel-boyutlandir": {
     tr: "Bir fotoğrafı Instagram gönderisi, vesikalık ya da vize gibi istenen ölçüye getirir. Hazır ölçülerden seçebilir ya da genişlik ve yüksekliği kendin yazabilirsin.",
     en: "Resizes a photo to the size you need — an Instagram post, an ID photo, a visa photo. Pick a preset or type the width and height yourself.",
@@ -265,6 +409,10 @@ export const TOOL_REEL_ABOUT: Record<string, ToolReelAbout> = {
   "pdf-yatay-yap": {
     tr: "Dikey sayfa sunum ekranında küçücük mü kalıyor? Sayfayı yatay kâğıda sığdırır ya da ikiye bölersin. Yazılar yeniden dizilmez; bölme yerini kontrol et.",
     en: "Does a portrait page look tiny on a presentation screen? Fit it onto a landscape sheet or split it. Text is not reflowed, so check the split.",
+  },
+  "pdf-tablo-buyut": {
+    tr: "Tablo sayfaya sığsın diye yazılar karınca gibi mi kalmış? Kenar boşluklarını atıp tabloyu sayfaya doldurur, dikey ya da yatay seçersin. İlk satır her sayfada tekrarlanır; yazı yeniden yazılmaz.",
+    en: "Did a wide table shrink its text to ant size? It drops the empty margins and fills the page, portrait or landscape. The header row repeats on every page and the text is not retyped.",
   },
   "hassas-veri-gizle": {
     tr: "Siyah kutu çizmek yazıyı silmez; altındaki metin kopyalanabilir. Bu araç işaretlediğin bilgileri belgeden kaldırır. Paylaşmadan önce sonucu mutlaka kontrol et.",

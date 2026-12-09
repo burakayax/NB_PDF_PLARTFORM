@@ -1,66 +1,111 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* ANAHTAR: on iki ay, on iki parola penceresi; kendi parolanla kilit bir kez açılır. */
-.pen{position:absolute;width:640px;border-radius:34px;background:#fff;color:#0b1220;padding:40px;text-align:center;box-shadow:0 26px 56px rgba(0,0,0,.28)}
-.pen .gir{margin-top:24px;border:4px solid #cbd5e1;border-radius:20px;padding:22px;font-size:40px;letter-spacing:8px}
+/* BICIM: turnike — her açışta parola turnikesine takılan ekstre; parola bir kez yazılıp kaldırılınca kollar iner, sayfalar serbestçe geçer. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#101a2b;color:#eaf2ff;font-family:DMS,sans-serif}
+#zemin{position:absolute;left:-200px;right:-200px;top:1180px;bottom:0;background:repeating-linear-gradient(90deg,#182742 0 118px,#13203a 118px 124px);transform:perspective(700px) rotateX(38deg);transform-origin:top}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300}#marka img{width:76px;height:76px}#marka span{font-size:36px;font-weight:800}
+#cap{position:absolute;left:60px;right:60px;top:222px;text-align:center;font-size:70px;line-height:1.12;font-weight:800;letter-spacing:-2px;z-index:50}#cap em{font-style:normal;color:#5eead4}#cap b{color:#ff8f87}
+.govde{position:absolute;top:900px;width:150px;height:520px;border-radius:40px 40px 14px 14px;background:linear-gradient(90deg,#64748b,#cbd5e1 45%,#475569);z-index:12}
+.lamba{position:absolute;left:35px;top:36px;width:80px;height:80px;border-radius:50%}
+.kol{position:absolute;top:1060px;height:34px;border-radius:20px;background:linear-gradient(#f1f5f9,#94a3b8);width:350px;z-index:11}
+.blg{position:absolute;width:250px;height:330px;border-radius:16px;background:#fff;color:#14233d;padding:26px 22px;z-index:9}
+.blg b{display:block;font-size:32px}.blg small{font-size:24px;color:#64748b}.blg i{display:block;height:12px;margin-top:22px;border-radius:6px;background:#d6deea}
+#ekran{position:absolute;left:190px;top:520px;width:700px;border-radius:28px;background:#0a1120;border:5px solid #475569;padding:30px;text-align:center;z-index:20}
+#ekran small{display:block;font-size:28px;font-weight:800;letter-spacing:3px;color:#94a3b8}#kutu{margin-top:18px;height:96px;border-radius:18px;background:#16233c;font-size:52px;letter-spacing:12px;line-height:92px}
+#dugme{margin-top:18px;border-radius:99px;padding:20px;font-size:36px;font-weight:900}
+#sayac{position:absolute;left:0;right:0;top:1480px;text-align:center;font-size:44px;font-weight:800;z-index:20}#sayac span{font-size:90px;color:#ff8f87}
+#haplar{position:absolute;inset:0;z-index:80;pointer-events:none}#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#10b981;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+#bilet{position:absolute;left:130px;top:600px;width:820px;height:880px;border-radius:40px;background:#5eead4;color:#06302c;text-align:center;padding-top:80px;z-index:100}
+#bilet img{width:180px;height:180px}#bilet h2{font-size:80px;font-weight:900;letter-spacing:-3px;margin-top:36px}#bilet p{font-size:40px;line-height:1.4;font-weight:700;margin-top:20px}
+#bilet .n{margin:44px 50px 0;border-top:6px dashed #06302c;padding-top:36px;font-size:32px;line-height:1.45;font-weight:700}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#06121f;text-align:center}
+#vUst{position:absolute;left:0;right:0;top:190px;font-size:36px;font-weight:800;color:#5eead4}#vBuyuk{position:absolute;left:0;right:0;top:240px;font-size:160px;font-weight:900;line-height:1.1}#vAlt{position:absolute;left:0;right:0;top:440px;font-size:40px;font-weight:700}
+.gecit{position:absolute;width:460px;height:140px;border-radius:26px;border:4px solid #2c4263;display:flex;align-items:center;gap:20px;padding:0 24px;font-size:31px;font-weight:800;line-height:1.2;text-align:left}
+.gecit u{flex:none;width:34px;height:34px;border-radius:50%}
+#vCta{position:absolute;left:0;right:0;top:1380px}#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;background:#5eead4;color:#06302c;font-size:36px;font-weight:900;padding:28px 40px}
+#vBag{position:absolute;left:0;right:0;top:1498px;font-size:36px;font-weight:700;opacity:0}#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;background:#fff;color:#06121f;font-size:52px;font-weight:900;padding:30px 0}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<div id="zemin"></div>
+<div id="belgeler"></div>
+<div class="kol" id="kol1" style="left:200px;transform-origin:0 50%"></div>
+<div class="kol" id="kol2" style="right:200px;transform-origin:100% 50%"></div>
+<div class="govde" style="left:80px"><div class="lamba"></div></div>
+<div class="govde" style="right:80px"><div class="lamba"></div></div>
+<div id="ekran"><small id="ekUst">PAROLA GİRİN</small><div id="kutu"></div><div id="dugme">Aç</div></div>
+<div id="sayac">Bu sabah <span>1</span>. kez parola</div>
+<div id="cap"></div>
+<div id="haplar"><span style="left:40px;top:1640px">✓ PDF'in bizden silinir</span><span style="right:40px;top:1700px">✓ Sendeki dosya kalır</span></div>
+<div id="bilet"><img src="__EMBLEM__"><h2>PDF Şifre Kaldır</h2><p>Parolayı bir kez yaz,<br>her seferinde değil.</p><div class="n">Parolasını bildiğin kendi belgelerin için.<br>Bilmediğin parolayı açmaz.</div></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<div id="vitrin"><div id="vUst">GEÇİŞ SERBEST</div><div id="vBuyuk"><span id="vSay">0</span> araç</div><div id="vAlt">tek sitede, tarayıcında</div><div id="vAlan"></div><div id="vCta"><span>↗ Parolayla uğraşan birine gönder</span></div><div id="vBag"></div><div id="vAdres"></div></div>
 <script>
-const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran"];
-const PEN = (a) => `<div style="font-size:36px;font-weight:900">🔒 ${a} ekstresi</div><div style="font-size:30px;color:#64748b;margin-top:8px">Parola girin</div><div class="gir">••••••••</div>`;
-KIT.kur({
-  ad: "PDF Şifre Kaldır",
-  renk: { zemin: "#fdf4ff", vurgu: "#a21caf", leke: "rgba(192,38,211,.15)", vzemin: "linear-gradient(135deg,#4a044e,#1e0a2e)", vyazi: "#fdf4ff", vvurgu: "#e879f9" },
-  html: `
-  <div class="k" data-gir="0.3" data-cik="3.2" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">${AYLAR.map((a, i) => `<div class="dosya" style="left:170px;top:${610 + i * 150}px;width:740px;padding:18px 30px"><i style="--r:#a21caf;width:62px;height:76px">PDF</i><div><b>Ekstre_${a}_2026.pdf</b><small>🔒 parolalı</small></div></div>`).join("")}</div>
-  <div class="k" data-gir="3.3" data-cik="9.3" data-fx="sag" style="left:0;top:0;width:1080px;height:1920px">${AYLAR.map((a, i) => `<div class="pen ust" data-i="${i}" style="left:${150 + (i % 3) * 70}px;top:${600 + i * 120}px">${PEN(a)}</div>`).join("")}</div>
-  <div class="damga" data-gir="7.1" data-cik="9.3" data-fx="pat" style="top:1520px"><span>✕ Her dosyada yeniden parola</span></div>
-  <div class="kart k" data-gir="9.4" data-cik="12.8" data-fx="sag" style="left:150px;top:760px;width:780px;height:420px;padding:54px"><div style="font-size:30px;color:#64748b;font-weight:700">Muhasebeciden mesaj</div><div style="margin-top:30px;background:#f1f5f9;border-radius:28px;padding:34px;font-size:38px;font-weight:700">Dosyalar açılmıyor, parola ne?</div><div style="margin-top:30px;font-size:34px;color:#a21caf;font-weight:800;text-align:right">Parolanı paylaşmak istemiyorsun.</div></div>
-  <div class="damga" data-gir="11.1" data-cik="12.8" data-fx="pat" style="top:1260px"><span>✕ Parola paylaşmak riskli</span></div>
-  <div class="kagit k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:260px;top:660px;width:560px;height:760px;padding:46px;rotate:-4deg;filter:blur(2px)"><div style="font-size:36px;font-weight:900">Hesap Ekstresi</div>${'<div class="satir"></div>'.repeat(14)}</div>
-  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1480px"><span>✕ Ekran görüntüsü belge değil</span></div>
-
-  <div class="k" data-gir="18.6" data-cik="30.0" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
-    <div class="pen" style="left:220px;top:620px"><div style="font-size:36px;font-weight:900">Ekstre_Ocak_2026.pdf</div><div style="font-size:30px;color:#64748b;margin-top:8px">Bildiğin parolayı bir kez yaz</div><div class="gir" id="yazP"></div></div>
-    <svg class="k" id="buyukKilit" width="420" height="470" viewBox="0 0 100 112" style="left:330px;top:1010px"><path id="sap2" d="M28 52V34a22 22 0 0 1 44 0v18" fill="none" stroke="#86198f" stroke-width="11" stroke-linecap="round"/><rect id="govde2" x="12" y="50" width="76" height="58" rx="14" fill="#c026d3"/><circle cx="50" cy="76" r="8" fill="#fff"/><path d="M50 80v12" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
-    <div class="k" id="anahtar" style="top:1120px;font-size:190px">🔑</div>
-  </div>
-
-  <div class="kart k" data-gir="30.1" data-fx="alt" style="left:150px;top:640px;width:780px;height:760px;padding:54px"><div style="font-size:36px;font-weight:900">Hesap Ekstresi · Ocak</div>${'<div class="satir"></div>'.repeat(13)}<div style="margin-top:44px;font-size:34px;font-weight:800;color:#047857">Parola sormadan açıldı</div></div>
-  <div class="damga iyi" data-gir="31.8" data-fx="pat" style="top:1470px"><span>✓ “Aldım, teşekkürler.”</span></div>`,
-  metin: [
-    [0, 3.2, "Muhasebeye<br><em>ekstreler gidecek.</em>"],
-    [3.2, 6.5, "Aç, parola.<br>Kapat, aç, parola."],
-    [6.5, 9.3, "<b>Her seferinde.</b>"],
-    [9.3, 12.8, "“Parolayı da<br>yazıp göndersem?”"],
-    [12.8, 16.0, "“Ekran görüntüsü<br>yollasam?”"],
-    [16.0, 18.7, "Kendi dosyanın<br><em>kilidini kaldır.</em>"],
-    [18.7, 21.6, "Parolayı<br><em>bir kez yaz.</em>"],
-    [21.6, 26.8, "Açmak için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
-    [26.8, 30.0, "Kilit<br><em>kalktı.</em>"],
-    [30.0, 35, "Artık<br><em>sormuyor.</em>"],
-  ],
-  cozum: 18.6,
-  haplar: { bas: 21.8, bit: 30.0, liste: ["PDF'in bizden silinir", "Kilitli aslı sende kalır", "Yeni kopya parolasız"] },
-  sonBas: 33.2,
-  sonBitis: 37.4,
-  son: { baslik: "Kendi belgende<br><em>parola yorgunluğu bitsin.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Parolasını bilmediğin dosyayı açmaz.<br>Yalnızca kendi belgelerin için kullan." },
-  vitrin: { bicim: "merdiven", ust: "Kilit açmak sadece biri.", alt: "tek sitede, tarayıcında.", cta: "↗ Parolayla boğuşan birine gönder", araclar: ["PDF Şifrele", "PDF Birleştir", "PDF Sıkıştır", "PDF'ten Excel'e", "PDF Böl", "Sayfa Sil", "PDF'ten Word'e", "Hassas Veri Gizle", "PDF Onar", "PDF Yorumla"] },
-  sesler: [[4.0, "tik"], [4.9, "tik"], [5.8, "tik"], [7.1, "olumsuz"], [11.1, "olumsuz"], [14.4, "olumsuz"], [18.6, "gecis"], [26.2, "kilit"], [31.8, "basari"]],
-  kontrol: [1.8, 7.8, 11.9, 15.1, 20.6, 24.4, 28.4, 32.8, 34.6],
-  ciz(t, u) {
-    document.querySelectorAll(".ust").forEach((el, i) => { const a = 3.6 + i * 0.55; el.style.opacity = t >= a ? 1 : 0; el.style.transform = `scale(${u.yay(u.gec(t, a, a + 0.7))})`; });
-    u.$("yazP").textContent = "•".repeat(Math.floor(u.gec(t, 19.8, 22.4) * 8)) + (Math.floor(t * 3) % 2 ? "|" : "");
-    const git = u.yum2(u.gec(t, 22.6, 24.8)), cevir = u.yum2(u.gec(t, 25.0, 26.0));
-    u.$("anahtar").style.left = u.ara(1150, 590, git) + "px";
-    u.$("anahtar").style.transform = `rotate(${u.ara(40, 0, git) - cevir * 90}deg) translateY(${Math.sin(t * 3) * 10 * (1 - git)}px)`;
-    const ac = u.yay(u.gec(t, 26.0, 26.9));
-    u.$("sap2").setAttribute("transform", `translate(0 ${-10 * ac}) rotate(${24 * ac} 72 52)`);
-    u.$("govde2").setAttribute("fill", ac > 0.5 ? "#059669" : "#c026d3");
-    u.$("buyukKilit").style.transform = `scale(${1 + 0.14 * Math.sin(Math.PI * u.gec(t, 26.1, 26.8))})`;
-  },
-});
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, altyazi } = ORTAK;
+const S = 30.4;
+const VITRIN_ADLARI = ["PDF Şifrele", "PDF Birleştir", "PDF Sıkıştır", "PDF Böl", "PDF'ten Excel'e", "PDF Onar", "Hassas Veri Gizle", "Filigran Ekle"];
+const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran"];
+$("belgeler").innerHTML = AY.map((a) => `<div class="blg"><b>${a}</b><small>Hesap ekstresi</small><i></i><i></i><i style="width:60%"></i><i></i></div>`).join("");
+const blg = [...$("belgeler").children];
+const lamba = [...document.querySelectorAll(".lamba")];
+const METIN = [
+  [0, 3.4, "Muhasebeye<br><em>ekstreler gidecek.</em>"],
+  [3.4, 8.0, "Aç: parola.<br>Kapat, aç: <b>parola.</b>"],
+  [8.0, 12.6, "Altı ay,<br><b>altı kez aynı soru.</b>"],
+  [12.6, 17.6, "Parolanı<br><em>bir kez yaz.</em>"],
+  [17.6, 22.0, "Açmak için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+  [22.0, 26.8, "Yeni kopyan<br><em>parola sormaz.</em>"],
+];
+function govde(t) {
+  altyazi(t, METIN, $("cap"), "alt");
+  $("cap").style.display = t < 26.8 ? "block" : "none";
+  $("cap").style.fontSize = t >= 17.6 && t < 22 ? "56px" : "70px";
+  const acik = yum2(gec(t, 20.2, 21.4));
+  const v = t > 3.4 && t < 12.6 ? (t - 3.4) % 1.7 : null;
+  // belgeler turnikeye kadar gelir; kilitliyken geri teper, açılınca akıp geçer
+  blg.forEach((e, i) => {
+    let x = i === 0 ? ara(-320, 415, yum(gec(t, 0.2, 1.6))) : -320, y = 940, don = 0;
+    if (i === 0 && v !== null) { y = 940 - Math.sin(Math.PI * kis(v / 0.7)) * 90; don = Math.sin(v * 22) * 5 * (1 - kis(v)); }
+    if (t >= 21.2) {
+      const a = 21.2 + i * 0.6;
+      x = (i === 0 ? 415 : ara(-320, 415, gec(t, a - 0.8, a))) + yum2(gec(t, a, a + 1.1)) * 900;
+    }
+    e.style.left = x + "px"; e.style.top = y + "px"; e.style.transform = `rotate(${don}deg)`;
+  });
+  const carp = v !== null ? Math.sin(v * 30) * 4 * (1 - kis(v / 0.6)) : 0;
+  $("kol1").style.transform = `rotate(${carp + acik * 84}deg)`; $("kol2").style.transform = `rotate(${-carp - acik * 84}deg)`;
+  const r = acik > 0.6 ? "#22c55e" : "#ef4444";
+  lamba.forEach((l) => { l.style.background = r; l.style.boxShadow = `0 0 ${34 + Math.sin(t * 6) * 14}px ${r}`; });
+  const ek = t >= 1.8 && t < 22.0;
+  $("ekran").style.display = ek ? "block" : "none";
+  if (ek) {
+    $("ekran").style.transform = `scale(${yay(gec(t, 1.8, 2.7))})`;
+    const n = t < 12.6 ? Math.floor(gec((t - 3.4) % 1.7, 0.2, 1.2) * 8) : Math.floor(gec(t, 13.4, 16.2) * 8);
+    $("kutu").textContent = "•".repeat(Math.max(0, n)) + (Math.floor(t * 3) % 2 ? "|" : "");
+    $("ekUst").textContent = t < 12.6 ? "PAROLA GİRİN" : "PAROLANI BİR KEZ YAZ";
+    $("dugme").textContent = t < 12.6 ? "Aç" : t < 20.2 ? "Şifreyi Kaldır" : "✓ Kaldırıldı";
+    $("dugme").style.background = t >= 20.2 ? "#16a34a" : t >= 16.8 ? "#0d9488" : "#334155";
+    $("dugme").style.transform = `scale(${1 - 0.07 * Math.sin(Math.PI * gec(t, 16.7, 17.1))})`;
+  }
+  const say = t >= 3.4 && t < 12.6;
+  $("sayac").style.display = say ? "block" : "none";
+  if (say) $("sayac").querySelector("span").textContent = 1 + Math.floor((t - 3.4) / 1.7);
+  ORTAK.hapCiz(t, $("haplar"), 18.4, 26.6);
+  const b = t >= 26.8;
+  $("bilet").style.display = b ? "block" : "none";
+  if (b) $("bilet").style.transform = `translateX(${(1 - yay(gec(t, 26.8, 28.0))) * 1100}px) rotate(${Math.sin(t * 1.6) * 0.8}deg)`;
+}
+$("vAlan").innerHTML = VITRIN_ADLARI.map((a, i) => `<div class="gecit" style="left:${60 + (i % 2) * 500}px;top:${580 + Math.floor(i / 2) * 175}px"><u></u><span>${a}</span></div>`).join("");
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  $("vitrin").style.transform = `translateY(${(1 - yum2(kis(x / 0.5))) * 1920}px)`;
+  ORTAK.vitrinOrtak(x);
+  [...$("vAlan").children].forEach((e, i) => { const y = x >= 0.55 + i * 0.22; e.style.borderColor = y ? "#22c55e" : "#2c4263"; e.querySelector("u").style.background = y ? "#22c55e" : "#ef4444"; e.style.transform = `scale(${1 + 0.07 * Math.sin(Math.PI * gec(x, 0.55 + i * 0.22, 0.95 + i * 0.22))})`; });
+}
+window.META = { sure: S + 5.5, cozum: 12.6, hap: 18.4, vitrin: S, sesler: [[1.8, "tik"], [4.0, "olumsuz"], [7.4, "olumsuz"], [10.8, "olumsuz"], [12.6, "gecis"], [16.9, "tik"], [20.2, "kilit"], [22.2, "gecis"], [26.8, "basari"]], kontrol: [2.9, 6.0, 10.4, 15.4, 19.4, 23.0, 25.4, 29.2, S + 4.4] };
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
 </script>

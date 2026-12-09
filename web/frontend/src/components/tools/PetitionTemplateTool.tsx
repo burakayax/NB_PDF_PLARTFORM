@@ -8,6 +8,7 @@ import { buildPetition, missingRequired, todayTr, type Values } from "../../lib/
 import { writeUdf } from "../../lib/udfWrite";
 import { udfToPdf } from "../../lib/udfPdf";
 import { UDF_DISCLAIMER_EN, UDF_DISCLAIMER_TR } from "./UdfConvertTool";
+import { DropMenu } from "./photo/fields";
 
 /** Dilekçe / form şablonları — cihazda doldurulur, PDF veya UDF olarak indirilir. */
 export function PetitionTemplateTool({ language }: { language: Language }) {
@@ -76,15 +77,14 @@ export function PetitionTemplateTool({ language }: { language: Language }) {
 
   return (
     <div className="tool-form">
-      <label className="field field--full">
-        <span>{tr ? "Şablon" : "Template"}</span>
-        <select value={tid} onChange={(e) => { setTid(e.target.value); setError(null); }}>
-          {PETITION_TEMPLATES.map((x) => (
-            <option key={x.id} value={x.id}>{tr ? x.tr.name : x.en.name}</option>
-          ))}
-        </select>
-        <small className="text-slate-400">{tr ? t.tr.desc : t.en.desc}</small>
-      </label>
+      <div className="field field--full">
+        <span>{tr ? "Hangi dilekçeyi yazacaksınız?" : "Which petition?"}</span>
+        <DropMenu
+          value={tid}
+          onChange={(v) => { setTid(v); setError(null); }}
+          options={PETITION_TEMPLATES.map((x) => ({ id: x.id, text: tr ? x.tr.name : x.en.name }))}
+        />
+      </div>
 
       {fields.map((f) => (
         <label key={`${tid}-${f.key}`} className="field field--full">
@@ -97,12 +97,16 @@ export function PetitionTemplateTool({ language }: { language: Language }) {
         </label>
       ))}
 
-      <div className="field field--full" role="radiogroup" aria-label={tr ? "Biçim" : "Format"}>
-        <span>{tr ? "Çıktı biçimi" : "Output format"}</span>
-        <div className="flex gap-4 text-[13px] text-slate-200">
-          <label className="flex items-center gap-1.5"><input type="radio" checked={format === "pdf"} onChange={() => setFormat("pdf")} />PDF</label>
-          <label className="flex items-center gap-1.5"><input type="radio" checked={format === "udf"} onChange={() => setFormat("udf")} />UDF ({tr ? "UYAP" : "UYAP"})</label>
-        </div>
+      <div className="field field--full">
+        <span>{tr ? "Dosya nasıl insin?" : "Download as"}</span>
+        <DropMenu
+          value={format}
+          onChange={(v) => setFormat(v)}
+          options={[
+            { id: "pdf", text: "PDF", hint: tr ? "Her yerde açılır; yazdırmak için" : "Opens everywhere; for printing" },
+            { id: "udf", text: "UDF", hint: tr ? "UYAP'a (mahkemeye internetten) yükleyecekseniz" : "For Turkey's UYAP court system" },
+          ]}
+        />
       </div>
 
       {note}

@@ -1,6 +1,7 @@
 import { useOptionalSettings } from "../contexts/SettingsContext";
 import { TOOLS } from "./toolCatalog";
-import { ARAC_SAYISI, TOOL_SLUGS } from "../seo/seoLight.mjs";
+import { ARAC_SAYISI, TOPLAM_ARAC_SAYISI, TOOL_SLUGS } from "../seo/seoLight.mjs";
+import { PHOTO_TOOL_SLUGS } from "../seo/photoTools.mjs";
 
 /**
  * Sitede şu an kullanılabilir araç sayısı — ekranda ÇALIŞMA ANINDA hesaplanır.
@@ -10,11 +11,32 @@ import { ARAC_SAYISI, TOOL_SLUGS } from "../seo/seoLight.mjs";
  * Panelden bir aracı kapatınca sayı yeniden yayın yapmadan değişir.
  * Ayar henüz gelmediyse / SettingsProvider yoksa derleme zamanı değeri (ARAC_SAYISI) gösterilir.
  */
-export function useToolCount(): number {
+const PHOTO_SET = new Set<string>(PHOTO_TOOL_SLUGS);
+
+function countSlugs(disabled: Set<string> | null, onlyNonPhoto: boolean): number {
+  return TOOL_SLUGS.filter((s) => !(onlyNonPhoto && PHOTO_SET.has(s)) && !(disabled && disabled.has(s))).length;
+}
+
+function useDisabled(): Set<string> | null {
   const settings = useOptionalSettings();
-  if (!settings || !settings.runtimeHydrated || settings.error) return ARAC_SAYISI;
-  const disabled = new Set(settings.TOOLSPublic.disabledFeatures);
-  return TOOL_SLUGS.filter((s) => !disabled.has(s)).length;
+  if (!settings || !settings.runtimeHydrated || settings.error) return null;
+  return new Set(settings.TOOLSPublic.disabledFeatures);
+}
+
+/**
+ * TOPLAM araç sayısı (fotoğraf araçları dahil): "toplam X araç" diyen yerler bunu kullanır.
+ * Ayar gelmeden önceki değer (derleme zamanı) ile gelen değer aynı kaynaktan türer; kapatılan araç
+ * yokken sayı değişmez (sayfada atlama olmaz).
+ */
+export function useToolCount(): number {
+  const disabled = useDisabled();
+  return disabled ? countSlugs(disabled, false) : TOPLAM_ARAC_SAYISI;
+}
+
+/** PDF aracı sayısı (fotoğraf araçları hariç): "PDF Aracı" yazan yerler bunu kullanır. */
+export function usePdfToolCount(): number {
+  const disabled = useDisabled();
+  return disabled ? countSlugs(disabled, true) : ARAC_SAYISI;
 }
 
 /**

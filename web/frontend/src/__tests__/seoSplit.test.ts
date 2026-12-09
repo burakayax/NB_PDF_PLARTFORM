@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import * as full from "../seo/seoContent.mjs";
 import * as light from "../seo/seoLight.mjs";
 import * as heavy from "../seo/seoToolData.mjs";
+import { PHOTO_TOOL_SLUGS } from "../seo/photoTools.mjs";
 import { getToolSeo, isLandingPath, loadToolSeo, toolSeoReady, getRelatedToolLinks } from "../seo/toolSeoRuntime";
 
 const read = (p: string) => readFileSync(resolve(__dirname, "..", p), "utf8");
@@ -32,7 +33,7 @@ describe("SEO verisi hafif/ağır bölünmesi", () => {
   });
 
   it("her araç adresinin SEO kaydı var ve araç sayısı liste uzunluğuyla aynı", () => {
-    expect(full.ARAC_SAYISI).toBe(full.TOOL_SLUGS.length);
+    expect(full.ARAC_SAYISI).toBe(full.TOOL_SLUGS.length - PHOTO_TOOL_SLUGS.length);
     for (const slug of full.TOOL_SLUGS) expect(full.TOOL_SEO[slug], slug).toBeTruthy();
   });
 });

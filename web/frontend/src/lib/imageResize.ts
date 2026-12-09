@@ -199,6 +199,10 @@ export async function resizeImage(file: File, opts: ResizeOptions): Promise<Resi
  * Sosyal medya ve resmî belge ölçüleri — kullanıcı ölçüyü ezberlemek zorunda
  * kalmasın diye hazır seçenekler.
  *
+ * Platform ölçüleri 2026-12-07'de platformların kendi yardım sayfalarından okundu (Instagram yardım 1631821640426723,
+ * Facebook yardım 125379114252045 ve developers "Images in Link Shares", X "How to customize your profile",
+ * LinkedIn yardım a563309 / a568217, YouTube yardım 72431 / 10456525). Değiştirirken kaynağı yeniden okuyun.
+ *
  * "belge" grubu, Türkiye'deki başvuru sistemlerinin istediği ölçülerdir.
  * Milimetre cinsinden tanımlı olanlar 300 DPI kabul edilerek piksele çevrildi
  * (px = mm / 25,4 × 300). Bu araç YALNIZCA yeniden boyutlandırır: arka planı
@@ -216,22 +220,26 @@ export type SizePreset = {
 
 export const SIZE_PRESETS: SizePreset[] = [
   // ── Resmî başvurular (Türkiye) ────────────────────────────────────────────
-  { id: "osym", tr: "ÖSYM / sınav başvurusu", en: "Turkish exam application (ÖSYM)", w: 300, h: 400, group: "belge" },
+  // 300×400 bir KURUM ŞARTI DEĞİLDİR (ÖSYM kılavuzları piksel belirtmez); yaygın bir örnek ölçüdür.
+  // Gerçek sınır için "Başvuru Fotoğrafı Hazırla" aracında ekrandaki değer girilir.
+  { id: "osym", tr: "Sınav başvurusu (örnek ölçü, kurum şartı değildir)", en: "Exam application (sample size, not an official requirement)", w: 300, h: 400, group: "belge" },
   { id: "biyometrik-50x60", tr: "Biyometrik 50×60 mm (kimlik, pasaport, ehliyet)", en: "Biometric 50×60 mm (Turkish ID, passport)", w: 591, h: 709, group: "belge" },
   { id: "vize-35x45", tr: "Vize / Schengen 35×45 mm", en: "Visa / Schengen 35×45 mm", w: 413, h: 531, group: "belge" },
   { id: "vesikalik-45x60", tr: "Vesikalık 45×60 mm", en: "Passport-style photo 45×60 mm", w: 531, h: 709, group: "belge" },
 
   { id: "ig-square", tr: "Instagram gönderi (kare)", en: "Instagram post (square)", w: 1080, h: 1080, group: "instagram" },
   { id: "ig-portrait", tr: "Instagram gönderi (dikey 4:5)", en: "Instagram post (portrait 4:5)", w: 1080, h: 1350, group: "instagram" },
+  { id: "ig-tall", tr: "Instagram gönderi (dikey 3:4)", en: "Instagram post (portrait 3:4)", w: 1080, h: 1440, group: "instagram" },
   { id: "ig-story", tr: "Instagram hikâye / Reels", en: "Instagram story / Reels", w: 1080, h: 1920, group: "instagram" },
   { id: "fb-shared", tr: "Facebook paylaşım görseli", en: "Facebook shared image", w: 1200, h: 630, group: "facebook" },
   { id: "fb-cover", tr: "Facebook kapak fotoğrafı", en: "Facebook cover photo", w: 851, h: 315, group: "facebook" },
   { id: "fb-story", tr: "Facebook hikâye", en: "Facebook story", w: 1080, h: 1920, group: "facebook" },
   { id: "x-post", tr: "X (Twitter) gönderi", en: "X (Twitter) in-stream", w: 1600, h: 900, group: "x" },
   { id: "x-header", tr: "X (Twitter) kapak", en: "X (Twitter) header", w: 1500, h: 500, group: "x" },
-  { id: "li-post", tr: "LinkedIn gönderi (kare)", en: "LinkedIn post (square)", w: 1200, h: 1200, group: "linkedin" },
-  { id: "li-cover", tr: "LinkedIn şirket kapağı", en: "LinkedIn company cover", w: 1128, h: 191, group: "linkedin" },
-  { id: "yt-thumb", tr: "YouTube küçük resmi", en: "YouTube thumbnail", w: 1280, h: 720, group: "youtube" },
+  { id: "li-post", tr: "LinkedIn gönderi görseli (yatay)", en: "LinkedIn post image (landscape)", w: 1200, h: 627, group: "linkedin" },
+  { id: "li-cover", tr: "LinkedIn şirket kapağı", en: "LinkedIn company cover", w: 1512, h: 256, group: "linkedin" },
+  { id: "li-profile", tr: "LinkedIn profil kapağı", en: "LinkedIn profile cover", w: 1584, h: 396, group: "linkedin" },
+  { id: "yt-thumb", tr: "YouTube küçük resmi", en: "YouTube thumbnail", w: 3840, h: 2160, group: "youtube" },
   { id: "yt-banner", tr: "YouTube kanal başlığı", en: "YouTube channel banner", w: 2560, h: 1440, group: "youtube" },
   { id: "web-fullhd", tr: "Web görseli (Full HD)", en: "Web image (Full HD)", w: 1920, h: 1080, group: "web" },
   { id: "web-og", tr: "Site önizleme görseli (OG)", en: "Link preview image (OG)", w: 1200, h: 630, group: "web" },

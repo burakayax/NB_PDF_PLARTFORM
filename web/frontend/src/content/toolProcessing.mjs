@@ -1,3 +1,4 @@
+import { PHOTO_TOOL_META } from "../seo/photoTools.mjs";
 /**
  * ARAÇ BAZINDA DOSYA İŞLEME TABLOSU — gizlilik metnindeki tablonun TEK kaynağı.
  *
@@ -32,14 +33,16 @@ const ROWS = [
   ["pdf-imzala", "PDF İmzala", "Sign PDF", "device", "", ""],
   ["pdf-yorumla", "PDF Yorumla", "Annotate PDF", "device", "", ""],
   ["pdf-kesit-al", "PDF Kesit Al", "PDF Snip", "device", "", ""],
-  ["gorsel-sikistir", "Görsel Sıkıştır", "Compress Image", "device", "", ""],
-  ["gorsel-boyutlandir", "Görsel Boyutlandır", "Resize Image", "device", "", ""],
+  ["gorsel-sikistir", "Fotoğraf Sıkıştır", "Compress Photo", "device", "", ""],
+  ["gorsel-boyutlandir", "Fotoğraf Boyutlandır", "Resize Photo", "device", "", ""],
+  ["basvuru-fotografi-hazirla", "Başvuru Fotoğrafı Hazırla", "Application Photo Maker", "device", "", ""],
   ["belge-tara", "Belge Tarayıcı", "Document Scanner", "device", "«Hesabıma kaydet» dersen tarama hesabında saklanır", "Scans are stored in your account only if you choose “Save to my account”"],
   ["aranabilir-pdf", "Aranabilir PDF (OCR)", "Searchable PDF (OCR)", "device", "", ""],
   ["taranmis-pdf-ocr", "Taranmış PDF'ten Metne (OCR)", "Scanned PDF to Text (OCR)", "device", "", ""],
   ["form-doldur", "Form Doldur", "Fill Form", "device", "", ""],
   ["ustveri-temizle", "Gizli Bilgi Temizle", "Clean Metadata", "device", "", ""],
   ["pdf-qr-ekle", "PDF'ye QR Kod Ekle", "Add QR Code to PDF", "device", "", ""],
+  ["yazi-editoru", "PDF Yaz (Yazı Editörü)", "Write PDF (Document Editor)", "device", "", ""],
   ["pdf-birlestir-icindekiler", "Birleştir + İçindekiler", "Merge + Table of Contents", "device", "", ""],
   ["sayfa-duzeni", "Sayfa Düzeni", "Page Layout", "device", "", ""],
   ["udf-to-pdf", "UDF'den PDF'e", "UDF to PDF", "device", "", ""],
@@ -84,6 +87,7 @@ const ROWS = [
   ["resize-pdf", "PDF Boyutlandır", "Resize PDF", "server", "", ""],
   ["flip-pdf", "Sayfaları Çevir", "Flip Pages", "server", "", ""],
   ["pdf-yatay-yap", "PDF Yatay Yap", "PDF to Landscape", "server", "", ""],
+  ["pdf-tablo-buyut", "PDF Tablo Büyüt", "Enlarge PDF Table", "server", "", ""],
   ["alternate-mix-pdf", "Sırayla Birleştir", "Interleave", "server", "", ""],
   ["deskew-pdf", "Eğri Taramayı Düzelt", "Deskew PDF", "server", "", ""],
   ["flatten-pdf", "PDF Düzleştir", "Flatten PDF", "server", "", ""],
@@ -101,6 +105,9 @@ const ROWS = [
   ["ai-toplu-islem", "Toplu Yapay Zekâ", "Batch AI", "ai", "", ""],
   ["sozlesme-denetci", "Sözleşme Denetçisi", "Contract Auditor", "ai", "", ""],
 ];
+
+// Fotoğraf araçlarının hepsi cihazda çalışır (seo/photoTools.mjs).
+for (const m of PHOTO_TOOL_META) ROWS.push([m.slug, m.trName, m.enName, "device", "", ""]);
 
 export const TOOL_PROCESSING = ROWS.map(([id, nameTr, nameEn, where, noteTr, noteEn]) => ({
   id,

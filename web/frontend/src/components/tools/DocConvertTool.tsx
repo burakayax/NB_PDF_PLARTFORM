@@ -1,3 +1,4 @@
+import { ToolText } from "../common/ToolName";
 import {
   TEXT_CONVERT_MAX_MB,
   TXT_PHONE_NOTE_BYTES,
@@ -54,7 +55,7 @@ const CFG: Record<DocMode, { accept: string; ext: RegExp; tr: { label: string; n
   },
   "epub-to-pdf": {
     accept: ".epub,application/epub+zip", ext: /\.epub$/i,
-    tr: { label: "EPUB e-kitabını buraya sürükle", note: "DRM'siz e-kitap (.epub) · cihazda dönüşür", run: "PDF'ye çevir" },
+    tr: { label: "EPUB e-kitabını buraya sürükle", note: "Kopya koruması olmayan e-kitap (.epub) · cihazda dönüşür", run: "PDF'ye çevir" },
     en: { label: "Drag your EPUB e-book here", note: "DRM-free e-book (.epub) · converted on device", run: "Convert to PDF" },
   },
   "pdf-to-epub": {
@@ -234,7 +235,7 @@ export function DocConvertTool({ language, mode }: { language: Language; mode: D
 
         {error && (
           <p className="field--full rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300" role="alert">
-            {error}
+            <ToolText text={error} />
           </p>
         )}
 

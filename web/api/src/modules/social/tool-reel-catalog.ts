@@ -514,13 +514,13 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
   {
     id: "gorsel-sikistir",
     tr: {
-      title: "Görsel Sıkıştır: Fotoğrafları küçültün",
+      title: "Fotoğraf Sıkıştır: Fotoğrafları küçültün",
       summary:
         "Fotoğrafları küçültün. Dosyaların cihazında işlenir, sunucuya yüklenmez.",
       link: "https://www.pdfplatform.app/tools/gorsel-sikistir",
     },
     en: {
-      title: "Compress Image: Make photos smaller",
+      title: "Compress Photo: Make photos smaller",
       summary:
         "Make photos smaller. Your files are processed on your device and never uploaded.",
       link: "https://www.pdfplatform.app/en/tools/compress-image",
@@ -533,24 +533,780 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     },
   },
   {
+    id: "resim-donusturucu",
+    tr: {
+      title: "Resim Dönüştürücü: HEIC, PNG, WebP, AVIF ve daha fazlasını JPG ya da başka türe çevir",
+      summary:
+        "Fotoğrafın türünü değiştir: iPhone'dan gelen HEIC'i JPG yap ya da JPG'yi PNG, WebP, AVIF, GIF, BMP, TIFF, ICO olarak kaydet. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/resim-donusturucu",
+    },
+    en: {
+      title: "Image Converter: turn HEIC, PNG, WebP, AVIF and more into JPG or another type",
+      summary:
+        "Change a photo's file type: turn an iPhone HEIC into JPG, or save a JPG as PNG, WebP, AVIF, GIF, BMP, TIFF or ICO. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/image-converter",
+    },
+    keywords: {
+      tr: ["heic jpg", "uzantı değiştir"],
+      en: ["heic to jpg", "change image format"],
+      tagsTr: ["heic jpg", "uzantı değiştir", "heic dönüştür", "resim dönüştürücü", "png jpg çevir"],
+      tagsEn: ["heic to jpg", "change image format", "heic converter", "image converter", "png to jpg"],
+    },
+  },
+  {
+    id: "fotograflari-birlestirme",
+    tr: {
+      title: "Fotoğrafları Birleştirme: Birkaç fotoğrafı yan yana ya da alt alta tek görsel yap",
+      summary:
+        "Birkaç fotoğrafı ya da ekran görüntüsünü yan yana veya alt alta tek görselde birleştir. Sırayı sen belirlersin. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/fotograflari-birlestirme",
+    },
+    en: {
+      title: "Combine Photos: Join photos side by side or top to bottom in one image",
+      summary:
+        "Join several photos or screenshots into one image, side by side or top to bottom. You choose the order. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/combine-photos",
+    },
+    keywords: {
+      tr: ["fotoğraf birleştirme", "resim birleştirme"],
+      en: ["merge photos", "combine images"],
+      tagsTr: ["fotoğraf birleştirme", "resim birleştirme", "ekran görüntüsü birleştir", "alt alta birleştir", "yan yana birleştir"],
+      tagsEn: ["merge photos", "combine images", "stitch screenshots", "join photos", "combine pictures"],
+    },
+  },
+  {
+    id: "resimden-yaziya-cevir",
+    tr: {
+      title: "Resimden Yazıya Çevirme: Fotoğraftaki ya da ekran görüntüsündeki yazıyı metne dönüştür",
+      summary:
+        "Fotoğraf, ekran görüntüsü ya da belge fotoğrafındaki yazıyı okuyup kopyalanabilir metne çevir. Türkçe ve İngilizce okunur. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/resimden-yaziya-cevir",
+    },
+    en: {
+      title: "Image to Text: Turn the text in a photo or screenshot into copyable text",
+      summary:
+        "Read the text in a photo, screenshot or document picture and turn it into text you can copy. Turkish and English are read. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/image-to-text",
+    },
+    keywords: {
+      tr: ["resimden yazı", "fotoğraftan yazıya çevirme"],
+      en: ["image to text", "extract text from image"],
+      tagsTr: ["resimden yazıya çevir", "fotoğraftan metin", "ocr", "yazıyı kopyala", "iban fotoğraftan"],
+      tagsEn: ["image to text", "photo to text", "ocr", "copy text from image", "extract text"],
+    },
+  },
+  {
+    id: "exif-silme",
+    tr: {
+      title: "EXIF ve Konum Bilgisi Silme: Paylaşmadan önce fotoğrafın içindeki gizli bilgileri temizle",
+      summary:
+        "Fotoğrafın içindeki konum, cihaz adı ve çekim zamanı gibi gizli bilgileri paylaşmadan önce sil. Önce içinde neler olduğunu görürsün. Dosyaların cihazında işlenir.",
+      link: "https://www.pdfplatform.app/tools/exif-silme",
+    },
+    en: {
+      title: "Remove EXIF & Location Data: Clean hidden data from a photo before you share it",
+      summary:
+        "Remove hidden data such as location, device name and time taken before you share a photo. You see what is inside first. Your files are processed on your device.",
+      link: "https://www.pdfplatform.app/en/tools/remove-exif-data",
+    },
+    keywords: {
+      tr: ["fotoğraf konum silme", "exif temizleme"],
+      en: ["remove exif data", "remove photo location"],
+      tagsTr: ["exif sil", "konum bilgisi sil", "fotoğraf konumu", "gizlilik", "metadata sil"],
+      tagsEn: ["remove exif", "remove location from photo", "photo metadata", "privacy", "strip metadata"],
+    },
+  },
+  {
     id: "gorsel-boyutlandir",
     tr: {
-      title: "Görsel Boyutlandır: Fotoğrafı istediğiniz ölçüye getirin",
+      title: "Fotoğraf Boyutlandır: Fotoğrafı istediğiniz ölçüye getirin",
       summary:
-        "Fotoğrafı istediğiniz ölçüye getirin. Dosyaların cihazında işlenir, sunucuya yüklenmez.",
+        "Instagram gönderisi, vesikalık ya da vize için fotoğrafı istenen ölçüye getir. Hazır ölçüyü seç ya da genişlik ve yüksekliği kendin yaz. Fotoğrafın cihazından çıkmaz.",
       link: "https://www.pdfplatform.app/tools/gorsel-boyutlandir",
     },
     en: {
-      title: "Resize Image: Set a photo to exactly the size you need",
+      title: "Resize Photo: Set a photo to exactly the size you need",
       summary:
-        "Set a photo to exactly the size you need. Your files are processed on your device and never uploaded.",
+        "Set a photo to the size you need for an Instagram post, an ID photo or a visa. Pick a preset or type the width and height. Your photo stays on your device.",
       link: "https://www.pdfplatform.app/en/tools/resize-image",
     },
     keywords: {
       tr: ["görsel boyutlandır"],
       en: ["resize image"],
-      tagsTr: ["görsel boyutlandır"],
-      tagsEn: ["resize image"],
+      tagsTr: ["görsel boyutlandır", "fotoğraf boyutlandır", "instagram boyutu", "vize fotoğrafı ölçüsü", "resim ölçüsü"],
+      tagsEn: ["resize image", "resize photo", "instagram size", "visa photo size", "image dimensions"],
+    },
+  },
+  {
+    id: "basvuru-fotografi-hazirla",
+    tr: {
+      title: "Başvuru Fotoğrafı Hazırla: sınav, vize, kimlik ve CV için fotoğrafını istenen ölçüye getir",
+      summary:
+        "Başvuru sayfası fotoğrafını reddetti mi? Listeden ÖSYM, vize, kimlik ya da CV'yi seç; ölçüyü araç ayarlasın, sen yüzünü çerçeveye ortala. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/basvuru-fotografi-hazirla",
+    },
+    en: {
+      title: "Application Photo Maker: get your photo to the size an exam, visa, ID or CV asks for",
+      summary:
+        "Did an application page reject your photo? Pick the exam, visa, ID or CV from the list, let the tool set the size and centre your face in the frame. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/application-photo-maker",
+    },
+    keywords: {
+      tr: ["başvuru fotoğrafı", "vesikalık ölçüsü", "vize fotoğrafı"],
+      en: ["application photo", "visa photo size", "passport photo maker"],
+      tagsTr: ["başvuru fotoğrafı", "vesikalık", "vize fotoğrafı", "ösym fotoğraf", "fotoğraf ölçüsü"],
+      tagsEn: ["application photo", "visa photo", "passport photo", "id photo size", "photo resizer"],
+    },
+  },
+  {
+    id: "qr-kod-olusturma",
+    tr: {
+      title: "QR Kod Oluşturma: Wi-Fi, web sitesi, telefon ve WhatsApp için QR kod yap",
+      summary:
+        "Müşteri her gün Wi-Fi şifresini mi soruyor? Ağ adını ve şifreyi yaz, QR kodu oluştur, masaya koy. PNG ya da baskıda keskin SVG olarak indir. Bilgilerin cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/qr-kod-olusturma",
+    },
+    en: {
+      title: "QR Code Generator: make a QR code for Wi-Fi, a website, a phone number or WhatsApp",
+      summary:
+        "Tired of customers asking for the Wi-Fi password? Type the network name and password, create the QR code and put it on the table. Download PNG or print-sharp SVG. Your details stay on your device.",
+      link: "https://www.pdfplatform.app/en/tools/qr-code-generator",
+    },
+    keywords: {
+      tr: ["qr kod oluştur", "wifi qr kod"],
+      en: ["qr code generator", "wifi qr code"],
+      tagsTr: ["qr kod oluştur", "wifi qr kod", "qr kod oluşturucu", "ücretsiz qr kod", "masa qr kodu"],
+      tagsEn: ["qr code generator", "wifi qr code", "free qr code", "qr code maker", "table qr code"],
+    },
+  },
+  {
+    id: "resim-buyutme",
+    tr: {
+      title: "Resim Büyütme: küçük fotoğrafı 2, 3 ya da 4 kat büyüt, kenarlar net kalsın",
+      summary:
+        "Küçük bir logo ya da fotoğrafı baskı için büyüt. 2×, 3× ya da 4× seç; kenarlar kareli değil net çıkar. Yapay zekâ değildir, olmayan ayrıntıyı yaratmaz. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/resim-buyutme",
+    },
+    en: {
+      title: "Enlarge Image: make a small photo 2, 3 or 4 times bigger with crisp edges",
+      summary:
+        "Enlarge a small logo or photo for printing. Pick 2×, 3× or 4×; edges come out crisp instead of blocky. It is not AI and cannot create missing detail. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/enlarge-image",
+    },
+    keywords: {
+      tr: ["resim büyütme", "fotoğraf büyütme"],
+      en: ["enlarge image", "upscale image"],
+      tagsTr: ["resim büyütme", "fotoğraf büyütme", "görsel büyütme", "çözünürlük artırma", "logo büyütme"],
+      tagsEn: ["enlarge image", "upscale image", "increase image size", "image enlarger", "logo upscale"],
+    },
+  },
+  {
+    id: "fotograf-kirpma",
+    tr: {
+      title: "Fotoğraf Kırpma: kare, 4:5 ya da 9:16 hazır oranla fotoğrafı kırp",
+      summary:
+        "Profil alanı kare istiyor ama fotoğrafın yatay mı? Çerçeveyi sürükle, hazır oranı seç, çıkacak parçayı anında gör. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/fotograf-kirpma",
+    },
+    en: {
+      title: "Crop Photo: crop to square, 4:5 or 9:16 with a ready ratio",
+      summary:
+        "Does a profile slot want a square but your photo is wide? Drag the frame, pick a ratio and see the result instantly. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/crop-image",
+    },
+    keywords: {
+      tr: ["fotoğraf kırpma", "resim kırpma"],
+      en: ["crop image", "crop photo"],
+      tagsTr: ["fotoğraf kırpma", "resim kırpma", "kare kırp", "profil fotoğrafı kırp", "instagram oran"],
+      tagsEn: ["crop image", "crop photo", "square crop", "profile photo crop", "instagram ratio"],
+    },
+  },
+  {
+    id: "fotograf-dondurme",
+    tr: {
+      title: "Fotoğraf Döndürme: yan çıkan fotoğrafı 90 derece çevir, ayna gibi çevir",
+      summary:
+        "Telefon fotoğrafı yan ya da ters mi görünüyor? Sola ya da sağa 90 derece döndür, ayna gibi çevir; önizleme anında değişir. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/fotograf-dondurme",
+    },
+    en: {
+      title: "Rotate Photo: fix a sideways photo, rotate 90 degrees or mirror it",
+      summary:
+        "Does a phone photo show up sideways or upside down? Rotate it 90 degrees or mirror it; the preview changes instantly. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/rotate-image",
+    },
+    keywords: {
+      tr: ["fotoğraf döndürme", "resim çevirme"],
+      en: ["rotate image", "rotate photo"],
+      tagsTr: ["fotoğraf döndürme", "resim döndür", "yan çıkan fotoğraf", "fotoğraf ters", "ayna çevir"],
+      tagsEn: ["rotate image", "rotate photo", "sideways photo", "flip image", "mirror image"],
+    },
+  },
+  {
+    id: "online-fotograf-duzenleme",
+    tr: {
+      title: "Online Fotoğraf Düzenleme: soluk fotoğrafı parlaklık ve kontrastla canlandır",
+      summary:
+        "Soluk ya da karanlık kalmış fotoğrafı parlaklık, kontrast, renk canlılığı ve keskinlik çubuklarıyla canlandır; siyah-beyaz, sepya gibi hazır görünümler var. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/online-fotograf-duzenleme",
+    },
+    en: {
+      title: "Online Photo Editor: bring a dull photo back with brightness and contrast",
+      summary:
+        "Revive a dull or dark photo with brightness, contrast, vibrance and sharpness sliders; ready looks like black and white and sepia are included. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/photo-editor-online",
+    },
+    keywords: {
+      tr: ["fotoğraf düzenleme", "online fotoğraf düzenle"],
+      en: ["photo editor", "edit photo online"],
+      tagsTr: ["fotoğraf düzenleme", "parlaklık kontrast", "online fotoğraf düzenle", "soluk fotoğraf", "siyah beyaz yap"],
+      tagsEn: ["photo editor", "edit photo online", "brightness contrast", "dull photo", "black and white"],
+    },
+  },
+  {
+    id: "resme-yazi-ekleme",
+    tr: {
+      title: "Resme Yazı Ekleme: fotoğrafa başlık, söz ya da emoji yaz",
+      summary:
+        "Fotoğrafın üzerine başlık, söz ya da emoji yaz; yazıyı sürükle, boyutunu, rengini ve kenar çizgisini ayarla. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/resme-yazi-ekleme",
+    },
+    en: {
+      title: "Add Text to Photo: put a title, quote or emoji on your picture",
+      summary:
+        "Write a title, quote or emoji on your photo; drag the text and adjust its size, colour and outline. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/add-text-to-photo",
+    },
+    keywords: {
+      tr: ["resme yazı ekleme", "fotoğrafa yazı yazma"],
+      en: ["add text to photo", "text on image"],
+      tagsTr: ["resme yazı ekleme", "fotoğrafa yazı yaz", "fotoğrafa başlık", "meme yap", "yazılı resim"],
+      tagsEn: ["add text to photo", "text on image", "photo caption", "meme maker", "write on picture"],
+    },
+  },
+  {
+    id: "resme-cerceve-ekleme",
+    tr: {
+      title: "Resme Çerçeve Ekleme: polaroid, çift çizgili ya da gölgeli çerçeve ekle",
+      summary:
+        "Düz fotoğrafa polaroid, çift çizgili, yuvarlak köşeli ya da gölgeli çerçeve ekle; kalınlığı ve rengi seç. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/resme-cerceve-ekleme",
+    },
+    en: {
+      title: "Add Border to Photo: polaroid, double line or shadow frames",
+      summary:
+        "Add a polaroid, double-line, rounded or shadow frame to a flat photo; pick thickness and colour. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/add-border-to-photo",
+    },
+    keywords: {
+      tr: ["resme çerçeve ekleme", "fotoğraf çerçevesi"],
+      en: ["add border to photo", "photo frame"],
+      tagsTr: ["resme çerçeve ekleme", "fotoğraf çerçevesi", "polaroid çerçeve", "kenarlık ekle", "çerçeveli fotoğraf"],
+      tagsEn: ["add border to photo", "photo frame", "polaroid frame", "image border", "framed photo"],
+    },
+  },
+  {
+    id: "resme-filigran-ekleme",
+    tr: {
+      title: "Resme Filigran Ekleme: fotoğrafını izinsiz kullanıma karşı yazıyla işaretle",
+      summary:
+        "Fotoğraflarını izinsiz kullanıma karşı yazı filigranıyla işaretle; köşe, orta ya da tekrar eden desen seç, saydamlığı ayarla. Tek fotoğraf ücretsiz. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/resme-filigran-ekleme",
+    },
+    en: {
+      title: "Add Watermark to Photo: mark your pictures against unauthorised use",
+      summary:
+        "Mark your photos with a text watermark; pick corner, centre or a repeating pattern and adjust transparency. One photo is free. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/add-watermark-to-photo",
+    },
+    keywords: {
+      tr: ["resme filigran ekleme", "fotoğraf filigranı"],
+      en: ["add watermark to photo", "watermark image"],
+      tagsTr: ["resme filigran ekleme", "fotoğraf filigranı", "filigran yap", "telif koruma", "fotoğraf çalınması"],
+      tagsEn: ["add watermark to photo", "watermark image", "photo watermark", "copyright protection", "protect photos"],
+    },
+  },
+  {
+    id: "fotograf-bulaniklastirma",
+    tr: {
+      title: "Fotoğraf Bulanıklaştırma: yüz, plaka ve kimlik numarasını paylaşmadan önce gizle",
+      summary:
+        "Paylaşmadan önce yüzü, plakayı ya da kimlik numarasını gizle: dikdörtgen çiz, mozaik, bulanıklık ya da siyah kutu seç. Gizlenen alan geri getirilemez. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/fotograf-bulaniklastirma",
+    },
+    en: {
+      title: "Blur Photo: hide faces, number plates and ID numbers before sharing",
+      summary:
+        "Hide a face, number plate or ID number before sharing: draw a rectangle and pick mosaic, blur or a black box. The hidden area cannot be restored. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/blur-image",
+    },
+    keywords: {
+      tr: ["fotoğraf bulanıklaştırma", "plaka gizleme"],
+      en: ["blur image", "blur face"],
+      tagsTr: ["fotoğraf bulanıklaştırma", "yüz bulanıklaştır", "plaka gizle", "mozaik yap", "resim bulanıklaştır"],
+      tagsEn: ["blur image", "blur face", "hide number plate", "pixelate photo", "censor photo"],
+    },
+  },
+  {
+    id: "fotograf-kolaji-yapma",
+    tr: {
+      title: "Fotoğraf Kolajı Yapma: birkaç fotoğrafı tek görselde topla",
+      summary:
+        "Birkaç fotoğrafı seç, yan yana, ızgara ya da bir büyük birkaç küçük yerleşimle tek görselde topla; boşluğu ve zemin rengini ayarla. Fotoğrafların cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/fotograf-kolaji-yapma",
+    },
+    en: {
+      title: "Photo Collage Maker: put several photos in one image",
+      summary:
+        "Pick several photos and join them in one image: side by side, grid, or one large and a few small. Adjust gap and background. Your photos stay on your device.",
+      link: "https://www.pdfplatform.app/en/tools/photo-collage-maker",
+    },
+    keywords: {
+      tr: ["fotoğraf kolajı", "kolaj yapma"],
+      en: ["photo collage", "collage maker"],
+      tagsTr: ["fotoğraf kolajı", "kolaj yap", "fotoğraf birleştir", "ızgara kolaj", "kolaj programı"],
+      tagsEn: ["photo collage", "collage maker", "combine photos", "grid collage", "photo grid"],
+    },
+  },
+  {
+    id: "youtube-kucuk-resim-yapma",
+    tr: {
+      title: "YouTube Küçük Resim Yapma: videon ve gönderilerin için başlıklı kapak hazırla",
+      summary:
+        "Platformu seç, başlığını yaz, istersen arka plana fotoğraf ekle: YouTube küçük resmi, Instagram, Pinterest, Facebook ve LinkedIn kapağı hazır. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/youtube-kucuk-resim-yapma",
+    },
+    en: {
+      title: "YouTube Thumbnail Maker: make a titled cover for your video and posts",
+      summary:
+        "Pick a platform, type a title and optionally add a photo: a YouTube thumbnail or an Instagram, Pinterest, Facebook or LinkedIn cover, ready. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/youtube-thumbnail-maker",
+    },
+    keywords: {
+      tr: ["youtube küçük resim", "kapak yapma"],
+      en: ["youtube thumbnail", "thumbnail maker"],
+      tagsTr: ["youtube küçük resim", "kapak fotoğrafı yap", "thumbnail yap", "instagram kapak", "başlıklı görsel"],
+      tagsEn: ["youtube thumbnail", "thumbnail maker", "cover image", "instagram cover", "titled image"],
+    },
+  },
+  {
+    id: "exif-goruntuleyici",
+    tr: {
+      title: "EXIF Görüntüleyici: fotoğrafın kamerasını, tarihini ve konumunu gör",
+      summary:
+        "Eski bir fotoğraf ne zaman, hangi telefonla çekildi? İçindeki kayıt cihaz, tarih, ayar ve varsa konumu gösterir; rapor .txt olarak iner. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/exif-goruntuleyici",
+    },
+    en: {
+      title: "EXIF Viewer: see a photo's camera, date and location",
+      summary:
+        "When and with what phone was an old photo taken? The embedded record shows device, date, settings and location if present; the report downloads as .txt. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/exif-viewer",
+    },
+    keywords: {
+      tr: ["exif görüntüleyici", "fotoğraf nerede çekildi"],
+      en: ["exif viewer", "photo metadata"],
+      tagsTr: ["exif görüntüleyici", "fotoğraf nerede çekildi", "çekim tarihi öğrenme", "exif verisi", "fotoğraf bilgisi"],
+      tagsEn: ["exif viewer", "photo metadata", "when was photo taken", "exif data", "photo info"],
+    },
+  },
+  {
+    id: "fotografi-yuvarlak-yapma",
+    tr: {
+      title: "Fotoğrafı Yuvarlak Yapma: profil için şeffaf zeminli daire kırp",
+      summary:
+        "Profil alanı yuvarlak ama fotoğrafın kare mi? Yakınlaştır, konuyu ortala, istersen renkli halka ekle; şeffaf PNG olarak iner. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/fotografi-yuvarlak-yapma",
+    },
+    en: {
+      title: "Circle Crop Photo: crop a round profile picture with transparent PNG",
+      summary:
+        "Is the profile slot round but your photo square? Zoom, centre the face, add an optional coloured ring and get a transparent PNG. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/circle-crop-photo",
+    },
+    keywords: {
+      tr: ["fotoğrafı yuvarlak yapma", "yuvarlak profil fotoğrafı"],
+      en: ["circle crop photo", "round profile picture"],
+      tagsTr: ["fotoğrafı yuvarlak yapma", "yuvarlak profil fotoğrafı", "daire kırpma", "profil fotoğrafı yuvarlak", "şeffaf png"],
+      tagsEn: ["circle crop photo", "round profile picture", "circular crop", "profile photo circle", "transparent png"],
+    },
+  },
+  {
+    id: "fotograftan-gif-yapma",
+    tr: {
+      title: "Fotoğraftan GIF Yapma: fotoğrafları sırala, döngülü animasyon al",
+      summary:
+        "Birkaç fotoğrafı sırala, her karenin süresini seç; döngülü GIF hazır. Fotoğrafların cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/fotograftan-gif-yapma",
+    },
+    en: {
+      title: "Photos to GIF: put photos in order and get a looping animation",
+      summary:
+        "Line up a few photos, pick how long each frame stays and get a looping GIF. Your photos stay on your device.",
+      link: "https://www.pdfplatform.app/en/tools/photos-to-gif",
+    },
+    keywords: {
+      tr: ["fotoğraftan gif yapma", "gif oluşturma"],
+      en: ["photos to gif", "make gif from photos"],
+      tagsTr: ["fotoğraftan gif yapma", "gif oluşturma", "resimlerden gif", "gif yapma ücretsiz", "animasyonlu gif"],
+      tagsEn: ["photos to gif", "make gif from photos", "gif maker", "create gif", "animated gif"],
+    },
+  },
+  {
+    id: "instagram-fotograf-bolme",
+    tr: {
+      title: "Instagram Fotoğraf Bölme: geniş fotoğrafı kaydırmalı panoramaya çevir",
+      summary:
+        "Geniş fotoğrafı eşit parçalara böl; Instagram'da kaydırdıkça kesintisiz bir panorama olur. Parçalar numaralı ZIP olarak iner.",
+      link: "https://www.pdfplatform.app/tools/instagram-fotograf-bolme",
+    },
+    en: {
+      title: "Split Image for Instagram: turn a wide photo into a swipeable panorama",
+      summary:
+        "Split a wide photo into equal pieces so it flows seamlessly as you swipe on Instagram. Pieces download as a numbered ZIP.",
+      link: "https://www.pdfplatform.app/en/tools/split-image-for-instagram",
+    },
+    keywords: {
+      tr: ["instagram fotoğraf bölme", "instagram panorama"],
+      en: ["split image for instagram", "instagram panorama"],
+      tagsTr: ["instagram fotoğraf bölme", "instagram panorama", "fotoğrafı parçalara böl", "instagram grid", "kaydırmalı gönderi"],
+      tagsEn: ["split image for instagram", "instagram panorama", "split photo into parts", "instagram grid", "carousel split"],
+    },
+  },
+  {
+    id: "toplu-resim-boyutlandirma",
+    tr: {
+      title: "Toplu Resim Boyutlandırma: çok fotoğrafı tek seferde küçült",
+      summary:
+        "Onlarca fotoğrafı tek seferde küçült, JPG ya da WebP'ye çevir, istersen filigran ekle; sonuç tek ZIP. Tek fotoğraf ücretsiz, çok fotoğrafı tek seferde işlemek Pro. Fotoğrafların cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/toplu-resim-boyutlandirma",
+    },
+    en: {
+      title: "Batch Resize Images: shrink many photos at once",
+      summary:
+        "Shrink dozens of photos in one go, convert to JPG or WebP, optionally add a watermark and get one ZIP. One photo is free; many at once is Pro. Your photos stay on your device.",
+      link: "https://www.pdfplatform.app/en/tools/batch-resize-images",
+    },
+    keywords: {
+      tr: ["toplu resim boyutlandırma", "toplu resim küçültme"],
+      en: ["batch resize images", "bulk image resize"],
+      tagsTr: ["toplu resim boyutlandırma", "toplu resim küçültme", "toplu fotoğraf düzenleme", "toplu filigran", "toplu resim çevirme"],
+      tagsEn: ["batch resize images", "bulk image resize", "resize many photos", "batch watermark", "bulk convert images"],
+    },
+  },
+  {
+    id: "raw-jpg-cevirme",
+    tr: {
+      title: "RAW JPG Çevirme: CR2, NEF, ARW dosyasından hazır JPG'yi çıkar",
+      summary:
+        "RAW dosyasını açacak program yok mu? Kameranın içine koyduğu JPG önizlemeyi çıkarırız; RAW'ı yeniden işlemez. Tek dosya ücretsiz. Dosyan cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/raw-jpg-cevirme",
+    },
+    en: {
+      title: "RAW to JPG: extract the ready JPG from CR2, NEF or ARW files",
+      summary:
+        "No program to open a RAW file? We extract the JPG preview the camera embedded; it does not reprocess the RAW. One file is free. Your file stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/raw-to-jpg",
+    },
+    keywords: {
+      tr: ["raw jpg çevirme", "cr2 jpg çevirme"],
+      en: ["raw to jpg", "cr2 to jpg"],
+      tagsTr: ["raw jpg çevirme", "cr2 jpg çevirme", "nef jpg çevirme", "arw jpg çevirme", "dng jpg çevirme"],
+      tagsEn: ["raw to jpg", "cr2 to jpg", "nef to jpg", "arw to jpg", "dng to jpg"],
+    },
+  },
+  {
+    id: "fotograf-baski-boyutu",
+    tr: {
+      title: "Fotoğraf Baskı Boyutu: 10×15, 13×18, A4 için 300 DPI hazırla",
+      summary:
+        "Fotoğrafı baskıya vermeden önce 10×15, 13×18 ya da A4 kâğıda 300 DPI oturt; kâğıdı doldur ya da tamamı görünsün. Tek fotoğraf ücretsiz. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/fotograf-baski-boyutu",
+    },
+    en: {
+      title: "Photo Print Sizes: prepare for 10x15, 13x18 or A4 at 300 DPI",
+      summary:
+        "Fit your photo to 10x15, 13x18 or A4 paper at 300 DPI before printing: fill the paper or show it all. One photo is free. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/photo-print-sizes",
+    },
+    keywords: {
+      tr: ["fotoğraf baskı boyutu", "10x15 fotoğraf"],
+      en: ["photo print sizes", "10x15 photo print"],
+      tagsTr: ["fotoğraf baskı boyutu", "10x15 fotoğraf", "fotoğraf ebatları", "baskıya hazırla", "fotoğrafı 300 dpi yap"],
+      tagsEn: ["photo print sizes", "10x15 photo print", "print size photo", "prepare for print", "300 dpi photo"],
+    },
+  },
+  {
+    id: "vesikalik-fotograf-baski-sayfasi",
+    tr: {
+      title: "Vesikalık Fotoğraf Baskı Sayfası: tek fotoğrafı 10×15 ya da A4'e diz",
+      summary:
+        "Hazır vesikalık fotoğrafını seçtiğin ebatta çoğalt, 10×15 ya da A4 kâğıda kesim çizgileriyle diz; sayfa 300 DPI. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/vesikalik-fotograf-baski-sayfasi",
+    },
+    en: {
+      title: "Passport Photo Print Sheet: tile one photo on 10x15 or A4",
+      summary:
+        "Multiply your ready ID photo at the size you choose and tile it on 10x15 or A4 with cut lines at 300 DPI. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/passport-photo-print-sheet",
+    },
+    keywords: {
+      tr: ["vesikalık fotoğraf", "vesikalık baskı sayfası"],
+      en: ["passport photo sheet", "id photo print"],
+      tagsTr: ["vesikalık fotoğraf", "vesikalık baskı sayfası", "biyometrik fotoğraf", "vesikalık dizme", "fotoğraf çoğaltma"],
+      tagsEn: ["passport photo sheet", "id photo print", "biometric photo", "tile id photos", "photo sheet"],
+    },
+  },
+  {
+    id: "seffaf-imza-yapma",
+    tr: {
+      title: "Şeffaf İmza Yapma: kâğıttaki imzanı şeffaf PNG'ye çevir",
+      summary:
+        "Beyaz kâğıda attığın imzanın fotoğrafını çek; kâğıdı siler, imzanı şeffaf PNG yapar, mürekkep rengini seçersin. Fotoğrafın cihazından çıkmaz.",
+      link: "https://www.pdfplatform.app/tools/seffaf-imza-yapma",
+    },
+    en: {
+      title: "Transparent Signature Maker: turn a paper signature into a transparent PNG",
+      summary:
+        "Photograph your signature on white paper; the paper is removed and the signature becomes a transparent PNG in the ink colour you choose. Your photo stays on your device.",
+      link: "https://www.pdfplatform.app/en/tools/transparent-signature-maker",
+    },
+    keywords: {
+      tr: ["şeffaf imza yapma", "imza arka plan silme"],
+      en: ["transparent signature", "signature png"],
+      tagsTr: ["şeffaf imza yapma", "imza arka plan silme", "imza png", "imza şeffaflaştırma", "islak imza dijital"],
+      tagsEn: ["transparent signature", "signature png", "remove signature background", "signature maker", "digital signature image"],
+    },
+  },
+  {
+    id: "toplu-dosya-adi-degistirme",
+    tr: {
+      title: "Toplu Dosya Adı Değiştirme: IMG adlarını sırayla yeniden adlandır",
+      summary:
+        "IMG_4821 gibi adları tatil-001, tatil-002 düzenine çevir. Dosyalar olduğu gibi kalır, yalnız adları değişir.",
+      link: "https://www.pdfplatform.app/tools/toplu-dosya-adi-degistirme",
+    },
+    en: {
+      title: "Batch Rename Files: number your files in order",
+      summary:
+        "Turn names like IMG_4821 into holiday-001, holiday-002. The files stay as they are; only the names change.",
+      link: "https://www.pdfplatform.app/en/tools/batch-rename-files",
+    },
+    keywords: {
+      tr: ["toplu dosya adı değiştirme", "dosya adlandırma"],
+      en: ["batch rename files", "rename photos"],
+      tagsTr: ["toplu dosya adı değiştirme", "dosya adlandırma", "fotoğraf yeniden adlandırma", "sıralı numara verme"],
+      tagsEn: ["batch rename files", "rename photos", "bulk file renamer", "sequential numbering"],
+    },
+  },
+  {
+    id: "fotografa-telif-hakki-ekleme",
+    tr: {
+      title: "Fotoğrafa Telif Hakkı Ekleme: adını dosyanın içine yaz",
+      summary:
+        "Teslim edeceğin fotoğrafın içine adını ve telif notunu göm. Bu not kaynağı gösterir, hukuki koruma sağlamaz.",
+      link: "https://www.pdfplatform.app/tools/fotografa-telif-hakki-ekleme",
+    },
+    en: {
+      title: "Add Copyright to Photo: write your name inside the file",
+      summary:
+        "Embed your name and copyright note in the photos you deliver. The note shows the source; it is not legal protection.",
+      link: "https://www.pdfplatform.app/en/tools/add-copyright-to-photo",
+    },
+    keywords: {
+      tr: ["fotoğrafa telif ekleme", "telif hakkı yazma"],
+      en: ["add copyright to photo", "copyright metadata"],
+      tagsTr: ["fotoğrafa telif ekleme", "telif hakkı yazma", "exif telif", "fotoğrafçı adı ekleme"],
+      tagsEn: ["add copyright to photo", "copyright metadata", "photographer name", "exif copyright"],
+    },
+  },
+  {
+    id: "resimden-renk-bulma",
+    tr: {
+      title: "Resimden Renk Bulma: fotoğrafın renk kodlarını çıkar",
+      summary:
+        "Fotoğraftaki baskın 3 ile 10 rengi HEX kodu ve yüzdesiyle gör; paleti PNG olarak indir.",
+      link: "https://www.pdfplatform.app/tools/resimden-renk-bulma",
+    },
+    en: {
+      title: "Color Palette from Image: get the colour codes of a photo",
+      summary:
+        "See the 3 to 10 dominant colours with HEX codes and percentages, and download the palette as PNG.",
+      link: "https://www.pdfplatform.app/en/tools/color-palette-from-image",
+    },
+    keywords: {
+      tr: ["resimden renk bulma", "renk paleti"],
+      en: ["color palette from image", "hex color finder"],
+      tagsTr: ["resimden renk bulma", "renk paleti", "hex kodu bulma", "fotoğraftan renk"],
+      tagsEn: ["color palette from image", "hex color finder", "extract colors", "palette generator"],
+    },
+  },
+  {
+    id: "kontak-sayfasi",
+    tr: {
+      title: "Kontak Sayfası: fotoğrafları dosya adlarıyla tek PDF'e diz",
+      summary:
+        "Çekimin fotoğraflarını küçük önizlemeler ve dosya adlarıyla A4 PDF sayfalarına diz; müşteri adıyla seçsin.",
+      link: "https://www.pdfplatform.app/tools/kontak-sayfasi",
+    },
+    en: {
+      title: "Contact Sheet Maker: line up photos with file names in one PDF",
+      summary:
+        "Lay out a shoot as thumbnails with file names on A4 PDF pages so a client can pick by name.",
+      link: "https://www.pdfplatform.app/en/tools/contact-sheet-maker",
+    },
+    keywords: {
+      tr: ["kontak sayfası", "fotoğraf dizini"],
+      en: ["contact sheet maker", "photo index pdf"],
+      tagsTr: ["kontak sayfası", "fotoğraf dizini", "fotoğrafları tek sayfaya", "contact sheet"],
+      tagsEn: ["contact sheet maker", "photo index pdf", "thumbnail sheet", "proof sheet"],
+    },
+  },
+  {
+    id: "resim-dpi-degistirme",
+    tr: {
+      title: "Resim DPI Değiştirme: dosyaya 300 DPI yaz",
+      summary:
+        "Matbaa 300 DPI mı istedi? Dosyanın DPI bilgisini gör ve değiştir; piksel sayısı ve kalite aynı kalır.",
+      link: "https://www.pdfplatform.app/tools/resim-dpi-degistirme",
+    },
+    en: {
+      title: "Change Image DPI: set 300 DPI on your file",
+      summary:
+        "Printer asked for 300 DPI? See and change the DPI value; pixel count and quality stay the same.",
+      link: "https://www.pdfplatform.app/en/tools/change-image-dpi",
+    },
+    keywords: {
+      tr: ["resim dpi değiştirme", "300 dpi yapma"],
+      en: ["change image dpi", "set 300 dpi"],
+      tagsTr: ["resim dpi değiştirme", "300 dpi yapma", "dpi ayarlama", "fotoğraf dpi"],
+      tagsEn: ["change image dpi", "set 300 dpi", "dpi converter", "photo dpi"],
+    },
+  },
+  {
+    id: "resim-baski-kalitesi-kontrol",
+    tr: {
+      title: "Resim Baskı Kalitesi Kontrolü: hangi boyutta net basılır",
+      summary:
+        "Baskıya vermeden önce fotoğrafın 10×15'ten 30×40'a net, iyi ya da bulanık basılacağını gör.",
+      link: "https://www.pdfplatform.app/tools/resim-baski-kalitesi-kontrol",
+    },
+    en: {
+      title: "Print Quality Check: which size will print sharp",
+      summary:
+        "Before ordering, see whether your photo prints sharp, fine or blurry from 10×15 to 30×40.",
+      link: "https://www.pdfplatform.app/en/tools/print-quality-check",
+    },
+    keywords: {
+      tr: ["baskı kalitesi kontrolü", "fotoğraf basılır mı"],
+      en: ["print quality check", "can i print this photo"],
+      tagsTr: ["baskı kalitesi kontrolü", "fotoğraf basılır mı", "çözünürlük kontrol", "poster baskı"],
+      tagsEn: ["print quality check", "can i print this photo", "resolution checker", "poster print"],
+    },
+  },
+  {
+    id: "kupa-baski-hazirlama",
+    tr: {
+      title: "Kupa ve Magnet Baskı Hazırlama: fotoğrafı ürün ölçüsüne getir",
+      summary:
+        "Kupa, magnet, rozet, yastık, tişört ya da kanvas için ölçüyü seç; taşma payı ve güvenli alanı gör.",
+      link: "https://www.pdfplatform.app/tools/kupa-baski-hazirlama",
+    },
+    en: {
+      title: "Mug Print Size: fit your photo to the product",
+      summary:
+        "Pick the size for mug, magnet, badge, cushion, T-shirt or canvas and see bleed and safe area.",
+      link: "https://www.pdfplatform.app/en/tools/mug-print-size",
+    },
+    keywords: {
+      tr: ["kupa baskı ölçüsü", "fotoğraflı kupa"],
+      en: ["mug print size", "photo mug template"],
+      tagsTr: ["kupa baskı ölçüsü", "fotoğraflı kupa", "magnet baskı hazırlama", "tişört baskı"],
+      tagsEn: ["mug print size", "photo mug template", "magnet print", "sublimation template"],
+    },
+  },
+  {
+    id: "magnet-baski-sayfasi",
+    tr: {
+      title: "Magnet ve Etiket Baskı Sayfası: tek kâğıda çoğalt",
+      summary:
+        "Magnet, etiket ve rozetleri tek kâğıda sığdığı kadar çoğalt; köşe kesim işaretli PDF al.",
+      link: "https://www.pdfplatform.app/tools/magnet-baski-sayfasi",
+    },
+    en: {
+      title: "Magnet and Sticker Print Sheet: fill one page",
+      summary:
+        "Repeat magnets, stickers and badges to fill a sheet and get a PDF with corner cut marks.",
+      link: "https://www.pdfplatform.app/en/tools/magnet-sticker-print-sheet",
+    },
+    keywords: {
+      tr: ["magnet baskı sayfası", "etiket baskı"],
+      en: ["magnet print sheet", "sticker sheet maker"],
+      tagsTr: ["magnet baskı sayfası", "etiket baskı", "sticker sayfası", "a4 magnet"],
+      tagsEn: ["magnet print sheet", "sticker sheet maker", "label print page", "cut marks"],
+    },
+  },
+  {
+    id: "tasma-payi-verme",
+    tr: {
+      title: "Taşma Payı Ekleme: kesimde beyaz kenar kalmasın",
+      summary:
+        "Matbaa işinde kesim boyutunun dışına taşma payı ekle; fotoğrafla ya da aynalayarak doldur.",
+      link: "https://www.pdfplatform.app/tools/tasma-payi-verme",
+    },
+    en: {
+      title: "Add Bleed to Image: no white edges after cutting",
+      summary:
+        "Add bleed beyond the trim size, filled with the photo or mirrored edges.",
+      link: "https://www.pdfplatform.app/en/tools/add-bleed-to-image",
+    },
+    keywords: {
+      tr: ["taşma payı ekleme", "bleed ekleme"],
+      en: ["add bleed to image", "bleed margin"],
+      tagsTr: ["taşma payı ekleme", "bleed ekleme", "matbaa kesim payı", "davetiye baskı"],
+      tagsEn: ["add bleed to image", "bleed margin", "print bleed", "trim size"],
+    },
+  },
+  {
+    id: "belge-fotografi-duzeltme",
+    tr: {
+      title: "Belge Fotoğrafı Düzeltme: eğri çekilen evrakı düzleştir",
+      summary:
+        "Masada eğri çektiğin belgenin dört köşesini işaretle; perspektif düzelsin, okunur belge çıksın.",
+      link: "https://www.pdfplatform.app/tools/belge-fotografi-duzeltme",
+    },
+    en: {
+      title: "Straighten Document Photo: flatten a skewed page",
+      summary:
+        "Mark the four corners of a tilted page; perspective is corrected into a readable document.",
+      link: "https://www.pdfplatform.app/en/tools/straighten-document-photo",
+    },
+    keywords: {
+      tr: ["belge fotoğrafı düzeltme", "eğri belge düzeltme"],
+      en: ["straighten document photo", "perspective correction"],
+      tagsTr: ["belge fotoğrafı düzeltme", "eğri belge düzeltme", "perspektif düzeltme", "evrak tarama"],
+      tagsEn: ["straighten document photo", "perspective correction", "deskew document", "scan from photo"],
+    },
+  },
+  {
+    id: "urun-fotografi-hazirlama",
+    tr: {
+      title: "Ürün Fotoğrafı Hazırlama: beyaz zeminli kare ürün görseli",
+      summary:
+        "Düz zemini beyaza çevir, ürünü kare tuvale ortala. Tek ürün ücretsiz; çok ürünü birlikte işlemek Pro.",
+      link: "https://www.pdfplatform.app/tools/urun-fotografi-hazirlama",
+    },
+    en: {
+      title: "Product Photo Maker: square product shot on white",
+      summary:
+        "Turn a plain backdrop white and centre the product on a square canvas. One product is free; batches are Pro.",
+      link: "https://www.pdfplatform.app/en/tools/product-photo-maker",
+    },
+    keywords: {
+      tr: ["ürün fotoğrafı hazırlama", "beyaz zemin yapma"],
+      en: ["product photo maker", "white background product"],
+      tagsTr: ["ürün fotoğrafı hazırlama", "beyaz zemin yapma", "e-ticaret fotoğrafı", "ürün görseli"],
+      tagsEn: ["product photo maker", "white background product", "ecommerce photo", "square product image"],
     },
   },
   {
@@ -1370,6 +2126,27 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
       en: ["portrait to landscape pdf"],
       tagsTr: ["dikey pdf yatay yapma"],
       tagsEn: ["portrait to landscape pdf"],
+    },
+  },
+  {
+    id: "pdf-tablo-buyut",
+    tr: {
+      title: "PDF Tablo Büyüt: Küçük yazılı tabloyu sayfayı dolduracak şekilde büyüt",
+      summary:
+        "Küçük yazılı tabloyu sayfayı dolduracak şekilde büyüt; dikey ya da yatay seç. Dosyan bize gelir, iş bitince bizden silinir. Ücretli planda açılır.",
+      link: "https://www.pdfplatform.app/tools/pdf-tablo-buyut",
+    },
+    en: {
+      title: "Enlarge PDF Table: Make a small-print table fill the page",
+      summary:
+        "Make a small-print table fill the page, portrait or landscape. Your file comes to us and is deleted from our side when the job is done. Paid plan required.",
+      link: "https://www.pdfplatform.app/en/tools/enlarge-pdf-table",
+    },
+    keywords: {
+      tr: ["pdf tablo yazısı büyütme"],
+      en: ["enlarge text in pdf table"],
+      tagsTr: ["pdf tablo büyütme"],
+      tagsEn: ["enlarge pdf table"],
     },
   },
   {

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <!-- Pinterest site doğrulama (claim). Tüm prerender sayfalarda; Pinterest ana sayfayı okur. -->
+    <meta name="p:domain_verify" content="4d2ff89418f6e0e09f7856f276c42ad3" />
+    <script>
+      // Bakım modu ipucu (localStorage, 5dk TTL) varsa prerender içeriğini GÖRSEL gizle.
+      // React mount edip MaintenancePage gösterene kadar "landing bir an görünüp kaybolma"
+      // (flicker) olmasın. İçerik DOM'da kalır (yalnızca visibility:hidden) → SEO/crawler etkilenmez.
+      try {
+        var h = JSON.parse(localStorage.getItem("nb-maintenance-mode-hint") || "null");
+        if (h && h.active === true && typeof h.ts === "number" && Date.now() - h.ts < 300000) {
+          document.documentElement.className += " nb-maint";
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="application-name" content="PDF Platform" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PDF Platform" />
+    <meta name="msapplication-TileColor" content="#0f172a" />
+    <title>Fitting a Photo to 4x6 and A4 Paper Before Printing</title>
+    <meta name="description" content="Fill the paper or show the whole picture? How the two layouts differ, why 300 DPI matters and what the small-photo warning is telling you." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.pdfplatform.app/en/blog/get-a-photo-ready-for-4x6-and-a4-prints" />
+    <!-- Blog beslemesi: okuyucular ve otomasyon araçları bu satırdan bulur. -->
+    <link rel="alternate" type="application/rss+xml" title="PDF Platform Blog" href="https://www.pdfplatform.app/en/rss.xml" />
+    <!-- Çok dilli: TR (öneksiz) + EN (/en/) karşılıklı hreflang; x-default = TR. -->
+    <link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/fotograf-baski-boyutlari-10x15-13x18-a4-hazirlama-300-dpi" />
+    <link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/get-a-photo-ready-for-4x6-and-a4-prints" />
+    <link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/fotograf-baski-boyutlari-10x15-13x18-a4-hazirlama-300-dpi" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PDF Platform" />
+    <meta property="og:title" content="Fitting a Photo to 4x6 and A4 Paper Before Printing" />
+    <meta property="og:description" content="Fill the paper or show the whole picture? How the two layouts differ, why 300 DPI matters and what the small-photo warning is telling you." />
+    <meta property="og:image" content="https://www.pdfplatform.app/en/covers/get-a-photo-ready-for-4x6-and-a4-prints.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fitting a Photo to 4x6 and A4 Paper Before Printing" />
+    <meta property="og:url" content="https://www.pdfplatform.app/en/blog/get-a-photo-ready-for-4x6-and-a4-prints" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="tr_TR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@nbglobalstudio" />
+    <meta name="twitter:creator" content="@nbglobalstudio" />
+    <meta name="twitter:title" content="Fitting a Photo to 4x6 and A4 Paper Before Printing" />
+    <meta name="twitter:description" content="Fill the paper or show the whole picture? How the two layouts differ, why 300 DPI matters and what the small-photo warning is telling you." />
+    <meta name="twitter:image" content="https://www.pdfplatform.app/en/covers/get-a-photo-ready-for-4x6-and-a4-prints.png" />
+    <meta name="twitter:image:alt" content="Fitting a Photo to 4x6 and A4 Paper Before Printing" />
+    <!-- Yazı tipleri sitenin kendi sunucusundan gelir (üçüncü tarafa IP gitmez). Yalnızca ilk ekranda görünen Inter önceden yüklenir. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-wght-normal.woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <style>
+      /* Anlık koyu zemin: React yüklenene dek beyaz "flash" olmaz (uygulama bg ile aynı). */
+      html,body{margin:0;background:#0f172a}
+      /* Prerender içeriği YALNIZCA arama motorları / JS'siz botlar için DOM'da durur;
+         kullanıcıya görsel olarak GÖSTERİLMEZ (flash/FOUC önlenir). React hidrasyonunda
+         zaten gerçek arayüzle değiştirilir. SEO KAYBI YOK: metin DOM'da + erişilebilirlik
+         ağacında kalır; Google JS render edince gerçek sayfayı görür (sr-only/clip tekniği). */
+      .seo-prerender{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+    </style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.pdfplatform.app/#website","name":"PDF Platform","url":"https://www.pdfplatform.app","inLanguage":"en-US","description":"PDF to Word, merge, compress, PDF to JPG, edit and 112 tools in total. Free, no sign-up; merge runs in your browser and your files never leave your device.","publisher":{"@id":"https://www.pdfplatform.app/#organization"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://www.pdfplatform.app/#organization","name":"PDF Platform","url":"https://www.pdfplatform.app","logo":{"@type":"ImageObject","url":"https://www.pdfplatform.app/icons/icon-512.png","width":512,"height":512},"description":"Professional PDF merge, convert, compress, and edit platform — built for business document workflows.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","availableLanguage":["Turkish","English"]},"sameAs":["https://www.instagram.com/pdfplatformapp","https://www.facebook.com/pdfplatform","https://x.com/pdfplatformapp","https://www.linkedin.com/company/pdfplatform","https://www.youtube.com/@pdfplatformapp","https://www.tiktok.com/@pdfplatformapp","https://tr.pinterest.com/pdfplatformapp"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PDF Platform","item":"https://www.pdfplatform.app/en"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.pdfplatform.app/en/blog"},{"@type":"ListItem","position":3,"name":"Fitting a Photo to 4x6 and A4 Paper Before Printing","item":"https://www.pdfplatform.app/en/blog/get-a-photo-ready-for-4x6-and-a4-prints"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Fitting a Photo to 4x6 and A4 Paper Before Printing","description":"Fill the paper or show the whole picture? How the two layouts differ, why 300 DPI matters and what the small-photo warning is telling you.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","mainEntityOfPage":"https://www.pdfplatform.app/en/blog/get-a-photo-ready-for-4x6-and-a4-prints","author":{"@type":"Organization","name":"PDF Platform","@id":"https://www.pdfplatform.app/#organization"},"publisher":{"@id":"https://www.pdfplatform.app/#organization"},"image":"https://www.pdfplatform.app/en/covers/get-a-photo-ready-for-4x6-and-a4-prints.png"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Fitting a Photo to 4x6 and A4 Paper Before Printing","description":"Fill the paper or show the whole picture? How the two layouts differ, why 300 DPI matters and what the small-photo warning is telling you.","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"name":"Add the photo","text":"Drop the photo or photos to print."},{"@type":"HowToStep","position":2,"name":"Choose the paper","text":"Pick the size, orientation and layout; check the preview."},{"@type":"HowToStep","position":3,"name":"Prepare for print","text":"Press «Prepare for print» and download the 300 DPI JPG."}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I prepare a photo for a print lab?","acceptedAnswer":{"@type":"Answer","text":"Choose the paper size (for example 4x6 or 10×15 cm), set the layout and press «Prepare for print». The output is a 300 DPI JPG."}},{"@type":"Question","name":"What is the difference between fill and show everything?","acceptedAnswer":{"@type":"Answer","text":"Fill covers the paper with no margin and may crop edges; show everything keeps the whole picture and may leave blank bars."}},{"@type":"Question","name":"What if my photo is small?","acceptedAnswer":{"@type":"Answer","text":"The tool warns you; a small photo can print soft at a large size."}}]}</script>
+  </head>
+  <body>
+    <div id="root"><main class="seo-prerender"><h1>Fitting a Photo to 4x6 and A4 Paper Before Printing</h1><p class="seo-intro">A phone photo rarely matches paper proportions. Decide what happens to the edges before the lab decides for you.</p><figure class="seo-cover"><img src="/en/covers/get-a-photo-ready-for-4x6-and-a4-prints.png" width="1200" height="630" loading="lazy" decoding="async" alt="Fitting a Photo to 4x6 and A4 Paper Before Printing" /></figure><article class="seo-article"><p class="seo-lead">Photos from a phone usually have a different shape than photo paper. A lab will deal with the mismatch its own way, which may not be what you wanted. Choose the paper yourself and fit the picture to it first.</p><h2>Two ways to fit</h2><ul><li>Fill the paper: no blank margins; if the shapes differ, the overflowing edges are cut off.</li><li>Show everything: the whole picture is visible and there may be blank bars at the sides.</li></ul><h2>Sizes and resolution</h2><p>Ready sizes run from 9×13 cm up to A3, including 10×15, 13×18, 20×30 and A4. The output is a 300 DPI JPG with the DPI value written in the file.</p><h2>The small-photo warning</h2><p>If the picture is too small to print well at your chosen size, the tool warns you. Do not ignore it: a small photo on large paper looks soft.</p><h2>Preparing the file</h2><ol><li><strong>Add the photo:</strong> Drop the photo or photos to print.</li><li><strong>Choose the paper:</strong> Pick the size, orientation and layout; check the preview.</li><li><strong>Prepare for print:</strong> Press «Prepare for print» and download the 300 DPI JPG.</li></ol><p><a href="/en/tools/photo-print-sizes"><strong>Photo Print Size</strong> — Fits a photo to a paper size at 300 DPI, on your own device.</a></p><h2>Which layout to pick</h2><p>For group shots and portraits, «show everything» is safer because no one&#39;s head gets cut at the edge. For scenery, «fill the paper» usually looks better.</p><h2>Free or Pro</h2><p>One photo is free; preparing many at once is a Pro feature.</p><p>If your print shop publishes its own sizes, trust those. Dimensions can vary by a few millimetres between labs.</p></article><nav aria-label="Related PDF tools" class="seo-related-tools"><h2>PDF Tools for This Task</h2><ul><li><a href="/en/tools/photo-print-sizes">Photo Print Sizes</a></li><li><a href="/en/tools/print-quality-check">Print Quality Check</a></li><li><a href="/en/tools/change-image-dpi">Change Image DPI</a></li></ul></nav><nav aria-label="Related guides" class="seo-related-guides"><h2>Related Guides</h2><ul><li><a href="/en/blog/change-image-dpi-without-losing-quality">DPI Is a Label, Not a Quality Setting</a></li><li><a href="/en/blog/photo-resolution-and-dpi-for-printing">300 DPI Explained: Pixels Needed to Print a Photo</a></li><li><a href="/en/blog/what-is-bleed-and-how-to-add-it">Bleed in Printing: Why Art Must Run Past the Cut</a></li></ul></nav><section aria-label="Frequently asked questions" class="seo-faq"><h2>Frequently Asked Questions</h2><div class="seo-faq-item"><h3>How do I prepare a photo for a print lab?</h3><p>Choose the paper size (for example 4x6 or 10×15 cm), set the layout and press «Prepare for print». The output is a 300 DPI JPG.</p></div><div class="seo-faq-item"><h3>What is the difference between fill and show everything?</h3><p>Fill covers the paper with no margin and may crop edges; show everything keeps the whole picture and may leave blank bars.</p></div><div class="seo-faq-item"><h3>What if my photo is small?</h3><p>The tool warns you; a small photo can print soft at a large size.</p></div></section><nav aria-label="Site sections" class="seo-sitenav"><h2>Site Map</h2><ul><li><a href="/en">Home — All PDF Tools</a></li><li><a href="/en/blog">Blog — PDF Guides</a></li><li><a href="/en/pricing">Pricing and Plans</a></li><li><a href="/en/pdf-api">PDF &amp; AI API</a></li><li><a href="/en/pdf-api/docs">API Documentation</a></li><li><a href="/en/about">About</a></li><li><a href="/en/terms">Terms of Service</a></li><li><a href="/en/privacy">Privacy Policy</a></li><li><a href="/en/kvkk">KVKK Notice</a></li></ul></nav></main></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

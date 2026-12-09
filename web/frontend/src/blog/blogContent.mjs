@@ -11,6 +11,8 @@ import { CV_PROFESSION_POSTS } from "./blogContentCv3.mjs";
 import { QR_TOC_POSTS } from "./blogContentQrToc.mjs";
 import { TIFF_POSTS } from "./blogContentTiff.mjs";
 import { YATAY_POSTS } from "./blogContentYatay.mjs";
+import { TABLO_POSTS } from "./blogContentTablo.mjs";
+import { FOTO_POSTS } from "./blogContentFoto.mjs";
 import { PDF_HEDEF_POSTS } from "./blogContentPdfHedef.mjs";
 
 export const BLOG_BASE = "/blog";
@@ -25,6 +27,8 @@ export const BLOG_POSTS = [
   ...QR_TOC_POSTS,
   ...TIFF_POSTS,
   ...YATAY_POSTS,
+  ...TABLO_POSTS,
+  ...FOTO_POSTS,
   ...PDF_HEDEF_POSTS,
   post(
     {
@@ -5940,7 +5944,7 @@ export const BLOG_POSTS = [
       tool: "/tools/gorsel-boyutlandir",
     },
     {
-      title: "Görsel Boyutlandırma: Sosyal Medya Piksel Ölçüleri 2026",
+      title: "Fotoğraf Boyutlandırma: Sosyal Medya Piksel Ölçüleri 2026",
       description:
         "Instagram, Facebook, X, LinkedIn ve YouTube için güncel görsel ölçüleri ve bir resmi kalitesini bozmadan istediğiniz piksel ölçüsüne getirmenin en kolay yolu.",
       excerpt:
@@ -5954,27 +5958,27 @@ export const BLOG_POSTS = [
         { t: "h2", x: "2026 sosyal medya görsel ölçüleri" },
         { t: "ul", items: [
           "Instagram gönderi (kare): 1080 × 1080 px",
-          "Instagram gönderi (dikey, 4:5): 1080 × 1350 px — akışta en çok yer kaplayan oran",
+          "Instagram gönderi (dikey): 1080 × 1350 px (4:5) ya da 1080 × 1440 px (3:4) — akışta en çok yer kaplayan oran 3:4",
           "Instagram hikâye ve Reels: 1080 × 1920 px (9:16)",
           "Facebook paylaşım görseli: 1200 × 630 px",
           "Facebook kapak fotoğrafı: 851 × 315 px",
           "X (Twitter) gönderi görseli: 1600 × 900 px — kapak/başlık: 1500 × 500 px",
-          "LinkedIn gönderi (kare): 1200 × 1200 px — şirket kapağı: 1128 × 191 px",
-          "YouTube küçük resmi: 1280 × 720 px — kanal başlığı: 2560 × 1440 px",
+          "LinkedIn gönderi görseli: 1200 × 627 px — şirket kapağı: 1512 × 256 px — profil kapağı: 1584 × 396 px",
+          "YouTube küçük resmi: 3840 × 2160 px — kanal başlığı: 2560 × 1440 px",
           "Site link önizlemesi (OG görseli): 1200 × 630 px",
         ] },
         { t: "tip", x: "Tek bir görselle birden çok platforma çıkacaksanız 1080 × 1350 (4:5) ile başlayın: kareye de 9:16'ya da temiz kırpılır." },
 
-        { t: "h2", x: "Üç farklı yol: Doldur, Sığdır, Esnet" },
+        { t: "h2", x: "Üç farklı yol: Kenarları kes, Boşluk ekle, Esneterek sığdır" },
         { t: "p", x: "Görselinizin oranı hedef ölçüyle aynı değilse bir karar vermek gerekir. Üç yol vardır:" },
         { t: "ul", items: [
-          "Doldur (kırp): Ölçüyü tam doldurur, taşan kenarlar ortadan kırpılır. Fotoğraflar için en doğal seçim.",
-          "Sığdır (boşluk ekle): Görselin tamamı görünür, artan yerler seçtiğiniz renkle dolar. Ürün görseli, logo ve afiş gibi hiçbir yeri kesilmemesi gerekenler için.",
-          "Esnet: Oranı bozarak tam ölçüye çeker. Yüz ve metin içeren görsellerde kullanmayın — görüntü yayvanlaşır.",
+          "Kenarları kes: Ölçüyü tam doldurur, taşan kenarlar ortadan kırpılır. Fotoğraflar için en doğal seçim.",
+          "Boşluk ekle: Görselin tamamı görünür, artan yerler seçtiğiniz renkle dolar. Ürün görseli, logo ve afiş gibi hiçbir yeri kesilmemesi gerekenler için.",
+          "Esneterek sığdır: Oranı bozarak tam ölçüye çeker. Yüz ve metin içeren görsellerde kullanmayın — görüntü yayvanlaşır.",
         ] },
 
         { t: "h2", x: "Kalite nasıl korunur?" },
-        { t: "p", x: "Bir görseli küçültmek aslında yeniden örnekleme (resampling) işlemidir ve kullanılan süzgeç sonucu doğrudan belirler. Tarayıcıların yerleşik ölçeklemesi hızlıdır ama kabadır: ince çizgiler tırtıklanır, metinler bulanıklaşır. PDF Platform'un Görsel Boyutlandır aracı bunun yerine Lanczos ailesinden mks2013 süzgecini kullanır — ölçekleme ve keskinleştirmeyi birlikte yürütür, ince detaylar korunur." },
+        { t: "p", x: "Bir görseli küçültmek aslında yeniden örnekleme (resampling) işlemidir ve kullanılan süzgeç sonucu doğrudan belirler. Tarayıcıların yerleşik ölçeklemesi hızlıdır ama kabadır: ince çizgiler tırtıklanır, metinler bulanıklaşır. PDF Platform'un Fotoğraf Boyutlandır aracı bunun yerine Lanczos ailesinden mks2013 süzgecini kullanır — ölçekleme ve keskinleştirmeyi birlikte yürütür, ince detaylar korunur." },
         { t: "ul", items: [
           "Küçültürken kaynağınız ne kadar büyükse sonuç o kadar iyi olur; önce kırpın, sonra küçültün.",
           "Büyütme yeni detay yaratmaz. 600 piksel genişliğindeki bir görseli 1920 piksele çıkarmak onu netleştirmez; araç bu durumda sizi uyarır.",
@@ -5984,23 +5988,23 @@ export const BLOG_POSTS = [
         { t: "h2", x: "Adım adım: bir görseli istediğiniz ölçüye getirme" },
         { t: "steps", items: [
           { title: "Görseli ekleyin", x: "JPG, PNG veya WebP dosyanızı sürükleyip bırakın. Dosya cihazınızdan çıkmaz." },
-          { title: "Ölçüyü seçin", x: "Hazır sosyal medya ölçülerinden birini seçin ya da genişlik-yüksekliği kendiniz yazın. Oranı koru açıkken bir kenarı yazmanız yeter." },
-          { title: "Oturtma biçimini belirleyin", x: "Doldur, Sığdır ya da Esnet. Sığdır'da boşlukların rengini de seçebilirsiniz." },
-          { title: "Boyutlandırın ve indirin", x: "Biçim ve kaliteyi ayarlayıp Boyutlandır deyin; sonuç anında iner." },
+          { title: "Ölçüyü seçin", x: "Hazır sosyal medya ölçülerinden birini seçin ya da genişlik-yüksekliği kendiniz yazın. «Orantılı» açıkken bir kenarı yazmanız yeter." },
+          { title: "Oturtma biçimini belirleyin", x: "Kenarları kes, Boşluk ekle ya da Esneterek sığdır. «Boşluk ekle» seçeneğinde boşlukların rengini de seçebilirsiniz." },
+          { title: "Boyutlandırın ve indirin", x: "Boyutlandır deyin ve sonucu indirin. Fotoğraf, yüklediğiniz dosya türünde iner; türünü değiştirmek isterseniz Resim Dönüştürücü aracını kullanın." },
         ] },
-        { t: "cta", title: "Görsel Boyutlandır", x: "Bir görsel yükleyin — istediğiniz piksel ölçüsüne net biçimde gelsin.", btn: "Aracı aç", tool: "/tools/gorsel-boyutlandir" },
+        { t: "cta", title: "Fotoğraf Boyutlandır", x: "Bir görsel yükleyin — istediğiniz piksel ölçüsüne net biçimde gelsin.", btn: "Aracı aç", tool: "/tools/gorsel-boyutlandir" },
 
         { t: "h2", x: "Boyutlandırma mı, sıkıştırma mı?" },
         { t: "p", x: "İkisi farklı işlerdir ve sık karıştırılır. Boyutlandırma görselin piksel ölçüsünü değiştirir (1920 × 1080 gibi); sıkıştırma ise ölçüyü koruyup dosya boyutunu küçültür (MB). Çoğu zaman önce doğru ölçüye getirmek dosya boyutunu da ciddi biçimde düşürür; hâlâ büyükse sıkıştırma aracıyla devam edebilirsiniz." },
-        { t: "cta", title: "Görsel Sıkıştır", x: "Ölçü aynı kalsın, dosya boyutu küçülsün.", btn: "Aracı aç", tool: "/tools/gorsel-sikistir" },
+        { t: "cta", title: "Fotoğraf Sıkıştır", x: "Ölçü aynı kalsın, dosya boyutu küçülsün.", btn: "Aracı aç", tool: "/tools/gorsel-sikistir" },
 
         { t: "h2", x: "Gizlilik notu" },
         { t: "p", x: "Görsel boyutlandırma tamamen tarayıcınızda çalışır. Görseliniz sunucuya yüklenmez, internete hiç çıkmaz — işlem bilgisayarınızda ya da telefonunuzda yapılır." },
       ],
       faq: [
-        { q: "Görsel boyutu nasıl değiştirilir?", a: "Görselinizi Görsel Boyutlandır aracına ekleyin, istediğiniz genişlik ve yüksekliği yazın (ya da hazır bir sosyal medya ölçüsü seçin) ve Boyutlandır deyin. Sonuç anında indirilir; işlem cihazınızda yapılır." },
+        { q: "Görsel boyutu nasıl değiştirilir?", a: "Görselinizi Fotoğraf Boyutlandır aracına ekleyin, istediğiniz genişlik ve yüksekliği yazın (ya da hazır bir sosyal medya ölçüsü seçin) ve Boyutlandır deyin. Sonuç anında indirilir; işlem cihazınızda yapılır." },
         { q: "Instagram gönderi görseli kaç piksel olmalı?", a: "Kare gönderi için 1080 × 1080 piksel, dikey gönderi için 1080 × 1350 piksel, hikâye ve Reels için 1080 × 1920 piksel önerilir." },
-        { q: "Görseli oranını bozmadan boyutlandırabilir miyim?", a: "Evet. Oranı koru seçeneğiyle bir kenarı yazdığınızda diğeri otomatik hesaplanır. Sabit bir ölçüye oran bozulmadan oturması için Doldur (ortadan kırpar) veya Sığdır (boşluk ekler) modunu kullanın." },
+        { q: "Görseli oranını bozmadan boyutlandırabilir miyim?", a: "Evet. «Orantılı» seçeneğiyle bir kenarı yazdığınızda diğeri otomatik hesaplanır. Sabit bir ölçüye oran bozulmadan oturması için «Kenarları kes» (ortadan kırpar) veya «Boşluk ekle» seçeneğini kullanın." },
         { q: "Görseli büyütünce kalite artar mı?", a: "Hayır. Büyütme var olmayan detayı geri getiremez; yalnızca mevcut pikselleri esnetir. En iyi sonuç için mümkün olan en büyük kaynak görselden başlayın." },
         { q: "Boyutlandırma ile sıkıştırma arasındaki fark ne?", a: "Boyutlandırma piksel ölçüsünü (ör. 1920 × 1080) değiştirir; sıkıştırma ölçüyü koruyarak dosyanın MB cinsinden boyutunu küçültür." },
         { q: "Görselim sunucuya yüklenir mi?", a: "Hayır. İşlem tamamen tarayıcınızda yapılır; görseliniz internete gönderilmez." },
@@ -6009,7 +6013,7 @@ export const BLOG_POSTS = [
     {
       title: "Social Media Image Sizes for 2026, Hit Them Exactly",
       description:
-        "Current pixel sizes for Instagram, Facebook, X, LinkedIn and YouTube, plus how to resize with Fill, Fit or Stretch and keep images sharp.",
+        "Current pixel sizes for Instagram, Facebook, X, LinkedIn and YouTube, plus how to resize by cropping, adding bands or stretching and keep images sharp.",
       excerpt:
         "Upload an image at the wrong size and the platform decides how to crop it. Resize first, and you decide the framing and the sharpness yourself.",
       blocks: [
@@ -6019,24 +6023,24 @@ export const BLOG_POSTS = [
         { t: "h2", x: "Sizes for 2026" },
         { t: "ul", items: [
           "Instagram post (square): 1080 x 1080 px.",
-          "Instagram post (portrait, 4:5): 1080 x 1350 px, the tallest ratio the feed allows.",
+          "Instagram post (portrait): 1080 x 1350 px (4:5) or 1080 x 1440 px (3:4), the tallest ratio the feed keeps.",
           "Instagram story and Reels: 1080 x 1920 px (9:16).",
           "Facebook shared image: 1200 x 630 px.",
           "Facebook cover photo: 851 x 315 px.",
           "X (Twitter) in-stream image: 1600 x 900 px. Header: 1500 x 500 px.",
-          "LinkedIn post (square): 1200 x 1200 px. Company cover: 1128 x 191 px.",
-          "YouTube thumbnail: 1280 x 720 px. Channel banner: 2560 x 1440 px.",
+          "LinkedIn post image: 1200 x 627 px. Company cover: 1512 x 256 px. Profile cover: 1584 x 396 px.",
+          "YouTube thumbnail: 3840 x 2160 px. Channel banner: 2560 x 1440 px.",
           "Link preview image (OG image): 1200 x 630 px.",
         ] },
         { t: "tip", x: "Publishing one image across several platforms? Start from 1080 x 1350 (4:5), which crops cleanly to both square and 9:16." },
-        { t: "h2", x: "When the ratio does not match: Fill, Fit or Stretch" },
+        { t: "h2", x: "When the ratio does not match: Crop, Add bands or Stretch" },
         { t: "ul", items: [
-          "Fill (crop): fills the size exactly and crops overflowing edges from the centre. The natural choice for photos.",
-          "Fit (add padding): keeps the whole image visible and fills the gaps with a colour you choose. Best for product shots, logos and posters where nothing may be cut.",
+          "Crop the edges: fills the size exactly and crops overflowing edges from the centre. The natural choice for photos.",
+          "Add bands: keeps the whole image visible and fills the gaps with a colour you choose. Best for product shots, logos and posters where nothing may be cut.",
           "Stretch: pulls the image to the exact size and ignores the ratio. Avoid it for faces and text, because everything looks squashed.",
         ] },
         { t: "h2", x: "How sharpness is preserved" },
-        { t: "p", x: "Resizing is really resampling, and the filter decides the result. A browser's built-in scaling is fast but crude, so thin lines get jagged and text goes soft. The Resize Image tool uses the mks2013 filter from the Lanczos family, which scales and sharpens in one pass so fine detail survives." },
+        { t: "p", x: "Resizing is really resampling, and the filter decides the result. A browser's built-in scaling is fast but crude, so thin lines get jagged and text goes soft. The Resize Photo tool uses the mks2013 filter from the Lanczos family, which scales and sharpens in one pass so fine detail survives." },
         { t: "ul", items: [
           "The larger your source, the better the downscale, so crop first and then resize.",
           "Enlarging cannot create detail. Blowing a 600 px wide image up to 1920 px will not sharpen it, and the tool warns you when that happens.",
@@ -6045,21 +6049,21 @@ export const BLOG_POSTS = [
         { t: "h2", x: "Resize in four steps" },
         { t: "steps", items: [
           { title: "Add your image", x: "Drop in a JPG, PNG or WebP file. It never leaves your device." },
-          { title: "Choose the size", x: "Pick a ready-made social size or type a width and height yourself. With Keep aspect ratio on, one side is enough." },
-          { title: "Pick how it fits", x: "Fill, Fit or Stretch. In Fit mode you can also choose the padding colour." },
-          { title: "Resize and download", x: "Set the format and quality, click Resize, and the result downloads instantly." },
+          { title: "Choose the size", x: "Pick a ready-made social size or type a width and height yourself. With “Proportional” on, one side is enough." },
+          { title: "Pick how it fits", x: "Crop the edges, Add bands or Stretch. With “Add bands” you can also choose the padding colour." },
+          { title: "Resize and download", x: "Click Resize and download. The photo keeps the file type you uploaded; to change it, use the Image Converter tool." },
         ] },
-        { t: "cta", title: "Resize Image", x: "Upload an image and get it at exactly the pixel size you need, sharp.", btn: "Open the tool", tool: "/tools/gorsel-boyutlandir" },
+        { t: "cta", title: "Resize Photo", x: "Upload an image and get it at exactly the pixel size you need, sharp.", btn: "Open the tool", tool: "/tools/gorsel-boyutlandir" },
         { t: "h2", x: "Resizing is not compressing" },
         { t: "p", x: "These are two different jobs that often get mixed up. Resizing changes the pixel dimensions of an image, such as 1920 x 1080. Compressing keeps the dimensions and reduces the file size in MB. Getting the dimensions right usually cuts the file size a lot on its own, and if it is still too big, run it through the compressor next." },
-        { t: "cta", title: "Compress Image", x: "Keep the dimensions, shrink the file size.", btn: "Open the tool", tool: "/tools/gorsel-sikistir" },
+        { t: "cta", title: "Compress Photo", x: "Keep the dimensions, shrink the file size.", btn: "Open the tool", tool: "/tools/gorsel-sikistir" },
         { t: "h2", x: "Privacy" },
         { t: "p", x: "Resizing runs entirely in your browser. Your image is never uploaded and never reaches the internet, because the work happens on your computer or phone." },
       ],
       faq: [
-        { q: "How do I change an image's size?", a: "Add your image to the Resize Image tool, type the width and height you need (or pick a ready-made social size) and click Resize. The result downloads instantly and the work happens on your device." },
+        { q: "How do I change an image's size?", a: "Add your image to the Resize Photo tool, type the width and height you need (or pick a ready-made social size) and click Resize. The result downloads instantly and the work happens on your device." },
         { q: "What size should an Instagram post be?", a: "1080 x 1080 px for a square post, 1080 x 1350 px for a portrait post, and 1080 x 1920 px for stories and Reels." },
-        { q: "Can I resize without distorting the image?", a: "Yes. With Keep aspect ratio on, typing one side computes the other. To hit a fixed size without distortion, use Fill (centre crop) or Fit (adds padding)." },
+        { q: "Can I resize without distorting the image?", a: "Yes. With “Proportional” on, typing one side computes the other. To hit a fixed size without distortion, use “Crop the edges” (centre crop) or “Add bands” (adds padding)." },
         { q: "Does enlarging an image improve quality?", a: "No. Enlarging cannot bring back detail that is not there; it only stretches existing pixels. Start from the largest source image you have." },
         { q: "What is the difference between resizing and compressing?", a: "Resizing changes the pixel dimensions (for example 1920 x 1080). Compressing keeps the dimensions and reduces the file size in MB." },
         { q: "Is my image uploaded to a server?", a: "No. Everything runs in your browser, and your image is never sent to the internet." },
@@ -6715,7 +6719,7 @@ export const BLOG_POSTS = [
         { t: "p", x: "Dijital yükleme isteyen sistemlerde fotoğrafın hem piksel ölçüsü hem dosya boyutu tutmalıdır. Ölçüyü tutturmak için fotoğrafı yeniden boyutlandırabilir, dosya fazla büyükse ayrıca sıkıştırabilirsiniz." },
         { t: "p", x: "Şunu net söyleyelim: bir aracın fotoğrafı doğru piksel ölçüsüne getirmesi, fotoğrafın biyometrik şartları karşıladığı anlamına gelmez. Arka planın düz beyaz olması, yüzün merkezde ve belirli oranda olması, gözlerin açık ve ifadenin nötr olması gibi şartlar fotoğrafın çekimiyle ilgilidir. Ölçü aracı yalnızca ölçüyü ayarlar." },
 
-        { t: "cta", title: "Görsel Boyutlandır", x: "Fotoğrafı vize ve biyometrik başvuruların istediği piksel ölçüsüne getirin — hazır ölçülerle.", btn: "Aracı aç", tool: "/tools/gorsel-boyutlandir" },
+        { t: "cta", title: "Fotoğraf Boyutlandır", x: "Fotoğrafı vize ve biyometrik başvuruların istediği piksel ölçüsüne getirin — hazır ölçülerle.", btn: "Aracı aç", tool: "/tools/gorsel-boyutlandir" },
 
         { t: "h2", x: "Dosyayı tek PDF olarak toplama" },
         { t: "p", x: "Bazı başvuru merkezleri her belgeyi ayrı ister, bazıları tek dosya ister. Tek dosya isteniyorsa sıralama önemlidir; belgeleri listedeki sırayla dizin." },
@@ -6767,7 +6771,7 @@ export const BLOG_POSTS = [
         { t: "p", x: "The biometric photo is the most frequently rejected item. In Turkey the common size for ID cards, passports and driving licences is 50 x 60 mm, while Schengen and many other visa applications ask for 35 x 45 mm." },
         { t: "p", x: "Where a system wants a digital upload, both the pixel dimensions and the file size have to fit. You can resize the photo to hit the dimensions and compress it separately if the file is too large." },
         { t: "p", x: "To be clear, bringing a photo to the right pixel size does not make it biometrically compliant. A plain white background, a centred and correctly proportioned face, open eyes and a neutral expression all depend on how the photo was taken. A resizing tool only sets the size." },
-        { t: "cta", title: "Resize Image", x: "Bring a photo to the pixel dimensions visa and biometric applications ask for, using ready-made sizes.", btn: "Open the tool", tool: "/tools/gorsel-boyutlandir" },
+        { t: "cta", title: "Resize Photo", x: "Bring a photo to the pixel dimensions visa and biometric applications ask for, using ready-made sizes.", btn: "Open the tool", tool: "/tools/gorsel-boyutlandir" },
         { t: "h2", x: "Combining into one PDF" },
         { t: "p", x: "Some application centres want each document separately and others want a single file. If one file is wanted, order matters, so arrange the documents in the order given on the list." },
         { t: "steps", items: [
@@ -7063,13 +7067,13 @@ export const BLOG_POSTS = [
 
         { t: "h2", x: "Adım adım çözüm" },
         { t: "steps", items: [
-          { title: "Fotoğrafı doğru ölçüye getirin", x: "Görsel Boyutlandır aracında hazır ölçülerden sınav başvurusu seçeneğini seçin; genişlik ve yükseklik 300 × 400 olarak gelir. İsterseniz elle de girebilirsiniz." },
+          { title: "Fotoğrafı doğru ölçüye getirin", x: "Fotoğraf Boyutlandır aracında hazır ölçülerden sınav başvurusu seçeneğini seçin; genişlik ve yükseklik 300 × 400 olarak gelir. İsterseniz elle de girebilirsiniz." },
           { title: "Dosya boyutunu kontrol edin", x: "İnen dosyanın boyutuna bakın. 60 KB'ın altındaysa işiniz bitti." },
-          { title: "Gerekirse sıkıştırın", x: "Hâlâ büyükse Görsel Sıkıştır aracına verin ve kaliteyi kademeli düşürün. Vesikalık boyutundaki bir fotoğrafta %70 kalite genellikle hem 60 KB'ın altına iner hem de yüz net kalır." },
+          { title: "Gerekirse sıkıştırın", x: "Hâlâ büyükse Fotoğraf Sıkıştır aracına verin ve kaliteyi kademeli düşürün. Vesikalık boyutundaki bir fotoğrafta %70 kalite genellikle hem 60 KB'ın altına iner hem de yüz net kalır." },
           { title: "Son kontrolü gözle yapın", x: "Fotoğrafı tam boyutta açıp yüzün net göründüğünden emin olun. Aşırı sıkıştırma yüz hatlarını bozar ve fotoğraf geri çevrilebilir." },
         ] },
 
-        { t: "cta", title: "Görsel Boyutlandır", x: "Fotoğrafı sınav ve resmî başvuruların istediği piksel ölçüsüne getirin — hazır ölçülerle, cihazınızda.", btn: "Aracı aç", tool: "/tools/gorsel-boyutlandir" },
+        { t: "cta", title: "Fotoğraf Boyutlandır", x: "Fotoğrafı sınav ve resmî başvuruların istediği piksel ölçüsüne getirin — hazır ölçülerle, cihazınızda.", btn: "Aracı aç", tool: "/tools/gorsel-boyutlandir" },
 
         { t: "h2", x: "Sık yapılan hatalar" },
         { t: "ul", items: [
@@ -7119,7 +7123,7 @@ export const BLOG_POSTS = [
           { title: "Compress if needed", x: "If it is still large, put it through the image compressor and lower the quality gradually. At passport-photo dimensions, 70% quality usually drops under 60 KB while keeping the face sharp." },
           { title: "Check by eye", x: "Open the photo at full size and make sure the face is sharp. Over-compression distorts facial features and the photo may be rejected." },
         ] },
-        { t: "cta", title: "Resize Image", x: "Bring a photo to the pixel dimensions exam and official applications require, with ready-made sizes and on your device.", btn: "Open the tool", tool: "/tools/gorsel-boyutlandir" },
+        { t: "cta", title: "Resize Photo", x: "Bring a photo to the pixel dimensions exam and official applications require, with ready-made sizes and on your device.", btn: "Open the tool", tool: "/tools/gorsel-boyutlandir" },
         { t: "tip", x: "Crop before you resize. First crop to a 3:4 ratio with the face centred, then set 300 x 400. Do it the other way round and the face gets squashed out of proportion." },
         { t: "h2", x: "Common mistakes" },
         { t: "ul", items: [
@@ -7165,7 +7169,7 @@ export const BLOG_POSTS = [
         { t: "p", x: "1 MB, 1024 KB eder. Yani 3 MB'lık bir fotoğrafı 100 KB'a düşürmek, dosyayı kabaca otuzda bire indirmek demektir. Bu kadar büyük bir küçültme için kalite bir miktar feda edilir; önemli olan bu kaybın gözle fark edilmeyecek sınırda kalmasıdır." },
 
         { t: "h2", x: "Hedef boyut modu: kalite ayarıyla uğraşmayın" },
-        { t: "p", x: "Klasik yöntemde kalite yüzdesini tahminle ayarlar, dosyayı indirir, boyutuna bakar ve tutmadıysa baştan denersiniz. Görsel Sıkıştır aracının hedef boyut modunda bunu siz yapmazsınız: hedefi yazarsınız, araç o sınırın altında kalan en yüksek kaliteyi kendisi bulur." },
+        { t: "p", x: "Klasik yöntemde kalite yüzdesini tahminle ayarlar, dosyayı indirir, boyutuna bakar ve tutmadıysa baştan denersiniz. Fotoğraf Sıkıştır aracının hedef boyut modunda bunu siz yapmazsınız: hedefi yazarsınız, araç o sınırın altında kalan en yüksek kaliteyi kendisi bulur." },
         { t: "steps", items: [
           { title: "Fotoğrafı yükleyin", x: "Görseli araca ekleyin. Dosyanız sunucuya gönderilmez, tarayıcınızda işlenir." },
           { title: "«Hedef boyuta göre» seçeneğini seçin", x: "20 KB, 50 KB, 100 KB, 200 KB, 500 KB ve 1 MB için hazır düğmeler vardır. Başka bir rakam gerekiyorsa KB cinsinden elle yazabilirsiniz." },
@@ -7173,7 +7177,7 @@ export const BLOG_POSTS = [
           { title: "İndirin ve yükleyin", x: "Dosya hedefin altındaysa doğrudan başvuru ekranına yükleyebilirsiniz." },
         ] },
 
-        { t: "cta", title: "Görsel Sıkıştır", x: "Hedef boyutu yazın, kaliteyi biz ayarlayalım — fotoğrafınız cihazınızdan çıkmaz.", btn: "Aracı aç", tool: "/tools/gorsel-sikistir" },
+        { t: "cta", title: "Fotoğraf Sıkıştır", x: "Hedef boyutu yazın, kaliteyi biz ayarlayalım — fotoğrafınız cihazınızdan çıkmaz.", btn: "Aracı aç", tool: "/tools/gorsel-sikistir" },
 
         { t: "h2", x: "Kalite ne kadar düşer?" },
         { t: "p", x: "Aracın verdiği kalite yüzdesini şöyle yorumlayabilirsiniz: %80 üzerindeki kayıp gözle fark edilmez. %45'in altına inildiğinde yazılar ve ince ayrıntılar bozulmaya başlar. Vesikalık gibi yüzün önemli olduğu fotoğraflarda sonucu tam boyutta açıp yüzün net göründüğünden emin olun." },
@@ -7181,7 +7185,7 @@ export const BLOG_POSTS = [
         { t: "h2", x: "Hedefe inilemezse" },
         { t: "p", x: "Çok küçük bir hedef (örneğin 20 KB) ve çok büyük bir fotoğraf birleşince yalnızca kaliteyi düşürmek yetmeyebilir. Bu durumda araç bunu açıkça söyler ve elde ettiği en küçük hâli verir; sessizce hedefin üstünde bir dosya vermez. Böyle bir durumda iki yol vardır:" },
         { t: "ul", items: [
-          "Önce Görsel Boyutlandır aracıyla piksel ölçüsünü düşürün, sonra sıkıştırın. Küçük bir ölçü, aynı kalitede çok daha az KB tutar.",
+          "Önce Fotoğraf Boyutlandır aracıyla piksel ölçüsünü düşürün, sonra sıkıştırın. Küçük bir ölçü, aynı kalitede çok daha az KB tutar.",
           "Formun izin veriyorsa hedefi biraz yükseltin.",
         ] },
 
@@ -7195,7 +7199,7 @@ export const BLOG_POSTS = [
         { t: "tip", x: "Önce kırpın, sonra boyutlandırın, en son sıkıştırın. Bu sıra yüzün ezilmesini ve gereksiz kalite kaybını önler." },
       ],
       faq: [
-        { q: "Fotoğrafı 100 KB'a nasıl düşürürüm?", a: "Görsel Sıkıştır aracında fotoğrafı yükleyin, «Hedef boyuta göre» seçeneğine geçin ve 100 KB düğmesine basın. Araç, 100 KB'ın altında kalan en yüksek kaliteyi kendisi bulur." },
+        { q: "Fotoğrafı 100 KB'a nasıl düşürürüm?", a: "Fotoğraf Sıkıştır aracında fotoğrafı yükleyin, «Hedef boyuta göre» seçeneğine geçin ve 100 KB düğmesine basın. Araç, 100 KB'ın altında kalan en yüksek kaliteyi kendisi bulur." },
         { q: "20 KB ya da 50 KB gibi çok küçük hedeflere inilir mi?", a: "20 KB ve 50 KB için de hazır düğmeler vardır. Fotoğraf çok büyükse yalnız kalite yetmeyebilir; bu durumda araç bunu açıkça söyler ve önce piksel ölçüsünü düşürmenizi önerir." },
         { q: "1 MB kaç KB eder?", a: "1 MB, 1024 KB'dır." },
         { q: "Boyutu düşürmek için fotoğrafı kırpmalı mıyım?", a: "Hayır. Kırpmak görüntünün bir kısmını kalıcı olarak atar. Hedef boyut modu görüntünün tamamını koruyarak dosyayı küçültür." },
@@ -7216,7 +7220,7 @@ export const BLOG_POSTS = [
         { t: "p", x: "1 MB is 1024 KB. Taking a 3 MB photo down to 100 KB therefore shrinks the file roughly thirtyfold. Some quality is traded for that, and the aim is to keep the loss below what the eye can see." },
 
         { t: "h2", x: "Target-size mode: no quality guesswork" },
-        { t: "p", x: "The classic way is to guess a quality percentage, download, check the size and start over if it misses. In the target-size mode of Compress Image you skip all that: type the target and the tool finds the highest quality that stays under it." },
+        { t: "p", x: "The classic way is to guess a quality percentage, download, check the size and start over if it misses. In the target-size mode of Compress Photo you skip all that: type the target and the tool finds the highest quality that stays under it." },
         { t: "steps", items: [
           { title: "Add your photo", x: "Drop the image into the tool. It is processed in your browser and never sent to a server." },
           { title: "Choose «To a target size»", x: "There are one-click buttons for 20 KB, 50 KB, 100 KB, 200 KB, 500 KB and 1 MB. For any other figure, type it in KB." },
@@ -7224,7 +7228,7 @@ export const BLOG_POSTS = [
           { title: "Download and upload", x: "If the file is under the target, upload it straight to the application screen." },
         ] },
 
-        { t: "cta", title: "Compress Image", x: "Type the target size and we pick the quality — your photo never leaves your device.", btn: "Open the tool", tool: "/tools/gorsel-sikistir" },
+        { t: "cta", title: "Compress Photo", x: "Type the target size and we pick the quality — your photo never leaves your device.", btn: "Open the tool", tool: "/tools/gorsel-sikistir" },
 
         { t: "h2", x: "How much quality is lost?" },
         { t: "p", x: "You can read the quality percentage the tool reports like this: above 80% the loss is invisible. Below 45% text and fine detail start to degrade. For photos where the face matters, open the result at full size and check that the face is still sharp." },
@@ -7232,7 +7236,7 @@ export const BLOG_POSTS = [
         { t: "h2", x: "When the target cannot be reached" },
         { t: "p", x: "A very small target (say 20 KB) combined with a very large photo may need more than lower quality. The tool then says so plainly and hands you the smallest version it achieved; it never quietly gives you a file above the target. Two ways forward:" },
         { t: "ul", items: [
-          "First lower the pixel dimensions with Resize Image, then compress. A smaller size takes far fewer KB at the same quality.",
+          "First lower the pixel dimensions with Resize Photo, then compress. A smaller size takes far fewer KB at the same quality.",
           "Raise the target slightly, if the form allows it.",
         ] },
 
@@ -7246,7 +7250,7 @@ export const BLOG_POSTS = [
         { t: "tip", x: "Crop first, resize second, compress last. That order avoids squashing the face and needless quality loss." },
       ],
       faq: [
-        { q: "How do I reduce a photo to 100 KB?", a: "In Compress Image, upload the photo, switch to «To a target size» and click 100 KB. The tool finds the highest quality that stays under 100 KB." },
+        { q: "How do I reduce a photo to 100 KB?", a: "In Compress Photo, upload the photo, switch to «To a target size» and click 100 KB. The tool finds the highest quality that stays under 100 KB." },
         { q: "Can I get down to very small targets like 20 or 50 KB?", a: "There are one-click buttons for 20 KB and 50 KB too. With a very large photo, quality alone may not be enough; the tool then says so plainly and suggests lowering the pixel dimensions first." },
         { q: "How many KB is 1 MB?", a: "1 MB is 1024 KB." },
         { q: "Should I crop the photo to make it smaller?", a: "No. Cropping permanently discards part of the picture. Target-size mode shrinks the file while keeping the whole image." },

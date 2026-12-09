@@ -25,6 +25,7 @@ const PDF_TOOL_LABELS_TR: Record<string, string> = {
   "resize-pdf": "PDF Sayfa Boyutunu Değiştir",
   "flip-pdf": "PDF Çevir (Ayna)",
   "pdf-yatay-yap": "PDF Yatay Yap",
+  "pdf-tablo-buyut": "PDF Tablo Büyüt",
   "alternate-mix-pdf": "PDF Sırayla Birleştir",
   "deskew-pdf": "PDF Eğri Taramayı Düzelt",
   "form-doldur": "PDF Form Doldur",
@@ -52,8 +53,8 @@ export function pdfToolLabelTr(featureKey: string): string {
 const GUEST_TOOL_LABELS_TR: Record<string, string> = {
   merge_success: "PDF Birleştir",
   image_to_pdf_success: "Görüntüden PDF'e",
-  image_compress_success: "Görsel Sıkıştır",
-  image_resize_success: "Görsel Yeniden Boyutlandır",
+  image_compress_success: "Fotoğraf Sıkıştır",
+  image_resize_success: "Fotoğraf Boyutlandır",
   udf_to_pdf_success: "UDF'den PDF'e",
   rotate_pdf_success: "PDF Döndür",
   delete_pages_success: "Sayfa Sil",

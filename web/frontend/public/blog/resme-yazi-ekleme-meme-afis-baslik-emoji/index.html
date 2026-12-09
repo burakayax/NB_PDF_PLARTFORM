@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <!-- Pinterest site doğrulama (claim). Tüm prerender sayfalarda; Pinterest ana sayfayı okur. -->
+    <meta name="p:domain_verify" content="4d2ff89418f6e0e09f7856f276c42ad3" />
+    <script>
+      // Bakım modu ipucu (localStorage, 5dk TTL) varsa prerender içeriğini GÖRSEL gizle.
+      // React mount edip MaintenancePage gösterene kadar "landing bir an görünüp kaybolma"
+      // (flicker) olmasın. İçerik DOM'da kalır (yalnızca visibility:hidden) → SEO/crawler etkilenmez.
+      try {
+        var h = JSON.parse(localStorage.getItem("nb-maintenance-mode-hint") || "null");
+        if (h && h.active === true && typeof h.ts === "number" && Date.now() - h.ts < 300000) {
+          document.documentElement.className += " nb-maint";
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="application-name" content="PDF Platform" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PDF Platform" />
+    <meta name="msapplication-TileColor" content="#0f172a" />
+    <title>Resme Yazı Ekleme: Başlık, Söz, Meme ve Emoji Nasıl Yazılır</title>
+    <meta name="description" content="Fotoğrafın üzerine okunaklı yazı yazmanın püf noktaları: yazıyı sürükleyerek yerleştirme, kenar çizgisi, arka kutu, renk ve boyut seçimi." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.pdfplatform.app/blog/resme-yazi-ekleme-meme-afis-baslik-emoji" />
+    <!-- Blog beslemesi: okuyucular ve otomasyon araçları bu satırdan bulur. -->
+    <link rel="alternate" type="application/rss+xml" title="PDF Platform Blog" href="https://www.pdfplatform.app/rss.xml" />
+    <!-- Çok dilli: TR (öneksiz) + EN (/en/) karşılıklı hreflang; x-default = TR. -->
+    <link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/resme-yazi-ekleme-meme-afis-baslik-emoji" />
+    <link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/add-text-to-a-photo-captions-and-memes" />
+    <link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/resme-yazi-ekleme-meme-afis-baslik-emoji" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PDF Platform" />
+    <meta property="og:title" content="Resme Yazı Ekleme: Başlık, Söz, Meme ve Emoji Nasıl Yazılır" />
+    <meta property="og:description" content="Fotoğrafın üzerine okunaklı yazı yazmanın püf noktaları: yazıyı sürükleyerek yerleştirme, kenar çizgisi, arka kutu, renk ve boyut seçimi." />
+    <meta property="og:image" content="https://www.pdfplatform.app/covers/resme-yazi-ekleme-meme-afis-baslik-emoji.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Resme Yazı Ekleme: Başlık, Söz, Meme ve Emoji Nasıl Yazılır" />
+    <meta property="og:url" content="https://www.pdfplatform.app/blog/resme-yazi-ekleme-meme-afis-baslik-emoji" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@nbglobalstudio" />
+    <meta name="twitter:creator" content="@nbglobalstudio" />
+    <meta name="twitter:title" content="Resme Yazı Ekleme: Başlık, Söz, Meme ve Emoji Nasıl Yazılır" />
+    <meta name="twitter:description" content="Fotoğrafın üzerine okunaklı yazı yazmanın püf noktaları: yazıyı sürükleyerek yerleştirme, kenar çizgisi, arka kutu, renk ve boyut seçimi." />
+    <meta name="twitter:image" content="https://www.pdfplatform.app/covers/resme-yazi-ekleme-meme-afis-baslik-emoji.png" />
+    <meta name="twitter:image:alt" content="Resme Yazı Ekleme: Başlık, Söz, Meme ve Emoji Nasıl Yazılır" />
+    <!-- Yazı tipleri sitenin kendi sunucusundan gelir (üçüncü tarafa IP gitmez). Yalnızca ilk ekranda görünen Inter önceden yüklenir. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-wght-normal.woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <style>
+      /* Anlık koyu zemin: React yüklenene dek beyaz "flash" olmaz (uygulama bg ile aynı). */
+      html,body{margin:0;background:#0f172a}
+      /* Prerender içeriği YALNIZCA arama motorları / JS'siz botlar için DOM'da durur;
+         kullanıcıya görsel olarak GÖSTERİLMEZ (flash/FOUC önlenir). React hidrasyonunda
+         zaten gerçek arayüzle değiştirilir. SEO KAYBI YOK: metin DOM'da + erişilebilirlik
+         ağacında kalır; Google JS render edince gerçek sayfayı görür (sr-only/clip tekniği). */
+      .seo-prerender{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+    </style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.pdfplatform.app/#website","name":"PDF Platform","url":"https://www.pdfplatform.app","inLanguage":"tr-TR","description":"PDF birleştirme, Word'e çevirme, küçültme, JPG'ye çevirme, düzenleme ve toplam 112 araç. Üyeliksiz ve ücretsiz; birleştirme tarayıcınızda çalışır, kurulum yok.","publisher":{"@id":"https://www.pdfplatform.app/#organization"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://www.pdfplatform.app/#organization","name":"PDF Platform","url":"https://www.pdfplatform.app","logo":{"@type":"ImageObject","url":"https://www.pdfplatform.app/icons/icon-512.png","width":512,"height":512},"description":"Profesyonel PDF birleştirme, dönüştürme, sıkıştırma ve düzenleme platformu — iş süreçleri için tasarlandı.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","availableLanguage":["Turkish","English"]},"sameAs":["https://www.instagram.com/pdfplatformapp","https://www.facebook.com/pdfplatform","https://x.com/pdfplatformapp","https://www.linkedin.com/company/pdfplatform","https://www.youtube.com/@pdfplatformapp","https://www.tiktok.com/@pdfplatformapp","https://tr.pinterest.com/pdfplatformapp"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PDF Platform","item":"https://www.pdfplatform.app"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.pdfplatform.app/blog"},{"@type":"ListItem","position":3,"name":"Resme Yazı Ekleme: Başlık, Söz, Meme ve Emoji Nasıl Yazılır","item":"https://www.pdfplatform.app/blog/resme-yazi-ekleme-meme-afis-baslik-emoji"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Resme Yazı Ekleme: Başlık, Söz, Meme ve Emoji Nasıl Yazılır","description":"Fotoğrafın üzerine okunaklı yazı yazmanın püf noktaları: yazıyı sürükleyerek yerleştirme, kenar çizgisi, arka kutu, renk ve boyut seçimi.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"tr","mainEntityOfPage":"https://www.pdfplatform.app/blog/resme-yazi-ekleme-meme-afis-baslik-emoji","author":{"@type":"Organization","name":"PDF Platform","@id":"https://www.pdfplatform.app/#organization"},"publisher":{"@id":"https://www.pdfplatform.app/#organization"},"image":"https://www.pdfplatform.app/covers/resme-yazi-ekleme-meme-afis-baslik-emoji.png"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Resme Yazı Ekleme: Başlık, Söz, Meme ve Emoji Nasıl Yazılır","description":"Fotoğrafın üzerine okunaklı yazı yazmanın püf noktaları: yazıyı sürükleyerek yerleştirme, kenar çizgisi, arka kutu, renk ve boyut seçimi.","inLanguage":"tr","step":[{"@type":"HowToStep","position":1,"name":"Fotoğrafı ekleyin","text":"Yazı eklemek istediğiniz fotoğrafı bırakın."},{"@type":"HowToStep","position":2,"name":"Yazıyı yazın ve yerleştirin","text":"Metni yazın, önizlemede sürükleyerek istediğiniz yere koyun."},{"@type":"HowToStep","position":3,"name":"Kaydedin","text":"«Yazıyı ekle ve kaydet» düğmesine basın; sonucu yeşil ekrandan indirin."}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Yazıyı istediğim yere nasıl koyarım?","acceptedAnswer":{"@type":"Answer","text":"Önizlemedeki fotoğrafın üzerine dokunup sürükleyin; yazı bıraktığınız yere yerleşir."}},{"@type":"Question","name":"Birden çok satır yazabilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. Kutuya Enter ile yeni satır ekleyebilirsiniz."}},{"@type":"Question","name":"Yazı fotoğrafta okunmuyor, ne yapmalıyım?","acceptedAnswer":{"@type":"Answer","text":"Kenar çizgisi ya da arka kutu ekleyin; yazının rengini zeminin zıttı yapın."}}]}</script>
+  </head>
+  <body>
+    <div id="root"><main class="seo-prerender"><h1>Resme Yazı Ekleme: Başlık, Söz, Meme ve Emoji Nasıl Yazılır</h1><p class="seo-intro">Yazı fotoğrafın üzerinde kayboluyorsa sorun renk değil kontrasttır. Kenar çizgisi ve arka kutu bunu çözer.</p><figure class="seo-cover"><img src="/covers/resme-yazi-ekleme-meme-afis-baslik-emoji.png" width="1200" height="630" loading="lazy" decoding="async" alt="Resme Yazı Ekleme: Başlık, Söz, Meme ve Emoji Nasıl Yazılır" /></figure><article class="seo-article"><p class="seo-lead">Fotoğrafa başlık, söz ya da emoji eklemek kolay; asıl iş yazının okunur kalmasıdır. Açık renkli bir fotoğrafa beyaz yazı yazarsanız kaybolur. Kenar çizgisi ve arka kutu seçenekleri tam bunun için vardır.</p><h2>Yazı okunmuyorsa</h2><ul><li>Kenar çizgisi: harflerin etrafına ince bir çerçeve çizer; her zeminde okunur.</li><li>Arka kutu: yazının arkasına yarı saydam bir şerit koyar. Karışık fotoğraflarda en güvenli seçenektir.</li><li>Boyut: telefondan bakıldığında küçük kalan yazı okunmaz. Önizlemeyi küçültüp deneyin.</li><li>Renk: fotoğrafın baskın renginin zıttını seçin; açık fotoğrafta koyu, koyuda açık.</li></ul><h2>Çok satır ve emoji</h2><p>Kutuya Enter ile yeni satır ekleyebilir, emoji de yazabilirsiniz. Meme için üstte ve altta ayrı iki yazı kullanıp ortadaki yüzü açık bırakmak yaygın düzendir.</p><h2>Adım adım</h2><ol><li><strong>Fotoğrafı ekleyin:</strong> Yazı eklemek istediğiniz fotoğrafı bırakın.</li><li><strong>Yazıyı yazın ve yerleştirin:</strong> Metni yazın, önizlemede sürükleyerek istediğiniz yere koyun.</li><li><strong>Kaydedin:</strong> «Yazıyı ekle ve kaydet» düğmesine basın; sonucu yeşil ekrandan indirin.</li></ol><p><a href="/tools/resme-yazi-ekleme"><strong>Resme Yazı Ekleme</strong> — Yazı ve emoji ekler; yazıyı sürükleyerek yerleştirirsiniz. İşlem cihazınızda yapılır.</a></p><h2>Paylaşmadan önce</h2><p>Yazıyı yerleştirdikten sonra önizlemeyi telefon boyutuna indirip bir kez daha bakın. Kenarlara çok yakın duran yazı bazı uygulamalarda kırpılabilir.</p><p>Önce yazıyı yazın, sonra rengi seçin. Zemini görmeden renk seçmek en sık yapılan hatadır.</p></article><nav aria-label="İlgili PDF araçları" class="seo-related-tools"><h2>Bu İşi Yapan PDF Araçları</h2><ul><li><a href="/tools/resme-yazi-ekleme">Resme Yazı Ekleme</a></li><li><a href="/tools/resme-filigran-ekleme">Resme Filigran Ekleme</a></li><li><a href="/tools/resme-cerceve-ekleme">Resme Çerçeve Ekleme</a></li></ul></nav><nav aria-label="İlgili rehberler" class="seo-related-guides"><h2>İlgili Rehberler</h2><ul><li><a href="/blog/resme-cerceve-ekleme-polaroid-yuvarlak-kose-golge">Resme Çerçeve Ekleme: Polaroid, Yuvarlak Köşe, Gölge</a></li><li><a href="/blog/fotograflara-filigran-ekleme-telif-yazisi-tum-gorsele-yayma">Fotoğrafa Filigran Ekleme: Telif Yazısı Nasıl Konur?</a></li><li><a href="/blog/toplu-resim-boyutlandirma-kucultme-nasil-yapilir">Toplu Resim Boyutlandırma: Tek Seferde Küçültme</a></li></ul></nav><section aria-label="Sık sorulan sorular" class="seo-faq"><h2>Sık Sorulan Sorular</h2><div class="seo-faq-item"><h3>Yazıyı istediğim yere nasıl koyarım?</h3><p>Önizlemedeki fotoğrafın üzerine dokunup sürükleyin; yazı bıraktığınız yere yerleşir.</p></div><div class="seo-faq-item"><h3>Birden çok satır yazabilir miyim?</h3><p>Evet. Kutuya Enter ile yeni satır ekleyebilirsiniz.</p></div><div class="seo-faq-item"><h3>Yazı fotoğrafta okunmuyor, ne yapmalıyım?</h3><p>Kenar çizgisi ya da arka kutu ekleyin; yazının rengini zeminin zıttı yapın.</p></div></section><nav aria-label="Site bölümleri" class="seo-sitenav"><h2>Site Haritası</h2><ul><li><a href="/">Ana Sayfa — Tüm PDF Araçları</a></li><li><a href="/blog">Blog — PDF Rehberleri</a></li><li><a href="/pricing">Fiyatlandırma ve Planlar</a></li><li><a href="/pdf-api">PDF ve Yapay Zekâ API</a></li><li><a href="/pdf-api/docs">API Dokümantasyonu</a></li><li><a href="/about">Hakkımızda</a></li><li><a href="/terms">Hizmet Şartları</a></li><li><a href="/privacy">Gizlilik Politikası</a></li><li><a href="/kvkk">KVKK Aydınlatma Metni</a></li></ul></nav></main></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

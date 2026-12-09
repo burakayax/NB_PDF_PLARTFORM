@@ -16,7 +16,7 @@ import { toolDisplayName } from "../../lib/teamActivity";
 const TOOL_NAMES: Record<string, string> = {
   merge_success: "PDF Birleştir",
   image_to_pdf_success: "Görseli PDF'e Çevir",
-  image_compress_success: "Görsel Sıkıştır",
+  image_compress_success: "Fotoğraf Sıkıştır",
   udf_to_pdf_success: "UDF'den PDF'e Çevir",
   rotate_pdf_success: "PDF Döndür",
   delete_pages_success: "Sayfa Sil",
@@ -29,7 +29,7 @@ const TOOL_NAMES: Record<string, string> = {
   layout_success: "Sayfa Düzeni Değiştir",
   metadata_clean_success: "Meta Veri Temizle",
   form_fill_success: "PDF Form Doldur",
-  resize_success: "Görsel Boyutlandır",
+  resize_success: "Fotoğraf Boyutlandır",
   // Misafir PDF Sıkıştır (günde 1 hak): sonuç ekranındaki üyelik davetinin kaynağı.
   compress_success: "PDF Sıkıştır",
 };

@@ -885,7 +885,7 @@
       "tags": [
         "#PDF"
       ],
-      "hook": "PDF Üzerine Yazma ve İşaretleme",
+      "hook": "PDF Üzerine Nasıl Yazı Yazılır?",
       "tips": [
         {
           "title": "Hangi araçlar var?",
@@ -1045,7 +1045,7 @@
       "tags": [
         "#PDF"
       ],
-      "hook": "CamScanner'a Ücretsiz Alternatif",
+      "hook": "CamScanner Ücretsiz mi?",
       "tips": [
         {
           "title": "Uygulamalarda sık görülenler",
@@ -1060,7 +1060,7 @@
           "text": "Tarama, kenar bulma, perspektif düzeltme, Renkli, Gri ve Siyah-Beyaz filtre, PDF kaydetme ve paylaşma. Üyelik istemez, tek taramada 3 sayfa"
         },
         {
-          "title": "Pro ne ekler?",
+          "title": "Ücretli planlar ne ekler?",
           "text": "Gölgeleri temizleyen «Otomatik» filtre, tek taramada sınırsız sayfa ve Ctrl+F ile aranabilir PDF (OCR). Hepsi yine cihazınızda çalışır"
         },
         {
@@ -1514,7 +1514,7 @@
         },
         {
           "title": "Her iş cihazda olmuyor",
-          "text": "Word ve Excel'e dönüştürme, OCR ve sıkıştırma gibi ağır işler sunucuda yapılır"
+          "text": "Word ve Excel'e dönüştürme ve sıkıştırma gibi ağır işler sunucuda yapılır"
         },
         {
           "title": "Nasıl sınarsınız?",
@@ -1561,7 +1561,7 @@
         },
         {
           "title": "Ağır işler",
-          "text": "Word ya da Excel'e dönüştürme, OCR ve sıkıştırma telefonda da çalışır ama dosya sunucuya yüklenir"
+          "text": "Word ya da Excel'e dönüştürme ve sıkıştırma telefonda da çalışır ama dosya sunucuya yüklenir"
         }
       ],
       "card": "/x-cards/tip/telefonda-pdf-islemleri-uygulamasiz.png",
@@ -1718,7 +1718,7 @@
         },
         {
           "title": "Sınırı olanlar",
-          "text": "Word ve Excel'e dönüştürme, OCR ve sıkıştırma ücretsiz planda günlük hakla çalışır. Yapay zekâ araçları plana bağlıdır"
+          "text": "Word'e dönüştürme ve sıkıştırma ücretsiz planda günlük hakla çalışır (Excel dönüştürme ücretli planlarda). Yapay zekâ araçları plana bağlıdır"
         }
       ],
       "card": "/x-cards/tip/smallpdf-alternatifi-sinirsiz-ucretsiz.png",
@@ -1917,7 +1917,7 @@
         },
         {
           "title": "Her iş cihazda yapılamaz",
-          "text": "Birleştirme, bölme, döndürme, kırpma, sayfa silme ve imza cihazda olur. Word dönüştürme, OCR, sıkıştırma ve yapay zekâ sunucu ister. İyi araç bunu açıkça söyler"
+          "text": "Birleştirme, bölme, döndürme, kırpma, sayfa silme ve imza cihazda olur. Word dönüştürme, sıkıştırma ve yapay zekâ sunucu ister. İyi araç bunu açıkça söyler"
         }
       ],
       "card": "/x-cards/tip/ucretsiz-pdf-araci-nasil-secilir.png",
@@ -1979,7 +1979,7 @@
       "tags": [
         "#PDF"
       ],
-      "hook": "Telefonda PDF Düzenleme",
+      "hook": "Telefonda PDF Güncelleme ve Düzenleme",
       "tips": [
         {
           "title": "Tarayıcıdan açın",
@@ -2061,7 +2061,7 @@
       "tags": [
         "#PDF"
       ],
-      "hook": "Görsel Boyutlandırma",
+      "hook": "Fotoğraf Boyutlandırma",
       "tips": [
         {
           "title": "Neden kırpılıyor?",
@@ -2069,19 +2069,19 @@
         },
         {
           "title": "Instagram",
-          "text": "Kare: 1080×1080. Dikey 4:5: 1080×1350, akışta en çok yer kaplayan oran. Hikâye ve Reels: 1080×1920"
+          "text": "Kare: 1080×1080. Dikey: 1080×1350 (4:5) ya da 1080×1440 (3:4). Hikâye ve Reels: 1080×1920"
         },
         {
           "title": "Facebook, X, LinkedIn",
-          "text": "Facebook paylaşımı 1200×630. X gönderisi 1600×900. LinkedIn kare gönderi 1200×1200"
+          "text": "Facebook paylaşımı 1200×630. X gönderisi 1600×900. LinkedIn gönderi görseli 1200×627"
         },
         {
           "title": "Tek görsel, çok platform",
           "text": "1080×1350 (4:5) ile başlayın. Kareye de 9:16'ya da temiz kırpılır"
         },
         {
-          "title": "Doldur, sığdır, esnet",
-          "text": "Doldur: taşan kenarlar kırpılır, fotoğraflar için. Sığdır: hiçbir yeri kesilmez, boşluk renkle dolar, logo ve afişler için. Esnet: yüz ve yazıda kullanmayın"
+          "title": "Kes, boşluk ekle, esnet",
+          "text": "Kenarları kes: taşan yerler gider, fotoğraflar için. Boşluk ekle: hiçbir yeri kesilmez, kalan yer boyanır, logo ve afişler için. Esneterek sığdır: yüz ve yazıda kullanmayın"
         },
         {
           "title": "Önce kırp, sonra küçült",
@@ -2206,7 +2206,7 @@
         },
         {
           "title": "Hangi işler cihazda?",
-          "text": "Birleştirme, bölme, döndürme, kırpma, sayfa silme, sıralama, görselden PDF, imzalama. Word dönüştürme, OCR, sıkıştırma ve yapay zekâ araçları sunucuda çalışır"
+          "text": "Birleştirme, bölme, döndürme, kırpma, sayfa silme, sıralama, görselden PDF, imzalama. Word dönüştürme, sıkıştırma ve yapay zekâ araçları sunucuda çalışır. OCR cihazınızda çalışır"
         },
         {
           "title": "30 saniyede sınayın",
@@ -2288,7 +2288,7 @@
         },
         {
           "title": "Dürüst olalım",
-          "text": "Word'e çevirme, OCR ve sıkıştırma bizde de sunucuda çalışır ve ücretsiz planda günlük hak var. Bu araçlarda biz de sınırlıyız"
+          "text": "Word'e çevirme ve sıkıştırma bizde de sunucuda çalışır ve ücretsiz planda günlük hak var. Bu araçlarda biz de sınırlıyız"
         },
         {
           "title": "Kendiniz deneyin",
@@ -2397,7 +2397,7 @@
       "tags": [
         "#eDevlet"
       ],
-      "hook": "e-Devlet Belgelerini Tek PDF'te Birleştirme",
+      "hook": "e-Devlet Belgelerini Tek PDF Yap",
       "tips": [
         {
           "title": "Barkod belgenin kimliği",
@@ -2604,11 +2604,11 @@
       "tags": [
         "#Fotoğraf"
       ],
-      "hook": "ÖSYM Fotoğraf Boyutu",
+      "hook": "ÖSYM ve Sınav Başvurusu Fotoğraf Boyutu",
       "tips": [
         {
           "title": "İstenen şartlar",
-          "text": "Yaygın şart: 300×400 piksel, en fazla 60 KB, JPG, son altı ayda çekilmiş, beyaz arka planlı. Başvuru ekranındaki açıklama her zaman esastır"
+          "text": "Örnek şart (kılavuz yayımlamaz): 300×400 piksel, en fazla 60 KB, JPG, son altı ayda çekilmiş, beyaz arka planlı. Başvuru ekranındaki açıklama her zaman esastır"
         },
         {
           "title": "Piksel ile KB aynı şey değil",
@@ -3063,7 +3063,7 @@
       "tags": [
         "#Fotoğraf"
       ],
-      "hook": "Biyometrik Fotoğraf Ölçüleri ve Kuralları (2026)",
+      "hook": "Biyometrik Fotoğraf Ölçüleri",
       "tips": [
         {
           "title": "Türkiye",
@@ -3381,7 +3381,7 @@
         "#CV",
         "#İşArama"
       ],
-      "hook": "Yazılım Geliştirici CV Örneği",
+      "hook": "Yazılımcı CV Örneği",
       "tips": [
         {
           "title": "Özetle başlayın",
@@ -3701,7 +3701,7 @@
         "#CV",
         "#İşArama"
       ],
-      "hook": "Depo ve Lojistik Çalışanı CV Örneği",
+      "hook": "Lojistik ve Depo Çalışanı CV Örneği",
       "tips": [
         {
           "title": "Özetle başlayın",
@@ -4125,6 +4125,1566 @@
       "factCards": [
         "/x-cards/fact/dikey-yatay-karisik-pdf-sayfa-yonu-1.png",
         "/x-cards/fact/dikey-yatay-karisik-pdf-sayfa-yonu-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/pdf-1-mb-alti-kucultme-hedef-boyut": {
+      "slug": "pdf-1-mb-alti-kucultme-hedef-boyut",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "PDF'i 1 MB'ın Altına Düşürme",
+      "tips": [
+        {
+          "title": "Tahmin etmeyin",
+          "text": "Kaliteyi deneme yanılmayla düşürmek yorucu ve gereğinden fazla kalite kaybettirir. Sınır varsa hedef boyutu seçin"
+        },
+        {
+          "title": "Hazır hedefler",
+          "text": "100 KB, 200 KB, 500 KB, 1 MB, 2 MB, 5 MB ve 10 MB tek tıkla seçilir. Formunuz hangi sınırı söylüyorsa onu işaretleyin"
+        },
+        {
+          "title": "Araç kaliteyi arar",
+          "text": "Sınırın altına inen en yüksek kaliteyi araç kendisi bulur. Sonuçta eski ve yeni boyutu görürsünüz"
+        },
+        {
+          "title": "İnemezse söyler",
+          "text": "Boyutu tutturmak için dosyayı sessizce bozmaz. Ulaşabildiği en küçük sonucu yazar; «En küçük dosya» ya da bir üst hedefi deneyin"
+        },
+        {
+          "title": "Görüntüye çevirmeden önce",
+          "text": "Bu seçenekte yazı seçilemez ve aranamaz olur. Metin gerekiyorsa işaretlemeyin"
+        }
+      ],
+      "card": "/x-cards/tip/pdf-1-mb-alti-kucultme-hedef-boyut.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/pdf-1-mb-alti-kucultme-hedef-boyut-1.png",
+        "/x-cards/fact/pdf-1-mb-alti-kucultme-hedef-boyut-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotograf-kb-kucultme-20-50-100-kb": {
+      "slug": "fotograf-kb-kucultme-20-50-100-kb",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğraf KB Küçültme",
+      "tips": [
+        {
+          "title": "KB ile MB arasındaki fark",
+          "text": "1 MB, 1024 KB eder. 3 MB'lık bir fotoğrafı 100 KB'a indirmek, dosyayı kabaca otuzda bire düşürmek demek"
+        },
+        {
+          "title": "Hedef boyutu yazın",
+          "text": "Kalite yüzdesini tahmin etmeyin. Hedefi seçin; araç o sınırın altında kalan en yüksek kaliteyi kendisi bulur"
+        },
+        {
+          "title": "Hazır düğmeler var",
+          "text": "20, 50, 100, 200, 500 KB ve 1 MB tek tıkla seçilir. Başka bir rakam gerekiyorsa KB cinsinden elle yazın"
+        },
+        {
+          "title": "Hedefe inilemezse",
+          "text": "Araç bunu açıkça söyler. Önce piksel ölçüsünü düşürün, sonra sıkıştırın ya da hedefi biraz yükseltin"
+        },
+        {
+          "title": "Kırpmayın",
+          "text": "Kırpmak görüntünün bir kısmını kalıcı atar. Dosyanız tarayıcınızda işlenir, sunucuya yüklenmez"
+        }
+      ],
+      "card": "/x-cards/tip/fotograf-kb-kucultme-20-50-100-kb.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/fotograf-kb-kucultme-20-50-100-kb-1.png",
+        "/x-cards/fact/fotograf-kb-kucultme-20-50-100-kb-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/jpg-png-webp-avif-heic-farki-hangisi-secilmeli": {
+      "slug": "jpg-png-webp-avif-heic-farki-hangisi-secilmeli",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "JPG, PNG, WebP, AVIF, HEIC",
+      "tips": [
+        {
+          "title": "Emin değilseniz JPG",
+          "text": "Fotoğraflar için en yaygın tür. Telefon, e-posta ve çoğu form açar. Şeffaflık tutmaz"
+        },
+        {
+          "title": "Yazı ve logo için PNG",
+          "text": "Ayrıntıyı bozmaz, şeffaf arka planı korur. Fotoğrafta ise dosya çok büyür"
+        },
+        {
+          "title": "WebP ve AVIF",
+          "text": "Web siteleri için küçük dosya verir. Eski program ve formlar tanımayabilir"
+        },
+        {
+          "title": "iPhone'un HEIC'i",
+          "text": "Dosya küçüktür ama Windows ve birçok form sorun çıkarabilir. Göndermeden önce JPG yapın"
+        },
+        {
+          "title": "Adı değiştirmek yetmez",
+          "text": "foto.png'yi foto.jpg yapmak dönüştürmez. Gerçek dönüştürme görüntüyü yeni türde baştan kaydeder"
+        }
+      ],
+      "card": "/x-cards/tip/jpg-png-webp-avif-heic-farki-hangisi-secilmeli.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/jpg-png-webp-avif-heic-farki-hangisi-secilmeli-1.png",
+        "/x-cards/fact/jpg-png-webp-avif-heic-farki-hangisi-secilmeli-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/heic-dosyasi-nasil-acilir-jpg-yapma": {
+      "slug": "heic-dosyasi-nasil-acilir-jpg-yapma",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "HEIC Dosyası Nasıl Açılır?",
+      "tips": [
+        {
+          "title": "Dosya türüne bakın",
+          "text": "Uzantı .heic ise sorun hata değil; iPhone'un varsayılan fotoğraf türü bu"
+        },
+        {
+          "title": "Üç adımda JPG",
+          "text": "Dosyayı ekleyin, JPG seçili kalsın, Dönüştür'e basın. Birden çok dosya ZIP olarak iner"
+        },
+        {
+          "title": "Bundan sonrası için",
+          "text": "Ayarlar, Kamera, Formatlar'dan En Uyumlu'yu seçin; yeni fotoğraflar JPG olur"
+        },
+        {
+          "title": "Eski fotoğraflar",
+          "text": "Bu ayar eskileri değiştirmez. Onlar için dönüştürme aracını kullanın"
+        },
+        {
+          "title": "Silmeden önce kontrol",
+          "text": "JPG'lerin açıldığından emin olmadan özgün HEIC dosyalarını silmeyin"
+        }
+      ],
+      "card": "/x-cards/tip/heic-dosyasi-nasil-acilir-jpg-yapma.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/heic-dosyasi-nasil-acilir-jpg-yapma-1.png",
+        "/x-cards/fact/heic-dosyasi-nasil-acilir-jpg-yapma-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir": {
+      "slug": "resimden-yazi-cikarma-ocr-nasil-yapilir",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "Resimden Yazı Çıkarma (OCR)",
+      "tips": [
+        {
+          "title": "Resmi ekleyin",
+          "text": "Fotoğraf, ekran görüntüsü ya da belge resmi olabilir. Türkçe ve İngilizce okunur"
+        },
+        {
+          "title": "Yazıyı oku, kopyala",
+          "text": "Çıkan metni kopyalayın ya da TXT olarak indirin. Okuma cihazınızda yapılır"
+        },
+        {
+          "title": "Ekran görüntüsü en temizi",
+          "text": "Ekran yazısı, kamerayla çekilen kâğıttan çok daha net okunur"
+        },
+        {
+          "title": "Kâğıt çekiyorsanız",
+          "text": "Düz tutun, gölge düşürmeyin, dik çekin. Eğik ve bulanık yazıda hata artar"
+        },
+        {
+          "title": "Rakamları kontrol edin",
+          "text": "IBAN, telefon ve tutarları özgün resimle karşılaştırın. El yazısı güvenilir okunmaz"
+        }
+      ],
+      "card": "/x-cards/tip/resimden-yazi-cikarma-ocr-nasil-yapilir.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/resimden-yazi-cikarma-ocr-nasil-yapilir-1.png",
+        "/x-cards/fact/resimden-yazi-cikarma-ocr-nasil-yapilir-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotograflari-birlestirme-yan-yana-alt-alta": {
+      "slug": "fotograflari-birlestirme-yan-yana-alt-alta",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğrafları Yan Yana ve Alt Alta Birleştirme",
+      "tips": [
+        {
+          "title": "Alt alta",
+          "text": "Ekran görüntülerini tek uzun görsele çevirir. Sohbet ve form adımları için uygun"
+        },
+        {
+          "title": "Yan yana",
+          "text": "Önce ve sonra karşılaştırması ya da iki ürünü aynı karede göstermek için"
+        },
+        {
+          "title": "Sırayı siz seçersiniz",
+          "text": "Her görselin yanındaki oklarla yukarı ya da aşağı taşıyın"
+        },
+        {
+          "title": "Yazılı görselde PNG",
+          "text": "Ekran görüntülerinde PNG seçerseniz yazılar net kalır. Fotoğrafta JPG yeter"
+        },
+        {
+          "title": "Paylaşmadan önce bakın",
+          "text": "Ekran görüntülerindeki isim ve numaraları birleştirmeden önce bulanıklaştırın"
+        }
+      ],
+      "card": "/x-cards/tip/fotograflari-birlestirme-yan-yana-alt-alta.png",
+      "factTips": [
+        2,
+        3
+      ],
+      "factCards": [
+        "/x-cards/fact/fotograflari-birlestirme-yan-yana-alt-alta-2.png",
+        "/x-cards/fact/fotograflari-birlestirme-yan-yana-alt-alta-3.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotograftan-konum-bilgisi-silme-exif": {
+      "slug": "fotograftan-konum-bilgisi-silme-exif",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğraftan Konum Bilgisini Silme (EXIF Temizleme)",
+      "tips": [
+        {
+          "title": "Görünmeyen bilgiler",
+          "text": "Fotoğraf; konum, telefon modeli ve çekim saatini taşıyabilir. Buna EXIF denir"
+        },
+        {
+          "title": "Paylaşınca silinir mi?",
+          "text": "Birçok platform siler ama her yerde değil. E-postada dosya olduğu gibi gider"
+        },
+        {
+          "title": "Önce bakın",
+          "text": "Araç silmeden önce fotoğrafta konum olup olmadığını gösterir"
+        },
+        {
+          "title": "Kalite kaybı yok",
+          "text": "JPG ve PNG'de görüntüye dokunulmaz. Yalnızca gönderdiğiniz kopya temizlenir"
+        },
+        {
+          "title": "Kaynakta kapatın",
+          "text": "Kamera ayarlarından konum etiketini kapatabilirsiniz. Menü adı telefona göre değişir"
+        }
+      ],
+      "card": "/x-cards/tip/fotograftan-konum-bilgisi-silme-exif.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/fotograftan-konum-bilgisi-silme-exif-1.png",
+        "/x-cards/fact/fotograftan-konum-bilgisi-silme-exif-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/baski-icin-fotograf-cozunurlugu-dpi": {
+      "slug": "baski-icin-fotograf-cozunurlugu-dpi",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Baskı İçin Fotoğraf Çözünürlüğü",
+      "tips": [
+        {
+          "title": "DPI ile piksel farklı",
+          "text": "DPI'ı değiştirmek fotoğrafı netleştirmez. Net baskıyı yeterli piksel sağlar"
+        },
+        {
+          "title": "10×15 için",
+          "text": "300 DPI'da yaklaşık 1181×1772 piksel gerekir. A4 için yaklaşık 2480×3508"
+        },
+        {
+          "title": "Telefon fotoğrafı yeter mi?",
+          "text": "Çoğu modern telefonun tam boyutlu fotoğrafı A4'e yeter. Küçültülmüş kopyalar yetmeyebilir"
+        },
+        {
+          "title": "Baskıdan önce bakın",
+          "text": "Hangi boyutta net, iyi ya da bulanık çıkacağı tek tabloda görünür"
+        },
+        {
+          "title": "CMYK uyarısı",
+          "text": "Matbaa renkleri ekrandan farklı görünebilir. Hangi renk kipini istediklerini sorun"
+        }
+      ],
+      "card": "/x-cards/tip/baski-icin-fotograf-cozunurlugu-dpi.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/baski-icin-fotograf-cozunurlugu-dpi-1.png",
+        "/x-cards/fact/baski-icin-fotograf-cozunurlugu-dpi-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/kucuk-fotografi-buyutme-bulanik-olmasin": {
+      "slug": "kucuk-fotografi-buyutme-bulanik-olmasin",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Küçük Fotoğrafı Büyütme",
+      "tips": [
+        {
+          "title": "Eksik pikseller",
+          "text": "Büyütürken olmayan pikseller tahminle eklenir. Gerçek ayrıntı geri gelmez"
+        },
+        {
+          "title": "Dürüst bir araç",
+          "text": "2, 3 ya da 4 kat büyütür, kenarları keskin tutar. Yapay zekâ değildir"
+        },
+        {
+          "title": "İşe yaradığı yer",
+          "text": "Formun yalnızca asgari ölçüsü gerekiyorsa ya da küçük bir logo için"
+        },
+        {
+          "title": "Önce aslını bulun",
+          "text": "Mesajlaşma uygulamasından gelen kopya küçültülmüştür. Telefondaki asıl dosya çok daha büyüktür"
+        },
+        {
+          "title": "Büyütmeyi sona bırakın",
+          "text": "Önce kırpma ve düzenleme, en son büyütme. Fotoğraf cihazınızdan çıkmaz"
+        }
+      ],
+      "card": "/x-cards/tip/kucuk-fotografi-buyutme-bulanik-olmasin.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/kucuk-fotografi-buyutme-bulanik-olmasin-1.png",
+        "/x-cards/fact/kucuk-fotografi-buyutme-bulanik-olmasin-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/toplu-resim-boyutlandirma-kucultme-nasil-yapilir": {
+      "slug": "toplu-resim-boyutlandirma-kucultme-nasil-yapilir",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "Toplu Resim Boyutlandırma",
+      "tips": [
+        {
+          "title": "Ayarı bir kez seçin",
+          "text": "En uzun kenarı, türü ve kaliteyi seçersiniz. Aynı kural bütün fotoğraflara uygulanır"
+        },
+        {
+          "title": "Oran bozulmaz",
+          "text": "Dikey ve yatay fotoğraflar aynı kurala uyar. Uzun kenar küçülür, şekil aynı kalır"
+        },
+        {
+          "title": "İsimleri karıştırmayın",
+          "text": "Dosya adına «-kucuk» gibi bir ek yazın. Özgün dosyalarınız ezilmez"
+        },
+        {
+          "title": "Önce iki fotoğrafla deneyin",
+          "text": "Sonucu açıp gözle bakın. Memnunsanız bütün klasöre uygulayın"
+        },
+        {
+          "title": "Tek seferde çoğu Pro",
+          "text": "Tek fotoğraf ücretsiz. Çok dosya tek ZIP olarak iner, işlem cihazınızda yapılır"
+        }
+      ],
+      "card": "/x-cards/tip/toplu-resim-boyutlandirma-kucultme-nasil-yapilir.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/toplu-resim-boyutlandirma-kucultme-nasil-yapilir-1.png",
+        "/x-cards/fact/toplu-resim-boyutlandirma-kucultme-nasil-yapilir-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotograf-kirpma-hazir-oranlar-kare-4-5-9-16": {
+      "slug": "fotograf-kirpma-hazir-oranlar-kare-4-5-9-16",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğraf Kırpma",
+      "tips": [
+        {
+          "title": "Önce oranı seçin",
+          "text": "Kare, 4:5, 9:16 ya da 16:9. Çerçeve seçtiğiniz orana kendiliğinden oturur"
+        },
+        {
+          "title": "Kare ne zaman?",
+          "text": "Profil görseli ve klasik kare gönderi için. 4:5 ise dikeyde daha çok yer kaplar"
+        },
+        {
+          "title": "9:16 hikâye için",
+          "text": "Tam dikey görünümlerde kullanılır. Geniş ekran işleri için 16:9 seçin"
+        },
+        {
+          "title": "Kalite düşmez",
+          "text": "Kırpma, seçtiğiniz alanı olduğu gibi alır. Çok küçük alan alırsanız net görünmeyebilir"
+        },
+        {
+          "title": "Hep aslından başlayın",
+          "text": "Kırpılmış kopyayı yeniden kırpmak gereksiz piksel kaybettirir"
+        }
+      ],
+      "card": "/x-cards/tip/fotograf-kirpma-hazir-oranlar-kare-4-5-9-16.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/fotograf-kirpma-hazir-oranlar-kare-4-5-9-16-1.png",
+        "/x-cards/fact/fotograf-kirpma-hazir-oranlar-kare-4-5-9-16-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/yan-yatan-fotograf-nasil-duzeltilir-dondurme-aynalama": {
+      "slug": "yan-yatan-fotograf-nasil-duzeltilir-dondurme-aynalama",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Yan Yatan Fotoğraf Nasıl Düzeltilir?",
+      "tips": [
+        {
+          "title": "Dosyada yön notu var",
+          "text": "Telefon, fotoğrafın nasıl tutulduğunu dosyaya yazar. Her program bu notu okumaz"
+        },
+        {
+          "title": "Gerçekten döndürün",
+          "text": "Fotoğrafı doğru yöne çevirip kaydedince her yerde aynı görünür"
+        },
+        {
+          "title": "90° sağa ya da sola",
+          "text": "Yan yatan fotoğraf için bu iki düğme yeter. Önizleme hemen değişir"
+        },
+        {
+          "title": "Yazı ters mi çıktı?",
+          "text": "Ön kamerada yazı tersine görünür. Sağ-sol çevirme bunu düzeltir"
+        },
+        {
+          "title": "Gözle fark edilir kayıp yok",
+          "text": "90 derecelik döndürmede pikseller yer değiştirir. İşlem cihazınızda yapılır"
+        }
+      ],
+      "card": "/x-cards/tip/yan-yatan-fotograf-nasil-duzeltilir-dondurme-aynalama.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/yan-yatan-fotograf-nasil-duzeltilir-dondurme-aynalama-1.png",
+        "/x-cards/fact/yan-yatan-fotograf-nasil-duzeltilir-dondurme-aynalama-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/karanlik-fotograf-aydinlatma-parlaklik-kontrast-ayari": {
+      "slug": "karanlik-fotograf-aydinlatma-parlaklik-kontrast-ayari",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Karanlık Fotoğrafı Aydınlatma",
+      "tips": [
+        {
+          "title": "Önce parlaklık",
+          "text": "Asıl konunun net görüldüğü yere kadar çekin. Diğer çubuklar sonra gelir"
+        },
+        {
+          "title": "Sonra kontrast",
+          "text": "Parlaklık artınca fotoğraf soluklaşır. Biraz kontrast canlılığı geri getirir"
+        },
+        {
+          "title": "Renk küçük adımla",
+          "text": "Canlılığı ve sıcaklığı azar azar değiştirin. Fazlası yapay görünür"
+        },
+        {
+          "title": "Keskinlik en sona",
+          "text": "Hafif kullanın. Fazlası tanecik ve kenar halesi yapar"
+        },
+        {
+          "title": "Siyah kalan yer kurtulmaz",
+          "text": "Tamamen siyah bölgede ayrıntı yoktur. Düzenleme olanı gösterir, yenisini üretmez"
+        }
+      ],
+      "card": "/x-cards/tip/karanlik-fotograf-aydinlatma-parlaklik-kontrast-ayari.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/karanlik-fotograf-aydinlatma-parlaklik-kontrast-ayari-1.png",
+        "/x-cards/fact/karanlik-fotograf-aydinlatma-parlaklik-kontrast-ayari-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/resme-yazi-ekleme-meme-afis-baslik-emoji": {
+      "slug": "resme-yazi-ekleme-meme-afis-baslik-emoji",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "Resme Yazı Ekleme",
+      "tips": [
+        {
+          "title": "Sorun renk değil kontrast",
+          "text": "Açık fotoğrafta beyaz yazı kaybolur. Zıt renk seçmek ilk adımdır"
+        },
+        {
+          "title": "Kenar çizgisi ekleyin",
+          "text": "Harflerin etrafına ince bir çerçeve çizer. Hemen her zeminde okunur"
+        },
+        {
+          "title": "Arka kutu en güvenlisi",
+          "text": "Yazının arkasına yarı saydam şerit koyar. Karışık fotoğraflarda işe yarar"
+        },
+        {
+          "title": "Telefon boyutunda bakın",
+          "text": "Önizlemeyi küçültüp okuyabiliyor musunuz kontrol edin. Küçük yazı kaybolur"
+        },
+        {
+          "title": "Çok satır, emoji serbest",
+          "text": "Enter ile yeni satır ekleyin. Yazıyı sürükleyerek istediğiniz yere koyun"
+        }
+      ],
+      "card": "/x-cards/tip/resme-yazi-ekleme-meme-afis-baslik-emoji.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/resme-yazi-ekleme-meme-afis-baslik-emoji-1.png",
+        "/x-cards/fact/resme-yazi-ekleme-meme-afis-baslik-emoji-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/resme-cerceve-ekleme-polaroid-yuvarlak-kose-golge": {
+      "slug": "resme-cerceve-ekleme-polaroid-yuvarlak-kose-golge",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "Resme Çerçeve Ekleme",
+      "tips": [
+        {
+          "title": "Düz kenarlık",
+          "text": "Her fotoğrafa uyan sade seçenek. Kalınlığı ve rengi siz seçersiniz"
+        },
+        {
+          "title": "Polaroid",
+          "text": "Alt kenarı kalın beyaz çerçeve. Eski anlık fotoğraf havası verir"
+        },
+        {
+          "title": "Çift çizgi ve gölge",
+          "text": "Çift çizgi albüm sayfası gibi durur. Gölge beyaz zeminde fotoğrafı kaldırır"
+        },
+        {
+          "title": "Yuvarlak köşe PNG çıkar",
+          "text": "Köşeler şeffaf olur. JPG şeffaflığı taşıyamadığı için PNG kaydedilir"
+        },
+        {
+          "title": "Renk önerisi",
+          "text": "Fotoğrafın içinden bir renk seçin. Emin değilseniz beyaz ya da siyah güvenlidir"
+        }
+      ],
+      "card": "/x-cards/tip/resme-cerceve-ekleme-polaroid-yuvarlak-kose-golge.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/resme-cerceve-ekleme-polaroid-yuvarlak-kose-golge-1.png",
+        "/x-cards/fact/resme-cerceve-ekleme-polaroid-yuvarlak-kose-golge-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotograflara-filigran-ekleme-telif-yazisi-tum-gorsele-yayma": {
+      "slug": "fotograflara-filigran-ekleme-telif-yazisi-tum-gorsele-yayma",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğrafa Filigran Ekleme",
+      "tips": [
+        {
+          "title": "Köşe filigranı kolay gider",
+          "text": "Küçük bir kırpma yazıyı siler. Fotoğrafı bozmaz ama caydırıcı da değildir"
+        },
+        {
+          "title": "Tüm görsele tekrarla",
+          "text": "Yazı eğimli desenle her yere yayılır. Kırpmayla atılamaz"
+        },
+        {
+          "title": "Saydamlığı dengeleyin",
+          "text": "Çok silik olursa işe yaramaz, çok koyuysa fotoğraf izlenmez. Ortada bir değer arayın"
+        },
+        {
+          "title": "Kısa yazın",
+          "text": "Adınız ya da site adınız yeter. Uzun cümle fotoğrafı kapatır"
+        },
+        {
+          "title": "Dürüst sınır",
+          "text": "Hiçbir filigran kesin koruma değildir. Yüksek çözünürlüklü asıl dosyayı filigransız paylaşmayın"
+        }
+      ],
+      "card": "/x-cards/tip/fotograflara-filigran-ekleme-telif-yazisi-tum-gorsele-yayma.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/fotograflara-filigran-ekleme-telif-yazisi-tum-gorsele-yayma-1.png",
+        "/x-cards/fact/fotograflara-filigran-ekleme-telif-yazisi-tum-gorsele-yayma-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotografa-telif-hakki-yazma-exif-telif-notu": {
+      "slug": "fotografa-telif-hakki-yazma-exif-telif-notu",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğrafa Telif Hakkı Yazma",
+      "tips": [
+        {
+          "title": "Dosyaya gömülü not",
+          "text": "Adınız ve telif cümleniz görüntüye değil, dosyanın gizli bölümüne yazılır"
+        },
+        {
+          "title": "Filigran değil",
+          "text": "Filigran gözle görünür. Telif notu görünmez ama programlar okur"
+        },
+        {
+          "title": "Eski bilgiler silinir",
+          "text": "Kamera ve konum bilgisi temizlenir. Yalnızca yazdığınız bilgiler ve fotoğrafın yönü kalır"
+        },
+        {
+          "title": "Dürüst sınır",
+          "text": "Bu not hukuki koruma sağlamaz. Dosyayı alan biri silebilir. Kaynağı gösterir"
+        },
+        {
+          "title": "Birlikte kullanın",
+          "text": "Görünür koruma için filigran, kaynak izi için telif notu. İkisi birbirini tamamlar"
+        }
+      ],
+      "card": "/x-cards/tip/fotografa-telif-hakki-yazma-exif-telif-notu.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/fotografa-telif-hakki-yazma-exif-telif-notu-1.png",
+        "/x-cards/fact/fotografa-telif-hakki-yazma-exif-telif-notu-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/kupa-baskisi-icin-fotograf-hazirlama-olcu-tasma-payi-ayna": {
+      "slug": "kupa-baskisi-icin-fotograf-hazirlama-olcu-tasma-payi-ayna",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Kupa Baskısı İçin Fotoğraf Hazırlama",
+      "tips": [
+        {
+          "title": "Kupa geniş ve alçak",
+          "text": "Sarma baskı alanı kare değildir. Fotoğrafı doğrudan göndermek yüzü kenara kaydırabilir"
+        },
+        {
+          "title": "Sarı çizgi güvenli alan",
+          "text": "Yüzleri ve yazıları çizginin içinde tutun. Kesimde kaybolmazlar"
+        },
+        {
+          "title": "Taşma payı",
+          "text": "Kesimde beyaz kenar kalmasın diye görsel biraz taşar. Yaygın değer 3 mm"
+        },
+        {
+          "title": "Ayna baskı",
+          "text": "Isıyla aktarılan işlerde görüntü ters basılır. Yanlış seçerseniz yazı ters çıkar"
+        },
+        {
+          "title": "Firmaya sorun",
+          "text": "Ölçü, taşma payı ve ayna kararını baskı firması verir. Önce tek deneme isteyin"
+        }
+      ],
+      "card": "/x-cards/tip/kupa-baskisi-icin-fotograf-hazirlama-olcu-tasma-payi-ayna.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/kupa-baskisi-icin-fotograf-hazirlama-olcu-tasma-payi-ayna-1.png",
+        "/x-cards/fact/kupa-baskisi-icin-fotograf-hazirlama-olcu-tasma-payi-ayna-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/magnet-ve-etiket-baski-sayfasi-a4-dizilimi-kesim-isaretleri": {
+      "slug": "magnet-ve-etiket-baski-sayfasi-a4-dizilimi-kesim-isaretleri",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "Magnet Baskı Sayfası",
+      "tips": [
+        {
+          "title": "Üç şeye bağlı",
+          "text": "Parça ölçüsü, parçalar arası boşluk ve sayfa kenar payı sayıyı belirler"
+        },
+        {
+          "title": "Gerçek örnek",
+          "text": "6×9 cm parça, 4 mm boşluk, 8 mm kenar payıyla bir A4'e 9 adet sığar"
+        },
+        {
+          "title": "Bir fotoğraf ya da birkaç",
+          "text": "Bir fotoğrafta hepsi aynı olur. Birkaç fotoğraf sırayla dağıtılır"
+        },
+        {
+          "title": "Kesim işaretleri",
+          "text": "Köşe işareti için en az 3 mm boşluk önerilir. Araç sizi uyarır"
+        },
+        {
+          "title": "Önce deneme alın",
+          "text": "Yazıcıdan bir sayfa basıp cetvelle ölçün. Sayfa ölçekleme ölçüyü kaydırabilir"
+        }
+      ],
+      "card": "/x-cards/tip/magnet-ve-etiket-baski-sayfasi-a4-dizilimi-kesim-isaretleri.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/magnet-ve-etiket-baski-sayfasi-a4-dizilimi-kesim-isaretleri-1.png",
+        "/x-cards/fact/magnet-ve-etiket-baski-sayfasi-a4-dizilimi-kesim-isaretleri-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotograftaki-yuz-plaka-kimlik-numarasi-nasil-bulaniklastirilir": {
+      "slug": "fotograftaki-yuz-plaka-kimlik-numarasi-nasil-bulaniklastirilir",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğraftaki Yüz ve Plaka Nasıl Bulanıklaştırılır?",
+      "tips": [
+        {
+          "title": "Üç yöntem var",
+          "text": "Siyah kutu, mozaik ve bulanıklık. Güven düzeyleri birbirinden farklıdır"
+        },
+        {
+          "title": "En güvenlisi siyah kutu",
+          "text": "Alanı tamamen kapatır. Plaka ve kimlik numarası için bunu seçin"
+        },
+        {
+          "title": "Mozaik iri olmalı",
+          "text": "Kareler yeterince büyükse okunmaz. İnce mozaik yeterli olmayabilir"
+        },
+        {
+          "title": "Geri alınmaz",
+          "text": "Kaydedilen dosyada piksel gerçekten değişir. Özgün fotoğrafı ayrıca saklayın"
+        },
+        {
+          "title": "Yakınlaştırıp bakın",
+          "text": "Paylaşmadan önce kenarda kalan rakamlara bakın. İşlem cihazınızda yapılır"
+        }
+      ],
+      "card": "/x-cards/tip/fotograftaki-yuz-plaka-kimlik-numarasi-nasil-bulaniklastirilir.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/fotograftaki-yuz-plaka-kimlik-numarasi-nasil-bulaniklastirilir-1.png",
+        "/x-cards/fact/fotograftaki-yuz-plaka-kimlik-numarasi-nasil-bulaniklastirilir-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotograf-nerede-ve-ne-zaman-cekildi-exif-bilgisi-okuma": {
+      "slug": "fotograf-nerede-ve-ne-zaman-cekildi-exif-bilgisi-okuma",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğraf Nerede ve Ne Zaman Çekildi?",
+      "tips": [
+        {
+          "title": "Dosyanın içinde saklı",
+          "text": "Cihaz, tarih, pozlama ayarları ve varsa konum fotoğrafın içinde taşınır"
+        },
+        {
+          "title": "Tek tıkla okunur",
+          "text": "Araç bilgileri düzenli bir liste olarak gösterir. İsterseniz rapor indirilir"
+        },
+        {
+          "title": "Boş çıkarsa şaşırmayın",
+          "text": "Ekran görüntülerinde bilgi yoktur. Uygulamalar fotoğrafı yeniden kaydedince siler"
+        },
+        {
+          "title": "Kesin kanıt değil",
+          "text": "Tarih cihazın saatine bağlıdır. Saat yanlışsa bilgi de yanlış olur"
+        },
+        {
+          "title": "Konum varsa dikkat",
+          "text": "Paylaşırsanız başkaları da okur. Paylaşmadan önce silebilirsiniz"
+        }
+      ],
+      "card": "/x-cards/tip/fotograf-nerede-ve-ne-zaman-cekildi-exif-bilgisi-okuma.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/fotograf-nerede-ve-ne-zaman-cekildi-exif-bilgisi-okuma-1.png",
+        "/x-cards/fact/fotograf-nerede-ve-ne-zaman-cekildi-exif-bilgisi-okuma-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/youtube-kucuk-resim-nasil-yapilir-kapak-gorseli-hazirlama": {
+      "slug": "youtube-kucuk-resim-nasil-yapilir-kapak-gorseli-hazirlama",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "YouTube Küçük Resim Nasıl Yapılır?",
+      "tips": [
+        {
+          "title": "Tek fikir anlatın",
+          "text": "Birden çok yazı ve görsel kalabalık yapar. Tek bir fikir seçin"
+        },
+        {
+          "title": "Kısa ve büyük başlık",
+          "text": "Telefonda küçük görünecek. Üç beş kelime yeter"
+        },
+        {
+          "title": "Sade zemin seçin",
+          "text": "Fotoğraf eklerseniz yazının okunacağı sakin bir bölüm bulun"
+        },
+        {
+          "title": "Platformu seçin",
+          "text": "YouTube, Instagram, Pinterest, Facebook, LinkedIn için hazır ölçüler var"
+        },
+        {
+          "title": "Ölçüleri kontrol edin",
+          "text": "Değerler yaygındır ama platform değiştirebilir. Yüklemeden önce yardım sayfasına bakın"
+        }
+      ],
+      "card": "/x-cards/tip/youtube-kucuk-resim-nasil-yapilir-kapak-gorseli-hazirlama.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/youtube-kucuk-resim-nasil-yapilir-kapak-gorseli-hazirlama-1.png",
+        "/x-cards/fact/youtube-kucuk-resim-nasil-yapilir-kapak-gorseli-hazirlama-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotograf-kolaji-nasil-yapilir-hazir-yerlesim-bosluk-kose": {
+      "slug": "fotograf-kolaji-nasil-yapilir-hazir-yerlesim-bosluk-kose",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğraf Kolajı Nasıl Yapılır?",
+      "tips": [
+        {
+          "title": "Hazır yerleşim seçin",
+          "text": "Yan yana, ızgara ya da bir büyük birkaç küçük. Önizlemeyi görerek karar verin"
+        },
+        {
+          "title": "2 ile 9 fotoğraf",
+          "text": "En az 2, en çok 9 fotoğraf kullanılır. Hücreler eklediğiniz sırayla dolar"
+        },
+        {
+          "title": "Asıl kare büyük hücreye",
+          "text": "En iyi fotoğrafı büyük hücreye koyun. Gerisi onu tamamlar"
+        },
+        {
+          "title": "Benzer tonlar uyumlu",
+          "text": "Işık ve rengi birbirine yakın fotoğraflar daha derli toplu görünür"
+        },
+        {
+          "title": "Boşluk ve köşe",
+          "text": "Boşluğu, köşe yuvarlaklığını ve zemin rengini ayarlayabilirsiniz. İşlem cihazınızda yapılır"
+        }
+      ],
+      "card": "/x-cards/tip/fotograf-kolaji-nasil-yapilir-hazir-yerlesim-bosluk-kose.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/fotograf-kolaji-nasil-yapilir-hazir-yerlesim-bosluk-kose-1.png",
+        "/x-cards/fact/fotograf-kolaji-nasil-yapilir-hazir-yerlesim-bosluk-kose-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/instagram-panorama-gonderi-fotograf-bolme-kaydirmali": {
+      "slug": "instagram-panorama-gonderi-fotograf-bolme-kaydirmali",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Instagram'da Panorama Gönderi",
+      "tips": [
+        {
+          "title": "Geniş fotoğrafı bölün",
+          "text": "2 ile 10 eşit parçaya bölünür. Kaydırdıkça fotoğraf kesintisiz devam eder"
+        },
+        {
+          "title": "Oranı seçin",
+          "text": "1:1, 4:5 ya da 3:4. Fotoğrafa uyan oran daha az kırpar"
+        },
+        {
+          "title": "Kesim çizgilerine bakın",
+          "text": "Yüz ya da önemli nesne iki parçaya bölünmesin. Önizleme çizgileri gösterir"
+        },
+        {
+          "title": "Numara sırasıyla yükleyin",
+          "text": "Dosya adlarındaki 1, 2, 3 sırasını koruyun. Karışırsa panorama bozulur"
+        },
+        {
+          "title": "Birinci kare kapak olsun",
+          "text": "En çarpıcı kısmı ilk parçaya denk getirin. Parçalar ZIP içinde gelir"
+        }
+      ],
+      "card": "/x-cards/tip/instagram-panorama-gonderi-fotograf-bolme-kaydirmali.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/instagram-panorama-gonderi-fotograf-bolme-kaydirmali-1.png",
+        "/x-cards/fact/instagram-panorama-gonderi-fotograf-bolme-kaydirmali-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/yuvarlak-profil-fotografi-nasil-yapilir-daire-kirpma-png": {
+      "slug": "yuvarlak-profil-fotografi-nasil-yapilir-daire-kirpma-png",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Yuvarlak Profil Fotoğrafı Nasıl Yapılır?",
+      "tips": [
+        {
+          "title": "Platform sizin yerinize kırpar",
+          "text": "Yüzün nerede kalacağını bilemezsiniz. Önceden daire kırparak siz belirleyin"
+        },
+        {
+          "title": "Yakınlaştır ve kaydır",
+          "text": "Yüzü dairenin ortasına getirin. Önizleme anında değişir"
+        },
+        {
+          "title": "Çene ve saç kesilmesin",
+          "text": "Dairede kenar kırpılır. Başın tamamının sığdığına bakın"
+        },
+        {
+          "title": "Çıktı şeffaf PNG",
+          "text": "Daire dışındaki köşeler boş kalır. JPG bunu taşıyamaz, bu yüzden PNG"
+        },
+        {
+          "title": "Yüz büyük olsun",
+          "text": "Yakın çekim ve sade arka plan en iyi sonucu verir. İşlem cihazınızda yapılır"
+        }
+      ],
+      "card": "/x-cards/tip/yuvarlak-profil-fotografi-nasil-yapilir-daire-kirpma-png.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/yuvarlak-profil-fotografi-nasil-yapilir-daire-kirpma-png-1.png",
+        "/x-cards/fact/yuvarlak-profil-fotografi-nasil-yapilir-daire-kirpma-png-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotograflardan-gif-nasil-yapilir-kare-suresi-boyut": {
+      "slug": "fotograflardan-gif-nasil-yapilir-kare-suresi-boyut",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğraflardan GIF Nasıl Yapılır?",
+      "tips": [
+        {
+          "title": "2 ile 30 fotoğraf",
+          "text": "Fotoğrafları istediğiniz sırayla ekleyin. Sıra, eklediğiniz sıradır"
+        },
+        {
+          "title": "Kare süresi",
+          "text": "Kısa süre hareket hissi verir. Uzun süre slayt gibi akar"
+        },
+        {
+          "title": "Aynı oran, aynı boyut",
+          "text": "Önce kırpıp sonra ekleyin. Kareler zıplamadan akar"
+        },
+        {
+          "title": "256 renk sınırı",
+          "text": "GIF biçimi bu kadar renk taşır. Yumuşak geçişlerde hafif bantlaşma olabilir"
+        },
+        {
+          "title": "Sade renkler daha iyi",
+          "text": "Net kontrastlı fotoğraflar güzel çıkar. İşlem cihazınızda yapılır"
+        }
+      ],
+      "card": "/x-cards/tip/fotograflardan-gif-nasil-yapilir-kare-suresi-boyut.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/fotograflardan-gif-nasil-yapilir-kare-suresi-boyut-1.png",
+        "/x-cards/fact/fotograflardan-gif-nasil-yapilir-kare-suresi-boyut-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/wifi-qr-kod-nasil-olusturulur-misafir-icin": {
+      "slug": "wifi-qr-kod-nasil-olusturulur-misafir-icin",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "Wi-Fi QR Kodu Nasıl Oluşturulur?",
+      "tips": [
+        {
+          "title": "Ağ adı ve şifreden kod",
+          "text": "Wi-Fi türünü seçin, bilgileri yazın. Kodu okutan kişi ağa bağlanır"
+        },
+        {
+          "title": "Süresi dolmaz",
+          "text": "Kod yazdığınız bilgiyi taşır. Bir hesaba bağlı değildir. Şifre değişirse yenisini üretin"
+        },
+        {
+          "title": "Baskı için SVG",
+          "text": "Büyük afişte SVG keskin kalır. Ekran ve küçük baskıda PNG yeter"
+        },
+        {
+          "title": "Kontrastı koruyun",
+          "text": "Renkleri değiştirirseniz zemin ile kod arasındaki farkı yüksek tutun"
+        },
+        {
+          "title": "Misafir şifresi ayırın",
+          "text": "Şifre kodun içindedir. Herkese açık yere asıyorsanız ayrı bir misafir ağı kullanın"
+        }
+      ],
+      "card": "/x-cards/tip/wifi-qr-kod-nasil-olusturulur-misafir-icin.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/wifi-qr-kod-nasil-olusturulur-misafir-icin-1.png",
+        "/x-cards/fact/wifi-qr-kod-nasil-olusturulur-misafir-icin-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotograflari-toplu-yeniden-adlandirma-sirali-dosya-adi": {
+      "slug": "fotograflari-toplu-yeniden-adlandirma-sirali-dosya-adi",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğrafları Toplu Yeniden Adlandırma",
+      "tips": [
+        {
+          "title": "Anlamsız adlardan kurtulun",
+          "text": "Kamera adları bir yıl sonra hiçbir şey ifade etmez. Ortak bir ad seçin"
+        },
+        {
+          "title": "Başlangıç numarası seçin",
+          "text": "Dosyalar tatil-001, tatil-002 diye sıralanır. İlk beş adı önceden görürsünüz"
+        },
+        {
+          "title": "Neden sıfırlı rakam?",
+          "text": "Bilgisayar harf sırasıyla dizer, 10 sayısı 2'den önce gelir. 001 yazmak bunu önler"
+        },
+        {
+          "title": "Görüntüye dokunulmaz",
+          "text": "Dosyalar yeniden kodlanmaz. Yalnızca adları değişir"
+        },
+        {
+          "title": "Her dosyada çalışır",
+          "text": "Fotoğraf olmak zorunda değil. Sonuç ZIP olarak iner"
+        }
+      ],
+      "card": "/x-cards/tip/fotograflari-toplu-yeniden-adlandirma-sirali-dosya-adi.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/fotograflari-toplu-yeniden-adlandirma-sirali-dosya-adi-1.png",
+        "/x-cards/fact/fotograflari-toplu-yeniden-adlandirma-sirali-dosya-adi-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme": {
+      "slug": "raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "RAW Dosyayı JPG Yapma",
+      "tips": [
+        {
+          "title": "Kamera bir JPG saklar",
+          "text": "Canon, Nikon, Sony gibi kameraların RAW dosyalarında hazır önizleme bulunur"
+        },
+        {
+          "title": "Araç onu çıkarır",
+          "text": "RAW'ı yeniden işlemez. Gömülü JPG'yi dışarı alır. Birkaç saniyede biter"
+        },
+        {
+          "title": "Dürüst fark",
+          "text": "Pozlama ve renk düzeltmesi için RAW işleyen program gerekir. Önizleme o esnekliği taşımaz"
+        },
+        {
+          "title": "Ne zaman yeter?",
+          "text": "Hızlı önizleme, paylaşım ve kare seçimi için. Baskı ve ciddi düzeltme için değil"
+        },
+        {
+          "title": "RAW'ı silmeyin",
+          "text": "Çıkarılan JPG yerine geçmez. Asıl dosyayı saklayın"
+        }
+      ],
+      "card": "/x-cards/tip/raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme-1.png",
+        "/x-cards/fact/raw-dosya-jpg-yapma-cr2-nef-arw-gomulu-onizleme-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotograftan-renk-kodu-bulma-hex-renk-paleti-cikarma": {
+      "slug": "fotograftan-renk-kodu-bulma-hex-renk-paleti-cikarma",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğraftan Renk Kodu Bulma",
+      "tips": [
+        {
+          "title": "Baskın renkleri bulur",
+          "text": "3 ile 10 arası renk çıkarır. Her renk için HEX kodu ve yüzdesi gösterilir"
+        },
+        {
+          "title": "Tek tıkla kopyalayın",
+          "text": "Renk kutusuna tıklayınca kod panoya gider. Tasarım programına yapıştırın"
+        },
+        {
+          "title": "Paleti indirin",
+          "text": "Renkleri PNG olarak kaydedip ekibinizle paylaşabilirsiniz"
+        },
+        {
+          "title": "Üç dört renk yeter",
+          "text": "Altı renk çoğu iş için fazladır. Birbirine yakın tonları birleştirin"
+        },
+        {
+          "title": "Küçük ayrıntı gözden kaçar",
+          "text": "Kırmızı küçük bir çiçek listede çıkmayabilir. Önce o bölgeyi kırpın"
+        }
+      ],
+      "card": "/x-cards/tip/fotograftan-renk-kodu-bulma-hex-renk-paleti-cikarma.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/fotograftan-renk-kodu-bulma-hex-renk-paleti-cikarma-1.png",
+        "/x-cards/fact/fotograftan-renk-kodu-bulma-hex-renk-paleti-cikarma-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/kontak-sayfasi-nedir-musteriye-fotograf-sectirme-pdf": {
+      "slug": "kontak-sayfasi-nedir-musteriye-fotograf-sectirme-pdf",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Kontak Sayfası Nedir?",
+      "tips": [
+        {
+          "title": "Kontak sayfası nedir?",
+          "text": "Çekimdeki bütün karelerin küçük önizlemelerini tek sayfada gösteren listedir"
+        },
+        {
+          "title": "Adı altında yazar",
+          "text": "Her karenin altına dosya adı yazılır. Müşteri istediklerinin adını iletir"
+        },
+        {
+          "title": "Tek dosya, kolay gönderim",
+          "text": "Birkaç sayfalık A4 PDF e-postayla ya da mesajla gider"
+        },
+        {
+          "title": "Satırdaki sayıyı seçin",
+          "text": "Çok kare sığsın isterseniz satırdaki sayıyı artırın. Kareler küçülür"
+        },
+        {
+          "title": "Türkçe karakter sadeleşir",
+          "text": "PDF yazı tipi sınırı nedeniyle ç harfi c olur. İşlem cihazınızda yapılır"
+        }
+      ],
+      "card": "/x-cards/tip/kontak-sayfasi-nedir-musteriye-fotograf-sectirme-pdf.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/kontak-sayfasi-nedir-musteriye-fotograf-sectirme-pdf-1.png",
+        "/x-cards/fact/kontak-sayfasi-nedir-musteriye-fotograf-sectirme-pdf-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/fotograf-baski-boyutlari-10x15-13x18-a4-hazirlama-300-dpi": {
+      "slug": "fotograf-baski-boyutlari-10x15-13x18-a4-hazirlama-300-dpi",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Fotoğraf Baskı Boyutları",
+      "tips": [
+        {
+          "title": "Oran uyuşmaz",
+          "text": "Telefon fotoğrafı ile fotoğraf kâğıdının oranı genelde farklıdır. Banyo kendi yöntemini uygular"
+        },
+        {
+          "title": "Kâğıdı doldur",
+          "text": "Kâğıt boşluksuz dolar. Taşan kenarlar kesilebilir. Manzara için uygundur"
+        },
+        {
+          "title": "Tamamı görünsün",
+          "text": "Fotoğrafın tamamı görünür, kenarda boşluk kalabilir. Portre için daha güvenli"
+        },
+        {
+          "title": "300 DPI JPG",
+          "text": "Çıktı 300 DPI'lık JPG olur. Fotoğraf küçükse araç sizi uyarır"
+        },
+        {
+          "title": "Firma ölçüsünü esas alın",
+          "text": "Boyutlar firmadan firmaya birkaç milimetre değişebilir. İşlem cihazınızda yapılır"
+        }
+      ],
+      "card": "/x-cards/tip/fotograf-baski-boyutlari-10x15-13x18-a4-hazirlama-300-dpi.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/fotograf-baski-boyutlari-10x15-13x18-a4-hazirlama-300-dpi-1.png",
+        "/x-cards/fact/fotograf-baski-boyutlari-10x15-13x18-a4-hazirlama-300-dpi-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/resim-dpi-nasil-degistirilir-300-dpi-yapma-kalite-kaybi": {
+      "slug": "resim-dpi-nasil-degistirilir-300-dpi-yapma-kalite-kaybi",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "Resim DPI Nasıl Değiştirilir?",
+      "tips": [
+        {
+          "title": "DPI bir bilgidir",
+          "text": "Dosyaya yazılı bir not: santimetre başına kaç nokta düşeceğini söyler"
+        },
+        {
+          "title": "Kalite değişmez",
+          "text": "Piksel sayısı aynı kalır. Yalnızca baskı boyutu hesabı değişir"
+        },
+        {
+          "title": "Santimetreyi görün",
+          "text": "Seçtiğiniz DPI'da fotoğrafın kaç santimetre basılacağı gösterilir"
+        },
+        {
+          "title": "Belirleyici olan piksel",
+          "text": "300 DPI yazılı ama pikseli az bir resim yine bulanık basılır"
+        },
+        {
+          "title": "İki şartı ayrı kontrol edin",
+          "text": "Form hem DPI hem piksel istiyorsa ikisine ayrı bakın. İşlem cihazınızda yapılır"
+        }
+      ],
+      "card": "/x-cards/tip/resim-dpi-nasil-degistirilir-300-dpi-yapma-kalite-kaybi.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/resim-dpi-nasil-degistirilir-300-dpi-yapma-kalite-kaybi-1.png",
+        "/x-cards/fact/resim-dpi-nasil-degistirilir-300-dpi-yapma-kalite-kaybi-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/vesikalik-fotografi-10x15-kagida-dizme-evde-baski": {
+      "slug": "vesikalik-fotografi-10x15-kagida-dizme-evde-baski",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Vesikalık Fotoğrafı 10x15 Kâğıda Dizme",
+      "tips": [
+        {
+          "title": "Hazır fotoğrafı çoğaltır",
+          "text": "Seçtiğiniz ebatta çoğaltıp 10×15, 13×18 ya da A4 kâğıda dizer"
+        },
+        {
+          "title": "Kesim çizgisi",
+          "text": "Sayfa 300 DPI olarak iner. Kesim çizgilerinden kesersiniz"
+        },
+        {
+          "title": "Kural denetimi yapmaz",
+          "text": "Yalnızca dizer. Fotoğrafın başvuru kuralına uyduğunu siz kontrol etmelisiniz"
+        },
+        {
+          "title": "Yazıcıda gerçek boyut",
+          "text": "«Sayfaya sığdır» seçerseniz fotoğraflar küçülür. Yüzde 100 seçin"
+        },
+        {
+          "title": "Önce deneme çıktısı",
+          "text": "Cetvelle ölçün. Ebat tutmuyorsa yazıcı ayarını düzeltin"
+        }
+      ],
+      "card": "/x-cards/tip/vesikalik-fotografi-10x15-kagida-dizme-evde-baski.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/vesikalik-fotografi-10x15-kagida-dizme-evde-baski-1.png",
+        "/x-cards/fact/vesikalik-fotografi-10x15-kagida-dizme-evde-baski-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/tasma-payi-nedir-nasil-verilir-matbaa-icin-gorsel": {
+      "slug": "tasma-payi-nedir-nasil-verilir-matbaa-icin-gorsel",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "Taşma Payı Nedir, Nasıl Verilir?",
+      "tips": [
+        {
+          "title": "Kesim kayabilir",
+          "text": "Matbaa önce basar sonra keser. Milimetrelik kayma beyaz çizgi bırakabilir"
+        },
+        {
+          "title": "Görseli biraz taşırın",
+          "text": "Bitmiş boyutun dışına uzanan kısım kesimde atılır. Kenar dolu kalır"
+        },
+        {
+          "title": "2, 3 ya da 5 mm",
+          "text": "3 mm yaygındır. Matbaanız farklı isteyebilir, siparişten önce sorun"
+        },
+        {
+          "title": "Yazıyı içeride tutun",
+          "text": "Logo ve yazı kesim kenarına yakın olmasın. Kesimde yarım kalabilir"
+        },
+        {
+          "title": "Pay nasıl dolar?",
+          "text": "Fotoğrafla ya da kenarların ayna görüntüsüyle. İşlem cihazınızda yapılır"
+        }
+      ],
+      "card": "/x-cards/tip/tasma-payi-nedir-nasil-verilir-matbaa-icin-gorsel.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/tasma-payi-nedir-nasil-verilir-matbaa-icin-gorsel-1.png",
+        "/x-cards/fact/tasma-payi-nedir-nasil-verilir-matbaa-icin-gorsel-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/urun-fotografi-beyaz-zemin-kare-tuval-e-ticaret": {
+      "slug": "urun-fotografi-beyaz-zemin-kare-tuval-e-ticaret",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Ürün Fotoğrafı",
+      "tips": [
+        {
+          "title": "Düz zemin şart",
+          "text": "Stüdyo, kâğıt ya da tek renk zeminde çekilen fotoğraf beyaza çevrilir"
+        },
+        {
+          "title": "Zemin düz değilse dokunmaz",
+          "text": "Araç bunu bildirir, ürünü bozmaz. Desenli zemin için AI Fotoğraf Stüdyosu"
+        },
+        {
+          "title": "Kare tuvale ortalar",
+          "text": "Kare ya da orijinal oran, kenar boşluğu sizin seçiminiz"
+        },
+        {
+          "title": "Temizleme gücünü ayarlayın",
+          "text": "Ürün kenarı siliniyorsa düşürün. Zemin lekeliyse artırın"
+        },
+        {
+          "title": "Pazaryeri şartını kontrol edin",
+          "text": "Her site farklı ölçü ister. Güncel şartı siz kontrol edin"
+        }
+      ],
+      "card": "/x-cards/tip/urun-fotografi-beyaz-zemin-kare-tuval-e-ticaret.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/urun-fotografi-beyaz-zemin-kare-tuval-e-ticaret-1.png",
+        "/x-cards/fact/urun-fotografi-beyaz-zemin-kare-tuval-e-ticaret-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/imza-arka-plani-silme-seffaf-imza-png-yapma": {
+      "slug": "imza-arka-plani-silme-seffaf-imza-png-yapma",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "İmza Arka Planı Silme",
+      "tips": [
+        {
+          "title": "Kâğıdı silin, mürekkep kalsın",
+          "text": "Araç kâğıdı siler ve boş kenarları kırpar. Şeffaf zeminli PNG verir"
+        },
+        {
+          "title": "Gölgesiz çekin",
+          "text": "Aydınlık ışıkta, dik açıyla çekin. Gölge kâğıdı gri bırakır"
+        },
+        {
+          "title": "Eşiği ayarlayın",
+          "text": "Silik çıkarsa çubuğu artırın. Kâğıt lekesi kalırsa azaltın"
+        },
+        {
+          "title": "Mürekkep rengi",
+          "text": "Siyah ya da mavi seçebilirsiniz"
+        },
+        {
+          "title": "Bir kez hazırlayın",
+          "text": "PNG'yi saklayın. Bu yalnızca imzanızın görüntüsüdür, elektronik imza yerine geçmez"
+        }
+      ],
+      "card": "/x-cards/tip/imza-arka-plani-silme-seffaf-imza-png-yapma.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/imza-arka-plani-silme-seffaf-imza-png-yapma-1.png",
+        "/x-cards/fact/imza-arka-plani-silme-seffaf-imza-png-yapma-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/egri-cekilmis-belge-fotografi-duzeltme-dort-kose": {
+      "slug": "egri-cekilmis-belge-fotografi-duzeltme-dort-kose",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Eğri Belge Fotoğrafı Nasıl Düzeltilir?",
+      "tips": [
+        {
+          "title": "Perspektif bozulur",
+          "text": "Masada açılı çekilen belgede üst kenar dar, alt kenar geniş görünür"
+        },
+        {
+          "title": "Dört köşeyi işaretleyin",
+          "text": "Noktaları belgenin köşelerine sürükleyin. Araç belgeyi dik dikdörtgene çevirir"
+        },
+        {
+          "title": "Görünümü seçin",
+          "text": "Renkli, gri ya da fotokopi gibi siyah-beyaz. Yazı net çıksın istiyorsanız sonuncusu"
+        },
+        {
+          "title": "Dört köşe de görünsün",
+          "text": "Kesik köşe düzeltmeyi zorlaştırır. Belgeyi koyu zemine koyun"
+        },
+        {
+          "title": "Sonra PDF yapın",
+          "text": "Düzeltilmiş görseli Görselden PDF'e aracına verin. İşlem cihazınızda yapılır"
+        }
+      ],
+      "card": "/x-cards/tip/egri-cekilmis-belge-fotografi-duzeltme-dort-kose.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/egri-cekilmis-belge-fotografi-duzeltme-dort-kose-1.png",
+        "/x-cards/fact/egri-cekilmis-belge-fotografi-duzeltme-dort-kose-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/basvuru-fotografi-yukleme-hatasi-boyut-kb-siniri-cozumu": {
+      "slug": "basvuru-fotografi-yukleme-hatasi-boyut-kb-siniri-cozumu",
+      "topic": "foto",
+      "tags": [
+        "#Fotoğraf"
+      ],
+      "hook": "Başvuru Fotoğrafı Yükleme Hatası",
+      "tips": [
+        {
+          "title": "Üç olası neden",
+          "text": "Oran yanlış, piksel ölçüsü uymuyor ya da dosya boyutu büyük. Mesaj genelde bunlardan biridir"
+        },
+        {
+          "title": "Başvuru yerini seçin",
+          "text": "Araç kırpar, ölçeği ayarlar, dosya boyutunu sınıra sığdırır. Sonra sonucu denetler"
+        },
+        {
+          "title": "Uymayan madde kırmızı",
+          "text": "Hangi kuralın tutmadığını görürsünüz. Her şey uyunca indirin"
+        },
+        {
+          "title": "ÖSYM sınırını siz girersiniz",
+          "text": "Kılavuz piksel ya da KB sınırı vermez. Yükleme ekranında yazan değeri girin"
+        },
+        {
+          "title": "Güncel şart esastır",
+          "text": "Kurallar değişir. Başvuru ekranını ve resmî sayfayı esas alın. Fotoğraf cihazınızdan çıkmaz"
+        }
+      ],
+      "card": "/x-cards/tip/basvuru-fotografi-yukleme-hatasi-boyut-kb-siniri-cozumu.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/basvuru-fotografi-yukleme-hatasi-boyut-kb-siniri-cozumu-1.png",
+        "/x-cards/fact/basvuru-fotografi-yukleme-hatasi-boyut-kb-siniri-cozumu-2.png"
+      ]
+    },
+    "https://www.pdfplatform.app/blog/pdf-tablo-yazisi-kucuk-buyutme": {
+      "slug": "pdf-tablo-yazisi-kucuk-buyutme",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "PDF Tablo Yazısı Çok Küçük mü?",
+      "tips": [
+        {
+          "title": "Sayfa dolu, yazı küçük",
+          "text": "Geniş tablo dikey sayfaya sığdırılınca yazı küçülür; sağda ve solda boş şeritler kalır"
+        },
+        {
+          "title": "Yakınlaştırmak yetmez",
+          "text": "Büyütünce sağdaki sütunlar ekrandan taşar. Yazdırınca da aynı küçüklükte çıkar"
+        },
+        {
+          "title": "Boşluğu at, sayfayı doldur",
+          "text": "Araç tablonun gerçek sınırlarını bulur ve sayfa genişliğine oturtur. Satırlar çizgiden kesilir"
+        },
+        {
+          "title": "Dikey ya da yatay",
+          "text": "Örnek listede dikey yaklaşık 1,4 ila 1,6 kat, yatay yaklaşık 2 ila 2,4 kat büyüdü"
+        },
+        {
+          "title": "Satır eksilmez",
+          "text": "Yazı yeniden yazılmaz. Çizgili, yazısı seçilebilen tablolarda çalışır; taranmış belgede çalışmaz"
+        }
+      ],
+      "card": "/x-cards/tip/pdf-tablo-yazisi-kucuk-buyutme.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/pdf-tablo-yazisi-kucuk-buyutme-1.png",
+        "/x-cards/fact/pdf-tablo-yazisi-kucuk-buyutme-2.png"
       ]
     }
   },

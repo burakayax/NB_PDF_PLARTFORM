@@ -1,4 +1,5 @@
 import { useRef, useState, type ReactNode } from "react";
+import { localizedPath } from "../../../seo/enSlugs.mjs";
 import {
   ArrowDown,
   ArrowUp,
@@ -158,9 +159,20 @@ export function patch<T extends { id: string }>(arr: T[], id: string, p: Partial
   return arr.map((x) => (x.id === id ? { ...x, ...p } : x));
 }
 
+/** Yüklenen fotoğraf CV'de dengesiz durabilecekse nedenlerini söyler (boş = sorun yok). */
+export function photoWarnings(i: { w: number; h: number; bytes: number }, slotAspect: number, tr: boolean): string[] {
+  const out: string[] = [];
+  const aspect = i.w / i.h;
+  if (i.bytes > 3 * 1024 * 1024 || Math.max(i.w, i.h) > 4000) out.push(tr ? "Dosya çok büyük (yüz küçük kalıp CV ağırlaşabilir)." : "The file is very large (the face may end up small and the CV heavy).");
+  if (Math.min(i.w, i.h) < 300) out.push(tr ? "Çözünürlük düşük; baskıda bulanık çıkabilir." : "Resolution is low; it may print blurry.");
+  if (aspect > slotAspect * 1.5 || aspect < slotAspect / 1.5) out.push(tr ? "Oran bu şablonun fotoğraf alanından çok farklı; yüz kesilebilir." : "The ratio differs a lot from this template's photo slot; the face may be cropped.");
+  return out;
+}
+
 /** Fotoğrafı yükler, EXIF yönünü uygular, en çok 900 px'e küçültür. */
-async function readPhoto(file: File): Promise<string> {
+async function readPhoto(file: File, report?: (info: { w: number; h: number; bytes: number }) => void): Promise<string> {
   const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+  report?.({ w: bmp.width, h: bmp.height, bytes: file.size });
   const s = Math.min(1, 900 / Math.max(bmp.width, bmp.height));
   const c = document.createElement("canvas");
   c.width = Math.round(bmp.width * s);
@@ -225,13 +237,18 @@ export function PhotoField({ data, onChange, tpl, disabled, tr, aiComingSoon, ai
   const camRef = useRef<HTMLInputElement>(null);
   const [photoErr, setPhotoErr] = useState<string | null>(null);
   const [prepOpen, setPrepOpen] = useState(false);
+  // Uyarı yalnızca yüklenen O fotoğraf için geçerlidir (dışarıdan yeni fotoğraf gelirse kalkar).
+  const [photoWarnState, setPhotoWarn] = useState<{ src: string; list: string[] }>({ src: "", list: [] });
+  const photoWarn = data.photo && photoWarnState.src === data.photo.src ? photoWarnState.list : [];
   const set = <K extends keyof CvData>(k: K, v: CvData[K]) => onChange({ ...data, [k]: v });
 
   async function pickPhoto(f: File | undefined) {
     if (!f) return;
     setPhotoErr(null);
     try {
-      const src = await readPhoto(f);
+      let info: { w: number; h: number; bytes: number } | null = null;
+      const src = await readPhoto(f, (i) => { info = i; });
+      setPhotoWarn({ src, list: info ? photoWarnings(info, tpl.theme.photo.w / tpl.theme.photo.h, tr) : [] });
       // Tek seferde yaz: iki ayrı set() eski "data" üzerinden çalışıp fotoğrafı geri siliyordu
       onChange({ ...data, photo: { src, zoom: 1, x: 0, y: 0 }, showPhoto: true });
     } catch {
@@ -277,6 +294,26 @@ export function PhotoField({ data, onChange, tpl, disabled, tr, aiComingSoon, ai
         </div>
       )}
       {photoErr ? <p className="text-[12px] text-red-300">{photoErr}</p> : null}
+      {photoWarn.length > 0 && data.photo && data.showPhoto ? (
+        <div role="status" className="flex items-start gap-3 rounded-xl border border-amber-400/30 bg-amber-400/[0.07] p-3">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden />
+          <div className="min-w-0 text-[12px] leading-relaxed text-amber-100">
+            <p className="font-bold">{tr ? "Bu fotoğraf CV'de dengesiz görünebilir" : "This photo may look off in the CV"}</p>
+            <ul className="mt-1 list-disc pl-4 text-amber-200/90">{photoWarn.map((w) => <li key={w}>{w}</li>)}</ul>
+            <a
+              href={`${localizedPath("/tools/basvuru-fotografi-hazirla", tr ? "tr" : "en")}?kural=cv-photo&donus=cv`}
+              target="_blank"
+              rel="noopener"
+              className="mt-2 inline-flex min-h-[36px] items-center rounded-lg bg-amber-300/20 px-3 font-bold text-amber-50 ring-1 ring-amber-300/40 hover:bg-amber-300/30"
+            >
+              {tr ? "CV fotoğrafı hazırla (yeni sekmede)" : "Prepare a CV photo (new tab)"}
+            </a>
+            <p className="mt-1.5 text-[11px] text-amber-200/80">
+              {tr ? "CV'niz bu sekmede açık kalır; hazırlanan fotoğraf buraya otomatik gelir." : "Your CV stays open in this tab; the prepared photo arrives here automatically."}
+            </p>
+          </div>
+        </div>
+      ) : null}
       {prepOpen && data.photo && !aiComingSoon && !aiLocked ? <CvPhotoPrep photo={data.photo} tpl={tpl} tr={tr} onClose={() => setPrepOpen(false)} onApply={(src) => { onChange({ ...data, photo: { src, zoom: 1, x: 0, y: 0 }, showPhoto: true }); setPrepOpen(false); }} /> : null}
     </div>
   );

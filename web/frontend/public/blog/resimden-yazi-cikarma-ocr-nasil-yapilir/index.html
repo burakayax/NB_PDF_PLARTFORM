@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <!-- Pinterest site doğrulama (claim). Tüm prerender sayfalarda; Pinterest ana sayfayı okur. -->
+    <meta name="p:domain_verify" content="4d2ff89418f6e0e09f7856f276c42ad3" />
+    <script>
+      // Bakım modu ipucu (localStorage, 5dk TTL) varsa prerender içeriğini GÖRSEL gizle.
+      // React mount edip MaintenancePage gösterene kadar "landing bir an görünüp kaybolma"
+      // (flicker) olmasın. İçerik DOM'da kalır (yalnızca visibility:hidden) → SEO/crawler etkilenmez.
+      try {
+        var h = JSON.parse(localStorage.getItem("nb-maintenance-mode-hint") || "null");
+        if (h && h.active === true && typeof h.ts === "number" && Date.now() - h.ts < 300000) {
+          document.documentElement.className += " nb-maint";
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="application-name" content="PDF Platform" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PDF Platform" />
+    <meta name="msapplication-TileColor" content="#0f172a" />
+    <title>Resimden Yazı Çıkarma (OCR): Fotoğraftaki Yazıyı Kopyalama</title>
+    <meta name="description" content="Fotoğraf, ekran görüntüsü ya da belge resmindeki yazıyı kopyalanabilir metne çevirme. Daha doğru sonuç için ipuçları, sınırlar ve gizlilik." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir" />
+    <!-- Blog beslemesi: okuyucular ve otomasyon araçları bu satırdan bulur. -->
+    <link rel="alternate" type="application/rss+xml" title="PDF Platform Blog" href="https://www.pdfplatform.app/rss.xml" />
+    <!-- Çok dilli: TR (öneksiz) + EN (/en/) karşılıklı hreflang; x-default = TR. -->
+    <link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir" />
+    <link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/extract-text-from-an-image-ocr" />
+    <link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PDF Platform" />
+    <meta property="og:title" content="Resimden Yazı Çıkarma (OCR): Fotoğraftaki Yazıyı Kopyalama" />
+    <meta property="og:description" content="Fotoğraf, ekran görüntüsü ya da belge resmindeki yazıyı kopyalanabilir metne çevirme. Daha doğru sonuç için ipuçları, sınırlar ve gizlilik." />
+    <meta property="og:image" content="https://www.pdfplatform.app/covers/resimden-yazi-cikarma-ocr-nasil-yapilir.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Resimden Yazı Çıkarma (OCR): Fotoğraftaki Yazıyı Kopyalama" />
+    <meta property="og:url" content="https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@nbglobalstudio" />
+    <meta name="twitter:creator" content="@nbglobalstudio" />
+    <meta name="twitter:title" content="Resimden Yazı Çıkarma (OCR): Fotoğraftaki Yazıyı Kopyalama" />
+    <meta name="twitter:description" content="Fotoğraf, ekran görüntüsü ya da belge resmindeki yazıyı kopyalanabilir metne çevirme. Daha doğru sonuç için ipuçları, sınırlar ve gizlilik." />
+    <meta name="twitter:image" content="https://www.pdfplatform.app/covers/resimden-yazi-cikarma-ocr-nasil-yapilir.png" />
+    <meta name="twitter:image:alt" content="Resimden Yazı Çıkarma (OCR): Fotoğraftaki Yazıyı Kopyalama" />
+    <!-- Yazı tipleri sitenin kendi sunucusundan gelir (üçüncü tarafa IP gitmez). Yalnızca ilk ekranda görünen Inter önceden yüklenir. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-wght-normal.woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <style>
+      /* Anlık koyu zemin: React yüklenene dek beyaz "flash" olmaz (uygulama bg ile aynı). */
+      html,body{margin:0;background:#0f172a}
+      /* Prerender içeriği YALNIZCA arama motorları / JS'siz botlar için DOM'da durur;
+         kullanıcıya görsel olarak GÖSTERİLMEZ (flash/FOUC önlenir). React hidrasyonunda
+         zaten gerçek arayüzle değiştirilir. SEO KAYBI YOK: metin DOM'da + erişilebilirlik
+         ağacında kalır; Google JS render edince gerçek sayfayı görür (sr-only/clip tekniği). */
+      .seo-prerender{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+    </style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.pdfplatform.app/#website","name":"PDF Platform","url":"https://www.pdfplatform.app","inLanguage":"tr-TR","description":"PDF birleştirme, Word'e çevirme, küçültme, JPG'ye çevirme, düzenleme ve toplam 112 araç. Üyeliksiz ve ücretsiz; birleştirme tarayıcınızda çalışır, kurulum yok.","publisher":{"@id":"https://www.pdfplatform.app/#organization"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://www.pdfplatform.app/#organization","name":"PDF Platform","url":"https://www.pdfplatform.app","logo":{"@type":"ImageObject","url":"https://www.pdfplatform.app/icons/icon-512.png","width":512,"height":512},"description":"Profesyonel PDF birleştirme, dönüştürme, sıkıştırma ve düzenleme platformu — iş süreçleri için tasarlandı.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","availableLanguage":["Turkish","English"]},"sameAs":["https://www.instagram.com/pdfplatformapp","https://www.facebook.com/pdfplatform","https://x.com/pdfplatformapp","https://www.linkedin.com/company/pdfplatform","https://www.youtube.com/@pdfplatformapp","https://www.tiktok.com/@pdfplatformapp","https://tr.pinterest.com/pdfplatformapp"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PDF Platform","item":"https://www.pdfplatform.app"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.pdfplatform.app/blog"},{"@type":"ListItem","position":3,"name":"Resimden Yazı Çıkarma (OCR): Fotoğraftaki Yazıyı Kopyalama","item":"https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Resimden Yazı Çıkarma (OCR): Fotoğraftaki Yazıyı Kopyalama","description":"Fotoğraf, ekran görüntüsü ya da belge resmindeki yazıyı kopyalanabilir metne çevirme. Daha doğru sonuç için ipuçları, sınırlar ve gizlilik.","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"tr","mainEntityOfPage":"https://www.pdfplatform.app/blog/resimden-yazi-cikarma-ocr-nasil-yapilir","author":{"@type":"Organization","name":"PDF Platform","@id":"https://www.pdfplatform.app/#organization"},"publisher":{"@id":"https://www.pdfplatform.app/#organization"},"image":"https://www.pdfplatform.app/covers/resimden-yazi-cikarma-ocr-nasil-yapilir.png"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Resimden Yazı Çıkarma (OCR): Fotoğraftaki Yazıyı Kopyalama","description":"Fotoğraf, ekran görüntüsü ya da belge resmindeki yazıyı kopyalanabilir metne çevirme. Daha doğru sonuç için ipuçları, sınırlar ve gizlilik.","inLanguage":"tr","step":[{"@type":"HowToStep","position":1,"name":"Resmi ekleyin","text":"Fotoğraf, ekran görüntüsü ya da belge resmini araca bırakın."},{"@type":"HowToStep","position":2,"name":"«Yazıyı oku»ya basın","text":"Türkçe ve İngilizce okunur. İlk kullanımda dil dosyası indiği için birkaç saniye sürebilir."},{"@type":"HowToStep","position":3,"name":"Metni alın","text":"«Yazıyı kopyala» ile panoya alın ya da TXT dosyası olarak indirin."}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Resimdeki yazı nasıl kopyalanır?","acceptedAnswer":{"@type":"Answer","text":"Resmi Resimden Yazıya Çevirme aracına ekleyin, «Yazıyı oku»ya basın, sonra «Yazıyı kopyala»yı kullanın ya da TXT olarak indirin."}},{"@type":"Question","name":"Hangi diller okunur?","acceptedAnswer":{"@type":"Answer","text":"Türkçe ve İngilizce. Yazı net ve yeterince büyükse sonuç en iyisi olur; el yazısı güvenilir okunmaz."}},{"@type":"Question","name":"Çıkan metinde hatalar olur mu?","acceptedAnswer":{"@type":"Answer","text":"Olabilir; özellikle bulanık ya da küçük yazıda. Önemli metinlerde ve rakamlarda sonucu özgün resimle karşılaştırın."}},{"@type":"Question","name":"Resmim sunucuya yükleniyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Okuma tarayıcınızda yapılır. İlk kullanımda yalnızca dil dosyası indirilir."}},{"@type":"Question","name":"Ücretsiz mi?","acceptedAnswer":{"@type":"Answer","text":"Evet, üyelik gerektirmez; telefon, tablet ve bilgisayarda tarayıcıda çalışır."}}]}</script>
+  </head>
+  <body>
+    <div id="root"><main class="seo-prerender"><h1>Resimden Yazı Çıkarma (OCR): Fotoğraftaki Yazıyı Kopyalama</h1><p class="seo-intro">Ekran görüntüsündeki bir metni yeniden yazmak zorunda değilsiniz. Resmin içindeki yazıyı nasıl okutacağınızı ve sonucun neden bazen hatalı çıktığını anlatıyoruz.</p><figure class="seo-cover"><img src="/covers/resimden-yazi-cikarma-ocr-nasil-yapilir.png" width="1200" height="630" loading="lazy" decoding="async" alt="Resimden Yazı Çıkarma (OCR): Fotoğraftaki Yazıyı Kopyalama" /></figure><article class="seo-article"><p class="seo-lead">Bir ekran görüntüsünde kopyalamak istediğiniz paragraf var, bir belgenin fotoğrafını çektiniz ama içindeki yazıyı Word&#39;e almanız gerekiyor. Elle yazmak yerine OCR (optik karakter tanıma) yazıyı resimden okur ve kopyalanabilir metne çevirir. Bu rehber doğru sonuç için neye dikkat edeceğinizi gösterir.</p><h2>OCR ne yapar, ne yapamaz?</h2><p>OCR, resimdeki harfleri tanıyıp metne çevirir. Net, düz ve yeterince büyük baskı yazıda çok iyi çalışır. Bulanık, eğri, gölgeli ya da çok küçük yazıda hata artar. El yazısı güvenilir okunmaz; bu araç da el yazısı için tasarlanmadı.</p><h2>Adım adım</h2><ol><li><strong>Resmi ekleyin:</strong> Fotoğraf, ekran görüntüsü ya da belge resmini araca bırakın.</li><li><strong>«Yazıyı oku»ya basın:</strong> Türkçe ve İngilizce okunur. İlk kullanımda dil dosyası indiği için birkaç saniye sürebilir.</li><li><strong>Metni alın:</strong> «Yazıyı kopyala» ile panoya alın ya da TXT dosyası olarak indirin.</li></ol><p><a href="/tools/resimden-yaziya-cevir"><strong>Resimden Yazıya Çevirme</strong> — Resmin içindeki yazıyı okur, kopyalanabilir metne çevirir. Okuma cihazınızda yapılır; görsel sunucuya gönderilmez.</a></p><h2>Daha doğru sonuç için beş ipucu</h2><ul><li>Mümkünse ekran görüntüsü alın; ekran yazısı kameradan çekilen kâğıttan çok daha temiz okunur.</li><li>Kâğıdı çekiyorsanız düz tutun, gölge düşürmeyin ve yazının resmi doldurmasına dikkat edin.</li><li>Resmi dik çekin; yan yatmış ya da eğik yazı hata oranını artırır.</li><li>Yalnızca gereken kısmı alın; sayfanın tamamında küçük kalan bir paragrafı önce kırpmak sonucu iyileştirir.</li><li>Sonucu mutlaka gözden geçirin: ö/o, ı/i, 0/O ve 1/l karışabilir.</li></ul><p>IBAN, telefon, TC kimlik numarası, tutar gibi rakamları okuduktan sonra özgün resimle karşılaştırın. Tek hane hatası bile işlemi bozar.</p><h2>Gizlilik</h2><p>Resimden Yazıya Çevirme aracı okumayı tarayıcınızda yapar; görseliniz internete gönderilmez. Yalnızca ilk kullanımda dil dosyası indirilir.</p><h2>Resim değil, PDF ise?</h2><p>Taranmış bir PDF&#39;in tamamını aranabilir ve seçilebilir hâle getirmek istiyorsanız resim aracı yerine PDF&#39;in OCR aracı daha uygundur; sayfaların tamamını tek seferde işler.</p></article><nav aria-label="İlgili PDF araçları" class="seo-related-tools"><h2>Bu İşi Yapan PDF Araçları</h2><ul><li><a href="/tools/resimden-yaziya-cevir">Resimden Yazıya Çevirme</a></li><li><a href="/tools/taranmis-pdf-ocr">Taranmış PDF&#39;i Metne Çevir (OCR)</a></li><li><a href="/tools/fotograf-kirpma">Fotoğraf Kırpma</a></li></ul></nav><nav aria-label="İlgili rehberler" class="seo-related-guides"><h2>İlgili Rehberler</h2><ul><li><a href="/blog/pdf-metin-duzenleme-silme">PDF Nasıl Düzenlenir: Metni Gerçekten Silip Değiştirme</a></li><li><a href="/blog/aranabilir-pdf-olusturma-ocr">Aranabilir PDF Nasıl Oluşturulur? OCR ile Adım Adım</a></li><li><a href="/blog/taranmis-pdf-metne-cevirme-ocr">Taranmış PDF&#39;i Düzenlenebilir Metne Çevirme (OCR)</a></li></ul></nav><section aria-label="Sık sorulan sorular" class="seo-faq"><h2>Sık Sorulan Sorular</h2><div class="seo-faq-item"><h3>Resimdeki yazı nasıl kopyalanır?</h3><p>Resmi Resimden Yazıya Çevirme aracına ekleyin, «Yazıyı oku»ya basın, sonra «Yazıyı kopyala»yı kullanın ya da TXT olarak indirin.</p></div><div class="seo-faq-item"><h3>Hangi diller okunur?</h3><p>Türkçe ve İngilizce. Yazı net ve yeterince büyükse sonuç en iyisi olur; el yazısı güvenilir okunmaz.</p></div><div class="seo-faq-item"><h3>Çıkan metinde hatalar olur mu?</h3><p>Olabilir; özellikle bulanık ya da küçük yazıda. Önemli metinlerde ve rakamlarda sonucu özgün resimle karşılaştırın.</p></div><div class="seo-faq-item"><h3>Resmim sunucuya yükleniyor mu?</h3><p>Hayır. Okuma tarayıcınızda yapılır. İlk kullanımda yalnızca dil dosyası indirilir.</p></div><div class="seo-faq-item"><h3>Ücretsiz mi?</h3><p>Evet, üyelik gerektirmez; telefon, tablet ve bilgisayarda tarayıcıda çalışır.</p></div></section><nav aria-label="Site bölümleri" class="seo-sitenav"><h2>Site Haritası</h2><ul><li><a href="/">Ana Sayfa — Tüm PDF Araçları</a></li><li><a href="/blog">Blog — PDF Rehberleri</a></li><li><a href="/pricing">Fiyatlandırma ve Planlar</a></li><li><a href="/pdf-api">PDF ve Yapay Zekâ API</a></li><li><a href="/pdf-api/docs">API Dokümantasyonu</a></li><li><a href="/about">Hakkımızda</a></li><li><a href="/terms">Hizmet Şartları</a></li><li><a href="/privacy">Gizlilik Politikası</a></li><li><a href="/kvkk">KVKK Aydınlatma Metni</a></li></ul></nav></main></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

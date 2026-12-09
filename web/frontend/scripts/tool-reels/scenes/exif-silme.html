@@ -1,0 +1,235 @@
+<meta charset="utf-8">
+<style>
+/*FONTLAR*/
+/* BICIM: harita-yakinlasma — tüm ekran harita; kamera fotoğrafın çekildiği evin üstüne iner, silinince iğne toz olup dağılır ve harita geri açılır. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0c2229;color:#eaf7f5;font-family:INT,sans-serif}
+#harita{position:absolute;left:0;top:0;width:3600px;height:3600px;transform-origin:0 0}
+#karart{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,transparent 30%,rgba(5,14,18,.72));pointer-events:none}
+#ustPerde{position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(rgba(6,16,20,.92),transparent);pointer-events:none;z-index:10}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300}
+#marka img{width:76px;height:76px}#marka span{font-family:PJS,sans-serif;font-size:36px;font-weight:800;letter-spacing:-.5px}
+#pinKok{position:absolute;left:540px;top:600px;width:0;height:0;z-index:30}
+#pin{position:absolute;left:-60px;top:-165px;width:120px;height:165px}
+#halka1,#halka2{position:absolute;left:-90px;top:-34px;width:180px;height:68px;border-radius:50%;border:6px solid #ff6a4d;opacity:0}
+#hayalet{position:absolute;left:-60px;top:-165px;width:120px;height:165px;opacity:0}
+#etiket{position:absolute;left:-250px;top:-300px;width:500px;text-align:center;border-radius:99px;background:#fff;color:#0c2229;font-family:PJS,sans-serif;font-size:34px;font-weight:800;padding:18px 0;box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:0}
+.toz{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#ff6a4d;opacity:0}
+#kart{position:absolute;left:90px;width:900px;border-radius:30px;background:#fff;color:#0c2229;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#cap{position:absolute;left:90px;top:1372px;width:900px;border-radius:30px;background:#fff;color:#0c2229;padding:26px 36px;font-family:PJS,sans-serif;font-size:50px;line-height:1.14;font-weight:800;letter-spacing:-1.6px;box-shadow:0 24px 60px rgba(0,0,0,.5);z-index:70}
+#cap em{font-style:normal;color:#0e8f84}#cap b{color:#e5483a}
+#cap:after{content:"";position:absolute;left:70px;top:-20px;border:20px solid transparent;border-top:0;border-bottom:22px solid #fff}
+#pol{position:absolute;left:90px;top:760px;width:320px;height:380px;background:#fff;border-radius:16px;padding:18px 18px 0;box-shadow:0 30px 60px rgba(0,0,0,.55);z-index:40;color:#0c2229}
+#pol .ad{font-size:26px;font-weight:800;margin-top:14px}
+#pol .t{font-size:22px;font-weight:700;margin-top:4px}
+#bag{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:25;pointer-events:none}
+#tg{left:150px;top:830px;width:780px;padding:34px 38px;z-index:45}
+#tg .s{display:flex;align-items:center;justify-content:space-between;font-size:38px;font-weight:800}
+.sw{width:112px;height:64px;border-radius:99px;background:#10b981;position:relative}.sw i{position:absolute;top:6px;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+#tgNot{margin-top:22px;border-radius:18px;background:#ffe9e5;color:#b3261e;padding:16px 22px;font-size:30px;font-weight:800;line-height:1.3}
+#pn{left:80px;top:650px;width:920px;padding:26px 40px 30px;z-index:45}
+#pn .dsy{display:flex;align-items:center;gap:22px;border-radius:24px;background:#eef4f3;padding:14px 22px}
+#pn .dsy b{font-size:34px;font-weight:800;display:block}#pn .dsy span{font-size:24px;color:#5a7a78}
+#pn h4{font-size:32px;font-weight:800;margin:20px 0 6px}
+.satir{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid #e6eeed;padding:10px 0;font-size:30px}
+.satir span:first-child{color:#5a7a78}.satir span:last-child{font-weight:800}
+#uy{margin-top:16px;border-radius:20px;background:#fff7dd;border:3px solid #fcd34d;color:#a15c07;padding:16px 24px;font-size:29px;font-weight:700;line-height:1.3}
+#sil{margin-top:20px;border-radius:99px;background:#0e8f84;color:#fff;font-family:PJS,sans-serif;font-size:42px;font-weight:800;text-align:center;padding:24px 0}
+#temiz{left:190px;top:650px;width:700px;height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;z-index:44;font-family:PJS,sans-serif}
+#haplar{position:absolute;inset:0;z-index:80;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#10b981;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;box-shadow:0 20px 44px rgba(0,0,0,.4);opacity:0}
+#yer{position:absolute;left:60px;right:60px;top:640px;height:880px;border-radius:44px 44px 0 0;background:#fff;color:#0c2229;z-index:100;display:none;box-shadow:0 -30px 80px rgba(0,0,0,.5);padding:44px 52px}
+#yer .kapak{position:absolute;left:0;right:0;top:0;height:230px;border-radius:44px 44px 0 0;background:linear-gradient(135deg,#0e8f84,#0c4f5c)}
+#yer .ikon{position:absolute;left:52px;top:150px;width:130px;height:130px;border-radius:30px;background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
+#yer .ikon img{width:98px;height:98px}
+#yer .ad{position:absolute;left:52px;right:52px;top:310px;font-family:PJS,sans-serif;font-size:62px;font-weight:800;letter-spacing:-2px;line-height:1.05}
+#yer .ac{position:absolute;left:52px;right:52px;top:462px;font-size:36px;line-height:1.35;font-weight:600;color:#3a5a58}
+.ysat{position:absolute;left:52px;right:52px;display:flex;align-items:center;gap:24px;border-top:3px solid #e6eeed;padding-top:22px;font-size:36px;font-weight:800}
+.ysat svg{width:48px;height:54px;flex:none}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:#0c2229;color:#eaf7f5}
+#vHarita{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:.55}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:34px;font-weight:800;color:#7fe3d8;letter-spacing:5px}
+#vBuyuk{position:absolute;left:0;right:0;top:240px;text-align:center;font-family:PJS,sans-serif;font-size:150px;font-weight:800;line-height:1.1;letter-spacing:-4px}
+#vAlt{position:absolute;left:0;right:0;top:440px;text-align:center;font-size:42px;font-weight:700;color:#bfe9e4}
+.ip{position:absolute;left:0;top:0;width:0;height:0}
+.ip .e{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;border-radius:99px;background:#fff;color:#0c2229;font-size:32px;font-weight:800;padding:14px 28px;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.ip .e:after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top:16px solid #fff}
+.ip .n{position:absolute;left:-9px;top:8px;width:18px;height:18px;border-radius:50%;background:#ff6a4d;box-shadow:0 0 0 7px rgba(255,106,77,.35)}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;background:#ff6a4d;color:#fff;font-size:37px;font-weight:800;padding:28px 40px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+#vBag{position:absolute;left:0;right:0;top:1498px;font-size:36px;font-weight:700;opacity:0;text-align:center}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;background:#fff;color:#0c2229;font-size:52px;font-weight:800;padding:30px 0;text-align:center}
+</style>
+<body>
+<script>/*ORTAK*/</script>
+<div id="harita"></div>
+<div id="karart"></div><div id="ustPerde"></div>
+<div id="pinKok">
+  <div id="halka1"></div><div id="halka2"></div>
+  <div id="pin"></div><div id="hayalet"></div>
+  <div id="etiket">Fotoğrafın çekildiği yer</div>
+</div>
+<div id="pol"></div>
+<div id="kart"></div>
+<div id="cap"></div>
+<div id="haplar"><span style="left:60px;top:196px">✓ Cihazından çıkmaz</span><span style="left:480px;top:196px">✓ Kontrol sende</span><span style="left:60px;top:276px">✓ Sadece sende kalır</span></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<div id="yer">
+  <div class="kapak"></div>
+  <div class="ikon"><img src="__EMBLEM__"></div>
+  <div class="ad">EXIF ve Konum<br>Bilgisi Silme</div>
+  <div class="ac">Paylaşmadan önce fotoğrafın içindeki konum, cihaz adı ve çekim zamanını sil.</div>
+  <div class="ysat" style="top:640px"><svg viewBox="0 0 100 110"><path d="M28 52V34a22 22 0 0 1 44 0v18" fill="none" stroke="#0e8f84" stroke-width="12" stroke-linecap="round"/><rect x="12" y="50" width="76" height="56" rx="14" fill="#0e8f84"/></svg><span>Fotoğrafın cihazından çıkmaz.<br>Kontrol sende.</span></div>
+  <div class="ysat" style="top:770px"><svg viewBox="0 0 100 110"><circle cx="50" cy="50" r="38" fill="none" stroke="#0c2229" stroke-width="10"/><path d="M12 50h76M50 12c-24 26-24 50 0 76M50 12c24 26 24 50 0 76" fill="none" stroke="#0c2229" stroke-width="8"/></svg><span>pdfplatform.app</span></div>
+</div>
+<div id="vitrin">
+  <svg id="vHarita" viewBox="0 0 1080 1920"></svg>
+  <div id="vUst">HARİTADA İŞARETLİ</div>
+  <div id="vBuyuk"><span id="vSay">0</span> araç</div>
+  <div id="vAlt">tek sitede, tarayıcında</div>
+  <div id="vPinler"></div>
+  <div id="vCta"><span>↗ İlana fotoğraf koyan arkadaşına gönder</span></div>
+  <div id="vBag"></div>
+  <div id="vAdres"></div>
+</div>
+<script>
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum } = ORTAK;
+const S = 31.6;
+const VITRIN_ADLARI = ["Resim Dönüştürücü", "Fotoğrafları Birleştirme", "Resimden Yazıya Çevirme", "Resim Büyütme", "QR Kod Oluşturma", "Başvuru Fotoğrafı Hazırla", "EXIF Görüntüleyici", "Fotoğraf Bulanıklaştırma"];
+
+// ── harita çizimi (gerçek harita değil, örnek) ──
+function haritaSvg(w, h, adim, kok) {
+  let g = `<rect width="${w}" height="${h}" fill="#0f2e36"/>`;
+  for (let y = 0; y < h / adim; y++) for (let x = 0; x < w / adim; x++) {
+    const j = tohum(kok + y * 31 + x), bw = adim - 14 - j * adim * 0.12, bh = adim - 14 - tohum(kok + x * 7 + y) * adim * 0.12;
+    g += `<rect x="${x * adim + 7}" y="${y * adim + 7}" width="${bw}" height="${bh}" rx="${adim * 0.06}" fill="${j > 0.86 ? "#17483f" : j < 0.1 ? "#1a4352" : "#143a44"}"/>`;
+  }
+  g += `<path d="M-40 ${h * 0.62}C${w * 0.2} ${h * 0.5} ${w * 0.35} ${h * 0.78} ${w * 0.55} ${h * 0.58}S${w * 0.85} ${h * 0.4} ${w + 40} ${h * 0.5}" fill="none" stroke="#1c7184" stroke-width="${adim * 0.8}" stroke-linecap="round"/>`;
+  for (let i = 0; i < 5; i++) { const p = (i + 0.5) / 5.4; g += `<path d="M${w * p} -20L${w * (p + 0.1 * (tohum(kok + i) - 0.5))} ${h + 20}" stroke="#2c6371" stroke-width="${adim * 0.2}" fill="none"/><path d="M-20 ${h * p}L${w + 20} ${h * (p + 0.08 * (tohum(kok + i + 9) - 0.5))}" stroke="#2c6371" stroke-width="${adim * 0.17}" fill="none"/>`; }
+  return g;
+}
+$("harita").innerHTML = `<svg width="3600" height="3600">${haritaSvg(3600, 3600, 120, 5)}<g id="evler"><rect x="1778" y="1778" width="44" height="44" rx="6" fill="#ff9f43"/><rect x="1710" y="1730" width="36" height="30" rx="5" fill="#235b69"/><rect x="1852" y="1796" width="40" height="34" rx="5" fill="#235b69"/><rect x="1730" y="1836" width="34" height="30" rx="5" fill="#235b69"/></g></svg>`;
+$("vHarita").innerHTML = haritaSvg(1080, 1920, 90, 11);
+
+const PIN = (c) => `<svg viewBox="0 0 64 88" width="120" height="165"><path d="M32 4C17 4 6 15 6 30c0 20 26 54 26 54s26-34 26-54C58 15 47 4 32 4z" fill="${c}" stroke="#fff" stroke-width="4"/><circle cx="32" cy="30" r="10" fill="#fff"/></svg>`;
+$("pin").innerHTML = PIN("#ff6a4d");
+$("hayalet").innerHTML = `<svg viewBox="0 0 64 88" width="120" height="165"><path d="M32 4C17 4 6 15 6 30c0 20 26 54 26 54s26-34 26-54C58 15 47 4 32 4z" fill="none" stroke="#7fa7ad" stroke-width="4" stroke-dasharray="9 8"/></svg>`;
+const TOZ = Array.from({ length: 44 }, (_, i) => { const e = document.createElement("div"); e.className = "toz"; $("pinKok").appendChild(e); return e; });
+$("vPinler").innerHTML = VITRIN_ADLARI.map((a) => `<div class="ip"><div class="n"></div><div class="e">${a}</div></div>`).join("");
+const VPIN = [[340, 660], [760, 720], [330, 880], [700, 930], [800, 1060], [380, 1090], [720, 1180], [350, 1270]];
+
+const ODA = (w, h) => `<svg viewBox="0 0 160 120" width="${w}" height="${h}" style="display:block;border-radius:10px"><rect width="160" height="120" fill="#e4f1f4"/><rect y="86" width="160" height="34" fill="#d6b88f"/><rect x="26" y="48" width="96" height="40" rx="10" fill="#e08a5b"/><rect x="18" y="58" width="24" height="34" rx="9" fill="#cf7a4b"/><rect x="106" y="58" width="24" height="34" rx="9" fill="#cf7a4b"/><circle cx="130" cy="30" r="12" fill="#fde68a"/><rect x="34" y="90" width="8" height="12" fill="#92602d"/><rect x="108" y="90" width="8" height="12" fill="#92602d"/></svg>`;
+$("pol").innerHTML = `${ODA(284, 214)}<div class="ad" id="polAd">koltuk-ilan.jpg</div><div class="t" id="polT" style="color:#e5483a">konum bilgisi taşıyor</div>`;
+$("kart").innerHTML = "";
+$("kart").style.display = "none";
+// kartlar: değiştirici anahtar ve bilgi paneli
+document.body.insertAdjacentHTML("beforeend", `<div id="tg" class="kk" style="position:absolute;border-radius:30px;background:#fff;color:#0c2229;box-shadow:0 40px 90px rgba(0,0,0,.6)"><div class="s"><span>Fotoğraflara konum ekle</span><div class="sw" id="sw"><i id="swi" style="left:54px"></i></div></div><div id="tgNot">Çekilmiş fotoğrafta bilgi durur.</div></div>
+<div id="pn" class="kk" style="position:absolute;border-radius:30px;background:#fff;color:#0c2229;box-shadow:0 40px 90px rgba(0,0,0,.6)"><div class="dsy"><div>${ODA(110, 84)}</div><div><b id="pAd">koltuk-ilan.jpg</b><span>1 fotoğraf</span></div></div><h4>Bu fotoğrafın içinde neler var?</h4><div id="uy">Fotoğraf çekildiği yerin konumunu taşıyor.</div><div id="sats" style="margin-top:6px"><div class="satir"><span>Cihaz</span><span>Örnek Telefon A5</span></div><div class="satir"><span>Çekim zamanı</span><span>2026:12:05 18:42</span></div><div class="satir"><span>Konum</span><span>örnek konum</span></div></div><div id="sil"><span id="sily">Bilgileri sil</span></div></div>
+<div id="temiz" class="kk" style="position:absolute;border-radius:30px;background:#fff;color:#0c2229;box-shadow:0 40px 90px rgba(0,0,0,.6)">${ODA(560, 330)}<div style="font-size:44px;font-weight:800;color:#0e8f84">✓ Konum fotoğraftan silindi</div></div>`);
+
+const METIN = [
+  [0.3, 5.2, "İlana fotoğraf koydun."],
+  [5.2, 9.4, "Fotoğraf <b>çekildiği yeri</b> de taşıyor olabilir."],
+  [9.4, 13.6, "Telefondan kapatsan?<br>Çekilmiş fotoğraf <b>aynı.</b>"],
+  [13.6, 17.0, "İçinde neler var, <em>önce gör.</em>"],
+  [17.0, 22.4, "Tek dokunuş.<br><em>Konum toz olur.</em>"],
+  [22.4, 27.2, "Fotoğraf aynı.<br><em>Konum yok.</em>"],
+];
+
+function kamera(t) {
+  const a = yum2(gec(t, 1.2, 6.6)), b = yum2(gec(t, 18.4, 21.0)), c = yum2(gec(t, 27.0, 28.0));
+  const s = Math.exp(ara(Math.log(0.8), Math.log(4.4), a)) * Math.exp(ara(0, Math.log(0.2), b));
+  const dolas = Math.sin(t * 0.4) * 14 * (1 - a * 0.7);
+  const rot = (1 - a) * -7 + b * 4;
+  const TX = 1800, TY = 1800;
+  $("harita").style.transformOrigin = `${TX}px ${TY}px`;
+  $("harita").style.transform = `translate(${540 - TX + dolas}px, ${600 - TY}px) scale(${s}) rotate(${rot}deg)`;
+  $("harita").style.filter = `grayscale(${yum2(gec(t, 22.2, 23.2)) * 0.9}) brightness(${1 - 0.35 * yum(gec(t, 9.2, 10.0)) * (t < 17.5 ? 1 : 0)})`;
+}
+
+function govde(t) {
+  $("marka").style.color = "#eaf7f5";
+  kamera(t);
+  const sars = (a) => (t >= a && t < a + 0.55 ? Math.sin((t - a) * 55) * 16 * (1 - (t - a) / 0.55) : 0);
+  // altyazı kartı
+  ORTAK.altyazi(t, METIN, $("cap"), "alt");
+  $("cap").style.display = t < 27.2 ? "block" : "none";
+  // iğne: düşer (2.8), halkalar yayılır, 18.2'de toz olur
+  const pg = yay(gec(t, 4.6, 5.3)), pinVar = t >= 4.6 && t < 18.2;
+  $("pin").style.opacity = pinVar ? kis(gec(t, 4.6, 4.9) * 3) : 0;
+  $("pin").style.transform = `translateY(${(1 - pg) * -520}px)`;
+  [["halka1", 0], ["halka2", 0.8]].forEach(([id, o]) => { const r = ((t - 5.3 - o) % 1.6) / 1.6, v = t >= 5.3 + o && t < 18.2; $(id).style.opacity = v ? (1 - r) * 0.9 : 0; $(id).style.transform = `scale(${0.6 + (r < 0 ? 0 : r) * 2.4})`; });
+  $("etiket").style.opacity = t >= 5.6 && t < 9.4 ? yum(gec(t, 5.6, 6.1)) : 0;
+  $("etiket").style.transform = `translateY(${(1 - yum(gec(t, 5.6, 6.1))) * 30}px)`;
+  // toz: iğne parçalanır
+  const dz = gec(t, 18.0, 19.8);
+  TOZ.forEach((e, i) => {
+    const a = tohum(i * 3) * 6.283, d = (60 + tohum(i * 5 + 1) * 380) * yum(dz), dy = -90 + tohum(i) * -40 + dz * 60;
+    e.style.opacity = dz > 0 && dz < 1 ? (1 - dz) * (i % 3 ? 1 : 0.7) : 0;
+    e.style.transform = `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d * 0.7 + dy * dz}px) scale(${1 - dz * 0.7})`;
+  });
+  $("pin").style.filter = t >= 17.9 && t < 18.3 ? `brightness(${1 + (t - 17.9) * 3})` : "none";
+  $("hayalet").style.opacity = t >= 22.6 && t < 27.4 ? yum(gec(t, 22.6, 23.4)) : 0;
+
+  // fotoğraf (0.3–9.6)
+  const fv = t >= 0.3 && t < 10.0;
+  $("pol").style.display = fv ? "block" : "none";
+  if (fv) { const g = yay(gec(t, 0.5, 1.5)), c = yum2(gec(t, 9.4, 10.0)); $("pol").style.transform = `translate(${(g - 1) * 700 - c * 800}px, ${Math.sin(t * 1.3) * 5}px) rotate(${-5 + 5 * (1 - g)}deg)`; $("pol").style.opacity = kis(g * 2); }
+  // bağlantı çizgisi
+  // anahtar kartı (9.4–13.8)
+  const tv = t >= 9.4 && t < 13.9;
+  $("tg").style.display = tv ? "block" : "none";
+  if (tv) {
+    const g = yay(gec(t, 9.5, 10.4)), c = yum2(gec(t, 13.2, 13.9)), p = yum(gec(t, 11.0, 11.4));
+    $("tg").style.transform = `translate(${(1 - g) * 1200 - c * 1200}px, 0)`;
+    $("sw").style.background = p > 0.5 ? "#94a3b8" : "#10b981"; $("swi").style.left = 54 - 48 * p + "px";
+    $("tgNot").style.opacity = yum(gec(t, 11.6, 12.2));
+  }
+  // bilgi paneli (13.6–22.6)
+  const pv = t >= 13.6 && t < 22.6;
+  $("pn").style.display = pv ? "block" : "none";
+  if (pv) {
+    const g = yay(gec(t, 13.7, 14.7)), c = yum2(gec(t, 21.9, 22.6));
+    $("pn").style.transform = `translate(${(1 - g) * 1200 - c * 1200}px, 0)`;
+    const bas = Math.sin(Math.PI * gec(t, 17.0, 17.35)); $("sil").style.transform = `scale(${1 - 0.05 * bas})`;
+    [...$("sats").children].forEach((e, i) => { const a = 17.6 + i * 0.45, p = gec(t, a, a + 0.5); e.style.opacity = 1 - yum(p); e.style.transform = `translateX(${p * 300}px)`; e.style.textDecoration = p > 0 && p < 1 ? "line-through" : "none"; });
+    const temiz = t >= 19.4;
+    $("uy").textContent = temiz ? "✓ Konum ve cihaz bilgisi silindi." : "Fotoğraf çekildiği yerin konumunu taşıyor.";
+    $("uy").style.background = temiz ? "#e4f8ef" : "#fff7dd"; $("uy").style.borderColor = temiz ? "#6ee7b7" : "#fcd34d"; $("uy").style.color = temiz ? "#047857" : "#a15c07";
+    $("sily").textContent = temiz ? "✓ Hazır · İndir" : "Bilgileri sil"; $("sil").style.background = temiz ? "#059669" : "#0e8f84";
+    $("pAd").textContent = temiz ? "koltuk-ilan-temiz.jpg" : "koltuk-ilan.jpg";
+  }
+  // sonuç (22.4–27.2)
+  const sv = t >= 22.4 && t < 27.3;
+  $("temiz").style.display = sv ? "flex" : "none";
+  if (sv) { const g = yay(gec(t, 22.5, 23.4)), c = yum2(gec(t, 26.6, 27.3)); $("temiz").style.transform = `translate(${(1 - g) * 1200 - c * 1200}px, 0) scale(${1 + 0.02 * Math.sin(t * 2)})`; }
+  // kapanış: yer kartı alttan çıkar
+  $("yer").style.display = t >= 27.0 ? "block" : "none";
+  const yg = yay(gec(t, 27.0, 28.0));
+  $("yer").style.transform = `translateY(${(1 - yg) * 1100}px)`;
+  [".ad", ".ac", ".ysat"].forEach((q) => $("yer").querySelectorAll(q).forEach((e, i) => { const p = yum(gec(t, 27.8 + (q === ".ad" ? 0 : q === ".ac" ? 0.4 : 0.8 + i * 0.4), 28.6 + (q === ".ad" ? 0 : q === ".ac" ? 0.4 : 0.8 + i * 0.4))); e.style.opacity = p; }));
+  ORTAK.hapCiz(t, $("haplar"), 14.4, 27.2);
+}
+
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  $("vitrin").style.clipPath = `circle(${yum2(kis(x / 0.6)) * 1600}px at 540px 1000px)`;
+  $("marka").style.color = "#eaf7f5";
+  ORTAK.vitrinOrtak(x);
+  [...$("vPinler").children].forEach((e, i) => {
+    const d = 0.9 + i * 0.22, p = yay(gec(x, d, d + 0.8)), ek = i % 2 ? 1 : -1;
+    e.style.left = VPIN[i][0] + "px"; e.style.top = VPIN[i][1] + "px";
+    e.style.opacity = kis((x - d) / 0.15); e.style.transform = `translateY(${(1 - p) * -700}px) rotate(${(1 - p) * ek * 20}deg)`;
+    e.querySelector(".n").style.transform = `scale(${1 + 0.35 * Math.max(0, Math.sin((x - d - 0.5) * 4))})`;
+  });
+}
+
+window.META = {
+  sure: S + 5.5, cozum: 13.6, hap: 14.4, son: 27.0, vitrin: S,
+  sesler: [[0.9, "tik"], [4.8, "tik"], [5.3, "olumsuz"], [9.6, "gecis"], [11.1, "tik"], [13.6, "gecis"], [17.1, "tik"], [17.7, "tik"], [18.15, "tik"], [18.6, "tik"], [19.4, "basari"], [22.5, "tik"], [27.0, "gecis"], [28.4, "basari"]],
+  kontrol: [1.2, 4.2, 6.8, 10.8, 15.6, 18.6, 20.4, 24.0, 28.6, S + 3.9],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
+</script>

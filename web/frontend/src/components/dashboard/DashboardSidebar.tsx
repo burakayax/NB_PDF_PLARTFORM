@@ -2,7 +2,7 @@ import { ACCOUNT_PANEL_TITLES } from "../../lib/accountPaths";
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
-import { ChevronLeft, ChevronRight, Crop, Eraser, FileSearch, FileType2, FileUser, Hash, Highlighter, ImageDown, LayoutGrid, ListTree, Pencil, PenLine, QrCode, Scale, Scaling, ScanLine, Scissors, Search, Send, Sparkles, TextCursorInput, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Crop, Eraser, FilePen, FileSearch, FileType2, FileUser, Hash, Highlighter, ImageDown, LayoutGrid, ListTree, Pencil, PenLine, QrCode, Scale, Scaling, ScanFace, ScanLine, Scissors, Search, Send, Sparkles, TextCursorInput, X } from "lucide-react";
 import type { FeatureKey } from "../../api/subscription";
 import type { UserBalance } from "../../api/entitlement";
 import type { Language } from "../../i18n/landing";
@@ -18,6 +18,7 @@ import { SidebarToolGlyph } from "./sidebarToolLucide";
 import { useFavoriteTools } from "../../hooks/useFavoriteTools";
 import { matchesSearch, normalizeSearch } from "../../lib/toolSearch";
 import { TOOLS as TOOL_CATALOG } from "../../lib/toolCatalog";
+import { MediaSwitch, PhotoToolsNav, VideoSoon, type WorkspaceMedia } from "./WorkspaceMediaNav";
 
 /** Araç satırının sağındaki favori (yıldız) düğmesi. Buton-içinde-buton olmaması için span. */
 export function FavoriteStar({
@@ -146,7 +147,7 @@ const SCAN_FAV_ID = "scan-doc";
 const aiFavId = (mode: AiToolMode) => `ai:${mode}`;
 
 /** FeatureKey olmayan, kendi paneliyle açılan araçlar — favori yıldızı + kategori yerleşimi tek yerden. */
-type CustomToolKey = "snip" | "compress-image" | "resize-image" | "cv" | "udf" | "idcard" | "tts" | "headerfooter" | "tiff" | "docconv" | "searchable" | "formfill" | "metadata" | "layout" | "signrequest" | "qr" | "toc";
+type CustomToolKey = "docwriter" | "snip" | "compress-image" | "resize-image" | "application-photo-maker" | "cv" | "udf" | "idcard" | "tts" | "headerfooter" | "tiff" | "docconv" | "searchable" | "formfill" | "metadata" | "layout" | "signrequest" | "qr" | "toc";
 const CUSTOM_TOOLS: {
   key: CustomToolKey;
   favId: string;
@@ -163,9 +164,11 @@ const CUSTOM_TOOLS: {
   { key: "tiff", favId: "tiff-to-pdf", group: "convert", tr: "TIFF'ten PDF'e", en: "TIFF to PDF", Icon: FileType2, iconClass: "text-cyan-300" },
   { key: "headerfooter", favId: "pdf-ust-alt-bilgi", group: "organize", tr: "Üst / Alt Bilgi Ekle", en: "Add Header / Footer", Icon: Hash, iconClass: "text-cyan-300" },
   { key: "tts", favId: "pdf-sesli-oku", group: "convert", tr: "Sesli Okuma", en: "Read Aloud", Icon: Scale, iconClass: "text-cyan-300" },
-  { key: "compress-image", favId: "compress-image", group: "optimize", tr: "Görsel Sıkıştır", en: "Compress Image", Icon: ImageDown, iconClass: "text-cyan-300" },
-  { key: "resize-image", favId: "resize-image", group: "optimize", tr: "Görsel Boyutlandır", en: "Resize Image", Icon: Scaling, iconClass: "text-cyan-300" },
+  { key: "compress-image", favId: "compress-image", group: "optimize", tr: "Fotoğraf Sıkıştır", en: "Compress Photo", Icon: ImageDown, iconClass: "text-cyan-300" },
+  { key: "resize-image", favId: "resize-image", group: "optimize", tr: "Fotoğraf Boyutlandır", en: "Resize Photo", Icon: Scaling, iconClass: "text-cyan-300" },
+  { key: "application-photo-maker", favId: "application-photo-maker", group: "optimize", tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker", Icon: ScanFace, iconClass: "text-teal-300" },
   { key: "searchable", favId: "searchable-pdf", group: "convert", tr: "Aranabilir PDF", en: "Searchable PDF", Icon: FileSearch, iconClass: "text-cyan-300" },
+  { key: "docwriter", favId: "yazi-editoru", group: "organize", tr: "PDF Yaz (Yazı Editörü)", en: "Write PDF (Document Editor)", Icon: FilePen, iconClass: "text-violet-300" },
   { key: "cv", favId: "cv-maker", group: "organize", tr: "CV Oluştur", en: "CV Maker", Icon: FileUser, iconClass: "text-sky-300" },
   { key: "layout", favId: "page-layout", group: "organize", tr: "Sayfa Düzeni", en: "Page Layout", Icon: LayoutGrid, iconClass: "text-cyan-300" },
   { key: "formfill", favId: "form-fill", group: "annotate", tr: "Form Doldur", en: "Fill Form", Icon: TextCursorInput, iconClass: "text-cyan-300" },
@@ -209,8 +212,9 @@ type DashboardSidebarProps = {
   /** PDF'ten Kesit Al aracını aç (alan seçip görsel çıkarma). */
   onOpenSnip?: () => void;
   onOpenCompressImage?: () => void;
-  /** Görsel Boyutlandır aracını aç (cihazda ölçekleme). */
+  /** Fotoğraf Boyutlandır aracını aç (cihazda ölçekleme). */
   onOpenResizeImage?: () => void;
+  onOpenApplicationPhoto?: () => void;
   onOpenUdf?: () => void;
   onOpenIdcard?: () => void;
   onOpenTts?: () => void;
@@ -226,6 +230,7 @@ type DashboardSidebarProps = {
   onOpenMetadata?: () => void;
   onOpenQr?: () => void;
   onOpenToc?: () => void;
+  onOpenDocWriter?: () => void;
   onOpenDocConv?: () => void;
   /** Belge Tara aracını aç (kamerayla tarama — cihazda). */
   onOpenScan?: () => void;
@@ -247,6 +252,13 @@ type DashboardSidebarProps = {
   collapsed?: boolean;
   /** Masaüstü modda araç çubuğunu gizler/açar. */
   onCollapsedChange?: (collapsed: boolean) => void;
+  /** Çalışma alanı türü: PDF / Fotoğraflar / Video — soldaki araç listesi buna göre değişir. */
+  media?: WorkspaceMedia;
+  onMediaChange?: (m: WorkspaceMedia) => void;
+  /** Fotoğraf aracını aç (slug). */
+  onOpenPhoto?: (slug: string) => void;
+  /** Açık fotoğraf aracının slug'ı (yoksa null). */
+  photoActiveSlug?: string | null;
 };
 
 /**
@@ -279,6 +291,7 @@ export function DashboardSidebar({
   onOpenSnip,
   onOpenCompressImage,
   onOpenResizeImage,
+  onOpenApplicationPhoto,
   onOpenUdf,
   onOpenIdcard,
   onOpenTts,
@@ -292,6 +305,7 @@ export function DashboardSidebar({
   onOpenMetadata,
   onOpenQr,
   onOpenToc,
+  onOpenDocWriter,
   onOpenDocConv,
   contentPanel,
   overlay = false,
@@ -299,6 +313,10 @@ export function DashboardSidebar({
   onOverlayOpenChange,
   collapsed = false,
   onCollapsedChange,
+  media = "pdf",
+  onMediaChange,
+  onOpenPhoto,
+  photoActiveSlug = null,
 }: DashboardSidebarProps) {
   const L = ws(language);
   const toolOrder = enabledToolIds?.length
@@ -308,7 +326,7 @@ export function DashboardSidebar({
     resolveToolLabel ?? ((id: FeatureKey) => sidebarToolLabel(id, language));
   const { favorites, isFavorite, toggleFavorite } = useFavoriteTools();
   const tr = language === "tr";
-  // FeatureKey olmayan araçlar (Düzenle/İmzala/İşaretle/Kırp/Görsel Sıkıştır/AI)
+  // FeatureKey olmayan araçlar (Düzenle/İmzala/İşaretle/Kırp/Fotoğraf Sıkıştır/AI)
   // kendi panelinde açılır; o sırada listedeki araç seçili GÖRÜNMEMELİ.
   const panelId = contentPanel && contentPanel !== "tool" ? contentPanel : null;
   const ACTIVE_ROW_CLASS =
@@ -329,6 +347,7 @@ export function DashboardSidebar({
     snip: onOpenSnip,
     "compress-image": onOpenCompressImage,
     "resize-image": onOpenResizeImage,
+    "application-photo-maker": onOpenApplicationPhoto,
     cv: onOpenCv,
     udf: onOpenUdf,
     idcard: onOpenIdcard,
@@ -342,6 +361,7 @@ export function DashboardSidebar({
     metadata: onOpenMetadata,
     qr: onOpenQr,
     toc: onOpenToc,
+    docwriter: onOpenDocWriter,
     docconv: onOpenDocConv,
   };
   const favCustomTools = CUSTOM_TOOLS.filter((t) => customHandlers[t.key] && isFavorite(t.favId));
@@ -515,7 +535,7 @@ export function DashboardSidebar({
           )}
         </span>
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate" title={label}>{label}</span>
+          <span className="min-w-0 leading-snug">{label}</span>
           <span className="flex shrink-0 items-center gap-1.5">
             {locked ? (
               <span
@@ -545,7 +565,7 @@ export function DashboardSidebar({
       >
         <span className="text-base text-cyan-400" aria-hidden>✏️</span>
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate" title={label}>{label}</span>
+          <span className="min-w-0 leading-snug">{label}</span>
           <FavoriteStar
             alwaysVisible
             active={isFavorite(EDITOR_FAV_ID)}
@@ -570,7 +590,7 @@ export function DashboardSidebar({
       >
         <span className="text-base text-amber-300" aria-hidden>✍️</span>
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate" title={label}>{label}</span>
+          <span className="min-w-0 leading-snug">{label}</span>
           <FavoriteStar
             alwaysVisible
             active={isFavorite(SIGN_FAV_ID)}
@@ -595,7 +615,7 @@ export function DashboardSidebar({
       >
         <span className="text-base" aria-hidden>📸</span>
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate" title={label}>{label}</span>
+          <span className="min-w-0 leading-snug">{label}</span>
           <FavoriteStar alwaysVisible active={isFavorite(SCAN_FAV_ID)} label={label} onToggle={() => toggleFavorite(SCAN_FAV_ID)} />
         </span>
       </button>
@@ -615,7 +635,7 @@ export function DashboardSidebar({
       >
         <span className="text-base text-fuchsia-300" aria-hidden>✨</span>
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate" title={label}>{label}</span>
+          <span className="min-w-0 leading-snug">{label}</span>
           <span className="flex shrink-0 items-center gap-1.5">
             <span className="shrink-0 rounded-md border border-fuchsia-400/35 bg-fuchsia-500/10 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-fuchsia-300">Pro</span>
             <FavoriteStar alwaysVisible active={isFavorite(aiFavId(t.mode))} label={label} onToggle={() => toggleFavorite(aiFavId(t.mode))} />
@@ -638,7 +658,7 @@ export function DashboardSidebar({
       >
         <span className="text-base text-orange-300" aria-hidden>🖍️</span>
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate" title={label}>{label}</span>
+          <span className="min-w-0 leading-snug">{label}</span>
           <FavoriteStar
             alwaysVisible
             active={isFavorite(ANNOTATE_FAV_ID)}
@@ -650,7 +670,7 @@ export function DashboardSidebar({
     );
   };
 
-  // Kendi paneliyle açılan araçlar (Kesit Al / Görsel Sıkıştır / Görsel Boyutlandır / CV / UDF) —
+  // Kendi paneliyle açılan araçlar (Kesit Al / Fotoğraf Sıkıştır / Fotoğraf Boyutlandır / CV / UDF) —
   // favori yıldızlı; kategorisinde ve Favoriler'de kullanılır.
   const renderCustomRow = (t: (typeof CUSTOM_TOOLS)[number], keyPrefix = "") => {
     const onClick = customHandlers[t.key];
@@ -665,7 +685,7 @@ export function DashboardSidebar({
       >
         <t.Icon className={`h-5 w-5 ${t.iconClass}`} aria-hidden />
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate" title={label}>{label}</span>
+          <span className="min-w-0 leading-snug">{label}</span>
           <FavoriteStar alwaysVisible active={isFavorite(t.favId)} label={label} onToggle={() => toggleFavorite(t.favId)} />
         </span>
       </button>
@@ -746,6 +766,11 @@ export function DashboardSidebar({
       }
       aria-hidden={!overlay && collapsed ? true : undefined}
     >
+      {onMediaChange ? (
+        <div className="px-3 pt-3" data-nb-keep-sidebar>
+          <MediaSwitch media={media} onChange={onMediaChange} language={language} />
+        </div>
+      ) : null}
       {/* Araç arama — en üstte sabit; büyük/küçük harf ve aksan fark etmez ("donu" → Dönüştür) */}
       <div className="px-3 pt-3" data-nb-keep-sidebar>
         <div className="relative">
@@ -784,7 +809,12 @@ export function DashboardSidebar({
         className="flex flex-1 flex-col gap-3 overflow-y-auto px-3 py-4"
         aria-label="TOOLS"
       >
-        {searching ? (
+        {media === "photo" ? (
+          <PhotoToolsNav fav={{ isFavorite, toggle: toggleFavorite, Star: FavoriteStar }} language={language} query={query} activeSlug={photoActiveSlug} onOpen={(slug) => onOpenPhoto?.(slug)} onOpenAi={onOpenAi ? () => onOpenAi("photo") : undefined} />
+        ) : media === "video" ? (
+          <VideoSoon language={language} />
+        ) : null}
+        {media !== "pdf" ? null : searching ? (
           searchHits.length > 0 ? (
             <div className="flex flex-col gap-1.5" role="list">
               {searchHits.map((h) => (
@@ -802,7 +832,7 @@ export function DashboardSidebar({
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] ring-1 ring-white/[0.08] transition group-hover:bg-nb-primary/15 group-hover:ring-nb-primary/30">
                     {h.icon}
                   </span>
-                  <span className="min-w-0 flex-1 truncate" title={h.label}>{highlight(h.label)}</span>
+                  <span className="min-w-0 flex-1 leading-snug">{highlight(h.label)}</span>
                   {h.locked ? (
                     <span className="shrink-0 rounded-md border border-amber-400/35 bg-amber-500/10 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-amber-300/95" aria-hidden>
                       {L.featureLockedBadge}
@@ -822,7 +852,7 @@ export function DashboardSidebar({
           )
         ) : null}
         {/* ── Ayrı AI kategorisi (Özetle + Sohbet) — kendi modal'ını açar ── */}
-        {onOpenAi && !searching && visibleAiTools.length > 0 ? (
+        {onOpenAi && !searching && media === "pdf" && visibleAiTools.length > 0 ? (
           <section>
             <button
               type="button"
@@ -854,7 +884,7 @@ export function DashboardSidebar({
           </section>
         ) : null}
 
-        {searching ? null : sidebarGroups.map((group) => {
+        {searching || media !== "pdf" ? null : sidebarGroups.map((group) => {
           const accent = CATEGORY_ACCENT[group.id];
           const open = openCats.has(group.id);
           const heading =
@@ -894,7 +924,7 @@ export function DashboardSidebar({
                   {group.id === "organize" ? renderScanRow("organize-") : null}
                   {/* PDF Düzenle — Düzenle grubunda her zaman ilk; Favoriler'de favoriyse */}
                   {group.id === "organize" ? renderEditorRow("organize-") : null}
-                  {/* Panel araçları (Kesit Al, Görsel Sıkıştır/Boyutlandır, CV, UDF) — kendi kategorisinde */}
+                  {/* Panel araçları (Kesit Al, Fotoğraf Sıkıştır/Boyutlandır, CV, UDF) — kendi kategorisinde */}
                   {CUSTOM_TOOLS.filter((t) => t.group === group.id).map((t) => renderCustomRow(t, `${group.id}-`))}
                   {group.id === "favorites" && editorFavorited ? renderEditorRow("fav-") : null}
                   {/* PDF İmzala + Yorumla — İşaretle grubunda önde; Favoriler'de favoriyse */}
@@ -1010,6 +1040,7 @@ export function DashboardSidebarMobileLauncher({
   onOpenSnip,
   onOpenCompressImage,
   onOpenResizeImage,
+  onOpenApplicationPhoto,
   onOpenUdf,
   onOpenIdcard,
   onOpenTts,
@@ -1023,9 +1054,14 @@ export function DashboardSidebarMobileLauncher({
   onOpenMetadata,
   onOpenQr,
   onOpenToc,
+  onOpenDocWriter,
   onOpenDocConv,
   contentPanel,
   aiMode,
+  media = "pdf",
+  onMediaChange,
+  onOpenPhoto,
+  photoActiveSlug = null,
 }: DashboardSidebarProps) {
   const L = ws(language);
   const tr = language === "tr";
@@ -1042,6 +1078,8 @@ export function DashboardSidebarMobileLauncher({
   const panelLabel =
     contentPanel === "profile" || contentPanel === "scans" || contentPanel === "api" || contentPanel === "subscription" || contentPanel === "team"
       ? ACCOUNT_PANEL_TITLES[contentPanel][tr ? "tr" : "en"]
+      : contentPanel === "photo-tool"
+      ? tr ? "Fotoğraf aracı" : "Photo tool"
       : contentPanel === "scanner"
       ? tr ? "Belge Tara" : "Document Scanner"
       : contentPanel === "layout"
@@ -1050,6 +1088,8 @@ export function DashboardSidebarMobileLauncher({
       ? tr ? "Form Doldur" : "Fill Form"
       : contentPanel === "signrequest"
       ? tr ? "İmza İste" : "Request Signature"
+      : contentPanel === "docwriter"
+      ? tr ? "PDF Yaz (Yazı Editörü)" : "Write PDF (Document Editor)"
       : contentPanel === "qr"
       ? tr ? "PDF'ye QR Kod Ekle" : "Add QR Code to PDF"
       : contentPanel === "docconv"
@@ -1065,9 +1105,11 @@ export function DashboardSidebarMobileLauncher({
         : contentPanel === "annotate"
           ? tr ? "PDF İşaretle" : "Markup PDF"
           : contentPanel === "compress-image"
-          ? tr ? "Görsel Sıkıştır" : "Compress Image"
+          ? tr ? "Fotoğraf Sıkıştır" : "Compress Photo"
           : contentPanel === "resize-image"
-          ? tr ? "Görsel Boyutlandır" : "Resize Image"
+          ? tr ? "Fotoğraf Boyutlandır" : "Resize Photo"
+          : contentPanel === "application-photo-maker"
+          ? tr ? "Başvuru Fotoğrafı Hazırla" : "Application Photo Maker"
           : contentPanel === "snip"
           ? tr ? "PDF'ten Kesit Al" : "Snip to Image"
           : contentPanel === "tiff"
@@ -1106,6 +1148,7 @@ export function DashboardSidebarMobileLauncher({
     snip: onOpenSnip,
     "compress-image": onOpenCompressImage,
     "resize-image": onOpenResizeImage,
+    "application-photo-maker": onOpenApplicationPhoto,
     cv: onOpenCv,
     udf: onOpenUdf,
     idcard: onOpenIdcard,
@@ -1119,6 +1162,7 @@ export function DashboardSidebarMobileLauncher({
     metadata: onOpenMetadata,
     qr: onOpenQr,
     toc: onOpenToc,
+    docwriter: onOpenDocWriter,
     docconv: onOpenDocConv,
   };
   const favCustomTools = CUSTOM_TOOLS.filter((t) => customHandlers[t.key] && isFavorite(t.favId));
@@ -1277,6 +1321,11 @@ export function DashboardSidebarMobileLauncher({
             aria-label={tr ? "Araçlar" : "Tools"}
             className="max-h-[78vh] overflow-y-auto overscroll-contain border-b border-white/[0.08] bg-nb-bg-elevated/98 shadow-[0_28px_56px_-12px_rgba(0,0,0,0.65)] backdrop-blur-md"
           >
+            {onMediaChange ? (
+              <div className="px-3 pt-3 sm:px-4">
+                <MediaSwitch media={media} onChange={onMediaChange} language={language} />
+              </div>
+            ) : null}
             {/* Yapışkan arama çubuğu */}
             <div className="sticky top-0 z-10 border-b border-white/[0.06] bg-nb-bg-elevated/95 px-3 py-3 backdrop-blur-md sm:px-4">
               <div className="relative">
@@ -1327,7 +1376,14 @@ export function DashboardSidebarMobileLauncher({
               </div>
             </div>
 
-            <div className="px-3 py-3 sm:px-4">
+            {media === "photo" ? (
+              <div className="px-3 py-3 sm:px-4">
+                <PhotoToolsNav fav={{ isFavorite, toggle: toggleFavorite, Star: FavoriteStar }} language={language} query={query} activeSlug={photoActiveSlug} bigRows onOpen={(slug) => { onOpenPhoto?.(slug); setOpen(false); }} onOpenAi={onOpenAi ? () => { onOpenAi("photo"); setOpen(false); } : undefined} />
+              </div>
+            ) : media === "video" ? (
+              <div className="px-3 py-3 sm:px-4"><VideoSoon language={language} /></div>
+            ) : null}
+            <div className={media === "pdf" ? "px-3 py-3 sm:px-4" : "hidden"}>
               {hasResults ? (
                 <div className="flex flex-col gap-5">
                   {/* AI kategorisi (arama boşken) */}
@@ -1555,7 +1611,7 @@ export function DashboardSidebarMobileLauncher({
                                 </button>
                               ))
                             : null}
-                          {/* Panel araçları (Kesit Al, Görsel Sıkıştır/Boyutlandır, CV, UDF) — kategorisinde + Favoriler'de */}
+                          {/* Panel araçları (Kesit Al, Fotoğraf Sıkıştır/Boyutlandır, CV, UDF) — kategorisinde + Favoriler'de */}
                           {!query.trim()
                             ? CUSTOM_TOOLS.filter(
                                 (t) =>

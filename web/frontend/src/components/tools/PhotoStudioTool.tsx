@@ -19,6 +19,7 @@ import {
 import { zipSync } from "fflate";
 import type { Language } from "../../i18n/landing";
 import { ToolRating } from "../common/ToolRating";
+import { PhotoNextSteps } from "./photo/PhotoNextSteps";
 import { isPaidPlan, useCurrentPlan } from "../../lib/currentPlan";
 import { warmUp } from "../../lib/photoStudio/ai";
 import {
@@ -46,6 +47,7 @@ import {
   type PresetGroup,
   type SheetId,
 } from "../../lib/photoStudio/presets";
+import { DropMenu } from "./photo/fields";
 
 type Props = {
   language: Language;
@@ -137,6 +139,7 @@ export function PhotoStudioTool({ language, accessToken, onLogin, onUpgrade, com
   const [multiIds, setMultiIds] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<string | null>(null);
+  const [lastOut, setLastOut] = useState<File | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -274,6 +277,7 @@ export function PhotoStudioTool({ language, accessToken, onLogin, onUpgrade, com
         format, dpi, maxKb: Number.isFinite(kb) && kb > 0 ? kb : null, flattenColor: flatten,
       });
       download(r.blob, `${fileName || "fotograf"}-${preset.id}.${format}`);
+      setLastOut(new File([r.blob], `${fileName || "fotograf"}-${preset.id}.${format}`, { type: r.blob.type }));
       setDone(
         r.downscaled
           ? tr ? `İndirildi — ${Math.round(r.blob.size / 1024)} KB (boyut sınırı için çözünürlük ${r.width}×${r.height}'e düşürüldü).` : `Downloaded — ${Math.round(r.blob.size / 1024)} KB (resolution reduced to ${r.width}×${r.height} to meet the size limit).`
@@ -526,11 +530,19 @@ export function PhotoStudioTool({ language, accessToken, onLogin, onUpgrade, com
               </div>
               {format === "jpg" && bg === "transparent" ? <p className="mt-2 text-[12px] text-amber-300/90">{tr ? "JPG şeffaflığı desteklemez; beyaz zemin eklenir. Şeffaflık için PNG seçin." : "JPG can't be transparent; a white background is added. Choose PNG to keep transparency."}</p> : null}
               <div className="mt-3 grid grid-cols-2 gap-3">
-                <label className="text-[12px] text-slate-300">{tr ? "Çözünürlük (dpi)" : "Resolution (dpi)"}
-                  <select value={dpi} onChange={(e) => setDpi(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-white/10 bg-slate-900/60 px-3 py-2 text-sm text-white">
-                    <option value={300}>300 {tr ? "(baskı)" : "(print)"}</option><option value={150}>150</option><option value={96}>96 {tr ? "(ekran)" : "(screen)"}</option>
-                  </select>
-                </label>
+                <div className="col-span-full text-[12px] text-slate-300">{tr ? "Nerede kullanacaksınız?" : "Where will you use it?"}
+                  <div className="mt-1">
+                    <DropMenu
+                      value={String(dpi)}
+                      onChange={(v) => setDpi(Number(v))}
+                      options={[
+                        { id: "300", text: tr ? "Bastıracağım" : "Printing", hint: "300 dpi" },
+                        { id: "150", text: tr ? "Ara kalite" : "Medium", hint: "150 dpi" },
+                        { id: "96", text: tr ? "Yalnız ekranda" : "Screen only", hint: "96 dpi" },
+                      ]}
+                    />
+                  </div>
+                </div>
                 <label className="text-[12px] text-slate-300">{tr ? "En fazla boyut (KB)" : "Max size (KB)"}
                   <input inputMode="numeric" placeholder={tr ? "sınırsız" : "no limit"} value={maxKb} disabled={format === "png"} onChange={(e) => setMaxKb(e.target.value.replace(/\D/g, ""))} className="mt-1 w-full rounded-lg border border-white/10 bg-slate-900/60 px-3 py-2 text-sm text-white disabled:opacity-40" />
                 </label>
@@ -583,6 +595,7 @@ export function PhotoStudioTool({ language, accessToken, onLogin, onUpgrade, com
               {done ? <p className="rounded-xl border border-emerald-400/25 bg-emerald-500/[0.07] px-4 py-2.5 text-[12.5px] text-emerald-200">{done}</p> : null}
             </div>
             {done ? <ToolRating toolSlug="ai-fotograf-studyosu" language={language} /> : null}
+            {done && lastOut ? <PhotoNextSteps toolId="ai-fotograf-studyosu" language={language} outputs={[lastOut]} /> : null}
           </div>
         </div>
       )}

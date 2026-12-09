@@ -214,6 +214,14 @@ const REGISTRY: Omit<WorkspaceFeatureUi, "title" | "description" | "buttonText">
     fallbackFilename: "yatay.pdf",
   },
   {
+    id: "pdf-tablo-buyut",
+    icon: "🔎",
+    endpoint: "pdf-tablo-buyut",
+    accept: ".pdf,application/pdf",
+    multiple: false,
+    fallbackFilename: "buyutulmus.pdf",
+  },
+  {
     id: "alternate-mix-pdf",
     icon: "🔀",
     endpoint: "alternate-mix-pdf",
@@ -285,6 +293,7 @@ export const RESULT_STORE_TOOL_IDS: FeatureKey[] = [
   "resize-pdf",
   "flip-pdf",
   "pdf-yatay-yap",
+  "pdf-tablo-buyut",
   "alternate-mix-pdf",
   "deskew-pdf",
   "extract-images",

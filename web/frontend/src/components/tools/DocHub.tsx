@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Language } from "../../i18n/landing";
 import { DocConvertTool, type DocMode } from "./DocConvertTool";
 import { isDocToolSlug } from "../../lib/docToolSlugs";
@@ -26,9 +26,10 @@ export function DocModeTool({ language, mode }: { language: Language; mode: DocM
 }
 
 /** Panel içi: tüm ek dönüştürmeler tek yerde, üstte sekmelerle. */
-export function DocHub({ language, initial }: { language: Language; initial?: DocMode }) {
+export function DocHub({ language, initial, onMode }: { language: Language; initial?: DocMode; onMode?: (m: DocMode) => void }) {
   const tr = language === "tr";
   const [mode, setMode] = useState<DocMode>(initial ?? modeFromPath() ?? "txt-to-pdf");
+  useEffect(() => onMode?.(mode), [mode, onMode]);
   return (
     <div>
       <div role="tablist" className="mb-4 flex flex-wrap gap-2">

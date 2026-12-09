@@ -31,12 +31,15 @@ import {
   Minimize2,
   PenTool,
   Scale,
+  ScanFace,
   ScanLine,
   Unlock,
   type LucideIcon,
 } from "lucide-react";
 // Yalnızca TİP olarak alınır → derlemede silinir, LandingPage runtime'da yüklenmez.
 import type { FreeToolId } from "./LandingPage";
+import { PHOTO_GROUPS, PHOTO_TOOL_META } from "../../seo/photoTools.mjs";
+import { PHOTO_ICONS } from "../../lib/photoToolIcons";
 
 export type HeroItem =
   | { k: "free"; id: FreeToolId }
@@ -44,9 +47,9 @@ export type HeroItem =
   | { k: "page"; slug: string; Icon: LucideIcon; tr: string; en: string }
   | { k: "member"; slug: string; Icon: LucideIcon; tr: string; en: string };
 
-export type HeroCatId = "pages" | "edit" | "convert" | "docs" | "legal" | "shrink" | "extra";
+export type HeroCatId = "pages" | "edit" | "convert" | "docs" | "legal" | "extra" | `ph-${string}`;
 
-export const HERO_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem[] }[] = [
+export const PDF_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem[] }[] = [
   {
     id: "pages",
     tr: "Sayfa",
@@ -113,21 +116,11 @@ export const HERO_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem
     ],
   },
   {
-    id: "shrink",
-    tr: "Küçült",
-    en: "Shrink",
-    items: [
-      { k: "free", id: "gorsel-sikistir" },
-      { k: "page", slug: "gorsel-boyutlandir", Icon: Maximize2, tr: "Görsel Boyutlandır", en: "Resize Image" },
-      { k: "member", slug: "compress", Icon: Minimize2, tr: "PDF Sıkıştır", en: "Compress PDF" },
-      { k: "page", slug: "kimlik-karti-tek-sayfa", Icon: Scale, tr: "Kimlik Ön–Arka Tek Sayfa", en: "ID Front+Back on One Page" },
-    ],
-  },
-  {
     id: "extra",
     tr: "Diğer",
     en: "More",
     items: [
+      { k: "member", slug: "compress", Icon: Minimize2, tr: "PDF Sıkıştır", en: "Compress PDF" },
       { k: "page", slug: "tiff-to-pdf", Icon: FileType2, tr: "TIFF'ten PDF'e", en: "TIFF to PDF" },
       { k: "page", slug: "pdf-ust-alt-bilgi", Icon: Hash, tr: "Üst / Alt Bilgi Ekle", en: "Add Header / Footer" },
       { k: "page", slug: "pdf-sesli-oku", Icon: Scale, tr: "Sesli Okuma", en: "Read Aloud" },
@@ -135,6 +128,36 @@ export const HERO_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem
     ],
   },
 ];
+
+/** FOTOĞRAF — her grup kendi sekmesidir (PDF'teki Düzenle / İşaretle gibi). Kaynak: seo/photoTools.mjs */
+const PHOTO_EXISTING: Record<string, HeroItem> = {
+  "gorsel-sikistir": { k: "free", id: "gorsel-sikistir" },
+  "basvuru-fotografi-hazirla": { k: "page", slug: "basvuru-fotografi-hazirla", Icon: ScanFace, tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker" },
+  "gorsel-boyutlandir": { k: "page", slug: "gorsel-boyutlandir", Icon: Maximize2, tr: "Fotoğraf Boyutlandır", en: "Resize Photo" },
+  "kimlik-karti-tek-sayfa": { k: "page", slug: "kimlik-karti-tek-sayfa", Icon: Scale, tr: "Kimlik Ön–Arka Tek Sayfa", en: "ID Front+Back on One Page" },
+};
+const PHOTO_META_BY_SLUG = new Map(PHOTO_TOOL_META.map((m) => [m.slug, m]));
+
+export const PHOTO_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem[] }[] = PHOTO_GROUPS.map((g) => ({
+  id: g.id as HeroCatId,
+  tr: g.tr,
+  en: g.en,
+  items: g.items.flatMap((slug): HeroItem[] => {
+    if (PHOTO_EXISTING[slug]) return [PHOTO_EXISTING[slug]];
+    const m = PHOTO_META_BY_SLUG.get(slug);
+    if (!m) return []; // ai-fotograf-studyosu: yapay zekâ satırında durur
+    return [{ k: "page", slug, Icon: PHOTO_ICONS[m.icon] ?? ScanFace, tr: m.trName, en: m.enName }];
+  }),
+  // Yalnız yapay zekâ aracı olan grup ana sayfada boş kalır (o araç kendi yapay zekâ satırında).
+})).filter((c) => c.items.length > 0);
+
+export const HERO_CATS: { id: HeroCatId; tr: string; en: string; items: HeroItem[] }[] = [...PDF_CATS, ...PHOTO_CATS];
+
+/** Fotoğraf sekmesinin açılışında gösterilen araç. */
+export const PHOTO_DEFAULT_SLUG = "basvuru-fotografi-hazirla";
+
+/** Üst geçiş: PDF / Fotoğraf / Video. */
+export type HeroMedia = "pdf" | "photo" | "video";
 
 /** Bir aracın hangi sekmede durduğu (dışarıdan araç seçilince doğru sekme açılsın). */
 export function catOfFreeTool(id: FreeToolId): HeroCatId {
@@ -147,6 +170,12 @@ export function catOfFreeTool(id: FreeToolId): HeroCatId {
 /** Sekme değişince hero'da hangi aracın açılacağı — kategorinin ilk çalışır aracı. */
 export function firstRunnable(cat: HeroCatId): { free?: FreeToolId; editor: boolean; page?: string } {
   const items = HERO_CATS.find((c) => c.id === cat)?.items ?? [];
+  if (cat.startsWith("ph-")) {
+    // Fotoğraf sekmeleri: ilk araç ne ise o açılır (free ya da kendi sayfası).
+    const f = items[0];
+    if (f?.k === "free") return { free: f.id, editor: false };
+    if (f?.k === "page") return { page: f.slug, editor: false };
+  }
   for (const it of items) {
     if (it.k === "editor") return { editor: true };
     if (it.k === "free") return { free: it.id, editor: false };

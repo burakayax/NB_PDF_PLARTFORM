@@ -17,6 +17,8 @@ export type NonLegalView =
   | "admin"
   | "admin_login"
   | "team_invite"
+  | "photo-home"
+  | "video-home"
   | "about";
 
 /** Sözleşme / politika sayfaları. */
@@ -47,12 +49,15 @@ export type ContentPanel =
   | "formfill"
   | "metadata"
   | "qr"
+  | "docwriter"
   | "toc"
   | "layout"
   | "signrequest"
   | "annotate"
   | "compress-image"
   | "resize-image"
+  | "application-photo-maker"
+  | "photo-tool"
   | "udf"
   | "idcard"
   | "tts"

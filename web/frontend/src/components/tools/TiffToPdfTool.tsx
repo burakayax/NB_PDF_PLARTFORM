@@ -5,6 +5,7 @@
  * PDF'te ayrı sayfa olur, sıra korunur. Birden çok TIFF seçilirse dosya sırasıyla tek PDF'te birleşir.
  * Motor "Görselden PDF'e" ile aynıdır (`filesToImageInputs` + `imagesToPdf`).
  */
+import { ToolText } from "../common/ToolName";
 import { useState } from "react";
 import { ArrowDown, ArrowUp, FileType2, Loader2, Trash2 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
@@ -17,6 +18,7 @@ import { pdfBytesToBlob } from "../../lib/clientPdfCore";
 import { filesToImageInputs, isTiffFile } from "../../lib/tiffPages";
 import { totalSizeLimitMessage, useFileLimitMB } from "../../lib/uploadLimits";
 import { TotalSizeWarning } from "../common/TotalSizeWarning";
+import { DropMenu } from "./photo/fields";
 
 const MAX_FILES = 30;
 
@@ -42,7 +44,7 @@ export function TiffToPdfTool({ language }: { language: Language }) {
     const room = MAX_FILES - items.length;
     const take = tiffs.slice(0, Math.max(0, room));
     if (take.length === 0) {
-      setError(tr ? "Lütfen TIFF (.tif / .tiff) dosyası seçin. JPG, PNG ve WebP için «Görselden PDF'e» aracını kullanın." : "Please choose a TIFF (.tif / .tiff) file. For JPG, PNG and WebP use the Image to PDF tool.");
+      setError(tr ? "Lütfen TIFF (.tif / .tiff) dosyası seçin. JPG, PNG ve WebP için «Görselden PDF'e» aracını kullanın." : "Please choose a TIFF (.tif / .tiff) file. For JPG, PNG and WebP use the «Image to PDF» tool.");
       return;
     }
     if (skipped > 0 || tiffs.length > take.length) {
@@ -160,17 +162,21 @@ export function TiffToPdfTool({ language }: { language: Language }) {
 
       {items.length > 0 && (
       <div className="field field--full mt-3 flex flex-wrap items-center gap-3 text-[13px] text-slate-200">
-        <label className="flex items-center gap-1.5">
-          {tr ? "Sayfa boyutu:" : "Page size:"}
-          <select value={pageSize} onChange={(e) => setPageSize(e.target.value as ImagePageSize)}>
-            <option value="original">{tr ? "Taramanın kendi boyutu" : "Same as the scan"}</option>
-            <option value="a4">{tr ? "A4'e sığdır" : "Fit to A4"}</option>
-          </select>
-        </label>
+        <div className="w-full">
+          <DropMenu
+            label={tr ? "Sayfalar hangi boyda olsun?" : "Page size"}
+            value={pageSize}
+            onChange={(v) => setPageSize(v as ImagePageSize)}
+            options={[
+              { id: "original", text: tr ? "Taranan boyda" : "Same as the scan", hint: tr ? "Olduğu gibi kalır" : "Left as it is" },
+              { id: "a4", text: tr ? "A4 kâğıda sığdır" : "Fit to A4", hint: tr ? "Yazıcıdan basacaksanız" : "If you will print it" },
+            ]}
+          />
+        </div>
       </div>
       )}
 
-      {error && <p className="field--full mt-2 rounded-xl border border-amber-500/20 bg-amber-500/[0.06] px-4 py-2.5 text-[13px] text-amber-200" role="alert">{error}</p>}
+      {error && <p className="field--full mt-2 rounded-xl border border-amber-500/20 bg-amber-500/[0.06] px-4 py-2.5 text-[13px] text-amber-200" role="alert"><ToolText text={error} /></p>}
 
       <TotalSizeWarning message={totalSizeError} className="field--full mt-3" />
 

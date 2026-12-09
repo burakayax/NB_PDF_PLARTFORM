@@ -250,7 +250,11 @@ export default defineConfig(({ command, mode, isPreview }) => {
     "payments",
     // Arac puanlama — misafire acik, kimlik API'sinde.
     "tool-rating",
+    // Araç asistanı (robot) — anlayamadığı soruları yazar, öğretilmiş kuralları okur.
+    "assistant",
   ];
+  // "org" düz önek olursa "/api/organize-pdf" de üyelik sunucusuna gider; yalnız tam yol eşleşsin.
+  const saasKey = (p: string) => (p === "org" ? "^/api/org([/?]|$)" : `/api/${p}`);
 
   const isProd = mode === "production";
   // Obfuscation removed: caused ~30% bundle size increase, broke source maps, provided zero real security
@@ -307,7 +311,7 @@ export default defineConfig(({ command, mode, isPreview }) => {
       port: 5173,
       proxy: {
         ...Object.fromEntries(
-          saasApiPrefixes.map((p) => [`/api/${p}`, saasProxy]),
+          saasApiPrefixes.map((p) => [saasKey(p), saasProxy]),
         ),
         "/api": apiProxy,
       },
@@ -316,7 +320,7 @@ export default defineConfig(({ command, mode, isPreview }) => {
       port: 4173,
       proxy: {
         ...Object.fromEntries(
-          saasApiPrefixes.map((p) => [`/api/${p}`, saasProxy]),
+          saasApiPrefixes.map((p) => [saasKey(p), saasProxy]),
         ),
         "/api": apiProxy,
       },
@@ -374,6 +378,11 @@ export default defineConfig(({ command, mode, isPreview }) => {
             }
             if (id.includes("node_modules/tesseract.js")) {
               return "tesseract";
+            }
+            // HEIC çözücü (heic-to / libheif, LGPL-3.0): LGPL gereği ayrı, değiştirilebilir bir
+            // dosya olarak kalır; ana pakete karışmaz ve yalnız HEIC dosyası eklenince yüklenir.
+            if (id.includes("node_modules/heic-to")) {
+              return "heic-decoder";
             }
           },
         },

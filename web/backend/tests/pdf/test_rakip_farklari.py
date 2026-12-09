@@ -114,8 +114,8 @@ class TestSayfaNumarasi:
         out = tmp_path / "n.pdf"
         ptx.add_page_numbers(str(agir_pdf), str(out), start_at=5, fmt="page-of", from_page=2, to_page=3)
         m = _sayfa_metinleri(out)
-        assert "Sayfa 5 / 4" in m[1]
-        assert "Sayfa 6 / 4" in m[2]
+        assert "Sayfa 5 / 6" in m[1]
+        assert "Sayfa 6 / 6" in m[2]
         assert "Sayfa" not in m[0] and "Sayfa" not in m[3]
 
 
@@ -219,6 +219,16 @@ class TestUstAltBilgi:
         m = _sayfa_metinleri(out)
         assert "S10" in m[1] and "S11" in m[2]
         assert "S1" not in m[0].replace("Belge", "") and "S1" not in m[3].replace("Belge", "")
+
+    def test_toplam_baslangic_numarasina_uyar(self, agir_pdf: Path, tmp_path: Path):
+        # 4 sayfa 7'den başlayınca "7 / 4" değil "7 / 10" yazmalı.
+        no = tmp_path / "no.pdf"
+        ptx.add_page_numbers(str(agir_pdf), str(no), start_at=7, fmt="of")
+        m = _sayfa_metinleri(no)
+        assert "7 / 10" in m[0] and "10 / 10" in m[3]
+        kapaksiz = tmp_path / "kapaksiz.pdf"
+        ptx.add_page_numbers(str(agir_pdf), str(kapaksiz), from_page=2, fmt="of")
+        assert "3 / 3" in _sayfa_metinleri(kapaksiz)[3]
 
     def test_bos_metin_hata_verir(self, agir_pdf: Path, tmp_path: Path):
         with pytest.raises(Exception, match="en az bir metin"):

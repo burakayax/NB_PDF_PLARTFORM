@@ -1,3 +1,4 @@
+import { ToolText } from "../common/ToolName";
 import { useState } from "react";
 import { AlertTriangle, Copy, FileText, Loader2, Trash2 } from "lucide-react";
 import type { Language } from "../../i18n/landing";
@@ -7,6 +8,7 @@ import { ToolResultPanel } from "../common/ToolResultPanel";
 import { ValueMomentNudge } from "./ValueMomentNudge";
 import { parseUdf, udfPlainText, UdfParseError } from "../../lib/udf";
 import { writeUdf } from "../../lib/udfWrite";
+import { exifAcisi } from "../../lib/exif";
 import { ConvertError, docxToUdf, imagesToUdf, udfToDocx } from "../../lib/udfConvert";
 import { ScannedPdfError, pdfToUdf } from "../../lib/pdfToUdf";
 import { isTiffFile, tiffToPngPages } from "../../lib/tiffPages";
@@ -74,13 +76,26 @@ async function canvasPng(file: File): Promise<Uint8Array> {
   return new Uint8Array(await blob.arrayBuffer());
 }
 
+async function uprightJpeg(file: File): Promise<Uint8Array> {
+  const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const canvas = document.createElement("canvas");
+  canvas.width = bmp.width;
+  canvas.height = bmp.height;
+  canvas.getContext("2d")!.drawImage(bmp, 0, 0);
+  bmp.close();
+  const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("jpeg"))), "image/jpeg", 0.92));
+  return new Uint8Array(await blob.arrayBuffer());
+}
+
 async function toUdfImages(files: File[]): Promise<{ bytes: Uint8Array; mime: "image/png" | "image/jpeg" }[]> {
   const out: { bytes: Uint8Array; mime: "image/png" | "image/jpeg" }[] = [];
   for (const f of files) {
     if (isTiffFile(f)) {
       for (const page of await tiffToPngPages(await f.arrayBuffer())) out.push({ bytes: new Uint8Array(page), mime: "image/png" });
     } else if (/jpe?g$/i.test(f.name) || f.type === "image/jpeg") {
-      out.push({ bytes: new Uint8Array(await f.arrayBuffer()), mime: "image/jpeg" });
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      // Yan kaydedilmiş telefon fotoğrafı UDF'ye dik girsin (UDF yön notunu okumaz).
+      out.push({ bytes: exifAcisi(bytes) ? await uprightJpeg(f) : bytes, mime: "image/jpeg" });
     } else if (/png$/i.test(f.name) || f.type === "image/png") {
       out.push({ bytes: new Uint8Array(await f.arrayBuffer()), mime: "image/png" });
     } else {
@@ -215,7 +230,7 @@ export function UdfConvertTool({ language, mode }: { language: Language; mode: U
         <div className="field--full flex flex-wrap gap-2">
           <button
             type="button"
-            className="primary-action"
+            className="primary-action min-w-40 flex-1"
             onClick={() => void navigator.clipboard?.writeText(viewText.text)}
           >
             <span className="inline-flex items-center gap-2">
@@ -274,7 +289,7 @@ export function UdfConvertTool({ language, mode }: { language: Language; mode: U
 
         {error && (
           <p className="field--full rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-[13px] text-red-300" role="alert">
-            {error}
+            <ToolText text={error} />
           </p>
         )}
 

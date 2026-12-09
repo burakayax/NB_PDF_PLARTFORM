@@ -109,7 +109,7 @@ describe("GuestCompressTool — misafir hakkı ve dönüşüm", () => {
     await screen.findByText(/günde 1 ücretsiz/);
     pickPdf();
     await screen.findByRole("button", { name: "PDF'i sıkıştır" });
-    expect(screen.getAllByText("Kalite").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Ne kadar küçültülsün?").length).toBeGreaterThan(0);
     expect(screen.queryByText("Hedef boyut")).toBeNull();
     expect(screen.queryByRole("button", { name: "Hedef boyuta göre" })).toBeNull();
   });

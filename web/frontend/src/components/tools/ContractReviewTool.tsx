@@ -52,6 +52,7 @@ import { ToolRating } from "../common/ToolRating";
 import { CONTRACT_CONSENT_VERSION } from "../../lib/aiCredits";
 import { AiCreditBadge, creditBalance, monthlyLeft } from "./AiCreditBadge";
 import { TopUpModal } from "./TopUpModal";
+import { DropMenu } from "./photo/fields";
 
 /** Detaylı denetimde kullanılabilen kredi: satın alınan kredi ya da (demo hesabında) demo için ayrılan hak. */
 const deepBalance = (q: AiQuota): number => Math.max(creditBalance(q), q.demo?.deepRemaining ?? 0);
@@ -508,10 +509,12 @@ const credits = useMemo(() => (scan?.units ?? (text ? estimateContractCredits(te
                     {scan && scan.parties.length > 0 && (
                       <p className="mb-2 text-[12px] text-slate-400">Belgede geçen taraflar: {scan.parties.map((p) => `${p.name}${p.role ? ` (${p.role})` : ""}`).join(" · ")}</p>
                     )}
-                    <select value={role} onChange={(e) => { setRole(e.target.value as ContractRole | ""); if (error?.startsWith("Önce hangi tarafta")) setError(null); }} className={`${inputCls} ${!role ? "border-amber-400/40" : ""}`}>
-                      <option value="" className="bg-slate-900">Lütfen seçin…</option>
-                      {roles.map((r) => <option key={r.id} value={r.id} className="bg-slate-900">{r.label}</option>)}
-                    </select>
+                    <DropMenu
+                      label="Hangi taraftasınız?"
+                      value={role}
+                      onChange={(v) => { setRole(v as ContractRole | ""); if (error?.startsWith("Önce hangi tarafta")) setError(null); }}
+                      options={roles.map((r) => ({ id: r.id as ContractRole | "", text: r.label }))}
+                    />
                     {role === "diger" && <input value={roleNote} onChange={(e) => setRoleNote(e.target.value)} placeholder="Örn. alt yüklenici, franchise alan, bayi…" className={`${inputCls} mt-2`} maxLength={300} />}
                   </div>
                   <div>

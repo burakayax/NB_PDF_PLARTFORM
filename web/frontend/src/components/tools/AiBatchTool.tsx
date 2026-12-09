@@ -39,6 +39,7 @@ import {
   type AiQuota,
   type ExtractedData,
 } from "../../api/ai";
+import { DropMenu } from "./photo/fields";
 
 type BatchOp = "extract" | "summarize" | "translate";
 type FileStatus = "pending" | "reading" | "processing" | "done" | "error" | "skipped";
@@ -303,10 +304,14 @@ export function AiBatchTool({ language, accessToken, onLogin, onUpgrade, comingS
               </button>
             ))}
             {op === "translate" && (
-              <select value={targetLang} onChange={(e) => setTargetLang(e.target.value)} disabled={running}
-                className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[13px] text-white">
-                {TRANSLATE_TARGETS.map((l) => <option key={l.code} value={l.code} className="text-black">{tr ? l.tr : l.en}</option>)}
-              </select>
+              <div className="w-full">
+                <DropMenu
+                  label={tr ? "Hangi dile çevrilsin?" : "Translate into"}
+                  value={targetLang}
+                  onChange={(v) => { if (running) return; setTargetLang(v); }}
+                  options={TRANSLATE_TARGETS.map((l) => ({ id: l.code, text: tr ? l.tr : l.en }))}
+                />
+              </div>
             )}
           </div>
 

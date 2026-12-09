@@ -1,77 +1,158 @@
 <meta charset="utf-8">
 <style>
 /*FONTLAR*/
-/*KITCSS*/
-/* PROJEKSİYON: karanlık toplantı odası; PDF sayfaları tek tek slayt olup perdeye dizilir. */
-.slayt{position:absolute;width:560px;height:316px;border-radius:14px;background:#fff;color:#0b1220;padding:30px 36px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
-.slayt h3{font-size:34px;font-weight:900;color:#c2410c}
-.cub{display:inline-block;width:52px;margin-right:22px;vertical-align:bottom;background:#fb923c;border-radius:8px 8px 0 0}
+/* BICIM: dia-karuseli — PDF sayfaları dönen bir slayt tepsisinin yuvalarına tek tek girer; lamba yanar, tepsi her tık'ta bir slaytı perdeye yansıtır. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0d0b0a;color:#fdf3e3;font-family:INT,sans-serif}
+#marka{position:absolute;left:70px;top:92px;display:flex;align-items:center;gap:18px;z-index:300}
+#marka img{width:76px;height:76px}#marka span{font-family:PJS,sans-serif;font-size:36px;font-weight:800}
+#cap{position:absolute;left:70px;right:70px;top:226px;font-family:PJS,sans-serif;font-size:72px;line-height:1.12;font-weight:800;letter-spacing:-2px;z-index:50}
+#cap em{font-style:normal;color:#ff9a3d}#cap b{color:#ff6b6b}
+#perde{position:absolute;left:110px;top:600px;width:860px;height:500px;background:#2a2623;border-radius:8px;border-top:22px solid #55493d;overflow:hidden}
+#slayt{position:absolute;inset:0;background:#fffaf0;color:#1d1a17;padding:46px 56px}
+#slayt h4{font-family:PJS,sans-serif;font-size:48px;font-weight:800}
+#huzme{position:absolute;left:0;top:0}
+#tepsi{position:absolute;left:540px;top:1480px;width:0;height:0}
+.yuva{position:absolute;left:-60px;top:-84px;width:120px;height:168px;border-radius:12px;border:5px solid #5a4d40;background:#1b1714}
+.dia{position:absolute;left:0;top:0;width:120px;height:168px;margin:-84px 0 0 -60px;border-radius:12px;border:10px solid #ff9a3d;background:#fffaf0;color:#1d1a17;text-align:center;font-size:20px;font-weight:800;padding-top:16px}
+.dia i{display:block;height:7px;margin:12px 12px 0;background:#d6c7b3;border-radius:4px}
+#gobek{position:absolute;left:400px;top:1340px;width:280px;height:280px;border-radius:50%;background:radial-gradient(#4a4038,#201b17);border:8px solid #6a5a4a;display:flex;align-items:center;justify-content:center;font-family:PJS,sans-serif;font-size:66px;font-weight:800;color:#ff9a3d;z-index:10}
+#ad{position:absolute;left:0;right:0;top:1145px;text-align:center;z-index:30}#ad span{background:#2c2621;border:2px solid #6a5a4a;border-radius:14px;font-size:30px;font-weight:700;padding:14px 26px;white-space:nowrap}
+#uyari{position:absolute;left:180px;width:720px;top:760px;border-radius:24px;background:#fff;color:#1d1a17;padding:34px;text-align:center;font-size:36px;font-weight:700;line-height:1.35;z-index:35;box-shadow:0 30px 60px rgba(0,0,0,.7)}
+#haplar{position:absolute;inset:0;z-index:80;pointer-events:none}
+#haplar span{position:absolute;white-space:nowrap;border-radius:99px;background:#10b981;color:#fff;font-size:31px;line-height:1.3;font-weight:800;padding:22px 34px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+#kartim{position:absolute;left:80px;top:590px;width:920px;height:920px;background:#ff9a3d;color:#1d1206;z-index:100;border-radius:30px;text-align:center;padding-top:60px;border:40px solid #fdf3e3}
+#kartim img{width:170px;height:170px}#kartim h2{font-family:PJS,sans-serif;font-size:78px;font-weight:800;letter-spacing:-3px;margin-top:36px}
+#kartim p{font-size:42px;line-height:1.4;margin-top:20px;padding:0 50px;font-weight:700}
+#kartim .n{margin:40px 44px 0;background:#fff3cd;color:#7a4d00;border-radius:18px;font-size:28px;font-weight:700;padding:20px 24px;line-height:1.4}
+#vitrin{position:absolute;inset:0;z-index:200;display:none;overflow:hidden;background:radial-gradient(circle at 50% 50%,#4a3320,#0d0b0a 70%)}
+#vUst{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:34px;font-weight:800;letter-spacing:5px;color:#ff9a3d}
+#vBuyuk{position:absolute;left:0;right:0;top:236px;text-align:center;font-family:PJS,sans-serif;font-size:156px;font-weight:800;letter-spacing:-5px;line-height:1.15}
+#vAlt{position:absolute;left:0;right:0;top:436px;text-align:center;font-size:42px;font-weight:700}
+.vh{position:absolute;left:0;top:0;width:350px;height:104px;margin:-52px 0 0 -175px;border-radius:14px;border:8px solid #ff9a3d;background:#fffaf0;color:#1d1a17;display:flex;align-items:center;justify-content:center;text-align:center;font-size:28px;font-weight:800;line-height:1.15;padding:0 12px}
+#vOrta{position:absolute;left:420px;top:840px;width:240px;height:240px;border-radius:50%;border:12px solid #ff9a3d;display:flex;align-items:center;justify-content:center}#vOrta img{width:130px;height:130px}
+#vCta{position:absolute;left:0;right:0;top:1380px;text-align:center}
+#vCta span{display:inline-block;white-space:nowrap;border-radius:99px;background:#ff9a3d;color:#1d1206;font-size:36px;font-weight:800;padding:28px 40px}
+#vBag{position:absolute;left:0;right:0;top:1498px;text-align:center;font-size:36px;font-weight:700;opacity:0}
+#vAdres{position:absolute;left:170px;right:170px;top:1562px;height:128px;border-radius:99px;background:#fdf3e3;color:#1d1206;font-size:52px;font-weight:800;padding:30px 0;text-align:center}
 </style>
 <body>
-<script>/*KIT*/</script>
+<script>/*ORTAK*/</script>
+<svg id="huzme" width="1080" height="1920"><defs><linearGradient id="hz" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></linearGradient></defs><path id="hzYol" d="M500 1360L110 620H970L580 1360Z" fill="url(#hz)"/></svg>
+<div id="perde"><div id="slayt"></div></div>
+<div id="tepsi"></div>
+<div id="gobek"></div>
+<div id="ad"><span id="adY"></span></div>
+<div id="uyari"></div>
+<div id="cap"></div>
+<div id="haplar"><span style="left:60px;top:452px">✓ PDF'in bizden silinir</span><span style="right:60px;top:505px">✓ Sendeki dosya kalır</span></div>
+<div id="kartim"><img src="__EMBLEM__"><h2>PDF'ten PowerPoint'e</h2><p>Sayfalarını slayta çevir,<br>aç ve anlat.</p><div class="n">Sayfalar slayta görüntü olarak yerleşir; slayttaki yazılar tek tek değiştirilmez.</div></div>
+<div id="marka"><img src="__EMBLEM__"><span>PDF Platform</span></div>
+<div id="vitrin">
+  <div id="vUst">SIRADAKİ SLAYT</div>
+  <div id="vBuyuk"><span id="vSay">0</span> araç</div>
+  <div id="vAlt">tek sitede, tarayıcında</div>
+  <div id="vOrta"><img src="__EMBLEM__"></div>
+  <div id="vHalka"></div>
+  <div id="vCta"><span>↗ Sunumu olan arkadaşına gönder</span></div>
+  <div id="vBag"></div><div id="vAdres"></div>
+</div>
 <script>
-const BAS = ["Yıl Sonu Değerlendirme", "Satışlar", "Yeni Bölgeler", "Gelecek Planı"];
-const ICERIK = (i) => `<h3>${BAS[i]}</h3>` + (i % 2 ? `<div style="height:180px;margin-top:20px;white-space:nowrap">${[70, 120, 96, 160, 140].map((h) => `<span class="cub" style="height:${h}px"></span>`).join("")}</div>` : `<div class="satir" style="width:90%"></div><div class="satir" style="width:70%"></div><div class="satir" style="width:82%"></div>`);
-KIT.kur({
-  ad: "PDF'ten PowerPoint'e",
-  renk: { zemin: "#1a1210", yazi: "#ffffff", vurgu: "#fb923c", kotu: "#f87171", leke: "rgba(251,146,60,.22)", vzemin: "radial-gradient(circle at 50% 40%,#5b2a12,#140a06)", vyazi: "#ffffff", vvurgu: "#ea580c" },
-  html: `
-  <div class="k" data-gir="0.2" data-cik="9.2" data-fx="pat" style="left:360px;top:530px;border-radius:99px;background:#fbbf24;color:#422006;font-size:36px;font-weight:900;padding:16px 40px"><span id="dk">Toplantıya 12 dk</span></div>
-  <div class="dosya k" data-gir="3.1" data-cik="9.2" data-fx="alt" style="left:170px;top:800px;width:740px"><i>PDF</i><div><b>YilSonu_Sunum_SON.pdf</b><small>Müdürün gönderdiği tek dosya</small></div></div>
-  <div class="damga" data-gir="6.5" data-cik="9.2" data-fx="pat" style="top:1090px"><span>✕ PowerPoint dosyası yok</span></div>
-
-  ${[0, 1, 2].map((i) => `<div class="slayt k" data-gir="${9.4 + i * 0.45}" data-cik="12.8" data-fx="pat" style="left:${190 + i * 60}px;top:${640 + i * 190}px;rotate:${(i - 1) * 6}deg;filter:blur(2.6px)">${ICERIK(i)}<div style="position:absolute;right:10px;bottom:8px;background:#0b1220;color:#fff;font-size:22px;padding:6px 14px;border-radius:8px">ekran görüntüsü</div></div>`).join("")}
-  <div class="damga" data-gir="11.3" data-cik="12.8" data-fx="pat" style="top:1300px"><span>✕ Bulanık ve yamuk</span></div>
-
-  <div class="slayt k" data-gir="12.9" data-cik="16.0" data-fx="sag" style="left:260px;top:760px"><h3 style="color:#94a3b8">Başlık eklemek için tıklayın</h3><div id="elle" style="font-size:34px;margin-top:40px;font-weight:700"></div></div>
-  <div class="damga" data-gir="14.4" data-cik="16.0" data-fx="pat" style="top:1200px"><span>✕ 24 slaydı yeniden mi dizeceksin?</span></div>
-
-  <div class="k" id="perde" data-gir="18.4" data-cik="30.2" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
-    <div class="dosya k" id="kaynak" style="left:200px;top:640px;width:680px"><i>PDF</i><div><b>YilSonu_Sunum_SON.pdf</b><small id="say">Sayfalar slayta dönüşüyor…</small></div></div>
-    ${[0, 1, 2, 3].map((i) => `<div class="slayt k sl" data-i="${i}">${ICERIK(i)}<div style="position:absolute;left:12px;bottom:8px;font-size:22px;font-weight:900;color:#ea580c">Slayt ${i + 1}</div></div>`).join("")}
-  </div>
-
-  <div class="k" data-gir="30.3" data-fx="alt" style="left:0;top:0;width:1080px;height:1920px">
-    <div class="k" style="left:90px;top:620px;width:900px;height:520px;background:#fff;border:20px solid #3f3f46;border-radius:20px;box-shadow:0 0 120px 30px rgba(255,237,213,.35)"><div class="slayt" style="left:24px;top:30px;width:812px;height:420px;box-shadow:none"><h3 style="font-size:52px">Yıl Sonu Değerlendirme</h3><div class="satir" style="width:90%;margin-top:60px"></div><div class="satir" style="width:70%"></div><div class="satir" style="width:82%"></div></div></div>
-    <div class="k" style="left:200px;top:1170px;width:680px;height:260px">${[90, 330, 570].map((x) => `<div style="position:absolute;left:${x - 60}px;top:70px;width:130px;height:190px;border-radius:65px 65px 0 0;background:#000;opacity:.6"></div><div style="position:absolute;left:${x - 34}px;top:0;width:78px;height:78px;border-radius:50%;background:#000;opacity:.6"></div>`).join("")}</div>
-  </div>
-  <div class="damga iyi" data-gir="31.7" data-fx="pat" style="top:1440px"><span>✓ Sunum perdede</span></div>`,
-  metin: [
-    [0, 3.1, "Toplantı<br><em>birazdan.</em>"],
-    [3.1, 6.3, "Sunum elinde<br>ama <em>PDF.</em>"],
-    [6.3, 9.2, "Salondaki ekran<br><b>PowerPoint bekliyor.</b>"],
-    [9.2, 12.8, "“Ekran görüntüsü<br>alıp dizsem?”"],
-    [12.8, 16.0, "“Baştan<br>hazırlasam?”"],
-    [16.0, 18.5, "Sayfaları tek tek<br><em>uğraşmadan</em> taşı."],
-    [18.5, 21.4, "Her sayfa<br><em>bir slayt olur.</em>"],
-    [21.4, 26.6, "Çevirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
-    [26.6, 30.2, "Sayfalar<br><em>aynı görünür.</em>"],
-    [30.2, 35, "Aç, yansıt,<br><em>anlat.</em>"],
-  ],
-  cozum: 18.4,
-  haplar: { bas: 21.6, bit: 30.1, liste: ["PDF'in bizden silinir", "Sendeki dosya kalır", "PowerPoint'te açılır"] },
-  sonBas: 33.2,
-  sonBitis: 37.4,
-  son: { baslik: "Elinde PDF varsa<br><em>sunumun hazır.</em>", rozet: "PDF'in iş bitince bizden silinir.<br>Sendeki dosya kalır.", not: "Sayfalar slayta görüntü olarak yerleşir;<br>slayttaki yazılar tek tek değiştirilmez." },
-  vitrin: { bicim: "kemer", ust: "Sunum sadece bir iş.", alt: "tek sitede, tarayıcında.", cta: "↗ Sunum yapacak arkadaşına gönder", araclar: ["PowerPoint'ten PDF'e", "PDF'ten Word'e", "PDF'ten Excel'e", "PDF'ten Görsele", "PDF Birleştir", "PDF Sıkıştır", "Sayfa Sırala", "Sayfa Sil", "PDF Özetle", "Filigran Ekle", "PDF Düzenle", "PDF Kesit Al"] },
-  sesler: [[3.2, "tik"], [6.6, "olumsuz"], [11.3, "olumsuz"], [14.4, "olumsuz"], [18.4, "gecis"], [21.9, "tik"], [23.2, "tik"], [24.5, "tik"], [25.8, "basari"], [31.7, "basari"]],
-  kontrol: [1.8, 7.4, 11.9, 15.1, 20.2, 24.8, 28.6, 32.4, 34.6],
-  ciz(t, u) {
-    u.$("dk").textContent = "Toplantıya " + (12 - Math.min(3, Math.floor(t / 2.4))) + " dk";
-    const s = "Yıl Sonu Değer";
-    u.$("elle").textContent = s.slice(0, Math.floor(u.gec(t, 13.4, 15.6) * s.length)) + "|";
-    const HEDEF = [[100, 860], [420, 940], [140, 1100], [450, 1180]];
-    document.querySelectorAll(".sl").forEach((el, i) => {
-      const a = 21.6 + i * 1.3;
-      const p = u.yay(u.gec(t, a, a + 1.2));
-      el.style.opacity = t >= a ? 1 : 0;
-      el.style.left = u.ara(260, HEDEF[i][0], p) + "px";
-      el.style.top = u.ara(640, HEDEF[i][1], p) + Math.sin(t * 1.6 + i) * 7 + "px";
-      el.style.transform = `scale(${0.2 + 0.8 * Math.min(1, p)}) rotate(${(i % 2 ? 4 : -4) * p}deg)`;
-      el.style.zIndex = String(i + 2);
-    });
-    u.$("say").textContent = t >= 26.6 ? "✓ Sunum dosyan hazır" : "Sayfalar slayta dönüşüyor…";
-    u.$("kaynak").style.scale = String(1 + 0.04 * [21.6, 22.9, 24.2, 25.5].reduce((m, a) => m + Math.sin(Math.PI * u.gec(t, a, a + 0.35)), 0));
-  },
-});
+document.documentElement.lang = "tr";
+const { $, kis, gec, yum, yum2, yay, ara, tohum, altyazi } = ORTAK;
+const S = 31.4;
+const VITRIN_ADLARI = ["PowerPoint'ten PDF'e", "PDF'ten Word'e", "PDF'ten Excel'e", "PDF'ten Görsele", "PDF Birleştir", "PDF Sıkıştır", "Sayfa Sırala", "Sayfa Numarası"];
+const SL = ["Yıl Sonu Özeti", "Satışlar", "Müşteriler", "Hedefler", "Takvim", "Teşekkürler"];
+const grafik = (i) => i === 5 ? `<div style="margin-top:80px;font-size:44px;text-align:center">Sorularınız?</div>` : `<svg width="748" height="280" style="margin-top:34px">${Array.from({ length: 6 }, (_, j) => { const h = 60 + ((j * 53 + i * 71) % 200); return `<rect x="${j * 126 + 20}" y="${270 - h}" width="76" height="${h}" rx="8" fill="${j === 5 ? "#ff9a3d" : "#4d6b8a"}"/>`; }).join("")}<path d="M0 272H748" stroke="#1d1a17" stroke-width="5"/></svg>`;
+const N = 6, R = 380;
+$("tepsi").innerHTML = SL.map(() => `<div class="yuva"></div>`).join("") + SL.map((s, i) => `<div class="dia">${i + 1}<i></i><i></i><i style="width:60px"></i></div>`).join("");
+const yuva = [...$("tepsi").querySelectorAll(".yuva")], dia = [...$("tepsi").querySelectorAll(".dia")];
+const METIN = [
+  [0, 4.0, "Toplantı<br><em>birazdan.</em>"],
+  [4.0, 9.0, "Sunum elinde,<br>ama <em>PDF.</em>"],
+  [9.0, 13.2, "Salondaki bilgisayar<br><b>PowerPoint bekliyor.</b>"],
+  [13.2, 17.0, "Sayfaları<br><em>slayta çevir.</em>"],
+  [17.0, 22.2, "Çevirmek için bize gelir.<br><em>İş bitince bizden silinir.</em>"],
+  [22.2, 27.2, "Tık.<br><em>Her sayfa bir slayt.</em>"],
+];
+const TIK = [22.4, 23.2, 24.0, 24.8, 25.6, 26.4];
+function govde(t) {
+  altyazi(t, METIN, $("cap"), "sag");
+  $("cap").style.display = t < 27.2 ? "block" : "none";
+  $("cap").style.fontSize = t >= 17.0 && t < 22.2 ? "58px" : "72px";
+  // tepsi dönüşü: her tıkta bir yuva ilerler
+  let don = 0;
+  TIK.forEach((a, i) => { if (i) don += yum2(gec(t, a - 0.15, a + 0.2)) * (360 / N); });
+  const bekle = t < 22 ? Math.sin(t * 0.8) * 3 : 0;
+  const gir = yay(gec(t, 13.2, 14.4));
+  const goster = t >= 13.2 && t < 27.3;
+  $("tepsi").style.display = $("gobek").style.display = goster ? "block" : "none";
+  $("gobek").style.display = goster ? "flex" : "none";
+  $("tepsi").style.transform = $("gobek").style.transform = `translateY(${(1 - gir) * 800}px)`;
+  const aci = (i) => ((i * 360) / N - don + bekle) * (Math.PI / 180);
+  yuva.forEach((e, i) => { const a = aci(i); e.style.transform = `translate(${Math.sin(a) * R}px, ${-Math.cos(a) * R * 0.5 - 0}px) rotate(${Math.sin(a) * 14}deg)`; });
+  dia.forEach((e, i) => {
+    const a = aci(i), p = yum2(gec(t, 17.4 + i * 0.7, 18.2 + i * 0.7));
+    const hx = Math.sin(a) * R, hy = -Math.cos(a) * R * 0.5;
+    // sayfa yığını solda bekler, tek tek yuvasına uçar
+    const bx = -380 + i * 10, by = -520 - i * 6;
+    e.style.opacity = t >= 14.2 ? 1 : 0;
+    e.style.transform = `translate(${ara(bx, hx, p)}px, ${ara(by, hy, p) - Math.sin(Math.PI * p) * 240}px) rotate(${ara(-8 + i * 3, Math.sin(a) * 14, p) + Math.sin(Math.PI * p) * 160}deg) scale(${ara(1.5, 1, p)})`;
+    e.style.borderColor = p >= 1 ? "#ff9a3d" : "#c9b8a2";
+    e.style.zIndex = p > 0 && p < 1 ? 20 : 3 + Math.round(Math.cos(a) * -2 + 2);
+  });
+  let k = -1; TIK.forEach((a, i) => { if (t >= a) k = i; });
+  $("gobek").textContent = t < 22.2 ? Math.min(N, Math.floor(Math.max(0, t - 17.4) / 0.7 + (t >= 17.4 ? 0.0 : 0))) + "/6" : `${Math.max(1, k + 1)}/6`;
+  const yan = k >= 0;
+  $("huzme").style.opacity = yan && t < 27.2 ? 0.8 + 0.2 * Math.sin(t * 20) : 0;
+  const s = $("slayt");
+  s.style.display = yan || (t >= 4.2 && t < 13.2) ? "block" : "none";
+  if (yan) {
+    s.innerHTML = `<h4>${SL[k]}</h4>${grafik(k)}`;
+    const p = yum(gec(t, TIK[k], TIK[k] + 0.25));
+    s.style.transform = `translateX(${(1 - p) * 860}px)`; s.style.filter = `brightness(${1 + (1 - p)})`;
+  } else {
+    s.innerHTML = `<h4>Yil_Sonu_Sunumu.pdf</h4>${grafik(1)}`;
+    s.style.transform = "none"; s.style.filter = "grayscale(1) brightness(.75)";
+  }
+  const pv = yay(gec(t, 0.4, 1.6));
+  $("perde").style.transform = `scaleY(${pv})`; $("perde").style.transformOrigin = "top";
+  $("perde").style.display = t < 27.3 ? "block" : "none";
+  $("ad").style.display = t >= 1.4 && t < 27.2 ? "block" : "none";
+  $("adY").textContent = t < 21.9 ? "Yil_Sonu_Sunumu.pdf" : "Yil_Sonu_Sunumu.pptx";
+  const uv = (t >= 2.0 && t < 4.0) || (t >= 9.4 && t < 13.2);
+  $("uyari").style.display = uv ? "block" : "none";
+  if (uv) {
+    const a = t < 5 ? 2.0 : 9.4;
+    $("uyari").innerHTML = t < 5 ? "Toplantıya 10 dakika" : "✕ Bu bilgisayarda sunum<br>PowerPoint dosyası olmalı";
+    $("uyari").style.transform = `scale(${yay(gec(t, a, a + 0.7))}) translateX(${t >= 10.6 && t < 11.2 ? Math.sin(t * 55) * 16 : 0}px)`;
+  }
+  ORTAK.hapCiz(t, $("haplar"), 18.0, 27.0);
+  const kv = t >= 27.2;
+  $("kartim").style.display = kv ? "block" : "none";
+  if (kv) { const p = yay(gec(t, 27.2, 28.3)); $("kartim").style.transform = `translateX(${(1 - p) * 1100}px)`; }
+}
+$("vHalka").innerHTML = VITRIN_ADLARI.map((a) => `<div class="vh">${a}</div>`).join("");
+const VY = [[540, 610], [800, 735], [865, 860], [800, 1165], [540, 1290], [280, 1165], [215, 860], [280, 735]];
+function vitrin(x) {
+  $("vitrin").style.display = x >= 0 ? "block" : "none";
+  if (x < 0) return;
+  $("vitrin").style.opacity = kis(x / 0.2);
+  ORTAK.vitrinOrtak(x);
+  const don = yum2(kis(x / 2.4)) * 2 * Math.PI;
+  [...$("vHalka").children].forEach((e, i) => {
+    const hedef = (i / 8) * Math.PI * 2;
+    const a = hedef + don - 2 * Math.PI, p = yay(gec(x, 0.3 + i * 0.12, 1.2 + i * 0.12));
+    const ox = 540 + Math.sin(a) * 335, oy = 955 - Math.cos(a) * 330;
+    const son = yum2(gec(x, 2.0, 2.4));
+    e.style.transform = `translate(${ara(ox, VY[i][0], son)}px, ${ara(oy, VY[i][1], son)}px) scale(${p})`;
+  });
+  $("vOrta").style.transform = `rotate(${(1 - yum2(kis(x / 2.4))) * -360}deg)`;
+}
+window.META = {
+  sure: S + 5.5, cozum: 13.2, hap: 18.0, vitrin: S,
+  sesler: [[0.6, "tik"], [10.6, "olumsuz"], [13.4, "gecis"], [18.2, "tik"], [18.9, "tik"], [19.6, "tik"], [20.3, "tik"], [21.0, "tik"], [21.7, "basari"], [22.4, "tik"], [23.2, "tik"], [24.0, "tik"], [24.8, "tik"], [25.6, "tik"], [26.4, "basari"], [27.2, "gecis"]],
+  kontrol: [2.8, 6.6, 11.4, 15.8, 19.2, 21.8, 23.6, 26.8, 29.6, S + 4.4],
+};
+window.render = (t) => { govde(Math.min(t, S - 0.001)); vitrin(t - S); };
 </script>

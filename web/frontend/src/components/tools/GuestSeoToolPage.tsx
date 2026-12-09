@@ -197,6 +197,7 @@ export function GuestSeoToolPage({ slug, language, onLogin, onRegister, children
                 ))}
               </ol>
             </section>
+            {guide.useCases.length > 0 && (
             <section className="mt-14">
               <h2 className="mb-4 text-center text-lg font-bold text-slate-200">
                 {tr ? "Ne zaman işe yarar?" : "When is it useful?"}
@@ -210,6 +211,7 @@ export function GuestSeoToolPage({ slug, language, onLogin, onRegister, children
                 ))}
               </div>
             </section>
+            )}
           </>
         )}
 
