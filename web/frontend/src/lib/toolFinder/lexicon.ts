@@ -239,6 +239,8 @@ const MORE_PHRASES: Record<string, string[]> = {
 };
 MORE_PHRASES["pdf-to-word"] = ["duzenlenebilir|duzenlenir|duzenlenebilen hale|haline|yap|olsun|getirmek|getir", "doca|docxe|docye|docxa cevir|donustur|yap|al"];
 MORE_PHRASES["ai-toplu-islem"] = ["yuzlerce|binlerce|onlarca", "ayni anda belge|dosya|pdf", "bulk|batch|many|multiple process|summarize|translate|analyze ai", "ai bulk|batch|many documents|files|pdfs"];
+MORE_PHRASES["merge"].push("araya getir|getirmek|getirme|getirip", "tek yerde|yerde topla|toplamak");
+MORE_PHRASES["taranmis-pdf-ocr"].push("taranan|taranmis|taratilan|tarama belge|belgeden|pdften metin|yazi cikar|cikarmak|cikarma|al|almak");
 MORE_PHRASES["encrypt"] = ["baskasi|kimse|baskalari acmasin|gormesin|okumasin", "kilitle|kilitlemek|kilit koy|kilitlensin"];
 MORE_PHRASES["pdf-to-text"] = ["txtye|txte|txta|txtya cevir|donustur|yap|al|kaydet"];
 MORE_PHRASES["pdf-to-udf"] = ["uyap icin|ye|e udf"];

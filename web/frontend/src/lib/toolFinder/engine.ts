@@ -130,11 +130,11 @@ const FORMAT_STEMS: [Format, RegExp][] = [
   ["word", /^(word|wort|docx|doc(?=$|ye|dan))/],
   ["excel", /^(excel|exel|xlsx?)/],
   ["ppt", /^(powerpoint|power|pptx?|sunum|slayt|slide)/],
-  ["image", /^(jpe?g|jpg|png|resim|resm|foto|gorsel|image|picture|photo)/],
-  ["udf", /^udf/],
+  ["image", /^(jpe?g|jpg|png|gif|webp|bmp|heic|resim|resm|foto|gorsel|image|picture|photo)/],
+  ["udf", /^(udf|uyap)/],
   ["html", /^(html|website|webpage)/],
   ["text", /^(txt|metin|metn|text)/],
-  ["markdown", /^(markdown|=md$|md$)/],
+  ["markdown", /^(markdown|md(den|dan|ye|ya|yi|i|e|a)?$)/],
   ["rtf", /^rtf/],
   ["odt", /^odt/],
   ["epub", /^(epub|ekitap|ekitab|e-kitap|e-kitab)/],
@@ -168,7 +168,7 @@ const CONVERSIONS: Record<string, string> = {
   "tiff>udf": "image-to-udf",
 };
 
-const CONVERT_VERB = /^(cevir|ceviri|donustur|donusum|yap|kaydet|aktar|olustur|getir|convert|turn|save|make)/;
+const CONVERT_VERB = /^(cevir|ceviri|donustur|donusum|yap(?:mak|ma|in|sam|iyim)?$|kaydet|aktar|olustur|getir|convert|turn|save|make)/;
 /** Bu fiiller varsa cümle dönüştürme değil, başka bir iş anlatır ("pdf'ten resim çıkar"). */
 const OTHER_VERB = /^(add|insert|attach|append|put|extract|cikar|cikart|karsilastir|compare|highlight|mirror|watermark)/;
 
@@ -188,10 +188,13 @@ function formatMentions(tokens: string[]): Mention[] {
     const prev = tokens[at - 1];
     const next = tokens[at + 1];
     if (next === "e" || next === "a" || next === "ye" || next === "ya") role = "to"; // "udf ye"
+    if (next === "olarak" || next === "formatinda" || next === "haline" || next === "as") role = "to"; // "pdf olarak kaydet" (yalnız iki biçim varsa; bkz. aşağısı)
     if (prev === "to" || prev === "into") role = "to"; // "convert x to pdf"
     if (prev === "from" || next === "to" || next === "into") role = "from";
     out.push({ format, at, role });
   });
+  // Tek biçim varken "olarak" yön göstermez: "sayfayı pdf olarak kaydet" iki biçimli bir dönüştürme değildir.
+  if (out.length === 1 && out[0]!.role === "to" && tokens[out[0]!.at + 1] === "olarak") out[0]!.role = null;
   return out;
 }
 
@@ -296,6 +299,41 @@ function wordScores(tokens: string[]): Map<string, { sum: number; core: boolean 
   return out;
 }
 
+// ── Dosya uzantısı: "udf", "docx dosyası", ".xlsx" → o türle çalışan araçlar ───────────────
+
+const EXTENSIONS: { re: RegExp; ids: string[] }[] = [
+  { re: /^(udf|uyap)[a-z]{0,4}$/, ids: ["udf-to-pdf", "udf-viewer", "pdf-to-udf", "udf-to-word", "word-to-udf"] },
+  { re: /^(docx|doc|word|dokuman|docs)[a-z]{0,3}$/, ids: ["word-to-pdf", "pdf-to-word", "word-to-udf"] },
+  { re: /^(xlsx|xls|excel|exel|csv)[a-z]{0,3}$/, ids: ["excel-to-pdf", "pdf-to-excel"] },
+  { re: /^(pptx|ppt|powerpoint|sunum)[a-z]{0,4}$/, ids: ["ppt-to-pdf", "pdf-to-ppt"] },
+  { re: /^(jpg|jpeg|png|gif|webp|bmp|heic|svg)[a-z]{0,3}$/, ids: ["image-to-pdf", "pdf-to-image", "gorsel-sikistir"] },
+  { re: /^tiff?[a-z]{0,3}$/, ids: ["tiff-to-pdf", "image-to-udf"] },
+  { re: /^(html|htm)[a-z]{0,3}$/, ids: ["html-to-pdf"] },
+  { re: /^txt[a-z]{0,3}$/, ids: ["txt-to-pdf", "pdf-to-text"] },
+  { re: /^(md|markdown)[a-z]{0,3}$/, ids: ["markdown-to-pdf", "pdf-to-markdown"] },
+  { re: /^rtf[a-z]{0,3}$/, ids: ["rtf-to-pdf"] },
+  { re: /^odt[a-z]{0,3}$/, ids: ["odt-to-pdf"] },
+  { re: /^(epub|e-?kitap|e-?kitab)[a-z]{0,3}$/, ids: ["epub-to-pdf", "pdf-to-epub"] },
+  { re: /^pdf-?\/?a[a-z]{0,3}$/, ids: ["pdf-to-pdfa"] },
+  { re: /^(mp3|wav|ses)[a-z]{0,3}$/, ids: ["pdf-sesli-oku"] },
+];
+/** Uzantıyla birlikte geçebilen, işi belirtmeyen sözcükler ("udf dosyası nedir"). */
+const EXTENSION_NOISE = /^(dosya|belge|evrak|format|uzanti|uzantili|nedir|nasil|olan|ne|icin|ile|bir|bu|var|lazim|gerek|istiyorum|dosyam|dosyasi)/;
+const OPEN_VERB = /^(ac|acil|acmak|acmam|goruntule|gor|view|open|oku)/;
+
+function extensionTools(tokens: string[]): string[] | null {
+  const rest = tokens.filter((t) => !EXTENSION_NOISE.test(t) && !STOP_WORDS.has(t));
+  if (rest.length === 0 || rest.length > 3) return null;
+  const hits = rest.map((t) => EXTENSIONS.find((e) => e.re.test(t))).filter((e): e is (typeof EXTENSIONS)[number] => !!e);
+  const verbs = rest.filter((t) => !EXTENSIONS.some((e) => e.re.test(t)));
+  // Uzantı dışında kalan sözcükler yalnızca "aç/görüntüle" ise bu kısayol geçerlidir.
+  if (hits.length === 0 || verbs.some((t) => !OPEN_VERB.test(t))) return null;
+  // İki ayrı türden söz ediliyorsa bu bir dönüştürme cümlesidir ("udf'den word'e"); yön kuralı karar verir.
+  if (new Set(hits).size > 1) return null;
+  const ids = hits[0]!.ids;
+  return verbs.length > 0 && ids.includes("udf-viewer") ? ["udf-viewer", ...ids.filter((i) => i !== "udf-viewer")].slice(0, 3) : ids.slice(0, 3);
+}
+
 // ── Ana giriş ───────────────────────────────────────────────────────────────
 
 const MIN_SCORE = 0.95;
@@ -326,6 +364,9 @@ export function findTools(text: string): FinderResult {
     if (entry.phrases.some((p) => phraseScore(tokens, p) > 0)) return { kind: "not-offered", id, ids: entry.instead };
   }
 
+  const byExtension = extensionTools(tokens);
+  if (byExtension) return { kind: "tools", ids: byExtension };
+
   // Derdini anlatan cümle ("yazılar küçük") araç puanlamasından önce açıklamalı cevap alır.
   const situation = SITUATIONS.filter((s) => !s.unless?.some((u) => tokens.some((t) => t.startsWith(u))))
     .map((s) => ({ s, score: bestScore(tokens, s.phrases) }))
@@ -341,7 +382,11 @@ export function findTools(text: string): FinderResult {
 
   // Kelime puanı kalıp puanına eklenir; kalıp tutmayan cümleyi de kelimeleri kurtarır.
   const conversion = detectConversion(tokens);
-  if (conversion?.id) scores.set(conversion.id, (scores.get(conversion.id) ?? 0) + 3.2);
+  if (conversion?.id) {
+    scores.set(conversion.id, (scores.get(conversion.id) ?? 0) + 3.2);
+    // Yön belliyse diğer dönüştürme araçları listeye karışmaz ("txt'den pdf'e", "resimden udf'ye").
+    for (const other of new Set(Object.values(CONVERSIONS))) if (other !== conversion.id) scores.delete(other);
+  }
 
   // Kelime puanı: kalıp tutmayan ya da zayıf kalan cümleyi kurtarır. Kalıp zaten güçlü sonuç verdiyse
   // (ya da yön belliyse: "pdf'ten word'e") sıralamaya karışmaz.
