@@ -16,8 +16,9 @@ import { ToolResultPanel } from "../../common/ToolResultPanel";
 import { buildExtensions } from "./extensions";
 import { FloatLayer } from "./FloatLayer";
 import { ChartDialog, SymbolDialog } from "./dialogs";
-import { Btn, ColorBtn, Field, Group, Menu, MenuItem, Sel, TableGrid, inputCls } from "./ui";
+import { Btn, ColorBtn, Field, Group, Menu, MenuItem, Sel, TableGrid, inputCls, useTooltips } from "./ui";
 import { fileToImage } from "./imageUtil";
+import { TIPS } from "./tips";
 import { sanitizeFloats, sanitizeSettings } from "./sanitize";
 import { buildPdfBlob } from "./pdfExport";
 import { DEFAULT_CHART, sanitizeChart, type ChartSpec } from "./chartModel";
@@ -60,6 +61,7 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
   const [pages, setPages] = useState(1);
   const [showGuides, setShowGuides] = useState(true);
   const [find, setFind] = useState<null | { q: string; r: string }>(null);
+  const tooltips = useTooltips(TIPS);
   const sheetRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -307,7 +309,7 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
   const e = editor;
   const ts = e.getAttributes("textStyle") as Record<string, string | undefined>;
   const inTable = e.isActive("table");
-  const activeTab: Tab = tab === "table" && !inTable ? "home" : tab;
+  const activeTab: Tab = tab;
   const curStyle = e.isActive("heading", { level: 1 }) ? "h1" : e.isActive("heading", { level: 2 }) ? "h2" : e.isActive("heading", { level: 3 }) ? "h3" : e.isActive("heading", { level: 4 }) ? "h4" : e.isActive("blockquote") ? "quote" : e.isActive("codeBlock") ? "code" : "p";
   const curFont = FONTS.find((f) => ts.fontFamily && ts.fontFamily.replace(/["']/g, "").toLowerCase().startsWith(f.id.toLowerCase()))?.id ?? settings.defaultFont;
   const curSize = ts.fontSize ? parseFloat(ts.fontSize) : settings.defaultSize;
@@ -338,19 +340,20 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
   };
 
   return (
-    <div className="dw-root flex h-full w-full flex-col text-slate-100">
+    <div className="dw-root flex h-full w-full flex-col text-slate-100" {...tooltips.handlers}>
+      {tooltips.bubble}
       <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={(ev) => { const fs = Array.from(ev.target.files ?? []); ev.target.value = ""; void addImages(fs, undefined, replaceRef.current ? "float" : fileModeRef.current); }} />
 
       {/* Şerit */}
       <div className="relative z-30 flex-none border-b border-white/10 bg-slate-900">
         <div className="flex items-center gap-1 border-b border-white/10 px-2 pt-1.5">
-          <button type="button" onClick={onClose} className="mr-2 mb-1 inline-flex items-center gap-1 rounded-md bg-white/10 px-2.5 py-1.5 text-xs font-medium text-slate-100 hover:bg-white/15" title="Editörden çık (çalışmanız kaydedilir)"><ArrowLeft className="h-3.5 w-3.5" />Çık</button>
+          <button type="button" onClick={onClose} className="mr-2 mb-1 inline-flex items-center gap-1 rounded-md bg-white/10 px-2.5 py-1.5 text-xs font-medium text-slate-100 hover:bg-white/15" data-tip="Çık"><ArrowLeft className="h-3.5 w-3.5" />Çık</button>
           <span className="mr-3 hidden text-sm font-semibold text-white sm:inline">PDF Yaz</span>
-          {([["home", "Giriş"], ["insert", "Ekle"], ["table", "Tablo düzeni"], ["page", "Sayfa düzeni"]] as [Tab, string][]).filter(([id]) => id !== "table" || inTable).map(([id, label]) => (
-            <button key={id} type="button" onClick={() => setTab(id)} className={`rounded-t-md px-3 py-1.5 text-xs font-medium ${activeTab === id ? (id === "table" ? "bg-violet-600/30 text-violet-100" : "bg-slate-800 text-white") : id === "table" ? "text-violet-300 hover:text-violet-100" : "text-slate-400 hover:text-slate-200"}`}>{label}</button>
+          {([["home", "Giriş"], ["insert", "Ekle"], ["table", "Tablo"], ["page", "Sayfa düzeni"]] as [Tab, string][]).map(([id, label]) => (
+            <button key={id} type="button" onClick={() => setTab(id)} className={`rounded-t-md px-4 py-2 text-sm font-medium ${activeTab === id ? "bg-slate-800 text-white" : "text-slate-400 hover:text-slate-200"}`}>{label}</button>
           ))}
           <div className="ml-auto flex items-center gap-1 pb-1">
-            <Btn icon={<Search className="h-4 w-4" />} title="Bul ve değiştir (Ctrl+F)" onClick={() => setFind((f) => (f ? null : { q: "", r: "" }))} active={!!find} />
+            <Btn icon={<Search className="h-[18px] w-[18px]" />} title="Bul ve değiştir (Ctrl+F)" onClick={() => setFind((f) => (f ? null : { q: "", r: "" }))} active={!!find} />
             <button type="button" onClick={newDoc} className="rounded-md px-2 py-1.5 text-xs text-slate-300 hover:bg-white/10">Yeni belge</button>
             <button type="button" onClick={() => void exportPdf()} disabled={busy} className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-violet-500 disabled:opacity-60">
               {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />} PDF olarak indir
@@ -358,60 +361,57 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
           </div>
         </div>
 
-        <div className="flex min-h-[64px] items-stretch overflow-x-auto bg-slate-800/60 px-1 py-1.5">
+        <div className="flex min-h-[78px] items-stretch overflow-x-auto bg-slate-800/60 px-1 py-1.5">
           {activeTab === "home" && (
             <>
               <Group title="Geri al">
-                <Btn icon={<Undo2 className="h-4 w-4" />} title="Geri al (Ctrl+Z)" disabled={!e.can().undo()} onClick={() => run.undo().run()} />
-                <Btn icon={<Redo2 className="h-4 w-4" />} title="Yinele (Ctrl+Y)" disabled={!e.can().redo()} onClick={() => run.redo().run()} />
+                <Btn icon={<Undo2 className="h-[18px] w-[18px]" />} title="Geri al (Ctrl+Z)" disabled={!e.can().undo()} onClick={() => run.undo().run()} />
+                <Btn icon={<Redo2 className="h-[18px] w-[18px]" />} title="Yinele (Ctrl+Y)" disabled={!e.can().redo()} onClick={() => run.redo().run()} />
               </Group>
               <Group title="Yazı tipi">
                 <Sel title="Stil" value={curStyle} onChange={setStyle} width="w-28" options={[{ value: "p", label: "Normal" }, { value: "h1", label: "Başlık 1" }, { value: "h2", label: "Başlık 2" }, { value: "h3", label: "Başlık 3" }, { value: "h4", label: "Başlık 4" }, { value: "quote", label: "Alıntı" }, { value: "code", label: "Kod" }]} />
                 <Sel title="Yazı tipi" value={curFont} onChange={(v: FontId) => run.setFontFamily(v).run()} width="w-36" options={FONTS.map((f) => ({ value: f.id, label: f.label }))} />
                 <Sel title="Yazı boyutu" value={String(curSize)} onChange={(v) => run.setFontSize(`${v}pt`).run()} width="w-16" options={[...new Set([...FONT_SIZES, curSize])].sort((a, b) => a - b).map((n) => ({ value: String(n), label: String(Math.round(n * 10) / 10) }))} />
-                <Btn icon={<Bold className="h-4 w-4" />} title="Kalın (Ctrl+B)" active={e.isActive("bold")} onClick={() => run.toggleBold().run()} />
-                <Btn icon={<Italic className="h-4 w-4" />} title="İtalik (Ctrl+I)" active={e.isActive("italic")} onClick={() => run.toggleItalic().run()} />
-                <Btn icon={<UnderIcon className="h-4 w-4" />} title="Altı çizili (Ctrl+U)" active={e.isActive("underline")} onClick={() => run.toggleUnderline().run()} />
-                <Btn icon={<Strikethrough className="h-4 w-4" />} title="Üstü çizili" active={e.isActive("strike")} onClick={() => run.toggleStrike().run()} />
-                <Btn icon={<SubIcon className="h-4 w-4" />} title="Alt simge" active={e.isActive("subscript")} onClick={() => run.toggleSubscript().run()} />
-                <Btn icon={<SupIcon className="h-4 w-4" />} title="Üst simge" active={e.isActive("superscript")} onClick={() => run.toggleSuperscript().run()} />
-                <ColorBtn icon={<Type className="h-4 w-4" />} title="Yazı rengi" value={ts.color} onPick={(c) => run.setColor(c).run()} onClear={() => run.unsetColor().run()} />
-                <ColorBtn icon={<Highlighter className="h-4 w-4" />} title="Vurgu rengi" value={(e.getAttributes("highlight").color as string | undefined) ?? undefined} onPick={(c) => run.setHighlight({ color: c }).run()} onClear={() => run.unsetHighlight().run()} />
-                <Btn icon={<Eraser className="h-4 w-4" />} title="Biçimi temizle" onClick={() => run.unsetAllMarks().clearNodes().run()} />
+                <Btn icon={<Bold className="h-[18px] w-[18px]" />} title="Kalın (Ctrl+B)" active={e.isActive("bold")} onClick={() => run.toggleBold().run()} />
+                <Btn icon={<Italic className="h-[18px] w-[18px]" />} title="İtalik (Ctrl+I)" active={e.isActive("italic")} onClick={() => run.toggleItalic().run()} />
+                <Btn icon={<UnderIcon className="h-[18px] w-[18px]" />} title="Altı çizili (Ctrl+U)" active={e.isActive("underline")} onClick={() => run.toggleUnderline().run()} />
+                <Btn icon={<Strikethrough className="h-[18px] w-[18px]" />} title="Üstü çizili" active={e.isActive("strike")} onClick={() => run.toggleStrike().run()} />
+                <Btn icon={<SubIcon className="h-[18px] w-[18px]" />} title="Alt simge" active={e.isActive("subscript")} onClick={() => run.toggleSubscript().run()} />
+                <Btn icon={<SupIcon className="h-[18px] w-[18px]" />} title="Üst simge" active={e.isActive("superscript")} onClick={() => run.toggleSuperscript().run()} />
+                <ColorBtn icon={<Type className="h-[18px] w-[18px]" />} title="Yazı rengi" value={ts.color} onPick={(c) => run.setColor(c).run()} onClear={() => run.unsetColor().run()} />
+                <ColorBtn icon={<Highlighter className="h-[18px] w-[18px]" />} title="Vurgu rengi" value={(e.getAttributes("highlight").color as string | undefined) ?? undefined} onPick={(c) => run.setHighlight({ color: c }).run()} onClear={() => run.unsetHighlight().run()} />
+                <Btn icon={<Eraser className="h-[18px] w-[18px]" />} title="Biçimi temizle" onClick={() => run.unsetAllMarks().clearNodes().run()} />
               </Group>
               <Group title="Paragraf">
-                <Btn icon={<AlignLeft className="h-4 w-4" />} title="Sola hizala" active={e.isActive({ textAlign: "left" })} onClick={() => run.setTextAlign("left").run()} />
-                <Btn icon={<AlignCenter className="h-4 w-4" />} title="Ortala" active={e.isActive({ textAlign: "center" })} onClick={() => run.setTextAlign("center").run()} />
-                <Btn icon={<AlignRight className="h-4 w-4" />} title="Sağa hizala" active={e.isActive({ textAlign: "right" })} onClick={() => run.setTextAlign("right").run()} />
-                <Btn icon={<AlignJustify className="h-4 w-4" />} title="İki yana yasla" active={e.isActive({ textAlign: "justify" })} onClick={() => run.setTextAlign("justify").run()} />
-                <Btn icon={<List className="h-4 w-4" />} title="Madde işaretli liste" active={e.isActive("bulletList")} onClick={() => run.toggleBulletList().run()} />
-                <Btn icon={<ListOrdered className="h-4 w-4" />} title="Numaralı liste" active={e.isActive("orderedList")} onClick={() => run.toggleOrderedList().run()} />
-                <Btn icon={<ListChecks className="h-4 w-4" />} title="Yapılacaklar listesi" active={e.isActive("taskList")} onClick={() => run.toggleTaskList().run()} />
-                <Btn icon={<IndentDecrease className="h-4 w-4" />} title="Girintiyi azalt" onClick={() => (e.isActive("taskItem") ? run.liftListItem("taskItem") : run.liftListItem("listItem")).run()} />
-                <Btn icon={<IndentIncrease className="h-4 w-4" />} title="Girintiyi artır" onClick={() => (e.isActive("taskItem") ? run.sinkListItem("taskItem") : run.sinkListItem("listItem")).run()} />
+                <Btn icon={<AlignLeft className="h-[18px] w-[18px]" />} title="Sola hizala" active={e.isActive({ textAlign: "left" })} onClick={() => run.setTextAlign("left").run()} />
+                <Btn icon={<AlignCenter className="h-[18px] w-[18px]" />} title="Ortala" active={e.isActive({ textAlign: "center" })} onClick={() => run.setTextAlign("center").run()} />
+                <Btn icon={<AlignRight className="h-[18px] w-[18px]" />} title="Sağa hizala" active={e.isActive({ textAlign: "right" })} onClick={() => run.setTextAlign("right").run()} />
+                <Btn icon={<AlignJustify className="h-[18px] w-[18px]" />} title="İki yana yasla" active={e.isActive({ textAlign: "justify" })} onClick={() => run.setTextAlign("justify").run()} />
+                <Btn icon={<List className="h-[18px] w-[18px]" />} title="Madde işaretli liste" active={e.isActive("bulletList")} onClick={() => run.toggleBulletList().run()} />
+                <Btn icon={<ListOrdered className="h-[18px] w-[18px]" />} title="Numaralı liste" active={e.isActive("orderedList")} onClick={() => run.toggleOrderedList().run()} />
+                <Btn icon={<ListChecks className="h-[18px] w-[18px]" />} title="Yapılacaklar listesi" active={e.isActive("taskList")} onClick={() => run.toggleTaskList().run()} />
+                <Btn icon={<IndentDecrease className="h-[18px] w-[18px]" />} title="Girintiyi azalt" onClick={() => (e.isActive("taskItem") ? run.liftListItem("taskItem") : run.liftListItem("listItem")).run()} />
+                <Btn icon={<IndentIncrease className="h-[18px] w-[18px]" />} title="Girintiyi artır" onClick={() => (e.isActive("taskItem") ? run.sinkListItem("taskItem") : run.sinkListItem("listItem")).run()} />
                 <Sel title="Satır aralığı" value={ts.lineHeight ?? "1.2"} onChange={(v) => run.setLineHeight(v).run()} width="w-16" options={LINE_HEIGHTS} />
-                <Btn icon={<Quote className="h-4 w-4" />} title="Alıntı" active={e.isActive("blockquote")} onClick={() => run.toggleBlockquote().run()} />
-                <Btn icon={<Code2 className="h-4 w-4" />} title="Satır içi kod" active={e.isActive("code")} onClick={() => run.toggleCode().run()} />
+                <Btn icon={<Quote className="h-[18px] w-[18px]" />} title="Alıntı" active={e.isActive("blockquote")} onClick={() => run.toggleBlockquote().run()} />
+                <Btn icon={<Code2 className="h-[18px] w-[18px]" />} title="Satır içi kod" active={e.isActive("code")} onClick={() => run.toggleCode().run()} />
               </Group>
             </>
           )}
 
           {activeTab === "insert" && (
             <>
-              <Group title="Tablolar">
-                <Menu icon={<Table2 className="h-5 w-5" />} label="Tablo">{(close) => <TableGrid onPick={(r, c) => { run.insertTable({ rows: r, cols: c, withHeaderRow: true }).run(); close(); setTab("table"); }} />}</Menu>
-              </Group>
               <Group title="Resimler ve grafikler">
-                <Menu icon={<ImagePlus className="h-5 w-5" />} label="Resim">
+                <Menu icon={<ImagePlus className="h-6 w-6" />} label="Resim">
                   {(close) => (
                     <>
-                      <MenuItem icon={<ImageIcon className="h-4 w-4" />} onClick={() => { fileModeRef.current = "float"; replaceRef.current = null; fileRef.current?.click(); close(); }}>Serbest (sürükleyip bırakılır)</MenuItem>
-                      <MenuItem icon={<ImageIcon className="h-4 w-4" />} onClick={() => { fileModeRef.current = "inline"; replaceRef.current = null; fileRef.current?.click(); close(); }}>Metin içine (satırda)</MenuItem>
-                      <p className="px-2.5 pb-1 pt-1.5 text-[10px] text-slate-500">Dosyayı doğrudan sayfaya sürükleyebilir veya panodan yapıştırabilirsiniz.</p>
+                      <MenuItem icon={<ImageIcon className="h-[18px] w-[18px]" />} onClick={() => { fileModeRef.current = "float"; replaceRef.current = null; fileRef.current?.click(); close(); }}>Serbest (sürükleyip bırakılır)</MenuItem>
+                      <MenuItem icon={<ImageIcon className="h-[18px] w-[18px]" />} onClick={() => { fileModeRef.current = "inline"; replaceRef.current = null; fileRef.current?.click(); close(); }}>Metin içine (satırda)</MenuItem>
+                      <p className="px-2.5 pb-1 pt-1.5 text-xs text-slate-500">Dosyayı doğrudan sayfaya sürükleyebilir veya panodan yapıştırabilirsiniz.</p>
                     </>
                   )}
                 </Menu>
-                <Menu icon={<BarChart3 className="h-5 w-5" />} label="Grafik">
+                <Menu icon={<BarChart3 className="h-6 w-6" />} label="Grafik">
                   {(close) => (
                     <>
                       <MenuItem onClick={() => { setChartDlg({ target: "new-float" }); close(); }}>Serbest grafik</MenuItem>
@@ -419,49 +419,52 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
                     </>
                   )}
                 </Menu>
-                <Menu icon={<Square className="h-5 w-5" />} label="Şekil">
+                <Menu icon={<Square className="h-6 w-6" />} label="Şekil">
                   {(close) => (
                     <>
-                      <MenuItem icon={<Square className="h-4 w-4" />} onClick={() => { shape("rect"); close(); }}>Dikdörtgen</MenuItem>
-                      <MenuItem icon={<Circle className="h-4 w-4" />} onClick={() => { shape("ellipse"); close(); }}>Elips / daire</MenuItem>
-                      <MenuItem icon={<Slash className="h-4 w-4" />} onClick={() => { shape("line"); close(); }}>Çizgi</MenuItem>
+                      <MenuItem icon={<Square className="h-[18px] w-[18px]" />} onClick={() => { shape("rect"); close(); }}>Dikdörtgen</MenuItem>
+                      <MenuItem icon={<Circle className="h-[18px] w-[18px]" />} onClick={() => { shape("ellipse"); close(); }}>Elips / daire</MenuItem>
+                      <MenuItem icon={<Slash className="h-[18px] w-[18px]" />} onClick={() => { shape("line"); close(); }}>Çizgi</MenuItem>
                     </>
                   )}
                 </Menu>
-                <Btn wide icon={<FileText className="h-5 w-5" />} label="Metin kutusu" onClick={() => shape("text")} />
+                <Btn wide icon={<FileText className="h-6 w-6" />} label="Metin kutusu" onClick={() => shape("text")} />
               </Group>
               <Group title="Simgeler ve öğeler">
-                <Btn wide icon={<Omega className="h-5 w-5" />} label="Simge" onClick={() => setSymbolDlg(true)} />
-                <Btn wide icon={<Link2 className="h-5 w-5" />} label="Bağlantı" active={e.isActive("link")} onClick={setLink} />
-                <Btn wide icon={<Minus className="h-5 w-5" />} label="Çizgi" onClick={() => run.setHorizontalRule().run()} />
-                <Btn wide icon={<Scissors className="h-5 w-5" />} label="Sayfa sonu" onClick={() => run.insertContent({ type: "pageBreak" }).run()} />
-                <Btn wide icon={<CalendarDays className="h-5 w-5" />} label="Tarih" onClick={() => run.insertContent(new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })).run()} />
+                <Btn wide icon={<Omega className="h-6 w-6" />} label="Simge" onClick={() => setSymbolDlg(true)} />
+                <Btn wide icon={<Link2 className="h-6 w-6" />} label="Bağlantı" active={e.isActive("link")} onClick={setLink} />
+                <Btn wide icon={<Minus className="h-6 w-6" />} label="Çizgi" onClick={() => run.setHorizontalRule().run()} />
+                <Btn wide icon={<Scissors className="h-6 w-6" />} label="Sayfa sonu" onClick={() => run.insertContent({ type: "pageBreak" }).run()} />
+                <Btn wide icon={<CalendarDays className="h-6 w-6" />} label="Tarih" onClick={() => run.insertContent(new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })).run()} />
               </Group>
             </>
           )}
 
           {activeTab === "table" && (
             <>
+              <Group title="Tablo ekle">
+                <Menu icon={<Table2 className="h-6 w-6" />} label="Tablo ekle">{(close) => <TableGrid onPick={(r, c) => { run.insertTable({ rows: r, cols: c, withHeaderRow: true }).run(); close(); }} />}</Menu>
+              </Group>
               <Group title="Satır">
-                <Btn wide icon={<BetweenHorizontalStart className="h-5 w-5" />} label="Üste ekle" disabled={!inTable} onClick={() => run.addRowBefore().run()} />
-                <Btn wide icon={<BetweenHorizontalEnd className="h-5 w-5" />} label="Alta ekle" disabled={!inTable} onClick={() => run.addRowAfter().run()} />
-                <Btn wide icon={<Trash2 className="h-5 w-5" />} label="Satırı sil" disabled={!inTable} onClick={() => run.deleteRow().run()} />
+                <Btn wide icon={<BetweenHorizontalStart className="h-6 w-6" />} label="Üste ekle" disabled={!inTable} onClick={() => run.addRowBefore().run()} />
+                <Btn wide icon={<BetweenHorizontalEnd className="h-6 w-6" />} label="Alta ekle" disabled={!inTable} onClick={() => run.addRowAfter().run()} />
+                <Btn wide icon={<Trash2 className="h-6 w-6" />} label="Satırı sil" disabled={!inTable} onClick={() => run.deleteRow().run()} />
               </Group>
               <Group title="Sütun">
-                <Btn wide icon={<BetweenVerticalStart className="h-5 w-5" />} label="Sola ekle" disabled={!inTable} onClick={() => run.addColumnBefore().run()} />
-                <Btn wide icon={<BetweenVerticalEnd className="h-5 w-5" />} label="Sağa ekle" disabled={!inTable} onClick={() => run.addColumnAfter().run()} />
-                <Btn wide icon={<Trash2 className="h-5 w-5" />} label="Sütunu sil" disabled={!inTable} onClick={() => run.deleteColumn().run()} />
+                <Btn wide icon={<BetweenVerticalStart className="h-6 w-6" />} label="Sola ekle" disabled={!inTable} onClick={() => run.addColumnBefore().run()} />
+                <Btn wide icon={<BetweenVerticalEnd className="h-6 w-6" />} label="Sağa ekle" disabled={!inTable} onClick={() => run.addColumnAfter().run()} />
+                <Btn wide icon={<Trash2 className="h-6 w-6" />} label="Sütunu sil" disabled={!inTable} onClick={() => run.deleteColumn().run()} />
               </Group>
               <Group title="Hücre">
-                <Btn wide icon={<TableCellsMerge className="h-5 w-5" />} label="Birleştir" disabled={!inTable || !e.can().mergeCells()} onClick={() => run.mergeCells().run()} />
-                <Btn wide icon={<TableCellsSplit className="h-5 w-5" />} label="Böl" disabled={!inTable || !e.can().splitCell()} onClick={() => run.splitCell().run()} />
-                <Btn wide icon={<TableProperties className="h-5 w-5" />} label="Başlık satırı" disabled={!inTable} onClick={() => run.toggleHeaderRow().run()} />
-                <ColorBtn wide label="Hücre rengi" icon={<PaintBucket className="h-5 w-5" />} title="Hücre arka plan rengi" value={undefined} onPick={(c) => run.setCellAttribute("backgroundColor", c).run()} onClear={() => run.setCellAttribute("backgroundColor", null).run()} />
+                <Btn wide icon={<TableCellsMerge className="h-6 w-6" />} label="Birleştir" disabled={!inTable || !e.can().mergeCells()} onClick={() => run.mergeCells().run()} />
+                <Btn wide icon={<TableCellsSplit className="h-6 w-6" />} label="Böl" disabled={!inTable || !e.can().splitCell()} onClick={() => run.splitCell().run()} />
+                <Btn wide icon={<TableProperties className="h-6 w-6" />} label="Başlık satırı" disabled={!inTable} onClick={() => run.toggleHeaderRow().run()} />
+                <ColorBtn wide label="Hücre rengi" icon={<PaintBucket className="h-6 w-6" />} title="Hücre arka plan rengi" value={undefined} onPick={(c) => run.setCellAttribute("backgroundColor", c).run()} onClear={() => run.setCellAttribute("backgroundColor", null).run()} />
               </Group>
               <Group title="Tablo">
                 <Btn wide icon={<Trash2 className="h-5 w-5 text-red-300" />} label="Tabloyu sil" disabled={!inTable} onClick={() => run.deleteTable().run()} />
               </Group>
-              {!inTable && <p className="w-64 shrink-0 self-center px-3 text-xs text-slate-400">Bir tablonun içine tıklayın; satır, sütun ve hücre araçları açılır. Sütun genişliğini çizgiden sürükleyerek ayarlayın.</p>}
+              {!inTable && <p className="w-64 shrink-0 self-center px-3 text-xs text-slate-400">Satır, sütun ve hücre araçları için bir tablonun içine tıklayın. Sütun genişliğini çizgiden sürükleyerek ayarlayın.</p>}
             </>
           )}
 
@@ -481,7 +484,7 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
                 <input className={`${inputCls} w-40`} placeholder="Alt bilgi metni" value={settings.footerText} onChange={(ev) => patchSettings({ footerText: ev.target.value })} />
                 <Sel title="Sayfa numarası" value={settings.pageNumbers} onChange={(v: PageNumberFormat) => patchSettings({ pageNumbers: v })} width="w-32" options={[{ value: "none", label: "Numara yok" }, { value: "n", label: "1" }, { value: "page-n", label: "Sayfa 1" }, { value: "n-of-m", label: "1 / 5" }, { value: "page-n-of-m", label: "Sayfa 1 / 5" }]} />
                 <Sel title="Numara konumu" value={settings.pageNumberAlign} onChange={(v) => patchSettings({ pageNumberAlign: v })} width="w-20" options={[{ value: "left", label: "Sol" }, { value: "center", label: "Orta" }, { value: "right", label: "Sağ" }]} />
-                <label className="flex items-center gap-1 text-[11px] text-slate-300"><input type="checkbox" checked={settings.skipFirstPage} onChange={(ev) => patchSettings({ skipFirstPage: ev.target.checked })} />İlk sayfada gösterme</label>
+                <label className="flex items-center gap-1 text-xs text-slate-300"><input type="checkbox" checked={settings.skipFirstPage} onChange={(ev) => patchSettings({ skipFirstPage: ev.target.checked })} />İlk sayfada gösterme</label>
               </Group>
               <Group title="Belge">
                 <input className={`${inputCls} w-32`} placeholder="Filigran (ör. TASLAK)" value={settings.watermark} onChange={(ev) => patchSettings({ watermark: ev.target.value })} />
@@ -562,7 +565,7 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
         </div>
 
         {/* Seçili nesne paneli */}
-        <aside className="hidden w-60 shrink-0 overflow-auto border-l border-white/10 bg-slate-900/70 p-3 text-xs lg:block" aria-label="Nesne özellikleri">
+        <aside className="hidden w-64 shrink-0 overflow-auto border-l border-white/10 bg-slate-900/70 p-4 text-[13px] lg:block" aria-label="Nesne özellikleri">
           {sel ? (
             <FloatPanel
               o={sel}
@@ -574,11 +577,11 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
             />
           ) : inlineObj && inlineAttrs ? (
             <div className="space-y-3">
-              <h4 className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{inlineObj === "image" ? "Resim (metin içinde)" : "Grafik (metin içinde)"}</h4>
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-400">{inlineObj === "image" ? "Resim (metin içinde)" : "Grafik (metin içinde)"}</h4>
               <Field label={`Genişlik (${Math.round(inlineAttrs.width ?? 0)} pt)`}><input type="range" min={40} max={Math.round(cw)} value={inlineAttrs.width ?? 300} onChange={(ev) => run.updateAttributes(inlineObj, { width: Number(ev.target.value) }).run()} className="w-full" /></Field>
               <div className="flex gap-1">
                 {(["left", "center", "right"] as const).map((a) => (
-                  <Btn key={a} icon={a === "left" ? <AlignLeft className="h-4 w-4" /> : a === "center" ? <AlignCenter className="h-4 w-4" /> : <AlignRight className="h-4 w-4" />} title={a === "left" ? "Sola" : a === "center" ? "Ortala" : "Sağa"} active={(inlineAttrs.align ?? (inlineObj === "chart" ? "center" : "left")) === a} onClick={() => run.updateAttributes(inlineObj, { align: a }).run()} />
+                  <Btn key={a} icon={a === "left" ? <AlignLeft className="h-[18px] w-[18px]" /> : a === "center" ? <AlignCenter className="h-[18px] w-[18px]" /> : <AlignRight className="h-[18px] w-[18px]" />} title={a === "left" ? "Sola" : a === "center" ? "Ortala" : "Sağa"} active={(inlineAttrs.align ?? (inlineObj === "chart" ? "center" : "left")) === a} onClick={() => run.updateAttributes(inlineObj, { align: a }).run()} />
                 ))}
               </div>
               {inlineObj === "chart" && <button type="button" className="w-full rounded-md bg-white/10 py-1.5 hover:bg-white/15" onClick={() => setChartDlg({ target: "inline" })}>Grafik verisini düzenle</button>}
@@ -594,7 +597,7 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
             </div>
           ) : (
             <div className="space-y-3 text-slate-400">
-              <h4 className="text-[11px] font-semibold uppercase tracking-wide">Nesneler</h4>
+              <h4 className="text-xs font-semibold uppercase tracking-wide">Nesneler</h4>
               <p>Resim eklemek için dosyayı sayfaya <b className="text-slate-200">sürükleyip bırakın</b> ya da panodan yapıştırın. Eklenen nesneyi tutup istediğiniz yere taşıyabilir, köşelerinden büyütebilirsiniz.</p>
               {floats.length > 0 ? (
                 <ul className="space-y-1">
@@ -609,16 +612,16 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
       </div>
 
       {/* Durum çubuğu */}
-      <div className="flex flex-wrap items-center gap-3 flex-none border-t border-white/10 bg-slate-900 px-4 py-2 text-[11px] text-slate-400">
+      <div className="flex flex-wrap items-center gap-3 flex-none border-t border-white/10 bg-slate-900 px-4 py-2 text-xs text-slate-300">
         <span>{pages} sayfa</span>
         <span>{words} kelime</span>
         <span>{chars} karakter</span>
         <span className="hidden sm:inline">Kenar kılavuzları yaklaşıktır; kesin görünüm için PDF'i indirip açın.</span>
         <label className="flex items-center gap-1.5"><input type="checkbox" checked={showGuides} onChange={(ev) => setShowGuides(ev.target.checked)} />Kenar kılavuzları</label>
         <span className="ml-auto flex items-center gap-2">
-          <button type="button" className="rounded px-1.5 hover:bg-white/10" onClick={() => setZoom((z) => Math.max(0.4, Math.round((z - 0.1) * 10) / 10))} aria-label="Uzaklaştır">−</button>
-          <input type="range" min={40} max={200} value={Math.round(zoom * 100)} onChange={(ev) => setZoom(Number(ev.target.value) / 100)} className="w-28" aria-label="Yakınlaştırma" />
-          <button type="button" className="rounded px-1.5 hover:bg-white/10" onClick={() => setZoom((z) => Math.min(2, Math.round((z + 0.1) * 10) / 10))} aria-label="Yakınlaştır">+</button>
+          <button type="button" className="rounded px-1.5 hover:bg-white/10" onClick={() => setZoom((z) => Math.max(0.4, Math.round((z - 0.1) * 10) / 10))} aria-label="Uzaklaştır" data-tip="Uzaklaştır">−</button>
+          <input type="range" min={40} max={200} value={Math.round(zoom * 100)} onChange={(ev) => setZoom(Number(ev.target.value) / 100)} className="w-28" aria-label="Yakınlaştırma" data-tip="Yakınlaştırma" />
+          <button type="button" className="rounded px-1.5 hover:bg-white/10" onClick={() => setZoom((z) => Math.min(2, Math.round((z + 0.1) * 10) / 10))} aria-label="Yakınlaştır" data-tip="Yakınlaştır">+</button>
           <span className="w-9 text-right">{Math.round(zoom * 100)}%</span>
         </span>
       </div>
@@ -642,12 +645,12 @@ function FloatPanel({ o, onChange, onDelete, onDup, onEditChart, onReplaceImage 
   const isShape = o.kind === "rect" || o.kind === "ellipse" || o.kind === "line" || o.kind === "text";
   return (
     <div className="space-y-3">
-      <h4 className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Seçili nesne</h4>
+      <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Seçili nesne</h4>
       <div className="grid grid-cols-2 gap-2">{num("x", "Soldan (pt)")}{num("y", "Yukarıdan (pt)")}{num("w", "Genişlik")}{num("h", "Yükseklik")}</div>
       <Field label={`Saydamlık (${Math.round((o.opacity ?? 1) * 100)}%)`}><input type="range" min={10} max={100} value={Math.round((o.opacity ?? 1) * 100)} onChange={(ev) => onChange({ opacity: Number(ev.target.value) / 100 })} className="w-full" /></Field>
       <div className="flex gap-1">
-        <Btn wide icon={<BringToFront className="h-4 w-4" />} label="Metnin önü" active={o.front} onClick={() => onChange({ front: true })} />
-        <Btn wide icon={<SendToBack className="h-4 w-4" />} label="Metnin arkası" active={!o.front} onClick={() => onChange({ front: false })} />
+        <Btn wide icon={<BringToFront className="h-[18px] w-[18px]" />} label="Metnin önü" active={o.front} onClick={() => onChange({ front: true })} />
+        <Btn wide icon={<SendToBack className="h-[18px] w-[18px]" />} label="Metnin arkası" active={!o.front} onClick={() => onChange({ front: false })} />
       </div>
       {o.kind === "chart" && <button type="button" className="w-full rounded-md bg-white/10 py-1.5 hover:bg-white/15" onClick={onEditChart}>Grafik verisini düzenle</button>}
       {o.kind === "image" && <button type="button" className="w-full rounded-md bg-white/10 py-1.5 hover:bg-white/15" onClick={onReplaceImage}>Resmi değiştir</button>}
@@ -659,8 +662,8 @@ function FloatPanel({ o, onChange, onDelete, onDup, onEditChart, onReplaceImage 
             <Field label="Yazı rengi"><input type="color" className="h-8 w-full cursor-pointer rounded-md border border-white/10 bg-slate-800 p-0.5" value={o.color || "#111827"} onChange={(ev) => onChange({ color: ev.target.value })} /></Field>
           </div>
           <div className="flex gap-1">
-            <Btn icon={<Bold className="h-4 w-4" />} title="Kalın" active={o.bold} onClick={() => onChange({ bold: !o.bold })} />
-            {(["left", "center", "right"] as const).map((a) => <Btn key={a} icon={a === "left" ? <AlignLeft className="h-4 w-4" /> : a === "center" ? <AlignCenter className="h-4 w-4" /> : <AlignRight className="h-4 w-4" />} title={a} active={(o.align ?? "left") === a} onClick={() => onChange({ align: a })} />)}
+            <Btn icon={<Bold className="h-[18px] w-[18px]" />} title="Kalın" active={o.bold} onClick={() => onChange({ bold: !o.bold })} />
+            {(["left", "center", "right"] as const).map((a) => <Btn key={a} icon={a === "left" ? <AlignLeft className="h-[18px] w-[18px]" /> : a === "center" ? <AlignCenter className="h-[18px] w-[18px]" /> : <AlignRight className="h-[18px] w-[18px]" />} title={a} active={(o.align ?? "left") === a} onClick={() => onChange({ align: a })} />)}
           </div>
         </>
       )}
@@ -668,11 +671,11 @@ function FloatPanel({ o, onChange, onDelete, onDup, onEditChart, onReplaceImage 
         <div className="grid grid-cols-2 gap-2">
           {o.kind !== "line" && (
             <Field label="Dolgu">
-              <div className="flex items-center gap-1"><input type="color" className="h-8 w-10 cursor-pointer rounded-md border border-white/10 bg-slate-800 p-0.5" value={o.fill || "#ffffff"} onChange={(ev) => onChange({ fill: ev.target.value })} /><button type="button" className="text-[10px] text-slate-400 hover:text-white" onClick={() => onChange({ fill: "" })}>yok</button></div>
+              <div className="flex items-center gap-1"><input type="color" className="h-8 w-10 cursor-pointer rounded-md border border-white/10 bg-slate-800 p-0.5" value={o.fill || "#ffffff"} onChange={(ev) => onChange({ fill: ev.target.value })} /><button type="button" className="text-xs text-slate-400 hover:text-white" onClick={() => onChange({ fill: "" })}>yok</button></div>
             </Field>
           )}
           <Field label="Çizgi">
-            <div className="flex items-center gap-1"><input type="color" className="h-8 w-10 cursor-pointer rounded-md border border-white/10 bg-slate-800 p-0.5" value={o.stroke || "#2563eb"} onChange={(ev) => onChange({ stroke: ev.target.value })} />{o.kind === "text" && <button type="button" className="text-[10px] text-slate-400 hover:text-white" onClick={() => onChange({ stroke: "" })}>yok</button>}</div>
+            <div className="flex items-center gap-1"><input type="color" className="h-8 w-10 cursor-pointer rounded-md border border-white/10 bg-slate-800 p-0.5" value={o.stroke || "#2563eb"} onChange={(ev) => onChange({ stroke: ev.target.value })} />{o.kind === "text" && <button type="button" className="text-xs text-slate-400 hover:text-white" onClick={() => onChange({ stroke: "" })}>yok</button>}</div>
           </Field>
           <Field label="Kalınlık (pt)"><input type="number" min={0.5} step={0.5} className={inputCls} value={o.strokeW ?? 1.5} onChange={(ev) => onChange({ strokeW: Math.max(0.5, Number(ev.target.value) || 1) })} /></Field>
         </div>
@@ -681,7 +684,7 @@ function FloatPanel({ o, onChange, onDelete, onDup, onEditChart, onReplaceImage 
         <button type="button" onClick={onDup} className="flex flex-1 items-center justify-center gap-1 rounded-md bg-white/10 py-1.5 hover:bg-white/15"><Copy className="h-3.5 w-3.5" />Çoğalt</button>
         <button type="button" onClick={onDelete} className="flex flex-1 items-center justify-center gap-1 rounded-md bg-red-500/20 py-1.5 text-red-200 hover:bg-red-500/30"><Trash2 className="h-3.5 w-3.5" />Sil</button>
       </div>
-      <p className="text-[10px] text-slate-500">İpucu: ok tuşları 1 pt, Shift+ok 10 pt oynatır. Alt tuşu oranı serbest bırakır.</p>
+      <p className="text-xs text-slate-500">İpucu: ok tuşları 1 pt, Shift+ok 10 pt oynatır. Alt tuşu oranı serbest bırakır.</p>
     </div>
   );
 }

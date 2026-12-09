@@ -46,7 +46,7 @@ function ObjectView({ node, selected, updateAttributes, editor }: NodeViewProps)
     <NodeViewWrapper className={`dw-obj ${selected ? "is-selected" : ""}`} data-align={align} style={{ textAlign: align as "left" }}>
       <div className="dw-obj-box" data-drag-handle draggable={editor.isEditable} style={{ display: "inline-block", position: "relative", maxWidth: "100%" }}>
         {body}
-        {selected && editor.isEditable && <span className="dw-handle" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} title="Boyutlandır" />}
+        {selected && editor.isEditable && <span className="dw-handle" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} data-tip="Boyutlandır" />}
       </div>
     </NodeViewWrapper>
   );

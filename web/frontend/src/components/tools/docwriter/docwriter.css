@@ -56,7 +56,7 @@
 .dw-pagebreak { display: flex; align-items: center; gap: 8pt; margin: 6pt 0; color: #6b7280; font: 600 8pt "Carlito", sans-serif; text-transform: uppercase; letter-spacing: 0.08em; user-select: none; }
 .dw-pagebreak::before, .dw-pagebreak::after { content: ""; flex: 1; border-top: 1pt dashed #9ca3af; }
 .dw-guide { position: absolute; left: 0; right: 0; border-top: 1px dashed #c4b5fd; pointer-events: none; z-index: 5; }
-.dw-guide span { position: absolute; right: 6px; top: 2px; font: 600 8px/1 sans-serif; color: #a78bfa; background: #fff; padding: 1px 4px; }
+.dw-guide span { position: absolute; right: 6px; top: 2px; font: 600 11px/1 sans-serif; color: #a78bfa; background: #fff; padding: 1px 4px; }
 .dw-hf { position: absolute; font: 9pt "Carlito", sans-serif; color: #6b7280; z-index: 6; }
 .dw-hf-in { background: transparent; border: 1px dashed transparent; border-radius: 2px; padding: 1px 3px; outline: none; box-sizing: border-box; height: 14pt; }
 .dw-hf-in:hover, .dw-hf-in:focus { border-color: #c4b5fd; background: rgba(245, 243, 255, 0.7); }

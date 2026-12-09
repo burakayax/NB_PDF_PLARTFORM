@@ -9,7 +9,7 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
       <div className={`flex max-h-[92vh] w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl ${wide ? "max-w-5xl" : "max-w-xl"}`}>
         <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
           <h3 className="text-sm font-semibold text-white">{title}</h3>
-          <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10" aria-label="Kapat"><X className="h-4 w-4" /></button>
+          <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10" aria-label="Kapat" data-tip="Kapat"><X className="h-4 w-4" /></button>
         </div>
         <div className="min-h-0 flex-1 overflow-auto p-4">{children}</div>
       </div>
@@ -17,7 +17,7 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
   );
 }
 
-const inp = "w-full rounded-md border border-white/10 bg-slate-800 px-2 py-1.5 text-xs text-white outline-none focus:border-violet-400";
+const inp = "w-full rounded-md border border-white/10 bg-slate-800 px-2.5 py-2 text-sm text-white outline-none focus:border-violet-400";
 
 // ── Grafik ──────────────────────────────────────────────────────────────────
 
@@ -52,7 +52,7 @@ export function ChartDialog({ initial, onSave, onClose }: { initial?: ChartSpec;
         <div className="space-y-3">
           <div className="flex flex-wrap gap-1.5">
             {CHART_TYPES.map((t) => (
-              <button key={t.id} type="button" onClick={() => set({ type: t.id as ChartType })} className={`rounded-md px-2.5 py-1.5 text-xs ${spec.type === t.id ? "bg-violet-600 text-white" : "bg-white/10 text-slate-200 hover:bg-white/15"}`}>{t.tr}</button>
+              <button key={t.id} type="button" onClick={() => set({ type: t.id as ChartType })} className={`rounded-md px-3 py-2 text-sm ${spec.type === t.id ? "bg-violet-600 text-white" : "bg-white/10 text-slate-200 hover:bg-white/15"}`}>{t.tr}</button>
             ))}
           </div>
           <label className="block text-xs text-slate-300">Başlık<input className={`${inp} mt-1`} value={spec.title} onChange={(e) => set({ title: e.target.value })} /></label>
@@ -60,16 +60,16 @@ export function ChartDialog({ initial, onSave, onClose }: { initial?: ChartSpec;
             <label className="flex items-center gap-1.5"><input type="checkbox" checked={spec.showLegend} onChange={(e) => set({ showLegend: e.target.checked })} />Gösterge</label>
             <label className="flex items-center gap-1.5"><input type="checkbox" checked={spec.showValues} onChange={(e) => set({ showValues: e.target.checked })} />Değerleri yaz</label>
           </div>
-          <p className="text-[11px] text-slate-400">Excel'den kopyalayıp tablonun üstüne yapıştırabilirsiniz (ilk satır seri adları, ilk sütun kategoriler).</p>
+          <p className="text-xs text-slate-300">Excel'den kopyalayıp tablonun üstüne yapıştırabilirsiniz (ilk satır seri adları, ilk sütun kategoriler).</p>
           <div className="overflow-auto rounded-lg border border-white/10" onPaste={paste}>
-            <table className="w-full border-collapse text-xs">
+            <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="bg-slate-800">
                   <th className="w-28 p-1 text-left font-medium text-slate-400">Kategori</th>
                   {(pie ? spec.series.slice(0, 1) : spec.series).map((s, si) => (
                     <th key={si} className="min-w-[90px] p-1">
                       <div className="flex items-center gap-1">
-                        <input type="color" value={s.color || CHART_PALETTE[si % CHART_PALETTE.length]} onChange={(e) => setSpec((p) => ({ ...p, series: p.series.map((x, i) => (i === si ? { ...x, color: e.target.value } : x)) }))} className="h-5 w-5 shrink-0 cursor-pointer rounded border-0 bg-transparent p-0" aria-label="Seri rengi" />
+                        <input type="color" value={s.color || CHART_PALETTE[si % CHART_PALETTE.length]} onChange={(e) => setSpec((p) => ({ ...p, series: p.series.map((x, i) => (i === si ? { ...x, color: e.target.value } : x)) }))} className="h-5 w-5 shrink-0 cursor-pointer rounded border-0 bg-transparent p-0" aria-label="Seri rengi" data-tip="Seri rengi" />
                         <input className={inp} value={s.name} onChange={(e) => setSpec((p) => ({ ...p, series: p.series.map((x, i) => (i === si ? { ...x, name: e.target.value } : x)) }))} />
                         {!pie && spec.series.length > 1 && <button type="button" className="text-slate-400 hover:text-red-300" onClick={() => setSpec((p) => ({ ...p, series: p.series.filter((_, i) => i !== si) }))} aria-label="Seriyi sil"><X className="h-3 w-3" /></button>}
                       </div>
@@ -140,26 +140,26 @@ export function SymbolDialog({ onPick, onClose }: { onPick: (c: string) => void;
     <Modal title="Simge ve özel karakter ekle" onClose={onClose}>
       <div className="mb-3 flex flex-wrap gap-1.5">
         {SYMBOL_GROUPS.map((x, i) => (
-          <button key={x.name} type="button" onClick={() => setG(i)} className={`rounded-md px-2 py-1 text-xs ${g === i ? "bg-violet-600 text-white" : "bg-white/10 text-slate-200 hover:bg-white/15"}`}>{x.name}</button>
+          <button key={x.name} type="button" onClick={() => setG(i)} className={`rounded-md px-3 py-1.5 text-sm ${g === i ? "bg-violet-600 text-white" : "bg-white/10 text-slate-200 hover:bg-white/15"}`}>{x.name}</button>
         ))}
       </div>
-      <div className="grid grid-cols-8 gap-1 sm:grid-cols-10">
+      <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-8">
         {SYMBOL_GROUPS[g]!.items.map((c) => (
-          <button key={c} type="button" onClick={() => pick(c)} className="flex h-9 items-center justify-center rounded-md bg-slate-800 text-lg text-white hover:bg-violet-600" title={`U+${c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}`}>{c}</button>
+          <button key={c} type="button" onClick={() => pick(c)} className="flex h-12 items-center justify-center rounded-lg bg-slate-800 text-2xl text-white hover:bg-violet-600" title={`U+${c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}`}>{c}</button>
         ))}
       </div>
       {recent.length > 0 && (
         <div className="mt-4">
-          <p className="mb-1 text-[11px] text-slate-400">Son kullanılan</p>
-          <div className="flex flex-wrap gap-1">{recent.map((c) => <button key={c} type="button" onClick={() => pick(c)} className="h-8 w-8 rounded-md bg-slate-800 text-base text-white hover:bg-violet-600">{c}</button>)}</div>
+          <p className="mb-1 text-xs text-slate-300">Son kullanılan</p>
+          <div className="flex flex-wrap gap-1">{recent.map((c) => <button key={c} type="button" onClick={() => pick(c)} className="h-10 w-10 rounded-md bg-slate-800 text-xl text-white hover:bg-violet-600">{c}</button>)}</div>
         </div>
       )}
-      <div className="mt-4 flex items-center gap-2 text-xs text-slate-300">
+      <div className="mt-4 flex items-center gap-2 text-sm text-slate-200">
         Unicode kodu (ör. 20BA)
         <input className={`${inp} w-28`} value={hex} onChange={(e) => setHex(e.target.value)} onKeyDown={(e) => e.key === "Enter" && fromHex()} />
         <button type="button" onClick={fromHex} className="rounded-md bg-white/10 px-2.5 py-1.5 hover:bg-white/15">Ekle</button>
       </div>
-      <p className="mt-3 text-[11px] text-slate-500">Renkli emoji PDF'te desteklenmez; yukarıdaki simgeler PDF'e doğru basılır.</p>
+      <p className="mt-3 text-xs text-slate-400">Renkli emoji PDF'te desteklenmez; yukarıdaki simgeler PDF'e doğru basılır.</p>
     </Modal>
   );
 }
