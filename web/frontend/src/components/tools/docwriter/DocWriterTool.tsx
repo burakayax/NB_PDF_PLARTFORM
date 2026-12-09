@@ -5,10 +5,11 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EditorContent, useEditor } from "@tiptap/react";
+import { createPortal } from "react-dom";
 import {
   AlignCenter, AlignJustify, AlignLeft, AlignRight, BarChart3, Bold, BringToFront, Circle, Code2, Copy, Download, Eraser, FileText, Highlighter, ImagePlus, IndentDecrease,
   IndentIncrease, Italic, Link2, List, ListChecks, ListOrdered, Minus, Omega,  Quote, Redo2, Scissors, SendToBack, Slash, Square, Strikethrough, Subscript as SubIcon,
-  Superscript as SupIcon, Table2, BetweenHorizontalStart, BetweenHorizontalEnd, BetweenVerticalStart, BetweenVerticalEnd, TableCellsMerge, TableCellsSplit, TableProperties, CalendarDays, PaintBucket, Trash2, Type, Underline as UnderIcon, Undo2, Image as ImageIcon, Search, Loader2,
+  Superscript as SupIcon, Table2, BetweenHorizontalStart, BetweenHorizontalEnd, BetweenVerticalStart, BetweenVerticalEnd, TableCellsMerge, TableCellsSplit, TableProperties, CalendarDays, PaintBucket, Trash2, Type, Underline as UnderIcon, Undo2, Image as ImageIcon, Search, Loader2, ArrowLeft,
 } from "lucide-react";
 import type { Language } from "../../../i18n/landing";
 import { ToolResultPanel } from "../../common/ToolResultPanel";
@@ -42,7 +43,7 @@ function loadSaved(): Saved | null {
   } catch { return null; }
 }
 
-export function DocWriterTool({ language }: Props) {
+function DocWriterEditor({ language, onClose }: { language: Language; onClose: () => void }) {
   const saved = useMemo(() => loadSaved(), []);
   const [settings, setSettings] = useState<PageSettings>(saved?.settings ?? DEFAULT_SETTINGS);
   const [floats, setFloats] = useState<FloatObj[]>(saved?.floats ?? []);
@@ -288,7 +289,7 @@ export function DocWriterTool({ language }: Props) {
 
   if (result) {
     return (
-      <ToolResultPanel
+      <div className="h-full overflow-auto p-4"><ToolResultPanel
         ratingToolSlug="yazi-editoru"
         blob={result.blob}
         filename={result.name}
@@ -298,7 +299,7 @@ export function DocWriterTool({ language }: Props) {
         confirmClose={false}
         onClose={() => setResult(null)}
         extraActions={<button type="button" onClick={() => setResult(null)} className="rounded-lg bg-white/10 px-4 py-2 text-sm font-medium text-white hover:bg-white/15">Düzenlemeye dön</button>}
-      />
+      /></div>
     );
   }
   if (!editor) return <div className="p-8 text-center text-sm text-slate-400">Editör yükleniyor…</div>;
@@ -336,12 +337,14 @@ export function DocWriterTool({ language }: Props) {
   };
 
   return (
-    <div className="dw-root w-full text-slate-100">
+    <div className="dw-root flex h-full w-full flex-col text-slate-100">
       <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={(ev) => { const fs = Array.from(ev.target.files ?? []); ev.target.value = ""; void addImages(fs, undefined, replaceRef.current ? "float" : fileModeRef.current); }} />
 
       {/* Şerit */}
-      <div className="sticky top-0 z-30 rounded-t-2xl border border-white/10 bg-slate-900">
+      <div className="relative z-30 flex-none border-b border-white/10 bg-slate-900">
         <div className="flex items-center gap-1 border-b border-white/10 px-2 pt-1.5">
+          <button type="button" onClick={onClose} className="mr-2 mb-1 inline-flex items-center gap-1 rounded-md bg-white/10 px-2.5 py-1.5 text-xs font-medium text-slate-100 hover:bg-white/15" title="Editörden çık (çalışmanız kaydedilir)"><ArrowLeft className="h-3.5 w-3.5" />Çık</button>
+          <span className="mr-3 hidden text-sm font-semibold text-white sm:inline">PDF Yaz</span>
           {([["home", "Giriş"], ["insert", "Ekle"], ["table", "Tablo"], ["page", "Sayfa düzeni"]] as [Tab, string][]).map(([id, label]) => (
             <button key={id} type="button" onClick={() => setTab(id)} className={`rounded-t-md px-3 py-1.5 text-xs font-medium ${tab === id ? "bg-slate-800 text-white" : "text-slate-400 hover:text-slate-200"}`}>{label}{id === "table" && inTable ? " •" : ""}</button>
           ))}
@@ -499,10 +502,10 @@ export function DocWriterTool({ language }: Props) {
         )}
       </div>
 
-      {err && <div className="border-x border-red-500/30 bg-red-500/10 px-4 py-2 text-xs text-red-200" role="alert">{err}</div>}
+      {err && <div className="flex-none border-b border-red-500/30 bg-red-500/10 px-4 py-2 text-xs text-red-200" role="alert">{err}</div>}
 
       {/* Çalışma alanı */}
-      <div className="flex border-x border-b border-white/10 bg-slate-950/70">
+      <div className="flex min-h-0 flex-1 bg-slate-950/70">
         <div ref={scrollRef} className="dw-scroll min-w-0 flex-1 overflow-auto p-4" onClick={(ev) => { if (ev.target === ev.currentTarget) setSelId(null); }}>
           <div style={{ zoom, width: `${dims.w}pt`, margin: "0 auto" }}>
             <div
@@ -558,7 +561,7 @@ export function DocWriterTool({ language }: Props) {
         </div>
 
         {/* Seçili nesne paneli */}
-        <aside className="hidden w-60 shrink-0 overflow-auto border-l border-white/10 bg-slate-900/70 p-3 text-xs xl:block" aria-label="Nesne özellikleri">
+        <aside className="hidden w-60 shrink-0 overflow-auto border-l border-white/10 bg-slate-900/70 p-3 text-xs lg:block" aria-label="Nesne özellikleri">
           {sel ? (
             <FloatPanel
               o={sel}
@@ -605,7 +608,7 @@ export function DocWriterTool({ language }: Props) {
       </div>
 
       {/* Durum çubuğu */}
-      <div className="flex flex-wrap items-center gap-3 rounded-b-2xl border-x border-b border-white/10 bg-slate-900 px-4 py-2 text-[11px] text-slate-400">
+      <div className="flex flex-wrap items-center gap-3 flex-none border-t border-white/10 bg-slate-900 px-4 py-2 text-[11px] text-slate-400">
         <span>{pages} sayfa</span>
         <span>{words} kelime</span>
         <span>{chars} karakter</span>
@@ -678,6 +681,40 @@ function FloatPanel({ o, onChange, onDelete, onDup, onEditChart, onReplaceImage 
         <button type="button" onClick={onDelete} className="flex flex-1 items-center justify-center gap-1 rounded-md bg-red-500/20 py-1.5 text-red-200 hover:bg-red-500/30"><Trash2 className="h-3.5 w-3.5" />Sil</button>
       </div>
       <p className="text-[10px] text-slate-500">İpucu: ok tuşları 1 pt, Shift+ok 10 pt oynatır. Alt tuşu oranı serbest bırakır.</p>
+    </div>
+  );
+}
+
+
+/** Giriş ekranı + tam ekran çalışma alanı (PDF Düzenle gibi: araç sayfasında başlatılır, ekranı kaplar). */
+export function DocWriterTool({ language }: Props) {
+  const [open, setOpen] = useState(false);
+  const hasSaved = useMemo(() => loadSaved() !== null, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, [open]);
+  const startNew = () => {
+    try { localStorage.removeItem(STORE); } catch { /* yok say */ }
+    setOpen(true);
+  };
+  return (
+    <div className="w-full">
+      <div className="tool-form">
+        <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-4 rounded-2xl border border-dashed border-white/15 bg-white/[0.03] px-6 py-12 text-center">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-500/20 text-violet-200"><FileText className="h-7 w-7" /></span>
+          <h3 className="text-lg font-semibold text-white">Sıfırdan belge yazın</h3>
+          <p className="max-w-md text-sm text-slate-400">Tablo, grafik, simge ve resim ekleyin; her şeyi sayfada istediğiniz yere sürükleyin. Bitince PDF olarak indirin.</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onClick={startNew} className="rounded-xl bg-violet-600 px-6 py-3 text-sm font-semibold text-white hover:bg-violet-500">Boş belgeyle başla</button>
+            {hasSaved && <button type="button" onClick={() => setOpen(true)} className="rounded-xl bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/15">Kayıtlı belgeme devam et</button>}
+          </div>
+          <p className="text-xs text-slate-500">Yazdıklarınız cihazınızdan çıkmaz.</p>
+        </div>
+      </div>
+      {open && createPortal(<div className="fixed inset-0 z-[100] bg-[#0b1020]"><DocWriterEditor language={language} onClose={() => setOpen(false)} /></div>, document.body)}
     </div>
   );
 }

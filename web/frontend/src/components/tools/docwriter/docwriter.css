@@ -67,5 +67,5 @@
 .dw-layer { position: absolute; pointer-events: none; height: 0; }
 .dw-float.is-selected { outline: 1.5px solid #7c3aed; }
 .dw-fh { position: absolute; width: 10px; height: 10px; background: #fff; border: 2px solid #7c3aed; border-radius: 2px; touch-action: none; }
-.dw-scroll { max-height: calc(100vh - 220px); min-height: 480px; }
+.dw-scroll { height: 100%; }
 @media print { .dw-root { display: none; } }
