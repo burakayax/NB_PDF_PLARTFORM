@@ -2,7 +2,7 @@ import { PHOTO_TOOL_EN_SLUGS } from "./photoTools.mjs";
 import { CV_PROFESSION_EN_SLUGS } from "../blog/blogSlugTables.mjs";
 import { QR_TOC_EN_SLUGS } from "../blog/blogSlugTables.mjs";
 import { TIFF_EN_SLUGS } from "../blog/blogSlugTables.mjs";
-import { YATAY_EN_SLUGS } from "../blog/blogSlugTables.mjs";
+import { YATAY_EN_SLUGS, TABLO_EN_SLUGS } from "../blog/blogSlugTables.mjs";
 import { PDF_HEDEF_EN_SLUGS } from "../blog/blogSlugTables.mjs";
 import { FOTO_EN_SLUGS } from "../blog/blogContentFoto.mjs";
 // ─────────────────────────────────────────────────────────────────────────────
@@ -62,6 +62,7 @@ export const EN_BLOG_SLUGS = {
   ...QR_TOC_EN_SLUGS,
   ...TIFF_EN_SLUGS,
   ...YATAY_EN_SLUGS,
+  ...TABLO_EN_SLUGS,
   ...FOTO_EN_SLUGS,
   ...PDF_HEDEF_EN_SLUGS,
   "cv-nasil-hazirlanir": "how-to-write-a-cv",

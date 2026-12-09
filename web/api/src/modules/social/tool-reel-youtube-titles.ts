@@ -110,6 +110,7 @@ export const TOOL_REEL_YOUTUBE_TITLES: Record<string, string> = {
   "watermark": "Taslağın başkasının sanılmasın: filigran ekle",
   "page-numbers": "“Kaçıncı sayfa?” sorusu bitsin: numara ekle",
   "pdf-yatay-yap": "Dikey sayfa ekranda küçücük mü? Yatay yap",
+  "pdf-tablo-buyut": "Tablodaki yazılar karınca mı? Sayfayı doldursun",
   "hassas-veri-gizle": "Siyah kutu yazıyı silmez: bilgiyi gerçekten kaldır",
   "pdf-duzenle": "Tek yanlış için belgeyi baştan hazırlama: düzenle",
   "imza-iste": "İmzalayacak kişi uzakta mı? E-postayla imza iste",

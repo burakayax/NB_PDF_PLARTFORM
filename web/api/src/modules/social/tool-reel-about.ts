@@ -410,6 +410,10 @@ export const TOOL_REEL_ABOUT: Record<string, ToolReelAbout> = {
     tr: "Dikey sayfa sunum ekranında küçücük mü kalıyor? Sayfayı yatay kâğıda sığdırır ya da ikiye bölersin. Yazılar yeniden dizilmez; bölme yerini kontrol et.",
     en: "Does a portrait page look tiny on a presentation screen? Fit it onto a landscape sheet or split it. Text is not reflowed, so check the split.",
   },
+  "pdf-tablo-buyut": {
+    tr: "Tablo sayfaya sığsın diye yazılar karınca gibi mi kalmış? Kenar boşluklarını atıp tabloyu sayfaya doldurur, dikey ya da yatay seçersin. İlk satır her sayfada tekrarlanır; yazı yeniden yazılmaz.",
+    en: "Did a wide table shrink its text to ant size? It drops the empty margins and fills the page, portrait or landscape. The header row repeats on every page and the text is not retyped.",
+  },
   "hassas-veri-gizle": {
     tr: "Siyah kutu çizmek yazıyı silmez; altındaki metin kopyalanabilir. Bu araç işaretlediğin bilgileri belgeden kaldırır. Paylaşmadan önce sonucu mutlaka kontrol et.",
     en: "Drawing a black box does not delete text; what is underneath can still be copied. This tool removes the marked details. Always check the result before sharing.",

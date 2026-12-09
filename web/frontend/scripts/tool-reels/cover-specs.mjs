@@ -151,6 +151,7 @@ export const COVER_SPECS = {
   "pdf-qr-ekle": { design: "poster", lines: ["PDF'E", "QR KOD"], word: "ekle", icon: "image", sub: "Bağlantıyı koda çevirip sayfaya yerleştir" },
   "pdf-birlestir-icindekiler": { design: "poster", lines: ["ÇOK", "DOSYA"], word: "içindekiler", icon: "list", sub: "Birleştir ve içindekiler sayfası ekle" },
   "pdf-yatay-yap": { design: "poster", lines: ["DİKEY", "SAYFA"], word: "yatay yap", icon: "rotate", sub: "Sayfayı yatay kâğıda yerleştir" },
+  "pdf-tablo-buyut": { design: "poster", lines: ["KÜÇÜK", "TABLO"], word: "büyüt", icon: "resize", sub: "Tabloyu sayfaya doldur, yazılar iri olsun" },
   "pdf-sesli-oku": { design: "poster", lines: ["PDF'İ", "DİNLE"], word: "sesli oku", icon: "text", sub: "Belgedeki yazıyı sesli dinle" },
   "pdf-ust-alt-bilgi": { design: "poster", lines: ["HER", "SAYFAYA"], word: "bilgi ekle", icon: "hash", sub: "Üst ve alt bilgi yerleştir" },
   "kimlik-karti-tek-sayfa": { design: "poster", lines: ["KİMLİK", "ÖN ARKA"], word: "tek sayfa", icon: "layers", sub: "İki yüzü bir A4 sayfada topla" },

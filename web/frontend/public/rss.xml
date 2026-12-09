@@ -10,7 +10,7 @@
     <description>PDF araçları, belge iş akışları ve yapay zekâ destekli belge okuma üzerine rehberler.</description>
     <language>tr-TR</language>
     <copyright>© 2026 PDF Platform</copyright>
-    <lastBuildDate>Mon, 07 Dec 2026 20:39:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 11:45:00 GMT</lastBuildDate>
     <ttl>60</ttl>
     <generator>PDF Platform</generator>
     <atom:link href="https://www.pdfplatform.app/rss.xml" rel="self" type="application/rss+xml" />
@@ -19,6 +19,43 @@
       <title>PDF Platform Blog</title>
       <link>https://www.pdfplatform.app/blog</link>
     </image>
+    <item>
+      <title>PDF Tablo Yazısı Çok Küçük mü? Sayfayı Doldurarak Büyütün</title>
+      <link>https://www.pdfplatform.app/blog/pdf-tablo-yazisi-kucuk-buyutme</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/blog/pdf-tablo-yazisi-kucuk-buyutme</guid>
+      <pubDate>Wed, 09 Dec 2026 11:45:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/enlarge-small-text-in-pdf-table" />
+      <description><![CDATA[Tablo sayfaya sığsın diye yazı küçülmüş, sağda solda boş şerit kalmış. Yazıyı yeniden yazmadan tabloyu sayfaya doldurmak mümkün; işte nasıl.]]></description>
+      <content:encoded><![CDATA[<p>Bir kontenjan listesi, ders programı ya da fiyat tablosu PDF olarak geldi. Sayfa dolu görünüyor ama yazılar o kadar küçük ve ince ki yakınlaştırmadan okunmuyor. Oysa sayfanın sağında ve solunda boş şeritler var. Sorun yazıda değil, tablonun sayfaya yerleştirilme biçiminde.</p>
+<h2>Yazı neden bu kadar küçük?</h2>
+<p>Tablolar genellikle Excel ya da bir kurum sistemi tarafından PDF'e dökülür. Geniş bir tablo dikey bir sayfaya sığdırılınca program tüm sütunları sığdırmak için yazıyı küçültür. Kenarlara boşluk bırakılır, tablonun kendisi ise sayfanın ortasında dar bir bant olarak kalır.</p>
+<h2>Yakınlaştırmak, yazdırmak, baştan yazmak: neden yetmiyor?</h2>
+<ul><li>Ekranda yakınlaştırınca yazı büyür ama sağdaki sütunlar ekranın dışına taşar; her satırı okumak için sürekli kaydırırsınız.</li><li>Yazdırırken «sayfaya sığdır» seçmek zaten sığmış sayfayı aynı küçüklükte basar; kâğıtta da yazı küçük kalır.</li><li>Tabloyu Excel'e ya da Word'e çevirip yeniden düzenlemek, yüzlerce satırda hem zaman alır hem de satır kayması riski taşır.</li></ul>
+<h2>Çözüm: boş kenarları atıp tabloyu sayfaya doldurmak</h2>
+<p>«PDF Tablo Büyüt» tablonun gerçek sınırlarını bulur, dışındaki boşluğu atar ve tabloyu sayfa genişliğine oturtur. Satırlar çizgilerinden kesilir; bir satır iki sayfaya bölünmez. Yazı yeniden yazılmaz: sayfanın kendisi büyütülerek yeni sayfalara dizilir. Bu yüzden harf ve rakamlar olduğu gibi kalır.</p>
+<ol><li><strong>PDF'i ekleyin</strong> — Tablolu PDF'i araca bırakın. Parolalıysa parolayı girin.</li><li><strong>Sayfa yönünü seçin</strong> — «Dikey sayfa» A4 dikeyi korur. «Yatay sayfa» tabloyu yan kâğıda alır ve yazı daha da büyür.</li><li><strong>Seçenekleri gözden geçirin</strong> — Sütunlar arasındaki boşluğu daraltmak yazıyı büyütür; kapatırsanız tablo olduğu gibi kalır. İlk satırı her sayfada tekrarlama kutusu da açık gelir.</li><li><strong>Büyüt'e basıp indirin</strong> — Sonucu gözden geçirin ve indirin.</li></ol>
+<p><strong>PDF Tablo Büyüt</strong> — Küçük yazılı tabloyu sayfayı dolduracak şekilde büyütün. <a href="https://www.pdfplatform.app/tools/pdf-tablo-buyut">Aracı aç</a></p>
+<h2>Ne kadar büyür? Bir örnek</h2>
+<p>Denediğimiz bir kontenjan listesinde (5 sayfa, yazı yaklaşık 5,3 punto) sonuçlar şöyle çıktı. Her listede oran değişir; sütun sayısı ve boşluk miktarı belirleyicidir.</p>
+<ul><li>Dikey sayfa, sütunlar olduğu gibi: yaklaşık 1,4 kat (yazı ≈ 7,3 punto), 6 sayfa.</li><li>Dikey sayfa, sütun boşlukları daraltılmış: yaklaşık 1,6 kat (≈ 8,7 punto), 7 sayfa.</li><li>Yatay sayfa, sütunlar olduğu gibi: yaklaşık 2 kat (≈ 10,5 punto), 13 sayfa.</li><li>Yatay sayfa, sütun boşlukları daraltılmış: yaklaşık 2,4 kat (≈ 12,5 punto), 16 sayfa.</li></ul>
+<p>Yazı büyüdükçe sayfa sayısı artar; çünkü aynı satırlar daha geniş yer kaplar. Telefonda ya da ekranda okuyacaksanız dikey, kâğıda ya da geniş ekrana bakacaksanız yatay daha rahat olur.</p>
+<h2>Satır eksilir mi, rakam değişir mi?</h2>
+<p>Hayır. Araç yazıyı okuyup yeniden üretmez; OCR ya da yapay zekâ kullanmaz. Aynı örnekte 428 satırın hepsi çıktıda harfi harfine aynıydı. Yine de önemli bir listede birkaç satırı özgün dosyayla karşılaştırmak iyi bir alışkanlıktır.</p>
+<h2>Hangi dosyalarda çalışır?</h2>
+<ul><li>Satır çizgileri olan (kenarlıklı), yazısı seçilebilen tablolarda çalışır.</li><li>Taranmış (resim) belgelerde ve çizgisiz düz yazıda çalışmaz; araç bunu açıkça söyler.</li><li>Sayfayı zaten dolduran tablolarda büyütecek yer olmadığı için uyarı verir.</li><li>Belge başına en çok 40 sayfa işlenir.</li><li>Birleştirilmiş hücre ya da koyu zeminli başlık varsa sütunlar daraltılmaz, yazı kesilmesin diye tablo olduğu gibi büyütülür.</li></ul>
+<blockquote><p>Sütun boşlukları daraltıldığında dosyada metin sütun sütun dizili durur. Arama çalışır, ama bir bölümü kopyalayıp yapıştırırsanız yazılar satır satır yerine sütun sütun gelebilir. Kopyalama önemliyse daraltma kutusunu kapatın.</p></blockquote>
+<h2>Hangi planlarda?</h2>
+<p>PDF Tablo Büyüt, Plus, Pro ve İşletme planlarına dahildir. Dosyanız işlem için bize gelir ve iş bitince bizden silinir; sizdeki özgün dosyaya dokunulmaz.</p>]]></content:encoded>
+      <category>PDF Tablo Büyüt</category>
+      <category>Küçük Yazı</category>
+      <category>PDF Araçları</category>
+      <enclosure url="https://www.pdfplatform.app/covers/pdf-tablo-yazisi-kucuk-buyutme.png" type="image/png" length="35189" />
+      <media:content url="https://www.pdfplatform.app/covers/pdf-tablo-yazisi-kucuk-buyutme.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/covers/square/pdf-tablo-yazisi-kucuk-buyutme.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/covers/tall/pdf-tablo-yazisi-kucuk-buyutme.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/covers/pdf-tablo-yazisi-kucuk-buyutme.png" />
+    </item>
     <item>
       <title>Instagram&apos;da Panorama Gönderi: Fotoğrafı Parçalara Bölme</title>
       <link>https://www.pdfplatform.app/blog/instagram-panorama-gonderi-fotograf-bolme-kaydirmali</link>
@@ -3209,42 +3246,6 @@
       <media:content url="https://www.pdfplatform.app/covers/square/ilovepdf-alternatifi-cihazda-ucretsiz.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/covers/tall/ilovepdf-alternatifi-cihazda-ucretsiz.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/covers/ilovepdf-alternatifi-cihazda-ucretsiz.png" />
-    </item>
-    <item>
-      <title>SmallPDF Alternatifi: Günlük Sınır ve Filigran Olmadan</title>
-      <link>https://www.pdfplatform.app/blog/smallpdf-alternatifi-sinirsiz-ucretsiz</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/blog/smallpdf-alternatifi-sinirsiz-ucretsiz</guid>
-      <pubDate>Wed, 22 Jul 2026 11:15:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/smallpdf-alternative" />
-      <description><![CDATA[SmallPDF alternatifi ararken en çok takılınan yer: günlük işlem sınırı ve üyelik duvarı. Sınırsız, üyeliksiz ve zorunlu filigransız araçlarla karşılaştırma.]]></description>
-      <content:encoded><![CDATA[<p>SmallPDF iyi bir araç, ama ücretsiz kullanımda günlük işlem sınırına ve sık sık üyelik/Pro duvarına takılırsınız. Peki aynı işleri sınır olmadan, üye olmadan yapmak mümkün mü? Evet.</p>
-<h2>SmallPDF ücretsiz sürümünün sınırları</h2>
-<ul><li>Günlük işlem sınırı: Ücretsizde belirli sayıda işlemden sonra beklemeniz ya da Pro'ya geçmeniz istenir.</li><li>Üyelik/Pro baskısı: Bazı araçlar veya toplu işlemler hesap ister.</li><li>Yükleme: Çoğu işlemde dosyanız sunucuya gider.</li></ul>
-<h2>PDF Platform'da sınır yok, üyelik yok</h2>
-<p>PDF Platform'da birleştirme, bölme, döndürme, sayfa silme, sayfa sıralama ve görselden PDF gibi yapısal araçlar üyeliksiz, günlük sınır olmadan ve zorunlu filigran eklenmeden çalışır. Üstelik bu işlemler tamamen tarayıcınızda (cihazınızda) yapılır — dosyanız sunucuya hiç gitmez.</p>
-<p><strong>PDF Birleştir</strong> — Dosyalarınızı ekleyin, sıralayın ve tek PDF olarak indirin — sınırsız ve ücretsiz. <a href="https://www.pdfplatform.app/tools/merge-pdf">Aracı aç</a></p>
-<h2>Hangi işler ücretsiz, hangileri hesap ister?</h2>
-<p>Dürüst ayrım: yapısal araçlar tamamen ücretsiz ve üyeliksizdir. Word/Excel dönüştürme ve yapay zekâ araçları (özet, sohbet, çeviri) sunucuda çalışır (OCR ise cihazınızda çalışır); bunlar için daha büyük dosyalar ve geçmiş kaydı hesap gerektirir ancak içerik saklanmaz.</p>
-<ul><li>Sınırsız &amp; üyeliksiz: birleştir, böl, döndür, sil, sırala, görsel → PDF, belge tara, imza, işaretleme.</li><li>Hesap/plan: Word/Excel/PowerPoint dönüştürme, OCR, sıkıştırma ve AI araçları (daha büyük dosya + geçmiş için).</li></ul>
-<blockquote><p>Sadece birleştir/böl/döndür gibi bir iş yapacaksanız hiç hesap açmadan, günlük sınıra takılmadan halledebilirsiniz — dosyanız da cihazınızdan çıkmaz.</p></blockquote>
-<h2>SmallPDF'in gerçekten iyi olduğu yerler</h2>
-<p>Dürüst bir karşılaştırma, rakibin güçlü yanlarını da yazar. SmallPDF uzun süredir bu işi yapıyor ve bunun karşılığı var: arayüzü sade ve öğrenmesi kolay, araç yelpazesi geniş, masaüstü ve mobil uygulamaları mevcut, ekip hesabı ve bulut entegrasyonları kurumsal kullanımda işe yarıyor. Ekip olarak ortak bir bulut akışı istiyorsanız bunlar hafife alınacak özellikler değildir.</p>
-<h2>Asıl fark nerede?</h2>
-<p>Fark özellik listesinde değil, işin nerede yapıldığında. Sunucuda çalışan her aracın maliyeti vardır ve bu maliyet bir yerden sınırlanmak zorundadır; günlük ya da saatlik sınırlar bu yüzden konur. Sayfa işlemleri ise sunucu gerektirmez. Bunlar tarayıcıda yapıldığında sayılacak bir işlem kalmaz: sınır, sunucu maliyeti ortadan kalktığı için kalkar — cömertlikten değil.</p>
-<h2>Hangi işler gerçekten sınırsız?</h2>
-<ul><li>Birleştirme, bölme, sayfa silme, sıralama, döndürme ve kırpma: cihazda çalışır, sınır ve üyelik yoktur.</li><li>Görselleri PDF yapmak, belge taramak, imza ve işaretleme: yine cihazda.</li><li>Word'e dönüştürme ve sıkıştırma: sunucuda çalışır; ücretsiz planda günlük hak vardır (Excel dönüştürme ücretli planlara dahildir). OCR ise cihazda çalışır ve ücretsiz hesap ister.</li><li>Yapay zekâ araçları (özet, çeviri, veri çıkarma, karşılaştırma): sunucuda, plana bağlı.</li></ul>
-<h2>Kendi ihtiyacınızı doğru ölçün</h2>
-<p>Karar vermenin en pratik yolu, son bir ayda hangi işi kaç kez yaptığınıza bakmaktır. Çoğu kişinin yaptığı işlerin büyük bölümü sayfa düzenlemedir; bu durumda sınırsız ve üyeliksiz çalışan bir araç ihtiyacı karşılar. Düzenli olarak Word'e dönüştürme ya da OCR yapıyorsanız iki tarafta da ücretli plana bakmanız gerekir; o noktada karşılaştırılacak şey aylık maliyettir.</p>
-<h2>Sınamak otuz saniye sürer</h2>
-<p>İddiaları okumak yerine sınayın: birleştirme aracını açın, internet bağlantınızı kesin ve işlemi çalıştırın. Tamamlanıyorsa dosya cihazınızdan çıkmamıştır ve sayılacak bir sunucu işlemi yoktur. Aynı sınamayı kullandığınız diğer araçlarda da yapabilirsiniz; sonuç, her iki tarafın gizlilik metninden daha açık konuşur.</p>]]></content:encoded>
-      <category>Karşılaştırma</category>
-      <category>Ücretsiz</category>
-      <enclosure url="https://www.pdfplatform.app/covers/smallpdf-alternatifi-sinirsiz-ucretsiz.png" type="image/png" length="60110" />
-      <media:content url="https://www.pdfplatform.app/covers/smallpdf-alternatifi-sinirsiz-ucretsiz.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/covers/square/smallpdf-alternatifi-sinirsiz-ucretsiz.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/covers/tall/smallpdf-alternatifi-sinirsiz-ucretsiz.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/covers/smallpdf-alternatifi-sinirsiz-ucretsiz.png" />
     </item>
   </channel>
 </rss>

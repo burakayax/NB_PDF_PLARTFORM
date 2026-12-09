@@ -11,6 +11,7 @@ import { CV_PROFESSION_POSTS } from "./blogContentCv3.mjs";
 import { QR_TOC_POSTS } from "./blogContentQrToc.mjs";
 import { TIFF_POSTS } from "./blogContentTiff.mjs";
 import { YATAY_POSTS } from "./blogContentYatay.mjs";
+import { TABLO_POSTS } from "./blogContentTablo.mjs";
 import { FOTO_POSTS } from "./blogContentFoto.mjs";
 import { PDF_HEDEF_POSTS } from "./blogContentPdfHedef.mjs";
 
@@ -26,6 +27,7 @@ export const BLOG_POSTS = [
   ...QR_TOC_POSTS,
   ...TIFF_POSTS,
   ...YATAY_POSTS,
+  ...TABLO_POSTS,
   ...FOTO_POSTS,
   ...PDF_HEDEF_POSTS,
   post(

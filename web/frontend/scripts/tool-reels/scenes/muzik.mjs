@@ -107,6 +107,7 @@ export const PARCALAR = {
   watermark: [111, -5, ["vi", "ii", "IV", "V"], "funk", 283],
   "page-numbers": [121, 4, ["I", "IV", "V", "vi"], "marimba", 293],
   "pdf-yatay-yap": [101, -2, ["IV", "bVII", "I", "V"], "indie", 307],
+  "pdf-tablo-buyut": [106, 2, ["I", "iii", "IV", "V"], "marimba", 353],
   "hassas-veri-gizle": [93, -4, ["vi", "ii7", "iii", "V"], "arpej", 311],
   "pdf-duzenle": [115, 3, ["I", "vi", "V", "IV"], "ukulele", 313],
   "imza-iste": [97, 0, ["Imaj", "V", "ii7", "IVmaj"], "bossa", 317],

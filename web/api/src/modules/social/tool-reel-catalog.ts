@@ -2129,6 +2129,27 @@ export const TOOL_REEL_CATALOG: ToolReelCatalogEntry[] = [
     },
   },
   {
+    id: "pdf-tablo-buyut",
+    tr: {
+      title: "PDF Tablo Büyüt: Küçük yazılı tabloyu sayfayı dolduracak şekilde büyüt",
+      summary:
+        "Küçük yazılı tabloyu sayfayı dolduracak şekilde büyüt; dikey ya da yatay seç. Dosyan bize gelir, iş bitince bizden silinir. Ücretli planda açılır.",
+      link: "https://www.pdfplatform.app/tools/pdf-tablo-buyut",
+    },
+    en: {
+      title: "Enlarge PDF Table: Make a small-print table fill the page",
+      summary:
+        "Make a small-print table fill the page, portrait or landscape. Your file comes to us and is deleted from our side when the job is done. Paid plan required.",
+      link: "https://www.pdfplatform.app/en/tools/enlarge-pdf-table",
+    },
+    keywords: {
+      tr: ["pdf tablo yazısı büyütme"],
+      en: ["enlarge text in pdf table"],
+      tagsTr: ["pdf tablo büyütme"],
+      tagsEn: ["enlarge pdf table"],
+    },
+  },
+  {
     id: "hassas-veri-gizle",
     tr: {
       title: "Hassas Veri Gizle: Hassas bilgileri bulup belgeden kaldır",

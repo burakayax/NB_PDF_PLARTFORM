@@ -1,4 +1,50 @@
 {
+  "https://www.pdfplatform.app/blog/pdf-tablo-yazisi-kucuk-buyutme": {
+    "tr": [
+      "PDF Tablo Büyüt",
+      "Küçük Yazı",
+      "PDF Araçları",
+      "pdf tablo büyütme",
+      "pdf yazı büyütme",
+      "pdf'te yazıları büyütme",
+      "pdf tablo yazıları küçük",
+      "pdf sayfaya sığdırma büyütme",
+      "pdf punto büyütme"
+    ],
+    "en": [
+      "Enlarge PDF Table",
+      "Small Text",
+      "PDF Tools",
+      "make pdf text bigger",
+      "increase font size pdf table",
+      "pdf table too small",
+      "fit pdf table to page"
+    ],
+    "tool": "/tools/pdf-tablo-buyut"
+  },
+  "https://www.pdfplatform.app/en/blog/enlarge-small-text-in-pdf-table": {
+    "tr": [
+      "PDF Tablo Büyüt",
+      "Küçük Yazı",
+      "PDF Araçları",
+      "pdf tablo büyütme",
+      "pdf yazı büyütme",
+      "pdf'te yazıları büyütme",
+      "pdf tablo yazıları küçük",
+      "pdf sayfaya sığdırma büyütme",
+      "pdf punto büyütme"
+    ],
+    "en": [
+      "Enlarge PDF Table",
+      "Small Text",
+      "PDF Tools",
+      "make pdf text bigger",
+      "increase font size pdf table",
+      "pdf table too small",
+      "fit pdf table to page"
+    ],
+    "tool": "/tools/pdf-tablo-buyut"
+  },
   "https://www.pdfplatform.app/blog/basvuru-fotografi-yukleme-hatasi-boyut-kb-siniri-cozumu": {
     "tr": [
       "Başvuru Fotoğrafı",

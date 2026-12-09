@@ -79,6 +79,7 @@ export const SCENES = {
   watermark: { processing: "server" },
   "page-numbers": { processing: "server" },
   "pdf-yatay-yap": { processing: "server" },
+  "pdf-tablo-buyut": { processing: "server" },
   "hassas-veri-gizle": { processing: "server" },
   "pdf-duzenle": { processing: "server" },
   "imza-iste": { processing: "none" },

@@ -2256,7 +2256,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog"/>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -2265,7 +2265,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog"/>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -2742,7 +2742,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/tiff-pdf-cevirme-cok-sayfali-tif"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/convert-multi-page-tiff-to-pdf"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/tiff-pdf-cevirme-cok-sayfali-tif"/>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -2751,7 +2751,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/tiff-pdf-cevirme-cok-sayfali-tif"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/convert-multi-page-tiff-to-pdf"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/tiff-pdf-cevirme-cok-sayfali-tif"/>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -2806,6 +2806,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/fix-mixed-orientation-pdf-pages"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/dikey-yatay-karisik-pdf-sayfa-yonu"/>
     <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.pdfplatform.app/blog/pdf-tablo-yazisi-kucuk-buyutme</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/pdf-tablo-yazisi-kucuk-buyutme"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/enlarge-small-text-in-pdf-table"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/pdf-tablo-yazisi-kucuk-buyutme"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.pdfplatform.app/en/blog/enlarge-small-text-in-pdf-table</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/pdf-tablo-yazisi-kucuk-buyutme"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/enlarge-small-text-in-pdf-table"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/pdf-tablo-yazisi-kucuk-buyutme"/>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -3660,7 +3678,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/pdften-gorsel-resim-cikarma"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/extract-images-from-pdf"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/pdften-gorsel-resim-cikarma"/>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -3669,7 +3687,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/pdften-gorsel-resim-cikarma"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pdfplatform.app/en/blog/extract-images-from-pdf"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pdfplatform.app/blog/pdften-gorsel-resim-cikarma"/>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

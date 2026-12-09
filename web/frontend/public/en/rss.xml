@@ -10,7 +10,7 @@
     <description>Guides on PDF tools, document workflows, and AI-assisted document reading.</description>
     <language>en-US</language>
     <copyright>© 2026 PDF Platform</copyright>
-    <lastBuildDate>Mon, 07 Dec 2026 20:39:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 11:45:00 GMT</lastBuildDate>
     <ttl>60</ttl>
     <generator>PDF Platform</generator>
     <atom:link href="https://www.pdfplatform.app/en/rss.xml" rel="self" type="application/rss+xml" />
@@ -19,6 +19,43 @@
       <title>PDF Platform Blog</title>
       <link>https://www.pdfplatform.app/en/blog</link>
     </image>
+    <item>
+      <title>PDF Table Text Too Small? Enlarge It to Fill the Page</title>
+      <link>https://www.pdfplatform.app/en/blog/enlarge-small-text-in-pdf-table</link>
+      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/enlarge-small-text-in-pdf-table</guid>
+      <pubDate>Wed, 09 Dec 2026 11:45:00 GMT</pubDate>
+      <dc:creator>PDF Platform</dc:creator>
+      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/pdf-tablo-yazisi-kucuk-buyutme" />
+      <description><![CDATA[The table was shrunk to fit, leaving empty strips on both sides. You can fill the page without retyping anything; here is how.]]></description>
+      <content:encoded><![CDATA[<p>A quota list, a timetable or a price table arrives as a PDF. The page looks full, yet the text is so small and thin that you cannot read it without zooming in. Meanwhile the left and right of the page are empty strips. The problem is not the text; it is how the table was placed on the page.</p>
+<h2>Why is the text so small?</h2>
+<p>Tables are usually exported to PDF from a spreadsheet or an institutional system. When a wide table is fitted onto a portrait page, the program shrinks the text so that every column fits. Margins are left on the sides and the table itself ends up as a narrow band in the middle of the page.</p>
+<h2>Why zooming, printing or retyping do not solve it</h2>
+<ul><li>Zooming on screen makes the text bigger, but the right-hand columns run off the screen and you keep scrolling sideways to read each row.</li><li>Choosing «fit to page» when printing prints an already-fitted page at the same small size; the text stays small on paper.</li><li>Converting the table to Excel or Word and rearranging it takes time over hundreds of rows and risks shifting a line.</li></ul>
+<h2>The fix: drop the empty margins and fill the page</h2>
+<p>«Enlarge PDF Table» finds the real edges of the table, throws away the empty space around it and fits the table to the page width. Rows are cut along their ruled lines, so no row is split across two pages. The text is not retyped: the page itself is scaled up and laid out across new pages, so letters and digits stay exactly as they were.</p>
+<ol><li><strong>Add the PDF</strong> — Drop the PDF with the table into the tool. Enter the password if it has one.</li><li><strong>Pick the page direction</strong> — «Portrait» keeps upright A4. «Landscape» puts the table on a sideways sheet and the text grows even more.</li><li><strong>Review the options</strong> — Tightening the gaps between columns makes the text larger; turn it off to keep the table as it is. «Repeat the first row on every page» is on by default.</li><li><strong>Press Enlarge and download</strong> — Check the result and download it.</li></ol>
+<p><strong>Enlarge PDF Table</strong> — Make a small-print table fill the page. <a href="https://www.pdfplatform.app/en/tools/enlarge-pdf-table">Open the tool</a></p>
+<h2>How much bigger? One example</h2>
+<p>In an admission quota list we tried (5 pages, text about 5.3 pt) the results were as below. Every list differs; the number of columns and the amount of empty margin decide the outcome.</p>
+<ul><li>Portrait, columns as they are: about 1.4x (text ≈ 7.3 pt), 6 pages.</li><li>Portrait, column gaps tightened: about 1.6x (≈ 8.7 pt), 7 pages.</li><li>Landscape, columns as they are: about 2x (≈ 10.5 pt), 13 pages.</li><li>Landscape, column gaps tightened: about 2.4x (≈ 12.5 pt), 16 pages.</li></ul>
+<p>As the text grows the page count grows too, because the same rows take more room. Choose portrait for reading on a phone or screen and landscape for paper or a wide display.</p>
+<h2>Do rows disappear or digits change?</h2>
+<p>No. The tool does not read and regenerate your text; it uses no OCR and no AI. In the same example all 428 rows came out letter for letter identical. For an important list it is still a good habit to compare a few rows with the original.</p>
+<h2>Which files does it work on?</h2>
+<ul><li>Tables with ruled row lines (bordered) and selectable text.</li><li>Not scanned (image) documents and not borderless running text; the tool says so plainly.</li><li>A table that already fills the page leaves no room to grow, so the tool tells you so.</li><li>At most 40 pages per document.</li><li>With merged cells or a dark header band, columns are not tightened so that no text gets cut; the table is simply enlarged.</li></ul>
+<blockquote><p>When column gaps are tightened, the text is stored column by column in the file. Search works, but if you copy a section and paste it, the words may come out column by column instead of row by row. If copying matters, turn the tightening option off.</p></blockquote>
+<h2>Which plans include it?</h2>
+<p>Enlarge PDF Table is included in the Plus, Pro and Business plans. Your file comes to us for processing and is deleted from our side when the job is done; your original file is never touched.</p>]]></content:encoded>
+      <category>Enlarge PDF Table</category>
+      <category>Small Text</category>
+      <category>PDF Tools</category>
+      <enclosure url="https://www.pdfplatform.app/en/covers/enlarge-small-text-in-pdf-table.png" type="image/png" length="32911" />
+      <media:content url="https://www.pdfplatform.app/en/covers/enlarge-small-text-in-pdf-table.png" medium="image" type="image/png" width="1200" height="630" />
+      <media:content url="https://www.pdfplatform.app/en/covers/square/enlarge-small-text-in-pdf-table.png" medium="image" type="image/png" width="1080" height="1080" />
+      <media:content url="https://www.pdfplatform.app/en/covers/tall/enlarge-small-text-in-pdf-table.png" medium="image" type="image/png" width="1000" height="1500" />
+      <media:thumbnail url="https://www.pdfplatform.app/en/covers/enlarge-small-text-in-pdf-table.png" />
+    </item>
     <item>
       <title>Splitting a Panorama for Instagram Carousels</title>
       <link>https://www.pdfplatform.app/en/blog/post-a-panorama-on-instagram-as-a-carousel</link>
@@ -3162,38 +3199,6 @@
       <media:content url="https://www.pdfplatform.app/en/covers/square/ilovepdf-alternative.png" medium="image" type="image/png" width="1080" height="1080" />
       <media:content url="https://www.pdfplatform.app/en/covers/tall/ilovepdf-alternative.png" medium="image" type="image/png" width="1000" height="1500" />
       <media:thumbnail url="https://www.pdfplatform.app/en/covers/ilovepdf-alternative.png" />
-    </item>
-    <item>
-      <title>SmallPDF Alternative: Why Some PDF Jobs Can Be Unlimited</title>
-      <link>https://www.pdfplatform.app/en/blog/smallpdf-alternative</link>
-      <guid isPermaLink="true">https://www.pdfplatform.app/en/blog/smallpdf-alternative</guid>
-      <pubDate>Wed, 22 Jul 2026 11:15:00 GMT</pubDate>
-      <dc:creator>PDF Platform</dc:creator>
-      <atom:link rel="alternate" hreflang="tr" href="https://www.pdfplatform.app/blog/smallpdf-alternatifi-sinirsiz-ucretsiz" />
-      <description><![CDATA[Daily limits are not meanness; they are what server costs look like. The interesting question is which jobs need a server at all.]]></description>
-      <content:encoded><![CDATA[<p>SmallPDF is a solid tool, but on the free tier you hit a daily task limit and frequent signup and Pro prompts. Can the same jobs be done with no limit and no account? For many of them, yes, and the reason says something about how these tools are built.</p>
-<h2>The free-tier limits</h2>
-<ul><li>Daily task limit: after a set number of free tasks you are asked to wait or upgrade to Pro.</li><li>Signup and Pro pressure: some tools and batch operations require an account.</li><li>Upload: for most operations your file goes to a server.</li></ul>
-<h2>Where SmallPDF is good</h2>
-<p>SmallPDF has been doing this for a long time and it shows. The interface is clean and easy to learn, the tool range is broad, there are desktop and mobile apps, and team accounts and cloud integrations help in corporate use. If you want a shared cloud workflow for a team, those features matter.</p>
-<h2>Where the real difference lies</h2>
-<p>The difference is not the feature list but where the work happens. Every server-side tool costs money to run, and that cost has to be capped somewhere, which is why daily and hourly limits exist. Page operations need no server. Done in the browser, there is nothing left to meter, so the limit disappears because the server cost disappeared, not out of generosity.</p>
-<p><strong>Merge PDF</strong> — Add your files, reorder and download one PDF, unlimited and free. <a href="https://www.pdfplatform.app/en/tools/merge-pdf">Open the tool</a></p>
-<h2>Which jobs are genuinely unlimited</h2>
-<ul><li>Merge, split, delete pages, reorder, rotate and crop: these run on your device, with no limit and no account.</li><li>Images to PDF, document scanning, signing and markup: also on your device.</li><li>Word conversion and compression: these run on a server, with a daily allowance on the free plan (Excel conversion is included in paid plans). OCR runs on your device and needs a free account.</li><li>AI tools (summarize, translate, extract, compare): server-side and plan-dependent.</li></ul>
-<p>So the honest split is this. Structural tools are fully free and signup-free. Conversion and AI tools run on the server and need an account for larger files and history, although content is not stored.</p>
-<blockquote><p>If you only need to merge, split or rotate, you can do it without creating an account or hitting a daily limit, and your file never leaves your device.</p></blockquote>
-<h2>Measure your own need</h2>
-<p>Look at what you actually did over the last month, and how often. For most people the bulk is page editing, which a tool without limits or an account covers. If you convert to Word or run OCR regularly, you will need to look at paid plans on both sides, and then what you compare is the monthly cost.</p>
-<h2>Thirty-second test</h2>
-<p>Rather than reading claims, test them. Open the merge tool, switch off your connection and run the operation. If it completes, the file never left your device and there is no server work to count. You can run the same test on any other tool you use, and the result is clearer than either side's privacy page.</p>]]></content:encoded>
-      <category>Comparison</category>
-      <category>Free</category>
-      <enclosure url="https://www.pdfplatform.app/en/covers/smallpdf-alternative.png" type="image/png" length="57154" />
-      <media:content url="https://www.pdfplatform.app/en/covers/smallpdf-alternative.png" medium="image" type="image/png" width="1200" height="630" />
-      <media:content url="https://www.pdfplatform.app/en/covers/square/smallpdf-alternative.png" medium="image" type="image/png" width="1080" height="1080" />
-      <media:content url="https://www.pdfplatform.app/en/covers/tall/smallpdf-alternative.png" medium="image" type="image/png" width="1000" height="1500" />
-      <media:thumbnail url="https://www.pdfplatform.app/en/covers/smallpdf-alternative.png" />
     </item>
   </channel>
 </rss>

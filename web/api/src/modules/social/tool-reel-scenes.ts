@@ -105,6 +105,7 @@ export const REEL_SCENE_TOOL_IDS: readonly string[] = [
   "watermark",
   "page-numbers",
   "pdf-yatay-yap",
+  "pdf-tablo-buyut",
   "hassas-veri-gizle",
   "pdf-duzenle",
   "imza-iste",

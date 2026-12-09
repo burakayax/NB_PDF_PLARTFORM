@@ -5647,6 +5647,45 @@
         "/x-cards/fact/basvuru-fotografi-yukleme-hatasi-boyut-kb-siniri-cozumu-1.png",
         "/x-cards/fact/basvuru-fotografi-yukleme-hatasi-boyut-kb-siniri-cozumu-2.png"
       ]
+    },
+    "https://www.pdfplatform.app/blog/pdf-tablo-yazisi-kucuk-buyutme": {
+      "slug": "pdf-tablo-yazisi-kucuk-buyutme",
+      "topic": "pdf",
+      "tags": [
+        "#PDF"
+      ],
+      "hook": "PDF Tablo Yazısı Çok Küçük mü?",
+      "tips": [
+        {
+          "title": "Sayfa dolu, yazı küçük",
+          "text": "Geniş tablo dikey sayfaya sığdırılınca yazı küçülür; sağda ve solda boş şeritler kalır"
+        },
+        {
+          "title": "Yakınlaştırmak yetmez",
+          "text": "Büyütünce sağdaki sütunlar ekrandan taşar. Yazdırınca da aynı küçüklükte çıkar"
+        },
+        {
+          "title": "Boşluğu at, sayfayı doldur",
+          "text": "Araç tablonun gerçek sınırlarını bulur ve sayfa genişliğine oturtur. Satırlar çizgiden kesilir"
+        },
+        {
+          "title": "Dikey ya da yatay",
+          "text": "Örnek listede dikey yaklaşık 1,4 ila 1,6 kat, yatay yaklaşık 2 ila 2,4 kat büyüdü"
+        },
+        {
+          "title": "Satır eksilmez",
+          "text": "Yazı yeniden yazılmaz. Çizgili, yazısı seçilebilen tablolarda çalışır; taranmış belgede çalışmaz"
+        }
+      ],
+      "card": "/x-cards/tip/pdf-tablo-yazisi-kucuk-buyutme.png",
+      "factTips": [
+        1,
+        2
+      ],
+      "factCards": [
+        "/x-cards/fact/pdf-tablo-yazisi-kucuk-buyutme-1.png",
+        "/x-cards/fact/pdf-tablo-yazisi-kucuk-buyutme-2.png"
+      ]
     }
   },
   "products": [
