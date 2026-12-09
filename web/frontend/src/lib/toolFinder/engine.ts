@@ -26,7 +26,12 @@ function prepare(text: string): string {
     .trim();
 }
 
-const tokenize = (text: string): string[] => prepare(text).split(" ").filter(Boolean);
+/** "resmi sıkıştır" → resim (ünlü düşmesi); "resmi kurum" (resmî) ise olduğu gibi kalır. */
+const IMAGE_ACTION = /^(sikistir|kucult|buyut|cevir|donustur|boyut|duzenle|kirp|dondur|pdf|jpg|png|jpeg|al|cikar|kaydet|indir|yap|sil|netles|olcu|kalite|cozunur|degistir|ekle|koy|birlestir|oku|gonder)/;
+function tokenize(text: string): string[] {
+  const tokens = prepare(text).split(" ").filter(Boolean);
+  return tokens.map((t, i) => (/^resm(i|in|ini|ler)$/.test(t) && IMAGE_ACTION.test(tokens[i + 1] ?? "") ? "resim" + t.slice(4) : t));
+}
 
 /** Her aracın kendi adı (TR + EN) da bir ifadedir; yeni eklenen araç adıyla hemen bulunur. */
 const ALL_PHRASES: Record<string, string[]> = Object.fromEntries(
@@ -132,7 +137,7 @@ const FORMAT_STEMS: [Format, RegExp][] = [
   ["markdown", /^(markdown|=md$|md$)/],
   ["rtf", /^rtf/],
   ["odt", /^odt/],
-  ["epub", /^(epub|ekitap)/],
+  ["epub", /^(epub|ekitap|ekitab|e-kitap|e-kitab)/],
   ["tiff", /^tiff?/],
 ];
 
@@ -165,7 +170,7 @@ const CONVERSIONS: Record<string, string> = {
 
 const CONVERT_VERB = /^(cevir|ceviri|donustur|donusum|yap|kaydet|aktar|olustur|getir|convert|turn|save|make)/;
 /** Bu fiiller varsa cümle dönüştürme değil, başka bir iş anlatır ("pdf'ten resim çıkar"). */
-const OTHER_VERB = /^(extract|cikar|cikart|karsilastir|compare|highlight|mirror|watermark)/;
+const OTHER_VERB = /^(add|insert|attach|append|put|extract|cikar|cikart|karsilastir|compare|highlight|mirror|watermark)/;
 
 type Mention = { format: Format; at: number; role: "from" | "to" | null };
 
@@ -240,9 +245,62 @@ function guessTools(tokens: string[]): string[] {
     .map((x) => x.id);
 }
 
+// ── Kelime puanı: cümlenin KELİMELERİNİ araçların kelimeleriyle eşleştirir ────────────────
+// Kalıp aramanın tamamlayıcısıdır. Bir kelime ne kadar az araçta geçiyorsa o kadar ayırt edicidir
+// ("fotoğraf" birkaç araçta, "al" hemen hepsinde geçer). Cümlede bir aracın daha çok kelimesi
+// geçiyorsa o araç öne çıkar: "içindeki fotoğrafları almak" → Görselleri Çıkar.
+
+/** Her cümlede geçen genel fiiller/sözcükler ayırt edici değildir; kelime puanından çıkarılır. */
+const GENERIC_WORD = /^(cevir|donustur|yap|kaydet|indir|nasil|okun|yazil|gonder|kullan|istiyor|almak|alma|etmek|edil|yapil|ucret|hizli|kolay|online|iphone|android|telefon|mobil|free|how|use|using|convert|make|want|need|file|veya|ya da|olarak|haline|hale|getir|ekle|eklen|olustur|dosyalar|belgeler|bilgisayar|program|uygulama|site|web|app|tool|cok|tum|her|hep|daha|bugun|yarin|simdi|lazim|gerek|bazi|biraz|sadece|artik|zaten|boyle|soyle|mumkun|olur|olmaz|var|yok|many|much|all|every|some|just)/;
+const isGeneric = (w: string): boolean => STOP_WORDS.has(w) || GENERIC_WORD.test(w);
+
+const WORD_SOURCES = TOOLS.map((t) => {
+  const own = new Map<string, number>();
+  const add = (words: string[], weight: number) => {
+    for (const w of words) if (w.length >= 3 && !isGeneric(w) && (own.get(w) ?? 0) < weight) own.set(w, weight);
+  };
+  add((ALL_PHRASES[t.id] ?? []).flatMap((p) => p.split(/[ |]/).map((w) => w.replace(/^=/, ""))), 1);
+  add(tokenize(`${t.tr.name} ${t.en.name}`), 1);
+  add(tokenize(`${t.tr.desc} ${t.en.desc}`).filter((w) => w.length >= 4), 0.55);
+  return { id: t.id, words: own };
+});
+
+const WORD_DF = new Map<string, number>();
+for (const { words } of WORD_SOURCES) for (const w of words.keys()) WORD_DF.set(w, (WORD_DF.get(w) ?? 0) + 1);
+const WORD_IDF = (w: string) => Math.log(1 + WORD_SOURCES.length / (WORD_DF.get(w) ?? 1));
+
+const wordMatches = (token: string, stem: string): boolean =>
+  token === stem || (stem.length >= 4 && token.startsWith(stem)) || (token.length >= 5 && stem.length > token.length && stem.length - token.length <= 3 && stem.startsWith(token));
+
+/** Puan + "aracın kendi kelimesi (kalıp/ad) de geçti mi" (yalnız açıklama kelimesi eşleşmesi zayıf sayılır). */
+function wordScores(tokens: string[]): Map<string, { sum: number; core: boolean }> {
+  const useful = [...new Set(tokens.filter((t) => t.length >= 2 && !isGeneric(t)))];
+  const out = new Map<string, { sum: number; core: boolean }>();
+  for (const { id, words } of WORD_SOURCES) {
+    let sum = 0;
+    let core = false;
+    for (const token of useful) {
+      let best = 0;
+      let bestWeight = 0;
+      for (const [stem, weight] of words) {
+        if (weight * WORD_IDF(stem) > best && wordMatches(token, stem)) {
+          best = weight * WORD_IDF(stem);
+          bestWeight = weight;
+        }
+      }
+      sum += best;
+      if (bestWeight >= 1) core = true;
+    }
+    if (sum > 0) out.set(id, { sum, core });
+  }
+  return out;
+}
+
 // ── Ana giriş ───────────────────────────────────────────────────────────────
 
 const MIN_SCORE = 0.95;
+const WORD_WEIGHT = 0.5;
+const WORD_MIN = 1.5;
 
 // ── Panelden öğretilen kurallar: "bu cümle şu araca gitsin" ─────────────────
 export type LearnedRule = { phrase: string; toolIds: string[] };
@@ -269,7 +327,8 @@ export function findTools(text: string): FinderResult {
   }
 
   // Derdini anlatan cümle ("yazılar küçük") araç puanlamasından önce açıklamalı cevap alır.
-  const situation = SITUATIONS.map((s) => ({ s, score: bestScore(tokens, s.phrases) }))
+  const situation = SITUATIONS.filter((s) => !s.unless?.some((u) => tokens.some((t) => t.startsWith(u))))
+    .map((s) => ({ s, score: bestScore(tokens, s.phrases) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)[0]?.s;
   if (situation) return { kind: "advice", id: situation.id, ids: situation.tools };
@@ -280,8 +339,18 @@ export function findTools(text: string): FinderResult {
     if (s >= MIN_SCORE * 0.7) scores.set(id, s);
   }
 
+  // Kelime puanı kalıp puanına eklenir; kalıp tutmayan cümleyi de kelimeleri kurtarır.
   const conversion = detectConversion(tokens);
   if (conversion?.id) scores.set(conversion.id, (scores.get(conversion.id) ?? 0) + 3.2);
+
+  // Kelime puanı: kalıp tutmayan ya da zayıf kalan cümleyi kurtarır. Kalıp zaten güçlü sonuç verdiyse
+  // (ya da yön belliyse: "pdf'ten word'e") sıralamaya karışmaz.
+  const phraseTop = Math.max(0, ...scores.values());
+  if (phraseTop < MIN_SCORE && !conversion?.id) {
+    for (const [id, w] of wordScores(tokens)) {
+      if (w.core && w.sum >= WORD_MIN) scores.set(id, (scores.get(id) ?? 0) + w.sum * WORD_WEIGHT);
+    }
+  }
 
   const ranked = [...scores.entries()].sort((a, b) => b[1] - a[1]);
   const top = ranked[0]?.[1] ?? 0;
@@ -303,5 +372,21 @@ export function findTools(text: string): FinderResult {
     return guess.length && aboutFiles ? { kind: "guess", ids: guess } : { kind: "none" };
   }
   // En iyiye yakın olanlar "bunlar da olabilir" diye gösterilir; en çok 3.
-  return { kind: "tools", ids: ranked.filter(([, s]) => s >= top * 0.6).slice(0, 3).map(([id]) => id) };
+  const ids = ranked.filter(([, s]) => s >= top * 0.6).slice(0, 3).map(([id]) => id);
+  // İki işi birden anlatan cümle ("resimleri çıkar ve birleştir"): ilk aracın açıklamadığı kelimelerde
+  // başka bir aracın belirgin kelimesi varsa o da eklenir.
+  const lead = WORD_SOURCES.find((w) => w.id === ids[0]);
+  if (lead && ids.length < 3 && !conversion?.id) {
+    const rest = tokens.filter((t) => !isGeneric(t) && ![...lead.words.keys()].some((stem) => wordMatches(t, stem)));
+    if (rest.length > 0) {
+      const extra = Object.entries(ALL_PHRASES)
+        .filter(([id]) => !ids.includes(id))
+        .map(([id, phrases]) => [id, bestScore(rest, phrases)] as const)
+        .filter(([, sc]) => sc >= MIN_SCORE)
+        .sort((x, y) => y[1] - x[1])
+        .slice(0, 3 - ids.length);
+      ids.push(...extra.map(([id]) => id));
+    }
+  }
+  return { kind: "tools", ids };
 }

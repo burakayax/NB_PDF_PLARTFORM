@@ -7,7 +7,7 @@
  *
  * Buradaki her iddia aracın gerçek davranışıdır; araç değişirse metni de güncelleyin.
  */
-export type Situation = { id: string; phrases: string[]; tr: string; en: string; tools: string[] };
+export type Situation = { id: string; phrases: string[]; tr: string; en: string; tools: string[]; /** Bu kök cümlede varsa durum geçerli sayılmaz. */ unless?: string[] };
 
 const TEXT = "yazi|yazilar|yazilari|yazisi|harf|harfler|punto|font|metin";
 
@@ -123,6 +123,7 @@ export const SITUATIONS: Situation[] = [
   },
   {
     id: "add-page",
+    unless: ["numara", "numaral", "number", "bilgi", "baslik", "header", "footer", "filigran", "damga", "logo"],
     phrases: ["belgeye|dosyaya|pdfe|pdfime|araya sayfa ekle|ekleme|eklemek|eklemem", "araya sayfa|belge koymak|ekle|sokmak", "yeni sayfa ekle|ekleme|eklemek", "add a page", "insert page"],
     tr: "Belgeye sayfa eklemek için eklenecek dosyayı PDF Birleştir ile birleştirin; sonra Sayfa Sırala ile istediğiniz yere taşıyın.",
     en: "To add pages, merge the extra file with Merge PDF, then move them where you want with Reorder Pages.",

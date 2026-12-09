@@ -217,6 +217,34 @@ export const PHRASES: Record<string, string[]> = {
 };
 
 /**
+ * Ek anahtar kelimeler: ziyaretçilerin aynı işi anlatırken kullandığı eş anlamlılar.
+ * (Cümlenin tamamı değil, işi belli eden kelimelerin birlikte geçmesi yeter.)
+ */
+const MORE_PHRASES: Record<string, string[]> = {
+  "pdf-karsilastir": ["kiyasla|kiyaslamak|kiyaslama|kiyaslayabilir", "eski yeni hali|halini|surum|versiyon", "fark|farklari bul|goster|gor"],
+  "ai-fotograf-studyosu": ["foto|fotograf|fotografimi profesyonel|duzenle|guzellestir|iyilestir", "headshot|portrait|professional photo", "profil fotografi", "arka plan degistir|sil|kaldir"],
+  "ai-toplu-islem": ["yuzlerce|binlerce|cok belge|dosya ozet|islem|cevir", "toplu ozet|ozetle|islem", "ayni anda belge|dosya ozet|cevir|islem"],
+  "taranmis-pdf-ocr": ["resimden|gorselden|fotograftan yazi|metin cikar|oku|al|kopyala", "resimdeki|gorseldeki yazi|metin", "image to text", "yaziyi|metni resimden"],
+  "aranabilir-pdf": ["taranan|taranmis|taratilmis belge|pdf arama|ara|arayabil", "belgede|pdf de arama yap|yapabil|yapmak"],
+  "pdf-duzenle": ["belgeye|pdfe|pdf ye yazi|metin|isim|tarih ekle|ekleme|eklemek|yaz|yazmak", "pdf uzerine yaz|yazi|yazmak", "pdf de yazi|metin|kelime degistir|duzelt|duzenle"],
+  merge: ["art arda ekle|eklemek|eklemek|sirala", "iki|uc|bes belge|dosya|pdf tek", "dosyalari|belgeleri bir arada|toplamak|topla|yan yana"],
+  "pdf-kesit-al": ["bolumun|kismin|alanin|bolumunun gorunt|goruntusu|resmi|ekran", "sayfadan alan|bolum sec|kes", "ekran alintisi|goruntusu"],
+  "gorsel-sikistir": ["resmi|resmin|resim|foto|fotografi|gorseli sikistir|sikistirmak|kucult|kucultmek|boyutunu dusur", "jpg|jpeg|png sikistir|kucult|boyut"],
+  "gorsel-boyutlandir": ["resmin|resim|foto|fotografin|gorselin olcu|olculeri|olculerini|boyut|boyutu|boyutuna|ebat|piksel|cozunurluk", "resmi|fotografi|gorseli boyutlandir|boyutlandirmak|yeniden boyut|belirli boyut|getirmek|getir", "resize image|photo|picture"],
+  "excel-to-pdf": ["tablo|tabloyu|tablosunu pdf olarak"],
+  "pdf-to-image": ["png|jpg|jpeg|resim|gorsel|foto olarak kaydet|indir|al|cevir|donustur", "sayfalari|sayfayi resme|png ye|jpg ye|gorsele"],
+  "image-to-pdf": ["resim|resimleri|jpg|jpeg|png|foto|fotograflari|gorselleri tek pdf|toplamak|toplama|topla|birlestir|yap|koy", "galeri|galerideki resim|foto pdf"],
+  "pdf-to-epub": ["e-kitap|ekitap|e-kitabi formatina|formatinda|haline", "kindle|kobo"],
+  "e-basvuru-uyumluluk": ["a4 sinir|siniri|sinirina|uyuyor|uygun|limit", "boyut sinir|siniri|limiti|sayfa siniri|uyuyor|uygun", "basvuru portal|sistem pdf kabul|uygun|uyum"],
+};
+MORE_PHRASES["pdf-to-word"] = ["duzenlenebilir|duzenlenir|duzenlenebilen hale|haline|yap|olsun|getirmek|getir", "doca|docxe|docye|docxa cevir|donustur|yap|al"];
+MORE_PHRASES["ai-toplu-islem"] = ["yuzlerce|binlerce|onlarca", "ayni anda belge|dosya|pdf", "bulk|batch|many|multiple process|summarize|translate|analyze ai", "ai bulk|batch|many documents|files|pdfs"];
+MORE_PHRASES["encrypt"] = ["baskasi|kimse|baskalari acmasin|gormesin|okumasin", "kilitle|kilitlemek|kilit koy|kilitlensin"];
+MORE_PHRASES["pdf-to-text"] = ["txtye|txte|txta|txtya cevir|donustur|yap|al|kaydet"];
+MORE_PHRASES["pdf-to-udf"] = ["uyap icin|ye|e udf"];
+for (const [id, list] of Object.entries(MORE_PHRASES)) PHRASES[id] = [...(PHRASES[id] ?? []), ...list];
+
+/**
  * Sitede OLMAYAN işler. Robot bunlarda en yakın araca sessizce göndermez; yapamadığımızı söyler.
  */
 export type NotOfferedId = "watermark-remove" | "password-recover" | "e-signature" | "header-remove" | "document-search" | "invert-colors";

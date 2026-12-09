@@ -200,11 +200,11 @@ describe("araç bulucu", () => {
 describe("panelden öğretilen kurallar", () => {
   it("öğretilen cümle araca gider, benzer yazım da yakalanır; sıfırlanınca kaybolur", async () => {
     const { setLearnedRules } = await import("../lib/toolFinder/engine");
-    expect(findTools("faturamı kâğıda dökemiyorum").kind).toBe("none");
-    setLearnedRules([{ phrase: "faturamı kâğıda dökemiyorum", toolIds: ["merge", "silinmis-arac"] }]);
-    const r = findTools("Faturami kagida dokemiyorum!");
+    expect(findTools("kedimi yıkamak istiyorum").kind).toBe("none");
+    setLearnedRules([{ phrase: "kedimi yıkamak istiyorum", toolIds: ["merge", "silinmis-arac"] }]);
+    const r = findTools("Kedimi yikamak istiyorum!");
     expect(r.kind === "tools" ? r.ids : r).toEqual(["merge"]);
     setLearnedRules([]);
-    expect(findTools("faturamı kâğıda dökemiyorum").kind).toBe("none");
+    expect(findTools("kedimi yıkamak istiyorum").kind).toBe("none");
   });
 });
