@@ -1,5 +1,5 @@
 /**
- * Yazı Editörü (PDF Yaz) — Word benzeri tam donanımlı belge yazıcı; sonuç PDF.
+ * Yazı Editörü (PDF Oluştur) — Word benzeri tam donanımlı belge yazıcı; sonuç PDF.
  * Zengin metin, tablolar, grafikler, simgeler, resimler (sürükle-bırak, serbest konum), şekiller, metin kutuları,
  * sayfa düzeni, üst/alt bilgi, sayfa numarası, filigran. Hepsi cihazda çalışır.
  */
@@ -348,7 +348,7 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
       <div className="relative z-30 flex-none border-b border-white/10 bg-slate-900">
         <div className="flex items-center gap-1 border-b border-white/10 px-2 pt-1.5">
           <button type="button" onClick={onClose} className="mr-2 mb-1 inline-flex items-center gap-1 rounded-md bg-white/10 px-2.5 py-1.5 text-xs font-medium text-slate-100 hover:bg-white/15" data-tip="Çık"><ArrowLeft className="h-3.5 w-3.5" />Çık</button>
-          <span className="mr-3 hidden text-sm font-semibold text-white sm:inline">PDF Yaz</span>
+          <span className="mr-3 hidden text-sm font-semibold text-white sm:inline">PDF Oluştur</span>
           {([["home", "Giriş"], ["insert", "Ekle"], ["table", "Tablo"], ["page", "Sayfa düzeni"]] as [Tab, string][]).map(([id, label]) => (
             <button key={id} type="button" onClick={() => setTab(id)} className={`rounded-t-md px-4 py-2 text-sm font-medium ${activeTab === id ? "bg-slate-800 text-white" : "text-slate-400 hover:text-slate-200"}`}>{label}</button>
           ))}

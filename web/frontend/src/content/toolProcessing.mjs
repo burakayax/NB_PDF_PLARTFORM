@@ -42,7 +42,7 @@ const ROWS = [
   ["form-doldur", "Form Doldur", "Fill Form", "device", "", ""],
   ["ustveri-temizle", "Gizli Bilgi Temizle", "Clean Metadata", "device", "", ""],
   ["pdf-qr-ekle", "PDF'ye QR Kod Ekle", "Add QR Code to PDF", "device", "", ""],
-  ["yazi-editoru", "PDF Yaz (Yazı Editörü)", "Write PDF (Document Editor)", "device", "", ""],
+  ["yazi-editoru", "PDF Oluştur", "Create PDF", "device", "", ""],
   ["pdf-birlestir-icindekiler", "Birleştir + İçindekiler", "Merge + Table of Contents", "device", "", ""],
   ["sayfa-duzeni", "Sayfa Düzeni", "Page Layout", "device", "", ""],
   ["udf-to-pdf", "UDF'den PDF'e", "UDF to PDF", "device", "", ""],

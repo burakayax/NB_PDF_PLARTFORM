@@ -156,8 +156,8 @@ export const TOOLS: Tool[] = [
   },
   {
     id: "yazi-editoru", cat: "edit", Icon: FilePen, account: true,
-    tr: { name: "PDF Yaz (Yazı Editörü)", desc: "Word gibi sıfırdan yaz: tablo, grafik, simge, resim ekle, istediğin yere sürükle; PDF olarak indir." },
-    en: { name: "Write PDF (Document Editor)", desc: "Write from scratch like Word: add tables, charts, symbols and images, drag them anywhere, and download a PDF." },
+    tr: { name: "PDF Oluştur", desc: "Word gibi sıfırdan yaz: tablo, grafik, simge, resim ekle, istediğin yere sürükle; PDF olarak indir." },
+    en: { name: "Create PDF", desc: "Write from scratch like Word: add tables, charts, symbols and images, drag them anywhere, and download a PDF." },
   },
   {
     id: "cv-olustur", cat: "edit", Icon: FileUser, account: true,
