@@ -221,8 +221,8 @@ export const PHRASES: Record<string, string[]> = {
  * (Cümlenin tamamı değil, işi belli eden kelimelerin birlikte geçmesi yeter.)
  */
 const MORE_PHRASES: Record<string, string[]> = {
-  "yazi-editoru": ["sifirdan yaz|belge|yazi|yazmak|hazirla", "word gibi|benzeri|yazi editoru", "pdf yaz|yazmak|olustur", "kendim yazip pdf", "dilekce|mektup|cv|rapor yaz", "word yok|olmadan pdf yaz"],
-  "basvuru-fotografi-hazirla": ["basvuru|vize|pasaport|ehliyet|sinav fotografi|foto", "biyometrik|vesikalik hazirla", "passport|visa|application photo"],
+  "yazi-editoru": ["sifirdan yaz|yazmak|belge|yazi|hazirla", "word gibi|benzeri belge", "word olmadan pdf yaz"],
+  "basvuru-fotografi-hazirla": ["basvuru|vize|pasaport|ehliyet|sinav fotografi", "biyometrik fotograf", "passport|visa|application photo"],
   "pdf-tablo-buyut": ["tablo buyut|buyutme|buyutmek", "tablo cok kucuk|buyuk yap", "enlarge table", "pdf tablo|tabloyu buyut|yakinlastir"],
   "resim-donusturucu": ["heic|webp|png|bmp jpg|jpeg", "resim donustur|donusturucu|cevir", "heic", "image converter|convert image"],
   "resim-buyutme": ["resim|foto|fotograf buyut|buyutme|buyutmek", "2x|3x|4x buyut", "cozunurlugunu artir|yukselt", "enlarge image|upscale"],
@@ -251,7 +251,7 @@ const MORE_PHRASES: Record<string, string[]> = {
   "kontak-sayfasi": ["kontak sayfasi|kontakt", "fotograflari tek sayfaya pdf", "kucuk resim sayfasi|indeks", "contact sheet"],
   "fotograf-baski-boyutu": ["fotograf|foto baski boyut|olcu|ebat", "10x15|13x18|4x6 baski", "baski icin fotograf boyutlandir", "photo print size"],
   "resim-dpi-degistirme": ["dpi degistir|degistirme|ayarla|yap|kontrol", "300 dpi", "cozunurluk dpi", "change dpi|set dpi"],
-  "vesikalik-fotograf-baski-sayfasi": ["vesikalik baski|sayfasi|dizilim", "vesikaliklari|vesikalik a4|10x15 diz", "passport photo print|tile photos"],
+  "vesikalik-fotograf-baski-sayfasi": ["vesikalik baski sayfasi|dizilim", "vesikaliklari|vesikalik a4 diz|10x15 diz", "passport photo print|tile photos"],
   "tasma-payi-verme": ["tasma payi|tasma|bleed", "baski kenar payi|kenar payi ekle", "add bleed|print bleed"],
   "resim-baski-kalitesi-kontrol": ["baskida net|keskin cikar mi", "baski kalitesi|kalite kontrol", "cozunurluk baskiya yeter mi", "print quality check|print sharp"],
   "urun-fotografi-hazirlama": ["urun fotografi|foto hazirla", "beyaz zemin|beyaz arka plan|kare tuval", "pazaryeri urun foto|trendyol|hepsiburada foto", "product photo"],
