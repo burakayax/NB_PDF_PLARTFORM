@@ -19,6 +19,7 @@ export function IdCropDialog({
   tr,
   onCancel,
   onDone,
+  onUnreadable,
 }: {
   file: File;
   /** Genişlik / yükseklik (ör. 85,6 / 54). */
@@ -26,6 +27,8 @@ export function IdCropDialog({
   tr: boolean;
   onCancel: () => void;
   onDone: (blob: Blob) => void;
+  /** Fotoğraf tarayıcıda açılamadı (bozuk ya da desteklenmeyen tür, örn. iPhone HEIC). */
+  onUnreadable?: () => void;
 }) {
   const [bmp, setBmp] = useState<ImageBitmap | null>(null);
   const [rot, setRot] = useState<Rot>(0);
@@ -38,7 +41,10 @@ export function IdCropDialog({
 
   useEffect(() => {
     let dead = false;
-    void createImageBitmap(file).then((b) => !dead && setBmp(b));
+    createImageBitmap(file).then(
+      (b) => !dead && setBmp(b),
+      () => !dead && onUnreadable?.(),
+    );
     return () => {
       dead = true;
     };

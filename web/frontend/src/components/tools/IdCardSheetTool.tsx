@@ -133,6 +133,15 @@ export function IdCardSheetTool({ language }: { language: Language }) {
     setError(null);
     setCrop({ i, file: f });
   };
+  const unreadable = () => {
+    const name = crop?.file.name;
+    setCrop(null);
+    setError(
+      tr
+        ? `${name ? `«${name}»` : "Bu fotoğraf"} açılamadı. Dosya bozuk olabilir ya da bu tür tarayıcıda açılmıyor (iPhone HEIC gibi). JPG veya PNG olarak kaydedip tekrar deneyin.`
+        : `${name ? `“${name}”` : "This photo"} could not be opened. It may be damaged or a type the browser cannot open (such as iPhone HEIC). Save it as JPG or PNG and try again.`,
+    );
+  };
   const applyCrop = (blob: Blob) => {
     if (!crop) return;
     const { i, file } = crop;
@@ -385,7 +394,7 @@ export function IdCardSheetTool({ language }: { language: Language }) {
       <button type="button" className="primary-action" data-busy={busy ? "true" : undefined} onClick={() => void run()} disabled={busy || !ready || (wm && !wmText.trim())}>
         {busy ? <span className="inline-flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" />{tr ? "Hazırlanıyor…" : "Preparing…"}</span> : tr ? "Tek sayfa PDF oluştur" : "Create one-page PDF"}
       </button>
-      {crop && <IdCropDialog file={crop.file} aspect={aspect} tr={tr} onCancel={() => setCrop(null)} onDone={applyCrop} />}
+      {crop && <IdCropDialog file={crop.file} aspect={aspect} tr={tr} onCancel={() => setCrop(null)} onDone={applyCrop} onUnreadable={unreadable} />}
       <p className="field--full text-center text-[12px] text-slate-400">
         {tr ? "Fotoğraflarınız tarayıcınızda işlenir — sunucumuza yüklenmez." : "Your photos are processed in your browser — never uploaded."}
       </p>
