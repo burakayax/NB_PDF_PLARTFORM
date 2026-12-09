@@ -14,6 +14,7 @@ import {
   useRef,
   useState,
 } from "react";
+import type { CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { lazyWithRetry } from "./lib/lazyWithRetry";
 import { PhotoToolHost, isPhotoHostSlug } from "./components/tools/photo/photoToolHost";
@@ -7525,9 +7526,13 @@ function App() {
           collapsed={toolsCollapsed}
           onCollapsedChange={changeToolsCollapsed}
         />
-        <div className="app-shell__scroll" ref={dashboardScrollRef}>
         <div
-          className={`flex w-full flex-auto shrink-0 flex-col bg-nb-bg pt-14 ${narrowShell ? "" : toolsCollapsed ? "lg:pl-0" : "lg:pl-72"} transition-[padding] duration-200 ease-out ${bottomToolProgressActive ? "pb-32 lg:pb-36" : "pb-2"}`}
+          className="app-shell__scroll"
+          ref={dashboardScrollRef}
+          style={{ "--nb-sidebar-offset": narrowShell || toolsCollapsed ? "0px" : "18rem" } as CSSProperties}
+        >
+        <div
+          className={`flex w-full flex-auto shrink-0 flex-col bg-nb-bg pt-14 ${narrowShell ? "" : toolsCollapsed ? "lg:pl-0" : "lg:pl-72"} transition-[padding] duration-200 ease-out pb-2`}
         >
           {/* Dar pencerede (768–1279px) araç gezgini overlay sidebar'a devredilir —
               iki menü birden görünmesin. */}
@@ -10014,6 +10019,8 @@ function App() {
         {/* Sol araç menüsü açıkken alt bölüm de içerik kadar içeriden başlar; yoksa solu menünün altında kalır. */}
         <div className={`mt-auto flex w-full shrink-0 flex-col transition-[padding] duration-200 ease-out ${narrowShell || toolsCollapsed ? "" : "lg:pl-72"}`}>
           <WorkspaceFooter language={language} onOpenLegal={openLegalPage} onContact={openContactModal} columnClass={`mx-auto w-full max-w-5xl px-2 sm:px-4 md:px-8 lg:max-w-6xl ${toolsCollapsed && !narrowShell ? "xl:max-w-[1760px]" : contentPanel === "cv" ? "xl:max-w-[1500px] 2xl:max-w-[1700px]" : "xl:max-w-7xl"}`} />
+          {/* İşlem çubuğu ekranın altında yüzer; altbilgi çubuğun altında kalmasın diye boşluk bırakılır. */}
+          {bottomToolProgressActive ? <div aria-hidden="true" className="h-44 shrink-0" /> : null}
         </div>
         </div>
 
