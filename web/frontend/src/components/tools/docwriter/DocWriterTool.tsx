@@ -361,7 +361,7 @@ function DocWriterEditor({ language, onClose }: { language: Language; onClose: (
           </div>
         </div>
 
-        <div className="flex min-h-[78px] items-stretch overflow-x-auto bg-slate-800/60 px-1 py-1.5">
+        <div className="flex h-[92px] items-stretch overflow-x-auto overflow-y-hidden bg-slate-800/60 px-1 py-1.5">
           {activeTab === "home" && (
             <>
               <Group title="Geri al">
