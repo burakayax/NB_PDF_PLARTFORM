@@ -78,6 +78,10 @@ function passwordFingerprint(passwordHash: string): string {
   return crypto.createHash("sha256").update(passwordHash).digest("hex").slice(0, 24);
 }
 
+/** Kod tahminine karşı: bu kadar yanlıştan sonra bekleyen kodlar iptal edilir. */
+const MAX_CODE_ATTEMPTS = 5;
+const failedCodeAttempts = new Map<string, number>();
+
 export async function verifyPasswordResetCode(email: string, code: string): Promise<{ resetToken: string }> {
   const normalized = normalizeEmailForStorage(email);
   const user = await prisma.user.findUnique({ where: { email: normalized } });
@@ -103,8 +107,16 @@ export async function verifyPasswordResetCode(email: string, code: string): Prom
   });
 
   if (!record) {
+    const failed = (failedCodeAttempts.get(user.id) ?? 0) + 1;
+    if (failed >= MAX_CODE_ATTEMPTS) {
+      await prisma.passwordResetCode.deleteMany({ where: { userId: user.id, consumedAt: null } });
+      failedCodeAttempts.delete(user.id);
+    } else {
+      failedCodeAttempts.set(user.id, failed);
+    }
     throw new HttpError(400, "Invalid or expired code.");
   }
+  failedCodeAttempts.delete(user.id);
 
   await prisma.passwordResetCode.update({
     where: { id: record.id },
