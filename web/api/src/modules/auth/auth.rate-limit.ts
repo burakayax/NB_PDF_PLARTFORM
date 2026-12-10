@@ -1,4 +1,4 @@
-import rateLimit from "express-rate-limit";
+import rateLimit, { ipKeyGenerator } from "express-rate-limit";
 
 /**
  * POST /api/auth/login: IP başına 5 dakikada en fazla 10 BAŞARISIZ deneme.
@@ -13,7 +13,7 @@ export const loginLimiter = rateLimit({
   statusCode: 429,
   skipSuccessfulRequests: true,
   validate: { default: false },
-  keyGenerator: (req) => `login:${req.ip ?? "unknown"}`,
+  keyGenerator: (req) => `login:${ipKeyGenerator(req.ip ?? "unknown")}`,
   message: {
     message: "Çok fazla giriş denemesi. Lütfen 5 dakika sonra tekrar deneyin.",
   },
@@ -30,7 +30,7 @@ export const registerLimiter = rateLimit({
   legacyHeaders: false,
   statusCode: 429,
   validate: { default: false },
-  keyGenerator: (req) => `register:${req.ip ?? "unknown"}`,
+  keyGenerator: (req) => `register:${ipKeyGenerator(req.ip ?? "unknown")}`,
   message: {
     message: "Çok fazla kayıt denemesi. Lütfen 5 dakika sonra tekrar deneyin.",
   },
@@ -44,7 +44,7 @@ export const resendVerificationLimiter = rateLimit({
   legacyHeaders: false,
   statusCode: 429,
   validate: { default: false },
-  keyGenerator: (req) => `resend-verify:${req.ip ?? "unknown"}`,
+  keyGenerator: (req) => `resend-verify:${ipKeyGenerator(req.ip ?? "unknown")}`,
   message: {
     message: "Çok fazla deneme. Lütfen biraz bekleyip tekrar deneyin.",
   },
@@ -63,7 +63,7 @@ export const deleteAccountLimiter = rateLimit({
   validate: { default: false },
   keyGenerator: (req) => {
     const userId = req.authUser?.id ?? "anon";
-    const ip = req.ip ?? "unknown";
+    const ip = ipKeyGenerator(req.ip ?? "unknown");
     return `delete-account:${userId}:${ip}`;
   },
   message: {
@@ -82,7 +82,7 @@ export const forgotPasswordLimiter = rateLimit({
   legacyHeaders: false,
   statusCode: 429,
   validate: { default: false },
-  keyGenerator: (req) => `forgot-password:${req.ip ?? "unknown"}`,
+  keyGenerator: (req) => `forgot-password:${ipKeyGenerator(req.ip ?? "unknown")}`,
   message: {
     message: "Çok fazla şifre sıfırlama isteği. Lütfen bir saat sonra tekrar deneyin.",
   },

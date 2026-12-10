@@ -155,14 +155,17 @@ app.use(cookieParser());
  * GÜVENLİK: `requirePaymentsEnabled` ile korunur — ödemeler KAPALIYKEN (paymentsDisabled)
  * fake-payment plan VEREMEZ. Aksi halde herhangi bir kullanıcı ödeme yapmadan Pro/Business
  * olup ücretli (AI vb.) özellikleri bedavaya kullanabilirdi. */
-app.use(
-  "/api/fake-payment",
-  abuseBlockMiddleware,
-  globalApiLimiter,
-  requireAuth,
-  requirePaymentsEnabled,
-  fakePaymentRouter,
-);
+// ÜRETİMDE ASLA bağlanmaz: ödemeler açıkken herkes bu uçtan parasız paket alabiliyordu.
+if (process.env.NODE_ENV !== "production") {
+  app.use(
+    "/api/fake-payment",
+    abuseBlockMiddleware,
+    globalApiLimiter,
+    requireAuth,
+    requirePaymentsEnabled,
+    fakePaymentRouter,
+  );
+}
 
 /** iyzico form POST — abonelik ve kredi paketi callback’i; JWT yok. `/api` router’daki 503’ten önce kayıtlı olmalı. */
 if (env.iyzicoEnabled) {
