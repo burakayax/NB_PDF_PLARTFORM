@@ -168,7 +168,7 @@ const CUSTOM_TOOLS: {
   { key: "resize-image", favId: "resize-image", group: "optimize", tr: "Fotoğraf Boyutlandır", en: "Resize Photo", Icon: Scaling, iconClass: "text-cyan-300" },
   { key: "application-photo-maker", favId: "application-photo-maker", group: "optimize", tr: "Başvuru Fotoğrafı Hazırla", en: "Application Photo Maker", Icon: ScanFace, iconClass: "text-teal-300" },
   { key: "searchable", favId: "searchable-pdf", group: "convert", tr: "Aranabilir PDF", en: "Searchable PDF", Icon: FileSearch, iconClass: "text-cyan-300" },
-  { key: "docwriter", favId: "yazi-editoru", group: "organize", tr: "PDF Yaz (Yazı Editörü)", en: "Write PDF (Document Editor)", Icon: FilePen, iconClass: "text-violet-300" },
+  { key: "docwriter", favId: "yazi-editoru", group: "organize", tr: "PDF Oluştur", en: "Create PDF", Icon: FilePen, iconClass: "text-violet-300" },
   { key: "cv", favId: "cv-maker", group: "organize", tr: "CV Oluştur", en: "CV Maker", Icon: FileUser, iconClass: "text-sky-300" },
   { key: "layout", favId: "page-layout", group: "organize", tr: "Sayfa Düzeni", en: "Page Layout", Icon: LayoutGrid, iconClass: "text-cyan-300" },
   { key: "formfill", favId: "form-fill", group: "annotate", tr: "Form Doldur", en: "Fill Form", Icon: TextCursorInput, iconClass: "text-cyan-300" },
@@ -1089,7 +1089,7 @@ export function DashboardSidebarMobileLauncher({
       : contentPanel === "signrequest"
       ? tr ? "İmza İste" : "Request Signature"
       : contentPanel === "docwriter"
-      ? tr ? "PDF Yaz (Yazı Editörü)" : "Write PDF (Document Editor)"
+      ? tr ? "PDF Oluştur" : "Create PDF"
       : contentPanel === "qr"
       ? tr ? "PDF'ye QR Kod Ekle" : "Add QR Code to PDF"
       : contentPanel === "docconv"
